@@ -207,6 +207,12 @@ export default async function proxy(request: NextRequest) {
     return NextResponse.next({ request: { headers: requestHeaders } });
   }
 
+  // Authentication APIs must be reachable before a session exists. This
+  // includes the bridge auth namespace, whose other endpoints remain gated.
+  if (/^\/bridge\/api\.v1\/auth\/(?:signin|signup)(?:\/|$)/.test(pathname)) {
+    return NextResponse.next({ request: { headers: requestHeaders } });
+  }
+
   // 6. Bridge routes prefer the x-auth token and fall back to the auth cookie.
   const isBridgeRoute = pathname.startsWith('/bridge');
   const raw = isBridgeRoute

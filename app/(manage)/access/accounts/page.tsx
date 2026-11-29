@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
-import { BackButton } from '@neup/components/element/backButton';
-import { TitleSet } from '@neup/components/element/titleset';
+import { BackButton } from '@neup/components/elements/backButton';
+import { TitleSet } from '@neup/components/elements/titleset';
 import { Card, CardContent } from '@neup/components/ui/card';
 import { getActiveAccountId } from '@/services/account/verify';
 import { getAccessibleAccounts } from '@/services/manage/accounts';

@@ -3,7 +3,7 @@ import { checkPermissions } from '@/services/user';
 import { getUserStats } from '@/services/manage/accounts';
 import { Card, CardContent } from '@neup/components/ui/card';
 import { Users, UserCheck, UserPlus, ShieldCheck } from '@/components/icons';
-import { TitleSet } from '@neup/components/element/titleset';
+import { TitleSet } from '@neup/components/elements/titleset';
 import Link from 'next/link';
 
 const componentPermissions = [

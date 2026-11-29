@@ -27,7 +27,7 @@ import {
   type AppPermission,
 } from '@/services/applications/authz-manage';
 import { applicationHref } from '@/app/(manage)/application/_lib/query-param';
-import { BackButton } from '@neup/components/element/backButton';
+import { BackButton } from '@neup/components/elements/backButton';
 import { ScopeForSelector, ScopeLevelSelector } from './authz-scope-policy-selector';
 
 type Props = {

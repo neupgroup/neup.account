@@ -1,4 +1,4 @@
-import { BackButton } from '@neup/components/element/backButton';
+import { BackButton } from '@neup/components/elements/backButton';
 import Link from 'next/link';
 import { FlowLink } from '@/components/flow-link';
 import { notFound } from 'next/navigation';

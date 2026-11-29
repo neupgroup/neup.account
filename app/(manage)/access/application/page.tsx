@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { BackButton } from '@neup/components/element/backButton';
+import { BackButton } from '@neup/components/elements/backButton';
 import { Badge } from '@neup/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@neup/components/ui/card';
 import {

@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { BackButton } from '@neup/components/element/backButton';
+import { BackButton } from '@neup/components/elements/backButton';
 import { checkPermissions } from '@/services/user';
 import { getPaymentSettings } from '@/services/manage/site/payments';
 import { PaymentSettingsForm } from '../../../config/payments/payment-settings-form.client';

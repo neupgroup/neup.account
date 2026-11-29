@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { BackButton } from '@neup/components/element/backButton';
+import { BackButton } from '@neup/components/elements/backButton';
 import { checkPermissions } from '@/services/user';
 import { getSocialLinks } from '@/services/manage/site/socials';
 import { SocialLinksManager } from '../../../config/socials/social-links-manager';

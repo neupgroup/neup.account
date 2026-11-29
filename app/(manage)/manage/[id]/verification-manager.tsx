@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useToast } from '@neup/core/hooks/useToast';
-import { TitleSet } from '@neup/components/element/titleset';
+import { TitleSet } from '@neup/components/elements/titleset';
 import { Card, CardContent, CardFooter, CardHeader } from '@neup/components/ui/card';
 import { Button } from '@neup/components/ui/button';
 import { Skeleton } from '@neup/components/ui/skeleton';

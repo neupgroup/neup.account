@@ -3,11 +3,11 @@ import { Card, CardContent } from "@neup/components/ui/card";
 import { getFamilyGroups } from "@/services/manage/people/family";
 import { FamilyManager } from "./family-manager";
 import { PartnerManager } from "./partner-manager";
-import { BackButton } from "@neup/components/element/backButton";
+import { BackButton } from "@neup/components/elements/backButton";
 import { getActiveAccountId } from '@/services/account/verify';
 import { getUserProfile, checkPermissions } from '@/services/user';
 import { notFound } from "next/navigation";
-import { TitleSet } from '@neup/components/element/titleset';
+import { TitleSet } from '@neup/components/elements/titleset';
 import { formMetadata } from '@neup/core/metadata';
 import { permission } from '@neup/logica/permission';
 import {

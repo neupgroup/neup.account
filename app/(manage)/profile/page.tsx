@@ -2,7 +2,7 @@ import React from "react";
 import { notFound } from "next/navigation";
 import { Card, CardContent } from "@neup/components/ui/card";
 import { ListItem } from "@/components/ui/ListItem";
-import { TitleSet } from '@neup/components/element/titleset';
+import { TitleSet } from '@neup/components/elements/titleset';
 import { UserCircle, FileText, HeartHandshake, AtSign, Contact, ShieldCheck } from "@/components/icons";
 import { checkGrantedPermissions, checkPermissions, getUserProfile } from "@/services/user";
 import { logSystemError } from "@neup/logica/logger/files";

@@ -15,7 +15,7 @@ import { setProStatus } from '@/services/manage/users';
 import { getUserProfile } from '@/services/user';
 import { Gem, Loader2 } from 'lucide-react';
 import { Textarea } from '@neup/components/ui/textarea';
-import { TitleSet } from '@neup/components/element/titleset';
+import { TitleSet } from '@neup/components/elements/titleset';
 
 const proActionSchema = z.object({
   reason: z.string().min(10, "A reason of at least 10 characters is required."),

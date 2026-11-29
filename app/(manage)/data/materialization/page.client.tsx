@@ -34,9 +34,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@neup/components/ui/select";
-import { BackButton } from "@neup/components/element/backButton";
+import { BackButton } from "@neup/components/elements/backButton";
 import { Geolocation } from "@neup/core/providers/geolocation";
-import { TitleSet } from '@neup/components/element/titleset';
+import { TitleSet } from '@neup/components/elements/titleset';
 
 const formSchema = z.object({
     inactivityDays: z.string().min(1, "Please select a time period."),

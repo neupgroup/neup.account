@@ -1,7 +1,7 @@
 'use client';
 
 import { NeupIdLogo } from '@/components/neupid-logo';
-import { Userbar } from '@neup/components/element/userbar';
+import { Userbar } from '@neup/components/elements/userbar';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { DashboardNav } from '@/components/dashboard-nav';
 import { Button } from '@neup/components/ui/button';

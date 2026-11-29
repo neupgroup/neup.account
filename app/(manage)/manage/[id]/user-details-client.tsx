@@ -6,7 +6,7 @@ import { UserDetails } from '@/services/manage/users';
 import { ProfileForm } from './profile-form';
 import { VerificationManager } from './verification-manager';
 import { ActivityList } from './activity/activity-list'; 
-import { BackButton } from '@neup/components/element/backButton';
+import { BackButton } from '@neup/components/elements/backButton';
 
 interface UserDetailsClientProps {
     initialUserDetails: UserDetails;

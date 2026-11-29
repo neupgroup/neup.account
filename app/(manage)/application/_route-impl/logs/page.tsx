@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { redirect } from 'next/navigation';
-import { BackButton } from '@neup/components/element/backButton';
-import { TitleSet } from '@neup/components/element/titleset';
+import { BackButton } from '@neup/components/elements/backButton';
+import { TitleSet } from '@neup/components/elements/titleset';
 import { Card, CardDescription, CardHeader, CardTitle } from '@neup/components/ui/card';
 import { Button } from '@neup/components/ui/button';
 import { FlowLink } from '@/components/flow-link';

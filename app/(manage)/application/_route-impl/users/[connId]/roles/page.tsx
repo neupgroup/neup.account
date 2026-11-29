@@ -1,5 +1,5 @@
 import { forbidden, notFound } from 'next/navigation';
-import { BackButton } from '@neup/components/element/backButton';
+import { BackButton } from '@neup/components/elements/backButton';
 import { applicationHref, getQueryParam } from '@/app/(manage)/application/_lib/query-param';
 import {
   canCurrentAccountUpdateApplicationUserRole,

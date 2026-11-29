@@ -27,10 +27,10 @@ import { useToast } from "@neup/core/hooks/useToast"
 import { createBrandAccount } from "@/services/manage/accounts/brand"
 import { Textarea } from "@neup/components/ui/textarea"
 import { CheckCircle2, XCircle, Loader2 } from "@/components/icons"
-import { BackButton } from "@neup/components/element/backButton"
+import { BackButton } from "@neup/components/elements/backButton"
 import { brandCreationSchema } from "@/services/manage/accounts/schema"
 import { checkNeupIdAvailability } from '@/services/user'
-import { TitleSet } from '@neup/components/element/titleset';
+import { TitleSet } from '@neup/components/elements/titleset';
 import { redirectInApp } from "@neup/core/helpers/link/navigation";
 
 type FormData = z.infer<typeof brandCreationSchema>;

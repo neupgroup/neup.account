@@ -9,8 +9,8 @@ import {
 } from '@/services/applications/manage';
 import { PermissionSourceForm } from '@/app/(manage)/application/_components/permission-source-form';
 import { getAppPermissions, getAppPermissionSourceSettings } from '@/services/applications/authz-manage';
-import { BackButton } from '@neup/components/element/backButton';
-import { TitleSet } from '@neup/components/element/titleset';
+import { BackButton } from '@neup/components/elements/backButton';
+import { TitleSet } from '@neup/components/elements/titleset';
 import { Alert, AlertDescription, AlertTitle } from '@neup/components/ui/alert';
 import { ShieldAlert } from 'lucide-react';
 import { PermissionPanel } from '@/app/(manage)/application/_components/permission-panel';

@@ -1,7 +1,7 @@
 import { FlowLink } from '@/components/flow-link';
-import { BackButton } from '@neup/components/element/backButton';
+import { BackButton } from '@neup/components/elements/backButton';
 import { Card, CardContent } from '@neup/components/ui/card';
-import { TitleSet } from '@neup/components/element/titleset';
+import { TitleSet } from '@neup/components/elements/titleset';
 import { AppWindow, ChevronRight, Users } from '@/components/icons';
 
 export type AccessGroupMember = {

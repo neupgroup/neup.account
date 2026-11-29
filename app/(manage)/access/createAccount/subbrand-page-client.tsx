@@ -28,7 +28,7 @@ import {
 import { useToast } from "@neup/core/hooks/useToast"
 import { createSubbrandAccount, checkSubbrandNeupIdAvailability } from "@/services/manage/accounts/subbrands";
 import { CheckCircle2, XCircle, Loader2 } from "@/components/icons"
-import { BackButton } from "@neup/components/element/backButton"
+import { BackButton } from "@neup/components/elements/backButton"
 import { redirectInApp } from "@neup/core/helpers/link/navigation";
 
 const formSchema = z.object({

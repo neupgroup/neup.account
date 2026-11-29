@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Button } from '@neup/components/ui/button';
 import { Input } from '@neup/components/ui/input';
 import { Search } from '@/components/icons';
-import { TitleSet } from '@neup/components/element/titleset';
+import { TitleSet } from '@neup/components/elements/titleset';
 import NProgress from 'nprogress';
 import { redirectInApp } from '@neup/core/helpers/link/navigation';
 

@@ -1,6 +1,6 @@
 import { notFound, redirect } from 'next/navigation';
 import Image from 'next/image';
-import { BackButton } from '@neup/components/element/backButton';
+import { BackButton } from '@neup/components/elements/backButton';
 import { Card, CardContent } from '@neup/components/ui/card';
 import { Badge } from '@neup/components/ui/badge';
 import { Button } from '@neup/components/ui/button';

@@ -10,7 +10,7 @@ entry stays in the same server-rendered context.
 */
 
 import { notFound } from 'next/navigation';
-import { BackButton } from '@neup/components/element/backButton';
+import { BackButton } from '@neup/components/elements/backButton';
 import { Link } from '@neup/components/ui/link';
 import { Button } from '@neup/components/ui/button';
 import { Badge } from '@neup/components/ui/badge';

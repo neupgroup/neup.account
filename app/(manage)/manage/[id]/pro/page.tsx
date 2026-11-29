@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { getUserDetails } from "@/services/manage/users";
-import { BackButton } from "@neup/components/element/backButton";
-import { TitleSet } from '@neup/components/element/titleset';
+import { BackButton } from "@neup/components/elements/backButton";
+import { TitleSet } from '@neup/components/elements/titleset';
 import { NeupProManager } from "./form";
 
 export default async function UserProPage({ params }: { params: Promise<{ id: string }> }) {

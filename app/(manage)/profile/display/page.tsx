@@ -20,10 +20,10 @@ import { Input } from "@neup/components/ui/input"
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from "@neup/components/ui/form"
 import { LetterDisplayImage } from '@/components/elements/letterDisplayImage'
 import { useSession } from '@/inapp/auth/session-context'
-import { BackButton } from '@neup/components/element/backButton'
+import { BackButton } from '@neup/components/elements/backButton'
 import { cn } from '@neup/core/utils'
 import { Check, Loader2, UploadCloud } from '@/components/icons'
-import { TitleSet } from '@neup/components/element/titleset';
+import { TitleSet } from '@neup/components/elements/titleset';
 import { Separator } from '@neup/components/ui/separator'
 import { PROFILE_SECTION_PERMISSIONS, hasAnyPermission } from '@/inapp/permissions/profile-permissions'
 import { permission } from '@neup/logica/permission';

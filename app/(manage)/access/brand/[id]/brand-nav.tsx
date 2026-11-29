@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { cn } from '@neup/core/utils';
 import { Building, AppWindow, ShieldCheck, Users, UserCircle } from 'lucide-react';
 import { Separator } from '@neup/components/ui/separator';
-import { BackButton } from '@neup/components/element/backButton';
+import { BackButton } from '@neup/components/elements/backButton';
 
 export function BrandNav({ brandId }: { brandId: string }) {
   const pathname = usePathname();

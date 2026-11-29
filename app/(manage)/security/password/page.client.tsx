@@ -13,9 +13,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { Input } from "@neup/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@neup/components/ui/form";
 import { useState, useContext, useTransition } from "react";
-import { BackButton } from "@neup/components/element/backButton";
+import { BackButton } from "@neup/components/elements/backButton";
 import { Geolocation } from "@neup/core/providers/geolocation";
-import { TitleSet } from '@neup/components/element/titleset';
+import { TitleSet } from '@neup/components/elements/titleset';
 import { Loader2 } from "@/components/icons";
 
 type ChangePasswordFormValues = z.infer<typeof changePasswordSchema>;

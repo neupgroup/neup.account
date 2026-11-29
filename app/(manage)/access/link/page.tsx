@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Card, CardContent } from "@neup/components/ui/card";
-import { BackButton } from "@neup/components/element/backButton";
-import { TitleSet } from '@neup/components/element/titleset';
+import { BackButton } from "@neup/components/elements/backButton";
+import { TitleSet } from '@neup/components/elements/titleset';
 import { ListItem } from "@/components/ui/ListItem";
 import { Bot, Github } from "@/components/icons";
 import { formMetadata } from '@neup/core/metadata';

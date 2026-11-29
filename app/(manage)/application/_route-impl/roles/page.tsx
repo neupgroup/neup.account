@@ -10,8 +10,8 @@ import {
 } from '@/services/applications/manage';
 import { getAppDefaultRoleId, getAppRoles } from '@/services/applications/authz-manage';
 import { getAuthzWebhookUrl } from '@/services/applications/authz-webhook';
-import { BackButton } from '@neup/components/element/backButton';
-import { TitleSet } from '@neup/components/element/titleset';
+import { BackButton } from '@neup/components/elements/backButton';
+import { TitleSet } from '@neup/components/elements/titleset';
 import { Alert, AlertDescription, AlertTitle } from '@neup/components/ui/alert';
 import { ShieldAlert } from 'lucide-react';
 import { RolesPanel } from '@/app/(manage)/application/_components/roles-panel';

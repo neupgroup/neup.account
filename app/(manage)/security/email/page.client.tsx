@@ -28,9 +28,9 @@ import {
 import { Skeleton } from "@neup/components/ui/skeleton";
 import { Loader2, Plus, Trash2 } from "@/components/icons";
 import { cn } from "@neup/core/utils";
-import { BackButton } from "@neup/components/element/backButton";
+import { BackButton } from "@neup/components/elements/backButton";
 import { emailFormSchema } from "@/services/security/schema";
-import { TitleSet } from '@neup/components/element/titleset';
+import { TitleSet } from '@neup/components/elements/titleset';
 
 type EmailFormValues = z.infer<typeof emailFormSchema>;
 

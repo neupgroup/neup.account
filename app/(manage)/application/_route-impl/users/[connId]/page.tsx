@@ -1,7 +1,7 @@
 import { forbidden, notFound } from 'next/navigation';
 import { CheckCircle2, ChevronRight } from '@/components/icons';
 import { Badge } from '@neup/components/ui/badge';
-import { BackButton } from '@neup/components/element/backButton';
+import { BackButton } from '@neup/components/elements/backButton';
 import { Card, CardContent, CardHeader, CardTitle } from '@neup/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@neup/components/ui/avatar';
 import {

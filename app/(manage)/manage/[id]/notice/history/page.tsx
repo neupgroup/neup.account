@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { getUserDetails } from "@/services/manage/users";
-import { BackButton } from "@neup/components/element/backButton";
+import { BackButton } from "@neup/components/elements/backButton";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@neup/components/ui/card";
 
 export default async function NoticeHistoryPage({ params }: { params: Promise<{ id: string }> }) {

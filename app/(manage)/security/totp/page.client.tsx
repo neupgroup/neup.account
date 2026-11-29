@@ -11,8 +11,8 @@ import { Skeleton } from '@neup/components/ui/skeleton';
 import { Alert, AlertDescription, AlertTitle } from '@neup/components/ui/alert';
 import { getTotpStatus, generateTotpSecret, verifyAndEnableTotp, disableTotp, getServerTime } from '@/services/security/totp';
 import { Smartphone, Loader2, Clock } from '@/components/icons';
-import { BackButton } from '@neup/components/element/backButton';
-import { TitleSet } from '@neup/components/element/titleset';
+import { BackButton } from '@neup/components/elements/backButton';
+import { TitleSet } from '@neup/components/elements/titleset';
 
 type SetupState = {
     secret: string;

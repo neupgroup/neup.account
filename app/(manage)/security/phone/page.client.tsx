@@ -28,8 +28,8 @@ import {
 import { PhoneInput } from "@neup/components/ui/phone-input";
 import { Skeleton } from "@neup/components/ui/skeleton";
 import { Loader2, Plus, Trash2 } from "@/components/icons";
-import { BackButton } from "@neup/components/element/backButton";
-import { TitleSet } from '@neup/components/element/titleset';
+import { BackButton } from "@neup/components/elements/backButton";
+import { TitleSet } from '@neup/components/elements/titleset';
 
 type PhoneFormValues = z.infer<typeof phoneFormSchema>;
 

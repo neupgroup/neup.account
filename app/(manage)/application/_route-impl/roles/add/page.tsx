@@ -6,8 +6,8 @@ import {
   getApplicationDetailsForViewerV2,
   logRootApplicationActivity,
 } from '@/services/applications/manage';
-import { BackButton } from '@neup/components/element/backButton';
-import { TitleSet } from '@neup/components/element/titleset';
+import { BackButton } from '@neup/components/elements/backButton';
+import { TitleSet } from '@neup/components/elements/titleset';
 import { Alert, AlertDescription, AlertTitle } from '@neup/components/ui/alert';
 import { ShieldAlert } from 'lucide-react';
 import { RoleCreateForm } from '@/app/(manage)/application/_components/role-create-form';

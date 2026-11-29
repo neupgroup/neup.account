@@ -15,7 +15,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@neup
 import { Input } from "@neup/components/ui/input"
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@neup/components/ui/form"
 import { useSession } from '@/inapp/auth/session-context'
-import { BackButton } from '@neup/components/element/backButton'
+import { BackButton } from '@neup/components/elements/backButton'
 import { PROFILE_SECTION_PERMISSIONS, hasAnyPermission } from '@/inapp/permissions/profile-permissions'
 import { Checkbox } from '@neup/components/ui/checkbox'
 import { Geolocation } from '@neup/core/providers/geolocation'

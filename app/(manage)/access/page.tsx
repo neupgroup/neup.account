@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { FlowLink } from '@/components/flow-link';
 import { Card, CardContent } from '@neup/components/ui/card';
 import { FolderGit2, ChevronRight, Building, UserPlus, Users, MailQuestion, UserX } from '@/components/icons';
-import { TitleSet } from '@neup/components/element/titleset';
+import { TitleSet } from '@neup/components/elements/titleset';
 import { getDirectAccessGroup } from '@/services/manage/access';
 import { AccessGroupView } from './_components/access-group-view';
 import { ListItem } from '@/components/ui/ListItem';

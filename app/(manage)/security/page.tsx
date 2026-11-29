@@ -1,7 +1,7 @@
 import React from 'react';
 import { Card, CardContent } from '@neup/components/ui/card';
 import { ListItem } from '@/components/ui/ListItem';
-import { TitleSet } from '@neup/components/element/titleset';
+import { TitleSet } from '@neup/components/elements/titleset';
 import { permission } from '@neup/logica/permission';
 import { notFound } from 'next/navigation';
 import { requireAnyPermission404 } from '@/services/account/permission-guards';

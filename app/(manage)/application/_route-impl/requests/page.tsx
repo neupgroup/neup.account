@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { ChevronRight } from '@/components/icons';
 import { Badge } from '@neup/components/ui/badge';
-import { BackButton } from '@neup/components/element/backButton';
+import { BackButton } from '@neup/components/elements/backButton';
 import { Card, CardContent } from '@neup/components/ui/card';
 import { FlowLink } from '@/components/flow-link';
 import { canCurrentAccountViewApplicationRoles, getApplicationDetailsForViewerV2, logRootApplicationActivity } from '@/services/applications/manage';

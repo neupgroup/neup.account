@@ -1,6 +1,6 @@
 import { forbidden } from 'next/navigation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@neup/components/ui/card';
-import { BackButton } from '@neup/components/element/backButton';
+import { BackButton } from '@neup/components/elements/backButton';
 import { ApplicationCreateForm } from '@/app/(manage)/application/_components/application-create-form';
 import { canCurrentAccountCreateApplication } from '@/services/applications/manage';
 

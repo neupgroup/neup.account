@@ -3,7 +3,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@neup
 import { getPaymentDetails, getAppInfo } from "@/services/manage/payments/neup.pro";
 import Image from "next/image";
 import { Bot, Instagram, Linkedin, Ban } from "lucide-react";
-import { BackButton } from "@neup/components/element/backButton";
+import { BackButton } from "@neup/components/elements/backButton";
 import { checkPermissions } from '@/services/user';
 import { Alert, AlertDescription, AlertTitle } from "@neup/components/ui/alert";
 import { notFound } from "next/navigation";

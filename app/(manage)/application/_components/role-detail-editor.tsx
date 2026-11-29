@@ -18,7 +18,7 @@ This component powers the role detail page where managers adjust permission memb
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@neup/core/hooks/useToast';
-import { BackButton } from '@neup/components/element/backButton';
+import { BackButton } from '@neup/components/elements/backButton';
 import { Button } from '@neup/components/ui/button';
 import { Badge } from '@neup/components/ui/badge';
 import { Input } from '@neup/components/ui/input';

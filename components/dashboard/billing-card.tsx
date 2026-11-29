@@ -4,7 +4,7 @@
 import { Card, CardContent } from '@neup/components/ui/card';
 import { Wallet, Gem } from '@/components/icons';
 import { ListItem } from '@/components/ui/ListItem';
-import { TitleSet } from '@neup/components/element/titleset';
+import { TitleSet } from '@neup/components/elements/titleset';
 import { useEffect, useState } from 'react';
 import { Skeleton } from '@neup/components/ui/skeleton';
 

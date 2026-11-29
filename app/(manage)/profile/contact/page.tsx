@@ -17,7 +17,7 @@ import { Input } from "@neup/components/ui/input"
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@neup/components/ui/form"
 import { PhoneInput } from "@neup/components/ui/phone-input"
 import { useSession } from '@/inapp/auth/session-context'
-import { BackButton } from '@neup/components/element/backButton'
+import { BackButton } from '@neup/components/elements/backButton'
 import { Separator } from '@neup/components/ui/separator'
 import { PROFILE_SECTION_PERMISSIONS, hasAnyPermission } from '@/inapp/permissions/profile-permissions'
 import { permission } from '@neup/logica/permission';

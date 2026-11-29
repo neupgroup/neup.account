@@ -25,8 +25,8 @@ import {
 import { PhoneInput } from "@neup/components/ui/phone-input";
 import { Loader2 } from "@/components/icons";
 import { cn } from "@neup/core/utils";
-import { BackButton } from "@neup/components/element/backButton";
-import { TitleSet } from '@neup/components/element/titleset';
+import { BackButton } from "@neup/components/elements/backButton";
+import { TitleSet } from '@neup/components/elements/titleset';
 
 export default function LinkWhatsAppPageClient({
     managerAccountId,

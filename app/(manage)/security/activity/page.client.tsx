@@ -21,7 +21,7 @@ import { Button } from "@neup/components/ui/button";
 import { Badge } from "@neup/components/ui/badge"
 import { getActivities, ActivityLog } from "@/services/log-actions"
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { BackButton } from "@neup/components/element/backButton";
+import { BackButton } from "@neup/components/elements/backButton";
 import { useEffect, useState, useCallback } from "react";
 import { Skeleton } from "@neup/components/ui/skeleton";
 import { redirectInApp } from "@neup/core/helpers/link/navigation";

@@ -18,8 +18,8 @@ import { Input } from '@neup/components/ui/input';
 import { Skeleton } from '@neup/components/ui/skeleton';
 import { Avatar, AvatarFallback, AvatarImage } from '@neup/components/ui/avatar';
 import { Loader2, UserPlus, Trash2, Ban, EyeOff } from 'lucide-react';
-import { BackButton } from '@neup/components/element/backButton';
-import { TitleSet } from '@neup/components/element/titleset';
+import { BackButton } from '@neup/components/elements/backButton';
+import { TitleSet } from '@neup/components/elements/titleset';
 import { cn } from '@neup/core/utils';
 
 function UserListSkeleton() {

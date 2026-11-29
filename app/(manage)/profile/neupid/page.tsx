@@ -18,7 +18,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDes
 import { Label } from '@neup/components/ui/label'
 import { Badge } from '@neup/components/ui/badge'
 import { useSession } from '@/inapp/auth/session-context'
-import { BackButton } from '@neup/components/element/backButton'
+import { BackButton } from '@neup/components/elements/backButton'
 import { PROFILE_SECTION_PERMISSIONS, hasAnyPermission } from '@/inapp/permissions/profile-permissions'
 import { permission } from '@neup/logica/permission';
 import { useSelectedProfilePage } from '../use-selected-profile-page';

@@ -24,9 +24,9 @@ import {
     type AccountSortKey,
 } from '@/services/manage/accounts';
 import { Skeleton } from '@neup/components/ui/skeleton';
-import { BackButton } from '@neup/components/element/backButton';
+import { BackButton } from '@neup/components/elements/backButton';
 import { Alert, AlertDescription, AlertTitle } from "@neup/components/ui/alert";
-import { TitleSet } from '@neup/components/element/titleset';
+import { TitleSet } from '@neup/components/elements/titleset';
 import { FlowLink } from '@/components/flow-link';
 import { useSearchParams } from 'next/navigation';
 

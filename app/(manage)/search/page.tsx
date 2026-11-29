@@ -5,7 +5,7 @@ import { Card, CardContent } from '@neup/components/ui/card';
 import { UserCircle, ShieldCheck } from 'lucide-react';
 import { FlowLink } from '@/components/flow-link';
 import { Badge } from '@neup/components/ui/badge';
-import { BackButton } from '@neup/components/element/backButton';
+import { BackButton } from '@neup/components/elements/backButton';
 import { Skeleton } from '@neup/components/ui/skeleton';
 
 async function SearchResults({ query }: { query: string }) {

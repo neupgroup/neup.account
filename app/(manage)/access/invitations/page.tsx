@@ -9,7 +9,7 @@ import { Card, CardContent } from '@neup/components/ui/card';
 import { Button } from '@neup/components/ui/button';
 import { Check, X, Loader2, Users, Handshake } from 'lucide-react';
 import { Skeleton } from '@neup/components/ui/skeleton';
-import { BackButton } from '@neup/components/element/backButton';
+import { BackButton } from '@neup/components/elements/backButton';
 import { useSession } from '@/inapp/auth/session-context';
 import { hasAnyPermission } from '@/inapp/permissions/profile-permissions';
 import { permission } from '@neup/logica/permission';

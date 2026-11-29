@@ -9,9 +9,9 @@ import { Alert, AlertDescription, AlertTitle } from "@neup/components/ui/alert";
 import { Loader2, PowerOff } from "@/components/icons";
 import { Input } from "@neup/components/ui/input";
 import { Label } from "@neup/components/ui/label";
-import { BackButton } from "@neup/components/element/backButton";
+import { BackButton } from "@neup/components/elements/backButton";
 import { Geolocation } from "@neup/core/providers/geolocation";
-import { TitleSet } from '@neup/components/element/titleset';
+import { TitleSet } from '@neup/components/elements/titleset';
 import { useRouter } from "next/navigation";
 import { redirectInApp } from "@neup/core/helpers/link/navigation";
 

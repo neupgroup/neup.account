@@ -1,5 +1,5 @@
 import { forbidden, notFound } from 'next/navigation';
-import { BackButton } from '@neup/components/element/backButton';
+import { BackButton } from '@neup/components/elements/backButton';
 import { Card, CardContent, CardHeader, CardTitle } from '@neup/components/ui/card';
 import { applicationHref, getQueryParam } from '@/app/(manage)/application/_lib/query-param';
 import { canCurrentAccountViewApplicationUsers, logRootApplicationActivity } from '@/services/applications/manage';

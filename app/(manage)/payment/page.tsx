@@ -4,7 +4,7 @@ import React from "react";
 import { checkPermissions } from '@/services/user';
 import { Alert, AlertDescription, AlertTitle } from "@neup/components/ui/alert";
 import { ListItem } from "@/components/ui/ListItem";
-import { TitleSet } from '@neup/components/element/titleset';
+import { TitleSet } from '@neup/components/elements/titleset';
 import { CreditCard, History, Wallet, Gem, Ban } from "@/components/icons";
 import { permission } from '@neup/logica/permission';
 

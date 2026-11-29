@@ -200,13 +200,7 @@ The notification endpoint also accepts:
 Authorization: Bearer YOUR_TOKEN
 ```
 
-## Alternative JWT header
-
-Instead of `Authorization`, clients may send:
-
-```http
-x-auth-request: YOUR_JWT
-```
+The temporary sign-in JWT must be sent in `Authorization: Bearer YOUR_JWT`. The `x-auth-request` header is not accepted. The `x-auth` header is reserved for refreshing an account token with an empty POST body.
 
 ## Messages to show users
 

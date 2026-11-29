@@ -1,14 +1,12 @@
-import { requireValidSession } from "@/services/account/guard";
-import { DashboardLayoutShell } from "./layout-shell";
+import type { ReactNode } from 'react';
+import { DashboardLayoutServer } from './layout.server';
 
 export const dynamic = 'force-dynamic';
 
 export default async function DashboardLayout({
   children,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
-  await requireValidSession({ redirectTo: "/auth/start" });
-
-  return <DashboardLayoutShell>{children}</DashboardLayoutShell>;
+  return <DashboardLayoutServer>{children}</DashboardLayoutServer>;
 }

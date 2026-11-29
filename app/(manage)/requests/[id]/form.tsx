@@ -180,7 +180,7 @@ export function RequestActionForm({ request }: Props) {
           onChange={(e) => setRemarks(e.target.value)}
           disabled={isSubmitting}
         />
-        <Button onClick={handleReissue} disabled={isSubmitting || remarks.trim().length < 5}>
+        <Button variant="primary" type="solid" onClick={handleReissue} disabled={isSubmitting || remarks.trim().length < 5}>
           {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
           Reissue Request
         </Button>
@@ -202,7 +202,7 @@ export function RequestActionForm({ request }: Props) {
     <div className="flex gap-3">
       <AlertDialog>
         <AlertDialogTrigger asChild>
-          <Button disabled={isSubmitting}>
+          <Button variant="primary" type="solid" disabled={isSubmitting}>
             {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             Approve
           </Button>
@@ -225,8 +225,7 @@ export function RequestActionForm({ request }: Props) {
       <AlertDialog>
         <AlertDialogTrigger asChild>
           <Button
-            variant={request.type === 'accountDeletion' ? 'outlined' : 'solid'}
-            convey={request.type === 'accountDeletion' ? 'none' : 'danger'}
+            type="solid" variant={request.type === 'accountDeletion' ? 'primary' : 'danger'}
             disabled={isSubmitting}
           >
             {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}

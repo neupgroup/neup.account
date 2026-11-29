@@ -132,7 +132,7 @@ export function ManagedAccountAccessForm({
             <Button
               htmlType="button"
               size="icon"
-              variant="plain"
+              type="ghost" variant="tertiary"
               onClick={handleLookup}
               disabled={!canEdit || isLookingUp || isSaving || !lookupValue.trim()}
               className="absolute right-1 top-1/2 h-8 w-8 -translate-y-1/2 text-muted-foreground hover:bg-accent"
@@ -214,7 +214,7 @@ export function ManagedAccountAccessForm({
           <p className="text-sm text-muted-foreground">
             Saving replaces direct role assignments for this account immediately, without sending an invitation.
           </p>
-          <Button
+          <Button variant="primary" type="solid"
             htmlType="button"
             onClick={handleGrant}
             disabled={!canEdit || !resolvedMember || selectedRoleIds.size === 0 || isSaving}

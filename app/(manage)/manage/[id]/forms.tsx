@@ -156,7 +156,7 @@ export function SendWarningForm({ userId }: { userId: string }) {
                             </div>
                         </CardContent>
                         <CardFooter>
-                            <Button htmlType="submit" disabled={isPending}>
+                            <Button variant="primary" type="solid" htmlType="submit" disabled={isPending}>
                                 {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                                 Send Warning
                             </Button>
@@ -269,7 +269,7 @@ export function BlockServiceAccessForm({ userId, currentBlock }: { userId: strin
                         <p><strong>Remarks:</strong> {currentBlock.remarks || 'N/A'}</p>
                     </CardContent>
                     <CardFooter>
-                        <Button onClick={handleUnblock} disabled={isPending} variant="outlined">
+                        <Button onClick={handleUnblock} disabled={isPending} type="outlined" variant="primary">
                             {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                             Unblock Now
                         </Button>
@@ -331,7 +331,7 @@ export function BlockServiceAccessForm({ userId, currentBlock }: { userId: strin
                         )}
                     </CardContent>
                     <CardFooter>
-                        <Button htmlType="submit" variant="solid" convey="danger" disabled={isPending}>
+                        <Button htmlType="submit" type="solid" variant="danger" disabled={isPending}>
                             {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                             Block User
                         </Button>

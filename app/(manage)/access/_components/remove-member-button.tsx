@@ -56,8 +56,7 @@ export function RemoveMemberButton({
       <AlertDialog>
         <AlertDialogTrigger asChild>
           <Button
-            variant={variant === 'outline' ? 'outlined' : 'solid'}
-            convey={variant === 'destructive' ? 'danger' : 'none'}
+            type={variant === 'outline' ? 'outlined' : 'solid'} variant={variant === 'destructive' ? 'danger' : 'primary'}
             size="sm"
             disabled={isPending}
           >

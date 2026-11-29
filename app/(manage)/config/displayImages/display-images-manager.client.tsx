@@ -166,7 +166,7 @@ export function DisplayImagesManager({ initialResources, canAdd, canDelete, canU
           </div>
         </CardContent>
         <CardFooter>
-          <Button htmlType="button" disabled={!canAdd || isPending} onClick={handleAdd}>
+          <Button variant="primary" type="solid" htmlType="button" disabled={!canAdd || isPending} onClick={handleAdd}>
             {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Plus className="mr-2 h-4 w-4" />}
             Add Resource
           </Button>
@@ -206,7 +206,7 @@ export function DisplayImagesManager({ initialResources, canAdd, canDelete, canU
                   <div className="flex gap-2">
                     <Button
                       htmlType="button"
-                      variant="tinted"
+                      type="tinted" variant="primary"
                       disabled={!canUpdate || isPending}
                       onClick={() => handleUpdateTitle(item.id)}
                     >
@@ -215,7 +215,7 @@ export function DisplayImagesManager({ initialResources, canAdd, canDelete, canU
                     </Button>
                     <Button
                       htmlType="button"
-                      variant="solid" convey="danger"
+                      type="solid" variant="danger"
                       disabled={!canDelete || isPending}
                       onClick={() => handleDelete(item.id)}
                     >

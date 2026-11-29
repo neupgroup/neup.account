@@ -172,7 +172,7 @@ export default function MaterializationPage() {
                     )}
                 </CardContent>
                 <CardFooter>
-                    <Button htmlType="submit" disabled={isPending || isRequested}>
+                    <Button variant="primary" type="solid" htmlType="submit" disabled={isPending || isRequested}>
                         {isPending ? (<Loader2 className="mr-2 h-4 w-4 animate-spin" />) : (<CalendarClock className="mr-2 h-4 w-4" />)}
                         {isRequested ? "Request Scheduled" : showPasswordPrompt ? "Confirm Schedule" : "Schedule Deletion"}
                     </Button>

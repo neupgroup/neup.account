@@ -146,7 +146,7 @@ export function DirectMemberAccessForm({
           <p className="text-sm text-muted-foreground">
             Saving replaces direct role assignments on this selected account. Portfolio asset roles are unchanged.
           </p>
-          <Button htmlType="button" onClick={handleSave} disabled={isPending}>
+          <Button variant="primary" type="solid" htmlType="button" onClick={handleSave} disabled={isPending}>
             {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             Save Access
           </Button>

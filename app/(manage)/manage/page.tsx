@@ -309,7 +309,7 @@ function AccountsPageInner() {
                     </span>
                     <div className="flex items-center gap-1">
                         <Button
-                            variant="outlined"
+                            type="outlined" variant="primary"
                             size="icon"
                             className="h-8 w-8"
                             disabled={page <= 1 || loading}
@@ -336,7 +336,7 @@ function AccountsPageInner() {
                                 ) : (
                                     <Button
                                         key={item}
-            variant={item === page ? 'solid' : 'outlined'}
+                                        variant="primary" type={item === page ? 'solid' : 'outlined'}
                                         size="icon"
                                         className="h-8 w-8 text-xs"
                                         disabled={loading}
@@ -348,7 +348,7 @@ function AccountsPageInner() {
                             )}
 
                         <Button
-                            variant="outlined"
+                            type="outlined" variant="primary"
                             size="icon"
                             className="h-8 w-8"
                             disabled={page >= totalPages || loading}

@@ -160,7 +160,7 @@ export default function ContactPage() {
                         </CardContent>
                     </Card>
                      <div className="flex justify-end">
-                        <Button htmlType="submit" disabled={form.formState.isSubmitting}>
+                        <Button variant="primary" type="solid" htmlType="submit" disabled={form.formState.isSubmitting}>
                             {form.formState.isSubmitting ? "Saving..." : "Save Changes"}
                         </Button>
                     </div>

@@ -220,12 +220,12 @@ export function RoleDetailEditor({
         ) : null}
         <div className="flex justify-end gap-2">
           <Button
-            variant="outlined"
+            type="outlined" variant="primary"
             onClick={() => redirectInApp(router, applicationHref(`/application/roles/${role.id}`, appId, mode ? { mode } : undefined))}
           >
             Cancel
           </Button>
-          <Button onClick={handleSave} disabled={savePending || !canManage || isSystemRole}>
+          <Button variant="primary" type="solid" onClick={handleSave} disabled={savePending || !canManage || isSystemRole}>
             {savePending ? 'Saving...' : 'Save Role'}
           </Button>
         </div>
@@ -325,7 +325,7 @@ export function RoleDetailEditor({
         <div>
           <Button
             htmlType="button"
-            variant={isDefaultRole ? 'outlined' : 'tinted'}
+            type={isDefaultRole ? 'outlined' : 'tinted'} variant="primary"
             onClick={handleDefaultRole}
             disabled={defaultPending || !canManage}
           >
@@ -342,7 +342,7 @@ export function RoleDetailEditor({
           </p>
         </div>
         <div>
-          <Button htmlType="button" variant="solid" convey="danger" onClick={handleDelete} disabled={deletePending || !canManage || isSystemRole}>
+          <Button htmlType="button" type="solid" variant="danger" onClick={handleDelete} disabled={deletePending || !canManage || isSystemRole}>
             {deletePending ? 'Deleting...' : 'Delete Role'}
           </Button>
         </div>
@@ -352,12 +352,12 @@ export function RoleDetailEditor({
         <BackButton backsTo={applicationHref('/application/roles', appId, mode ? { mode } : { mode: 'root' })} className="mr-auto" />
         <Button
           htmlType="button"
-          variant="outlined"
+          type="outlined" variant="primary"
           onClick={() => redirectInApp(router, applicationHref(`/application/roles/${role.id}/edit`, appId, mode ? { mode } : undefined))}
         >
           Edit info
         </Button>
-        <Button onClick={handleSave} disabled={savePending || !canManage || isSystemRole}>
+        <Button variant="primary" type="solid" onClick={handleSave} disabled={savePending || !canManage || isSystemRole}>
           {savePending ? 'Saving...' : 'Save Role'}
         </Button>
       </div>

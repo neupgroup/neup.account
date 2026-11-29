@@ -293,9 +293,9 @@ export function PermissionPanel({
           </div>
           <DialogFooter>
             <DialogClose asChild>
-              <Button htmlType="button" variant="outlined">Cancel</Button>
+              <Button htmlType="button" type="outlined" variant="primary">Cancel</Button>
             </DialogClose>
-            <Button htmlType="button" onClick={handleAdd} disabled={addPending || !addName.trim() || !isValidName(addName)}>
+            <Button variant="primary" type="solid" htmlType="button" onClick={handleAdd} disabled={addPending || !addName.trim() || !isValidName(addName)}>
               {addPending ? 'Adding...' : 'Add'}
             </Button>
           </DialogFooter>

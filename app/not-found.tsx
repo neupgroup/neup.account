@@ -13,7 +13,7 @@ export default function NotFound() {
         Sorry, we couldn't find the page you're looking for. It might have been moved or
         deleted.
       </p>
-      <Button asChild className="mt-8">
+      <Button variant="primary" type="solid" asChild className="mt-8">
         <FlowLink href="/">Go back home</FlowLink>
       </Button>
     </div>

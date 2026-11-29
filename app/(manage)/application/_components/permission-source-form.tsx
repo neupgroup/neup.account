@@ -37,7 +37,7 @@ export function PermissionSourceForm({ appId, sourceId, sourceName, applications
         {applications.map((app) => <option key={app.id} value={app.id}>{app.name} ({app.id})</option>)}
       </select>
       {sourceId && <p className="text-sm">Using permissions from {sourceName ?? sourceId}.</p>}
-      {canManage && <Button type="submit" disabled={pending || selected === (sourceId ?? '')}>{pending ? 'Saving…' : 'Save permission source'}</Button>}
+      {canManage && <Button variant="primary" htmlType="submit" disabled={pending || selected === (sourceId ?? '')}>{pending ? 'Saving…' : 'Save permission source'}</Button>}
       {message && <p role="status" className="text-sm">{message}</p>}
     </form>
   );

@@ -115,7 +115,7 @@ export function RoleAssignForm({
           />
         )}
 
-        <Button
+        <Button variant="primary" type="solid"
           htmlType="submit"
           size="sm"
           className="shrink-0 gap-1.5"

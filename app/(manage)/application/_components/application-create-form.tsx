@@ -244,7 +244,7 @@ export function ApplicationCreateForm() {
       </div>
 
       <div className="flex justify-end">
-        <Button
+        <Button variant="primary" type="solid"
           htmlType="submit"
           disabled={isSubmitting || availability.status !== 'available' || !trimmedName || !normalizedIdPrefix}
         >

@@ -149,7 +149,7 @@ export function AssetMemberLookupForm({
         <Button
           htmlType="button"
           size="icon"
-          variant="plain"
+          type="ghost" variant="tertiary"
           onClick={handleLookup}
           disabled={isLookupPending || isActionPending || !neupIdInput.trim()}
           className="absolute right-1 top-1/2 h-8 w-8 -translate-y-1/2 text-muted-foreground hover:bg-accent"
@@ -202,7 +202,7 @@ export function AssetMemberLookupForm({
               <p className="text-xs text-muted-foreground truncate">{resolved.accountId}</p>
             </div>
           </div>
-          <Button
+          <Button variant="primary" type="solid"
             htmlType="button"
             size="sm"
             onClick={handleAction}

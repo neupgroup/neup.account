@@ -123,19 +123,19 @@ export default function DeleteAccountPage() {
             </CardContent>
             <CardFooter>
                  {!showPasswordPrompt && !isRequested && (
-                    <Button htmlType="button" onClick={() => setShowPasswordPrompt(true)} variant="solid" convey="danger" disabled={loadingStatus}>
+                    <Button htmlType="button" onClick={() => setShowPasswordPrompt(true)} type="solid" variant="danger" disabled={loadingStatus}>
                          <Trash2 className="mr-2 h-4 w-4" />
                         Request Account Deletion
                     </Button>
                  )}
                  {showPasswordPrompt && !isRequested && (
-                     <Button variant="solid" convey="danger" disabled={isPending || loadingStatus}>
+                     <Button type="solid" variant="danger" disabled={isPending || loadingStatus}>
                         {isPending ? (<Loader2 className="mr-2 h-4 w-4 animate-spin" />) : (<Trash2 className="mr-2 h-4 w-4" />)}
                         Confirm Deletion
                     </Button>
                  )}
                  {isRequested && (
-                     <Button variant="solid" convey="danger" disabled>
+                     <Button type="solid" variant="danger" disabled>
                         <Trash2 className="mr-2 h-4 w-4" />
                         Deletion Requested
                     </Button>

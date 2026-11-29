@@ -423,7 +423,7 @@ export function AppConfigForm({
               />
             </CardContent>
             <CardFooter>
-              <Button htmlType="submit" disabled={isPending}>
+              <Button variant="primary" type="solid" htmlType="submit" disabled={isPending}>
                 {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Save Configuration
               </Button>
@@ -486,7 +486,7 @@ export function AppConfigForm({
               <div className="rounded-lg border p-3">
                 <Button
                   htmlType="button"
-                  variant="outlined"
+                  type="outlined" variant="primary"
                   onClick={() => setShowExampleResponse((v) => !v)}
                 >
                   Get an example response
@@ -499,7 +499,7 @@ export function AppConfigForm({
               </div>
             </CardContent>
             <CardFooter>
-              <Button htmlType="submit" disabled={isPending}>
+              <Button variant="primary" type="solid" htmlType="submit" disabled={isPending}>
                 {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Save Configuration
               </Button>
@@ -556,7 +556,7 @@ export function AppConfigForm({
               />
             </CardContent>
             <CardFooter>
-              <Button htmlType="submit" disabled={isPending}>
+              <Button variant="primary" type="solid" htmlType="submit" disabled={isPending}>
                 {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Save Configuration
               </Button>
@@ -582,7 +582,7 @@ export function AppConfigForm({
                       <code className="text-sm break-all">{entry.value}</code>
                       <Button
                         htmlType="button"
-                        variant="plain"
+                        type="ghost" variant="tertiary"
                         size="sm"
                         disabled={isOriginPending}
                         onClick={() => handleRemoveServerIp(entry.id)}
@@ -617,7 +617,7 @@ export function AppConfigForm({
                 </div>
                 <Button
                   htmlType="button"
-                  variant="outlined"
+                  type="outlined" variant="primary"
                   disabled={isOriginPending || !newServerIp.trim()}
                   onClick={handleAddServerIp}
                 >
@@ -649,7 +649,7 @@ export function AppConfigForm({
               />
             </CardContent>
             <CardFooter>
-              <Button htmlType="submit" disabled={isPending}>
+              <Button variant="primary" type="solid" htmlType="submit" disabled={isPending}>
                 {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Save Configuration
               </Button>
@@ -686,7 +686,7 @@ export function AppConfigForm({
               </div>
             </CardContent>
             <CardFooter>
-              <Button htmlType="button" onClick={handleSaveAccountUpdateWebhook} disabled={isPending}>
+              <Button variant="primary" type="solid" htmlType="button" onClick={handleSaveAccountUpdateWebhook} disabled={isPending}>
                 {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Save Webhook
               </Button>
@@ -723,7 +723,7 @@ export function AppConfigForm({
               </div>
             </CardContent>
             <CardFooter>
-              <Button htmlType="button" onClick={handleSaveRoleUpdateWebhook} disabled={isPending}>
+              <Button variant="primary" type="solid" htmlType="button" onClick={handleSaveRoleUpdateWebhook} disabled={isPending}>
                 {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Save Webhook
               </Button>
@@ -753,7 +753,7 @@ export function AppConfigForm({
                       <code className="text-sm break-all">{entry.value}</code>
                       <Button
                         htmlType="button"
-                        variant="plain"
+                        type="ghost" variant="tertiary"
                         size="sm"
                         disabled={isOriginPending}
                         onClick={() => handleRemoveOrigin(entry.id)}
@@ -789,7 +789,7 @@ export function AppConfigForm({
                 </div>
                 <Button
                   htmlType="button"
-                  variant="outlined"
+                  type="outlined" variant="primary"
                   disabled={isOriginPending || !newOrigin.trim()}
                   onClick={handleAddOrigin}
                 >
@@ -821,7 +821,7 @@ export function AppConfigForm({
               />
             </CardContent>
             <CardFooter>
-              <Button htmlType="submit" disabled={isPending}>
+              <Button variant="primary" type="solid" htmlType="submit" disabled={isPending}>
                 {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Save Configuration
               </Button>

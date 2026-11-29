@@ -129,7 +129,7 @@ export function RolesPanel({ appId, canManage, canResetPush, initialRoles, hasWe
           for this app to the webhook as individual <code className="rounded bg-muted px-1 py-0.5 text-xs">insert</code> operations.
         </p>
         {canManage ? (
-          <Button htmlType="button" onClick={handlePush} disabled={pushPending || !hasWebhook}>
+          <Button variant="primary" type="solid" htmlType="button" onClick={handlePush} disabled={pushPending || !hasWebhook}>
             {pushPending ? 'Pushing...' : 'Push All to App'}
           </Button>
         ) : null}
@@ -144,7 +144,7 @@ export function RolesPanel({ appId, canManage, canResetPush, initialRoles, hasWe
           <p className="text-sm text-muted-foreground">
             Use this if your client’s synced authz data is corrupted and you need to re-sync from scratch.
           </p>
-          <Button htmlType="button" variant="outlined" onClick={handleClearPushStatus} disabled={clearPending}>
+          <Button htmlType="button" type="outlined" variant="primary" onClick={handleClearPushStatus} disabled={clearPending}>
             {clearPending ? 'Clearing...' : 'Clear Push Status'}
           </Button>
         </div>

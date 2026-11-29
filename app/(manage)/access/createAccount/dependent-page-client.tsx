@@ -229,7 +229,7 @@ export default function CreateDependentPageClient({
                                     </div>
                                 </FormItem>
                             )} />
-                            <Button htmlType="submit" disabled={isSubmitting}>
+                            <Button variant="primary" type="solid" htmlType="submit" disabled={isSubmitting}>
                                 {isSubmitting ? "Creating..." : "Create Dependent"}
                             </Button>
                         </CardContent>

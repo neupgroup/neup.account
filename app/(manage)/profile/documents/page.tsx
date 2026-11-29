@@ -116,7 +116,7 @@ function WebcamCapture({ onCapture }: { onCapture: (file: File) => void }) {
                     <AlertDescription>Please allow camera access to use this feature.</AlertDescription>
                 </Alert>
             )}
-            <Button htmlType="button" onClick={handleCapture} disabled={!hasCameraPermission}>
+            <Button variant="primary" type="solid" htmlType="button" onClick={handleCapture} disabled={!hasCameraPermission}>
                 <Camera className="mr-2 h-4 w-4" />
                 Capture Selfie
             </Button>
@@ -217,7 +217,7 @@ export default function KycPage() {
                 <CheckCircle2 className="h-16 w-16 text-green-500 mb-4" />
                 <h1 className="font-bold text-2xl leading-8">KYC Submitted Successfully!</h1>
                 <p className="text-muted-foreground mt-2 text-sm leading-6">Your information is now under review. We will notify you once the process is complete.</p>
-                <Button onClick={() => redirectInApp(router, profileBackHref)} className="mt-6">Back to Profile</Button>
+                <Button variant="primary" type="solid" onClick={() => redirectInApp(router, profileBackHref)} className="mt-6">Back to Profile</Button>
             </div>
         )
     }
@@ -265,7 +265,7 @@ export default function KycPage() {
                     <div className="flex justify-end">
                         <AlertDialog>
                             <AlertDialogTrigger asChild>
-                                <Button htmlType="button" disabled={isPending || !form.formState.isValid}>
+                                <Button variant="primary" type="solid" htmlType="button" disabled={isPending || !form.formState.isValid}>
                                     {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                                     Submit for Verification
                                 </Button>

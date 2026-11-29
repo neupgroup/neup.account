@@ -87,7 +87,7 @@ export default async function DependentAccountsPage({ searchParams }: PageProps)
                     )}
                 </CardContent>
                 <CardContent className="pt-6 border-t">
-                    <Button asChild>
+                    <Button variant="primary" type="solid" asChild>
                         <FlowLink href={buildAccessHref('/access/createAccount?type=dependent', hrefContext)}><Plus className="mr-2 h-4 w-4" />Create New Dependent</FlowLink>
                     </Button>
                 </CardContent>

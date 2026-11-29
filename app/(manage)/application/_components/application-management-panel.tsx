@@ -217,7 +217,7 @@ export function ApplicationManagementPanel({ application }: { application: Manag
                 <p>This is the only time the full key is shown.</p>
                 <div className="flex flex-wrap items-center gap-2">
                   <code className="rounded bg-muted px-2 py-1 text-xs break-all">{revealedSecret}</code>
-                  <Button htmlType="button" variant="outlined" size="sm" onClick={handleCopySecret}>
+                  <Button htmlType="button" type="outlined" variant="primary" size="sm" onClick={handleCopySecret}>
                     Copy
                   </Button>
                 </div>
@@ -225,7 +225,7 @@ export function ApplicationManagementPanel({ application }: { application: Manag
             </Alert>
           ) : null}
 
-          <Button htmlType="button" onClick={handleGenerateSecret} disabled={pendingSection === 'secret'}>
+          <Button variant="primary" type="solid" htmlType="button" onClick={handleGenerateSecret} disabled={pendingSection === 'secret'}>
             {pendingSection === 'secret' ? 'Saving...' : application.hasSecretKey ? 'Generate New Secret Key' : 'Generate Secret Key'}
           </Button>
         </CardContent>
@@ -250,7 +250,7 @@ export function ApplicationManagementPanel({ application }: { application: Manag
             ))}
           </div>
           <div className="flex justify-end">
-            <Button htmlType="button" onClick={handleSaveAccess} disabled={pendingSection === 'access'}>
+            <Button variant="primary" type="solid" htmlType="button" onClick={handleSaveAccess} disabled={pendingSection === 'access'}>
               {pendingSection === 'access' ? 'Saving...' : 'Save Access'}
             </Button>
           </div>
@@ -288,7 +288,7 @@ export function ApplicationManagementPanel({ application }: { application: Manag
                 <div className="flex justify-end">
                   <Button
                     htmlType="button"
-                    variant="plain"
+                    type="ghost" variant="tertiary"
                     onClick={() => setPolicies((current) => current.filter((_, currentIndex) => currentIndex !== index))}
                   >
                     Remove
@@ -299,10 +299,10 @@ export function ApplicationManagementPanel({ application }: { application: Manag
           </div>
 
           <div className="flex flex-wrap gap-2">
-            <Button htmlType="button" variant="outlined" onClick={() => setPolicies((current) => [...current, { name: '', policy: '' }])}>
+            <Button htmlType="button" type="outlined" variant="primary" onClick={() => setPolicies((current) => [...current, { name: '', policy: '' }])}>
               Add Policy
             </Button>
-            <Button htmlType="button" onClick={handleSavePolicies} disabled={pendingSection === 'policies'}>
+            <Button variant="primary" type="solid" htmlType="button" onClick={handleSavePolicies} disabled={pendingSection === 'policies'}>
               {pendingSection === 'policies' ? 'Saving...' : 'Save Policies'}
             </Button>
           </div>
@@ -369,7 +369,7 @@ export function ApplicationManagementPanel({ application }: { application: Manag
           </div>
 
           <div className="flex justify-end">
-            <Button htmlType="button" onClick={handleSaveEndpoints} disabled={pendingSection === 'endpoints'}>
+            <Button variant="primary" type="solid" htmlType="button" onClick={handleSaveEndpoints} disabled={pendingSection === 'endpoints'}>
               {pendingSection === 'endpoints' ? 'Saving...' : 'Save Endpoints'}
             </Button>
           </div>
@@ -398,7 +398,7 @@ export function ApplicationManagementPanel({ application }: { application: Manag
             </p>
           </div>
           <div className="flex justify-end">
-            <Button htmlType="button" onClick={handleSaveAuthzWebhook} disabled={pendingSection === 'authzWebhook'}>
+            <Button variant="primary" type="solid" htmlType="button" onClick={handleSaveAuthzWebhook} disabled={pendingSection === 'authzWebhook'}>
               {pendingSection === 'authzWebhook' ? 'Saving...' : 'Save Webhook'}
             </Button>
           </div>

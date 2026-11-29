@@ -78,7 +78,7 @@ export default async function AuthSignPage({ searchParams }: SignPageProps) {
             </div>
           </CardHeader>
           <CardContent>
-            <Button asChild className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
+            <Button variant="primary" type="solid" asChild className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
               <FlowLink href={startPageUrl}>Sign In or Create Account</FlowLink>
             </Button>
           </CardContent>
@@ -106,10 +106,10 @@ export default async function AuthSignPage({ searchParams }: SignPageProps) {
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-2 gap-3 mt-6">
-              <Button asChild variant="outlined" className="w-full">
+              <Button asChild type="outlined" variant="primary" className="w-full">
                 <a href={cancelUrl}>Cancel</a>
               </Button>
-              <Button asChild className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
+              <Button variant="primary" type="solid" asChild className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
                 <FlowLink href={profileNextUrl}>Continue</FlowLink>
               </Button>
             </div>
@@ -144,10 +144,10 @@ export default async function AuthSignPage({ searchParams }: SignPageProps) {
               ))}
             </ul>
             <div className="grid grid-cols-2 gap-3 mt-2">
-              <Button asChild variant="outlined" className="w-full">
+              <Button asChild type="outlined" variant="primary" className="w-full">
                 <FlowLink href={accessBackUrl}>Back</FlowLink>
               </Button>
-              <Button asChild className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
+              <Button variant="primary" type="solid" asChild className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
                 <FlowLink href={accessNextUrl}>Continue</FlowLink>
               </Button>
             </div>
@@ -194,10 +194,10 @@ export default async function AuthSignPage({ searchParams }: SignPageProps) {
               )}
             </div>
             <div className="grid grid-cols-2 gap-3 mt-2">
-              <Button asChild variant="outlined" className="w-full">
+              <Button asChild type="outlined" variant="primary" className="w-full">
                 <FlowLink href={termsBackUrl}>Back</FlowLink>
               </Button>
-              <Button asChild className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
+              <Button variant="primary" type="solid" asChild className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
                 <a href={continueUrl}>Agree &amp; Continue</a>
               </Button>
             </div>

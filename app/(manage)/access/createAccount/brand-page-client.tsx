@@ -247,7 +247,7 @@ export default function CreateBrandPageClient({
                         )}
                     />
 
-                    <Button htmlType="submit" disabled={isSubmitting || neupIdStatus !== 'available'}>
+                    <Button variant="primary" type="solid" htmlType="submit" disabled={isSubmitting || neupIdStatus !== 'available'}>
                         {isSubmitting ? "Creating..." : "Create Brand"}
                     </Button>
                 </form>

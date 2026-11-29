@@ -191,7 +191,7 @@ export function DashboardNav() {
                             if (item.href === '__switch_back__') {
                                 return (
                                     <Button
-                                        variant="plain"
+                                        type="ghost" variant="tertiary"
                                         key="switch-back"
                                         onClick={handleSwitchBack}
                                         disabled={isSwitching}

@@ -78,7 +78,7 @@ export function HeaderV1({ showUserNavOnAuth = false, logoUrl }: HeaderV1Props) 
                 </div>
                 <Button
                   htmlType="button"
-                  variant="outlined"
+                  type="outlined" variant="primary"
                   size="icon"
                   className={cn(
                     'h-10 w-10 border-transparent bg-background text-slate-900 shadow-none hover:bg-accent/50 lg:hidden',

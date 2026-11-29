@@ -88,13 +88,13 @@ export function CleanupClient({ initialAccounts }: { initialAccounts: ExpiredGue
                             : `${accounts.length} expired guest account${accounts.length !== 1 ? 's' : ''} found`}
                     </span>
                     {accounts.length > 0 && (
-                        <Badge variant="default" convey="danger">{accounts.length}</Badge>
+                        <Badge variant="destructive">{accounts.length}</Badge>
                     )}
                 </div>
 
                 <div className="flex items-center gap-2">
                     <Button
-                        variant="outlined"
+                        type="outlined" variant="primary"
                         size="sm"
                         onClick={refresh}
                         disabled={isPending}
@@ -106,7 +106,7 @@ export function CleanupClient({ initialAccounts }: { initialAccounts: ExpiredGue
                     {accounts.length > 0 && (
                         <AlertDialog>
                             <AlertDialogTrigger asChild>
-                                <Button variant="solid" convey="danger" size="sm" disabled={isPending}>
+                                <Button type="solid" variant="danger" size="sm" disabled={isPending}>
                                     <Trash2 className="h-3.5 w-3.5 mr-1.5" />
                                     Delete All ({accounts.length})
                                 </Button>
@@ -191,7 +191,7 @@ export function CleanupClient({ initialAccounts }: { initialAccounts: ExpiredGue
                                     <AlertDialog>
                                         <AlertDialogTrigger asChild>
                                             <Button
-                                                variant="plain"
+                                                type="ghost" variant="tertiary"
                                                 size="icon"
                                                 className="h-8 w-8 text-muted-foreground hover:text-destructive"
                                                 disabled={isPending}

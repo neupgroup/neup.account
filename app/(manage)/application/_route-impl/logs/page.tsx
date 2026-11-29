@@ -123,14 +123,14 @@ export async function ApplicationLogsPage({
           <div className="flex justify-start">
             {canClearDevLogs ? (
               <form action={clearLogsAction}>
-                <Button htmlType="submit" variant="solid" convey="danger">
+                <Button htmlType="submit" type="solid" variant="danger">
                   Clear All Logs
                 </Button>
               </form>
             ) : null}
           </div>
           <div className="flex items-center justify-end gap-2">
-            <Button variant="outlined" size="sm" asChild disabled={logPage.page <= 1}>
+            <Button type="outlined" variant="primary" size="sm" asChild disabled={logPage.page <= 1}>
               <FlowLink href={applicationHref('/application/logs', applicationId, { ...(mode ? { mode } : {}), page: String(logPage.page - 1), pageSize: String(logPage.pageSize) })}>
                 Previous
               </FlowLink>
@@ -138,7 +138,7 @@ export async function ApplicationLogsPage({
             <span className="text-sm text-muted-foreground">
               Page {logPage.page} of {logPage.totalPages}
             </span>
-            <Button variant="outlined" size="sm" asChild disabled={logPage.page >= logPage.totalPages}>
+            <Button type="outlined" variant="primary" size="sm" asChild disabled={logPage.page >= logPage.totalPages}>
               <FlowLink href={applicationHref('/application/logs', applicationId, { ...(mode ? { mode } : {}), page: String(logPage.page + 1), pageSize: String(logPage.pageSize) })}>
                 Next
               </FlowLink>

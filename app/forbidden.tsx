@@ -12,7 +12,7 @@ export default function Forbidden() {
       <p className="mt-4 text-muted-foreground text-sm leading-6">
         You do not have permission to view this page.
       </p>
-      <Button asChild className="mt-8">
+      <Button variant="primary" type="solid" asChild className="mt-8">
         <FlowLink href="/">Go back home</FlowLink>
       </Button>
     </div>

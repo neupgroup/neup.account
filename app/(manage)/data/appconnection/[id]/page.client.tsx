@@ -36,13 +36,13 @@ function LinkOrDisabledButton({
 }) {
   if (!href || !enabled) {
     return (
-      <Button variant="outlined" size="sm" disabled>
+      <Button type="outlined" variant="primary" size="sm" disabled>
         {disabledLabel}
       </Button>
     );
   }
   return (
-    <Button variant="outlined" size="sm" asChild>
+    <Button type="outlined" variant="primary" size="sm" asChild>
       <Link href={href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2">
         {enabledLabel}
         <ExternalLink className="h-4 w-4" />
@@ -115,7 +115,7 @@ export default async function ApplicationDetailPage({ params }: ApplicationDetai
             )}
           </div>
         </div>
-        <Button variant="outlined" asChild className="shrink-0">
+        <Button type="outlined" variant="primary" asChild className="shrink-0">
           <BackButton backsTo="/data/appconnection" />
         </Button>
       </div>
@@ -336,7 +336,7 @@ export default async function ApplicationDetailPage({ params }: ApplicationDetai
             </CardHeader>
             <CardContent>
               <form action={deleteAction}>
-                <Button htmlType="submit" variant="solid" convey="danger">
+                <Button htmlType="submit" type="solid" variant="danger">
                   Delete Application
                 </Button>
               </form>

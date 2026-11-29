@@ -221,7 +221,7 @@ export async function ApplicationDetailPage({ applicationId, mode }: Props) {
           </CardHeader>
           <CardContent>
             <form action={deleteAction}>
-              <Button htmlType="submit" variant="solid" convey="danger">
+              <Button htmlType="submit" type="solid" variant="danger">
                 Delete Application
               </Button>
             </form>

@@ -26,7 +26,7 @@ export async function SecurityCard() {
                         </div>
                     ))}
                  </div>
-                 <Button variant="outlined" className="w-full" asChild>
+                 <Button type="outlined" variant="primary" className="w-full" asChild>
                     <FlowLink href="/security/devices">Manage All Devices <ChevronRight className="ml-2 h-4 w-4" /></FlowLink>
                 </Button>
             </CardContent>

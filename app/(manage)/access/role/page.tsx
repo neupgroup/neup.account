@@ -616,7 +616,7 @@ async function MemberPortfolioRolesView({
 
       {detail.status === 'active' && (
         <div className="flex justify-start">
-          <Button asChild>
+          <Button variant="primary" type="solid" asChild>
             <FlowLink href={`/access/assign?portfolio=${parentPortfolioId}&member=${memberAccountId}`}>
               Assign Asset Roles
             </FlowLink>

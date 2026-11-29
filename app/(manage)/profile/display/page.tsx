@@ -437,7 +437,7 @@ export default function DisplayInfoPage() {
                             </CardContent>
                             {photoFormState.isDirty ? (
                                 <CardFooter className="border-t pt-4 mt-4 flex justify-start">
-                                    <Button htmlType="submit" disabled={isPhotoPending}>
+                                    <Button variant="primary" type="solid" htmlType="submit" disabled={isPhotoPending}>
                                         {isPhotoPending ? <Loader2 className="animate-spin" /> : "Save"}
                                     </Button>
                                 </CardFooter>
@@ -474,7 +474,7 @@ export default function DisplayInfoPage() {
                                                         <Button
                                                             key={`${option.label}:${option.value}`}
                                                             htmlType="button"
-            variant={field.value === option.value ? "solid" : "tinted"}
+                                                            variant="primary" type={field.value === option.value ? "solid" : "tinted"}
                                                             onClick={() => {
                                                                 field.onChange(option.value);
                                                                 handleStandardDisplayNameSelect(option.value);
@@ -488,7 +488,7 @@ export default function DisplayInfoPage() {
                                                     ))}
                                                     <Button
                                                         htmlType="button"
-            variant={field.value === 'custom' ? "solid" : "tinted"}
+                                                        variant="primary" type={field.value === 'custom' ? "solid" : "tinted"}
                                                         onClick={() => field.onChange('custom')}
                                                         className="relative"
                                                         disabled={isNamePending}
@@ -519,7 +519,7 @@ export default function DisplayInfoPage() {
                                 )}
                             </CardContent>
                             <CardFooter className="border-t pt-4 mt-4 flex justify-start">
-                                 <Button htmlType="submit" disabled={isNamePending || !nameForm.formState.isDirty || selectedDisplayName !== 'custom'}>
+                                 <Button variant="primary" type="solid" htmlType="submit" disabled={isNamePending || !nameForm.formState.isDirty || selectedDisplayName !== 'custom'}>
                                     {isNamePending ? <Loader2 className="animate-spin" /> : "Save"}
                                 </Button>
                             </CardFooter>

@@ -153,7 +153,7 @@ export default function NeupidPage() {
                         </CardContent>
                     </Card>
                     <div className="flex justify-end">
-                        <Button htmlType="submit" disabled={form.formState.isSubmitting || !canRequestNeupId}>
+                        <Button variant="primary" type="solid" htmlType="submit" disabled={form.formState.isSubmitting || !canRequestNeupId}>
                             {form.formState.isSubmitting ? "Sending Request..." : "Request NeupID"}
                         </Button>
                     </div>

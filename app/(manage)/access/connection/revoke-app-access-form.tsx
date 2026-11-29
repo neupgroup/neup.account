@@ -25,7 +25,7 @@ export function RevokeAppAccessButton({
   return (
     <Button
       htmlType="button"
-      variant="plain"
+      type="ghost" variant="tertiary"
       size="icon"
       className="h-7 w-7 shrink-0 text-muted-foreground hover:text-destructive"
       aria-label={`Revoke access for ${displayName}`}

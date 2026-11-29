@@ -78,7 +78,7 @@ export default async function BrandSubbrandPage({ searchParams }: PageProps) {
                             A list of all sub-brands or locations under this brand account.
                         </CardDescription>
                     </div>
-                    <Button asChild>
+                    <Button variant="primary" type="solid" asChild>
                         <FlowLink href={buildAccessHref('/access/createAccount?type=subbrand', hrefContext)}><Plus className="mr-2 h-4 w-4" />Create New Subbrand</FlowLink>
                     </Button>
                 </CardHeader>
@@ -100,7 +100,7 @@ export default async function BrandSubbrandPage({ searchParams }: PageProps) {
                                         <TableCell className="font-mono text-xs">{subbrand.neupId}</TableCell>
                                         <TableCell>{subbrand.location || 'N/A'}</TableCell>
                                         <TableCell className="text-right">
-                                            <Button variant="outlined" size="sm">Manage</Button>
+                                            <Button type="outlined" variant="primary" size="sm">Manage</Button>
                                         </TableCell>
                                     </TableRow>
                                 ))
@@ -113,7 +113,7 @@ export default async function BrandSubbrandPage({ searchParams }: PageProps) {
                                             <p className="text-muted-foreground text-sm leading-6">
                                                 Get started by creating your first subbrand account.
                                             </p>
-                                             <Button asChild>
+                                             <Button variant="primary" type="solid" asChild>
                                                 <FlowLink href={buildAccessHref('/access/createAccount?type=subbrand', hrefContext)}><Plus className="mr-2 h-4 w-4" />Create Subbrand</FlowLink>
                                             </Button>
                                         </div>

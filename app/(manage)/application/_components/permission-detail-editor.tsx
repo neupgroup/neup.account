@@ -124,7 +124,7 @@ export function PermissionDetailEditor({
             <div className="flex justify-end gap-2">
               <Button
                 htmlType="button"
-                variant="outlined"
+                type="outlined" variant="primary"
                 onClick={() => setShowDeleteSection(false)}
                 disabled={deletePending}
               >
@@ -132,7 +132,7 @@ export function PermissionDetailEditor({
               </Button>
               <Button
                 htmlType="button"
-                variant="solid" convey="danger"
+                type="solid" variant="danger"
                 onClick={handleDelete}
                 disabled={deletePending}
               >
@@ -146,13 +146,13 @@ export function PermissionDetailEditor({
           <BackButton backsTo={applicationHref('/application/permissions', appId, { mode })} className="mr-auto" />
           <Button
             htmlType="button"
-            variant="outlined"
+            type="outlined" variant="primary"
             onClick={() => setShowDeleteSection(true)}
             disabled={!canManage || deletePending}
           >
             Delete
           </Button>
-          <Button htmlType="button" onClick={handleSave} disabled={savePending || !canManage}>
+          <Button variant="primary" type="solid" htmlType="button" onClick={handleSave} disabled={savePending || !canManage}>
             {savePending ? 'Saving...' : 'Save Permission'}
           </Button>
         </div>

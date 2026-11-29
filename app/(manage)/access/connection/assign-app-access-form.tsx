@@ -172,7 +172,7 @@ export function AssignAppAccessForm({
               className={`h-8 text-sm flex-1 ${lookupError ? 'border-destructive focus-visible:ring-destructive' : ''}`}
               disabled={isPending}
             />
-            <Button
+            <Button variant="primary" type="solid"
               htmlType="button"
               size="sm"
               onClick={handleLookup}
@@ -224,7 +224,7 @@ export function AssignAppAccessForm({
               </div>
               {resolved.teamMembershipStatus === 'none' && (
                 <div className="flex justify-start">
-                  <Button
+                  <Button variant="primary" type="solid"
                     htmlType="button"
                     size="sm"
                     onClick={handleAddToTeam}
@@ -280,7 +280,7 @@ export function AssignAppAccessForm({
 
           {resolved.teamMembershipStatus === 'active' && (
             <div className="flex justify-end">
-              <Button
+              <Button variant="primary" type="solid"
                 htmlType="button"
                 size="sm"
                 onClick={handleAssign}

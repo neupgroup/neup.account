@@ -12,7 +12,7 @@
     "predev": "npm run setup -- --mode predev",
 
     "dev": "npx next dev --turbopack --experimental-https --hostname dev.neupgroup.com --port 2226",
-    "build": "npm run build build",
+    "build": "next build",
     "start": "next start --port 2226",
 
     "seed": "tsx prisma/seed.ts",

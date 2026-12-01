@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 
 const APPLICATION_ID_PREFIX_PATTERN = /^[0-9a-z]+@base/;
 const APPLICATION_ID_SEGMENT_PATTERN = /^[0-9a-z]+@base/;
+const APPLICATION_ID_PATTERN = /^(?=.{1,200}$)[a-z0-9]+(?:[._-][a-z0-9]+)*$/;
 
 /**
  * ::neup.documentation::application-identifiers-module
@@ -28,7 +29,17 @@ export function normalizeApplicationIdPrefix(value: string): string {
 }
 
 export function isValidApplicationIdPrefix(value: string): boolean {
-  return APPLICATION_ID_PREFIX_PATTERN.test(value);
+  return isValidApplicationId(value);
+}
+
+/** Normalizes user input for a full application ID, preserving supported separators. */
+export function normalizeApplicationIdInput(value: string): string {
+  return value.toLowerCase().replace(/[^a-z0-9._-]/g, '');
+}
+
+/** Validates the full application ID format. */
+export function isValidApplicationId(value: string): boolean {
+  return APPLICATION_ID_PATTERN.test(value) && (value.match(/\./g)?.length ?? 0) <= 1;
 }
 
 export function generateApplicationIdSuffix(): string {

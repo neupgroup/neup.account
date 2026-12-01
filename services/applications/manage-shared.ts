@@ -74,15 +74,7 @@ import {
   applicationPartyValues,
   type ApplicationParty,
 } from '@/services/applications/types';
-import {
-  buildApplicationId,
-  camelCaseApplicationIdSegment,
-  generateApplicationIdSuffix,
-  isValidApplicationIdPrefix,
-  isValidApplicationIdSegment,
-  normalizeApplicationIdSegment,
-  normalizeApplicationIdPrefix,
-} from '@/services/applications/identifiers';
+import { isValidApplicationId } from '@/services/applications/identifiers';
 import {
   extractApplicationAuthzConfig,
   normalizeApplicationAuthzDefinitions,
@@ -128,8 +120,7 @@ export const applicationAuthzDefinitionTupleSchema = z.tuple([
 
 export const createApplicationSchema = z.object({
   name: z.string().trim().min(1, 'Application name is required.').max(120, 'Application name is too long.'),
-  idPrefix: z.string().trim().min(1, 'Application identifier is required.').max(80, 'Application identifier is too long.'),
-  idSuffix: z.string().trim().min(1, 'Application suffix is required.').max(120, 'Application suffix is too long.'),
+  appId: z.string().trim().min(1, 'Application identifier is required.').max(200, 'Application identifier is too long.'),
 });
 
 export const saveSecretSchema = z.object({
@@ -266,49 +257,19 @@ export async function resolveApplicationCreateOwnerAccountId(
 
 export async function reserveAvailableApplicationId(
   tx: Prisma.TransactionClient,
-  idPrefix: string,
-  requestedSuffix: string,
-): Promise<{ appId: string; resolvedSuffix: string; appendedRandom: boolean }> {
-  const normalizedPrefix = normalizeApplicationIdPrefix(idPrefix.trim());
-  const normalizedBaseSuffix = normalizeApplicationIdSegment(requestedSuffix.trim());
-  if (!normalizedPrefix || !normalizedBaseSuffix) {
-    throw new Error('Application identifier parts are required.');
-  }
-
-  const attemptedSuffixes = new Set<string>();
-
-  for (let attempt = 0; attempt < 20; attempt += 1) {
-    const nextSuffix =
-      attempt === 0 ? normalizedBaseSuffix : `${normalizedBaseSuffix}${generateApplicationIdSuffix()}`;
-    if (attemptedSuffixes.has(nextSuffix)) continue;
-    attemptedSuffixes.add(nextSuffix);
-
-    const nextId = buildApplicationId(normalizedPrefix, nextSuffix);
-    const existing = await tx.application.findUnique({
-      where: { id: nextId },
-      select: { id: true },
-    });
-    if (existing) continue;
-
-    return {
-      appId: nextId,
-      resolvedSuffix: nextSuffix,
-      appendedRandom: attempt > 0,
-    };
-  }
-
-  throw new Error('Could not reserve a unique application identifier.');
+  appId: string,
+): Promise<{ appId: string }> {
+  const normalizedAppId = appId.trim().toLowerCase();
+  const existing = await tx.application.findUnique({ where: { id: normalizedAppId }, select: { id: true } });
+  if (existing) throw new Error('Application identifier is already in use.');
+  return { appId: normalizedAppId };
 }
 
 export async function resolveAvailableApplicationId(input: {
-  idPrefix: string;
-  name?: string;
-  customSuffix?: string;
+  appId: string;
 }): Promise<{
   success: boolean;
   appId?: string;
-  resolvedSuffix?: string;
-  usedCustomSuffix?: boolean;
   error?: string;
 }> {
   const canCreateApplication = await canCurrentAccountCreateApplication();
@@ -316,31 +277,22 @@ export async function resolveAvailableApplicationId(input: {
     return { success: false, error: 'Permission denied.' };
   }
 
-  const normalizedIdPrefix = normalizeApplicationIdPrefix(input.idPrefix.trim());
-  if (!normalizedIdPrefix || !isValidApplicationIdPrefix(normalizedIdPrefix)) {
-    return { success: false, error: 'Application identifier may only contain letters and numbers.' };
-  }
-
-  const baseSuffix = input.customSuffix?.trim()
-    ? normalizeApplicationIdSegment(input.customSuffix)
-    : camelCaseApplicationIdSegment(input.name ?? '');
-  if (!baseSuffix || !isValidApplicationIdSegment(baseSuffix)) {
-    return { success: false, error: 'Application ID suffix may only contain letters and numbers.' };
+  const normalizedAppId = input.appId.trim().toLowerCase();
+  if (!isValidApplicationId(normalizedAppId)) {
+    return { success: false, error: 'Use lowercase letters and numbers with at most one dot. Single hyphens and underscores are also allowed.' };
   }
 
   try {
     const resolved = await prisma.$transaction((tx) =>
-      reserveAvailableApplicationId(tx, normalizedIdPrefix, baseSuffix),
+      reserveAvailableApplicationId(tx, normalizedAppId),
     );
 
     return {
       success: true,
       appId: resolved.appId,
-      resolvedSuffix: resolved.resolvedSuffix,
-      usedCustomSuffix: Boolean(input.customSuffix?.trim()),
     };
   } catch (error) {
-    await logError('database', error, `resolveAvailableApplicationId:${normalizedIdPrefix}:${baseSuffix}`);
+    await logError('database', error, `resolveAvailableApplicationId:${normalizedAppId}`);
     return { success: false, error: 'Could not resolve an application identifier.' };
   }
 }

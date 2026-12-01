@@ -70,15 +70,7 @@ import {
   applicationPartyValues,
   type ApplicationParty,
 } from '@/services/applications/types';
-import {
-  buildApplicationId,
-  camelCaseApplicationIdSegment,
-  generateApplicationIdSuffix,
-  isValidApplicationIdPrefix,
-  isValidApplicationIdSegment,
-  normalizeApplicationIdSegment,
-  normalizeApplicationIdPrefix,
-} from '@/services/applications/identifiers';
+import { isValidApplicationId } from '@/services/applications/identifiers';
 import {
   extractApplicationAuthzConfig,
   normalizeApplicationAuthzDefinitions,
@@ -244,15 +236,15 @@ export async function deleteManagedApplication(appId: string): Promise<{ success
 /**
  * Function createManagedApplication.
  */
-export async function createManagedApplication(input: { name: string; idPrefix: string; idSuffix: string; ownerAccountId?: string | null }) {
+export async function createManagedApplication(input: { name: string; appId: string; ownerAccountId?: string | null }) {
   const parsed = createApplicationSchema.safeParse(input);
   if (!parsed.success) {
     return { success: false, error: 'Invalid application details.' };
   }
 
-  const normalizedIdPrefix = normalizeApplicationIdPrefix(parsed.data.idPrefix);
-  if (!normalizedIdPrefix || !isValidApplicationIdPrefix(normalizedIdPrefix)) {
-    return { success: false, error: 'Application identifier may only contain letters and numbers.' };
+  const normalizedAppId = parsed.data.appId.toLowerCase();
+  if (!isValidApplicationId(normalizedAppId)) {
+    return { success: false, error: 'Invalid application identifier.' };
   }
 
   const createOwner = await resolveApplicationCreateOwnerAccountId(input.ownerAccountId);
@@ -331,7 +323,7 @@ export async function createManagedApplication(input: { name: string; idPrefix: 
           permissions: permissions.map((permission) => permission.name),
         },
       });
-      const reservedId = await reserveAvailableApplicationId(tx, normalizedIdPrefix, parsed.data.idSuffix);
+      const reservedId = await reserveAvailableApplicationId(tx, normalizedAppId);
       const applicationId = reservedId.appId;
 
       const createdApp = await tx.application.create({

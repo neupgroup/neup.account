@@ -4,6 +4,8 @@ import {
   buildAuthzEntityId,
   camelCaseApplicationIdSegment,
   humanizeIdentifier,
+  isValidApplicationId,
+  normalizeApplicationIdInput,
   normalizeApplicationIdPrefix,
   normalizeApplicationIdSegment,
   slugifyAuthzTitle,
@@ -13,6 +15,15 @@ import { extractRolePermissionNames } from '@/services/access-model';
 describe('application identifiers', () => {
   it('normalizes application prefixes to alphanumeric characters only', () => {
     expect(normalizeApplicationIdPrefix('Acme Portal_01')).toBe('acmeportal01');
+  });
+
+  it('accepts application IDs with the supported separators', () => {
+    expect(isValidApplicationId('acme.portal_v2-test')).toBe(true);
+    expect(isValidApplicationId('acme.portal.extra')).toBe(false);
+    expect(isValidApplicationId('acme--portal')).toBe(false);
+    expect(isValidApplicationId('acme__portal')).toBe(false);
+    expect(isValidApplicationId('AcmePortal')).toBe(false);
+    expect(normalizeApplicationIdInput('Acme Portal_v2')).toBe('acmeportal_v2');
   });
 
   it('builds application ids with a fixed suffix shape', () => {

@@ -6,7 +6,7 @@ import { TitleSet } from '@neup/components/elements/titleset';
 import { UserCircle, FileText, HeartHandshake, AtSign, Contact, ShieldCheck } from "@/components/icons";
 import { checkGrantedPermissions, checkPermissions, getUserProfile } from "@/services/user";
 import { logSystemError } from "@neup/logica/logger/files";
-import { PROFILE_NAV_PERMISSIONS, PROFILE_SECTION_PERMISSIONS, hasAnyPermission } from "@/inapp/permissions/profile-permissions";
+import { PROFILE_SECTION_PERMISSIONS, PROFILE_READ_PERMISSION, hasAnyPermission } from "@/inapp/permissions/profile-permissions";
 import { getAccountSelectorContext } from "@/services/account/accountSelector";
 import { resolveAccessProfileContext } from "@/services/account/access-profile-context";
 import { permission } from '@neup/logica/permission';
@@ -25,7 +25,7 @@ import { permission } from '@neup/logica/permission';
  *
  * ::private
  *
- * Selected-profile mode uses the same selected/working profile resolver as access pages, then filters section links from the resolved permission snapshot.
+ * Personal profiles expose every profile section directly. Viewing a different selected profile still uses the shared permission resolver.
  *
  * ::private end
  *
@@ -33,24 +33,7 @@ import { permission } from '@neup/logica/permission';
  */
 
 const pagePermissions = [
-    permission('profile.display.view.self', 'for_individual', 'page'),
-    permission('profile.display.update.self', 'for_individual', 'page'),
-    permission('profile.display.view.managed', 'for_individual', 'page'),
-    permission('profile.display.update.managed', 'for_individual', 'page'),
-    permission('profile.display.view.root', 'for_individual', 'page'),
-    permission('profile.display.update.root', 'for_individual', 'page'),
-    permission('profile.legal.view.self', 'for_individual', 'page'),
-    permission('profile.legal.update.self', 'for_individual', 'page'),
-    permission('profile.demographics.view.self', 'for_individual', 'page'),
-    permission('profile.demographics.update.self', 'for_individual', 'page'),
-    permission('profile.neupid.view.self', 'for_individual', 'page'),
-    permission('profile.neupid.update.self', 'for_individual', 'page'),
-    permission('profile.neupid.request.self', 'for_individual', 'page'),
-    permission('profile.neupid.remove.self', 'for_individual', 'page'),
-    permission('profile.contact.view.self', 'for_individual', 'page'),
-    permission('profile.contact.update.self', 'for_individual', 'page'),
-    permission('profile.kyc.view.self', 'for_individual', 'page'),
-    permission('profile.kyc.update.self', 'for_individual', 'page'),
+    permission(PROFILE_READ_PERMISSION, 'for_individual', 'page'),
 ];
 
 function isDebuggingEnabled() {
@@ -68,11 +51,26 @@ type PageProps = {
 export default async function ProfilePage({ searchParams }: PageProps) {
     const { selectedProfile, mode, workingProfile } = await searchParams;
     const selectorContext = await getAccountSelectorContext();
+    const isSelectedPersonalProfile = Boolean(
+        selectedProfile &&
+        selectedProfile === selectorContext.personalAccountId &&
+        (!workingProfile || workingProfile === selectorContext.personalAccountId),
+    );
     const selectedProfileContext = selectedProfile
-        ? await resolveAccessProfileContext({
+        ? isSelectedPersonalProfile
+            ? {
+                signedInProfile: selectorContext.personalAccountId!,
+                workingProfile: selectorContext.personalAccountId!,
+                selectedProfile: selectorContext.personalAccountId!,
+                permissions: [],
+                isSelf: true,
+                isWorkingAsSignedIn: true,
+                accessMode: 'self' as const,
+            }
+            : await resolveAccessProfileContext({
             selectedProfile,
             workingProfile,
-            requiredPermissions: PROFILE_NAV_PERMISSIONS,
+            requiredPermissions: [PROFILE_READ_PERMISSION],
         })
         : null;
 
@@ -99,13 +97,13 @@ export default async function ProfilePage({ searchParams }: PageProps) {
         notFound();
     }
 
-    const canViewProfile = selectedProfileContext
-        ? hasAnyPermission(selectedProfileContext.permissions, PROFILE_NAV_PERMISSIONS)
+    const canViewProfile = accountId === personalAccountId || (selectedProfileContext
+        ? hasAnyPermission(selectedProfileContext.permissions, [PROFILE_READ_PERMISSION])
         : isManaging
-        ? await Promise.all(PROFILE_NAV_PERMISSIONS.map((permission) => checkGrantedPermissions([permission], personalAccountId, accountId)))
+        ? await checkGrantedPermissions([PROFILE_READ_PERMISSION], personalAccountId, accountId)
             .then((results) => results.some(Boolean))
-        : await Promise.all(PROFILE_NAV_PERMISSIONS.map((permission) => checkPermissions([permission])))
-            .then((results) => results.some(Boolean));
+        : await checkPermissions([PROFILE_READ_PERMISSION])
+            .then((results) => results.some(Boolean)));
 
     if (!canViewProfile) {
         if (isDebuggingEnabled()) {
@@ -178,15 +176,11 @@ export default async function ProfilePage({ searchParams }: PageProps) {
     const visibleProfileFeatures = (
         await Promise.all(
             availableProfileFeatures.map(async (feature) => {
-                const canAccess = selectedProfileContext
+                const canAccess = accountId === personalAccountId || (selectedProfileContext
                     ? hasAnyPermission(selectedProfileContext.permissions, feature.permissions)
                     : isManaging
-                    ? await Promise.all(
-                        feature.permissions.map((permission) => checkGrantedPermissions([permission], personalAccountId, accountId))
-                    ).then((results) => results.some(Boolean))
-                    : await Promise.all(
-                        feature.permissions.map((permission) => checkPermissions([permission]))
-                    ).then((results) => results.some(Boolean));
+                    ? await checkGrantedPermissions([PROFILE_READ_PERMISSION], personalAccountId, accountId)
+                    : await checkPermissions([PROFILE_READ_PERMISSION]));
 
                 return canAccess ? feature : null;
             })

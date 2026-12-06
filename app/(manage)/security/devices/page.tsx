@@ -13,7 +13,7 @@ import { SECURITY_PERMISSION_GROUPS } from '@/inapp/permissions/security-permiss
 export const dynamic = 'force-dynamic';
 
 const pagePermissions = [
-    permission('security.login_devices.view.self', 'for_individual', 'page'),
+    permission('neup_account.security.login_devices.view', 'for_individual', 'page'),
 ];
 
 export default async function DevicesPage() {

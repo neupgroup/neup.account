@@ -11,13 +11,11 @@ import { hasAnyPermission } from '@/inapp/permissions/profile-permissions';
 import {
     SECURITY_PERMISSION_GROUPS,
 } from '@/inapp/permissions/security-permissions';
-import { LINKED_ACCOUNT_NAV_PERMISSIONS } from '@/inapp/permissions/linked-account-permissions';
 
 const componentPermissions = [
-    permission('security.pass.modify.self', 'for_individual', 'component'),
-    permission('security.login_devices.view.self', 'for_individual', 'component'),
+    permission('neup_account.security.password.modify', 'for_individual', 'component'),
+    permission('neup_account.security.login_devices.view', 'for_individual', 'component'),
     permission('access.linked_account.view.self', 'for_individual', 'component'),
-    permission('access.account.brand.create.self', 'for_individual', 'component'),
     permission('access.accounts.switch.self', 'for_individual', 'component'),
     permission('linked_accounts.brand.manage', 'for_brand', 'component'),
     permission('linked_accounts.brand.manager', 'for_brand', 'component'),
@@ -64,7 +62,7 @@ const SETTINGS_ITEMS: SettingsItem[] = [
         icon: Link,
         title: 'Linked Accounts',
         description: 'Manage accounts linked to your profile.',
-        permissions: LINKED_ACCOUNT_NAV_PERMISSIONS,
+        permissions: [],
         accountTypes: ['individual'],
     },
     {
@@ -79,7 +77,7 @@ const SETTINGS_ITEMS: SettingsItem[] = [
 ];
 
 export function SettingsCard() {
-    const { permissions, profile, loading } = useSession();
+    const { permissions, profile, loading, isManaging } = useSession();
 
     const visibleItems = useMemo(() => {
         if (loading || !profile || profile.accountType !== 'individual' || !permissions) {
@@ -88,9 +86,11 @@ export function SettingsCard() {
 
         return SETTINGS_ITEMS.filter((item) =>
             item.accountTypes.includes(profile.accountType ?? '') &&
-            hasAnyPermission(permissions, item.permissions)
+            (item.id.startsWith('security-')
+                ? !isManaging
+                : hasAnyPermission(permissions, item.permissions))
         );
-    }, [loading, permissions, profile]);
+    }, [isManaging, loading, permissions, profile]);
 
     if (visibleItems.length === 0) {
         return null;

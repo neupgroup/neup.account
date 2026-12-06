@@ -4,7 +4,7 @@ import { SECURITY_PERMISSION_GROUPS } from '@/inapp/permissions/security-permiss
 import SecurityActivityPageClient from './page.client';
 
 const pagePermissions = [
-    permission('security.recent_activities.view.self', 'for_individual', 'page'),
+    permission('neup_account.security.recent_activities.view', 'for_individual', 'page'),
 ];
 
 export default async function SecurityActivityPage() {

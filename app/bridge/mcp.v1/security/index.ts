@@ -3,10 +3,9 @@ import { getUserSessions, logoutAllOtherSessions } from '@/services/security/ses
 import { getTotpStatus } from '@/services/security/totp';
 import { getRecoveryEmail } from '@/services/security/email';
 import { getRecoveryPhone } from '@/services/security/phone';
-import { checkPermissions } from '@/services/user';
 import { createMcpToolResult, type McpToolModule } from '../basics/types';
 
-/** Changes the active account password through the existing credential and permission checks. */
+/** Changes the signed-in personal account password after verifying the current credential. */
 async function executeChangePassword(args: Record<string, unknown>) {
   if (typeof args.currentPassword !== 'string' || typeof args.newPassword !== 'string') {
     return createMcpToolResult({ success: false, error: 'currentPassword and newPassword are required.' }, true);
@@ -15,7 +14,7 @@ async function executeChangePassword(args: Record<string, unknown>) {
   return createMcpToolResult(result, !result.success);
 }
 
-/** Lists login sessions for the active account using the security service's permission check. */
+/** Lists login sessions for the signed-in personal account. */
 async function executeListSecuritySessions() {
   return createMcpToolResult({ success: true, sessions: await getUserSessions() });
 }
@@ -26,29 +25,19 @@ async function executeLogoutOtherSessions() {
   return createMcpToolResult(result, !result.success);
 }
 
-/** Returns available security settings, omitting sections without view permission. */
+/** Returns security settings for the authenticated personal account. */
 async function executeGetSecurityStatus() {
-  const [canViewTotp, canViewRecoveryEmail, canViewRecoveryPhone, canViewSessions] = await Promise.all([
-    checkPermissions(['security.totp.add', 'security.totp.remove']),
-    checkPermissions(['security.recovery_email.view']),
-    checkPermissions(['security.recovery_phone.view']),
-    checkPermissions(['security.login_devices.view']),
-  ]);
-  if (!canViewTotp && !canViewRecoveryEmail && !canViewRecoveryPhone && !canViewSessions) {
-    return createMcpToolResult({ success: false, error: 'Permission denied.' }, true);
-  }
-
   const [totp, recoveryEmail, recoveryPhone, sessions] = await Promise.all([
-    canViewTotp ? getTotpStatus() : Promise.resolve(undefined),
-    canViewRecoveryEmail ? getRecoveryEmail() : Promise.resolve(undefined),
-    canViewRecoveryPhone ? getRecoveryPhone() : Promise.resolve(undefined),
-    canViewSessions ? getUserSessions() : Promise.resolve(undefined),
+    getTotpStatus(),
+    getRecoveryEmail(),
+    getRecoveryPhone(),
+    getUserSessions(),
   ]);
   return createMcpToolResult({
     success: true,
     ...(totp ? { twoFactorEnabled: totp.isEnabled } : {}),
-    ...(canViewRecoveryEmail ? { recoveryEmail } : {}),
-    ...(canViewRecoveryPhone ? { recoveryPhone } : {}),
+    recoveryEmail,
+    recoveryPhone,
     ...(sessions ? { activeSessionCount: sessions.length } : {}),
   });
 }
@@ -57,7 +46,7 @@ export const securityTools: McpToolModule[] = [
   {
     definition: {
       name: 'change_password',
-      description: 'Change the active account password. Requires the current password and existing password-change permission.',
+      description: 'Change the signed-in personal account password. Requires the current password.',
       annotations: { destructiveHint: true },
       inputSchema: {
         type: 'object',
@@ -74,7 +63,7 @@ export const securityTools: McpToolModule[] = [
   {
     definition: {
       name: 'list_security_sessions',
-      description: 'List active login sessions for the signed-in account.',
+      description: 'List active login sessions for the signed-in personal account.',
       annotations: { readOnlyHint: true },
       inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     },
@@ -83,7 +72,7 @@ export const securityTools: McpToolModule[] = [
   {
     definition: {
       name: 'get_security_status',
-      description: 'Get permitted security status details, including two-factor, recovery methods, and active session count.',
+      description: 'Get security status details for the signed-in personal account, including two-factor, recovery methods, and active session count.',
       annotations: { readOnlyHint: true },
       inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     },

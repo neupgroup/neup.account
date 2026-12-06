@@ -8,26 +8,26 @@ import {
 } from '@/inapp/permissions/access-view-permissions';
 
 export const SECURITY_PERMISSION_GROUPS = {
-  password: ['security.pass.modify.self'],
-  totp: ['security.totp.add.self', 'security.totp.remove.self'],
-  backup: ['security.backup_codes.view.self', 'security.backup_codes.create.self'],
+  password: ['neup_account.security.password.modify'],
+  totp: ['neup_account.security.totp.add', 'neup_account.security.totp.remove'],
+  backup: ['neup_account.security.backup_codes.view', 'neup_account.security.backup_codes.create'],
   recoveryAccounts: [
-    'security.recovery_accounts.view.self',
-    'security.recovery_accounts.add.self',
-    'security.recovery_accounts.remove.self',
+    'neup_account.security.recovery_accounts.view',
+    'neup_account.security.recovery_accounts.add',
+    'neup_account.security.recovery_accounts.remove',
   ],
   recoveryPhone: [
-    'security.recovery_phone.view.self',
-    'security.recovery_phone.add.self',
-    'security.recovery_phone.remove.self',
+    'neup_account.security.recovery_phone.view',
+    'neup_account.security.recovery_phone.add',
+    'neup_account.security.recovery_phone.remove',
   ],
   recoveryEmail: [
-    'security.recovery_email.view.self',
-    'security.recovery_email.add.self',
-    'security.recovery_email.remove.self',
+    'neup_account.security.recovery_email.view',
+    'neup_account.security.recovery_email.add',
+    'neup_account.security.recovery_email.remove',
   ],
-  devices: ['security.login_devices.view.self'],
-  recentActivities: ['security.recent_activities.view.self'],
+  devices: ['neup_account.security.login_devices.view'],
+  recentActivities: ['neup_account.security.recent_activities.view'],
   thirdParty: [
     ...ACCESS_CONNECTION_VIEW_PERMISSIONS,
     ...ACCESS_CONNECTION_ADD_PERMISSIONS,
@@ -39,8 +39,27 @@ export const SECURITY_PERMISSION_GROUPS = {
 } as const;
 
 export const SECURITY_HUB_PERMISSIONS = Array.from(
-  new Set(Object.values(SECURITY_PERMISSION_GROUPS).flat()),
+  new Set(Object.values(SECURITY_PERMISSION_GROUPS).flat().filter((permission) => permission.startsWith('neup_account.security.'))),
 );
+
+export const SECURITY_ACTION_PERMISSIONS = {
+  password: 'neup_account.security.password.modify',
+  totpAdd: 'neup_account.security.totp.add',
+  totpRemove: 'neup_account.security.totp.remove',
+  backupView: 'neup_account.security.backup_codes.view',
+  backupCreate: 'neup_account.security.backup_codes.create',
+  recoveryAccountsView: 'neup_account.security.recovery_accounts.view',
+  recoveryAccountsAdd: 'neup_account.security.recovery_accounts.add',
+  recoveryAccountsRemove: 'neup_account.security.recovery_accounts.remove',
+  recoveryPhoneView: 'neup_account.security.recovery_phone.view',
+  recoveryPhoneAdd: 'neup_account.security.recovery_phone.add',
+  recoveryPhoneRemove: 'neup_account.security.recovery_phone.remove',
+  recoveryEmailView: 'neup_account.security.recovery_email.view',
+  recoveryEmailAdd: 'neup_account.security.recovery_email.add',
+  recoveryEmailRemove: 'neup_account.security.recovery_email.remove',
+  devicesView: 'neup_account.security.login_devices.view',
+  recentActivitiesView: 'neup_account.security.recent_activities.view',
+} as const;
 
 export type SecurityHubItem = {
   href: string;

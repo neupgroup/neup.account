@@ -23,7 +23,6 @@ import { resolveAccessProfileContext } from '@/services/account/access-profile-c
 
 const pagePermissions = [
     permission('access.linked_account.view.self', 'for_individual', 'page'),
-    permission('access.account.brand.create.self', 'for_individual', 'page'),
     permission('access.accounts.switch.self', 'for_individual', 'page'),
     permission('linked_accounts.brand.manage', 'for_brand', 'page'),
     permission('linked_accounts.brand.manager', 'for_brand', 'page'),

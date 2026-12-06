@@ -1,10 +1,9 @@
-import { requireAnyPermission404 } from '@/services/account/permission-guards';
-import { DATA_PRIVACY_PERMISSION_GROUPS } from '@/inapp/permissions/data-permissions';
+import { requirePersonalAccount404 } from '@/services/account/permission-guards';
 import DeleteAccountPage from './page.client';
 import { permission } from '@neup/logica/permission';
 
 const pagePermissions = [
-  permission('data.delete_account.start', 'for_individual', 'page'),
+  permission('neup_account.data.delete_account.start', 'for_individual', 'page'),
 ];
 
 /**
@@ -21,13 +20,13 @@ const pagePermissions = [
  *
  * ::private
  *
- * Access is enforced through the shared data-privacy permission group and hidden behind `requireAnyPermission404()`.
+ * The personal account guard hides this flow from assigned users.
  *
  * ::private end
  *
  * ::end
  */
 export default async function DeleteDataPage() {
-  await requireAnyPermission404(DATA_PRIVACY_PERMISSION_GROUPS.deleteAccount);
+  await requirePersonalAccount404();
   return <DeleteAccountPage />;
 }

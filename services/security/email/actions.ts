@@ -8,24 +8,21 @@ import { logError } from '@neup/logica/logger/files';
 import { emailFormSchema } from '@/services/security/schema';
 import { z } from 'zod';
 import { revalidatePath } from 'next/cache';
-import { checkPermissions } from '@/services/user';
 import { requireAnyPermission404 } from '@/services/account/permission-guards';
 
 const CONTACT_TYPE = 'recoveryEmail';
 
 const servicePermissions = [
-    permission('security.recovery_email.view', 'for_individual', 'service'),
-    permission('security.recovery_email.add', 'for_individual', 'service'),
-    permission('security.recovery_email.remove', 'for_individual', 'service'),
+    permission('neup_account.security.recovery_email.view', 'for_individual', 'service'),
+    permission('neup_account.security.recovery_email.add', 'for_individual', 'service'),
+    permission('neup_account.security.recovery_email.remove', 'for_individual', 'service'),
 ];
 
 /**
  * Function getRecoveryEmail.
  */
 export async function getRecoveryEmail(): Promise<string | null> {
-    await requireAnyPermission404(['security.recovery_email.view']);
-    const canView = await checkPermissions(['security.recovery_email.view']);
-    if (!canView) return null;
+    await requireAnyPermission404(['neup_account.security.recovery_email.view']);
 
     const accountId = await getPersonalAccountId();
     if (!accountId) return null;
@@ -50,9 +47,7 @@ export async function getRecoveryEmail(): Promise<string | null> {
  * Function addRecoveryEmail.
  */
 export async function addRecoveryEmail(data: z.infer<typeof emailFormSchema>): Promise<{ success: boolean; error?: string; }> {
-    await requireAnyPermission404(['security.recovery_email.add']);
-    const canAdd = await checkPermissions(['security.recovery_email.add']);
-    if (!canAdd) return { success: false, error: "Permission denied." };
+    await requireAnyPermission404(['neup_account.security.recovery_email.add']);
 
     const accountId = await getPersonalAccountId();
     if (!accountId) {
@@ -101,9 +96,7 @@ export async function addRecoveryEmail(data: z.infer<typeof emailFormSchema>): P
  * Function removeRecoveryEmail.
  */
 export async function removeRecoveryEmail(): Promise<{ success: boolean; error?: string; }> {
-    await requireAnyPermission404(['security.recovery_email.remove']);
-    const canRemove = await checkPermissions(['security.recovery_email.remove']);
-    if (!canRemove) return { success: false, error: "Permission denied." };
+    await requireAnyPermission404(['neup_account.security.recovery_email.remove']);
     
     const accountId = await getPersonalAccountId();
     if (!accountId) {

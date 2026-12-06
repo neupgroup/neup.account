@@ -18,24 +18,31 @@ import {
  *
  * ::private
  *
- * Permission matching expands canonical names into compatible self, managed, and root candidates so legacy names still resolve correctly.
+ * Profile page reads use one self and managed permission. Root profile access has a separate explicit `.root` grant; existing update and action permissions remain catalogued.
  *
  * ::private end
  *
  * ::end
  */
 export const PROFILE_DISPLAY_PERMISSION_GROUPS = {
-  self: ['profile.display.view', 'profile.display.update'],
+  self: ['profile.display.name', 'profile.display.update'],
   managed: ['profile.display.view', 'profile.display.update'],
-  root: ['profile.display.view', 'profile.display.update'],
+  root: ['profile.display.view.root', 'profile.display.update.root'],
 } as const;
 
+export const PROFILE_READ_PERMISSION = 'neup_account.profile.read';
+
 export const PROFILE_SECTION_PERMISSIONS = {
-  display: [
-    ...PROFILE_DISPLAY_PERMISSION_GROUPS.self,
-    ...PROFILE_DISPLAY_PERMISSION_GROUPS.managed,
-    ...PROFILE_DISPLAY_PERMISSION_GROUPS.root,
-  ],
+  display: [PROFILE_READ_PERMISSION],
+  legal: [PROFILE_READ_PERMISSION],
+  demographics: [PROFILE_READ_PERMISSION],
+  neupid: [PROFILE_READ_PERMISSION],
+  contact: [PROFILE_READ_PERMISSION],
+  kyc: [PROFILE_READ_PERMISSION],
+} as const;
+
+export const PROFILE_ACTION_PERMISSIONS = {
+  display: ['profile.display.name', 'profile.display.update'],
   legal: ['profile.legal.view', 'profile.legal.update'],
   demographics: ['profile.demographics.view', 'profile.demographics.update'],
   neupid: ['profile.neupid.view', 'profile.neupid.update', 'profile.neupid.request', 'profile.neupid.remove'],
@@ -47,10 +54,11 @@ export const PROFILE_NAV_PERMISSIONS = Array.from(
   new Set(Object.values(PROFILE_SECTION_PERMISSIONS).flat()),
 );
 
-export const NOTIFICATION_PERMISSIONS = [
-  'notification.read',
-  'notification.delete',
-] as const;
+export const NOTIFICATION_ACTION_PERMISSIONS = {
+  list: 'neup_account.notifications.list',
+  view: 'neup_account.notifications.view',
+  read: 'neup_account.notifications.read',
+} as const;
 
 export function hasAnyPermission(
   grantedPermissions: string[] | null | undefined,

@@ -4,7 +4,7 @@
  import prisma from '@neup/core/database/prisma';
 import { getPersonalAccountId } from '@/services/account/verify';
 import { logError } from '@neup/logica/logger/files';
-import { getUserProfile, checkPermissions } from '@/services/user';
+import { getUserProfile } from '@/services/user';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { requireAnyPermission404 } from '@/services/account/permission-guards';
@@ -28,9 +28,9 @@ import { requireAnyPermission404 } from '@/services/account/permission-guards';
 const RECOVERY_CONTACT_TYPE = 'recoveryAccount';
 
 const servicePermissions = [
-  permission('security.recovery_accounts.view', 'for_individual', 'service'),
-  permission('security.recovery_accounts.add', 'for_individual', 'service'),
-  permission('security.recovery_accounts.remove', 'for_individual', 'service'),
+  permission('neup_account.security.recovery_accounts.view', 'for_individual', 'service'),
+  permission('neup_account.security.recovery_accounts.add', 'for_individual', 'service'),
+  permission('neup_account.security.recovery_accounts.remove', 'for_individual', 'service'),
 ];
 
 const statusOrder: Record<RecoveryAccount['status'], number> = {
@@ -44,9 +44,7 @@ const statusOrder: Record<RecoveryAccount['status'], number> = {
   * Function getRecoveryAccounts.
   */
 export async function getRecoveryAccounts(): Promise<RecoveryAccount[]> {
-   await requireAnyPermission404(['security.recovery_accounts.view']);
-   const canView = await checkPermissions(['security.recovery_accounts.view']);
-   if (!canView) return [];
+   await requireAnyPermission404(['neup_account.security.recovery_accounts.view']);
  
    const accessTo = await getPersonalAccountId();
    if (!accessTo) return [];
@@ -98,9 +96,7 @@ export async function getRecoveryAccounts(): Promise<RecoveryAccount[]> {
   * Function addRecoveryAccount.
   */
 export async function addRecoveryAccount(formData: FormData): Promise<{ success: boolean; error?: string; newAccount?: RecoveryAccount }> {
-   await requireAnyPermission404(['security.recovery_accounts.add']);
-   const canAdd = await checkPermissions(['security.recovery_accounts.add']);
-   if (!canAdd) return { success: false, error: 'Permission denied.' };
+   await requireAnyPermission404(['neup_account.security.recovery_accounts.add']);
  
    const accessTo = await getPersonalAccountId();
    if (!accessTo) return { success: false, error: 'User not authenticated.' };
@@ -180,9 +176,7 @@ export async function addRecoveryAccount(formData: FormData): Promise<{ success:
   * Function removeRecoveryAccount.
   */
 export async function removeRecoveryAccount(id: string): Promise<{ success: boolean; error?: string }> {
-   await requireAnyPermission404(['security.recovery_accounts.remove']);
-   const canRemove = await checkPermissions(['security.recovery_accounts.remove']);
-   if (!canRemove) return { success: false, error: 'Permission denied.' };
+   await requireAnyPermission404(['neup_account.security.recovery_accounts.remove']);
  
    const accessTo = await getPersonalAccountId();
    if (!accessTo) return { success: false, error: 'User not authenticated.' };

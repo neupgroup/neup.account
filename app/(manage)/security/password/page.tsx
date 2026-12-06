@@ -4,7 +4,7 @@ import { SECURITY_PERMISSION_GROUPS } from '@/inapp/permissions/security-permiss
 import PasswordPageClient from './page.client';
 
 const pagePermissions = [
-    permission('security.pass.modify.self', 'for_individual', 'page'),
+    permission('neup_account.security.password.modify', 'for_individual', 'page'),
 ];
 
 export default async function ChangePasswordPage() {

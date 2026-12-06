@@ -29,6 +29,7 @@ import type { UserProfile } from '@/services/user';
 type UseSelectedProfilePageInput = {
   requiredPermissions: readonly string[];
   sessionAccountId: string | null;
+  personalAccountId: string | null;
   sessionPermissions: string[] | null;
   sessionProfile?: UserProfile | null;
 };
@@ -36,6 +37,7 @@ type UseSelectedProfilePageInput = {
 export function useSelectedProfilePage({
   requiredPermissions,
   sessionAccountId,
+  personalAccountId,
   sessionPermissions,
   sessionProfile,
 }: UseSelectedProfilePageInput) {
@@ -86,6 +88,9 @@ export function useSelectedProfilePage({
     targetAccountId: selectedData?.accountId ?? sessionAccountId,
     targetPermissions: selectedData?.permissions ?? sessionPermissions,
     targetProfile: selectedData?.profile ?? sessionProfile ?? null,
+    hasFullPersonalAccess: Boolean(
+      personalAccountId && (selectedData?.accountId ?? sessionAccountId) === personalAccountId,
+    ),
     profileContextQuery,
     profileBackHref: `/profile${profileContextQuery}`,
     refreshSelectedProfile,

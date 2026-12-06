@@ -15,8 +15,7 @@ import { ACCESS_VIEW_PERMISSIONS } from "@/inapp/permissions/access-view-permiss
 import { APP_BASE_PATH } from '@neup/core/appconfig';
 
 const componentPermissions = [
-    permission('notification.read', 'for_individual', 'component'),
-    permission('notification.delete', 'for_individual', 'component'),
+    permission('neup_account.notifications.list', 'for_individual', 'component'),
     permission('application.view', 'for_individual', 'component'),
     permission('payment.method.show', 'for_individual', 'component'),
     permission('payment.transactions.show', 'for_individual', 'component'),
@@ -120,7 +119,7 @@ export function DashboardNav() {
             const managedPrimaryItems = [
                 { href: "/home", label: "Dashboard", description: "Your central account management hub.", requiredPermissions: [] as string[] },
                 { href: "/profile", label: "Brand Info", description: "Manage profile details.", requiredPermissions: PROFILE_NAV_PERMISSIONS },
-                { href: "/notifications", label: "Notifications", description: "View and manage account notifications.", requiredPermissions: ['notification.read', 'notification.delete'] },
+                { href: "/notifications", label: "Notifications", description: "View and manage account notifications.", requiredPermissions: ['neup_account.notifications.list'] },
                 { href: "/data", label: "Data & Privacy", description: "View data access, activity, and privacy controls for this account.", requiredPermissions: DATA_PRIVACY_NAV_PERMISSIONS },
                 { href: "/access", label: "Access & Control", description: "Manage access, people, and linked accounts for this brand.", requiredPermissions: [...ACCESS_VIEW_PERMISSIONS] },
                 { href: "/application", label: "Applications", description: "Manage applications owned by this brand account.", requiredPermissions: ['application.view'] },

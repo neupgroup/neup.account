@@ -9,13 +9,13 @@ import { checkPermissions } from "@/services/user";
 import { DATA_PRIVACY_PERMISSION_GROUPS } from "@/inapp/permissions/data-permissions";
 
 const pagePermissions = [
-    permission("data.delete_account.start", "for_individual", "page"),
-    permission("data.deactivate_account.start", "for_individual", "page"),
-    permission("data.materialization.view", "for_individual", "page"),
-    permission("data.materialization.modify", "for_individual", "page"),
+    permission("neup_account.data.delete_account.start", "for_individual", "page"),
+    permission("neup_account.data.deactivate_account.start", "for_individual", "page"),
+    permission("neup_account.data.materialization.view", "for_individual", "page"),
+    permission("neup_account.data.materialization.modify", "for_individual", "page"),
     permission("access.connection.view.self", "for_individual", "page"),
     permission("access.application.view.self", "for_individual", "page"),
-    permission("security.recent_activities.view", "for_individual", "page"),
+    permission("neup_account.security.recent_activities.view", "for_individual", "page"),
 ];
 
 /**
@@ -39,13 +39,7 @@ const pagePermissions = [
  * ::end
  */
 export default async function DataAndPrivacyPage() {
-    const [canViewDelete, canViewDeactivate, canViewMaterialization, canViewAppConnections, canViewActivity] = await Promise.all([
-        checkPermissions(DATA_PRIVACY_PERMISSION_GROUPS.deleteAccount),
-        checkPermissions(DATA_PRIVACY_PERMISSION_GROUPS.deactivateAccount),
-        checkPermissions(DATA_PRIVACY_PERMISSION_GROUPS.materialization),
-        checkPermissions(DATA_PRIVACY_PERMISSION_GROUPS.appConnections),
-        checkPermissions(DATA_PRIVACY_PERMISSION_GROUPS.recentActivities),
-    ]);
+    const canViewAppConnections = await checkPermissions(DATA_PRIVACY_PERMISSION_GROUPS.appConnections);
 
     const { firstParty, thirdParty } = canViewAppConnections ? await getConnectedApplications() : { firstParty: [], thirdParty: [] };
 
@@ -55,28 +49,28 @@ export default async function DataAndPrivacyPage() {
             title: "Your Account Activity",
             description: "View a log of recent actions performed on your account.",
             href: "/data/activity",
-            allowed: canViewActivity,
+            allowed: true,
         },
         {
             icon: Trash2,
             title: "Delete Your Account",
             description: "Permanently delete your account and associated data.",
             href: "/data/delete",
-            allowed: canViewDelete,
+            allowed: true,
         },
         {
             icon: PowerOff,
             title: "Deactivate Your Account",
             description: "Temporarily deactivate your account.",
             href: "/data/deactivate",
-            allowed: canViewDeactivate,
+            allowed: true,
         },
         {
             icon: CalendarClock,
             title: "Schedule Deletion (Materialization)",
             description: "Request data deletion after a period of inactivity.",
             href: "/data/materialization",
-            allowed: canViewMaterialization,
+            allowed: true,
         },
         {
             icon: AppWindow,

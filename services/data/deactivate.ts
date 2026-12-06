@@ -8,15 +8,14 @@ import prisma from '@neup/core/database/prisma';
 import bcrypt from "bcryptjs";
 import { getActiveAccountId } from "@/services/account/verify";
 import { logoutActiveSession } from "@/services/account/logout";
-import { requireAnyPermission404 } from "@/services/account/permission-guards";
-import { DATA_PRIVACY_PERMISSION_GROUPS } from "@/inapp/permissions/data-permissions";
+import { requirePersonalAccount404 } from "@/services/account/permission-guards";
 
 const formSchema = z.object({
     password: z.string().min(1, "Password is required to deactivate your account."),
 });
 
 const servicePermissions = [
-  permission("data.deactivate_account.start", "for_individual", "service"),
+  permission("neup_account.data.deactivate_account.start", "for_individual", "service"),
 ];
 
 
@@ -24,7 +23,7 @@ const servicePermissions = [
  * Function deactivateAccount.
  */
 export async function deactivateAccount(data: z.infer<typeof formSchema>, geolocation?: string): Promise<{ success: boolean; error?: string; }> {
-  await requireAnyPermission404(DATA_PRIVACY_PERMISSION_GROUPS.deactivateAccount);
+  await requirePersonalAccount404();
 
   const accountId = await getActiveAccountId();
   if (!accountId) {

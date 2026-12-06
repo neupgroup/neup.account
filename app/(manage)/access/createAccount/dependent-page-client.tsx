@@ -41,13 +41,8 @@ import { parseDateString } from "@/services/profile"
 import { BackButton } from "@neup/components/elements/backButton"
 import { Loader2 } from "@/components/icons"
 import { redirectInApp } from "@neup/core/helpers/link/navigation";
-import { permission } from '@neup/logica/permission';
 
 type FormData = z.infer<typeof dependentFormSchema>;
-
-const pagePermissions = [
-    permission('access.account.dependent.create.self', 'for_individual', 'page'),
-];
 
 export default function CreateDependentPageClient({
     managerAccountId,

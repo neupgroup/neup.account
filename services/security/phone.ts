@@ -8,25 +8,22 @@ import { phoneFormSchema } from '@/services/security/schema';
 import { z } from 'zod';
 import { revalidatePath } from 'next/cache';
 import { getPersonalAccountId } from '@/services/account/verify';
-import { checkPermissions } from '@/services/user';
 import { createNotification } from '../notifications';
 import { requireAnyPermission404 } from '@/services/account/permission-guards';
 
 const CONTACT_TYPE = 'recoveryPhone';
 
 const servicePermissions = [
-    permission('security.recovery_phone.view', 'for_individual', 'service'),
-    permission('security.recovery_phone.add', 'for_individual', 'service'),
-    permission('security.recovery_phone.remove', 'for_individual', 'service'),
+    permission('neup_account.security.recovery_phone.view', 'for_individual', 'service'),
+    permission('neup_account.security.recovery_phone.add', 'for_individual', 'service'),
+    permission('neup_account.security.recovery_phone.remove', 'for_individual', 'service'),
 ];
 
 /**
  * Function getRecoveryPhone.
  */
 export async function getRecoveryPhone(): Promise<string | null> {
-    await requireAnyPermission404(['security.recovery_phone.view']);
-    const canView = await checkPermissions(['security.recovery_phone.view']);
-    if (!canView) return null;
+    await requireAnyPermission404(['neup_account.security.recovery_phone.view']);
     
     const accountId = await getPersonalAccountId();
     if (!accountId) return null;
@@ -51,9 +48,7 @@ export async function getRecoveryPhone(): Promise<string | null> {
  * Function addRecoveryPhone.
  */
 export async function addRecoveryPhone(data: z.infer<typeof phoneFormSchema>): Promise<{ success: boolean; error?: string; }> {
-    await requireAnyPermission404(['security.recovery_phone.add']);
-    const canAdd = await checkPermissions(['security.recovery_phone.add']);
-    if (!canAdd) return { success: false, error: "Permission denied." };
+    await requireAnyPermission404(['neup_account.security.recovery_phone.add']);
     
     const accountId = await getPersonalAccountId();
     if (!accountId) {
@@ -109,9 +104,7 @@ export async function addRecoveryPhone(data: z.infer<typeof phoneFormSchema>): P
  * Function removeRecoveryPhone.
  */
 export async function removeRecoveryPhone(): Promise<{ success: boolean; error?: string; }> {
-    await requireAnyPermission404(['security.recovery_phone.remove']);
-    const canRemove = await checkPermissions(['security.recovery_phone.remove']);
-    if (!canRemove) return { success: false, error: "Permission denied." };
+    await requireAnyPermission404(['neup_account.security.recovery_phone.remove']);
 
     const accountId = await getPersonalAccountId();
     if (!accountId) {

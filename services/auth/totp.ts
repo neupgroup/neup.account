@@ -2,7 +2,6 @@
 import { permission } from '@neup/logica/permission';
 import prisma from '@neup/core/database/prisma';
 import { getActiveAccountId } from '@/services/account/verify';
-import { checkPermissions } from '@/services/user';
 import { authenticator } from 'otplib';
 import { z } from 'zod';
 import bcrypt from 'bcryptjs';
@@ -68,8 +67,8 @@ const verifyTotpRequestSchema = z.object({
 const AUTH_METHOD_TOTP_TYPE = 'totpToken';
 
 const servicePermissions = [
-    permission('security.totp.add', 'for_individual', 'service'),
-    permission('security.totp.remove', 'for_individual', 'service'),
+    permission('neup_account.security.totp.add', 'for_individual', 'service'),
+    permission('neup_account.security.totp.remove', 'for_individual', 'service'),
 ];
 
 
@@ -77,9 +76,7 @@ const servicePermissions = [
  * Adds (enables) TOTP after verifying the token against the provided secret.
  */
 export async function addTotp(input: AddTotpInput): Promise<TotpActionResult> {
-	await requireAnyPermission404(['security.totp.add']);
-	const canAdd = await checkPermissions(['security.totp.add']);
-	if (!canAdd) return { success: false, error: 'Permission denied.' };
+	await requireAnyPermission404(['neup_account.security.totp.add']);
 
 	const accountId = await getActiveAccountId();
 	if (!accountId) return { success: false, error: 'User not authenticated.' };
@@ -136,9 +133,7 @@ export async function addTotp(input: AddTotpInput): Promise<TotpActionResult> {
  * Revokes (disables) TOTP after verifying the current password.
  */
 export async function revokeTotp(input: RevokeTotpInput): Promise<TotpActionResult> {
-	await requireAnyPermission404(['security.totp.remove']);
-	const canRemove = await checkPermissions(['security.totp.remove']);
-	if (!canRemove) return { success: false, error: 'Permission denied.' };
+	await requireAnyPermission404(['neup_account.security.totp.remove']);
 
 	const accountId = await getActiveAccountId();
 	if (!accountId) return { success: false, error: 'User not authenticated.' };

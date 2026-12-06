@@ -22,9 +22,6 @@ export const ACCESS_LINKED_ACCOUNT_ADD_PERMISSIONS = ['access.linked_account.add
 export const ACCESS_LINKED_ACCOUNT_REMOVE_PERMISSIONS = ['access.linked_account.remove.self'] as const;
 export const ACCESS_LINKED_ACCOUNT_APPROVE_PERMISSIONS = ['access.linked_account.approve.self'] as const;
 
-export const ACCESS_ACCOUNT_BRAND_CREATE_PERMISSIONS = ['access.account.brand.create.self'] as const;
-export const ACCESS_ACCOUNT_DEPENDENT_CREATE_PERMISSIONS = ['access.account.dependent.create.self'] as const;
-export const ACCESS_ACCOUNT_DEPENDENT_UNLINK_PERMISSIONS = ['access.account.dependent.unlink.self'] as const;
 export const ACCESS_ACCOUNTS_SWITCH_PERMISSIONS = ['access.accounts.switch.self'] as const;
 
 export const ACCESS_FAMILY_MEMBER_UPDATE_PERMISSIONS = ['access.family.member.update.self'] as const;

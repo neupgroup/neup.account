@@ -3,7 +3,7 @@
 import { permission } from '@neup/logica/permission';
 import prisma from '@neup/core/database/prisma';
 import { getActiveAccountId } from '@/services/account/verify';
-import { getUserNeupIds, checkPermissions } from '@/services/user';
+import { getUserNeupIds } from '@/services/user';
 import { authenticator } from 'otplib';
 import qrcode from 'qrcode';
 import bcrypt from 'bcryptjs';
@@ -27,8 +27,8 @@ if (!ENCRYPTION_KEY || ENCRYPTION_KEY.length < 64) {
 const AUTH_METHOD_TOTP_TYPE = 'totpToken';
 
 const servicePermissions = [
-    permission('security.totp.add', 'for_individual', 'service'),
-    permission('security.totp.remove', 'for_individual', 'service'),
+    permission('neup_account.security.totp.add', 'for_individual', 'service'),
+    permission('neup_account.security.totp.remove', 'for_individual', 'service'),
 ];
 
 // Basic encryption/decryption functions using Node.js crypto
@@ -62,7 +62,7 @@ export async function decrypt(encryptedText: string): Promise<string> {
 
 // Check if TOTP is enabled for the current user
 export async function getTotpStatus(): Promise<{ isEnabled: boolean }> {
-    await requireAnyPermission404(['security.totp.add', 'security.totp.remove']);
+    await requireAnyPermission404(['neup_account.security.totp.add', 'neup_account.security.totp.remove']);
     const accountId = await getActiveAccountId();
     if (!accountId) return { isEnabled: false };
 
@@ -80,7 +80,7 @@ export async function getTotpStatus(): Promise<{ isEnabled: boolean }> {
 
 // Generate a new secret and QR code for setup
 export async function generateTotpSecret(): Promise<{ secret: string; qrCodeUrl: string }> {
-    await requireAnyPermission404(['security.totp.add']);
+    await requireAnyPermission404(['neup_account.security.totp.add']);
     const accountId = await getActiveAccountId();
     if (!accountId) throw new Error('User not authenticated');
 
@@ -98,9 +98,7 @@ export async function generateTotpSecret(): Promise<{ secret: string; qrCodeUrl:
 
 // Verify the token and enable TOTP
 export async function verifyAndEnableTotp(data: z.infer<typeof totpEnableSchema>): Promise<{ success: boolean; error?: string }> {
-    await requireAnyPermission404(['security.totp.add']);
-    const canAdd = await checkPermissions(['security.totp.add']);
-    if (!canAdd) return { success: false, error: 'Permission denied.' };
+    await requireAnyPermission404(['neup_account.security.totp.add']);
 
     const validation = totpEnableSchema.safeParse(data);
     if (!validation.success) {
@@ -156,9 +154,7 @@ export async function verifyAndEnableTotp(data: z.infer<typeof totpEnableSchema>
 
 // Disable TOTP for the user
 export async function disableTotp(data: z.infer<typeof totpDisableSchema>): Promise<{ success: boolean; error?: string }> {
-    await requireAnyPermission404(['security.totp.remove']);
-    const canRemove = await checkPermissions(['security.totp.remove']);
-    if (!canRemove) return { success: false, error: 'Permission denied.' };
+    await requireAnyPermission404(['neup_account.security.totp.remove']);
     
     const validation = totpDisableSchema.safeParse(data);
     if (!validation.success) {

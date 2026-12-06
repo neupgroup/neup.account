@@ -56,11 +56,37 @@ export type NeupAccountPermissionDefinition = {
 };
 
 const DEFAULT_LEGACY_PERMISSIONS = [
+  'neup_account.security.password.modify',
+  'neup_account.security.totp.add',
+  'neup_account.security.totp.remove',
+  'neup_account.security.backup_codes.view',
+  'neup_account.security.backup_codes.create',
+  'neup_account.security.recovery_accounts.view',
+  'neup_account.security.recovery_accounts.add',
+  'neup_account.security.recovery_accounts.remove',
+  'neup_account.security.recovery_phone.view',
+  'neup_account.security.recovery_phone.add',
+  'neup_account.security.recovery_phone.remove',
+  'neup_account.security.recovery_email.view',
+  'neup_account.security.recovery_email.add',
+  'neup_account.security.recovery_email.remove',
+  'neup_account.security.login_devices.view',
+  'neup_account.security.recent_activities.view',
+  'neup_account.data.agreed_terms.view',
+  'neup_account.data.delete_account.start',
+  'neup_account.data.deactivate_account.start',
+  'neup_account.data.materialization.view',
+  'neup_account.data.materialization.modify',
+  'neup_account.notifications.list',
+  'neup_account.notifications.view',
+  'neup_account.notifications.read',
+  'neup_account.profile.read',
   'profile.display.name',
   'profile.display.update',
   'profile.display.view',
   'profile.display.view.root',
   'profile.display.update.root',
+  'neup_account.profile.read.root',
   'profile.legal.view',
   'profile.legal.update',
   'profile.demographics.view',
@@ -113,9 +139,6 @@ const DEFAULT_LEGACY_PERMISSIONS = [
   'access.linked_account.add',
   'access.linked_account.remove',
   'access.linked_account.approve',
-  'access.account.brand.create',
-  'access.account.dependent.create',
-  'access.account.dependent.unlink',
   'access.accounts.switch',
   'access.family.member.update',
   'access.family.partner.update',
@@ -157,9 +180,6 @@ const ROOT_LEGACY_PERMISSIONS = [
   'access.linked_account.add',
   'access.linked_account.remove',
   'access.linked_account.approve',
-  'access.account.brand.create',
-  'access.account.dependent.create',
-  'access.account.dependent.unlink',
   'access.accounts.switch',
   'access.family.member.update',
   'access.family.partner.update',
@@ -223,9 +243,6 @@ const SELF_MANAGED_ROOT_LEGACY_PERMISSION_SET = new Set<string>([
   'access.linked_account.add',
   'access.linked_account.remove',
   'access.linked_account.approve',
-  'access.account.brand.create',
-  'access.account.dependent.create',
-  'access.account.dependent.unlink',
   'access.accounts.switch',
   'access.invitations.view',
   'access.invitation.approve',
@@ -253,6 +270,27 @@ const SELF_ROOT_LEGACY_PERMISSION_SET = new Set<string>([
 ]);
 
 const LEGACY_PERMISSION_AUDIENCE_OVERRIDES: Record<string, LegacyPermissionAudienceConfig> = {
+  'neup_account.security.password.modify': { audiences: ['self'] },
+  'neup_account.security.totp.add': { audiences: ['self'] },
+  'neup_account.security.totp.remove': { audiences: ['self'] },
+  'neup_account.security.backup_codes.view': { audiences: ['self'] },
+  'neup_account.security.backup_codes.create': { audiences: ['self'] },
+  'neup_account.security.recovery_accounts.view': { audiences: ['self'] },
+  'neup_account.security.recovery_accounts.add': { audiences: ['self'] },
+  'neup_account.security.recovery_accounts.remove': { audiences: ['self'] },
+  'neup_account.security.recovery_phone.view': { audiences: ['self'] },
+  'neup_account.security.recovery_phone.add': { audiences: ['self'] },
+  'neup_account.security.recovery_phone.remove': { audiences: ['self'] },
+  'neup_account.security.recovery_email.view': { audiences: ['self'] },
+  'neup_account.security.recovery_email.add': { audiences: ['self'] },
+  'neup_account.security.recovery_email.remove': { audiences: ['self'] },
+  'neup_account.security.login_devices.view': { audiences: ['self'] },
+  'neup_account.security.recent_activities.view': { audiences: ['self'] },
+  'neup_account.notifications.list': { audiences: ['self', 'managed'] },
+  'neup_account.notifications.view': { audiences: ['self', 'managed'] },
+  'neup_account.notifications.read': { audiences: ['self', 'managed'] },
+  'neup_account.profile.read': { audiences: ['self', 'managed'] },
+  'neup_account.profile.read.root': { audiences: ['root'] },
   'profile.display.name': { audiences: ['self'] },
   'profile.display.view': { audiences: ['managed'] },
   'profile.display.view.root': { audiences: ['root'] },
@@ -340,7 +378,18 @@ function audienceTail(audience: PermissionAudience): string {
 
 function permissionDescription(name: string, audience: PermissionAudience): string {
   void audience;
+  if (name.startsWith('neup_account.security.')) {
+    return 'Allows the account holder to manage this security feature for their own account.';
+  }
   switch (name) {
+    case 'neup_account.notifications.list':
+      return 'Allows the account holder or assigned member to list notifications for the selected account.';
+    case 'neup_account.notifications.view':
+      return 'Allows the account holder or assigned member to view one notification on the selected account.';
+    case 'neup_account.notifications.read':
+      return 'Allows the account holder or assigned member to mark a notification as read on the selected account.';
+    case 'neup_account.profile.read':
+      return 'Allows an account holder or assigned member to read profile information; root scope requires an explicit grant.';
     case 'profile.display.view':
       return 'Allows authorized accounts to view account display information when their access scope permits it.';
     case 'profile.display.update':
@@ -352,6 +401,7 @@ function permissionDescription(name: string, audience: PermissionAudience): stri
 
 function canonicalNameFromLegacy(legacyName: string): string {
   if (legacyName === 'profile.display.name') return 'profile.display.view';
+  if (legacyName.startsWith('data.')) return `neup_account.${legacyName}`;
   return stripPermissionAudience(legacyName);
 }
 

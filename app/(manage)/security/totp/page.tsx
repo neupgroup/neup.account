@@ -4,8 +4,8 @@ import { SECURITY_PERMISSION_GROUPS } from '@/inapp/permissions/security-permiss
 import AuthenticatorAppPageClient from './page.client';
 
 const pagePermissions = [
-    permission('security.totp.add.self', 'for_individual', 'page'),
-    permission('security.totp.remove.self', 'for_individual', 'page'),
+    permission('neup_account.security.totp.add', 'for_individual', 'page'),
+    permission('neup_account.security.totp.remove', 'for_individual', 'page'),
 ];
 
 export default async function AuthenticatorAppPage() {

@@ -1,6 +1,5 @@
 import { permission } from "@neup/logica/permission";
 import { PROFILE_NAV_PERMISSIONS } from "@/inapp/permissions/profile-permissions";
-import { SECURITY_HUB_PERMISSIONS } from "@/inapp/permissions/security-permissions";
 import { DATA_PRIVACY_NAV_PERMISSIONS } from "@/inapp/permissions/data-permissions";
 import {
     ACCESS_BLOCK_VIEW_PERMISSIONS,
@@ -8,8 +7,7 @@ import {
 } from "@/inapp/permissions/access-view-permissions";
 
 const navPermissions = [
-    permission("notification.read", "for_individual", "component"),
-    permission("notification.delete", "for_individual", "component"),
+    permission("neup_account.notifications.list", "for_individual", "component"),
     permission("payment.method.show", "for_individual", "component"),
     permission("payment.transactions.show", "for_individual", "component"),
     permission("payment.subscriptions.show", "for_individual", "component"),
@@ -107,10 +105,10 @@ export const navItems = {
 
 export const allPermissionsMap: Record<string, string[]> = {
     "Home": [],
-    "Personal Info": [...PROFILE_NAV_PERMISSIONS],
-    "Profile": [...PROFILE_NAV_PERMISSIONS],
-    "Notifications": ['notification.read', 'notification.delete'],
-    "Password & Security": [...SECURITY_HUB_PERMISSIONS],
+    "Personal Info": [],
+    "Profile": [],
+    "Notifications": ['neup_account.notifications.list'],
+    "Password & Security": [],
     "Data & Privacy": [...DATA_PRIVACY_NAV_PERMISSIONS],
     "Access & Control": [...ACCESS_VIEW_PERMISSIONS],
     "Payment & Subscription": ['payment.method.show', 'payment.transactions.show', 'payment.subscriptions.show', 'payment.purchase_neup_pro.view'],

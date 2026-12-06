@@ -1,10 +1,9 @@
 import { permission } from '@neup/logica/permission';
-import { requireAnyPermission404 } from '@/services/account/permission-guards';
-import { DATA_PRIVACY_PERMISSION_GROUPS } from '@/inapp/permissions/data-permissions';
+import { requirePersonalAccount404 } from '@/services/account/permission-guards';
 import DeactivateAccountPage from './page.client';
 
 const pagePermissions = [
-  permission('data.deactivate_account.start', 'for_individual', 'page'),
+  permission('neup_account.data.deactivate_account.start', 'for_individual', 'page'),
 ];
 
 /**
@@ -21,13 +20,13 @@ const pagePermissions = [
  *
  * ::private
  *
- * Access failures resolve through `requireAnyPermission404()` rather than a visible permission error.
+ * The personal account guard hides this flow from assigned users.
  *
  * ::private end
  *
  * ::end
  */
 export default async function DeactivateDataPage() {
-  await requireAnyPermission404(DATA_PRIVACY_PERMISSION_GROUPS.deactivateAccount);
+  await requirePersonalAccount404();
   return <DeactivateAccountPage />;
 }

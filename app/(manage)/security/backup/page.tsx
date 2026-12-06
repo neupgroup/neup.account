@@ -4,8 +4,8 @@ import { SECURITY_PERMISSION_GROUPS } from '@/inapp/permissions/security-permiss
 import BackupCodesPageClient from './page.client';
 
 const pagePermissions = [
-    permission('security.backup_codes.view.self', 'for_individual', 'page'),
-    permission('security.backup_codes.create.self', 'for_individual', 'page'),
+    permission('neup_account.security.backup_codes.view', 'for_individual', 'page'),
+    permission('neup_account.security.backup_codes.create', 'for_individual', 'page'),
 ];
 
 export default async function BackupCodesPage() {

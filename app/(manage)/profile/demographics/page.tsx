@@ -23,13 +23,12 @@ import { Label } from '@neup/components/ui/label'
 import { Loader2 } from "@/components/icons"
 import { useSession } from '@/inapp/auth/session-context'
 import { BackButton } from '@neup/components/elements/backButton'
-import { PROFILE_SECTION_PERMISSIONS, hasAnyPermission } from '@/inapp/permissions/profile-permissions'
+import { PROFILE_SECTION_PERMISSIONS, PROFILE_READ_PERMISSION, hasAnyPermission } from '@/inapp/permissions/profile-permissions'
 import { permission } from '@neup/logica/permission';
 import { useSelectedProfilePage } from '../use-selected-profile-page';
 
 const pagePermissions = [
-    permission('profile.demographics.view.self', 'for_individual', 'page'),
-    permission('profile.demographics.update.self', 'for_individual', 'page'),
+    permission(PROFILE_READ_PERMISSION, 'for_individual', 'page'),
 ];
 
 
@@ -47,11 +46,13 @@ export default function DemographicsPage() {
     const {
         profile: sessionProfile,
         accountId: sessionAccountId,
+        personalAccountId,
         permissions: sessionPermissions,
         loading: sessionLoading,
     } = useSession();
     const {
         selectedProfileDenied,
+        hasFullPersonalAccess,
         loadingSelectedProfile,
         targetAccountId,
         targetPermissions,
@@ -60,6 +61,7 @@ export default function DemographicsPage() {
     } = useSelectedProfilePage({
         requiredPermissions: PROFILE_SECTION_PERMISSIONS.demographics,
         sessionAccountId,
+        personalAccountId,
         sessionPermissions,
         sessionProfile,
     });
@@ -72,7 +74,7 @@ export default function DemographicsPage() {
         notFound();
     }
 
-    if (!sessionLoading && !loadingSelectedProfile && !hasAnyPermission(targetPermissions, PROFILE_SECTION_PERMISSIONS.demographics)) {
+    if (!sessionLoading && !loadingSelectedProfile && !hasFullPersonalAccess && !hasAnyPermission(targetPermissions, PROFILE_SECTION_PERMISSIONS.demographics)) {
         notFound();
     }
 

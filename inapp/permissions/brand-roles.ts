@@ -29,7 +29,6 @@ export const BRAND_OWNER_PERMISSION_NAMES = [
   'data.deactivate_account.start',
   'data.materialization.view',
   'data.materialization.modify',
-  'security.recent_activities.view',
   'payment.method.show',
   'payment.transactions.show',
   'payment.subscriptions.show',

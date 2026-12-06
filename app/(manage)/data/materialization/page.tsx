@@ -1,11 +1,10 @@
 import { permission } from '@neup/logica/permission';
-import { requireAnyPermission404 } from '@/services/account/permission-guards';
-import { DATA_PRIVACY_PERMISSION_GROUPS } from '@/inapp/permissions/data-permissions';
+import { requirePersonalAccount404 } from '@/services/account/permission-guards';
 import MaterializationPage from './page.client';
 
 const pagePermissions = [
-  permission('data.materialization.view', 'for_individual', 'page'),
-  permission('data.materialization.modify', 'for_individual', 'page'),
+  permission('neup_account.data.materialization.view', 'for_individual', 'page'),
+  permission('neup_account.data.materialization.modify', 'for_individual', 'page'),
 ];
 
 /**
@@ -22,13 +21,13 @@ const pagePermissions = [
  *
  * ::private
  *
- * The server page owns permission gating only; the interactive behavior lives in the adjacent client page.
+ * The server page restricts these personal data settings to the account owner; the interactive behavior lives in the adjacent client page.
  *
  * ::private end
  *
  * ::end
  */
 export default async function MaterializationDataPage() {
-  await requireAnyPermission404(DATA_PRIVACY_PERMISSION_GROUPS.materialization);
+  await requirePersonalAccount404();
   return <MaterializationPage />;
 }

@@ -19,15 +19,12 @@ import { Label } from '@neup/components/ui/label'
 import { Badge } from '@neup/components/ui/badge'
 import { useSession } from '@/inapp/auth/session-context'
 import { BackButton } from '@neup/components/elements/backButton'
-import { PROFILE_SECTION_PERMISSIONS, hasAnyPermission } from '@/inapp/permissions/profile-permissions'
+import { PROFILE_SECTION_PERMISSIONS, PROFILE_READ_PERMISSION, hasAnyPermission } from '@/inapp/permissions/profile-permissions'
 import { permission } from '@neup/logica/permission';
 import { useSelectedProfilePage } from '../use-selected-profile-page';
 
 const pagePermissions = [
-  permission('profile.neupid.view.self', 'for_individual', 'page'),
-  permission('profile.neupid.update.self', 'for_individual', 'page'),
-  permission('profile.neupid.request.self', 'for_individual', 'page'),
-  permission('profile.neupid.remove.self', 'for_individual', 'page'),
+  permission(PROFILE_READ_PERMISSION, 'for_individual', 'page'),
 ];
 
 
@@ -44,11 +41,13 @@ export default function NeupidPage() {
     const {
         profile: sessionProfile,
         accountId: sessionAccountId,
+        personalAccountId,
         permissions: sessionPermissions,
         loading: sessionLoading,
     } = useSession();
     const {
         selectedProfileDenied,
+        hasFullPersonalAccess,
         loadingSelectedProfile,
         targetAccountId,
         targetPermissions,
@@ -56,6 +55,7 @@ export default function NeupidPage() {
     } = useSelectedProfilePage({
         requiredPermissions: PROFILE_SECTION_PERMISSIONS.neupid,
         sessionAccountId,
+        personalAccountId,
         sessionPermissions,
         sessionProfile,
     });
@@ -65,7 +65,7 @@ export default function NeupidPage() {
         notFound();
     }
 
-    if (!sessionLoading && !loadingSelectedProfile && !hasAnyPermission(targetPermissions, PROFILE_SECTION_PERMISSIONS.neupid)) {
+    if (!sessionLoading && !loadingSelectedProfile && !hasFullPersonalAccess && !hasAnyPermission(targetPermissions, PROFILE_SECTION_PERMISSIONS.neupid)) {
         notFound();
     }
 

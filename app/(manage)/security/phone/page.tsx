@@ -4,9 +4,9 @@ import { SECURITY_PERMISSION_GROUPS } from '@/inapp/permissions/security-permiss
 import RecoveryPhonePageClient from './page.client';
 
 const pagePermissions = [
-    permission('security.recovery_phone.view.self', 'for_individual', 'page'),
-    permission('security.recovery_phone.add.self', 'for_individual', 'page'),
-    permission('security.recovery_phone.remove.self', 'for_individual', 'page'),
+    permission('neup_account.security.recovery_phone.view', 'for_individual', 'page'),
+    permission('neup_account.security.recovery_phone.add', 'for_individual', 'page'),
+    permission('neup_account.security.recovery_phone.remove', 'for_individual', 'page'),
 ];
 
 export default async function RecoveryPhonePage() {

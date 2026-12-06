@@ -7,9 +7,10 @@ import { logError } from '@neup/logica/logger/files';
 import { notFound } from 'next/navigation';
 import { getAccountPermission } from '@/services/user';
 import { getProfileContacts, getProfileNeupIds } from '@/services/profile';
-import { PROFILE_NAV_PERMISSIONS, hasAnyPermission } from '@/inapp/permissions/profile-permissions';
+import { PROFILE_READ_PERMISSION, hasAnyPermission } from '@/inapp/permissions/profile-permissions';
 
 const routePermissions = [
+    permission(PROFILE_READ_PERMISSION, 'for_individual', 'default'),
     permission('profile.display.view.self', 'for_individual', 'default'),
     permission('profile.display.update.self', 'for_individual', 'default'),
     permission('profile.display.view.managed', 'for_individual'),
@@ -78,7 +79,7 @@ export async function POST(request: NextRequest) {
     }
 
     const permissions = await getAccountPermission();
-    const canAccess = hasAnyPermission(permissions, PROFILE_NAV_PERMISSIONS);
+    const canAccess = hasAnyPermission(permissions, [PROFILE_READ_PERMISSION]);
     if (!canAccess) {
         notFound();
     }

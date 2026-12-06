@@ -6,7 +6,6 @@ import { logError } from '@neup/logica/logger/files';
 import { z } from 'zod';
 import { revalidatePath } from 'next/cache';
 import { getPersonalAccountId } from '@/services/account/verify';
-import { checkPermissions } from '@/services/user';
 import { emailFormSchema } from '@/services/security/schema';
 import { createNotification } from '../notifications';
 import prisma from '@neup/core/database/prisma';
@@ -15,9 +14,9 @@ import { requireAnyPermission404 } from '@/services/account/permission-guards';
 const CONTACT_TYPE = 'recoveryEmail';
 
 const servicePermissions = [
-    permission('security.recovery_email.view', 'for_individual', 'service'),
-    permission('security.recovery_email.add', 'for_individual', 'service'),
-    permission('security.recovery_email.remove', 'for_individual', 'service'),
+    permission('neup_account.security.recovery_email.view', 'for_individual', 'service'),
+    permission('neup_account.security.recovery_email.add', 'for_individual', 'service'),
+    permission('neup_account.security.recovery_email.remove', 'for_individual', 'service'),
 ];
 
 /**
@@ -25,9 +24,7 @@ const servicePermissions = [
  */
 export async function getRecoveryEmail(): Promise<string | null> {
     try {
-        await requireAnyPermission404(['security.recovery_email.view']);
-        const canView = await checkPermissions(['security.recovery_email.view']);
-        if (!canView) return null;
+        await requireAnyPermission404(['neup_account.security.recovery_email.view']);
 
         const accountId = await getPersonalAccountId();
         if (!accountId) return null;
@@ -56,9 +53,7 @@ export async function addRecoveryEmail(data: z.infer<typeof emailFormSchema>): P
     }
     
     try {
-        await requireAnyPermission404(['security.recovery_email.add']);
-        const canAdd = await checkPermissions(['security.recovery_email.add']);
-        if (!canAdd) return { success: false, error: "Permission denied." };
+        await requireAnyPermission404(['neup_account.security.recovery_email.add']);
 
         const validation = emailFormSchema.safeParse(data);
         if (!validation.success) {
@@ -108,9 +103,7 @@ export async function removeRecoveryEmail(): Promise<{ success: boolean; error?:
     }
 
     try {
-        await requireAnyPermission404(['security.recovery_email.remove']);
-        const canRemove = await checkPermissions(['security.recovery_email.remove']);
-        if (!canRemove) return { success: false, error: "Permission denied." };
+        await requireAnyPermission404(['neup_account.security.recovery_email.remove']);
         
         await prisma.contact.deleteMany({
             where: { accountId, contactType: CONTACT_TYPE },

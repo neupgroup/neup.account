@@ -39,8 +39,7 @@ import { ACCESS_VIEW_PERMISSIONS } from "@/inapp/permissions/access-view-permiss
 import { APP_BASE_PATH } from "@neup/core/appconfig";
 
 const componentPermissions = [
-    permission("notification.read", "for_individual", "component"),
-    permission("notification.delete", "for_individual", "component"),
+    permission("neup_account.notifications.list", "for_individual", "component"),
     permission("application.view", "for_individual", "component"),
     permission("payment.method.show", "for_individual", "component"),
     permission("payment.transactions.show", "for_individual", "component"),
@@ -167,7 +166,7 @@ export function MobileNav() {
             const managedPrimaryItems = [
                 { href: "/home", label: "Dashboard", description: "Your central account management hub.", icon: Home, requiredPermissions: [] as string[] },
                 { href: "/profile", label: "Brand Info", description: "Manage profile details.", icon: iconMap['BrandInfo'], requiredPermissions: PROFILE_NAV_PERMISSIONS },
-                { href: "/notifications", label: "Notifications", description: "View and manage account notifications.", icon: iconMap['Notifications'], requiredPermissions: ['notification.read', 'notification.delete'] },
+                { href: "/notifications", label: "Notifications", description: "View and manage account notifications.", icon: iconMap['Notifications'], requiredPermissions: ['neup_account.notifications.list'] },
                 { href: "/data", label: "Data & Privacy", description: "View data access, activity, and privacy controls for this account.", icon: iconMap['DataAndPrivacy'], requiredPermissions: DATA_PRIVACY_NAV_PERMISSIONS },
                 { href: "/access", label: "Access & Control", description: "Manage access, people, and linked accounts for this brand.", icon: iconMap['AccessAndControl'], requiredPermissions: [...ACCESS_VIEW_PERMISSIONS] },
                 { href: "/application", label: "Applications", description: "Manage applications owned by this brand account.", icon: AppWindow, requiredPermissions: ['application.view'] },

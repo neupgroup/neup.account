@@ -9,22 +9,21 @@ import { logError } from "@neup/logica/logger/files";
 import prisma from '@neup/core/database/prisma';
 import bcrypt from "bcryptjs";
 import { logoutActiveSession } from "@/services/account/logout";
-import { requireAnyPermission404 } from "@/services/account/permission-guards";
-import { DATA_PRIVACY_PERMISSION_GROUPS } from "@/inapp/permissions/data-permissions";
+import { requirePersonalAccount404 } from "@/services/account/permission-guards";
 
 const formSchema = z.object({
     password: z.string().min(1, "Password is required to request deletion."),
 });
 
 const servicePermissions = [
-  permission("data.delete_account.start", "for_individual", "service"),
+  permission("neup_account.data.delete_account.start", "for_individual", "service"),
 ];
 
 /**
  * Function requestAccountDeletion.
  */
 export async function requestAccountDeletion(data: z.infer<typeof formSchema>, geolocation?: string): Promise<{ success: boolean; error?: string; }> {
-  await requireAnyPermission404(DATA_PRIVACY_PERMISSION_GROUPS.deleteAccount);
+  await requirePersonalAccount404();
 
   const accountId = await getActiveAccountId();
   if (!accountId) {

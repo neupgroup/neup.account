@@ -21,7 +21,7 @@ import { BackButton } from '@neup/components/elements/backButton';
 import { Skeleton } from '@neup/components/ui/skeleton';
 import { Loader2, Camera, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { useSession } from '@/inapp/auth/session-context';
-import { PROFILE_SECTION_PERMISSIONS, hasAnyPermission } from '@/inapp/permissions/profile-permissions';
+import { PROFILE_SECTION_PERMISSIONS, PROFILE_READ_PERMISSION, hasAnyPermission } from '@/inapp/permissions/profile-permissions';
 import { permission } from '@neup/logica/permission';
 import {
     AlertDialog,
@@ -38,8 +38,7 @@ import { redirectInApp } from '@neup/core/helpers/link/navigation';
 import { useSelectedProfilePage } from '../use-selected-profile-page';
 
 const pagePermissions = [
-    permission('profile.kyc.view.self', 'for_individual', 'page'),
-    permission('profile.kyc.update.self', 'for_individual', 'page'),
+    permission(PROFILE_READ_PERMISSION, 'for_individual', 'page'),
 ];
 
 // Helper function to convert dataURL to File object
@@ -132,11 +131,13 @@ export default function KycPage() {
     const {
         profile: sessionProfile,
         accountId: sessionAccountId,
+        personalAccountId,
         permissions: sessionPermissions,
         loading: sessionLoading,
     } = useSession();
     const {
         selectedProfileDenied,
+        hasFullPersonalAccess,
         loadingSelectedProfile,
         targetAccountId,
         targetPermissions,
@@ -144,6 +145,7 @@ export default function KycPage() {
     } = useSelectedProfilePage({
         requiredPermissions: PROFILE_SECTION_PERMISSIONS.kyc,
         sessionAccountId,
+        personalAccountId,
         sessionPermissions,
         sessionProfile,
     });
@@ -152,7 +154,7 @@ export default function KycPage() {
         notFound();
     }
 
-    if (!sessionLoading && !loadingSelectedProfile && !hasAnyPermission(targetPermissions, PROFILE_SECTION_PERMISSIONS.kyc)) {
+    if (!sessionLoading && !loadingSelectedProfile && !hasFullPersonalAccess && !hasAnyPermission(targetPermissions, PROFILE_SECTION_PERMISSIONS.kyc)) {
         notFound();
     }
 

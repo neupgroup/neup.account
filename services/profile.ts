@@ -189,6 +189,18 @@ export async function getSelectedProfilePageData(input: {
      */
     if (!input.selectedProfile) return null;
 
+    const personalAccountId = await getPersonalAccountId();
+    if (personalAccountId && input.selectedProfile === personalAccountId) {
+        if (input.workingProfile && input.workingProfile !== personalAccountId) return null;
+        const profile = await getUserProfile(personalAccountId);
+        if (!profile) return null;
+        return {
+            accountId: personalAccountId,
+            profile,
+            permissions: [],
+        };
+    }
+
     const accessContext = await resolveAccessProfileContext({
         selectedProfile: input.selectedProfile,
         workingProfile: input.workingProfile,
@@ -214,8 +226,7 @@ async function hasTargetProfilePermission(
     if (!personalAccountId) return false;
 
     if (accountId === personalAccountId) {
-        return Promise.all(requiredPermissions.map((requiredPermission) => checkPermissions([requiredPermission])))
-            .then((results) => results.some(Boolean));
+        return true;
     }
 
     const [managedResults, rootResults] = await Promise.all([
@@ -940,7 +951,7 @@ export async function updateBrandLegalProfile(
     }
 
     const canUpdateLegal = accountId === personalAccountId
-        ? await checkPermissions(['profile.legal.update'])
+        ? true
         : await checkGrantedPermissions(['profile.legal.update'], personalAccountId, accountId);
 
     if (!canUpdateLegal) {

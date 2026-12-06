@@ -1,17 +1,16 @@
 import { permission } from '@neup/logica/permission';
-import { requireAnyPermission404 } from '@/services/account/permission-guards';
-import { DATA_PRIVACY_NAV_PERMISSIONS } from '@/inapp/permissions/data-permissions';
+import { requirePersonalAccount404 } from '@/services/account/permission-guards';
 import DataAndPrivacyPage from './page.client';
 
 const pagePermissions = [
-  permission('data.agreed_terms.view', 'for_individual', 'page'),
-  permission('data.delete_account.start', 'for_individual', 'page'),
-  permission('data.deactivate_account.start', 'for_individual', 'page'),
-  permission('data.materialization.view', 'for_individual', 'page'),
-  permission('data.materialization.modify', 'for_individual', 'page'),
+  permission('neup_account.data.agreed_terms.view', 'for_individual', 'page'),
+  permission('neup_account.data.delete_account.start', 'for_individual', 'page'),
+  permission('neup_account.data.deactivate_account.start', 'for_individual', 'page'),
+  permission('neup_account.data.materialization.view', 'for_individual', 'page'),
+  permission('neup_account.data.materialization.modify', 'for_individual', 'page'),
   permission('access.connection.view.self', 'for_individual', 'page'),
   permission('access.application.view.self', 'for_individual', 'page'),
-  permission('security.recent_activities.view', 'for_individual', 'page'),
+  permission('neup_account.security.recent_activities.view', 'for_individual', 'page'),
 ];
 
 /**
@@ -28,13 +27,13 @@ const pagePermissions = [
  *
  * ::private
  *
- * Authorization is enforced through `requireAnyPermission404()` using the shared data-privacy navigation permission group.
+ * Personal data controls are available to the account owner and hidden from assigned users.
  *
  * ::private end
  *
  * ::end
  */
 export default async function DataPage() {
-  await requireAnyPermission404(DATA_PRIVACY_NAV_PERMISSIONS);
+  await requirePersonalAccount404();
   return <DataAndPrivacyPage />;
 }

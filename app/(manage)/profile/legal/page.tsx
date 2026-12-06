@@ -16,15 +16,14 @@ import { Input } from "@neup/components/ui/input"
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@neup/components/ui/form"
 import { useSession } from '@/inapp/auth/session-context'
 import { BackButton } from '@neup/components/elements/backButton'
-import { PROFILE_SECTION_PERMISSIONS, hasAnyPermission } from '@/inapp/permissions/profile-permissions'
+import { PROFILE_SECTION_PERMISSIONS, PROFILE_READ_PERMISSION, hasAnyPermission } from '@/inapp/permissions/profile-permissions'
 import { Checkbox } from '@neup/components/ui/checkbox'
 import { Geolocation } from '@neup/core/providers/geolocation'
 import { permission } from '@neup/logica/permission';
 import { useSelectedProfilePage } from '../use-selected-profile-page';
 
 const pagePermissions = [
-    permission('profile.legal.view.self', 'for_individual', 'page'),
-    permission('profile.legal.update.self', 'for_individual', 'page'),
+    permission(PROFILE_READ_PERMISSION, 'for_individual', 'page'),
 ];
 
 const individualLegalFormSchema = z.object({
@@ -50,6 +49,7 @@ export default function LegalPage() {
     const {
         profile: sessionProfile,
         accountId: sessionAccountId,
+        personalAccountId,
         permissions: sessionPermissions,
         loading: sessionLoading,
         refetch,
@@ -57,6 +57,7 @@ export default function LegalPage() {
     const {
         selectedProfile,
         selectedProfileDenied,
+        hasFullPersonalAccess,
         loadingSelectedProfile,
         targetAccountId,
         targetPermissions,
@@ -66,6 +67,7 @@ export default function LegalPage() {
     } = useSelectedProfilePage({
         requiredPermissions: PROFILE_SECTION_PERMISSIONS.legal,
         sessionAccountId,
+        personalAccountId,
         sessionPermissions,
         sessionProfile,
     });
@@ -74,7 +76,7 @@ export default function LegalPage() {
         notFound();
     }
 
-    if (!sessionLoading && !loadingSelectedProfile && !hasAnyPermission(targetPermissions, PROFILE_SECTION_PERMISSIONS.legal)) {
+    if (!sessionLoading && !loadingSelectedProfile && !hasFullPersonalAccess && !hasAnyPermission(targetPermissions, PROFILE_SECTION_PERMISSIONS.legal)) {
         notFound();
     }
 

@@ -9,9 +9,9 @@ import { requireAnyPermission404 } from '@/services/account/permission-guards';
 import { SECURITY_PERMISSION_GROUPS } from '@/inapp/permissions/security-permissions';
 
 const pagePermissions = [
-    permission('security.recovery_accounts.view.self', 'for_individual', 'page'),
-    permission('security.recovery_accounts.add.self', 'for_individual', 'page'),
-    permission('security.recovery_accounts.remove.self', 'for_individual', 'page'),
+    permission('neup_account.security.recovery_accounts.view', 'for_individual', 'page'),
+    permission('neup_account.security.recovery_accounts.add', 'for_individual', 'page'),
+    permission('neup_account.security.recovery_accounts.remove', 'for_individual', 'page'),
 ];
 
 export default async function RecoveryAccountPage() {

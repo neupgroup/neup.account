@@ -7,7 +7,6 @@ import { logActivity } from '@/services/log-actions';
 import { logError } from '@neup/logica/logger/files';
 import { revalidatePath } from 'next/cache';
 import crypto from 'crypto';
-import { checkPermissions } from '@/services/user';
 import { createNotification } from '../notifications';
 import { requireAnyPermission404 } from '@/services/account/permission-guards';
 
@@ -31,8 +30,8 @@ function generateSingleCode(): string {
 const AUTH_METHOD_BACKUP_TYPE = 'backupCodes';
 
 const servicePermissions = [
-    permission('security.backup_codes.view', 'for_individual', 'service'),
-    permission('security.backup_codes.create', 'for_individual', 'service'),
+    permission('neup_account.security.backup_codes.view', 'for_individual', 'service'),
+    permission('neup_account.security.backup_codes.create', 'for_individual', 'service'),
 ];
 
 function readBackupCodes(detail: unknown): BackupCode[] {
@@ -62,9 +61,7 @@ function writeBackupCodes(codes: BackupCode[]) {
  * Function getBackupCodes.
  */
 export async function getBackupCodes(): Promise<BackupCode[]> {
-    await requireAnyPermission404(['security.backup_codes.view']);
-    const canView = await checkPermissions(['security.backup_codes.view']);
-    if (!canView) return [];
+    await requireAnyPermission404(['neup_account.security.backup_codes.view']);
 
     const accountId = await getPersonalAccountId();
     if (!accountId) return [];
@@ -93,9 +90,7 @@ export async function getBackupCodes(): Promise<BackupCode[]> {
  * Function generateBackupCodes.
  */
 export async function generateBackupCodes(): Promise<BackupCode[]> {
-    await requireAnyPermission404(['security.backup_codes.create']);
-    const canCreate = await checkPermissions(['security.backup_codes.create']);
-    if (!canCreate) throw new Error("Permission denied.");
+    await requireAnyPermission404(['neup_account.security.backup_codes.create']);
 
     const accountId = await getPersonalAccountId();
     if (!accountId) {

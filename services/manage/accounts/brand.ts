@@ -1,4 +1,3 @@
-// @ts-nocheck
 'use server';
 
 import { permission } from '@neup/logica/permission';
@@ -16,15 +15,12 @@ import { activityAction } from '@/services/activity-action';
 import { requireAnyPermission404 } from '@/services/account/permission-guards';
 import { BRAND_OWNER_PERMISSION_NAMES, BRAND_OWNER_ROLE_ID, BRAND_OWNER_ROLE_NAME } from '@/inapp/permissions/brand-roles';
 import { assetTypeForRefs } from '@/services/access-model';
-import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
 import {
-  ACCESS_ACCOUNT_BRAND_CREATE_PERMISSIONS,
   ACCESS_LINKED_ACCOUNT_VIEW_PERMISSIONS,
 } from '@/inapp/permissions/access-view-permissions';
 
 const servicePermissions = [
     permission('access.linked_account.view.self', 'for_individual', 'service'),
-    permission('access.account.brand.create.self', 'for_individual', 'service'),
 ];
 
 export type BrandAccount = {
@@ -104,20 +100,20 @@ export async function createBrandAccount(
     managerAccountId?: string | null,
     geolocation?: string,
 ) {
-    const accessContext = await resolveAccessProfileContext({
-        selectedProfile: managerAccountId,
-        requiredPermissions: ACCESS_ACCOUNT_BRAND_CREATE_PERMISSIONS,
-    });
-
-    if (!accessContext) {
-        return { success: false, error: 'You do not have permission to create a brand account.' };
-    }
-
-    const ownerAccountId = accessContext.selectedProfile;
-    const actorAccountId = accessContext.signedInProfile;
-    if (!ownerAccountId || !actorAccountId) {
+    const ownerAccountId = await getPersonalAccountId();
+    if (!ownerAccountId || (managerAccountId && managerAccountId !== ownerAccountId)) {
         return { success: false, error: 'User not authenticated.' };
     }
+
+    const owner = await prisma.account.findUnique({
+        where: { id: ownerAccountId },
+        select: { accountType: true },
+    });
+    if (owner?.accountType !== 'individual') {
+        return { success: false, error: 'Only individual accounts can create brand accounts.' };
+    }
+
+    const actorAccountId = ownerAccountId;
 
     const validation = brandCreationSchema.safeParse(data);
     if (!validation.success) {

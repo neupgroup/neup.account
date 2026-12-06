@@ -4,7 +4,6 @@ import { permission } from '@neup/logica/permission';
 import prisma from '@neup/core/database/prisma';
 import crypto from 'crypto';
 import { getPersonalAccountId } from '@/services/account/verify';
-import { checkPermissions } from '@/services/user';
 import { logActivity } from '@/services/log-actions';
 import { logError } from '@neup/logica/logger/files';
 import { createNotification } from '@/services/notifications';
@@ -58,8 +57,8 @@ function generateSingleCode(): string {
 const AUTH_METHOD_BACKUP_TYPE = 'backupCodes';
 
 const servicePermissions = [
-    permission('security.backup_codes.create', 'for_individual', 'service'),
-    permission('security.backup_codes.view', 'for_individual', 'service'),
+    permission('neup_account.security.backup_codes.create', 'for_individual', 'service'),
+    permission('neup_account.security.backup_codes.view', 'for_individual', 'service'),
 ];
 
 function readBackupCodes(detail: unknown): BackupCode[] {
@@ -134,9 +133,7 @@ export async function verifyBackupCode(input: VerifyBackupCodeInput): Promise<Ba
  * Generates and stores a new set of backup codes for the active account.
  */
 export async function generateBackupCode(): Promise<BackupCodeActionResult> {
-	await requireAnyPermission404(['security.backup_codes.create']);
-	const canCreate = await checkPermissions(['security.backup_codes.create']);
-	if (!canCreate) return { success: false, error: 'Permission denied.' };
+	await requireAnyPermission404(['neup_account.security.backup_codes.create']);
 
 	const accountId = await getPersonalAccountId();
 	if (!accountId) return { success: false, error: 'User not authenticated.' };
@@ -189,9 +186,7 @@ export async function generateBackupCode(): Promise<BackupCodeActionResult> {
  * Returns backup codes for the active account.
  */
 export async function getBackupCode(): Promise<BackupCodeActionResult> {
-	await requireAnyPermission404(['security.backup_codes.view']);
-	const canView = await checkPermissions(['security.backup_codes.view']);
-	if (!canView) return { success: false, error: 'Permission denied.' };
+	await requireAnyPermission404(['neup_account.security.backup_codes.view']);
 
 	const accountId = await getPersonalAccountId();
 	if (!accountId) return { success: false, error: 'User not authenticated.' };

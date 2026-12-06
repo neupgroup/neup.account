@@ -1,13 +1,14 @@
 'use server';
 
 import prisma from '@neup/core/database/prisma';
-import { hasAnyPermission, PROFILE_SECTION_PERMISSIONS } from '@/inapp/permissions/profile-permissions';
+import { hasAnyPermission, PROFILE_READ_PERMISSION } from '@/inapp/permissions/profile-permissions';
 import { validateAuthSession } from '@/services/auth/session';
 import { getAccountPermission, getGrantedAccountPermission, getUserProfile } from '@/services/user';
 import { permission } from '@neup/logica/permission';
 import { normalizeApplicationId } from '@/services/applications/identifiers';
 
 const servicePermissions = [
+  permission(PROFILE_READ_PERMISSION, 'for_individual', 'service'),
   permission('profile.display.view.self', 'for_individual', 'service'),
   permission('profile.display.update.self', 'for_individual', 'service'),
   permission('profile.display.view.managed', 'for_individual', 'service'),
@@ -193,7 +194,7 @@ export async function bridgeGetProfile(input: BridgeGetProfileInput): Promise<Br
   ]);
 
   const permissions = Array.from(new Set([...rootPermissions, ...scopedPermissions]));
-  if (!hasAnyPermission(permissions, PROFILE_SECTION_PERMISSIONS.display)) {
+  if (!hasAnyPermission(permissions, [PROFILE_READ_PERMISSION])) {
     return { status: 403, body: { success: false, error: 'forbidden' } };
   }
 

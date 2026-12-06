@@ -3,9 +3,10 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { permission } from '@neup/logica/permission';
 import { getUserProfile, getAccountPermission } from '@/services/user';
 import { notFound } from 'next/navigation';
-import { PROFILE_SECTION_PERMISSIONS, hasAnyPermission } from '@/inapp/permissions/profile-permissions';
+import { PROFILE_READ_PERMISSION, hasAnyPermission } from '@/inapp/permissions/profile-permissions';
 
 const routePermissions = [
+    permission(PROFILE_READ_PERMISSION, 'for_individual', 'default'),
     permission('profile.display.view.self', 'for_individual', 'default'),
     permission('profile.display.update.self', 'for_individual', 'default'),
     permission('profile.display.view.managed', 'for_individual'),
@@ -69,7 +70,7 @@ export async function GET(request: NextRequest) {
     }
 
     const permissions = await getAccountPermission();
-    const canAccess = hasAnyPermission(permissions, PROFILE_SECTION_PERMISSIONS.display);
+    const canAccess = hasAnyPermission(permissions, [PROFILE_READ_PERMISSION]);
     if (!canAccess) {
         notFound();
     }

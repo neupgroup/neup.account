@@ -37,7 +37,7 @@ export async function submitKyc(accountId: string, data: KycSubmissionData): Pro
     }
 
     const canSubmit = accountId === personalAccountId
-        ? await checkPermissions(['profile.kyc.update'])
+        ? true
         : await checkGrantedPermissions(['profile.kyc.update'], personalAccountId, accountId) ||
             await checkPermissions(['profile.kyc.update']);
     if (!canSubmit) {

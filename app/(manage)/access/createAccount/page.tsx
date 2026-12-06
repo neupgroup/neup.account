@@ -7,14 +7,9 @@ import CreateSubbrandPageClient from './subbrand-page-client';
 import { formMetadata } from '@neup/core/metadata';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
 import { getUserProfile } from '@/services/user';
-import {
-    ACCESS_ACCOUNT_BRAND_CREATE_PERMISSIONS,
-    ACCESS_ACCOUNT_DEPENDENT_CREATE_PERMISSIONS,
-} from '@/inapp/permissions/access-view-permissions';
+import { getPersonalAccountId } from '@/services/account/verify';
 
 const pagePermissions = [
-    permission('access.account.brand.create.self', 'for_individual', 'page'),
-    permission('access.account.dependent.create.self', 'for_individual', 'page'),
     permission('linked_accounts.brand.manage', 'for_brand', 'page'),
 ];
 
@@ -49,31 +44,33 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
 
 export default async function CreateAccountPage({ searchParams }: PageProps) {
     const { type, selectedProfile, mode, workingProfile } = await searchParams;
-    const requiredPermissions =
-        type === 'brand'
-            ? ACCESS_ACCOUNT_BRAND_CREATE_PERMISSIONS
-            : type === 'dependent'
-                ? ACCESS_ACCOUNT_DEPENDENT_CREATE_PERMISSIONS
-                : type === 'subbrand' || type === 'branch'
-                    ? (['linked_accounts.brand.manage'] as const)
-                    : null;
-
-    if (!requiredPermissions) {
-        notFound();
-    }
-
-    const accessContext = await resolveAccessProfileContext({
-        selectedProfile,
-        workingProfile,
-        requiredPermissions,
-    });
-
-    if (!accessContext) {
+    let managerAccountId: string;
+    if (type === 'brand' || type === 'dependent') {
+        const personalAccountId = await getPersonalAccountId();
+        if (
+            !personalAccountId ||
+            (selectedProfile && selectedProfile !== personalAccountId) ||
+            (workingProfile && workingProfile !== personalAccountId)
+        ) {
+            notFound();
+        }
+        const personalProfile = await getUserProfile(personalAccountId);
+        if (personalProfile?.accountType !== 'individual') notFound();
+        managerAccountId = personalAccountId;
+    } else if (type === 'subbrand' || type === 'branch') {
+        const accessContext = await resolveAccessProfileContext({
+            selectedProfile,
+            workingProfile,
+            requiredPermissions: ['linked_accounts.brand.manage'],
+        });
+        if (!accessContext) notFound();
+        managerAccountId = accessContext.selectedProfile;
+    } else {
         notFound();
     }
 
     const hrefContext = {
-        selectedProfile: accessContext.selectedProfile,
+        selectedProfile: managerAccountId,
         mode,
         workingProfile,
     };
@@ -82,7 +79,7 @@ export default async function CreateAccountPage({ searchParams }: PageProps) {
     if (type === 'brand') {
         return (
             <CreateBrandPageClient
-                managerAccountId={accessContext.selectedProfile}
+                managerAccountId={managerAccountId}
                 backHref={backHref}
             />
         );
@@ -91,21 +88,21 @@ export default async function CreateAccountPage({ searchParams }: PageProps) {
     if (type === 'dependent') {
         return (
             <CreateDependentPageClient
-                managerAccountId={accessContext.selectedProfile}
+                managerAccountId={managerAccountId}
                 backHref={backHref}
             />
         );
     }
 
     if (type === 'subbrand' || type === 'branch') {
-        const managerProfile = await getUserProfile(accessContext.selectedProfile);
+        const managerProfile = await getUserProfile(managerAccountId);
         if (managerProfile?.accountType !== 'brand' && managerProfile?.accountType !== 'subbrand') {
             notFound();
         }
 
         return (
             <CreateSubbrandPageClient
-                managerAccountId={accessContext.selectedProfile}
+                managerAccountId={managerAccountId}
                 backHref={backHref}
             />
         );

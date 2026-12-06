@@ -7,8 +7,7 @@ import { logActivity } from "@/services/log-actions";
 import { logError } from "@neup/logica/logger/files";
 import prisma from '@neup/core/database/prisma';
 import bcrypt from "bcryptjs";
-import { requireAnyPermission404 } from "@/services/account/permission-guards";
-import { DATA_PRIVACY_PERMISSION_GROUPS } from "@/inapp/permissions/data-permissions";
+import { requirePersonalAccount404 } from "@/services/account/permission-guards";
 
 const formSchema = z.object({
     inactivityDays: z.string().min(1, "Please select a time period."),
@@ -16,8 +15,8 @@ const formSchema = z.object({
 });
 
 const servicePermissions = [
-    permission("data.materialization.view", "for_individual", "service"),
-    permission("data.materialization.modify", "for_individual", "service"),
+    permission("neup_account.data.materialization.view", "for_individual", "service"),
+    permission("neup_account.data.materialization.modify", "for_individual", "service"),
 ];
 
 
@@ -25,7 +24,7 @@ const servicePermissions = [
  * Function scheduleMaterialization.
  */
 export async function scheduleMaterialization(data: z.infer<typeof formSchema>, geolocation?: string): Promise<{ success: boolean; error?: string; }> {
-    await requireAnyPermission404(DATA_PRIVACY_PERMISSION_GROUPS.materialization);
+    await requirePersonalAccount404();
 
     const accountId = await getActiveAccountId();
     if (!accountId) {

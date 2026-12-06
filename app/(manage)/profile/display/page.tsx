@@ -25,17 +25,12 @@ import { cn } from '@neup/core/utils'
 import { Check, Loader2, UploadCloud } from '@/components/icons'
 import { TitleSet } from '@neup/components/elements/titleset';
 import { Separator } from '@neup/components/ui/separator'
-import { PROFILE_SECTION_PERMISSIONS, hasAnyPermission } from '@/inapp/permissions/profile-permissions'
+import { PROFILE_SECTION_PERMISSIONS, PROFILE_READ_PERMISSION, hasAnyPermission } from '@/inapp/permissions/profile-permissions'
 import { permission } from '@neup/logica/permission';
 import { useSelectedProfilePage } from '../use-selected-profile-page';
 
 const pagePermissions = [
-  permission('profile.display.view.self', 'for_individual', 'page'),
-  permission('profile.display.update.self', 'for_individual', 'page'),
-  permission('profile.display.view.managed', 'for_individual', 'page'),
-  permission('profile.display.update.managed', 'for_individual', 'page'),
-  permission('profile.display.view.root', 'for_individual', 'page'),
-  permission('profile.display.update.root', 'for_individual', 'page'),
+  permission(PROFILE_READ_PERMISSION, 'for_individual', 'page'),
 ];
 
 const photoFormSchema = z.object({
@@ -64,6 +59,7 @@ export default function DisplayInfoPage() {
     const {
         profile: sessionProfile,
         accountId: sessionAccountId,
+        personalAccountId,
         permissions: sessionPermissions,
         loading: sessionLoading,
         refetch: refetchSession,
@@ -71,6 +67,7 @@ export default function DisplayInfoPage() {
     const {
         selectedProfile,
         selectedProfileDenied,
+        hasFullPersonalAccess,
         loadingSelectedProfile,
         targetAccountId,
         targetPermissions,
@@ -80,6 +77,7 @@ export default function DisplayInfoPage() {
     } = useSelectedProfilePage({
         requiredPermissions: PROFILE_SECTION_PERMISSIONS.display,
         sessionAccountId,
+        personalAccountId,
         sessionPermissions,
         sessionProfile,
     });
@@ -100,7 +98,7 @@ export default function DisplayInfoPage() {
         notFound();
     }
 
-    if (!sessionLoading && !loadingSelectedProfile && !hasAnyPermission(targetPermissions, PROFILE_SECTION_PERMISSIONS.display)) {
+    if (!sessionLoading && !loadingSelectedProfile && !hasFullPersonalAccess && !hasAnyPermission(targetPermissions, PROFILE_SECTION_PERMISSIONS.display)) {
         notFound();
     }
 

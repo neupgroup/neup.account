@@ -15,8 +15,6 @@ import { getAccessibleAccounts } from '@/services/manage/accounts';
 import { hasAnyPermission } from '@/inapp/permissions/profile-permissions';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
 import {
-  ACCESS_ACCOUNT_BRAND_CREATE_PERMISSIONS,
-  ACCESS_ACCOUNT_DEPENDENT_CREATE_PERMISSIONS,
   ACCESS_ACCOUNTS_SWITCH_PERMISSIONS,
   ACCESS_APPLICATION_VIEW_PERMISSIONS,
   ACCESS_BLOCK_VIEW_PERMISSIONS,
@@ -28,6 +26,7 @@ import {
   ACCESS_VIEW_PERMISSIONS,
 } from '@/inapp/permissions/access-view-permissions';
 import { formMetadata } from '@neup/core/metadata';
+import { getPersonalAccountId } from '@/services/account/verify';
 
 const pagePermissions = [
   permission('access.view.self', 'for_individual', 'page'),
@@ -35,8 +34,6 @@ const pagePermissions = [
   permission('access.connection.view.self', 'for_individual', 'page'),
   permission('access.application.view.self', 'for_individual', 'page'),
   permission('access.linked_account.view.self', 'for_individual', 'page'),
-  permission('access.account.brand.create.self', 'for_individual', 'page'),
-  permission('access.account.dependent.create.self', 'for_individual', 'page'),
   permission('access.family.member.update.self', 'for_individual', 'page'),
   permission('access.family.partner.update.self', 'for_individual', 'page'),
   permission('access.invitations.view.self', 'for_individual', 'page'),
@@ -70,12 +67,14 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
 }
 
 function LinkAndCreateFeatures({
+  canLinkAccounts,
   canCreateBrand,
   canCreateDependent,
   linkHref,
   brandHref,
   dependentHref,
 }: {
+  canLinkAccounts: boolean;
   canCreateBrand: boolean;
   canCreateDependent: boolean;
   linkHref: string;
@@ -84,12 +83,14 @@ function LinkAndCreateFeatures({
 }) {
   return (
     <>
-      <ListItem
-        icon={FolderGit2}
-        title="Link Other Accounts"
-        description="Connect third-party platforms like WhatsApp."
-        href={linkHref}
-      />
+      {canLinkAccounts && (
+        <ListItem
+          icon={FolderGit2}
+          title="Link Other Accounts"
+          description="Connect third-party platforms like WhatsApp."
+          href={linkHref}
+        />
+      )}
       {canCreateBrand && (
         <ListItem
           icon={Building}
@@ -190,13 +191,31 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
     notFound();
   }
 
-  const accessContext = await resolveAccessProfileContext({
+  let accessContext = await resolveAccessProfileContext({
     selectedProfile,
     workingProfile,
     requiredPermissions: ACCESS_VIEW_PERMISSIONS,
   });
 
-  if (!accessContext) notFound();
+  if (!accessContext) {
+    const personalAccountId = await getPersonalAccountId();
+    if (
+      !personalAccountId ||
+      (selectedProfile && selectedProfile !== personalAccountId) ||
+      (workingProfile && workingProfile !== personalAccountId)
+    ) {
+      notFound();
+    }
+    accessContext = {
+      signedInProfile: personalAccountId,
+      workingProfile: personalAccountId,
+      selectedProfile: personalAccountId,
+      permissions: [],
+      isSelf: true,
+      isWorkingAsSignedIn: true,
+      accessMode: 'self',
+    };
+  }
 
   const selectedAccountId = accessContext.selectedProfile;
   const directGroup = await getDirectAccessGroup(selectedAccountId, { skipPermissionCheck: true });
@@ -205,6 +224,9 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
   const [activeProfile] = await Promise.all([
     getUserProfile(selectedAccountId),
   ]);
+  if (accessContext.accessMode === 'self' && accessContext.permissions.length === 0 && activeProfile?.accountType !== 'individual') {
+    notFound();
+  }
   const permissions = accessContext.permissions;
   const allowsFamilySettings =
     activeProfile?.accountType === 'individual' || activeProfile?.accountType === 'dependent';
@@ -212,8 +234,8 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
   const canViewConnections = hasAnyPermission(permissions, ACCESS_CONNECTION_VIEW_PERMISSIONS);
   const canViewApplications = hasAnyPermission(permissions, ACCESS_APPLICATION_VIEW_PERMISSIONS);
   const showLinkedAccounts = hasAnyPermission(permissions, LINKED_ACCOUNT_NAV_PERMISSIONS);
-  const canCreateBrand = hasAnyPermission(permissions, ACCESS_ACCOUNT_BRAND_CREATE_PERMISSIONS);
-  const canCreateDependent = hasAnyPermission(permissions, ACCESS_ACCOUNT_DEPENDENT_CREATE_PERMISSIONS);
+  const canCreateBrand = accessContext.isSelf && activeProfile?.accountType === 'individual';
+  const canCreateDependent = canCreateBrand;
   const canViewFamily =
     allowsFamilySettings &&
     hasAnyPermission(permissions, [...ACCESS_FAMILY_MEMBER_UPDATE_PERMISSIONS, ...ACCESS_FAMILY_PARTNER_UPDATE_PERMISSIONS]);
@@ -244,7 +266,7 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
       showConnections={canViewConnections}
       showApplications={canViewApplications}
     >
-      {showLinkedAccounts && (
+      {(showLinkedAccounts || canCreateBrand) && (
         <div className="space-y-2">
           <TitleSet level={2}
             title="Link & Create Accounts"
@@ -255,6 +277,7 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
           <Card>
             <CardContent className="divide-y p-0">
               <LinkAndCreateFeatures
+                canLinkAccounts={showLinkedAccounts}
                 canCreateBrand={canCreateBrand}
                 canCreateDependent={canCreateDependent}
                 linkHref={buildAccessHref('/access/link', childHrefContext)}

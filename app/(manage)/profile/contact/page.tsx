@@ -19,13 +19,12 @@ import { PhoneInput } from "@neup/components/ui/phone-input"
 import { useSession } from '@/inapp/auth/session-context'
 import { BackButton } from '@neup/components/elements/backButton'
 import { Separator } from '@neup/components/ui/separator'
-import { PROFILE_SECTION_PERMISSIONS, hasAnyPermission } from '@/inapp/permissions/profile-permissions'
+import { PROFILE_SECTION_PERMISSIONS, PROFILE_READ_PERMISSION, hasAnyPermission } from '@/inapp/permissions/profile-permissions'
 import { permission } from '@neup/logica/permission';
 import { useSelectedProfilePage } from '../use-selected-profile-page';
 
 const pagePermissions = [
-  permission('profile.contact.view.self', 'for_individual', 'page'),
-  permission('profile.contact.update.self', 'for_individual', 'page'),
+  permission(PROFILE_READ_PERMISSION, 'for_individual', 'page'),
 ];
 
 const contactFormSchema = z.object({
@@ -45,11 +44,13 @@ export default function ContactPage() {
     const {
         profile: sessionProfile,
         accountId: sessionAccountId,
+        personalAccountId,
         permissions: sessionPermissions,
         loading: sessionLoading,
     } = useSession();
     const {
         selectedProfileDenied,
+        hasFullPersonalAccess,
         loadingSelectedProfile,
         targetAccountId,
         targetPermissions,
@@ -57,6 +58,7 @@ export default function ContactPage() {
     } = useSelectedProfilePage({
         requiredPermissions: PROFILE_SECTION_PERMISSIONS.contact,
         sessionAccountId,
+        personalAccountId,
         sessionPermissions,
         sessionProfile,
     });
@@ -65,7 +67,7 @@ export default function ContactPage() {
         notFound();
     }
 
-    if (!sessionLoading && !loadingSelectedProfile && !hasAnyPermission(targetPermissions, PROFILE_SECTION_PERMISSIONS.contact)) {
+    if (!sessionLoading && !loadingSelectedProfile && !hasFullPersonalAccess && !hasAnyPermission(targetPermissions, PROFILE_SECTION_PERMISSIONS.contact)) {
         notFound();
     }
 

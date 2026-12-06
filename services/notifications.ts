@@ -7,6 +7,7 @@ import { revalidatePath } from 'next/cache';
 import { getUserProfile } from '@/services/user';
 import { notFound } from 'next/navigation';
 import { hasSelectedAccountAnyPermission } from '@/services/account/profile-permissions';
+import { NOTIFICATION_ACTION_PERMISSIONS } from '@/inapp/permissions/profile-permissions';
 
 /**
  * Type Notification.
@@ -109,7 +110,7 @@ export async function getNotifications(): Promise<AllNotifications> {
     const accountId = await getActiveAccountId();
     if (!accountId) return { sticky: [], requests: [], other: [] };
 
-    const canView = await hasSelectedAccountAnyPermission(accountId, ['notification.read']);
+    const canView = await hasSelectedAccountAnyPermission(accountId, [NOTIFICATION_ACTION_PERMISSIONS.list]);
     if (!canView) {
         notFound();
     }
@@ -197,7 +198,7 @@ export async function markNotificationAsRead(notificationId: string): Promise<{ 
     const accountId = await getActiveAccountId();
     if (!accountId) return { success: false };
 
-    const canMarkAsRead = await hasSelectedAccountAnyPermission(accountId, ['notification.read']);
+    const canMarkAsRead = await hasSelectedAccountAnyPermission(accountId, [NOTIFICATION_ACTION_PERMISSIONS.read]);
     if (!canMarkAsRead) return { success: false };
 
     try {
@@ -211,6 +212,33 @@ export async function markNotificationAsRead(notificationId: string): Promise<{ 
         logError('database', error, 'markNotificationAsRead');
         return { success: false };
     }
+}
+
+/** Loads one notification from the active account after checking its view action permission. */
+export async function getNotification(notificationId: string): Promise<Notification | null> {
+    const accountId = await getActiveAccountId();
+    if (!accountId) return null;
+
+    if (!await hasSelectedAccountAnyPermission(accountId, [NOTIFICATION_ACTION_PERMISSIONS.view])) return null;
+
+    const notification = await prisma.notification.findFirst({
+        where: { id: notificationId, accountId },
+    });
+    if (!notification) return null;
+
+    const createdAt = dateToISOString(notification.createdAt);
+    if (!createdAt) return null;
+
+    return {
+        id: notification.id,
+        isRead: notification.read,
+        createdAt,
+        deletableOn: dateToISOString(notification.deletableOn),
+        action: notification.action || 'info',
+        message: notification.message || undefined,
+        persistence: notification.persistence as Notification['persistence'],
+        noticeType: notification.type as Notification['noticeType'],
+    };
 }
 
 

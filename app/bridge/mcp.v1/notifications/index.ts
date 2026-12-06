@@ -2,9 +2,9 @@ import { checkPermissions } from '@/services/user';
 import { deleteNotification, getNotifications, markNotificationAsRead } from '@/services/notifications';
 import { createMcpToolResult, type McpToolModule } from '../basics/types';
 
-/** Gets the current account's notifications after checking its read permission. */
+/** Gets the current account's notifications after checking its list permission. */
 async function executeGetNotifications() {
-  if (!(await checkPermissions(['notification.read']))) {
+  if (!(await checkPermissions(['neup_account.notifications.list']))) {
     return createMcpToolResult({ success: false, error: 'Permission denied.' }, true);
   }
   return createMcpToolResult({ success: true, notifications: await getNotifications() });

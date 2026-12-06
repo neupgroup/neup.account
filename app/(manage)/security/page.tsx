@@ -4,29 +4,28 @@ import { ListItem } from '@/components/ui/ListItem';
 import { TitleSet } from '@neup/components/elements/titleset';
 import { permission } from '@neup/logica/permission';
 import { notFound } from 'next/navigation';
-import { requireAnyPermission404 } from '@/services/account/permission-guards';
+import { SECURITY_HUB_ITEMS } from '@/inapp/permissions/security-permissions';
 import { hasAnyPermission } from '@/inapp/permissions/profile-permissions';
-import { SECURITY_HUB_ITEMS, SECURITY_HUB_PERMISSIONS } from '@/inapp/permissions/security-permissions';
 import { getCurrentAccountPermission } from '@/services/user';
 import { getActiveAccountId } from '@/services/account/verify';
 
 const pagePermissions = [
-    permission('security.pass.modify.self', 'for_individual', 'page'),
-    permission('security.totp.add.self', 'for_individual', 'page'),
-    permission('security.totp.remove.self', 'for_individual', 'page'),
-    permission('security.backup_codes.view.self', 'for_individual', 'page'),
-    permission('security.backup_codes.create.self', 'for_individual', 'page'),
-    permission('security.recovery_accounts.view.self', 'for_individual', 'page'),
-    permission('security.recovery_accounts.add.self', 'for_individual', 'page'),
-    permission('security.recovery_accounts.remove.self', 'for_individual', 'page'),
-    permission('security.recovery_phone.view.self', 'for_individual', 'page'),
-    permission('security.recovery_phone.add.self', 'for_individual', 'page'),
-    permission('security.recovery_phone.remove.self', 'for_individual', 'page'),
-    permission('security.recovery_email.view.self', 'for_individual', 'page'),
-    permission('security.recovery_email.add.self', 'for_individual', 'page'),
-    permission('security.recovery_email.remove.self', 'for_individual', 'page'),
-    permission('security.login_devices.view.self', 'for_individual', 'page'),
-    permission('security.recent_activities.view.self', 'for_individual', 'page'),
+    permission('neup_account.security.password.modify', 'for_individual', 'page'),
+    permission('neup_account.security.totp.add', 'for_individual', 'page'),
+    permission('neup_account.security.totp.remove', 'for_individual', 'page'),
+    permission('neup_account.security.backup_codes.view', 'for_individual', 'page'),
+    permission('neup_account.security.backup_codes.create', 'for_individual', 'page'),
+    permission('neup_account.security.recovery_accounts.view', 'for_individual', 'page'),
+    permission('neup_account.security.recovery_accounts.add', 'for_individual', 'page'),
+    permission('neup_account.security.recovery_accounts.remove', 'for_individual', 'page'),
+    permission('neup_account.security.recovery_phone.view', 'for_individual', 'page'),
+    permission('neup_account.security.recovery_phone.add', 'for_individual', 'page'),
+    permission('neup_account.security.recovery_phone.remove', 'for_individual', 'page'),
+    permission('neup_account.security.recovery_email.view', 'for_individual', 'page'),
+    permission('neup_account.security.recovery_email.add', 'for_individual', 'page'),
+    permission('neup_account.security.recovery_email.remove', 'for_individual', 'page'),
+    permission('neup_account.security.login_devices.view', 'for_individual', 'page'),
+    permission('neup_account.security.recent_activities.view', 'for_individual', 'page'),
     permission('access.connection.view.self', 'for_individual', 'page'),
     permission('access.connection.add.self', 'for_individual', 'page'),
     permission('access.connection.remove.self', 'for_individual', 'page'),
@@ -56,10 +55,11 @@ export default async function SecurityPage() {
     notFound();
   }
 
-  await requireAnyPermission404(SECURITY_HUB_PERMISSIONS);
-
   const permissions = await getCurrentAccountPermission();
-  const visibleItems = SECURITY_HUB_ITEMS.filter((item) => hasAnyPermission(permissions, item.permissions));
+  const visibleItems = SECURITY_HUB_ITEMS.filter((item) =>
+    item.permissions.some((permission) => permission.startsWith('neup_account.security.')) ||
+    hasAnyPermission(permissions, item.permissions),
+  );
 
   const sections = (Object.keys(SECTION_META) as Array<keyof typeof SECTION_META>).map((section) => ({
     ...SECTION_META[section],

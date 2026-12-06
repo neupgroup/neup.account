@@ -8,7 +8,7 @@ import { logError } from '@neup/logica/logger/files';
 import { requireAnyPermission404 } from '@/services/account/permission-guards';
 
 const servicePermissions = [
-    permission('security.login_devices.view', 'for_individual', 'service'),
+    permission('neup_account.security.login_devices.view', 'for_individual', 'service'),
 ];
 
 export type ManagedSession = {
@@ -24,7 +24,7 @@ export type ManagedSession = {
  * Function getUserSessions.
  */
 export async function getUserSessions(): Promise<ManagedSession[]> {
-    await requireAnyPermission404(['security.login_devices.view']);
+    await requireAnyPermission404(['neup_account.security.login_devices.view']);
     try {
         const accountId = await getActiveAccountId();
         if (!accountId) {
@@ -65,22 +65,20 @@ export async function getUserSessions(): Promise<ManagedSession[]> {
  * Function logoutSessionById.
  */
 export async function logoutSessionById(sessionId: string): Promise<{ success: boolean, error?: string }> {
-    await requireAnyPermission404(['security.login_devices.view']);
+    await requireAnyPermission404(['neup_account.security.login_devices.view']);
     if (!sessionId) {
         return { success: false, error: "Session ID is required." };
     }
+    const accountId = await getActiveAccountId();
+    if (!accountId) return { success: false, error: "User not authenticated." };
     try {
-        await prisma.$transaction([
-            prisma.authnSession.update({
-                where: { id: sessionId },
-                data: { validTill: new Date() }
-            })
-        ]);
+        const updated = await prisma.authnSession.updateMany({
+            where: { id: sessionId, accountId },
+            data: { validTill: new Date() },
+        });
+        if (!updated.count) return { success: false, error: "Session not found." };
         
-        const accountId = await getActiveAccountId();
-        if (accountId) {
-            await logActivity(accountId, `Remote Logout of Session ${sessionId}`, 'Success');
-        }
+        await logActivity(accountId, `Remote Logout of Session ${sessionId}`, 'Success');
 
         return { success: true };
     } catch (error) {
@@ -94,7 +92,7 @@ export async function logoutSessionById(sessionId: string): Promise<{ success: b
  * Function logoutAllOtherSessions.
  */
 export async function logoutAllOtherSessions(): Promise<{ success: boolean, error?: string }> {
-    await requireAnyPermission404(['security.login_devices.view']);
+    await requireAnyPermission404(['neup_account.security.login_devices.view']);
     try {
         const currentSession = await getActiveSession();
         if (!currentSession) {

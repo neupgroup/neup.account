@@ -5,9 +5,15 @@ import { permission } from '@neup/logica/permission';
 import {
   hasAnyPermission,
   PROFILE_DISPLAY_PERMISSION_GROUPS,
+  PROFILE_READ_PERMISSION,
 } from '@/inapp/permissions/profile-permissions';
 
 const helperPermissions = [
+  permission('neup_account.notifications.list', 'for_individual', 'helper'),
+  permission('neup_account.notifications.view', 'for_individual', 'helper'),
+  permission('neup_account.notifications.read', 'for_individual', 'helper'),
+  permission(PROFILE_READ_PERMISSION, 'for_individual', 'helper'),
+  permission(`${PROFILE_READ_PERMISSION}.root`, 'for_individual', 'helper'),
   permission('profile.display.view.self', 'for_individual', 'helper'),
   permission('profile.display.update.self', 'for_individual', 'helper'),
   permission('profile.display.view.managed', 'for_individual', 'helper'),
@@ -108,11 +114,13 @@ export async function hasSelectedAccountAnyPermission(
    */
   if (!requiredPermissions.length) return true;
 
-  const { personalAccountId, isSelf } = await getAccountSelectorContext();
+  const { personalAccountId, activeAccountId, isSelf } = await getAccountSelectorContext();
   if (!personalAccountId) return false;
 
-  if (isSelf && targetAccountId === personalAccountId) {
-    return checkPermissions(requiredPermissions);
+  if (isSelf && activeAccountId === personalAccountId && targetAccountId === personalAccountId) return true;
+
+  if (targetAccountId === personalAccountId) {
+    return checkPermissions(requiredPermissions, personalAccountId);
   }
 
   const results = await Promise.all(
@@ -158,24 +166,25 @@ export async function hasProfileDisplayPermission(
    *
    * ::end
    */
-  const { personalAccountId, isSelf } = await getAccountSelectorContext();
+  const { personalAccountId } = await getAccountSelectorContext();
   if (!personalAccountId) return false;
 
-  const selfPermission = action === 'view'
-    ? PROFILE_DISPLAY_PERMISSION_GROUPS.self[0]
-    : PROFILE_DISPLAY_PERMISSION_GROUPS.self[1];
+  if (action === 'view') {
+    const [canManageTarget, canRootAccess] = await Promise.all([
+      checkGrantedPermissions([PROFILE_READ_PERMISSION], personalAccountId, targetAccountId),
+      checkPermissions([`${PROFILE_READ_PERMISSION}.root`]),
+    ]);
+    return canManageTarget || canRootAccess;
+  }
+
   const managedPermission = action === 'view'
     ? PROFILE_DISPLAY_PERMISSION_GROUPS.managed[0]
     : PROFILE_DISPLAY_PERMISSION_GROUPS.managed[1];
   const rootPermission = action === 'view'
     ? PROFILE_DISPLAY_PERMISSION_GROUPS.root[0]
     : PROFILE_DISPLAY_PERMISSION_GROUPS.root[1];
-
-  if (isSelf && targetAccountId === personalAccountId) {
-    return (
-      await checkPermissions([selfPermission]) ||
-      await checkPermissions([rootPermission])
-    );
+  if (targetAccountId === personalAccountId) {
+    return true;
   }
 
   const [canManageTarget, canRootAccess] = await Promise.all([

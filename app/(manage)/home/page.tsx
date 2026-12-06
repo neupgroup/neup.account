@@ -17,7 +17,7 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = formMetadata({ title: 'Homepage' });
 
 const pagePermissions = [
-  permission('notification.read', 'for_individual', 'page'),
+  permission('neup_account.notifications.list', 'for_individual', 'page'),
   permission('payment.subscriptions.show', 'for_individual', 'page'),
   permission('root.account.view', 'for_individual', 'page'),
 ];
@@ -34,7 +34,7 @@ export default async function HomePage() {
     const showPersonalSettings = accountType === 'individual';
 
     const [canViewNotifications, canViewBilling, canFindUser] = await Promise.all([
-        checkPermissions(['notification.read']),
+        checkPermissions(['neup_account.notifications.list']),
         checkPermissions(['payment.subscriptions.show']),
         checkPermissions(['root.account.view']),
     ]);

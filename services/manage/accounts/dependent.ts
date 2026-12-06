@@ -14,16 +14,13 @@ import { ensureAccessGrant } from '@/services/access-model';
 import { checkPermissions, getUserProfile, getUserNeupIds } from '@/services/user';
 import { activityAction } from '@/services/activity-action';
 import { requireAnyPermission404 } from '@/services/account/permission-guards';
-import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
 import {
-  ACCESS_ACCOUNT_DEPENDENT_CREATE_PERMISSIONS,
   ACCESS_LINKED_ACCOUNT_VIEW_PERMISSIONS,
 } from '@/inapp/permissions/access-view-permissions';
 import { assignDefaultRole } from '@/services/auth/assignDefaultRole';
 
 const servicePermissions = [
   permission('access.linked_account.view.self', 'for_individual', 'service'),
-  permission('access.account.dependent.create.self', 'for_individual', 'service'),
 ];
 
 const DEPENDENT_ACCOUNT_MANAGEMENT_PERMISSIONS = [
@@ -126,20 +123,20 @@ export async function createDependentAccount(
     managerAccountId?: string | null,
     geolocation?: string,
 ) {
-    const accessContext = await resolveAccessProfileContext({
-        selectedProfile: managerAccountId,
-        requiredPermissions: ACCESS_ACCOUNT_DEPENDENT_CREATE_PERMISSIONS,
-    });
-
-    if (!accessContext) {
-        return { success: false, error: "You do not have permission to create a dependent account." };
-    }
-
-    const guardianAccountId = accessContext.selectedProfile;
-    const actorAccountId = accessContext.signedInProfile;
-    if (!guardianAccountId || !actorAccountId) {
+    const guardianAccountId = await getPersonalAccountId();
+    if (!guardianAccountId || (managerAccountId && managerAccountId !== guardianAccountId)) {
         return { success: false, error: "Guardian not authenticated." };
     }
+
+    const guardian = await prisma.account.findUnique({
+        where: { id: guardianAccountId },
+        select: { accountType: true },
+    });
+    if (guardian?.accountType !== 'individual') {
+        return { success: false, error: "Only individual accounts can create dependent accounts." };
+    }
+
+    const actorAccountId = guardianAccountId;
 
     const validation = dependentFormSchema.safeParse(data);
     if (!validation.success) {

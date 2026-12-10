@@ -58,10 +58,17 @@ function formatAbsolute(date: Date): string {
     });
 }
 
-/** Replaces legacy profile image action strings containing full URLs with their concise action code. */
+/** Converts stored action syntax into a readable activity description. */
 function getActivityTitle(action: string): string {
-    if (/^profile\.displayImage\.changedFrom\([\s\S]*\)\.changedTo\([\s\S]*\)$/.test(action)) {
-        return 'profile.displayImage.update';
+    if (action === 'profile.displayImage.update') {
+        return 'updated the profile image';
+    }
+    if (action === 'login') {
+        return 'logged in';
+    }
+    const displayImageChange = /^profile\.displayImage\.changedFrom\(/.test(action);
+    if (displayImageChange) {
+        return 'updated the profile image';
     }
     return action;
 }
@@ -114,8 +121,8 @@ function ActivityRow({
             <div className="flex-1 min-w-0">
                 <p className="min-w-0 truncate text-sm leading-snug">
                     <span className="font-medium">{displayName}</span>
-                    {' '}performed{' '}
-                    <span className="font-medium text-foreground">"{getActivityTitle(log.action)}"</span>
+                    {' '}
+                    <span className="font-medium text-foreground">{getActivityTitle(log.action)}</span>
                 </p>
                 <p className="mt-1 break-words text-xs text-muted-foreground [overflow-wrap:anywhere]">
                     from IP <span className="break-all font-mono">{log.ip}</span>

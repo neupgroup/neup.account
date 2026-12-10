@@ -31,6 +31,12 @@ const accountManagementFeatures = (accountId: string) => [
   },
   {
     iconKey: 'verification' as const,
+    title: 'Security',
+    description: 'Review sign-in methods, active sessions, and recent security activity.',
+    href: `/manage/${accountId}/security`,
+  },
+  {
+    iconKey: 'verification' as const,
     title: 'Access',
     description: 'Grant direct access to other accounts without invitations.',
     href: `/access?selectedProfile=${encodeURIComponent(accountId)}`,

@@ -49,7 +49,6 @@
 - [ ] Add Neup documentation blocks for selected-account access pages in `app/(manage)/access/page.tsx`, `app/(manage)/access/connection/page.tsx`, and `app/(manage)/access/application/page.tsx`.
 - [ ] Add Neup documentation blocks for `app/(manage)/application/users/page.tsx` and `app/(manage)/application/users/[connId]/page.tsx`, which currently expose application-user pages without structured page-level documentation.
 - [ ] Add a Neup documentation block for `app/(manage)/application/add/page.tsx`, which currently exposes the application-creation page without structured page-level documentation.
-- [ ] Add Neup documentation blocks for selected-account profile detail pages in `app/(manage)/profile/display/page.tsx`, `app/(manage)/profile/legal/page.tsx`, `app/(manage)/profile/contact/page.tsx`, `app/(manage)/profile/neupid/page.tsx`, `app/(manage)/profile/demographics/page.tsx`, and `app/(manage)/profile/documents/page.tsx`.
 - [ ] Upgrade KYC profile document service documentation in `services/manage/profile/documents.ts` so it uses Neup documentation blocks instead of plain comments.
 - [ ] Upgrade managed-account NeupID service documentation in `services/manage/accounts/neupid.ts` so it uses Neup documentation blocks instead of plain comments.
 - [ ] Add Neup documentation blocks for shared UI/metadata helpers in `components/ui/list-item.tsx`, `components/ui/primary-header.tsx`, and `neup.core/metadata.ts`.

@@ -15,7 +15,7 @@ import { getAITextResponse } from '@/services/shared/ai';
 import { logDisplayImageResourceForAccount } from '@/services/manage/site/resources';
 import { dispatchAccountUpdatedEvent, type AccountUpdateEventField } from '@/services/applications/account-update-events';
 import { extractGenderFromDetails, resolveDisplayImage } from '@/inapp/display-image';
-import { assertHasProfileDisplayPermission } from '@/services/account/profile-permissions';
+import { assertHasProfileDisplayPermission, hasProfileDisplayPermission } from '@/services/account/profile-permissions';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
 import { createNotification } from '@/services/notifications';
 
@@ -175,7 +175,7 @@ export async function getSelectedProfilePageData(input: {
      *
      * ::public
      *
-     * Use this from `/profile/*?selectedProfile=[id]` screens so they render the selected account without switching the active account.
+     * Use this from `/profile?selectedProfile=[id]` to render a selected account without switching the active account.
      *
      * ::public end
      *
@@ -199,6 +199,10 @@ export async function getSelectedProfilePageData(input: {
             profile,
             permissions: [],
         };
+    }
+
+    if (input.requiredPermissions.length === 0 && !await hasProfileDisplayPermission(input.selectedProfile, 'view')) {
+        return null;
     }
 
     const accessContext = await resolveAccessProfileContext({
@@ -1035,7 +1039,7 @@ export async function updateBrandLegalProfile(
         });
 
         revalidatePath('/manage/profile');
-        revalidatePath('/manage/profile/legal');
+        revalidatePath('/manage/profile');
 
         return { success: true, message: 'Brand legal information updated successfully.' };
     } catch (error) {

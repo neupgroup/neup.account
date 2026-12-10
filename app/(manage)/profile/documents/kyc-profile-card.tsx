@@ -19,7 +19,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Alert, AlertDescription, AlertTitle } from '@neup/components/ui/alert';
 import { BackButton } from '@neup/components/elements/backButton';
 import { Skeleton } from '@neup/components/ui/skeleton';
-import { Loader2, Camera, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { Loader2, Camera, ShieldCheck, CheckCircle2, ChevronDown } from 'lucide-react';
 import { useSession } from '@/inapp/auth/session-context';
 import { PROFILE_SECTION_PERMISSIONS, PROFILE_READ_PERMISSION, hasAnyPermission } from '@/inapp/permissions/profile-permissions';
 import { permission } from '@neup/logica/permission';
@@ -36,6 +36,9 @@ import {
 } from "@neup/components/ui/alert-dialog"
 import { redirectInApp } from '@neup/core/helpers/link/navigation';
 import { useSelectedProfilePage } from '../use-selected-profile-page';
+import { CardGroupItem } from '@/components/ui/card-group';
+import { Separator } from '@neup/components/ui/separator';
+import { cn } from '@neup/core/utils';
 
 const pagePermissions = [
     permission(PROFILE_READ_PERMISSION, 'for_individual', 'page'),
@@ -59,21 +62,31 @@ function dataURLtoFile(dataurl: string, filename: string): File {
 }
 
 
-function WebcamCapture({ onCapture }: { onCapture: (file: File) => void }) {
+function WebcamCapture({ onCapture, enabled = true }: { onCapture: (file: File) => void; enabled?: boolean }) {
     const videoRef = useRef<HTMLVideoElement>(null);
+    const streamRef = useRef<MediaStream | null>(null);
     const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
+    const [cameraRequested, setCameraRequested] = useState(false);
     const {toast} = useToast();
 
     useEffect(() => {
+        if (!enabled || !cameraRequested) return;
+        let active = true;
         const getCameraPermission = async () => {
         try {
             const stream = await navigator.mediaDevices.getUserMedia({video: true});
+            if (!active) {
+                stream.getTracks().forEach(track => track.stop());
+                return;
+            }
+            streamRef.current = stream;
             setHasCameraPermission(true);
 
             if (videoRef.current) {
             videoRef.current.srcObject = stream;
             }
         } catch (error) {
+            if (!active) return;
             console.error('Error accessing camera:', error);
             setHasCameraPermission(false);
             toast({
@@ -84,15 +97,20 @@ function WebcamCapture({ onCapture }: { onCapture: (file: File) => void }) {
         }
         };
 
-        getCameraPermission();
+        void getCameraPermission();
 
         return () => {
-             if (videoRef.current && videoRef.current.srcObject) {
-                const stream = videoRef.current.srcObject as MediaStream;
-                stream.getTracks().forEach(track => track.stop());
-            }
+            active = false;
+            streamRef.current?.getTracks().forEach(track => track.stop());
+            streamRef.current = null;
+            if (videoRef.current) videoRef.current.srcObject = null;
         }
-    }, [toast]);
+    }, [cameraRequested, enabled, toast]);
+
+    /** Starts the camera only after the user explicitly asks to open it. */
+    function openCamera() {
+        setCameraRequested(true);
+    }
     
     const handleCapture = () => {
         if (videoRef.current) {
@@ -108,22 +126,24 @@ function WebcamCapture({ onCapture }: { onCapture: (file: File) => void }) {
 
     return (
         <div className="space-y-2">
-            <video ref={videoRef} className="w-full aspect-video rounded-md bg-muted" autoPlay muted playsInline />
+            {cameraRequested && <video ref={videoRef} className="w-full aspect-video rounded-md bg-muted" autoPlay muted playsInline />}
+            {!cameraRequested && (
+                <Button variant="primary" type="solid" htmlType="button" onClick={openCamera} disabled={!enabled} preIcon={<Camera className="h-4 w-4" />}>
+                    Open camera for selfie
+                </Button>
+            )}
             {hasCameraPermission === false && (
                 <Alert variant="destructive">
                     <AlertTitle>Camera Access Required</AlertTitle>
                     <AlertDescription>Please allow camera access to use this feature.</AlertDescription>
                 </Alert>
             )}
-            <Button variant="primary" type="solid" htmlType="button" onClick={handleCapture} disabled={!hasCameraPermission} preIcon={<Camera className=" h-4 w-4" />}>
-
-                Capture Selfie
-            </Button>
+            {cameraRequested && <Button variant="primary" type="solid" htmlType="button" onClick={handleCapture} disabled={!hasCameraPermission} preIcon={<Camera className="h-4 w-4" />}>Capture Selfie</Button>}
         </div>
     );
 }
 
-export default function KycPage() {
+export default function KycPage({ inline = false }: { inline?: boolean } = {}) {
     const [isPending, startTransition] = useTransition();
     const router = useRouter();
     const { toast } = useToast();
@@ -143,18 +163,18 @@ export default function KycPage() {
         targetPermissions,
         profileBackHref,
     } = useSelectedProfilePage({
-        requiredPermissions: PROFILE_SECTION_PERMISSIONS.kyc,
+        requiredPermissions: inline ? [] : PROFILE_SECTION_PERMISSIONS.kyc,
         sessionAccountId,
         personalAccountId,
         sessionPermissions,
         sessionProfile,
     });
 
-    if (selectedProfileDenied) {
+    if (!inline && selectedProfileDenied) {
         notFound();
     }
 
-    if (!sessionLoading && !loadingSelectedProfile && !hasFullPersonalAccess && !hasAnyPermission(targetPermissions, PROFILE_SECTION_PERMISSIONS.kyc)) {
+    if (!inline && !sessionLoading && !loadingSelectedProfile && !hasFullPersonalAccess && !hasAnyPermission(targetPermissions, PROFILE_SECTION_PERMISSIONS.kyc)) {
         notFound();
     }
 
@@ -210,10 +230,10 @@ export default function KycPage() {
     };
 
     if (loadingSelectedProfile) {
-        return <Skeleton className="h-64 w-full" />;
+        return inline ? <div className="h-16 animate-pulse rounded-xl bg-muted" aria-label="Loading verification form" /> : <Skeleton className="h-64 w-full" />;
     }
 
-    if (isSubmitted) { // Success screen
+    if (isSubmitted && !inline) { // Success screen
         return (
             <div className="flex flex-col items-center justify-center min-h-[60vh] text-center">
                 <CheckCircle2 className="h-16 w-16 text-green-500 mb-4" />
@@ -225,69 +245,62 @@ export default function KycPage() {
     }
 
     return (
-        <div className="grid gap-8">
-            <BackButton backsTo={profileBackHref} />
+        <div className={inline ? 'contents' : 'grid gap-8'}>
+            {!inline && <BackButton backsTo={profileBackHref} />}
+            {!inline && <>
             <div>
                 <h1 className="font-bold tracking-tight text-2xl leading-8">KYC & Verification</h1>
                 <p className="text-muted-foreground text-sm leading-6">Verify your identity to unlock all features of your account.</p>
             </div>
+            </>}
 
-            <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-                     <Card>
-                        <CardHeader>
-                            <CardTitle className="text-lg leading-7">Document Upload</CardTitle>
-                            <CardDescription className="text-sm leading-6">Upload a government-issued ID and a selfie.</CardDescription>
-                        </CardHeader>
-                        <CardContent className="space-y-6">
-                            <FormField name="documentType" control={form.control} render={({ field }) => (
-                                <FormItem><FormLabel>Document Type</FormLabel>
-                                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                        <FormControl><SelectTrigger><SelectValue /></SelectTrigger></FormControl>
-                                        <SelectContent><SelectItem value="passport">Passport</SelectItem><SelectItem value="license">Driver's License</SelectItem><SelectItem value="national_id">National ID Card</SelectItem></SelectContent>
-                                    </Select>
-                                <FormMessage /></FormItem>
-                            )}/>
-                            <FormField name="documentId" control={form.control} render={({ field }) => (<FormItem><FormLabel>Document ID Number</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
-                            
-                            <FormField name="documentPhoto" control={form.control} render={({ field }) => (
-                                <FormItem><FormLabel>Photo of Document</FormLabel><FormControl><Input type="file" accept="image/*,application/pdf" onChange={e => field.onChange(e.target.files?.[0] || null)} /></FormControl><FormMessage /></FormItem>
-                            )}/>
+            {inline ? <CardGroupItem id="kyc-verification" children={({ expanded, toggle }) => (
+              <div className="w-full">
+                <button type="button" aria-expanded={expanded} onClick={toggle} className="flex w-full items-center justify-between text-left text-card-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                    <span className="flex items-center gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground"><ShieldCheck className="h-5 w-5" /></span><span><span className="block font-medium">KYC & Verification</span><span className="mt-1 block text-sm text-muted-foreground">Submit documents to verify your identity.</span></span></span>
+                    <ChevronDown className={cn('h-5 w-5 transition-transform', expanded && 'rotate-180')} />
+                </button>
+                <div className={cn('grid transition-[grid-template-rows,opacity] duration-[var(--card-group-transition-duration)] ease-in-out motion-reduce:transition-none', expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0')} aria-hidden={!expanded} inert={!expanded}>
+                  <div className="min-h-0 overflow-hidden"><Separator className="my-4" />
+                    {isSubmitted ? (
+                        <div className="flex flex-col items-center justify-center rounded-xl border p-8 text-center">
+                            <CheckCircle2 className="mb-4 h-16 w-16 text-green-500" />
+                            <h2 className="text-xl font-bold">KYC Submitted Successfully!</h2>
+                            <p className="mt-2 text-sm text-muted-foreground">Your information is now under review. We will notify you once the process is complete.</p>
+                        </div>
+                    ) : <KycSubmissionForm form={form} onSubmit={onSubmit} isPending={isPending} cameraEnabled={expanded} />}
+                  </div>
+                </div>
+              </div>
+            )} /> : <KycSubmissionForm form={form} onSubmit={onSubmit} isPending={isPending} />}
 
-                            <FormField name="selfiePhoto" control={form.control} render={({ field }) => (
-                                <FormItem><FormLabel>Selfie</FormLabel>
-                                    <FormControl>
-                                        <WebcamCapture onCapture={file => field.onChange(file)} />
-                                    </FormControl>
-                                <FormMessage /></FormItem>
-                            )} />
-                        </CardContent>
-                    </Card>
-                    
-                    <div className="flex justify-end">
-                        <AlertDialog>
-                            <AlertDialogTrigger asChild>
-                                <Button variant="primary" type="solid" htmlType="button" disabled={isPending || !form.formState.isValid} preIcon={isPending && (<Loader2 className=" h-4 w-4 animate-spin" />)}>
-
-                                    Submit for Verification
-                                </Button>
-                            </AlertDialogTrigger>
-                            <AlertDialogContent>
-                                <AlertDialogHeader>
-                                    <AlertDialogTitle>Submit KYC Information?</AlertDialogTitle>
-                                    <AlertDialogDescription>Please confirm you want to submit these details for review. This action cannot be undone.</AlertDialogDescription>
-                                </AlertDialogHeader>
-                                <AlertDialogFooter>
-                                    <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                    <AlertDialogAction onClick={form.handleSubmit(onSubmit)}>
-                                        Yes, Submit
-                                    </AlertDialogAction>
-                                </AlertDialogFooter>
-                            </AlertDialogContent>
-                        </AlertDialog>
-                    </div>
-                </form>
-            </Form>
         </div>
+    );
+}
+
+/** Renders the document and selfie verification submission form. */
+function KycSubmissionForm({ form, onSubmit, isPending, cameraEnabled = true }: { form: ReturnType<typeof useForm<KycFormValues>>; onSubmit: (data: KycFormValues) => void; isPending: boolean; cameraEnabled?: boolean }) {
+    return (
+        <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                <Card>
+                    <CardHeader><CardTitle className="text-lg leading-7">Document Upload</CardTitle><CardDescription className="text-sm leading-6">Upload a government-issued ID and a selfie.</CardDescription></CardHeader>
+                    <CardContent className="space-y-6">
+                        <FormField name="documentType" control={form.control} render={({ field }) => (
+                            <FormItem><FormLabel>Document Type</FormLabel><Select onValueChange={field.onChange} defaultValue={field.value}><FormControl><SelectTrigger><SelectValue /></SelectTrigger></FormControl><SelectContent><SelectItem value="passport">Passport</SelectItem><SelectItem value="license">Driver's License</SelectItem><SelectItem value="national_id">National ID Card</SelectItem></SelectContent></Select><FormMessage /></FormItem>
+                        )} />
+                        <FormField name="documentId" control={form.control} render={({ field }) => <FormItem><FormLabel>Document ID Number</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>} />
+                        <FormField name="documentPhoto" control={form.control} render={({ field }) => <FormItem><FormLabel>Photo of Document</FormLabel><FormControl><Input type="file" accept="image/*,application/pdf" onChange={(event) => field.onChange(event.target.files?.[0] || null)} /></FormControl><FormMessage /></FormItem>} />
+                        <FormField name="selfiePhoto" control={form.control} render={({ field }) => <FormItem><FormLabel>Selfie</FormLabel><FormControl><WebcamCapture enabled={cameraEnabled} onCapture={(file) => field.onChange(file)} /></FormControl><FormMessage /></FormItem>} />
+                    </CardContent>
+                </Card>
+                <div className="flex justify-end">
+                    <AlertDialog>
+                        <AlertDialogTrigger asChild><Button variant="primary" type="solid" htmlType="button" disabled={isPending || !form.formState.isValid} preIcon={isPending && <Loader2 className="h-4 w-4 animate-spin" />}>Submit for Verification</Button></AlertDialogTrigger>
+                        <AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Submit KYC Information?</AlertDialogTitle><AlertDialogDescription>Please confirm you want to submit these details for review. This action cannot be undone.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction onClick={form.handleSubmit(onSubmit)}>Yes, Submit</AlertDialogAction></AlertDialogFooter></AlertDialogContent>
+                    </AlertDialog>
+                </div>
+            </form>
+        </Form>
     );
 }

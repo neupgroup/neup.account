@@ -20,12 +20,14 @@ import { RadioGroup, RadioGroupItem } from "@neup/components/ui/radio-group"
 import { Popover, PopoverContent, PopoverTrigger } from "@neup/components/ui/popover"
 import { Calendar } from "@neup/components/ui/calendar"
 import { Label } from '@neup/components/ui/label'
-import { Loader2 } from "@/components/icons"
+import { ChevronDown, HeartHandshake, Loader2 } from "@/components/icons"
 import { useSession } from '@/inapp/auth/session-context'
 import { BackButton } from '@neup/components/elements/backButton'
 import { PROFILE_SECTION_PERMISSIONS, PROFILE_READ_PERMISSION, hasAnyPermission } from '@/inapp/permissions/profile-permissions'
 import { permission } from '@neup/logica/permission';
 import { useSelectedProfilePage } from '../use-selected-profile-page';
+import { CardGroupItem } from '@/components/ui/card-group';
+import { Separator } from '@neup/components/ui/separator';
 
 const pagePermissions = [
     permission(PROFILE_READ_PERMISSION, 'for_individual', 'page'),
@@ -40,7 +42,7 @@ const demographicsFormSchema = z.object({
 
 type DemographicsFormValues = z.infer<typeof demographicsFormSchema>;
 
-export default function DemographicsPage() {
+export default function DemographicsPage({ inline = false }: { inline?: boolean } = {}) {
     const [loading, setLoading] = useState(true);
     const { toast } = useToast();
     const {
@@ -59,22 +61,22 @@ export default function DemographicsPage() {
         targetProfile,
         profileBackHref,
     } = useSelectedProfilePage({
-        requiredPermissions: PROFILE_SECTION_PERMISSIONS.demographics,
+        requiredPermissions: inline ? [] : PROFILE_SECTION_PERMISSIONS.demographics,
         sessionAccountId,
         personalAccountId,
         sessionPermissions,
         sessionProfile,
     });
 
-    if (selectedProfileDenied) {
+    if (!inline && selectedProfileDenied) {
         notFound();
     }
 
-    if (!sessionLoading && !loadingSelectedProfile && targetProfile?.accountType === 'brand') {
+    if (!inline && !sessionLoading && !loadingSelectedProfile && targetProfile?.accountType === 'brand') {
         notFound();
     }
 
-    if (!sessionLoading && !loadingSelectedProfile && !hasFullPersonalAccess && !hasAnyPermission(targetPermissions, PROFILE_SECTION_PERMISSIONS.demographics)) {
+    if (!inline && !sessionLoading && !loadingSelectedProfile && !hasFullPersonalAccess && !hasAnyPermission(targetPermissions, PROFILE_SECTION_PERMISSIONS.demographics)) {
         notFound();
     }
 
@@ -167,8 +169,19 @@ export default function DemographicsPage() {
     }
 
     return (
-         <div className="space-y-8">
-            <BackButton backsTo={profileBackHref} />
+         <div className={inline ? 'contents' : 'space-y-8'}>
+            {!inline && <BackButton backsTo={profileBackHref} />}
+            <CardGroupItem id="demographics" children={({ expanded, toggle }) => (
+              <div className="w-full">
+                {inline ? (
+                    <button type="button" aria-expanded={expanded} onClick={toggle} className="flex w-full items-center justify-between text-left text-card-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                        <span className="flex items-center gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground"><HeartHandshake className="h-5 w-5" /></span><span><span className="block font-medium">Demographics</span><span className="mt-1 block text-sm text-muted-foreground">Manage your gender and date of birth.</span></span></span>
+                        <ChevronDown className={cn('h-5 w-5 transition-transform', expanded && 'rotate-180')} />
+                    </button>
+                ) : null}
+            <div className={inline ? cn('grid transition-[grid-template-rows,opacity] duration-[var(--card-group-transition-duration)] ease-in-out motion-reduce:transition-none', expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0') : undefined} aria-hidden={inline && !expanded} inert={inline && !expanded}>
+            <div className={inline ? 'min-h-0 overflow-hidden' : undefined}>
+            {inline && <Separator className="my-4" />}
             <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
                     <Card>
@@ -242,6 +255,10 @@ export default function DemographicsPage() {
                     </div>
                 </form>
             </Form>
+            </div>
+            </div>
+              </div>
+            )} />
         </div>
     )
 }

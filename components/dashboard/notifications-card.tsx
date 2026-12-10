@@ -20,9 +20,12 @@ function getNotificationDetails(notification: NotificationType): { iconName: str
             href = '/security';
             break;
         case 'informative.profile.display_name_changed':
+            iconName = 'UserCircle';
+            href = '/profile#display-name';
+            break;
         case 'informative.profile.display_image_changed':
             iconName = 'UserCircle';
-            href = '/profile/display';
+            href = '/profile#display-image';
             break;
         case 'access_invitation':
             iconName = 'Handshake';

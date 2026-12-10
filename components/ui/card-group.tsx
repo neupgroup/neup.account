@@ -1,7 +1,7 @@
 'use client';
 
-import type { CSSProperties, ElementType, ReactNode } from 'react';
-import { Children, createContext, useContext } from 'react';
+import type { CSSProperties, ElementType, ReactNode, Ref } from 'react';
+import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from 'react';
 import {
   AtSign,
   AppWindow,
@@ -29,7 +29,17 @@ type CardGroupStyle = {
   innerRadius: number;
   padding: number;
   surfaceColor: string;
+  gap: number;
+  separationGap: number;
+  expansionThreshold: number;
+  transitionDuration: number;
+  expandedItemId: string | null;
+  setExpandedItemId: (id: string | null) => void;
+  exclusiveExpansion: boolean;
   position: 'standalone' | 'first' | 'middle' | 'last';
+  register: (id: string, element: HTMLDivElement | HTMLAnchorElement | HTMLButtonElement, detached: boolean) => void;
+  unregister: (id: string) => void;
+  getLayout: (id: string) => { position: CardGroupStyle['position']; detached: boolean; extraTopGap: number };
 };
 
 const CardGroupItemStyleContext = createContext<CardGroupStyle | null>(null);
@@ -70,9 +80,13 @@ type CardGroupProps = {
   gap?: number;
   padding?: number;
   surfaceColor?: string;
+  separationGap?: number;
+  expansionThreshold?: number;
+  transitionDuration?: number;
+  exclusiveExpansion?: boolean;
 };
 
-// Space cards apart and assign their corner geometry from their visible position.
+// Group cards by their rendered order and let expanded cards detach when their height crosses the configured threshold.
 export function CardGroup({
   children,
   className,
@@ -81,34 +95,81 @@ export function CardGroup({
   gap = 4,
   padding = 16,
   surfaceColor = 'hsl(var(--card))',
+  separationGap = 12,
+  expansionThreshold = 2,
+  transitionDuration = 250,
+  exclusiveExpansion = false,
 }: CardGroupProps) {
-  const items = Children.toArray(children);
+  const [registeredItems, setRegisteredItems] = useState<Array<{ id: string; element: HTMLElement; detached: boolean }>>([]);
+  const [expandedItemId, setExpandedItemId] = useState<string | null>(null);
+  const register = useCallback((id: string, element: HTMLElement, detached: boolean) => {
+    setRegisteredItems((current) => {
+      const existing = current.find((item) => item.id === id);
+      if (existing?.element === element && existing.detached === detached) return current;
+      const next = current.filter((item) => item.id !== id);
+      next.push({ id, element, detached });
+      next.sort((left, right) => {
+        if (left.element === right.element) return 0;
+        const relation = left.element.compareDocumentPosition(right.element);
+        return relation & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+      });
+      return next;
+    });
+  }, []);
+  const unregister = useCallback((id: string) => {
+    setRegisteredItems((current) => current.filter((item) => item.id !== id));
+  }, []);
+  const getLayout = useCallback((id: string): { position: CardGroupStyle['position']; detached: boolean; extraTopGap: number } => {
+    const index = registeredItems.findIndex((item) => item.id === id);
+    if (index < 0) return { position: 'standalone' as const, detached: false, extraTopGap: 0 };
+    const item = registeredItems[index];
+    if (item.detached) {
+      return { position: 'standalone' as const, detached: true, extraTopGap: index > 0 ? Math.max(0, separationGap - gap) : 0 };
+    }
+
+    let groupStart = index;
+    let groupEnd = index;
+    while (groupStart > 0 && !registeredItems[groupStart - 1].detached) groupStart -= 1;
+    while (groupEnd < registeredItems.length - 1 && !registeredItems[groupEnd + 1].detached) groupEnd += 1;
+    const position = groupStart === groupEnd
+      ? 'standalone'
+      : index === groupStart
+        ? 'first'
+        : index === groupEnd
+          ? 'last'
+          : 'middle';
+    const previousDetached = index > 0 && registeredItems[index - 1].detached;
+    return { position, detached: false, extraTopGap: index > 0 && (item.detached || previousDetached) ? Math.max(0, separationGap - gap) : 0 };
+  }, [gap, registeredItems, separationGap]);
+  const contextValue = useMemo(() => ({
+    outerRadius,
+    innerRadius,
+    padding,
+    surfaceColor,
+    gap,
+    separationGap,
+    expansionThreshold,
+    transitionDuration,
+    expandedItemId: exclusiveExpansion ? expandedItemId : null,
+    setExpandedItemId,
+    exclusiveExpansion,
+    position: 'standalone' as const,
+    register,
+    unregister,
+    getLayout,
+  }), [expandedItemId, exclusiveExpansion, expansionThreshold, gap, getLayout, innerRadius, outerRadius, padding, register, separationGap, surfaceColor, transitionDuration, unregister]);
 
   return (
-    <div className={cn('grid w-full', className)} style={{ gap }}>
-      {items.map((child, index) => {
-        const position = items.length === 1
-          ? 'standalone'
-          : index === 0
-            ? 'first'
-            : index === items.length - 1
-              ? 'last'
-              : 'middle';
-
-        return (
-          <CardGroupItemStyleContext.Provider
-            key={index}
-            value={{ outerRadius, innerRadius, padding, surfaceColor, position }}
-          >
-            {child}
-          </CardGroupItemStyleContext.Provider>
-        );
-      })}
-    </div>
+    <CardGroupItemStyleContext.Provider value={contextValue}>
+      <div className={cn('grid w-full', className)} style={{ gap }}>
+        {children}
+      </div>
+    </CardGroupItemStyleContext.Provider>
   );
 }
 
 type CardGroupItemProps = {
+  id?: string;
   href?: string;
   onClick?: () => void;
   external?: boolean;
@@ -116,17 +177,19 @@ type CardGroupItemProps = {
   iconKey?: keyof typeof CARD_GROUP_ICONS;
   title?: string;
   description?: ReactNode;
-  children?: ReactNode;
+  children?: ReactNode | ((state: { expanded: boolean; toggle: () => void }) => ReactNode);
   trailing?: ReactNode;
   iconClassName?: string;
   titleClassName?: string;
   descriptionClassName?: string;
   className?: string;
   groupPosition?: CardGroupStyle['position'];
+  paddingY?: number;
 };
 
 // Render one linked card using the group's surface, padding, and position-aware corners.
 export function CardGroupItem({
+  id,
   href,
   onClick,
   external = false,
@@ -140,26 +203,77 @@ export function CardGroupItem({
   descriptionClassName,
   className,
   groupPosition,
+  paddingY,
   children,
 }: CardGroupItemProps) {
   const groupStyle = useContext(CardGroupItemStyleContext);
+  const itemId = useId();
+  const itemRef = useRef<HTMLDivElement | HTMLAnchorElement | HTMLButtonElement>(null);
+  const collapsedHeight = useRef<number | null>(null);
+  const [detached, setDetached] = useState(false);
+  const [localExpanded, setLocalExpanded] = useState(false);
   const outerRadius = groupStyle?.outerRadius ?? 24;
   const innerRadius = groupStyle?.innerRadius ?? 6;
-  const position = groupPosition ?? groupStyle?.position ?? 'standalone';
+  const layout = groupStyle?.getLayout(itemId) ?? { position: 'standalone' as const, detached: false, extraTopGap: 0 };
+  const position = groupStyle ? layout.position : groupPosition ?? layout.position;
+  const registerItem = groupStyle?.register;
+  const unregisterItem = groupStyle?.unregister;
+  const isExpanded = groupStyle?.exclusiveExpansion
+    ? groupStyle.expandedItemId === itemId
+    : localExpanded;
+  const toggleExpanded = useCallback(() => {
+    if (groupStyle?.exclusiveExpansion) {
+      groupStyle.setExpandedItemId(isExpanded ? null : itemId);
+    } else {
+      setLocalExpanded((current) => !current);
+    }
+  }, [groupStyle, isExpanded, itemId]);
   const ItemIcon = Icon ?? (iconKey ? CARD_GROUP_ICONS[iconKey] : undefined);
   const radius = getCardGroupItemRadius(position, outerRadius, innerRadius);
+  const expansionThreshold = groupStyle?.expansionThreshold ?? 2;
   const style: CSSProperties = {
     borderRadius: radius,
     padding: groupStyle?.padding ?? 16,
+    paddingBlock: paddingY,
+    marginTop: layout.extraTopGap,
+    transitionDuration: `${groupStyle?.transitionDuration ?? 250}ms`,
     '--card-group-surface': groupStyle?.surfaceColor ?? 'hsl(var(--card))',
-  } as CSSProperties & { '--card-group-surface': string };
+    '--card-group-transition-duration': `${groupStyle?.transitionDuration ?? 250}ms`,
+  } as CSSProperties & { '--card-group-surface': string; '--card-group-transition-duration': string };
+
+  useEffect(() => {
+    const element = itemRef.current;
+    if (!element || !registerItem) return;
+    registerItem(itemId, element, detached);
+  }, [detached, itemId, registerItem]);
+
+  useEffect(() => {
+    return () => unregisterItem?.(itemId);
+  }, [itemId, unregisterItem]);
+
+  useEffect(() => {
+    const element = itemRef.current;
+    if (!element || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(([entry]) => {
+      const height = entry.contentRect.height;
+      if (collapsedHeight.current === null) {
+        collapsedHeight.current = height;
+        return;
+      }
+      setDetached(height > collapsedHeight.current * expansionThreshold);
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [expansionThreshold]);
 
   const itemClassName = cn(
-    'flex w-full items-center gap-4 border-0 bg-[var(--card-group-surface)] text-card-foreground shadow-none transition-colors',
+    'flex w-full items-center gap-4 border-0 bg-[var(--card-group-surface)] text-card-foreground shadow-none transition-[background-color,border-radius,margin,height] ease-in-out motion-reduce:transition-none',
     (href || onClick) && 'hover:bg-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:bg-muted',
     className,
   );
-  const content = children ?? (
+  const content = typeof children === 'function'
+    ? children({ expanded: isExpanded, toggle: toggleExpanded })
+    : children ?? (
     <>
       {ItemIcon && <ItemIcon className={cn('h-5 w-5 shrink-0 text-muted-foreground', iconClassName)} />}
       <span className="min-w-0 flex-1">
@@ -172,18 +286,18 @@ export function CardGroupItem({
   );
 
   if (external && href) {
-    return <a href={href} target="_blank" rel="noopener noreferrer" style={style} className={itemClassName}>{content}</a>;
+    return <a id={id} ref={itemRef as Ref<HTMLAnchorElement>} href={href} target="_blank" rel="noopener noreferrer" style={style} className={itemClassName}>{content}</a>;
   }
 
   if (onClick) {
-    return <button type="button" onClick={onClick} style={style} className={cn(itemClassName, 'text-left')}>{content}</button>;
+    return <button id={id} ref={itemRef as Ref<HTMLButtonElement>} type="button" onClick={onClick} style={style} className={cn(itemClassName, 'text-left')}>{content}</button>;
   }
 
   if (href) {
-    return <FlowLink href={href} style={style} className={itemClassName}>{content}</FlowLink>;
+    return <FlowLink id={id} ref={itemRef as Ref<HTMLAnchorElement>} href={href} style={style} className={itemClassName}>{content}</FlowLink>;
   }
 
-  return <div style={style} className={itemClassName}>{content}</div>;
+  return <div id={id} ref={itemRef as Ref<HTMLDivElement>} style={style} className={itemClassName}>{content}</div>;
 }
 
 // Keep the grouped-card loading state visually aligned with the finished cards.

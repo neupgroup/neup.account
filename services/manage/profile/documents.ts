@@ -78,7 +78,7 @@ export async function submitKyc(accountId: string, data: KycSubmissionData): Pro
         });
 
         await logActivity(accountId, activityAction.verificationApplied(), 'Pending');
-        revalidatePath('/manage/profile/documents');
+        revalidatePath('/manage/profile');
 
         return { success: true };
     } catch (error) {

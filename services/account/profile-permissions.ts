@@ -2,6 +2,7 @@ import { checkGrantedPermissions, checkPermissions, getAccountPermission, getCur
 import { notFound } from 'next/navigation';
 import { getAccountSelectorContext } from '@/services/account/accountSelector';
 import { permission } from '@neup/logica/permission';
+import prisma from '@neup/core/database/prisma';
 import {
   hasAnyPermission,
   PROFILE_DISPLAY_PERMISSION_GROUPS,
@@ -170,19 +171,24 @@ export async function hasProfileDisplayPermission(
   if (!personalAccountId) return false;
 
   if (action === 'view') {
-    const [canManageTarget, canRootAccess] = await Promise.all([
-      checkGrantedPermissions([PROFILE_READ_PERMISSION], personalAccountId, targetAccountId),
-      checkPermissions([`${PROFILE_READ_PERMISSION}.root`]),
-    ]);
-    return canManageTarget || canRootAccess;
+    if (targetAccountId === personalAccountId) return true;
+
+    const accountAccess = await prisma.access.findFirst({
+      where: {
+        memberAccountId: personalAccountId,
+        parentAccountId: targetAccountId,
+        status: 'active',
+        OR: [{ isTemporary: null }, { isTemporary: { gt: new Date() } }],
+        role: { appId: 'neup.account' },
+      },
+      select: { id: true },
+    });
+
+    return Boolean(accountAccess);
   }
 
-  const managedPermission = action === 'view'
-    ? PROFILE_DISPLAY_PERMISSION_GROUPS.managed[0]
-    : PROFILE_DISPLAY_PERMISSION_GROUPS.managed[1];
-  const rootPermission = action === 'view'
-    ? PROFILE_DISPLAY_PERMISSION_GROUPS.root[0]
-    : PROFILE_DISPLAY_PERMISSION_GROUPS.root[1];
+  const managedPermission = PROFILE_DISPLAY_PERMISSION_GROUPS.managed[1];
+  const rootPermission = PROFILE_DISPLAY_PERMISSION_GROUPS.root[1];
   if (targetAccountId === personalAccountId) {
     return true;
   }

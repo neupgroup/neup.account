@@ -22,9 +22,10 @@ import { LetterDisplayImage } from '@/components/elements/letterDisplayImage'
 import { useSession } from '@/inapp/auth/session-context'
 import { BackButton } from '@neup/components/elements/backButton'
 import { cn } from '@neup/core/utils'
-import { Check, Loader2, UploadCloud } from '@/components/icons'
+import { Camera, Check, ChevronDown, Loader2, UploadCloud, UserCircle } from '@/components/icons'
 import { TitleSet } from '@neup/components/elements/titleset';
 import { Separator } from '@neup/components/ui/separator'
+import { CardGroupItem } from '@/components/ui/card-group'
 import { PROFILE_SECTION_PERMISSIONS, PROFILE_READ_PERMISSION, hasAnyPermission } from '@/inapp/permissions/profile-permissions'
 import { permission } from '@neup/logica/permission';
 import { useSelectedProfilePage } from '../use-selected-profile-page';
@@ -53,7 +54,7 @@ const nameFormSchema = z.object({
 type PhotoFormValues = z.infer<typeof photoFormSchema>;
 type NameFormValues = z.infer<typeof nameFormSchema>;
 
-export default function DisplayInfoPage() {
+export default function DisplayInfoPage({ inline = false, section }: { inline?: boolean; section?: 'image' | 'name' }) {
     const [loading, setLoading] = useState(true);
     const { toast } = useToast();
     const {
@@ -75,7 +76,7 @@ export default function DisplayInfoPage() {
         profileBackHref,
         refreshSelectedProfile,
     } = useSelectedProfilePage({
-        requiredPermissions: PROFILE_SECTION_PERMISSIONS.display,
+        requiredPermissions: inline ? [] : PROFILE_SECTION_PERMISSIONS.display,
         sessionAccountId,
         personalAccountId,
         sessionPermissions,
@@ -94,11 +95,11 @@ export default function DisplayInfoPage() {
         ? (targetProfile?.displayName || targetProfile?.nameDisplay || '')
         : (targetProfile?.nameDisplay || targetProfile?.displayName || '');
 
-    if (selectedProfileDenied) {
+    if (!inline && selectedProfileDenied) {
         notFound();
     }
 
-    if (!sessionLoading && !loadingSelectedProfile && !hasFullPersonalAccess && !hasAnyPermission(targetPermissions, PROFILE_SECTION_PERMISSIONS.display)) {
+    if (!inline && !sessionLoading && !loadingSelectedProfile && !hasFullPersonalAccess && !hasAnyPermission(targetPermissions, PROFILE_SECTION_PERMISSIONS.display)) {
         notFound();
     }
 
@@ -117,15 +118,20 @@ export default function DisplayInfoPage() {
     useEffect(() => {
         if (targetProfile && targetAccountId) {
             const fetchSuggestions = async () => {
-                if (targetAccountId) {
+                try {
                     const [suggestions, photos] = await Promise.all([
                         getDisplayNameSuggestions(targetAccountId),
                         getPastProfilePhotos(targetAccountId),
                     ]);
                     setNameSuggestions(suggestions);
                     setPastPhotos(photos);
-                    const publicResources = await getPublicDisplayImages(targetAccountId);
-                    setPublicPhotos(publicResources);
+
+                    try {
+                        setPublicPhotos(await getPublicDisplayImages(targetAccountId));
+                    } catch {
+                        // Keep the inline profile form usable when public image resources are unavailable.
+                        setPublicPhotos([]);
+                    }
 
                     const currentName = currentDisplayName;
                      if (suggestions.map(s => s.toLowerCase()).includes(currentName.toLowerCase())) {
@@ -142,10 +148,20 @@ export default function DisplayInfoPage() {
                     photoForm.reset({
                         accountPhoto: targetProfile.accountPhoto || "",
                     });
+                } catch {
+                    // The profile details still render if optional suggestions or photo history are unavailable.
+                    setNameSuggestions([]);
+                    setPastPhotos([]);
+                    nameForm.reset({
+                        selectedDisplayName: 'custom',
+                        customDisplayName: currentDisplayName,
+                    });
+                    photoForm.reset({ accountPhoto: targetProfile.accountPhoto || '' });
+                } finally {
+                    setLoading(false);
                 }
-                setLoading(false);
             }
-            fetchSuggestions();
+            void fetchSuggestions();
         }
     }, [targetProfile, targetAccountId, currentDisplayName, nameForm, photoForm]);
 
@@ -298,17 +314,24 @@ export default function DisplayInfoPage() {
         return <Skeleton className="h-96 w-full" />
     }
 
-    return (
-        <div className="space-y-8">
-            <BackButton backsTo={profileBackHref} />
+    const showImageSection = !section || section === 'image';
+    const showNameSection = !section || section === 'name';
 
-            <div className="space-y-2">
-                <TitleSet level={2}
-                    title="Display Image"
-                    subtitle="Update your public profile photo."
-                    titleClassName="text-lg leading-7"
-                    subtitleClassName="text-sm leading-6"
-                />
+    return (
+        <div className={inline ? 'contents' : 'space-y-8'}>
+            {!inline && <BackButton backsTo={profileBackHref} />}
+
+            {showImageSection && <CardGroupItem id="display-image" children={({ expanded, toggle }) => (
+              <div className="w-full">
+                {inline ? (
+                    <button type="button" aria-expanded={expanded} onClick={toggle} className="flex w-full items-center justify-between text-left text-card-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                        <span className="flex items-center gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground"><Camera className="h-5 w-5" /></span><span><span className="block font-medium">Display Image</span><span className="mt-1 block text-sm text-muted-foreground">Update your public profile photo.</span></span></span>
+                        <ChevronDown className={cn('h-5 w-5 transition-transform', expanded && 'rotate-180')} />
+                    </button>
+                ) : <TitleSet level={2} title="Display Image" subtitle="Update your public profile photo." titleClassName="text-lg leading-7" subtitleClassName="text-sm leading-6" />}
+                <div className={inline ? cn('grid transition-[grid-template-rows,opacity] duration-[var(--card-group-transition-duration)] ease-in-out motion-reduce:transition-none', expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0') : undefined} aria-hidden={inline && !expanded} inert={inline && !expanded}>
+                <div className={inline ? 'min-h-0 overflow-hidden' : undefined}>
+                {inline && <Separator className="my-4" />}
                 <Form {...photoForm}>
                     <form onSubmit={photoForm.handleSubmit(onPhotoSubmit)}>
                         <Card>
@@ -443,15 +466,22 @@ export default function DisplayInfoPage() {
                         </Card>
                     </form>
                 </Form>
-            </div>
+                </div>
+                </div>
+              </div>
+            )} />}
 
-            <div className="space-y-2">
-                 <TitleSet level={2}
-                    title="Display Name"
-                    subtitle="Choose how your name appears on your profile."
-                    titleClassName="text-lg leading-7"
-                    subtitleClassName="text-sm leading-6"
-                />
+            {showNameSection && <CardGroupItem id="display-name" children={({ expanded, toggle }) => (
+              <div className="w-full">
+                {inline ? (
+                    <button type="button" aria-expanded={expanded} onClick={toggle} className="flex w-full items-center justify-between text-left text-card-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                        <span className="flex items-center gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground"><UserCircle className="h-5 w-5" /></span><span><span className="block font-medium">Display Name</span><span className="mt-1 block text-sm text-muted-foreground">Choose how your name appears on your profile.</span></span></span>
+                        <ChevronDown className={cn('h-5 w-5 transition-transform', expanded && 'rotate-180')} />
+                    </button>
+                ) : <TitleSet level={2} title="Display Name" subtitle="Choose how your name appears on your profile." titleClassName="text-lg leading-7" subtitleClassName="text-sm leading-6" />}
+                <div className={inline ? cn('grid transition-[grid-template-rows,opacity] duration-[var(--card-group-transition-duration)] ease-in-out motion-reduce:transition-none', expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0') : undefined} aria-hidden={inline && !expanded} inert={inline && !expanded}>
+                <div className={inline ? 'min-h-0 overflow-hidden' : undefined}>
+                {inline && <Separator className="my-4" />}
                 <Form {...nameForm}>
                     <form onSubmit={nameForm.handleSubmit(onNameSubmit)}>
                         <Card>
@@ -524,7 +554,10 @@ export default function DisplayInfoPage() {
                         </Card>
                     </form>
                 </Form>
-            </div>
+                </div>
+                </div>
+              </div>
+            )} />}
         </div>
     )
 }

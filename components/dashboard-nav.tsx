@@ -180,7 +180,7 @@ export function DashboardNav() {
     return (
         <nav className="grid items-start gap-2 text-sm font-medium">
             {navConfig.map((section: NavSection) => (
-                <div key={section.title} className="mt-4 first:mt-0">
+                <div key={section.title} className="mt-3">
                     {section.title && (
                         <div className="flex justify-between items-center px-3 py-2 text-xs font-semibold text-muted-foreground tracking-wider uppercase">
                             <span>{section.title}</span>
@@ -209,7 +209,7 @@ export function DashboardNav() {
                                     key={item.href}
                                     href={item.href}
                                     active={isActive}
-                                    className="w-full rounded-full text-base transition-colors md:text-sm hover:bg-primary/10 hover:text-primary-hover active:bg-primary/20"
+                                    className={`w-full rounded-full px-3 py-2 text-sm tracking-normal transition-colors hover:bg-primary/10 hover:text-primary-hover active:bg-primary/20 ${isActive ? 'font-semibold' : 'font-medium'}`}
                                 >
                                     {item.icon && <item.icon className="h-4 w-4 shrink-0" aria-hidden="true" />}
                                     <span>{item.label}</span>

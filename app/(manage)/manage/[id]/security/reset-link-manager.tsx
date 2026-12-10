@@ -132,7 +132,7 @@ export function ResetLinkManager({ accountId, groupPosition }: ResetLinkManagerP
               <div className="grid gap-2">
                 <div className="flex gap-2">
                   <Input readOnly value={resetUrl} aria-label="Password reset link" />
-                  <Button type="solid" variant="outline" htmlType="button" onClick={handleCopy} aria-label="Copy reset link" preIcon={<Copy className="h-4 w-4" />} />
+                  <Button type="outlined" variant="secondary" htmlType="button" onClick={handleCopy} aria-label="Copy reset link" preIcon={<Copy className="h-4 w-4" />} />
                 </div>
                 <p className="text-xs text-muted-foreground">Expires {expiresAt}. Generating another link invalidates this one.</p>
               </div>

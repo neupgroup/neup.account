@@ -45,6 +45,7 @@ export async function resetPasswordWithToken(input: { token: string; password: s
   if (!request || !request.accountId) {
     return { success: false as const, errorCode: 'invalid' as const, error: 'This password reset link is invalid.' };
   }
+  const accountId = request.accountId;
   if (request.status !== 'pending' || request.expiresAt <= new Date()) {
     return { success: false as const, errorCode: 'expired' as const, error: 'This password reset link has expired.' };
   }
@@ -75,11 +76,11 @@ export async function resetPasswordWithToken(input: { token: string; password: s
     }
 
     await tx.authnRequest.updateMany({
-      where: { accountId: request.accountId, type: 'password_reset', status: 'pending' },
+      where: { accountId, type: 'password_reset', status: 'pending' },
       data: { status: 'expired' },
     });
     await tx.authnSession.updateMany({
-      where: { accountId: request.accountId, validTill: { gt: new Date() } },
+      where: { accountId, validTill: { gt: new Date() } },
       data: { validTill: new Date() },
     });
     const account = await tx.account.findUnique({ where: { id: request.accountId! }, select: { details: true } });

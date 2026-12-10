@@ -40,7 +40,7 @@ export default async function DataAndPrivacyPage() {
 
     const { firstParty, thirdParty } = canViewAppConnections ? await getConnectedApplications() : { firstParty: [], thirdParty: [] };
 
-    const privacyFeatures: { iconKey: 'activity' | 'delete' | 'deactivate' | 'schedule' | 'appWindow'; title: string; description: string; href: string; allowed: boolean; }[] = [
+    const privacyFeatures = [
          {
             iconKey: 'activity',
             title: "Your Account Activity",
@@ -76,7 +76,8 @@ export default async function DataAndPrivacyPage() {
             href: "/data/appconnection",
             allowed: canViewAppConnections,
         },
-    ].filter((feature) => feature.allowed);
+    ] satisfies { iconKey: 'activity' | 'delete' | 'deactivate' | 'schedule' | 'appWindow'; title: string; description: string; href: string; allowed: boolean; }[];
+    const visiblePrivacyFeatures = privacyFeatures.filter((feature) => feature.allowed);
 
     const appIconMap: Record<string, 'appWindow' | 'building' | 'chart' | 'share'> = {
         'app-window': 'appWindow',
@@ -97,7 +98,7 @@ export default async function DataAndPrivacyPage() {
             
              <div>
                 <CardGroup>
-                    {privacyFeatures.map((feature) => (
+                    {visiblePrivacyFeatures.map((feature) => (
                         <CardGroupItem key={feature.href} iconKey={feature.iconKey} title={feature.title} description={feature.description} href={feature.href} />
                     ))}
                 </CardGroup>

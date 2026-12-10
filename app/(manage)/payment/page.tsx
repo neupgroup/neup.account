@@ -78,7 +78,7 @@ export default async function PaymentSubscriptionPage() {
                             <CardGroupItem
                                 key={feature.href}
                                 href={feature.href}
-                                external={feature.isExternal}
+                                external={'isExternal' in feature && feature.isExternal}
                                 iconKey={feature.iconKey}
                                 title={feature.title}
                                 description={feature.description}

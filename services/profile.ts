@@ -735,11 +735,12 @@ export async function updateUserProfile(accountId: string, data: Record<string, 
         if (beforeDisplayImage !== afterDisplayImage) {
             await logActivity(
                 accountId,
-                activityAction.profileDisplayImageChanged(beforeDisplayImage || '', afterDisplayImage || ''),
+                activityAction.profileDisplayImageChanged(),
                 'Success',
                 undefined,
                 undefined,
-                geolocation
+                geolocation,
+                [{ from: beforeDisplayImage || '', to: afterDisplayImage || '' }],
             );
             await createNotification({
                 recipient_id: accountId,

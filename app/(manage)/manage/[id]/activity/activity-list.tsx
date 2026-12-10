@@ -58,6 +58,14 @@ function formatAbsolute(date: Date): string {
     });
 }
 
+/** Replaces legacy profile image action strings containing full URLs with their concise action code. */
+function getActivityTitle(action: string): string {
+    if (/^profile\.displayImage\.changedFrom\([\s\S]*\)\.changedTo\([\s\S]*\)$/.test(action)) {
+        return 'profile.displayImage.update';
+    }
+    return action;
+}
+
 // ── Single row ───────────────────────────────────────────────────────────────
 
 function ActivityRow({
@@ -104,13 +112,13 @@ function ActivityRow({
 
             {/* Content */}
             <div className="flex-1 min-w-0">
-                <p className="text-sm leading-snug">
+                <p className="min-w-0 truncate text-sm leading-snug">
                     <span className="font-medium">{displayName}</span>
                     {' '}performed{' '}
-                    <span className="font-medium text-foreground">"{log.action}"</span>
+                    <span className="font-medium text-foreground">"{getActivityTitle(log.action)}"</span>
                 </p>
-                <p className="mt-1 text-xs text-muted-foreground">
-                    from IP <span className="font-mono">{log.ip}</span>
+                <p className="mt-1 break-words text-xs text-muted-foreground [overflow-wrap:anywhere]">
+                    from IP <span className="break-all font-mono">{log.ip}</span>
                     {log.geolocation && (
                         <> and from location <span className="inline-flex items-center gap-0.5"><MapPin className="h-3 w-3 shrink-0" />{log.geolocation}</span></>
                     )}

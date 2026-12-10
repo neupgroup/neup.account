@@ -30,8 +30,7 @@ export const activityAction = {
     `account.dependent.create(${quote(dependentAccountId)})`,
   accountSubbrandCreate: (subbrandAccountId: string) =>
     `account.subbrand.create(${quote(subbrandAccountId)})`,
-  profileDisplayImageChanged: (previousUrl: string, newUrl: string) =>
-    `profile.displayImage.changedFrom(${quote(previousUrl)}).changedTo(${quote(newUrl)})`,
+  profileDisplayImageChanged: () => "profile.displayImage.update",
   profileDobChanged: (previousDob: string, newDob: string) =>
     `profile.dob.changedFrom(${quote(previousDob)}).changedTo(${quote(newDob)})`,
   profileNameChanged: (previousName: string, newName: string) =>
@@ -47,7 +46,7 @@ export const activityAction = {
     `account.connection.create(${quote(connectionId)}).application(${quote(applicationId)})`,
 } as const;
 
-export function compileActivityAction(rawAction: string): CompiledActivityAction {
+export function compileActivityAction(rawAction: string, storedDetails?: unknown): CompiledActivityAction {
   const raw = rawAction?.trim() || "";
 
   if (raw === "login") {
@@ -70,6 +69,19 @@ export function compileActivityAction(rawAction: string): CompiledActivityAction
   }
   if (raw === "verification.applied") {
     return { raw, title: "Verification was submitted." };
+  }
+
+  const displayImageDetails = Array.isArray(storedDetails)
+    ? storedDetails.find((entry): entry is { from?: unknown; to?: unknown } => Boolean(entry) && typeof entry === 'object')
+    : null;
+  if (raw === 'profile.displayImage.update') {
+    const from = typeof displayImageDetails?.from === 'string' ? displayImageDetails.from : '';
+    const to = typeof displayImageDetails?.to === 'string' ? displayImageDetails.to : '';
+    return {
+      raw,
+      title: 'You changed your profile picture.',
+      details: [`From "${from || 'N/A'}" to "${to || 'N/A'}"`],
+    };
   }
 
   const profileDisplayImageMatch = raw.match(

@@ -192,6 +192,7 @@ exports.Prisma.ActivityScalarFieldEnum = {
   memberId: 'memberId',
   actorAccountId: 'actorAccountId',
   action: 'action',
+  details: 'details',
   status: 'status',
   ip: 'ip',
   timestamp: 'timestamp',

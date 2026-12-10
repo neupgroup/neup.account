@@ -78,6 +78,7 @@ Fields:
 > targetAccountId: String;
 > actorAccountId: String;
 > action: String;
+> details: Json, nullable;
 > status: String;
 > ip: String;
 > timestamp: DateTime, default: now();

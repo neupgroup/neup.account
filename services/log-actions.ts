@@ -32,6 +32,8 @@ export type ActivityLog = {
     timestamp: string;
 };
 
+export type ActivityDetail = Record<string, string>;
+
 function unquote(value: string) {
     const trimmed = value.trim();
     if (
@@ -43,7 +45,18 @@ function unquote(value: string) {
     return trimmed;
 }
 
-function getProfileImageActionRender(action: string) {
+function getProfileImageActionRender(action: string, details?: unknown) {
+    if (action === 'profile.displayImage.update' && Array.isArray(details)) {
+        const imageDetails = details.find((entry): entry is { from?: unknown; to?: unknown } => Boolean(entry) && typeof entry === 'object');
+        if (typeof imageDetails?.from === 'string' && typeof imageDetails.to === 'string') {
+            return {
+                kind: 'profile_display_image_changed' as const,
+                oldImageUrl: imageDetails.from,
+                newImageUrl: imageDetails.to,
+            };
+        }
+    }
+
     const match = action.match(/^profile\.displayImage\.changedFrom\((.+)\)\.changedTo\((.+)\)@base/);
     if (!match) return null;
     return {
@@ -63,6 +76,7 @@ export async function logActivity(
     ipAddress?: string,
     actorAccountId?: string,
     geolocation?: string,
+    details?: ActivityDetail[],
 ) {
     try {
         const ip = ipAddress || 'Unknown IP';
@@ -74,6 +88,7 @@ export async function logActivity(
                 memberId,
                 actorAccountId: finalActorAccountId,
                 action,
+                details,
                 status,
                 ip,
                 timestamp: new Date(),
@@ -173,11 +188,11 @@ export async function getActivities({ startAfter: startAfterDocId, forCurrentUse
 
         const logs: ActivityLog[] = pageDocs.map(doc => ({
             ...(() => {
-                const compiled = compileActivityAction(doc.action);
-                const profileImageActionRender = isRootUser ? getProfileImageActionRender(doc.action) : null;
+                const compiled = compileActivityAction(doc.action, doc.details);
+                const profileImageActionRender = isRootUser ? getProfileImageActionRender(doc.action, doc.details) : null;
                 return {
                     actionText: compiled.title,
-                    actionDetails: compiled.details,
+                    actionDetails: isRootUser ? compiled.details : undefined,
                     actionRender: profileImageActionRender || undefined,
                 };
             })(),

@@ -144,6 +144,7 @@ model Activity {
   memberId       String   @map("targetAccountId")
   actorAccountId String
   action         String
+  details        Json?
   status         String
   ip             String
   timestamp      DateTime @default(now())

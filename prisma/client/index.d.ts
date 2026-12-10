@@ -13243,6 +13243,7 @@ export namespace Prisma {
     memberId: number
     actorAccountId: number
     action: number
+    details: number
     status: number
     ip: number
     timestamp: number
@@ -13278,6 +13279,7 @@ export namespace Prisma {
     memberId?: true
     actorAccountId?: true
     action?: true
+    details?: true
     status?: true
     ip?: true
     timestamp?: true
@@ -13362,6 +13364,7 @@ export namespace Prisma {
     memberId: string
     actorAccountId: string
     action: string
+    details: JsonValue | null
     status: string
     ip: string
     timestamp: Date
@@ -13390,6 +13393,7 @@ export namespace Prisma {
     memberId?: boolean
     actorAccountId?: boolean
     action?: boolean
+    details?: boolean
     status?: boolean
     ip?: boolean
     timestamp?: boolean
@@ -13401,6 +13405,7 @@ export namespace Prisma {
     memberId?: boolean
     actorAccountId?: boolean
     action?: boolean
+    details?: boolean
     status?: boolean
     ip?: boolean
     timestamp?: boolean
@@ -13412,6 +13417,7 @@ export namespace Prisma {
     memberId?: boolean
     actorAccountId?: boolean
     action?: boolean
+    details?: boolean
     status?: boolean
     ip?: boolean
     timestamp?: boolean
@@ -13423,13 +13429,14 @@ export namespace Prisma {
     memberId?: boolean
     actorAccountId?: boolean
     action?: boolean
+    details?: boolean
     status?: boolean
     ip?: boolean
     timestamp?: boolean
     geolocation?: boolean
   }
 
-  export type ActivityOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "memberId" | "actorAccountId" | "action" | "status" | "ip" | "timestamp" | "geolocation", ExtArgs["result"]["activity"]>
+  export type ActivityOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "memberId" | "actorAccountId" | "action" | "details" | "status" | "ip" | "timestamp" | "geolocation", ExtArgs["result"]["activity"]>
 
   export type $ActivityPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Activity"
@@ -13439,6 +13446,7 @@ export namespace Prisma {
       memberId: string
       actorAccountId: string
       action: string
+      details: Prisma.JsonValue | null
       status: string
       ip: string
       timestamp: Date
@@ -13870,6 +13878,7 @@ export namespace Prisma {
     readonly memberId: FieldRef<"Activity", 'String'>
     readonly actorAccountId: FieldRef<"Activity", 'String'>
     readonly action: FieldRef<"Activity", 'String'>
+    readonly details: FieldRef<"Activity", 'Json'>
     readonly status: FieldRef<"Activity", 'String'>
     readonly ip: FieldRef<"Activity", 'String'>
     readonly timestamp: FieldRef<"Activity", 'DateTime'>
@@ -45634,6 +45643,7 @@ export namespace Prisma {
     memberId: 'memberId',
     actorAccountId: 'actorAccountId',
     action: 'action',
+    details: 'details',
     status: 'status',
     ip: 'ip',
     timestamp: 'timestamp',
@@ -46734,6 +46744,7 @@ export namespace Prisma {
     memberId?: StringFilter<"Activity"> | string
     actorAccountId?: StringFilter<"Activity"> | string
     action?: StringFilter<"Activity"> | string
+    details?: JsonNullableFilter<"Activity">
     status?: StringFilter<"Activity"> | string
     ip?: StringFilter<"Activity"> | string
     timestamp?: DateTimeFilter<"Activity"> | Date | string
@@ -46745,6 +46756,7 @@ export namespace Prisma {
     memberId?: SortOrder
     actorAccountId?: SortOrder
     action?: SortOrder
+    details?: SortOrderInput | SortOrder
     status?: SortOrder
     ip?: SortOrder
     timestamp?: SortOrder
@@ -46759,6 +46771,7 @@ export namespace Prisma {
     memberId?: StringFilter<"Activity"> | string
     actorAccountId?: StringFilter<"Activity"> | string
     action?: StringFilter<"Activity"> | string
+    details?: JsonNullableFilter<"Activity">
     status?: StringFilter<"Activity"> | string
     ip?: StringFilter<"Activity"> | string
     timestamp?: DateTimeFilter<"Activity"> | Date | string
@@ -46770,6 +46783,7 @@ export namespace Prisma {
     memberId?: SortOrder
     actorAccountId?: SortOrder
     action?: SortOrder
+    details?: SortOrderInput | SortOrder
     status?: SortOrder
     ip?: SortOrder
     timestamp?: SortOrder
@@ -46787,6 +46801,7 @@ export namespace Prisma {
     memberId?: StringWithAggregatesFilter<"Activity"> | string
     actorAccountId?: StringWithAggregatesFilter<"Activity"> | string
     action?: StringWithAggregatesFilter<"Activity"> | string
+    details?: JsonNullableWithAggregatesFilter<"Activity">
     status?: StringWithAggregatesFilter<"Activity"> | string
     ip?: StringWithAggregatesFilter<"Activity"> | string
     timestamp?: DateTimeWithAggregatesFilter<"Activity"> | Date | string
@@ -49489,6 +49504,7 @@ export namespace Prisma {
     memberId: string
     actorAccountId: string
     action: string
+    details?: NullableJsonNullValueInput | InputJsonValue
     status: string
     ip: string
     timestamp?: Date | string
@@ -49500,6 +49516,7 @@ export namespace Prisma {
     memberId: string
     actorAccountId: string
     action: string
+    details?: NullableJsonNullValueInput | InputJsonValue
     status: string
     ip: string
     timestamp?: Date | string
@@ -49511,6 +49528,7 @@ export namespace Prisma {
     memberId?: StringFieldUpdateOperationsInput | string
     actorAccountId?: StringFieldUpdateOperationsInput | string
     action?: StringFieldUpdateOperationsInput | string
+    details?: NullableJsonNullValueInput | InputJsonValue
     status?: StringFieldUpdateOperationsInput | string
     ip?: StringFieldUpdateOperationsInput | string
     timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -49522,6 +49540,7 @@ export namespace Prisma {
     memberId?: StringFieldUpdateOperationsInput | string
     actorAccountId?: StringFieldUpdateOperationsInput | string
     action?: StringFieldUpdateOperationsInput | string
+    details?: NullableJsonNullValueInput | InputJsonValue
     status?: StringFieldUpdateOperationsInput | string
     ip?: StringFieldUpdateOperationsInput | string
     timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -49533,6 +49552,7 @@ export namespace Prisma {
     memberId: string
     actorAccountId: string
     action: string
+    details?: NullableJsonNullValueInput | InputJsonValue
     status: string
     ip: string
     timestamp?: Date | string
@@ -49544,6 +49564,7 @@ export namespace Prisma {
     memberId?: StringFieldUpdateOperationsInput | string
     actorAccountId?: StringFieldUpdateOperationsInput | string
     action?: StringFieldUpdateOperationsInput | string
+    details?: NullableJsonNullValueInput | InputJsonValue
     status?: StringFieldUpdateOperationsInput | string
     ip?: StringFieldUpdateOperationsInput | string
     timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -49555,6 +49576,7 @@ export namespace Prisma {
     memberId?: StringFieldUpdateOperationsInput | string
     actorAccountId?: StringFieldUpdateOperationsInput | string
     action?: StringFieldUpdateOperationsInput | string
+    details?: NullableJsonNullValueInput | InputJsonValue
     status?: StringFieldUpdateOperationsInput | string
     ip?: StringFieldUpdateOperationsInput | string
     timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -52388,6 +52410,7 @@ export namespace Prisma {
     memberId?: SortOrder
     actorAccountId?: SortOrder
     action?: SortOrder
+    details?: SortOrder
     status?: SortOrder
     ip?: SortOrder
     timestamp?: SortOrder

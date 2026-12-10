@@ -1,9 +1,7 @@
 import React from "react";
 import { notFound } from "next/navigation";
-import { Card, CardContent } from "@neup/components/ui/card";
-import { ListItem } from "@/components/ui/ListItem";
+import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { TitleSet } from '@neup/components/elements/titleset';
-import { UserCircle, FileText, HeartHandshake, AtSign, Contact, ShieldCheck } from "@/components/icons";
 import { checkGrantedPermissions, checkPermissions, getUserProfile } from "@/services/user";
 import { logSystemError } from "@neup/logica/logger/files";
 import { PROFILE_SECTION_PERMISSIONS, PROFILE_READ_PERMISSION, hasAnyPermission } from "@/inapp/permissions/profile-permissions";
@@ -127,42 +125,42 @@ export default async function ProfilePage({ searchParams }: PageProps) {
     const profileFeatures = [
         {
             permissions: PROFILE_SECTION_PERMISSIONS.display,
-            icon: UserCircle,
+            iconKey: 'display',
             title: "Display Information",
             description: "Update your public display name and photo.",
             href: `/profile/display${profileContextQuery}`,
         },
         {
             permissions: PROFILE_SECTION_PERMISSIONS.legal,
-            icon: FileText,
+            iconKey: 'legal',
             title: "Legal Name",
             description: "Manage your legal first, middle, and last name.",
             href: `/profile/legal${profileContextQuery}`,
         },
         {
             permissions: PROFILE_SECTION_PERMISSIONS.demographics,
-            icon: HeartHandshake,
+            iconKey: 'demographics',
             title: "Demographics",
             description: "Update your date of birth and gender.",
             href: `/profile/demographics${profileContextQuery}`,
         },
         {
             permissions: PROFILE_SECTION_PERMISSIONS.neupid,
-            icon: AtSign,
+            iconKey: 'neupid',
             title: "NeupID",
             description: "Manage your unique NeupIDs.",
             href: `/profile/neupid${profileContextQuery}`,
         },
         {
             permissions: PROFILE_SECTION_PERMISSIONS.contact,
-            icon: Contact,
+            iconKey: 'contact',
             title: "Contact Information",
             description: "Manage your phone numbers and addresses.",
             href: `/profile/contact${profileContextQuery}`,
         },
         {
             permissions: PROFILE_SECTION_PERMISSIONS.kyc,
-            icon: ShieldCheck,
+            iconKey: 'verification',
             title: "KYC & Verification",
             description: "Submit documents to verify your identity.",
             href: `/profile/documents${profileContextQuery}`,
@@ -200,13 +198,17 @@ export default async function ProfilePage({ searchParams }: PageProps) {
                 subtitleClassName="text-sm leading-6"
             />
 
-            <Card>
-                <CardContent className="divide-y p-0">
-                    {visibleProfileFeatures.map((feature, index) => (
-                        <ListItem key={index} {...feature} />
+            <CardGroup>
+                    {visibleProfileFeatures.map((feature) => (
+                        <CardGroupItem
+                            key={feature.href}
+                            href={feature.href}
+                            iconKey={feature.iconKey}
+                            title={feature.title}
+                            description={feature.description}
+                        />
                     ))}
-                </CardContent>
-            </Card>
+            </CardGroup>
         </div>
     );
 }

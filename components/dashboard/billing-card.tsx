@@ -1,9 +1,8 @@
 
 "use client"
 
-import { Card, CardContent } from '@neup/components/ui/card';
+import { CardGroup, CardGroupItem, CardGroupSkeleton } from '@/components/ui/card-group';
 import { Wallet, Gem } from '@/components/icons';
-import { ListItem } from '@/components/ui/ListItem';
 import { TitleSet } from '@neup/components/elements/titleset';
 import { useEffect, useState } from 'react';
 import { Skeleton } from '@neup/components/ui/skeleton';
@@ -15,24 +14,7 @@ function BillingCardSkeleton() {
                 <Skeleton className="h-6 w-1/4" />
                 <Skeleton className="h-4 w-2/5" />
             </div>
-            <Card>
-                <CardContent className="divide-y p-2">
-                    <div className="flex items-center gap-4 py-4 px-4">
-                        <Skeleton className="h-6 w-6 rounded-full" />
-                        <div className="flex-grow space-y-2">
-                            <Skeleton className="h-4 w-1/3" />
-                            <Skeleton className="h-3 w-1/2" />
-                        </div>
-                    </div>
-                    <div className="flex items-center gap-4 py-4 px-4">
-                        <Skeleton className="h-6 w-6 rounded-full" />
-                        <div className="flex-grow space-y-2">
-                            <Skeleton className="h-4 w-1/3" />
-                            <Skeleton className="h-3 w-1/2" />
-                        </div>
-                    </div>
-                </CardContent>
-            </Card>
+            <CardGroupSkeleton count={2} />
         </div>
     )
 }
@@ -66,20 +48,18 @@ export function BillingCard() {
                 title="Billing & Subscription"
                 subtitle={`Your current plan is ${plan}.`} titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6"
             />
-            <Card>
-                <CardContent className="divide-y p-2">
-                     {billingItems.map((item) => (
-                        <ListItem 
-                            key={item.href}
-                            href={item.href}
-                            icon={item.icon}
-                            title={item.title}
-                            description={item.description}
-                            isExternal={item.isExternal}
-                        />
-                    ))}
-                </CardContent>
-            </Card>
+            <CardGroup>
+                {billingItems.map((item) => (
+                    <CardGroupItem
+                        key={item.href}
+                        href={item.href}
+                        external={item.isExternal}
+                        icon={item.icon}
+                        title={item.title}
+                        description={item.description}
+                    />
+                ))}
+            </CardGroup>
         </div>
     );
 }

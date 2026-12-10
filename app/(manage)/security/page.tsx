@@ -1,6 +1,5 @@
 import React from 'react';
-import { Card, CardContent } from '@neup/components/ui/card';
-import { ListItem } from '@/components/ui/ListItem';
+import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { TitleSet } from '@neup/components/elements/titleset';
 import { permission } from '@neup/logica/permission';
 import { notFound } from 'next/navigation';
@@ -78,13 +77,16 @@ export default async function SecurityPage() {
       {sections.map((section) => (
         <div key={section.title} className="grid gap-4">
           <TitleSet level={2} title={section.title} subtitle={section.description} titleClassName="text-lg leading-7" subtitleClassName="text-sm leading-6" />
-          <Card>
-            <CardContent className="divide-y p-2">
-              {section.items.map((item) => (
-                <ListItem key={item.href} href={item.href} title={item.title} description={item.description} />
-              ))}
-            </CardContent>
-          </Card>
+          <CardGroup>
+            {section.items.map((item) => (
+              <CardGroupItem
+                key={item.href}
+                href={item.href}
+                title={item.title}
+                description={item.description}
+              />
+            ))}
+          </CardGroup>
         </div>
       ))}
     </div>

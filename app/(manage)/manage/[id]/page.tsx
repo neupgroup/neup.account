@@ -1,14 +1,12 @@
 
 
 import { notFound } from 'next/navigation';
-import { Card, CardContent } from '@neup/components/ui/card';
-import { ListItem } from '@/components/ui/ListItem';
+import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { getUserDetails } from '@/services/manage/users';
 import { checkPermissions } from '@/services/user';
 import { Avatar, AvatarFallback, AvatarImage } from '@neup/components/ui/avatar';
 import { BackButton } from '@neup/components/elements/backButton';
 import { VerifiedBadge } from '@/components/verified-badge';
-import { UserCircle, ShieldCheck, History, Ban, Trash2, Gem } from '@/components/icons';
 import { ACCOUNT_ACCESS_PERMISSION_GROUPS } from '@/inapp/permissions/account-access-permissions';
 import { permission } from '@neup/logica/permission';
 
@@ -17,54 +15,56 @@ const pagePermissions = [
   permission('root.account.access.view', 'for_individual', 'page'),
 ];
 
+// Define account management destinations with serializable icon keys for the shared card group.
 const accountManagementFeatures = (accountId: string) => [
   {
-    icon: UserCircle,
+    iconKey: 'display' as const,
     title: 'Profile Information',
     description: 'View and manage user profile details.',
     href: `/profile?selectedProfile=${encodeURIComponent(accountId)}`,
   },
   {
-    icon: ShieldCheck,
+    iconKey: 'verification' as const,
     title: 'Permissions',
     description: 'Assign or restrict permission sets for this user.',
     href: `/manage/${accountId}/permissions`,
   },
   {
-    icon: ShieldCheck,
+    iconKey: 'verification' as const,
     title: 'Access',
     description: 'Grant direct access to other accounts without invitations.',
     href: `/access?selectedProfile=${encodeURIComponent(accountId)}`,
   },
   {
-    icon: History,
+    iconKey: 'history' as const,
     title: 'Account Activity',
     description: 'View a log of recent actions performed on this account.',
     href: `/manage/${accountId}/activity`,
   },
 ];
 
+// Define administrative destinations with serializable icon keys for the shared card group.
 const adminActions = (accountId: string) => [
     {
-        icon: ShieldCheck,
+        iconKey: 'verification' as const,
         title: 'Verification',
         description: 'Manage the user\'s verified status.',
         href: `/manage/${accountId}/verification`,
     },
     {
-        icon: Ban,
+        iconKey: 'verification' as const,
         title: 'Bans & Warnings',
         description: 'Send warnings, block access, or take other admin actions.',
         href: `/manage/${accountId}/notice`,
     },
     {
-        icon: Trash2,
+        iconKey: 'verification' as const,
         title: 'Deletion',
         description: 'Manage the account deletion process.',
         href: `/manage/${accountId}/deletion`,
     },
     {
-        icon: Gem,
+        iconKey: 'gem' as const,
         title: 'Neup.Pro',
         description: 'Activate or deactivate the user\'s Pro subscription.',
         href: `/manage/${accountId}/pro`,
@@ -118,35 +118,31 @@ export default async function AccountDetailsPage({ params }: { params: Promise<{
         </div>
       </div>
 
-      <Card>
-        <CardContent className="divide-y p-0">
-          {features.map((feature, index) => (
-            <ListItem
-              key={index}
-              href={feature.href}
-              icon={feature.icon}
-              title={feature.title}
-              description={feature.description}
-            />
-          ))}
-        </CardContent>
-      </Card>
+      <CardGroup>
+        {features.map((feature) => (
+          <CardGroupItem
+            key={feature.href}
+            href={feature.href}
+            iconKey={feature.iconKey}
+            title={feature.title}
+            description={feature.description}
+          />
+        ))}
+      </CardGroup>
       
        <div className="space-y-2">
             <h2 className="font-semibold tracking-tight text-lg leading-7">Administration Actions</h2>
-             <Card>
-                <CardContent className="divide-y p-0">
-                {adminFeatures.map((feature, index) => (
-                    <ListItem
-                    key={index}
-                    href={feature.href}
-                    icon={feature.icon}
-                    title={feature.title}
-                    description={feature.description}
-                    />
-                ))}
-                </CardContent>
-            </Card>
+            <CardGroup>
+              {adminFeatures.map((feature) => (
+                <CardGroupItem
+                  key={feature.href}
+                  href={feature.href}
+                  iconKey={feature.iconKey}
+                  title={feature.title}
+                  description={feature.description}
+                />
+              ))}
+            </CardGroup>
         </div>
     </div>
   );

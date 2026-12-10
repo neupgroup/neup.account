@@ -12,6 +12,7 @@ import {
 } from '@/app/(manage)/application/_lib/query-param';
 import { canCurrentAccountUseRootApplicationMode } from '@/services/applications/manage';
 import { formMetadata } from '@neup/core/metadata';
+import { CardGroupSkeleton } from '@/components/ui/card-group';
 
 /*
 ::neup.documentation::application-manage-page
@@ -45,20 +46,7 @@ function ApplicationsPillViewSkeleton() {
           />
         ))}
       </div>
-      <div className="overflow-hidden rounded-2xl border bg-card">
-        {[0, 1, 2].map((item) => (
-          <div key={item} className="flex items-center justify-between gap-4 border-b px-4 py-4 last:border-b-0 sm:px-5">
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="h-12 w-12 shrink-0 rounded-xl border bg-muted/60" />
-              <div className="min-w-0 space-y-2">
-                <div className="h-4 w-40 rounded bg-muted" />
-                <div className="h-3 w-28 rounded bg-muted/70" />
-              </div>
-            </div>
-            <div className="h-5 w-5 shrink-0 rounded bg-muted/70" />
-          </div>
-        ))}
-      </div>
+      <CardGroupSkeleton count={3} />
     </div>
   );
 }

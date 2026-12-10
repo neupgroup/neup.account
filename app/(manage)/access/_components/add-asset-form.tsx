@@ -137,8 +137,8 @@ export function AddAssetForm({
               </div>
 
               <div className="flex justify-end">
-                <Button variant="primary" type="solid" htmlType="submit" size="sm" className="gap-1.5">
-                  <Plus className="h-3.5 w-3.5" />
+                <Button variant="primary" type="solid" htmlType="submit" size="sm" className="gap-1.5" preIcon={<Plus className="h-3.5 w-3.5" />}>
+                  
                   Add Asset
                 </Button>
               </div>

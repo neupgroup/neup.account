@@ -12,9 +12,9 @@ root-mode navigation stays in the root management context.
 */
 
 import { useRouter, useSearchParams } from 'next/navigation';
-import { FlowLink } from '@/components/flow-link';
 import { Badge } from '@neup/components/ui/badge';
 import { AppWindow, Building, BarChart, Share2, ChevronRight, Plus, type LucideIcon } from '@/components/icons';
+import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import type { FlatAppItem, ApplicationSection } from '@/services/applications/types';
 import { redirectInApp } from '@neup/core/helpers/link/navigation';
 import {
@@ -63,54 +63,58 @@ function AppRow({
 }) {
   const Icon = iconFor(app.icon);
   return (
-    <FlowLink
+    <CardGroupItem
       href={applicationHref('/application', app.id, mode ? { mode } : undefined)}
-      className="group flex items-center justify-between gap-4 border-b px-4 py-4 transition-colors hover:bg-muted/40 last:border-b-0 sm:px-5"
+      className="group justify-between"
     >
-      <div className="flex min-w-0 items-center gap-3">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border bg-muted/40">
-          <Icon className="h-5 w-5 text-muted-foreground" />
+      <div className="flex min-w-0 flex-1 items-center justify-between gap-4">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-muted/60">
+            <Icon className="h-5 w-5 text-muted-foreground" />
+          </div>
+          <div className="min-w-0">
+            <p className="truncate text-base font-medium leading-6">{app.name}</p>
+            <p className="truncate text-sm text-muted-foreground font-mono">
+              {app.slug ?? app.id}
+            </p>
+          </div>
         </div>
-        <div className="min-w-0">
-          <p className="truncate text-base font-medium leading-6">{app.name}</p>
-          <p className="truncate text-sm text-muted-foreground font-mono">
-            {app.slug ?? app.id}
-          </p>
+        <div className="flex shrink-0 items-center gap-3">
+          {showStatus && app.status && (
+            <Badge variant={statusVariant[app.status] ?? 'outline'} className="capitalize text-xs">
+              {app.status}
+            </Badge>
+          )}
+          <ChevronRight className="h-5 w-5 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
         </div>
       </div>
-      <div className="flex shrink-0 items-center gap-3">
-        {showStatus && app.status && (
-          <Badge variant={statusVariant[app.status] ?? 'outline'} className="capitalize text-xs">
-            {app.status}
-          </Badge>
-        )}
-        <ChevronRight className="h-5 w-5 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
-      </div>
-    </FlowLink>
+    </CardGroupItem>
   );
 }
 
 function CreateAppRow({ mode }: { mode?: string }) {
   return (
-    <FlowLink
+    <CardGroupItem
       href={mode ? `/application/add?mode=${encodeURIComponent(mode)}` : '/application/add'}
-      className="group flex items-center justify-between gap-4 border-b px-4 py-4 transition-colors hover:bg-muted/40 last:border-b-0 sm:px-5"
+      className="group justify-between"
     >
-      <div className="flex min-w-0 items-center gap-3">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-dashed bg-muted/20">
-          <Plus className="h-5 w-5 text-muted-foreground" />
+      <div className="flex min-w-0 flex-1 items-center justify-between gap-4">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-muted/60">
+            <Plus className="h-5 w-5 text-muted-foreground" />
+          </div>
+          <div className="min-w-0">
+            <p className="truncate text-base font-medium leading-6 text-muted-foreground">
+              Create Application
+            </p>
+            <p className="truncate text-sm text-muted-foreground/80">
+              Register a new app and configure it later.
+            </p>
+          </div>
         </div>
-        <div className="min-w-0">
-          <p className="truncate text-base font-medium leading-6 text-muted-foreground">
-            Create Application
-          </p>
-          <p className="truncate text-sm text-muted-foreground/80">
-            Register a new app and configure it later.
-          </p>
-        </div>
+        <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
       </div>
-      <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
-    </FlowLink>
+    </CardGroupItem>
   );
 }
 
@@ -196,8 +200,8 @@ export function ApplicationsPillView({ sections, canCreateApplication, initialTa
             </div>
           </div>
         ) : (
-          <div className="overflow-hidden rounded-2xl border bg-card">
-            {showCreate && <CreateAppRow mode={activeMode} />}
+          <CardGroup>
+            {showCreate && <CreateAppRow key="create-application" mode={activeMode} />}
             {currentSection.apps.map((app) => (
               <AppRow
                 key={app.id}
@@ -207,11 +211,11 @@ export function ApplicationsPillView({ sections, canCreateApplication, initialTa
               />
             ))}
             {currentSection.apps.length === 0 && showCreate && (
-              <div className="border-t px-4 py-6 text-center text-sm text-muted-foreground sm:px-5">
+              <CardGroupItem key="empty" className="justify-center text-center text-sm text-muted-foreground">
                 {emptyMessage[currentSection.label]}
-              </div>
+              </CardGroupItem>
             )}
-          </div>
+          </CardGroup>
         )
       )}
     </div>

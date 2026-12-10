@@ -1,10 +1,8 @@
 "use client";
 
-import { permission } from '@neup/logica/permission';
 import { useMemo, type ElementType } from 'react';
-import { Card, CardContent } from '@neup/components/ui/card';
 import { ShieldCheck, Laptop, Link, AppWindow } from '@/components/icons';
-import { ListItem } from '@/components/ui/ListItem';
+import { CardGroup, CardGroupItem, CardGroupSkeleton } from '@/components/ui/card-group';
 import { TitleSet } from '@neup/components/elements/titleset';
 import { useSession } from '@/inapp/auth/session-context';
 import { hasAnyPermission } from '@/inapp/permissions/profile-permissions';
@@ -12,25 +10,10 @@ import {
     SECURITY_PERMISSION_GROUPS,
 } from '@/inapp/permissions/security-permissions';
 
-const componentPermissions = [
-    permission('neup_account.security.password.modify', 'for_individual', 'component'),
-    permission('neup_account.security.login_devices.view', 'for_individual', 'component'),
-    permission('access.linked_account.view.self', 'for_individual', 'component'),
-    permission('access.accounts.switch.self', 'for_individual', 'component'),
-    permission('linked_accounts.brand.manage', 'for_brand', 'component'),
-    permission('linked_accounts.brand.manager', 'for_brand', 'component'),
-    permission('access.connection.view.self', 'for_individual', 'component'),
-    permission('access.connection.add.self', 'for_individual', 'component'),
-    permission('access.connection.remove.self', 'for_individual', 'component'),
-    permission('access.application.view.self', 'for_individual', 'component'),
-    permission('access.application.add.self', 'for_individual', 'component'),
-    permission('access.application.remove.self', 'for_individual', 'component'),
-];
-
 type SettingsItem = {
     id: string;
     href: string;
-    icon: ElementType;
+    icon: ElementType<{ className?: string }>;
     title: string;
     description: string;
     permissions: readonly string[];
@@ -80,7 +63,7 @@ export function SettingsCard() {
     const { permissions, profile, loading, isManaging } = useSession();
 
     const visibleItems = useMemo(() => {
-        if (loading || !profile || profile.accountType !== 'individual' || !permissions) {
+        if (!profile || profile.accountType !== 'individual' || !permissions) {
             return [];
         }
 
@@ -90,7 +73,19 @@ export function SettingsCard() {
                 ? !isManaging
                 : hasAnyPermission(permissions, item.permissions))
         );
-    }, [isManaging, loading, permissions, profile]);
+    }, [isManaging, permissions, profile]);
+
+    if (loading) {
+        return (
+            <div className="space-y-2">
+                <TitleSet level={1}
+                    title="Account Settings"
+                    subtitle="Manage your account security and preferences." titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6"
+                />
+                <CardGroupSkeleton count={4} />
+            </div>
+        );
+    }
 
     if (visibleItems.length === 0) {
         return null;
@@ -102,13 +97,17 @@ export function SettingsCard() {
                 title="Account Settings"
                 subtitle="Manage your account security and preferences." titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6"
             />
-            <Card>
-                <CardContent className="divide-y p-2">
-                     {visibleItems.map((item) => (
-                        <ListItem key={item.id} icon={item.icon} href={item.href} title={item.title} description={item.description} />
-                    ))}
-                </CardContent>
-            </Card>
+            <CardGroup>
+                {visibleItems.map((item) => (
+                    <CardGroupItem
+                        key={item.id}
+                        href={item.href}
+                        icon={item.icon}
+                        title={item.title}
+                        description={item.description}
+                    />
+                ))}
+            </CardGroup>
         </div>
     );
 }

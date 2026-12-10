@@ -22,7 +22,7 @@ import { Button } from '@neup/components/ui/button';
 import { Input } from '@neup/components/ui/input';
 import { Textarea } from '@neup/components/ui/textarea';
 import { Badge } from '@neup/components/ui/badge';
-import { Plus, ChevronRight } from '@/components/icons';
+import { Plus } from '@/components/icons';
 import {
   Dialog,
   DialogContent,
@@ -38,8 +38,8 @@ import {
 } from '@/services/applications/authz-manage';
 import { applicationHref } from '@/app/(manage)/application/_lib/query-param';
 import { redirectInApp } from '@neup/core/helpers/link/navigation';
-import { FlowLink } from '@/components/flow-link';
 import { ScopeForSelector, ScopeLevelSelector } from './authz-scope-policy-selector';
+import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 
 type Props = {
   appId: string;
@@ -201,38 +201,39 @@ export function PermissionPanel({
         placeholder="Search permissions... e.g. sort:asc&name:access"
       />
 
-      <div className="overflow-hidden rounded-2xl border bg-card">
+      <CardGroup>
         {canManage ? (
-          <button
-            type="button"
+          <CardGroupItem
+            className="cursor-pointer text-left"
             onClick={() => setAddOpen(true)}
-            className="group flex w-full items-center justify-between gap-4 border-b px-4 py-4 transition-colors hover:bg-muted/40 sm:px-5"
           >
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-dashed bg-muted/20">
-                <Plus className="h-5 w-5 text-muted-foreground" />
-              </div>
-              <p className="truncate text-base font-medium leading-6 text-muted-foreground">
-                New Permission
-              </p>
+            <div className="flex w-full items-center gap-4">
+              <Plus className="h-5 w-5 shrink-0 text-muted-foreground" />
+              <span className="min-w-0 flex-1">
+                <span className="block font-medium text-foreground">New Permission</span>
+                <span className="block text-sm text-muted-foreground">Add a permission to this application.</span>
+              </span>
             </div>
-            <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
-          </button>
+          </CardGroupItem>
         ) : null}
 
         {filteredPermissions.length > 0 ? (
           filteredPermissions.map((permission) => {
             return (
-              <FlowLink
+              <CardGroupItem
                 key={permission.id}
                 href={applicationHref(permissionDetailPath(permission.id), appId, { mode })}
-                className="group flex items-center justify-between gap-4 border-b px-4 py-4 last:border-b-0 transition-colors hover:bg-muted/40 sm:px-5"
+                iconKey="verification"
+                title={permission.name}
+                description={permission.description}
+                className="items-start"
               >
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-base font-medium leading-6">{permission.name}</p>
-                  {permission.description ? (
-                    <p className="truncate text-sm text-muted-foreground">{permission.description}</p>
-                  ) : null}
+                <div className="flex w-full min-w-0 items-start gap-4">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-base font-medium leading-6">{permission.name}</p>
+                    {permission.description ? (
+                      <p className="text-sm text-muted-foreground">{permission.description}</p>
+                    ) : null}
                   <div className="mt-1 flex flex-wrap gap-1">
                     {permission.scopeFor.map((label) => (
                       <Badge key={label} variant="outline" className="text-xs">
@@ -251,16 +252,16 @@ export function PermissionPanel({
                     ) : null}
                   </div>
                 </div>
-                <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
-              </FlowLink>
+                </div>
+              </CardGroupItem>
             );
           })
         ) : (
-          <div className="px-4 py-8 text-center text-sm text-muted-foreground sm:px-5">
+          <CardGroupItem className="justify-center text-center text-sm text-muted-foreground">
             {permissions.length === 0 ? 'No permissions defined yet.' : 'No permissions match your search.'}
-          </div>
+          </CardGroupItem>
         )}
-      </div>
+      </CardGroup>
 
       <Dialog
         open={addOpen}

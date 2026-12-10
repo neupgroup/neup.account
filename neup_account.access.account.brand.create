@@ -1,0 +1,5 @@
+neup_account.access.account.brand.create
+neup_account.access.account.dependent.create
+neup_account.access.account.dependent.unlink
+
+neup_account.access.accounts.switch

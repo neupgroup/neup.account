@@ -11,3 +11,7 @@ export const DATA_PRIVACY_PERMISSION_GROUPS = {
   appConnections: [...ACCESS_CONNECTION_VIEW_PERMISSIONS, ...ACCESS_APPLICATION_VIEW_PERMISSIONS],
   recentActivities: ['neup_account.security.recent_activities.view'],
 } as const;
+
+export const DATA_PRIVACY_NAV_PERMISSIONS = Array.from(
+  new Set(Object.values(DATA_PRIVACY_PERMISSION_GROUPS).flat()),
+);

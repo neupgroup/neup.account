@@ -11,15 +11,14 @@ entry stays in the same server-rendered context.
 
 import { notFound } from 'next/navigation';
 import { BackButton } from '@neup/components/elements/backButton';
-import { Link } from '@neup/components/ui/link';
-import { Button } from '@neup/components/ui/button';
 import { Badge } from '@neup/components/ui/badge';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@neup/components/ui/card';
+import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
+import { ApplicationDangerZone } from '@/app/(manage)/application/_components/application-danger-zone';
 import {
   getApplicationDetailPageData,
 } from '@/services/applications/manage';
 import { deleteManagedApplicationFromDetailsPage } from '@/services/applications/form-actions';
-import { AppWindow, Building, BarChart, Share2, ExternalLink, ChevronRight, Users, UserPlus, type LucideIcon } from '@/components/icons';
+import { AppWindow, Building, BarChart, Share2, ExternalLink, Users, UserPlus, type LucideIcon } from '@/components/icons';
 import { applicationHref } from '@/app/(manage)/application/_lib/query-param';
 
 function iconFor(appIcon?: string): LucideIcon {
@@ -43,6 +42,17 @@ type Props = {
   applicationId: string;
   mode?: string;
 };
+
+// Map application destinations to serializable keys supported by CardGroupItem.
+function getManagementCardIcon(key: string): 'configuration' | 'application' | 'roles' | 'requests' | 'access' | 'logs' | 'developmentLogs' {
+  if (key === 'basics') return 'application';
+  if (key === 'config') return 'configuration';
+  if (key === 'roles' || key === 'permissions') return 'roles';
+  if (key === 'requests') return 'requests';
+  if (key === 'access') return 'access';
+  if (key === 'logs') return 'logs';
+  return 'developmentLogs';
+}
 
 export async function ApplicationDetailPage({ applicationId, mode }: Props) {
   const modeSuffix = mode === 'root' ? '&mode=root' : '';
@@ -162,71 +172,53 @@ export async function ApplicationDetailPage({ applicationId, mode }: Props) {
       </div>
 
       {permissions.canViewUsers ? (
-        <Card>
-          <CardContent className="grid divide-y p-0 md:grid-cols-2 md:divide-x md:divide-y-0 lg:grid-cols-4">
+        <CardGroup className="md:grid-cols-2 lg:grid-cols-4">
             {[
               { label: 'Total Users', value: userStats?.total ?? 0, description: 'All connected accounts', icon: Users },
               { label: 'Last 24 Hours', value: userStats?.last24h ?? 0, description: 'New connections today', icon: UserPlus, activeSince: '1d' },
               { label: 'Last 7 Days', value: userStats?.lastWeek ?? 0, description: 'New connections this week', icon: UserPlus, activeSince: '7d' },
               { label: 'Last 30 Days', value: userStats?.lastMonth ?? 0, description: 'New connections this month', icon: UserPlus, activeSince: '30d' },
             ].map(({ label, value, description, icon: StatIcon, activeSince }) => (
-              <Link
+              <CardGroupItem
                 key={label}
-                takesTo={applicationHref('/application/users', applicationId, {
+                href={applicationHref('/application/users', applicationId, {
                   ...(mode ? { mode } : {}),
-                  activeSince,
+                  ...(activeSince ? { activeSince } : {}),
                 })}
-                className="group p-6 transition-colors hover:bg-muted/40"
+                className="min-h-32 items-start"
               >
-                <div className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <h3 className="text-sm font-medium">{label}</h3>
-                  <StatIcon className="h-4 w-4 text-muted-foreground" />
+                <div className="grid w-full gap-2">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-sm font-medium">{label}</span>
+                    <StatIcon className="h-4 w-4 shrink-0 text-muted-foreground" />
+                  </div>
+                  <span className="text-2xl font-bold">{value.toLocaleString()}</span>
+                  <span className="text-xs text-muted-foreground">{description}</span>
                 </div>
-                <div className="text-2xl font-bold">{value.toLocaleString()}</div>
-                <p className="text-xs text-muted-foreground">{description}</p>
-              </Link>
+              </CardGroupItem>
             ))}
-          </CardContent>
-        </Card>
+        </CardGroup>
       ) : null}
 
       {managementCards.length > 0 ? (
         <div className="grid gap-3">
           <h2 className="font-semibold tracking-tight text-lg leading-7">Manage Application</h2>
-          <div className="overflow-hidden rounded-2xl border bg-card">
-            {managementCards.map((card, index) => (
-              <Link
+          <CardGroup>
+            {managementCards.map((card) => (
+              <CardGroupItem
                 key={card.key}
-                takesTo={card.href}
-                className={`group flex items-center justify-between gap-4 px-4 py-4 transition-colors hover:bg-muted/40 sm:px-5 ${
-                  index < managementCards.length - 1 ? 'border-b' : ''
-                }`}
-              >
-                <div className="min-w-0">
-                  <p className="font-medium">{card.title}</p>
-                  <p className="text-sm text-muted-foreground">{card.description}</p>
-                </div>
-                <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
-              </Link>
+                href={card.href}
+                iconKey={getManagementCardIcon(card.key)}
+                title={card.title}
+                description={card.description}
+              />
             ))}
-          </div>
+          </CardGroup>
         </div>
       ) : null}
 
       {permissions.canDeleteApplication && (
-        <Card className="border-destructive">
-          <CardHeader>
-            <CardTitle className="text-lg leading-7">Danger Zone</CardTitle>
-            <CardDescription className="text-sm leading-6">Delete this application.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form action={deleteAction}>
-              <Button htmlType="submit" type="solid" variant="danger">
-                Delete Application
-              </Button>
-            </form>
-          </CardContent>
-        </Card>
+        <ApplicationDangerZone deleteAction={deleteAction} />
       )}
     </div>
   );

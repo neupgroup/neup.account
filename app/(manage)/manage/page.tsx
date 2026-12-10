@@ -27,8 +27,8 @@ import { Skeleton } from '@neup/components/ui/skeleton';
 import { BackButton } from '@neup/components/elements/backButton';
 import { Alert, AlertDescription, AlertTitle } from "@neup/components/ui/alert";
 import { TitleSet } from '@neup/components/elements/titleset';
-import { FlowLink } from '@/components/flow-link';
 import { useSearchParams } from 'next/navigation';
+import { CardGroup, CardGroupItem, CardGroupSkeleton } from '@/components/ui/card-group';
 
 const PAGE_SIZE = 10;
 
@@ -47,7 +47,7 @@ function StatusDot({ status }: { status: string | null }) {
     return <span className={`inline-block h-2 w-2 rounded-full shrink-0 ${color}`} />;
 }
 
-function AccountRow({ acc, isFirst, isLast }: { acc: AccountBasics; isFirst: boolean; isLast: boolean }) {
+function AccountRow({ acc }: { acc: AccountBasics }) {
     const lastActive = acc.lastActivityAt
         ? new Date(acc.lastActivityAt).toLocaleString(undefined, {
               dateStyle: 'medium',
@@ -55,23 +55,9 @@ function AccountRow({ acc, isFirst, isLast }: { acc: AccountBasics; isFirst: boo
           })
         : null;
 
-    const roundingClass =
-        isFirst && isLast ? 'rounded-lg'
-        : isFirst          ? 'rounded-t-lg'
-        : isLast           ? 'rounded-b-lg'
-        : '';
-
     return (
-        <FlowLink href={`/manage/${acc.id}`}>
-            <div
-                className={`
-                    flex items-center gap-4 px-4 py-3.5
-                    border border-border bg-card
-                    hover:bg-accent/40 transition-colors
-                    ${roundingClass}
-                    ${!isFirst ? '-mt-px' : ''}
-                `}
-            >
+        <CardGroupItem href={`/manage/${acc.id}`}>
+            <div className="flex min-w-0 flex-1 items-center gap-4">
                 <Avatar className="h-9 w-9 rounded-md shrink-0">
                     <AvatarImage src={acc.displayImage ?? undefined} alt={acc.displayName ?? ''} className="object-cover" />
                     <AvatarFallback className="rounded-md text-sm font-semibold">
@@ -111,36 +97,12 @@ function AccountRow({ acc, isFirst, isLast }: { acc: AccountBasics; isFirst: boo
                     </div>
                 </div>
             </div>
-        </FlowLink>
+        </CardGroupItem>
     );
 }
 
 function AccountListSkeleton() {
-    return (
-        <div>
-            {Array.from({ length: PAGE_SIZE }, (_, i) => (
-                <div
-                    key={i}
-                    className={`
-                        flex items-center gap-4 px-4 py-3.5 border border-border bg-card
-                        ${i === 0 ? 'rounded-t-lg' : ''}
-                        ${i === PAGE_SIZE - 1 ? 'rounded-b-lg' : ''}
-                        ${i > 0 ? '-mt-px' : ''}
-                    `}
-                >
-                    <Skeleton className="h-9 w-9 rounded-md shrink-0" />
-                    <div className="flex-1 space-y-1.5">
-                        <Skeleton className="h-4 w-1/3" />
-                        <Skeleton className="h-3 w-1/4" />
-                    </div>
-                    <div className="flex flex-col items-end gap-1.5">
-                        <Skeleton className="h-5 w-16" />
-                        <Skeleton className="h-3 w-24" />
-                    </div>
-                </div>
-            ))}
-        </div>
-    );
+    return <CardGroupSkeleton count={PAGE_SIZE} />;
 }
 
 function AccountsPageInner() {
@@ -285,16 +247,9 @@ function AccountsPageInner() {
             {loading ? (
                 <AccountListSkeleton />
             ) : accounts.length > 0 ? (
-                <div>
-                    {accounts.map((acc, i) => (
-                        <AccountRow
-                            key={acc.id}
-                            acc={acc}
-                            isFirst={i === 0}
-                            isLast={i === accounts.length - 1}
-                        />
-                    ))}
-                </div>
+                <CardGroup>
+                    {accounts.map((acc) => <AccountRow key={acc.id} acc={acc} />)}
+                </CardGroup>
             ) : (
                 <div className="py-16 text-center text-muted-foreground">
                     No accounts found.

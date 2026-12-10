@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
-import { FlowLink } from '@/components/flow-link';
 import { notFound } from 'next/navigation';
 import { CreditCard, Globe, ArrowRight, Camera } from '@/components/icons';
-import { Card, CardDescription, CardHeader, CardTitle } from '@neup/components/ui/card';
+import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { BackButton } from '@neup/components/elements/backButton';
 import { checkPermissions } from '@/services/user';
 import { TitleSet } from '@neup/components/elements/titleset';
@@ -63,24 +62,22 @@ export default async function SiteConfigPage() {
         subtitleClassName="text-sm leading-6"
       />
 
-      <div className="grid gap-6 md:grid-cols-3">
+      <CardGroup>
         {visibleItems.map((item) => (
-          <FlowLink key={item.href} href={item.href}>
-            <Card className="h-full cursor-pointer transition-all hover:border-primary/50 hover:bg-accent/40">
-              <CardHeader>
-                <div className="mb-3 flex items-center justify-between">
-                  <div className="rounded-lg bg-primary/10 p-2 text-primary">
-                    <item.icon className="h-5 w-5" />
-                  </div>
-                  <ArrowRight className="h-4 w-4 text-muted-foreground" />
-                </div>
-                <CardTitle className="text-lg leading-7">{item.title}</CardTitle>
-                <CardDescription className="text-sm leading-6">{item.description}</CardDescription>
-              </CardHeader>
-            </Card>
-          </FlowLink>
+          <CardGroupItem key={item.href} href={item.href} className="min-h-24">
+            <div className="flex min-w-0 flex-1 items-center gap-4">
+              <span className="shrink-0 rounded-lg bg-primary/10 p-2 text-primary">
+                <item.icon className="h-5 w-5" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-lg font-semibold leading-7">{item.title}</span>
+                <span className="block text-sm leading-6 text-muted-foreground">{item.description}</span>
+              </span>
+              <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+            </div>
+          </CardGroupItem>
         ))}
-      </div>
+      </CardGroup>
     </div>
   );
 }

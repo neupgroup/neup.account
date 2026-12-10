@@ -6,6 +6,7 @@ import { useToast } from '@neup/core/hooks/useToast';
 import { createResource, deleteResource, updateResourceTitle, type ManagedResource } from '@/services/manage/site/resources';
 import { Button } from '@neup/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@neup/components/ui/card';
+import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { Input } from '@neup/components/ui/input';
 import { Label } from '@neup/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@neup/components/ui/select';
@@ -173,17 +174,17 @@ export function DisplayImagesManager({ initialResources, canAdd, canDelete, canU
         </CardFooter>
       </Card>
 
-      <Card>
-        <CardHeader>
+      <section className="grid gap-4">
+        <div>
           <CardTitle className="text-lg leading-7">Resource List</CardTitle>
           <CardDescription className="text-sm leading-6">View all saved resources and update titles as needed.</CardDescription>
-        </CardHeader>
-        <CardContent className="grid gap-4">
-          {resources.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No resources found.</p>
-          ) : (
-            resources.map((item) => (
-              <div key={item.id} className="rounded-lg border p-4">
+        </div>
+        {resources.length === 0 ? (
+          <p className="text-sm text-muted-foreground">No resources found.</p>
+        ) : (
+          <CardGroup>
+            {resources.map((item) => (
+              <CardGroupItem key={item.id} className="flex-col items-stretch gap-0">
                 <div className="grid gap-1 text-sm">
                   <p><span className="font-medium">Type:</span> {item.type}</p>
                   <p><span className="font-medium">Account ID:</span> {item.accountId || 'null (public)'}</p>
@@ -193,7 +194,7 @@ export function DisplayImagesManager({ initialResources, canAdd, canDelete, canU
 
                 <div className="mt-3">
                   <img src={item.value} alt={item.title || item.type} className="h-24 w-24 rounded-md border object-cover" />
-                  <p className="mt-2 truncate text-xs text-muted-foreground">{item.value}</p>
+                  <p className="mt-2 break-all text-xs text-muted-foreground">{item.value}</p>
                 </div>
 
                 <div className="mt-3 flex flex-col gap-2 md:flex-row">
@@ -224,11 +225,11 @@ export function DisplayImagesManager({ initialResources, canAdd, canDelete, canU
                     </Button>
                   </div>
                 </div>
-              </div>
-            ))
-          )}
-        </CardContent>
-      </Card>
+              </CardGroupItem>
+            ))}
+          </CardGroup>
+        )}
+      </section>
     </div>
   );
 }

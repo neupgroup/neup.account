@@ -7,7 +7,10 @@
     --site-header-height: 4rem;
     --layer-content: 0;
     --layer-sidebar: 20;
-    --background: 0 0% 100%;
+    --card-group-radius-outer: 24px;
+    --card-group-radius-inner: 6px;
+    --card-group-gap: 4px;
+    --background: 210 20% 96%;
     --foreground: 222.2 84% 4.9%;
     --card: 0 0% 100%;
     --card-foreground: 222.2 84% 4.9%;
@@ -43,9 +46,9 @@
   }
 
   .dark {
-    --background: 224 71% 4%;
+    --background: 224 40% 7%;
     --foreground: 210 40% 98%;
-    --card: 224 71% 4%;
+    --card: 224 35% 10%;
     --card-foreground: 210 40% 98%;
     --popover: 224 71% 4%;
     --popover-foreground: 210 40% 98%;
@@ -84,6 +87,13 @@
   body[data-scroll-locked] {
     margin-right: 0 !important;
   }
+}
+
+/* Keep shared UI cards consistent across every route in this application. */
+body .rounded-lg.border.bg-card.text-card-foreground:not(.border-destructive) {
+  border: 0;
+  border-radius: var(--card-group-radius-outer);
+  box-shadow: none;
 }
 
 #nprogress .bar {

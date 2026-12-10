@@ -10,6 +10,7 @@ import {
 } from '@/services/manage/accounts/cleanup';
 import { Button } from '@neup/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader } from '@neup/components/ui/card';
+import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { Alert, AlertDescription, AlertTitle } from '@neup/components/ui/alert';
 import { Badge } from '@neup/components/ui/badge';
 import {
@@ -143,90 +144,78 @@ export function CleanupClient({ initialAccounts }: { initialAccounts: ExpiredGue
                     </CardContent>
                 </Card>
             ) : (
-                <div>
-                    {accounts.map((account, i) => {
-                        const isFirst = i === 0;
-                        const isLast = i === accounts.length - 1;
-                        const roundingClass =
-                            isFirst && isLast ? 'rounded-lg'
-                            : isFirst          ? 'rounded-t-lg'
-                            : isLast           ? 'rounded-b-lg'
-                            : '';
+                <CardGroup>
+                    {accounts.map((account) => {
                         const isDeleting = deletingId === account.id && isPending;
 
                         return (
-                            <div
+                            <CardGroupItem
                                 key={account.id}
-                                className={`
-                                    flex items-center gap-4 px-4 py-3.5
-                                    border border-border bg-card
-                                    ${roundingClass}
-                                    ${!isFirst ? '-mt-px' : ''}
-                                    ${isDeleting ? 'opacity-50' : ''}
-                                    transition-opacity
-                                `}
+                                className={isDeleting ? 'opacity-50' : ''}
                             >
-                                {/* Avatar */}
-                                <div className="h-9 w-9 rounded-md bg-muted flex items-center justify-center shrink-0 text-sm font-semibold text-muted-foreground select-none">
-                                    {account.displayName?.charAt(0).toUpperCase() ?? 'G'}
-                                </div>
+                                <div className="flex min-w-0 flex-1 items-center gap-4">
+                                    {/* Avatar */}
+                                    <div className="h-9 w-9 rounded-md bg-muted flex items-center justify-center shrink-0 text-sm font-semibold text-muted-foreground select-none">
+                                        {account.displayName?.charAt(0).toUpperCase() ?? 'G'}
+                                    </div>
 
-                                {/* Info */}
-                                <div className="flex-1 min-w-0">
-                                    <p className="font-medium truncate leading-tight">
-                                        {account.displayName || 'Unnamed Guest'}
-                                    </p>
-                                    <div className="flex items-center gap-1 mt-0.5 text-xs text-muted-foreground">
-                                        <CalendarClock className="h-3 w-3 shrink-0" />
-                                        <span>Created {account.createdAt}</span>
+                                    {/* Info */}
+                                    <div className="flex-1 min-w-0">
+                                        <p className="font-medium truncate leading-tight">
+                                            {account.displayName || 'Unnamed Guest'}
+                                        </p>
+                                        <div className="flex items-center gap-1 mt-0.5 text-xs text-muted-foreground">
+                                            <CalendarClock className="h-3 w-3 shrink-0" />
+                                            <span>Created {account.createdAt}</span>
+                                        </div>
+                                    </div>
+
+                                    {/* Status + delete */}
+                                    <div className="flex items-center gap-3 shrink-0">
+                                        <Badge variant="outline" className="text-xs text-destructive border-destructive/40">
+                                            expired
+                                        </Badge>
+
+                                        <AlertDialog>
+                                            <AlertDialogTrigger asChild>
+                                                <Button
+                                                    type="ghost" variant="tertiary"
+                                                    size="icon"
+                                                    className="h-8 w-8 text-muted-foreground hover:text-destructive"
+                                                    disabled={isPending}
+                                                >
+                                                    {isDeleting
+                                                        ? <Loader2 className="h-4 w-4 animate-spin" />
+                                                        : <Trash2 className="h-4 w-4" />
+                                                    }
+                                                </Button>
+                                            </AlertDialogTrigger>
+                                            <AlertDialogContent>
+                                                <AlertDialogHeader>
+                                                    <AlertDialogTitle>Delete this account?</AlertDialogTitle>
+                                                    <AlertDialogDescription>
+                                                        Permanently delete{' '}
+                                                        <strong>{account.displayName || 'this guest account'}</strong>{' '}
+                                                        and all associated data. This cannot be undone.
+                                                    </AlertDialogDescription>
+                                                </AlertDialogHeader>
+                                                <AlertDialogFooter>
+                                                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                                    <AlertDialogAction
+                                                        onClick={() => handleDeleteOne(account.id)}
+                                                        className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                                                    >
+                                                        Delete
+                                                    </AlertDialogAction>
+                                                </AlertDialogFooter>
+                                            </AlertDialogContent>
+                                        </AlertDialog>
                                     </div>
                                 </div>
-
-                                {/* Status + delete */}
-                                <div className="flex items-center gap-3 shrink-0">
-                                    <Badge variant="outline" className="text-xs text-destructive border-destructive/40">
-                                        expired
-                                    </Badge>
-
-                                    <AlertDialog>
-                                        <AlertDialogTrigger asChild>
-                                            <Button
-                                                type="ghost" variant="tertiary"
-                                                size="icon"
-                                                className="h-8 w-8 text-muted-foreground hover:text-destructive"
-                                                disabled={isPending}
-                                            >
-                                                {isDeleting
-                                                    ? <Loader2 className="h-4 w-4 animate-spin" />
-                                                    : <Trash2 className="h-4 w-4" />
-                                                }
-                                            </Button>
-                                        </AlertDialogTrigger>
-                                        <AlertDialogContent>
-                                            <AlertDialogHeader>
-                                                <AlertDialogTitle>Delete this account?</AlertDialogTitle>
-                                                <AlertDialogDescription>
-                                                    Permanently delete{' '}
-                                                    <strong>{account.displayName || 'this guest account'}</strong>{' '}
-                                                    and all associated data. This cannot be undone.
-                                                </AlertDialogDescription>
-                                            </AlertDialogHeader>
-                                            <AlertDialogFooter>
-                                                <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                                <AlertDialogAction
-                                                    onClick={() => handleDeleteOne(account.id)}
-                                                    className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-                                                >
-                                                    Delete
-                                                </AlertDialogAction>
-                                            </AlertDialogFooter>
-                                        </AlertDialogContent>
-                                    </AlertDialog>
-                                </div>
-                            </div>
+                            </CardGroupItem>
                         );
                     })}
-                </div>
+                </CardGroup>
             )}
         </div>
     );

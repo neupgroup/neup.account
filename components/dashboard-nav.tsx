@@ -106,7 +106,7 @@ export function DashboardNav() {
                 .concat([{ href: '__switch_back__', label: 'Switch Back', description: 'Return to your personal account.', icon: ArrowLeft }])
             : navItems.accountNav;
 
-        const visibleNeupIdNav = navItemsWithPerms(navItems.neupIdNav);
+        const visibleNeupIdNav = navItems.neupIdNav;
         const visibleRootNav = navItemsWithPerms(navItems.rootNav);
         const visibleAccountNav = navItemsWithPerms(accountNavItems);
 

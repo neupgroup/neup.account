@@ -94,8 +94,8 @@ export function NeupProManager({ accountId }: { accountId: string }) {
                                         <FormMessage />
                                     </FormItem>
                                 )} />
-                                 <Button htmlType="submit" type="solid" variant="danger" disabled={isPending}>
-                                    {isPending ? <Loader2 className="animate-spin mr-2" /> : null}
+                                 <Button htmlType="submit" type="solid" variant="danger" disabled={isPending} preIcon={isPending ? (<Loader2 className="animate-spin " />) : (null)}>
+
                                     Deactivate Neup.Pro
                                 </Button>
                             </form>
@@ -122,8 +122,8 @@ export function NeupProManager({ accountId }: { accountId: string }) {
                             )}/>
                         </CardContent>
                         <CardFooter>
-                            <Button variant="primary" type="solid" htmlType="submit" disabled={isPending}>
-                                {isPending ? <Loader2 className="animate-spin mr-2"/> : <Gem className="mr-2"/>}
+                            <Button variant="primary" type="solid" htmlType="submit" disabled={isPending} preIcon={isPending ? (<Loader2 className="animate-spin "/>) : (<Gem className=""/>)}>
+
                                 Activate Neup.Pro
                             </Button>
                         </CardFooter>

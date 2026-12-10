@@ -1,8 +1,8 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@neup/components/ui/card';
 import { getUserSessions } from '@/services/security/sessions';
-import { Button } from '@neup/components/ui/button';
-import { FlowLink } from '@/components/flow-link';
+
 import { Laptop, ChevronRight } from '@/components/icons';
+import { FlowLinkButton } from '@/components/flow-link-button';
 
 
 export async function SecurityCard() {
@@ -26,9 +26,9 @@ export async function SecurityCard() {
                         </div>
                     ))}
                  </div>
-                 <Button type="outlined" variant="primary" className="w-full" asChild>
-                    <FlowLink href="/security/devices">Manage All Devices <ChevronRight className="ml-2 h-4 w-4" /></FlowLink>
-                </Button>
+                 <FlowLinkButton type="outlined" variant="primary" className="w-full" postIcon={<ChevronRight className=" h-4 w-4" />} href="/security/devices">
+                    Manage All Devices
+                </FlowLinkButton>
             </CardContent>
         </Card>
     );

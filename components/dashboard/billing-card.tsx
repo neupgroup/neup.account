@@ -7,19 +7,16 @@ import { TitleSet } from '@neup/components/elements/titleset';
 import { useEffect, useState } from 'react';
 import { Skeleton } from '@neup/components/ui/skeleton';
 
+// Renders loading placeholders for the billing actions while keeping the heading visible.
 function BillingCardSkeleton() {
     return (
-         <div className="space-y-2">
-            <div className="space-y-1">
-                <Skeleton className="h-6 w-1/4" />
-                <Skeleton className="h-4 w-2/5" />
-            </div>
+         <div>
             <CardGroupSkeleton count={2} />
         </div>
     )
 }
 
-
+// Shows the account's billing summary and its available billing actions.
 export function BillingCard() {
     const [loading, setLoading] = useState(true);
     const [plan, setPlan] = useState("Neup.Pro");
@@ -38,28 +35,28 @@ export function BillingCard() {
         { href: 'https://neupgroup.com/wallet/history?source=neup', icon: Gem, title: 'Upgrade Plan', description: 'Unlock premium features by upgrading your plan.', isExternal: true },
     ]
     
-    if(loading) {
-        return <BillingCardSkeleton />;
-    }
-
     return (
          <div className="space-y-2">
             <TitleSet level={1}
                 title="Billing & Subscription"
                 subtitle={`Your current plan is ${plan}.`} titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6"
             />
-            <CardGroup>
-                {billingItems.map((item) => (
-                    <CardGroupItem
-                        key={item.href}
-                        href={item.href}
-                        external={item.isExternal}
-                        icon={item.icon}
-                        title={item.title}
-                        description={item.description}
-                    />
-                ))}
-            </CardGroup>
+            {loading ? (
+                <BillingCardSkeleton />
+            ) : (
+                <CardGroup>
+                    {billingItems.map((item) => (
+                        <CardGroupItem
+                            key={item.href}
+                            href={item.href}
+                            external={item.isExternal}
+                            icon={item.icon}
+                            title={item.title}
+                            description={item.description}
+                        />
+                    ))}
+                </CardGroup>
+            )}
         </div>
     );
 }

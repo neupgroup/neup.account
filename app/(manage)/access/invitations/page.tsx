@@ -89,11 +89,11 @@ function InvitationCard({
                     </div>
                 </div>
                 <div className="flex gap-2">
-                    <Button type="outlined" variant="primary" size="icon" className="h-8 w-8 text-green-600 border-green-600 hover:bg-green-50" onClick={handleAccept} disabled={isPending || !canApprove}>
-                        {isAccepting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
+                    <Button type="outlined" variant="primary" size="icon" className="h-8 w-8 text-green-600 border-green-600 hover:bg-green-50" onClick={handleAccept} disabled={isPending || !canApprove} htmlType="button" preIcon={isAccepting ? (<Loader2 className="h-4 w-4 animate-spin" />) : (<Check className="h-4 w-4" />)}>
+
                     </Button>
-                    <Button type="solid" variant="danger" size="icon" className="h-8 w-8" onClick={handleReject} disabled={isPending || !canApprove}>
-                        {isRejecting ? <Loader2 className="h-4 w-4 animate-spin" /> : <X className="h-4 w-4" />}
+                    <Button type="solid" variant="danger" size="icon" className="h-8 w-8" onClick={handleReject} disabled={isPending || !canApprove} htmlType="button" preIcon={isRejecting ? (<Loader2 className="h-4 w-4 animate-spin" />) : (<X className="h-4 w-4" />)}>
+
                     </Button>
                 </div>
             </CardContent>

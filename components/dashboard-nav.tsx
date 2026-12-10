@@ -13,6 +13,7 @@ import { hasAnyPermission, PROFILE_NAV_PERMISSIONS } from "@/inapp/permissions/p
 import { DATA_PRIVACY_NAV_PERMISSIONS } from "@/inapp/permissions/data-permissions";
 import { ACCESS_VIEW_PERMISSIONS } from "@/inapp/permissions/access-view-permissions";
 import { APP_BASE_PATH } from '@neup/core/appconfig';
+import { ArrowLeft } from '@/components/icons';
 
 const componentPermissions = [
     permission('neup_account.notifications.list', 'for_individual', 'component'),
@@ -102,7 +103,7 @@ export function DashboardNav() {
 
         const accountNavItems = isManaging
             ? navItems.accountNav
-                .concat([{ href: '__switch_back__', label: 'Switch Back', description: 'Return to your personal account.' }])
+                .concat([{ href: '__switch_back__', label: 'Switch Back', description: 'Return to your personal account.', icon: ArrowLeft }])
             : navItems.accountNav;
 
         const visibleNeupIdNav = navItemsWithPerms(navItems.neupIdNav);
@@ -117,13 +118,13 @@ export function DashboardNav() {
 
         if (isManaging) {
             const managedPrimaryItems = [
-                { href: "/home", label: "Dashboard", description: "Your central account management hub.", requiredPermissions: [] as string[] },
-                { href: "/profile", label: "Brand Info", description: "Manage profile details.", requiredPermissions: PROFILE_NAV_PERMISSIONS },
-                { href: "/notifications", label: "Notifications", description: "View and manage account notifications.", requiredPermissions: ['neup_account.notifications.list'] },
-                { href: "/data", label: "Data & Privacy", description: "View data access, activity, and privacy controls for this account.", requiredPermissions: DATA_PRIVACY_NAV_PERMISSIONS },
-                { href: "/access", label: "Access & Control", description: "Manage access, people, and linked accounts for this brand.", requiredPermissions: [...ACCESS_VIEW_PERMISSIONS] },
-                { href: "/application", label: "Applications", description: "Manage applications owned by this brand account.", requiredPermissions: ['application.view'] },
-                { href: "/payment", label: "Payment & Subscription", description: "Manage billing and subscriptions for this account.", requiredPermissions: ['payment.method.show', 'payment.transactions.show', 'payment.subscriptions.show', 'payment.purchase_neup_pro.view'] },
+                { href: "/home", label: "Dashboard", description: "Your central account management hub.", icon: navItems.neupIdNav[0].icon, requiredPermissions: [] as string[] },
+                { href: "/profile", label: "Brand Info", description: "Manage profile details.", icon: navItems.neupIdNav[1].icon, requiredPermissions: PROFILE_NAV_PERMISSIONS },
+                { href: "/notifications", label: "Notifications", description: "View and manage account notifications.", icon: navItems.neupIdNav[2].icon, requiredPermissions: ['neup_account.notifications.list'] },
+                { href: "/data", label: "Data & Privacy", description: "View data access, activity, and privacy controls for this account.", icon: navItems.neupIdNav[4].icon, requiredPermissions: DATA_PRIVACY_NAV_PERMISSIONS },
+                { href: "/access", label: "Access & Control", description: "Manage access, people, and linked accounts for this brand.", icon: navItems.neupIdNav[6].icon, requiredPermissions: [...ACCESS_VIEW_PERMISSIONS] },
+                { href: "/application", label: "Applications", description: "Manage applications owned by this brand account.", icon: navItems.neupIdNav[5].icon, requiredPermissions: ['application.view'] },
+                { href: "/payment", label: "Payment & Subscription", description: "Manage billing and subscriptions for this account.", icon: navItems.neupIdNav[7].icon, requiredPermissions: ['payment.method.show', 'payment.transactions.show', 'payment.subscriptions.show', 'payment.purchase_neup_pro.view'] },
             ].filter((item) => hasAnyPermission(permissions, item.requiredPermissions));
 
             if (managedPrimaryItems.length > 0) {
@@ -194,9 +195,10 @@ export function DashboardNav() {
                                         key="switch-back"
                                         onClick={handleSwitchBack}
                                         disabled={isSwitching}
-                                        className="w-full justify-start text-base md:text-sm"
+                                        className="w-full justify-start rounded-full text-base transition-colors md:text-sm hover:bg-primary/10 hover:text-primary-hover active:bg-primary/20"
                                         alignment="left"
-                                    >
+                                        preIcon={item.icon ? <item.icon className="h-4 w-4 shrink-0" aria-hidden="true" /> : undefined}
+                                     htmlType="button">
                                         {isSwitching ? 'Switching…' : item.label}
                                     </Button>
                                 );
@@ -207,8 +209,11 @@ export function DashboardNav() {
                                     key={item.href}
                                     href={item.href}
                                     active={isActive}
-                                    className="w-full text-base md:text-sm"
-                                >{item.label}</NavLink>
+                                    className="w-full rounded-full text-base transition-colors md:text-sm hover:bg-primary/10 hover:text-primary-hover active:bg-primary/20"
+                                >
+                                    {item.icon && <item.icon className="h-4 w-4 shrink-0" aria-hidden="true" />}
+                                    <span>{item.label}</span>
+                                </NavLink>
                             );
                         })}
                     </div>

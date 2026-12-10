@@ -174,8 +174,8 @@ function NeupIdStep() {
                 <p className="text-sm text-destructive">{validationError}</p>
               )}
             </div>
-            <Button variant="primary" type="solid" htmlType="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" disabled={isCheckingNeupId}>
-              {isCheckingNeupId ? <Loader2 className="animate-spin" /> : 'Next'}
+            <Button variant="primary" type="solid" htmlType="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" disabled={isCheckingNeupId} preIcon={isCheckingNeupId ? (<Loader2 className="animate-spin" />) : (null)}>
+              {isCheckingNeupId ? (null) : ('Next')}
             </Button>
             <div className="mt-4 text-left text-sm">
               Don&apos;t have an Account?{' '}
@@ -446,8 +446,8 @@ function PasswordStep() {
                 autoComplete="current-password"
               />
             </div>
-            <Button variant="primary" type="solid" htmlType="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" disabled={isSubmitting}>
-              {isSubmitting ? <Loader2 className="animate-spin" /> : 'Sign In'}
+            <Button variant="primary" type="solid" htmlType="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" disabled={isSubmitting} preIcon={isSubmitting ? (<Loader2 className="animate-spin" />) : (null)}>
+              {isSubmitting ? (null) : ('Sign In')}
             </Button>
             <div className="flex justify-between items-center text-sm">
               <FlowLink href={forgetUrl} className="underline text-primary">
@@ -582,8 +582,8 @@ function MfaStep() {
                 autoComplete="one-time-code"
               />
             </div>
-            <Button variant="primary" type="solid" htmlType="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" disabled={isSubmitting}>
-              {isSubmitting ? <Loader2 className="animate-spin" /> : 'Verify'}
+            <Button variant="primary" type="solid" htmlType="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" disabled={isSubmitting} preIcon={isSubmitting ? (<Loader2 className="animate-spin" />) : (null)}>
+              {isSubmitting ? (null) : ('Verify')}
             </Button>
           </form>
         </CardContent>

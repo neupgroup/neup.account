@@ -74,8 +74,8 @@ export function AuthzDefinitionEditor({
                   placeholder="Description"
                   disabled={disabled}
                 />
-                <Button htmlType="button" type="ghost" variant="tertiary" size="sm" onClick={() => removeRow(index)} disabled={disabled}>
-                  <Trash2 className="h-4 w-4" />
+                <Button htmlType="button" type="ghost" variant="danger" size="icon" aria-label={`Remove definition ${index + 1}`} onClick={() => removeRow(index)} disabled={disabled} preIcon={<Trash2 className="h-4 w-4" />}>
+
                 </Button>
               </div>
             </div>
@@ -84,8 +84,8 @@ export function AuthzDefinitionEditor({
       )}
 
       <div>
-        <Button htmlType="button" type="outlined" variant="primary" onClick={addRow} disabled={disabled}>
-          <Plus className="mr-2 h-4 w-4" />
+        <Button htmlType="button" type="outlined" variant="primary" onClick={addRow} disabled={disabled} preIcon={<Plus className=" h-4 w-4" />}>
+
           Add Row
         </Button>
       </div>

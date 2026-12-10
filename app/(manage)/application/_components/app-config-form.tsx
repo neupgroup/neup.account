@@ -423,8 +423,8 @@ export function AppConfigForm({
               />
             </CardContent>
             <CardFooter>
-              <Button variant="primary" type="solid" htmlType="submit" disabled={isPending}>
-                {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              <Button variant="primary" type="solid" htmlType="submit" disabled={isPending} preIcon={isPending && (<Loader2 className=" h-4 w-4 animate-spin" />)}>
+
                 Save Configuration
               </Button>
             </CardFooter>
@@ -499,8 +499,8 @@ export function AppConfigForm({
               </div>
             </CardContent>
             <CardFooter>
-              <Button variant="primary" type="solid" htmlType="submit" disabled={isPending}>
-                {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              <Button variant="primary" type="solid" htmlType="submit" disabled={isPending} preIcon={isPending && (<Loader2 className=" h-4 w-4 animate-spin" />)}>
+
                 Save Configuration
               </Button>
             </CardFooter>
@@ -556,8 +556,8 @@ export function AppConfigForm({
               />
             </CardContent>
             <CardFooter>
-              <Button variant="primary" type="solid" htmlType="submit" disabled={isPending}>
-                {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              <Button variant="primary" type="solid" htmlType="submit" disabled={isPending} preIcon={isPending && (<Loader2 className=" h-4 w-4 animate-spin" />)}>
+
                 Save Configuration
               </Button>
             </CardFooter>
@@ -587,8 +587,8 @@ export function AppConfigForm({
                         disabled={isOriginPending}
                         onClick={() => handleRemoveServerIp(entry.id)}
                         aria-label={`Remove ${entry.value}`}
-                      >
-                        <Trash2 className="h-4 w-4" />
+                       preIcon={<Trash2 className="h-4 w-4" />}>
+
                       </Button>
                     </li>
                   ))}
@@ -620,12 +620,8 @@ export function AppConfigForm({
                   type="outlined" variant="primary"
                   disabled={isOriginPending || !newServerIp.trim()}
                   onClick={handleAddServerIp}
-                >
-                  {isOriginPending ? (
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  ) : (
-                    <Plus className="mr-2 h-4 w-4" />
-                  )}
+                 preIcon={isOriginPending ? (<Loader2 className=" h-4 w-4 animate-spin" />) : (<Plus className=" h-4 w-4" />)}>
+
                   Add
                 </Button>
               </div>
@@ -649,8 +645,8 @@ export function AppConfigForm({
               />
             </CardContent>
             <CardFooter>
-              <Button variant="primary" type="solid" htmlType="submit" disabled={isPending}>
-                {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              <Button variant="primary" type="solid" htmlType="submit" disabled={isPending} preIcon={isPending && (<Loader2 className=" h-4 w-4 animate-spin" />)}>
+
                 Save Configuration
               </Button>
             </CardFooter>
@@ -686,8 +682,8 @@ export function AppConfigForm({
               </div>
             </CardContent>
             <CardFooter>
-              <Button variant="primary" type="solid" htmlType="button" onClick={handleSaveAccountUpdateWebhook} disabled={isPending}>
-                {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              <Button variant="primary" type="solid" htmlType="button" onClick={handleSaveAccountUpdateWebhook} disabled={isPending} preIcon={isPending && (<Loader2 className=" h-4 w-4 animate-spin" />)}>
+
                 Save Webhook
               </Button>
             </CardFooter>
@@ -723,8 +719,8 @@ export function AppConfigForm({
               </div>
             </CardContent>
             <CardFooter>
-              <Button variant="primary" type="solid" htmlType="button" onClick={handleSaveRoleUpdateWebhook} disabled={isPending}>
-                {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              <Button variant="primary" type="solid" htmlType="button" onClick={handleSaveRoleUpdateWebhook} disabled={isPending} preIcon={isPending && (<Loader2 className=" h-4 w-4 animate-spin" />)}>
+
                 Save Webhook
               </Button>
             </CardFooter>
@@ -758,8 +754,8 @@ export function AppConfigForm({
                         disabled={isOriginPending}
                         onClick={() => handleRemoveOrigin(entry.id)}
                         aria-label={`Remove ${entry.value}`}
-                      >
-                        <Trash2 className="h-4 w-4" />
+                       preIcon={<Trash2 className="h-4 w-4" />}>
+
                       </Button>
                     </li>
                   ))}
@@ -792,12 +788,8 @@ export function AppConfigForm({
                   type="outlined" variant="primary"
                   disabled={isOriginPending || !newOrigin.trim()}
                   onClick={handleAddOrigin}
-                >
-                  {isOriginPending ? (
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  ) : (
-                    <Plus className="mr-2 h-4 w-4" />
-                  )}
+                 preIcon={isOriginPending ? (<Loader2 className=" h-4 w-4 animate-spin" />) : (<Plus className=" h-4 w-4" />)}>
+
                   Add
                 </Button>
               </div>
@@ -821,8 +813,8 @@ export function AppConfigForm({
               />
             </CardContent>
             <CardFooter>
-              <Button variant="primary" type="solid" htmlType="submit" disabled={isPending}>
-                {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              <Button variant="primary" type="solid" htmlType="submit" disabled={isPending} preIcon={isPending && (<Loader2 className=" h-4 w-4 animate-spin" />)}>
+
                 Save Configuration
               </Button>
             </CardFooter>

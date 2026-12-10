@@ -1,0 +1,16 @@
+[2026-12-10T14:12:33.579Z] [database] [auto] [getUserProfile: f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cdeb5445786fed7f598fd7b2649423b1]
+Message: Error: Connection terminated unexpectedly
+    at /Users/neupkishor/Code/neup.account/node_modules/pg-pool/index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async PrismaPgAdapter.performIO (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1k06vch._.js:654:28)
+    at async PrismaPgAdapter.queryRaw (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1k06vch._.js:606:34)
+    at async e.interpretNode (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:4774:60)
+    at async /Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:4829:44
+    at async Promise.all (index 0)
+    at async e.interpretNode (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:4827:29)
+    at async e.interpretNode (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:4852:57)
+    at async e.run (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:4694:28)
+    at async e.execute (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:6111:16)
+    at async Ut.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:6842:21)
+    at async Object.singleLoader (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7479:89)
+--------------------------------------------------------------------------------

@@ -1,10 +1,9 @@
 'use client';
 
 import { useSession } from '@/inapp/auth/session-context';
-import { Card, CardContent } from '@neup/components/ui/card';
 import { Users, List, Terminal, AppWindow } from '@/components/icons';
 import { TitleSet } from '@neup/components/elements/titleset';
-import { ListItem } from '@/components/ui/ListItem';
+import { CardGroup, CardGroupItem, CardGroupSkeleton } from '@/components/ui/card-group';
 
 const managementItems = [
     {
@@ -38,13 +37,13 @@ const managementItems = [
 ];
 
 export function SystemToolsCard() {
-    const { permissions } = useSession();
+    const { permissions, loading } = useSession();
 
     const visibleItems = managementItems.filter(
         (item) => !item.permission || permissions?.includes(item.permission)
     );
 
-    if (visibleItems.length === 0) return null;
+    if (!loading && visibleItems.length === 0) return null;
 
     return (
         <div className="space-y-2">
@@ -52,10 +51,12 @@ export function SystemToolsCard() {
                 title="System Tools"
                 subtitle="Access administrative tools and system configurations." titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6"
             />
-            <Card>
-                <CardContent className="divide-y p-2">
+            {loading ? (
+                <CardGroupSkeleton count={managementItems.length} />
+            ) : (
+                <CardGroup>
                     {visibleItems.map((item) => (
-                        <ListItem
+                        <CardGroupItem
                             key={item.href}
                             href={item.href}
                             icon={item.icon}
@@ -63,8 +64,8 @@ export function SystemToolsCard() {
                             description={item.description}
                         />
                     ))}
-                </CardContent>
-            </Card>
+                </CardGroup>
+            )}
         </div>
     );
 }

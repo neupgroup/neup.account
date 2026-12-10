@@ -42,6 +42,7 @@ import {
   type AuthzScopeLevel,
 } from '@/services/applications/authz-scope-policy';
 import { ScopeForSelector, ScopeLevelSelector } from './authz-scope-policy-selector';
+import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 
 type Props = {
   appId: string;
@@ -188,7 +189,9 @@ export function RoleDetailEditor({
 
   if (editingInfo) {
     return (
-      <div className="grid gap-3 rounded-2xl border bg-card p-5">
+      <CardGroup>
+      <CardGroupItem className="items-start">
+      <div className="grid w-full gap-3">
         <div>
           <h2 className="text-lg font-semibold leading-7">Role details</h2>
           <p className="text-sm leading-6 text-muted-foreground">
@@ -222,20 +225,24 @@ export function RoleDetailEditor({
           <Button
             type="outlined" variant="primary"
             onClick={() => redirectInApp(router, applicationHref(`/application/roles/${role.id}`, appId, mode ? { mode } : undefined))}
-          >
+           htmlType="button">
             Cancel
           </Button>
-          <Button variant="primary" type="solid" onClick={handleSave} disabled={savePending || !canManage || isSystemRole}>
+          <Button variant="primary" type="solid" onClick={handleSave} disabled={savePending || !canManage || isSystemRole} htmlType="button">
             {savePending ? 'Saving...' : 'Save Role'}
           </Button>
         </div>
       </div>
+      </CardGroupItem>
+      </CardGroup>
     );
   }
 
   return (
     <div className="grid gap-4">
-      <div className="grid gap-2 rounded-2xl bg-card">
+      <CardGroup>
+      <CardGroupItem className="items-start">
+      <div className="grid w-full gap-2">
         <Input
           placeholder="Search permissions..."
           value={search}
@@ -247,7 +254,7 @@ export function RoleDetailEditor({
         {permissions.length === 0 ? (
           <p className="text-sm text-muted-foreground">No permissions defined yet.</p>
         ) : (
-          <div className="overflow-hidden rounded-2xl border bg-card">
+          <CardGroup className="w-full">
             {visiblePermissions.map((permission) => {
               const isChecked = selectedSet.has(permission.id);
               const isSystemPermission = appId === 'neup.account' && isBuiltInApplicationManagementPermissionName(permission.name);
@@ -256,14 +263,15 @@ export function RoleDetailEditor({
               const isDisabled = !canManage || isSystemRole || !isCompatible;
 
               return (
-                <label
+                <CardGroupItem
                   key={permission.id}
-                  className={`group flex items-start gap-3 border-b px-4 py-4 transition-colors last:border-b-0 sm:px-5 ${
+                  className={`items-start ${
                     isDisabled
-                      ? 'cursor-not-allowed bg-muted/10 text-muted-foreground'
-                      : 'cursor-pointer hover:bg-muted/40'
+                      ? 'cursor-not-allowed text-muted-foreground'
+                      : ''
                   }`}
                 >
+                <label className={`flex w-full items-start gap-3 ${isDisabled ? 'cursor-not-allowed text-muted-foreground' : 'cursor-pointer'}`}>
                   <Checkbox
                     checked={isChecked}
                     disabled={isDisabled}
@@ -307,13 +315,18 @@ export function RoleDetailEditor({
                     ) : null}
                   </div>
                 </label>
+                </CardGroupItem>
               );
             })}
-          </div>
+          </CardGroup>
         )}
       </div>
+      </CardGroupItem>
+      </CardGroup>
 
-      <div className="grid gap-3 rounded-2xl border bg-card p-5">
+      <CardGroup>
+      <CardGroupItem className="items-start">
+      <div className="grid w-full gap-3">
         <div>
           <h2 className="text-lg font-semibold leading-7">Default role</h2>
           <p className="text-sm leading-6 text-muted-foreground">
@@ -333,8 +346,10 @@ export function RoleDetailEditor({
           </Button>
         </div>
       </div>
+      </CardGroupItem>
 
-      <div className="grid gap-3 rounded-2xl border border-destructive/30 bg-card p-5">
+      <CardGroupItem className="items-start">
+      <div className="grid w-full gap-3">
         <div>
           <h2 className="text-lg font-semibold leading-7 text-destructive">Delete role</h2>
           <p className="text-sm leading-6 text-muted-foreground">
@@ -347,6 +362,8 @@ export function RoleDetailEditor({
           </Button>
         </div>
       </div>
+      </CardGroupItem>
+      </CardGroup>
 
       <div className="flex justify-end gap-2">
         <BackButton backsTo={applicationHref('/application/roles', appId, mode ? { mode } : { mode: 'root' })} className="mr-auto" />
@@ -357,7 +374,7 @@ export function RoleDetailEditor({
         >
           Edit info
         </Button>
-        <Button variant="primary" type="solid" onClick={handleSave} disabled={savePending || !canManage || isSystemRole}>
+        <Button variant="primary" type="solid" onClick={handleSave} disabled={savePending || !canManage || isSystemRole} htmlType="button">
           {savePending ? 'Saving...' : 'Save Role'}
         </Button>
       </div>

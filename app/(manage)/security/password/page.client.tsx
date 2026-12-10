@@ -99,8 +99,14 @@ export default function ChangePasswordPage() {
                                 />
                             </CardContent>
                             <CardFooter>
-                                <Button variant="primary" type="solid" htmlType="submit" disabled={isSubmitting}>
-                                    {isSubmitting ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Updating...</> : "Update Password"}
+                                <Button
+                                  variant="primary"
+                                  type="solid"
+                                  htmlType="submit"
+                                  disabled={isSubmitting}
+                                  preIcon={isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : undefined}
+                                >
+                                    {isSubmitting ? 'Updating...' : 'Update Password'}
                                 </Button>
                             </CardFooter>
                         </form>

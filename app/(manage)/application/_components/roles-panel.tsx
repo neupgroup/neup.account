@@ -16,16 +16,18 @@ The panel shows each role's `scope_for`, `scope_level`, and default-role state, 
 */
 
 import { useState } from 'react';
-import Link from 'next/link';
 import { useToast } from '@neup/core/hooks/useToast';
 import { Button } from '@neup/components/ui/button';
 import { Badge } from '@neup/components/ui/badge';
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@neup/components/ui/dialog';
 import {
   pushAuthzToWebhook,
   clearAuthzPushStatus,
   type AppRole,
 } from '@/services/applications/authz-manage';
 import { applicationHref } from '@/app/(manage)/application/_lib/query-param';
+import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
+import { ChevronRight, ShieldCheck } from '@/components/icons';
 
 type Props = {
   appId: string;
@@ -40,6 +42,7 @@ export function RolesPanel({ appId, canManage, canResetPush, initialRoles, hasWe
   const { toast } = useToast();
   const [pushPending, setPushPending] = useState(false);
   const [clearPending, setClearPending] = useState(false);
+  const [isClearConfirmationOpen, setIsClearConfirmationOpen] = useState(false);
 
   const handlePush = async () => {
     setPushPending(true);
@@ -57,11 +60,7 @@ export function RolesPanel({ appId, canManage, canResetPush, initialRoles, hasWe
   };
 
   const handleClearPushStatus = async () => {
-    const ok = window.confirm(
-      'Clear push status for this application?\n\nThis will reset pushed=false for all roles and access grants, so external apps can re-sync.'
-    );
-    if (!ok) return;
-
+    setIsClearConfirmationOpen(false);
     setClearPending(true);
     const result = await clearAuthzPushStatus(appId);
     setClearPending(false);
@@ -79,76 +78,103 @@ export function RolesPanel({ appId, canManage, canResetPush, initialRoles, hasWe
 
   return (
     <div className="grid gap-6">
-      <div className="overflow-hidden rounded-2xl border bg-card">
+      <CardGroup>
         {canManage ? (
-          <Link
+          <CardGroupItem
             href={applicationHref('/application/roles/add', appId, { mode: 'root' })}
-            className="group block border-b px-4 py-4 transition-colors hover:bg-muted/40 sm:px-5"
-          >
-            <p className="text-base font-medium leading-6">Create a role</p>
-            <p className="text-sm text-muted-foreground">Define the role title, description, and scope policy.</p>
-          </Link>
+            iconKey="roles"
+            title="Create a role"
+            description="Define the role title, description, and scope policy."
+          />
         ) : null}
 
         {initialRoles.length > 0 ? (
           initialRoles.map((role) => (
-            <div key={role.id} className="border-b px-4 py-4 transition-colors hover:bg-muted/40 last:border-b-0 sm:px-5">
-              <div className="flex items-start justify-between gap-4">
-                <Link href={applicationHref(`/application/roles/${role.id}`, appId, { mode: 'root' })} className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2">
-                    <p className="truncate text-base font-medium leading-6">{role.name}</p>
-                    {role.scopeFor.map((label) => (
-                      <Badge key={label} variant="outline" className="text-xs">{label}</Badge>
-                    ))}
-                    <Badge variant="outline" className="text-xs">{role.scopeLevel}</Badge>
-                    {defaultRoleId === role.id ? (
-                      <Badge className="text-xs">Default</Badge>
-                    ) : null}
-                  </div>
-                  <p className="truncate text-sm text-muted-foreground">{role.description || 'No description'}</p>
-                </Link>
+            <CardGroupItem
+              key={role.id}
+              href={applicationHref(`/application/roles/${role.id}`, appId, { mode: 'root' })}
+              className="items-start"
+            >
+              <ShieldCheck className="h-5 w-5 shrink-0 text-muted-foreground" />
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="truncate text-base font-medium leading-6 text-foreground">{role.name}</p>
+                  {role.scopeFor.map((label) => (
+                    <Badge key={label} variant="outline" className="text-xs">{label}</Badge>
+                  ))}
+                  <Badge variant="outline" className="text-xs">{role.scopeLevel}</Badge>
+                  {defaultRoleId === role.id ? (
+                    <Badge className="text-xs">Default</Badge>
+                  ) : null}
+                </div>
+                <p className="truncate text-sm text-muted-foreground">{role.description || 'No description'}</p>
               </div>
-            </div>
+              <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" />
+            </CardGroupItem>
           ))
         ) : (
-          <div className="px-4 py-8 text-center text-sm text-muted-foreground sm:px-5">
+          <CardGroupItem className="justify-center text-sm text-muted-foreground">
             No roles yet.
-          </div>
+          </CardGroupItem>
         )}
-      </div>
+      </CardGroup>
 
       {/* Push to webhook */}
-      <div className="rounded-2xl border bg-card p-5 space-y-3">
-        <p className="text-base font-semibold">Push to Application</p>
-        <p className="text-sm text-muted-foreground">
+      <CardGroup>
+        <CardGroupItem className="items-start">
+          <div className="w-full space-y-3">
+            <p className="text-base font-semibold">Push to Application</p>
+            <p className="text-sm text-muted-foreground">
             Send all current role-permission mappings to the registered webhook endpoint.
             {!hasWebhook && ' No webhook URL is configured — set one in the application settings first.'}
-        </p>
-        <p className="text-sm text-muted-foreground">
-          Pushes every <code className="rounded bg-muted px-1 py-0.5 text-xs">authz_role_capability</code> record
-          for this app to the webhook as individual <code className="rounded bg-muted px-1 py-0.5 text-xs">insert</code> operations.
-        </p>
-        {canManage ? (
-          <Button variant="primary" type="solid" htmlType="button" onClick={handlePush} disabled={pushPending || !hasWebhook}>
-            {pushPending ? 'Pushing...' : 'Push All to App'}
-          </Button>
-        ) : null}
-      </div>
+            </p>
+            <p className="text-sm text-muted-foreground">
+              Pushes every <code className="rounded bg-muted px-1 py-0.5 text-xs">authz_role_capability</code> record
+              for this app to the webhook as individual <code className="rounded bg-muted px-1 py-0.5 text-xs">insert</code> operations.
+            </p>
+            {canManage ? (
+              <Button variant="primary" type="solid" htmlType="button" onClick={handlePush} disabled={pushPending || !hasWebhook}>
+                {pushPending ? 'Pushing...' : 'Push All to App'}
+              </Button>
+            ) : null}
+          </div>
+        </CardGroupItem>
 
       {canResetPush ? (
-        <div className="rounded-2xl border bg-card p-5 space-y-3">
-          <p className="text-base font-semibold">Reset Push Status</p>
-          <p className="text-sm text-muted-foreground">
+        <CardGroupItem className="items-start">
+          <div className="w-full space-y-3">
+            <p className="text-base font-semibold">Reset Push Status</p>
+            <p className="text-sm text-muted-foreground">
               Clears the <code className="rounded bg-muted px-1 py-0.5 text-xs">pushed</code> flag on roles and access grants for this application.
-          </p>
-          <p className="text-sm text-muted-foreground">
-            Use this if your client’s synced authz data is corrupted and you need to re-sync from scratch.
-          </p>
-          <Button htmlType="button" type="outlined" variant="primary" onClick={handleClearPushStatus} disabled={clearPending}>
-            {clearPending ? 'Clearing...' : 'Clear Push Status'}
-          </Button>
-        </div>
+            </p>
+            <p className="text-sm text-muted-foreground">
+              Use this if your client’s synced authz data is corrupted and you need to re-sync from scratch.
+            </p>
+            <Button htmlType="button" type="outlined" variant="primary" onClick={() => setIsClearConfirmationOpen(true)} disabled={clearPending}>
+              {clearPending ? 'Clearing...' : 'Clear Push Status'}
+            </Button>
+            <Dialog open={isClearConfirmationOpen} onOpenChange={setIsClearConfirmationOpen}>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>Clear push status?</DialogTitle>
+                  <DialogDescription>
+                    This resets the pushed status for all roles and access grants, so external apps can sync them again.
+                  </DialogDescription>
+                </DialogHeader>
+                <DialogFooter>
+                  <Button htmlType="button" type="outlined" variant="primary" onClick={() => setIsClearConfirmationOpen(false)}>
+                    Cancel
+                  </Button>
+                  <Button htmlType="button" type="solid" variant="danger" onClick={handleClearPushStatus} disabled={clearPending}>
+                    Clear Push Status
+                  </Button>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
+          </div>
+        </CardGroupItem>
       ) : null}
+      </CardGroup>
     </div>
   );
 }

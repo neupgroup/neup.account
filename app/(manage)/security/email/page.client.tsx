@@ -108,8 +108,8 @@ export default function RecoveryEmailPage() {
                         ) : email ? (
                             <div className="flex items-center justify-between rounded-md border border-input bg-background p-3">
                                 <p className="font-mono text-sm">{email}</p>
-                                <Button type="ghost" variant="tertiary" size="icon" onClick={handleRemove} disabled={isSubmitting} className="h-8 w-8 text-muted-foreground hover:text-destructive">
-                                     {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
+                                <Button type="ghost" variant="danger" size="icon" onClick={handleRemove} disabled={isSubmitting} className="h-8 w-8" htmlType="button" aria-label="Remove email address" preIcon={isSubmitting ? (<Loader2 className="h-4 w-4 animate-spin" />) : (<Trash2 className="h-4 w-4" />)}>
+
                                 </Button>
                             </div>
                         ) : (
@@ -132,8 +132,8 @@ export default function RecoveryEmailPage() {
                                                             aria-invalid={!!form.formState.errors.email}
                                                         />
                                                     </FormControl>
-                                                    <Button htmlType="submit" size="icon" type="ghost" variant="tertiary" className="absolute right-1 top-1/2 h-8 w-8 -translate-y-1/2 text-muted-foreground hover:bg-accent" disabled={isSubmitting}>
-                                                        {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
+                                                    <Button htmlType="submit" size="icon" type="ghost" variant="tertiary" className="absolute right-1 top-1/2 h-8 w-8 -translate-y-1/2 text-muted-foreground hover:bg-accent" disabled={isSubmitting} preIcon={isSubmitting ? (<Loader2 className="h-4 w-4 animate-spin" />) : (<Plus className="h-4 w-4" />)}>
+
                                                         <span className="sr-only">Add Email</span>
                                                     </Button>
                                                 </div>

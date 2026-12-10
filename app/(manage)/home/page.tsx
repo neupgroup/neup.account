@@ -12,6 +12,7 @@ import { FindUserCard } from '@/components/dashboard/find-user-card';
 import { SystemToolsCard } from '@/components/dashboard/system-tools-card';
 import { formMetadata } from '@neup/core/metadata';
 import { permission } from '@neup/logica/permission';
+import { HomepageSearchExperience } from '@/components/dashboard/homepage-search-experience';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = formMetadata({ title: 'Homepage' });
@@ -40,15 +41,17 @@ export default async function HomePage() {
     ]);
     
     return (
-        <div className="grid gap-8">
-            <WarningDisplay />
-            <DashboardHeader accountId={accountId} />
-            {canViewNotifications && <NotificationsCard />}
-            {showPersonalSettings && <SettingsCard />}
-            {canViewBilling && <BillingCard />}
-            <ManageStatsCard />
-            {canFindUser && <FindUserCard />}
-            <SystemToolsCard />
-        </div>
+        <HomepageSearchExperience>
+            <div className="grid gap-8">
+                <DashboardHeader accountId={accountId} />
+                <WarningDisplay />
+                {canViewNotifications && <NotificationsCard />}
+                {showPersonalSettings && <SettingsCard />}
+                {canViewBilling && <BillingCard />}
+                <ManageStatsCard />
+                {canFindUser && <FindUserCard />}
+                <SystemToolsCard />
+            </div>
+        </HomepageSearchExperience>
     )
 }

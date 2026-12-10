@@ -110,8 +110,8 @@ export function CreateAssetGroupCard({ variant = 'card' }: { variant?: 'card' | 
           />
 
           <DialogFooter>
-            <Button variant="primary" type="solid" htmlType="submit" disabled={isPending}>
-              {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Create Portfolio'}
+            <Button variant="primary" type="solid" htmlType="submit" disabled={isPending} preIcon={isPending ? (<Loader2 className="h-4 w-4 animate-spin" />) : (null)}>
+              {isPending ? (null) : ('Create Portfolio')}
             </Button>
           </DialogFooter>
         </form>

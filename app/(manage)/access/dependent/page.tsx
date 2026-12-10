@@ -6,7 +6,7 @@ import {
     CardHeader,
     CardTitle,
 } from "@neup/components/ui/card";
-import { Button } from "@neup/components/ui/button";
+
 import { getDependentAccounts } from "@/services/manage/accounts/dependent";
 import { User, Plus } from "lucide-react";
 import { AccountListItem } from "@/components/elements/account-item";
@@ -14,6 +14,7 @@ import { BackButton } from "@neup/components/elements/backButton";
 import { requireAnyPermission404 } from '@/services/account/permission-guards';
 import { ACCESS_LINKED_ACCOUNT_VIEW_PERMISSIONS } from '@/inapp/permissions/access-view-permissions';
 import { permission } from '@neup/logica/permission';
+import { FlowLinkButton } from '@/components/flow-link-button';
 
 const pagePermissions = [
     permission('access.linked_account.view.self', 'for_individual', 'page'),
@@ -87,9 +88,9 @@ export default async function DependentAccountsPage({ searchParams }: PageProps)
                     )}
                 </CardContent>
                 <CardContent className="pt-6 border-t">
-                    <Button variant="primary" type="solid" asChild>
-                        <FlowLink href={buildAccessHref('/access/createAccount?type=dependent', hrefContext)}><Plus className="mr-2 h-4 w-4" />Create New Dependent</FlowLink>
-                    </Button>
+                    <FlowLinkButton variant="primary" type="solid" preIcon={<Plus className=" h-4 w-4" />} href={buildAccessHref('/access/createAccount?type=dependent', hrefContext)}>
+                        Create New Dependent
+                    </FlowLinkButton>
                 </CardContent>
             </Card>
         </div>

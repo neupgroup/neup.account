@@ -1,9 +1,9 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@neup/components/ui/card';
-import { Button } from '@neup/components/ui/button';
-import { FlowLink } from '@/components/flow-link';
+
 import { getNotifications } from '@/services/notifications';
 import { Badge } from '@neup/components/ui/badge';
 import { UserCheck } from '@/components/icons';
+import { FlowLinkButton } from '@/components/flow-link-button';
 
 
 export async function ApprovalsCard() {
@@ -46,9 +46,9 @@ export async function ApprovalsCard() {
                                     <p className="text-xs text-muted-foreground">{getActionText(req.action, req.senderName || '')}</p>
                                 </div>
                             </div>
-                            <Button asChild type="tinted" variant="primary" size="sm">
-                                <FlowLink href={'/manage/notifications'}>Review</FlowLink>
-                            </Button>
+                            <FlowLinkButton type="tinted" variant="primary" size="sm" href={'/manage/notifications'}>
+                                Review
+                            </FlowLinkButton>
                         </li>
                     ))}
                 </ul>

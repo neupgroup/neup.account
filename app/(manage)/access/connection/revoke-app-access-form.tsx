@@ -25,18 +25,14 @@ export function RevokeAppAccessButton({
   return (
     <Button
       htmlType="button"
-      type="ghost" variant="tertiary"
+      type="ghost" variant="danger"
       size="icon"
-      className="h-7 w-7 shrink-0 text-muted-foreground hover:text-destructive"
+      className="h-7 w-7 shrink-0"
       aria-label={`Revoke access for ${displayName}`}
       onClick={handleRevoke}
       disabled={isPending}
-    >
-      {isPending ? (
-        <Loader2 className="h-3.5 w-3.5 animate-spin" />
-      ) : (
-        <X className="h-3.5 w-3.5" />
-      )}
+     preIcon={isPending ? (<Loader2 className="h-3.5 w-3.5 animate-spin" />) : (<X className="h-3.5 w-3.5" />)}>
+
     </Button>
   );
 }

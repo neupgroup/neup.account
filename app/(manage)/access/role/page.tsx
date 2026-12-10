@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { BackButton } from '@neup/components/elements/backButton';
 import { Card, CardContent } from '@neup/components/ui/card';
 import { Badge } from '@neup/components/ui/badge';
-import { Button } from '@neup/components/ui/button';
+
 import { UserCircle, Clock } from '@/components/icons';
 import { getActiveAccountId } from '@/services/account/verify';
 import { getUserProfile } from '@/services/user';
@@ -30,6 +30,7 @@ import { DirectMemberAccessForm } from '../_components/direct-member-access-form
 import { requireAnyPermission404 } from '@/services/account/permission-guards';
 import { ACCESS_TEAM_VIEW_PERMISSIONS } from '@/inapp/permissions/access-view-permissions';
 import { permission } from '@neup/logica/permission';
+import { FlowLinkButton } from '@/components/flow-link-button';
 
 const pagePermissions = [
   permission('access.team.view.self', 'for_individual', 'page'),
@@ -616,11 +617,11 @@ async function MemberPortfolioRolesView({
 
       {detail.status === 'active' && (
         <div className="flex justify-start">
-          <Button variant="primary" type="solid" asChild>
-            <FlowLink href={`/access/assign?portfolio=${parentPortfolioId}&member=${memberAccountId}`}>
+          <FlowLinkButton variant="primary" type="solid" href={`/access/assign?portfolio=${parentPortfolioId}&member=${memberAccountId}`}>
+
               Assign Asset Roles
-            </FlowLink>
-          </Button>
+
+          </FlowLinkButton>
         </div>
       )}
 

@@ -120,12 +120,8 @@ export function RoleAssignForm({
           size="sm"
           className="shrink-0 gap-1.5"
           disabled={isPending}
-        >
-          {isPending ? (
-            <Loader2 className="h-3.5 w-3.5 animate-spin" />
-          ) : (
-            <Key className="h-3.5 w-3.5" />
-          )}
+         preIcon={isPending ? (<Loader2 className="h-3.5 w-3.5 animate-spin" />) : (<Key className="h-3.5 w-3.5" />)}>
+
           Set
         </Button>
       </div>

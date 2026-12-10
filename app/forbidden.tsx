@@ -1,6 +1,7 @@
 import { ShieldAlert } from 'lucide-react';
-import { Button } from '@neup/components/ui/button';
+
 import { FlowLink } from '@/components/flow-link';
+import { FlowLinkButton } from '@/components/flow-link-button';
 
 export default function Forbidden() {
   return (
@@ -12,9 +13,9 @@ export default function Forbidden() {
       <p className="mt-4 text-muted-foreground text-sm leading-6">
         You do not have permission to view this page.
       </p>
-      <Button variant="primary" type="solid" asChild className="mt-8">
-        <FlowLink href="/">Go back home</FlowLink>
-      </Button>
+      <FlowLinkButton variant="primary" type="solid" className="mt-8" href="/">
+        Go back home
+      </FlowLinkButton>
     </div>
   );
 }

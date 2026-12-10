@@ -4,6 +4,9 @@ import type { CSSProperties, ElementType, ReactNode } from 'react';
 import { Children, createContext, useContext } from 'react';
 import {
   AtSign,
+  AppWindow,
+  BarChart,
+  Building,
   ChevronRight,
   Contact,
   FileText,
@@ -11,7 +14,10 @@ import {
   Gem,
   HeartHandshake,
   History,
+  PowerOff,
+  Share2,
   ShieldCheck,
+  Trash2,
   UserCircle,
   Wallet,
 } from '@/components/icons';
@@ -37,6 +43,14 @@ const CARD_GROUP_ICONS = {
   verification: ShieldCheck,
   payment: CreditCard,
   history: History,
+  activity: History,
+  delete: Trash2,
+  deactivate: PowerOff,
+  schedule: History,
+  appWindow: AppWindow,
+  share: Share2,
+  building: Building,
+  chart: BarChart,
   wallet: Wallet,
   gem: Gem,
   application: Contact,
@@ -171,9 +185,11 @@ export function CardGroupItem({
 }
 
 // Keep the grouped-card loading state visually aligned with the finished cards.
-export function CardGroupSkeleton({ count = 3, className }: {
+export function CardGroupSkeleton({ count = 3, className, staggered = false, staggerDelay = 0 }: {
   count?: number;
   className?: string;
+  staggered?: boolean;
+  staggerDelay?: number;
 }) {
   return (
     <div className={cn('grid w-full', className)} style={{ gap: 4 }} aria-hidden="true">
@@ -189,8 +205,15 @@ export function CardGroupSkeleton({ count = 3, className }: {
         return (
           <div
             key={index}
-            className="flex h-[72px] animate-pulse items-center gap-4 bg-card p-4"
-            style={{ borderRadius: getCardGroupItemRadius(position, 24, 6) }}
+            className={cn(
+              'flex h-[72px] items-center gap-4 bg-card p-4',
+              !staggered && 'animate-pulse',
+              staggered && 'search-skeleton-enter',
+            )}
+            style={{
+              borderRadius: getCardGroupItemRadius(position, 24, 6),
+              animationDelay: staggered ? `${staggerDelay + index * 100}ms` : undefined,
+            }}
           >
             <div className="h-5 w-5 rounded bg-muted" />
             <div className="flex-1 space-y-2">
@@ -201,6 +224,33 @@ export function CardGroupSkeleton({ count = 3, className }: {
           </div>
         );
       })}
+    </div>
+  );
+}
+
+// Render one animated placeholder inside an existing card group so it can be replaced in place.
+export function CardGroupPlaceholder({ animationDelay = 0 }: { animationDelay?: number }) {
+  const groupStyle = useContext(CardGroupItemStyleContext);
+  const position = groupStyle?.position ?? 'standalone';
+  const outerRadius = groupStyle?.outerRadius ?? 24;
+  const innerRadius = groupStyle?.innerRadius ?? 6;
+
+  return (
+    <div
+      aria-hidden="true"
+      className="search-skeleton-enter flex h-[72px] items-center gap-4 bg-card p-4"
+      style={{
+        borderRadius: getCardGroupItemRadius(position, outerRadius, innerRadius),
+        padding: groupStyle?.padding ?? 16,
+        animationDelay: `${animationDelay}ms`,
+      }}
+    >
+      <div className="h-5 w-5 rounded bg-muted" />
+      <div className="flex-1 space-y-2">
+        <div className="h-4 w-1/3 rounded bg-muted" />
+        <div className="h-3 w-2/3 rounded bg-muted" />
+      </div>
+      <div className="h-5 w-5 rounded bg-muted" />
     </div>
   );
 }

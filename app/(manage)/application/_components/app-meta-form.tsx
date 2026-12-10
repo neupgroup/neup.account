@@ -138,8 +138,8 @@ export function AppMetaForm({ appId, initialName, initialDescription, initialIco
           </CardContent>
 
           <CardFooter>
-            <Button variant="primary" type="solid" htmlType="submit" disabled={isPending}>
-              {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+            <Button variant="primary" type="solid" htmlType="submit" disabled={isPending} preIcon={isPending && (<Loader2 className=" h-4 w-4 animate-spin" />)}>
+
               Save Changes
             </Button>
           </CardFooter>

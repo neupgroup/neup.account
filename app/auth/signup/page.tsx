@@ -180,8 +180,8 @@ function NameStep() {
                         <FormMessage />
                     </FormItem>
                 )} />
-                <Button variant="primary" type="solid" htmlType="submit" className="w-full" disabled={isSubmitting}>
-                    {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                <Button variant="primary" type="solid" htmlType="submit" className="w-full" disabled={isSubmitting} preIcon={isSubmitting && (<Loader2 className=" h-4 w-4 animate-spin" />)}>
+
                     Next
                 </Button>
             </form>
@@ -462,8 +462,8 @@ function DemographicsStep() {
                     </FormItem>
                     )}
                 />
-                <Button variant="primary" type="solid" htmlType="submit" className="w-full" disabled={isSubmitting}>
-                    {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                <Button variant="primary" type="solid" htmlType="submit" className="w-full" disabled={isSubmitting} preIcon={isSubmitting && (<Loader2 className=" h-4 w-4 animate-spin" />)}>
+
                     Next
                 </Button>
             </form>
@@ -545,8 +545,8 @@ function NationalityStep() {
                         </FormItem>
                     )}
                 />
-                <Button variant="primary" type="solid" htmlType="submit" className="w-full" disabled={isSubmitting}>
-                    {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                <Button variant="primary" type="solid" htmlType="submit" className="w-full" disabled={isSubmitting} preIcon={isSubmitting && (<Loader2 className=" h-4 w-4 animate-spin" />)}>
+
                     Next
                 </Button>
             </form>
@@ -614,8 +614,8 @@ function ContactStep() {
                         <FormMessage />
                     </FormItem>
                 )} />
-                <Button variant="primary" type="solid" htmlType="submit" className="w-full" disabled={isSubmitting}>
-                    {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                <Button variant="primary" type="solid" htmlType="submit" className="w-full" disabled={isSubmitting} preIcon={isSubmitting && (<Loader2 className=" h-4 w-4 animate-spin" />)}>
+
                     Continue
                 </Button>
             </form>
@@ -675,8 +675,8 @@ function OtpStep() {
                         <FormMessage />
                     </FormItem>
                 )} />
-                <Button variant="primary" type="solid" htmlType="submit" className="w-full" disabled={isSubmitting}>
-                    {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                <Button variant="primary" type="solid" htmlType="submit" className="w-full" disabled={isSubmitting} preIcon={isSubmitting && (<Loader2 className=" h-4 w-4 animate-spin" />)}>
+
                     Verify and Continue
                 </Button>
             </form>
@@ -744,8 +744,8 @@ function NeupIdStep() {
                         <FormMessage />
                     </FormItem>
                 )} />
-                <Button variant="primary" type="solid" htmlType="submit" className="w-full" disabled={isSubmitting}>
-                    {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                <Button variant="primary" type="solid" htmlType="submit" className="w-full" disabled={isSubmitting} preIcon={isSubmitting && (<Loader2 className=" h-4 w-4 animate-spin" />)}>
+
                     Next
                 </Button>
             </form>
@@ -810,8 +810,8 @@ function PasswordStep() {
                         <FormMessage />
                     </FormItem>
                 )} />
-                <Button variant="primary" type="solid" htmlType="submit" className="w-full" disabled={isSubmitting}>
-                    {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                <Button variant="primary" type="solid" htmlType="submit" className="w-full" disabled={isSubmitting} preIcon={isSubmitting && (<Loader2 className=" h-4 w-4 animate-spin" />)}>
+
                     Next
                 </Button>
             </form>
@@ -903,8 +903,8 @@ function TermsStep() {
                         </FormItem>
                     )}
                 />
-                <Button variant="primary" type="solid" htmlType="submit" className="w-full" disabled={isSubmitting}>
-                    {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                <Button variant="primary" type="solid" htmlType="submit" className="w-full" disabled={isSubmitting} preIcon={isSubmitting && (<Loader2 className=" h-4 w-4 animate-spin" />)}>
+
                     Create Account
                 </Button>
             </form>

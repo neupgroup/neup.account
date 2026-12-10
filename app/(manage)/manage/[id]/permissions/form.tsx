@@ -129,8 +129,8 @@ export function RoleEditor({
                 <p className="text-sm text-muted-foreground">
                     {assignedIds.size} role{assignedIds.size !== 1 ? 's' : ''} selected
                 </p>
-                <Button variant="primary" type="solid" onClick={handleSave} disabled={isPending}>
-                    {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                <Button variant="primary" type="solid" onClick={handleSave} disabled={isPending} htmlType="button" preIcon={isPending && (<Loader2 className=" h-4 w-4 animate-spin" />)}>
+
                     Save Changes
                 </Button>
             </div>

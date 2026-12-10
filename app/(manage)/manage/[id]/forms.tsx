@@ -156,8 +156,8 @@ export function SendWarningForm({ userId }: { userId: string }) {
                             </div>
                         </CardContent>
                         <CardFooter>
-                            <Button variant="primary" type="solid" htmlType="submit" disabled={isPending}>
-                                {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                            <Button variant="primary" type="solid" htmlType="submit" disabled={isPending} preIcon={isPending && (<Loader2 className=" h-4 w-4 animate-spin" />)}>
+
                                 Send Warning
                             </Button>
                         </CardFooter>
@@ -269,8 +269,8 @@ export function BlockServiceAccessForm({ userId, currentBlock }: { userId: strin
                         <p><strong>Remarks:</strong> {currentBlock.remarks || 'N/A'}</p>
                     </CardContent>
                     <CardFooter>
-                        <Button onClick={handleUnblock} disabled={isPending} type="outlined" variant="primary">
-                            {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                        <Button onClick={handleUnblock} disabled={isPending} type="outlined" variant="primary" htmlType="button" preIcon={isPending && (<Loader2 className=" h-4 w-4 animate-spin" />)}>
+
                             Unblock Now
                         </Button>
                     </CardFooter>
@@ -331,8 +331,8 @@ export function BlockServiceAccessForm({ userId, currentBlock }: { userId: strin
                         )}
                     </CardContent>
                     <CardFooter>
-                        <Button htmlType="submit" type="solid" variant="danger" disabled={isPending}>
-                            {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                        <Button htmlType="submit" type="solid" variant="danger" disabled={isPending} preIcon={isPending && (<Loader2 className=" h-4 w-4 animate-spin" />)}>
+
                             Block User
                         </Button>
                     </CardFooter>

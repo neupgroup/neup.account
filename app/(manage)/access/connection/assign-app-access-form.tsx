@@ -178,8 +178,8 @@ export function AssignAppAccessForm({
               onClick={handleLookup}
               disabled={isPending || !neupIdInput.trim()}
               className="shrink-0"
-            >
-              {isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : 'Look up'}
+             preIcon={isPending ? (<Loader2 className="h-3.5 w-3.5 animate-spin" />) : (null)}>
+              {isPending ? (null) : ('Look up')}
             </Button>
           </div>
           {lookupError && (
@@ -229,8 +229,8 @@ export function AssignAppAccessForm({
                     size="sm"
                     onClick={handleAddToTeam}
                     disabled={isPending}
-                  >
-                    {isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : 'Add to Team'}
+                   preIcon={isPending ? (<Loader2 className="h-3.5 w-3.5 animate-spin" />) : (null)}>
+                    {isPending ? (null) : ('Add to Team')}
                   </Button>
                 </div>
               )}
@@ -286,12 +286,8 @@ export function AssignAppAccessForm({
                 onClick={handleAssign}
                 disabled={isPending || selectedRoles.size === 0}
                 className="gap-1.5"
-              >
-                {isPending ? (
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                ) : (
-                  <Check className="h-3.5 w-3.5" />
-                )}
+               preIcon={isPending ? (<Loader2 className="h-3.5 w-3.5 animate-spin" />) : (<Check className="h-3.5 w-3.5" />)}>
+
                 Grant Access
               </Button>
             </div>

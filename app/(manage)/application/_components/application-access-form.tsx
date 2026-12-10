@@ -97,8 +97,8 @@ export function ApplicationAccessForm({ mode, initialAppId = '', initialPermissi
         <p className="text-xs text-muted-foreground">Use comma or new line separated permissions.</p>
       </div>
 
-      <Button variant="primary" type="solid" htmlType="submit" disabled={isSubmitting} className="w-full">
-        {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : title}
+      <Button variant="primary" type="solid" htmlType="submit" disabled={isSubmitting} className="w-full" preIcon={isSubmitting ? (<Loader2 className="h-4 w-4 animate-spin" />) : (null)}>
+        {isSubmitting ? (null) : (title)}
       </Button>
     </form>
   );

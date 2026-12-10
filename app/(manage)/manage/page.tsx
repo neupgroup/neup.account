@@ -269,8 +269,8 @@ function AccountsPageInner() {
                             className="h-8 w-8"
                             disabled={page <= 1 || loading}
                             onClick={() => setPage((p) => p - 1)}
-                        >
-                            <ChevronLeft className="h-4 w-4" />
+                         htmlType="button" preIcon={<ChevronLeft className="h-4 w-4" />}>
+
                         </Button>
 
                         {/* Page number pills */}
@@ -296,7 +296,7 @@ function AccountsPageInner() {
                                         className="h-8 w-8 text-xs"
                                         disabled={loading}
                                         onClick={() => setPage(item)}
-                                    >
+                                     htmlType="button">
                                         {item}
                                     </Button>
                                 ),
@@ -308,8 +308,8 @@ function AccountsPageInner() {
                             className="h-8 w-8"
                             disabled={page >= totalPages || loading}
                             onClick={() => setPage((p) => p + 1)}
-                        >
-                            <ChevronRight className="h-4 w-4" />
+                         htmlType="button" preIcon={<ChevronRight className="h-4 w-4" />}>
+
                         </Button>
                     </div>
                 </div>

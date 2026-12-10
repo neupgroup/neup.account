@@ -173,8 +173,8 @@ export function VerificationManager({ accountId }: { accountId: string }) {
                                         <FormMessage />
                                     </FormItem>
                                 )} />
-                                 <Button htmlType="submit" type="solid" variant="danger" disabled={isPending}>
-                                    {isPending ? <Loader2 className="animate-spin mr-2" /> : <XCircle className="mr-2" />}
+                                 <Button htmlType="submit" type="solid" variant="danger" disabled={isPending} preIcon={isPending ? (<Loader2 className="animate-spin " />) : (<XCircle className="" />)}>
+
                                     Revoke Verification
                                  </Button>
                             </form>
@@ -237,8 +237,8 @@ export function VerificationManager({ accountId }: { accountId: string }) {
                             )}/>
                         </CardContent>
                         <CardFooter>
-                            <Button variant="primary" type="solid" htmlType="submit" disabled={isPending}>
-                                {isPending ? <Loader2 className="animate-spin mr-2"/> : <ShieldCheck className="mr-2"/>}
+                            <Button variant="primary" type="solid" htmlType="submit" disabled={isPending} preIcon={isPending ? (<Loader2 className="animate-spin "/>) : (<ShieldCheck className=""/>)}>
+
                                 Grant Verification
                             </Button>
                         </CardFooter>

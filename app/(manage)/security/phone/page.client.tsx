@@ -105,8 +105,8 @@ export default function RecoveryPhonePage() {
                         ) : phone ? (
                             <div className="flex items-center justify-between rounded-md border border-input bg-background p-3">
                                 <p className="font-mono text-sm">{phone}</p>
-                                <Button type="ghost" variant="tertiary" size="icon" onClick={handleRemove} disabled={isSubmitting} className="h-8 w-8 text-muted-foreground hover:text-destructive">
-                                     {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
+                                <Button type="ghost" variant="danger" size="icon" onClick={handleRemove} disabled={isSubmitting} className="h-8 w-8" htmlType="button" aria-label="Remove phone number" preIcon={isSubmitting ? (<Loader2 className="h-4 w-4 animate-spin" />) : (<Trash2 className="h-4 w-4" />)}>
+
                                 </Button>
                             </div>
                         ) : (
@@ -125,8 +125,8 @@ export default function RecoveryPhonePage() {
                                             </FormItem>
                                         )}
                                     />
-                                    <Button variant="primary" type="solid" htmlType="submit" disabled={isSubmitting} size="icon" className="flex-shrink-0">
-                                        {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
+                                    <Button variant="primary" type="solid" htmlType="submit" disabled={isSubmitting} size="icon" className="flex-shrink-0" preIcon={isSubmitting ? (<Loader2 className="h-4 w-4 animate-spin" />) : (<Plus className="h-4 w-4" />)}>
+
                                         <span className="sr-only">Add Phone Number</span>
                                     </Button>
                                 </form>

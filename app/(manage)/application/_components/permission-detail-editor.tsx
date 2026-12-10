@@ -29,6 +29,7 @@ import {
 import { applicationHref } from '@/app/(manage)/application/_lib/query-param';
 import { BackButton } from '@neup/components/elements/backButton';
 import { ScopeForSelector, ScopeLevelSelector } from './authz-scope-policy-selector';
+import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 
 type Props = {
   appId: string;
@@ -92,6 +93,9 @@ export function PermissionDetailEditor({
   return (
     <>
       <div className="grid gap-4">
+        <CardGroup>
+        <CardGroupItem className="items-start">
+        <div className="grid w-full gap-4">
         <Textarea
           value={description}
           disabled={!canManage}
@@ -112,9 +116,14 @@ export function PermissionDetailEditor({
           onChange={(event) => setStatus(event.target.value)}
           placeholder="Status (optional)"
         />
+        </div>
+        </CardGroupItem>
+        </CardGroup>
 
         {showDeleteSection ? (
-          <div className="grid gap-3 rounded-xl border border-destructive/30 bg-destructive/5 p-4">
+          <CardGroup>
+          <CardGroupItem className="items-start">
+          <div className="grid w-full gap-3">
             <div>
               <h2 className="text-lg font-semibold leading-7 text-destructive">Delete permission</h2>
               <p className="text-sm leading-6 text-muted-foreground">
@@ -140,13 +149,15 @@ export function PermissionDetailEditor({
               </Button>
             </div>
           </div>
+          </CardGroupItem>
+          </CardGroup>
         ) : null}
 
         <div className="flex justify-end gap-2">
           <BackButton backsTo={applicationHref('/application/permissions', appId, { mode })} className="mr-auto" />
           <Button
             htmlType="button"
-            type="outlined" variant="primary"
+            type="outlined" variant="danger"
             onClick={() => setShowDeleteSection(true)}
             disabled={!canManage || deletePending}
           >

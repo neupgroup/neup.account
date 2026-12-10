@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@neup/components/ui/alert-dialog';
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@neup/components/ui/dialog';
 import { Button } from '@neup/components/ui/button';
 import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { ChevronRight, Trash2 } from '@/components/icons';
@@ -27,24 +27,26 @@ export function ApplicationDangerZone({ deleteAction }: Props) {
         </CardGroupItem>
       </CardGroup>
 
-      <AlertDialog open={isOpen} onOpenChange={setIsOpen}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Delete this application?</AlertDialogTitle>
-            <AlertDialogDescription>
+      <Dialog open={isOpen} onOpenChange={setIsOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Delete this application?</DialogTitle>
+            <DialogDescription>
               This will permanently delete this application and its management data. This action cannot be undone.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button htmlType="button" type="outlined" variant="primary" onClick={() => setIsOpen(false)}>
+              Cancel
+            </Button>
             <form action={deleteAction}>
               <Button htmlType="submit" type="solid" variant="danger">
                 Delete Application
               </Button>
             </form>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </>
   );
 }

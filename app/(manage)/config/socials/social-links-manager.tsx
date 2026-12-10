@@ -99,13 +99,13 @@ export function SocialLinksManager({ initialLinks }: { initialLinks: SocialLink[
                                         <Icon className="h-6 w-6 text-muted-foreground" />
                                         <a href={link.url} target="_blank" rel="noopener noreferrer" className="flex-grow text-sm truncate hover:underline">{link.url}</a>
                                         <div className="flex items-center gap-4">
-                                             <Button onClick={() => handleToggle(link.id, link.isVisible)} type="ghost" variant="tertiary" size="icon" className="h-8 w-8 text-muted-foreground" disabled={isPending}>
-                                                {link.isVisible ? <Eye /> : <EyeOff />}
+                                             <Button onClick={() => handleToggle(link.id, link.isVisible)} type="ghost" variant="tertiary" size="icon" className="h-8 w-8 text-muted-foreground" disabled={isPending} htmlType="button" preIcon={link.isVisible ? (<Eye />) : (<EyeOff />)}>
+
                                             </Button>
                                              <AlertDialog>
                                                 <AlertDialogTrigger asChild>
-                                                    <Button type="ghost" variant="tertiary" size="icon" className="h-8 w-8 text-muted-foreground hover:text-destructive" disabled={isPending}>
-                                                        <Trash2 />
+                                                    <Button type="ghost" variant="danger" size="icon" className="h-8 w-8" aria-label={`Delete ${link.type} social link`} disabled={isPending} htmlType="button" preIcon={<Trash2 />}>
+
                                                     </Button>
                                                 </AlertDialogTrigger>
                                                 <AlertDialogContent>
@@ -173,8 +173,8 @@ export function SocialLinksManager({ initialLinks }: { initialLinks: SocialLink[
                             />
                         </CardContent>
                         <CardFooter>
-                            <Button variant="primary" type="solid" htmlType="submit" disabled={isPending}>
-                                {isPending ? <Loader2 className="mr-2 animate-spin" /> : <Plus className="mr-2" />}
+                            <Button variant="primary" type="solid" htmlType="submit" disabled={isPending} preIcon={isPending ? (<Loader2 className=" animate-spin" />) : (<Plus className="" />)}>
+
                                 Add Link
                             </Button>
                         </CardFooter>

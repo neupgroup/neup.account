@@ -22,7 +22,7 @@ import { Button } from '@neup/components/ui/button';
 import { Input } from '@neup/components/ui/input';
 import { Textarea } from '@neup/components/ui/textarea';
 import { Badge } from '@neup/components/ui/badge';
-import { Plus } from '@/components/icons';
+import { ChevronRight, Plus, ShieldCheck } from '@/components/icons';
 import {
   Dialog,
   DialogContent,
@@ -213,6 +213,7 @@ export function PermissionPanel({
                 <span className="block font-medium text-foreground">New Permission</span>
                 <span className="block text-sm text-muted-foreground">Add a permission to this application.</span>
               </span>
+              <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" />
             </div>
           </CardGroupItem>
         ) : null}
@@ -223,34 +224,33 @@ export function PermissionPanel({
               <CardGroupItem
                 key={permission.id}
                 href={applicationHref(permissionDetailPath(permission.id), appId, { mode })}
-                iconKey="verification"
-                title={permission.name}
-                description={permission.description}
                 className="items-start"
               >
                 <div className="flex w-full min-w-0 items-start gap-4">
+                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" />
                   <div className="min-w-0 flex-1">
                     <p className="text-base font-medium leading-6">{permission.name}</p>
                     {permission.description ? (
                       <p className="text-sm text-muted-foreground">{permission.description}</p>
                     ) : null}
-                  <div className="mt-1 flex flex-wrap gap-1">
-                    {permission.scopeFor.map((label) => (
-                      <Badge key={label} variant="outline" className="text-xs">
-                        {label}
-                      </Badge>
-                    ))}
-                    {permission.scopeLevel.map((label) => (
-                      <Badge key={label} variant="outline" className="text-xs">
-                        {label}
-                      </Badge>
-                    ))}
-                    {permission.status ? (
-                      <Badge variant="outline" className="text-xs">
-                        status:{permission.status}
-                      </Badge>
-                    ) : null}
-                  </div>
+                    <div className="mt-1 flex flex-wrap gap-1">
+                      {permission.scopeFor.map((label) => (
+                        <Badge key={label} variant="outline" className="text-xs">
+                          {label}
+                        </Badge>
+                      ))}
+                      {permission.scopeLevel.map((label) => (
+                        <Badge key={label} variant="outline" className="text-xs">
+                          {label}
+                        </Badge>
+                      ))}
+                      {permission.status ? (
+                        <Badge variant="outline" className="text-xs">
+                          status:{permission.status}
+                        </Badge>
+                      ) : null}
+                    </div>
+                  <ChevronRight className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" />
                 </div>
                 </div>
               </CardGroupItem>

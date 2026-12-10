@@ -126,12 +126,12 @@ export function DeletionManager({ accountId }: { accountId: string }) {
                         </Alert>
                     </CardHeader>
                     <CardContent className="flex gap-4">
-                       <Button onClick={handleApprove} disabled={isPending} type="solid" variant="danger">
-                            {isPending ? <Loader2 className="animate-spin mr-2" /> : null}
+                       <Button onClick={handleApprove} disabled={isPending} type="solid" variant="danger" htmlType="button" preIcon={isPending ? (<Loader2 className="animate-spin " />) : (null)}>
+
                             Approve Deletion Now
                         </Button>
-                         <Button onClick={handleCancel} disabled={isPending} type="outlined" variant="primary">
-                            {isPending ? <Loader2 className="animate-spin mr-2" /> : null}
+                         <Button onClick={handleCancel} disabled={isPending} type="outlined" variant="primary" htmlType="button" preIcon={isPending ? (<Loader2 className="animate-spin " />) : (null)}>
+
                             Cancel Request
                         </Button>
                     </CardContent>
@@ -181,8 +181,8 @@ export function DeletionManager({ accountId }: { accountId: string }) {
                             />
                         </CardContent>
                         <CardFooter>
-                            <Button type="solid" variant="danger" htmlType="submit" disabled={isPending}>
-                                {isPending ? <Loader2 className="animate-spin mr-2" /> : null}
+                            <Button type="solid" variant="danger" htmlType="submit" disabled={isPending} preIcon={isPending ? (<Loader2 className="animate-spin " />) : (null)}>
+
                                 Request Deletion
                             </Button>
                         </CardFooter>

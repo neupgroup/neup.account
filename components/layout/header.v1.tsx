@@ -87,8 +87,8 @@ export function HeaderV1({ showUserNavOnAuth = false, logoUrl }: HeaderV1Props) 
                   aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
                   aria-expanded={mobileMenuOpen}
                   onClick={() => setMobileMenuOpen((open) => !open)}
-                >
-                  {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                 preIcon={mobileMenuOpen ? (<X className="h-5 w-5" />) : (<Menu className="h-5 w-5" />)}>
+
                 </Button>
               </>
             ) : (

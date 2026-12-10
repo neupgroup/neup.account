@@ -100,10 +100,17 @@ export function AppPublishPanel({ appId, currentStatus, publicationRequestStatus
             <p className="text-sm text-muted-foreground">
               Submit a request to publish your application. An administrator will review and approve or reject it.
             </p>
-            <Button variant="primary" type="solid" onClick={handleRequestPublication} disabled={isPending}>
+            <Button
+              variant="primary"
+              type="solid"
+              onClick={handleRequestPublication}
+              disabled={isPending}
+              htmlType="button"
+              preIcon={isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+            >
               {isPending
-                ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Submitting...</>
-                : <><Send className="mr-2 h-4 w-4" />Request Publication</>
+                ? 'Submitting...'
+                : 'Request Publication'
               }
             </Button>
           </div>

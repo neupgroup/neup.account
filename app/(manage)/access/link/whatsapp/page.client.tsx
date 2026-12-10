@@ -117,8 +117,8 @@ export default function LinkWhatsAppPageClient({
                                                             value={field.value ?? ""}
                                                         />
                                                     </FormControl>
-                                                    <Button variant="primary" type="solid" htmlType="submit" className="absolute right-1 top-1/2 h-8 -translate-y-1/2 w-24" disabled={isSubmitting}>
-                                                        {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <>Send Code</>}
+                                                    <Button variant="primary" type="solid" htmlType="submit" className="absolute right-1 top-1/2 h-8 -translate-y-1/2 w-24" disabled={isSubmitting} preIcon={isSubmitting ? (<Loader2 className="h-4 w-4 animate-spin" />) : (null)}>
+                                                        {isSubmitting ? (null) : (<>Send Code</>)}
                                                     </Button>
                                                 </div>
                                                 <FormMessage />
@@ -152,8 +152,8 @@ export default function LinkWhatsAppPageClient({
                                                             maxLength={6}
                                                         />
                                                     </FormControl>
-                                                     <Button variant="primary" type="solid" htmlType="submit" className="absolute right-1 top-1/2 h-8 -translate-y-1/2 w-28" disabled={isSubmitting}>
-                                                        {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <>Link WhatsApp</>}
+                                                     <Button variant="primary" type="solid" htmlType="submit" className="absolute right-1 top-1/2 h-8 -translate-y-1/2 w-28" disabled={isSubmitting} preIcon={isSubmitting ? (<Loader2 className="h-4 w-4 animate-spin" />) : (null)}>
+                                                        {isSubmitting ? (null) : (<>Link WhatsApp</>)}
                                                     </Button>
                                                 </div>
                                                 <FormMessage />

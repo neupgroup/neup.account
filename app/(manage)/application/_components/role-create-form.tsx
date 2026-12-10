@@ -27,6 +27,7 @@ import { AuthzDefinitionSelector } from './authz-definition-selector';
 import type { ApplicationAuthzDefinitionOption } from '@/services/applications/authz-config';
 import { ScopeForSelector, ScopeLevelSelector } from './authz-scope-policy-selector';
 import type { AuthzScopeFor, AuthzScopeLevel } from '@/services/applications/authz-scope-policy';
+import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 
 type Props = {
   appId: string;
@@ -70,7 +71,9 @@ export function RoleCreateForm({ appId, applicableForOptions }: Props) {
   };
 
   return (
-    <div className="grid gap-4 rounded-2xl border bg-card p-5">
+    <CardGroup>
+      <CardGroupItem className="items-start">
+      <div className="grid w-full gap-4">
       <Input value={name} onChange={(event) => setName(event.target.value)} placeholder="Role title, e.g. Viewer" />
       <Input value={description} onChange={(event) => setDescription(event.target.value)} placeholder="Description (optional)" />
       <ScopeForSelector value={scopeFor} onChange={setScopeFor} />
@@ -85,13 +88,15 @@ export function RoleCreateForm({ appId, applicableForOptions }: Props) {
       />
 
       <div className="flex justify-end gap-2">
-        <Button type="outlined" variant="primary" onClick={() => redirectInApp(router, applicationHref('/application/roles', appId, { mode: 'root' }))}>
+        <Button type="outlined" variant="primary" onClick={() => redirectInApp(router, applicationHref('/application/roles', appId, { mode: 'root' }))} htmlType="button">
           Cancel
         </Button>
-        <Button variant="primary" type="solid" onClick={handleSubmit} disabled={pending || !name.trim()}>
+        <Button variant="primary" type="solid" onClick={handleSubmit} disabled={pending || !name.trim()} htmlType="button">
           {pending ? 'Creating...' : 'Create Role'}
         </Button>
       </div>
-    </div>
+      </div>
+      </CardGroupItem>
+    </CardGroup>
   );
 }

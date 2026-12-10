@@ -38,13 +38,12 @@ function PartnerDisplay({ familyId, partner, onRemove, onTogglePrivacy }: { fami
                         <p className="text-sm text-muted-foreground font-mono">@{partner.neupId}</p>
                     </div>
                 </div>
-                 <Button type="ghost" variant="tertiary" size="icon" onClick={handleRemove} disabled={isRemoving} className="h-8 w-8 text-muted-foreground hover:text-destructive">
-                    {isRemoving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
+                 <Button type="ghost" variant="danger" size="icon" onClick={handleRemove} disabled={isRemoving} className="h-8 w-8" htmlType="button" aria-label="Remove partner" preIcon={isRemoving ? (<Loader2 className="h-4 w-4 animate-spin" />) : (<Trash2 className="h-4 w-4" />)}>
+
                 </Button>
             </div>
              <div className="flex items-center space-x-2 mt-4 border-t pt-4">
-                <Button onClick={handleToggle} type="outlined" variant="primary" size="sm" disabled={isToggling}>
-                    {isToggling ? <Loader2 className="animate-spin h-4 w-4 mr-2" /> : partner.hidden ? <Eye className="h-4 w-4 mr-2" /> : <EyeOff className="h-4 w-4 mr-2" />}
+                 <Button onClick={handleToggle} type="outlined" variant="primary" size="sm" disabled={isToggling} htmlType="button" preIcon={isToggling ? <Loader2 className="animate-spin h-4 w-4" /> : partner.hidden ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}>
                     Make {partner.hidden ? 'Public' : 'Private'}
                 </Button>
                 <Label htmlFor="privacy-toggle" className="text-sm text-muted-foreground">
@@ -93,8 +92,8 @@ function AddPartnerForm({ onAdd }: { onAdd: (partner: FamilyMember) => void }) {
                         aria-invalid={!!error}
                         className={cn("pr-12", error && "border-destructive focus-visible:ring-destructive")}
                     />
-                    <Button htmlType="submit" size="icon" type="ghost" variant="tertiary" className="absolute right-1 top-1/2 h-8 w-8 -translate-y-1/2 text-muted-foreground hover:bg-accent" disabled={isAdding}>
-                         {isAdding ? <Loader2 className="h-4 w-4 animate-spin" /> : <UserPlus className="h-4 w-4" />}
+                    <Button htmlType="submit" size="icon" type="ghost" variant="tertiary" className="absolute right-1 top-1/2 h-8 w-8 -translate-y-1/2 text-muted-foreground hover:bg-accent" disabled={isAdding} preIcon={isAdding ? (<Loader2 className="h-4 w-4 animate-spin" />) : (<UserPlus className="h-4 w-4" />)}>
+
                          <span className="sr-only">Add Partner</span>
                     </Button>
                 </div>

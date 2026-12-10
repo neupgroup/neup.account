@@ -20,6 +20,7 @@ import { Building, Plus } from "lucide-react";
 import { notFound } from "next/navigation";
 import { permission } from '@neup/logica/permission';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
+import { FlowLinkButton } from '@/components/flow-link-button';
 
 const pagePermissions = [
     permission('access.linked_account.view.self', 'for_individual', 'page'),
@@ -77,9 +78,9 @@ export default async function BrandSubbrandPage({ searchParams }: PageProps) {
                             A list of all sub-brands or locations under this brand account.
                         </CardDescription>
                     </div>
-                    <Button variant="primary" type="solid" asChild>
-                        <FlowLink href={buildAccessHref('/access/createAccount?type=subbrand', hrefContext)}><Plus className="mr-2 h-4 w-4" />Create New Subbrand</FlowLink>
-                    </Button>
+                    <FlowLinkButton variant="primary" type="solid" preIcon={<Plus className=" h-4 w-4" />} href={buildAccessHref('/access/createAccount?type=subbrand', hrefContext)}>
+                        Create New Subbrand
+                    </FlowLinkButton>
                 </CardHeader>
                 <CardContent>
                     <Table>
@@ -99,7 +100,7 @@ export default async function BrandSubbrandPage({ searchParams }: PageProps) {
                                         <TableCell className="font-mono text-xs">{subbrand.neupId}</TableCell>
                                         <TableCell>{subbrand.location || 'N/A'}</TableCell>
                                         <TableCell className="text-right">
-                                            <Button type="outlined" variant="primary" size="sm">Manage</Button>
+                                            <Button type="outlined" variant="primary" size="sm" htmlType="button">Manage</Button>
                                         </TableCell>
                                     </TableRow>
                                 ))
@@ -112,9 +113,9 @@ export default async function BrandSubbrandPage({ searchParams }: PageProps) {
                                             <p className="text-muted-foreground text-sm leading-6">
                                                 Get started by creating your first subbrand account.
                                             </p>
-                                             <Button variant="primary" type="solid" asChild>
-                                                <FlowLink href={buildAccessHref('/access/createAccount?type=subbrand', hrefContext)}><Plus className="mr-2 h-4 w-4" />Create Subbrand</FlowLink>
-                                            </Button>
+                                             <FlowLinkButton variant="primary" type="solid" preIcon={<Plus className=" h-4 w-4" />} href={buildAccessHref('/access/createAccount?type=subbrand', hrefContext)}>
+                                                Create Subbrand
+                                            </FlowLinkButton>
                                         </div>
                                     </TableCell>
                                 </TableRow>

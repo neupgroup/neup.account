@@ -180,8 +180,8 @@ export function RequestActionForm({ request }: Props) {
           onChange={(e) => setRemarks(e.target.value)}
           disabled={isSubmitting}
         />
-        <Button variant="primary" type="solid" onClick={handleReissue} disabled={isSubmitting || remarks.trim().length < 5}>
-          {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+        <Button variant="primary" type="solid" onClick={handleReissue} disabled={isSubmitting || remarks.trim().length < 5} htmlType="button" preIcon={isSubmitting && (<Loader2 className=" h-4 w-4 animate-spin" />)}>
+
           Reissue Request
         </Button>
       </div>
@@ -202,8 +202,8 @@ export function RequestActionForm({ request }: Props) {
     <div className="flex gap-3">
       <AlertDialog>
         <AlertDialogTrigger asChild>
-          <Button variant="primary" type="solid" disabled={isSubmitting}>
-            {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+          <Button variant="primary" type="solid" disabled={isSubmitting} htmlType="button" preIcon={isSubmitting && (<Loader2 className=" h-4 w-4 animate-spin" />)}>
+
             Approve
           </Button>
         </AlertDialogTrigger>
@@ -227,8 +227,8 @@ export function RequestActionForm({ request }: Props) {
           <Button
             type="solid" variant={request.type === 'accountDeletion' ? 'primary' : 'danger'}
             disabled={isSubmitting}
-          >
-            {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+           htmlType="button" preIcon={isSubmitting && (<Loader2 className=" h-4 w-4 animate-spin" />)}>
+
             {denyLabel}
           </Button>
         </AlertDialogTrigger>

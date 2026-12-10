@@ -1,14 +1,15 @@
 import { BackButton } from '@neup/components/elements/backButton';
-import Link from 'next/link';
 import { FlowLink } from '@/components/flow-link';
 import { notFound } from 'next/navigation';
 import { Button } from '@neup/components/ui/button';
+import { buttonVariants } from '@neup/components/styles/button';
 import { Badge } from '@neup/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@neup/components/ui/card';
 import { getApplicationDetailsForViewerV2 } from '@/services/applications/manage';
 import { deleteManagedApplicationFromDetailsPage } from '@/services/applications/form-actions';
 import { getSilentSsoOrigins } from '@/services/applications/manage';
 import { AppWindow, Building, BarChart, Share2, ExternalLink, ChevronRight, type LucideIcon } from '@/components/icons';
+import { LinkButton } from '@neup/components/ui/link-button';
 type ApplicationDetailPageProps = {
   params: Promise<{ id: string }>;
 };
@@ -36,18 +37,18 @@ function LinkOrDisabledButton({
 }) {
   if (!href || !enabled) {
     return (
-      <Button type="outlined" variant="primary" size="sm" disabled>
+      <Button type="outlined" variant="primary" size="sm" disabled htmlType="button">
         {disabledLabel}
       </Button>
     );
   }
   return (
-    <Button type="outlined" variant="primary" size="sm" asChild>
-      <Link href={href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2">
+    <LinkButton type="outlined" variant="primary" size="sm" postIcon={<ExternalLink className="h-4 w-4" />} href={href} target="_blank" rel="noreferrer">
+
         {enabledLabel}
-        <ExternalLink className="h-4 w-4" />
-      </Link>
-    </Button>
+
+
+    </LinkButton>
   );
 }
 
@@ -115,9 +116,10 @@ export default async function ApplicationDetailPage({ params }: ApplicationDetai
             )}
           </div>
         </div>
-        <Button type="outlined" variant="primary" asChild className="shrink-0">
-          <BackButton backsTo="/data/appconnection" />
-        </Button>
+        <BackButton
+          backsTo="/data/appconnection"
+          className={buttonVariants({ type: 'outlined', variant: 'primary', className: 'shrink-0' })}
+        />
       </div>
 
       {/* Connection info — shown when user has an ApplicationConnection */}

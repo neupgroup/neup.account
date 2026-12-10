@@ -139,13 +139,13 @@ function SecurityActivityPageComponent({ after }: { after?: string }) {
                     </Table>
                 </CardContent>
                 <CardFooter className="flex justify-end space-x-2 border-t pt-4">
-                     <Button type="outlined" variant="primary" onClick={handlePrevPage} disabled={page === 1 || contentLoading}>
-                        <ChevronLeft className="mr-2 h-4 w-4" />
+                     <Button type="outlined" variant="primary" onClick={handlePrevPage} disabled={page === 1 || contentLoading} htmlType="button" preIcon={<ChevronLeft className=" h-4 w-4" />}>
+
                         Previous
                     </Button>
-                    <Button type="outlined" variant="primary" onClick={handleNextPage} disabled={!hasNextPage || contentLoading}>
+                    <Button type="outlined" variant="primary" onClick={handleNextPage} disabled={!hasNextPage || contentLoading} htmlType="button" postIcon={<ChevronRight className=" h-4 w-4" />}>
                         Next
-                        <ChevronRight className="ml-2 h-4 w-4" />
+
                     </Button>
                 </CardFooter>
             </Card>

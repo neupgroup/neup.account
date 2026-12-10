@@ -1,10 +1,6 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import {
-    Card,
-    CardContent,
-} from "@neup/components/ui/card"
 import { Button } from "@neup/components/ui/button";
 import { Badge } from "@neup/components/ui/badge"
 import { getActivities } from "@/services/log-actions"
@@ -15,6 +11,7 @@ import { Skeleton } from "@neup/components/ui/skeleton";
 import { redirectInApp } from "@neup/core/helpers/link/navigation";
 import type { ActivityLog } from "@/services/log-actions";
 import { applicationHref } from "@/app/(manage)/application/_lib/query-param";
+import { CardGroup, CardGroupItem } from "@/components/ui/card-group";
 
 const statusVariantMap: { [key: string]: "default" | "destructive" | "secondary" } = {
     Success: "default",
@@ -161,26 +158,24 @@ function DataActivityPageComponent({ after, applicationId, history }: { after?: 
                         : 'View a log of recent actions performed on your account.'}
                 </p>
             </div>
-            <div className="space-y-0">
+            <div>
                 {loading ? (
-                    <Card>
-                        <CardContent className="divide-y p-0">
-                            {[...Array(5)].map((_, i) => (
-                                <div key={i} className="p-4 animate-pulse">
+                    <CardGroup>
+                        {[...Array(5)].map((_, i) => (
+                                <CardGroupItem key={i} className="animate-pulse">
                                     <Skeleton className="h-4 w-3/5" />
                                     <div className="mt-3 flex items-center justify-between gap-3">
                                         <Skeleton className="h-6 w-24 rounded-full" />
                                         <Skeleton className="h-4 w-36" />
                                     </div>
-                                </div>
-                            ))}
-                        </CardContent>
-                    </Card>
+                                </CardGroupItem>
+                        ))}
+                    </CardGroup>
                 ) : logs.length > 0 ? (
-                    <Card>
-                        <CardContent className="divide-y p-0">
+                    <CardGroup>
                             {logs.map((log) => (
-                                <div key={log.id} className="p-4 transition-colors hover:bg-muted/20">
+                                <CardGroupItem key={log.id} className="items-start hover:bg-muted/20">
+                                  <div className="w-full">
                                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                                         <div className="space-y-1">
                                             <p className="font-medium text-foreground leading-relaxed">
@@ -229,24 +224,26 @@ function DataActivityPageComponent({ after, applicationId, history }: { after?: 
                                         })()}
                                     </div>
                                     <p className="mt-2 text-sm text-muted-foreground">{formatActivityTimestamp(log.timestamp)}</p>
-                                </div>
+                                  </div>
+                                </CardGroupItem>
                             ))}
-                        </CardContent>
-                    </Card>
+                    </CardGroup>
                 ) : (
-                    <div className="flex h-24 items-center justify-center rounded-md border border-dashed text-sm text-muted-foreground">
-                        No activity found.
-                    </div>
+                    <CardGroup>
+                        <CardGroupItem className="justify-center text-sm text-muted-foreground">
+                            No activity found.
+                        </CardGroupItem>
+                    </CardGroup>
                 )}
             </div>
             <div className="flex justify-start space-x-2 pt-2">
-                 <Button type="outlined" variant="primary" onClick={handlePrevPage} disabled={history.length === 0 || loading}>
-                    <ChevronLeft className="mr-2 h-4 w-4" />
+                 <Button type="outlined" variant="primary" onClick={handlePrevPage} disabled={history.length === 0 || loading} htmlType="button" preIcon={<ChevronLeft className=" h-4 w-4" />}>
+
                     Previous
                 </Button>
-                <Button type="outlined" variant="primary" onClick={handleNextPage} disabled={!hasNextPage || loading}>
+                <Button type="outlined" variant="primary" onClick={handleNextPage} disabled={!hasNextPage || loading} htmlType="button" postIcon={<ChevronRight className=" h-4 w-4" />}>
                     Next
-                    <ChevronRight className="ml-2 h-4 w-4" />
+
                 </Button>
             </div>
         </div>

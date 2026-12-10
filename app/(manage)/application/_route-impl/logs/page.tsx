@@ -2,9 +2,8 @@ import { notFound } from 'next/navigation';
 import { redirect } from 'next/navigation';
 import { BackButton } from '@neup/components/elements/backButton';
 import { TitleSet } from '@neup/components/elements/titleset';
-import { Card, CardDescription, CardHeader, CardTitle } from '@neup/components/ui/card';
 import { Button } from '@neup/components/ui/button';
-import { FlowLink } from '@/components/flow-link';
+import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import {
   canCurrentAccountClearApplicationDevLogs,
   clearApplicationDevLogs,
@@ -14,6 +13,7 @@ import {
 } from '@/services/applications/manage';
 import { applicationHref, getQueryParam } from '@/app/(manage)/application/_lib/query-param';
 import { LogsAccordion } from './logs-accordion';
+import { FlowLinkButton } from '@/components/flow-link-button';
 
 type Props = {
   searchParams: Promise<{
@@ -101,12 +101,14 @@ export async function ApplicationLogsPage({
       </div>
 
       {logs.length === 0 ? (
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-lg leading-7">No logs yet</CardTitle>
-            <CardDescription className="text-sm leading-6">Make requests to bridge APIs while status is development to capture logs.</CardDescription>
-          </CardHeader>
-        </Card>
+        <CardGroup>
+          <CardGroupItem className="items-start">
+            <div className="w-full">
+              <p className="text-lg font-semibold leading-7">No logs yet</p>
+              <p className="text-sm leading-6 text-muted-foreground">Make requests to bridge APIs while status is development to capture logs.</p>
+            </div>
+          </CardGroupItem>
+        </CardGroup>
       ) : (
         <div className="space-y-4">
           <p className="text-sm text-muted-foreground">
@@ -130,19 +132,19 @@ export async function ApplicationLogsPage({
             ) : null}
           </div>
           <div className="flex items-center justify-end gap-2">
-            <Button type="outlined" variant="primary" size="sm" asChild disabled={logPage.page <= 1}>
-              <FlowLink href={applicationHref('/application/logs', applicationId, { ...(mode ? { mode } : {}), page: String(logPage.page - 1), pageSize: String(logPage.pageSize) })}>
+            <FlowLinkButton type="outlined" variant="primary" size="sm" disabled={logPage.page <= 1} href={applicationHref('/application/logs', applicationId, { ...(mode ? { mode } : {}), page: String(logPage.page - 1), pageSize: String(logPage.pageSize) })}>
+
                 Previous
-              </FlowLink>
-            </Button>
+
+            </FlowLinkButton>
             <span className="text-sm text-muted-foreground">
               Page {logPage.page} of {logPage.totalPages}
             </span>
-            <Button type="outlined" variant="primary" size="sm" asChild disabled={logPage.page >= logPage.totalPages}>
-              <FlowLink href={applicationHref('/application/logs', applicationId, { ...(mode ? { mode } : {}), page: String(logPage.page + 1), pageSize: String(logPage.pageSize) })}>
+            <FlowLinkButton type="outlined" variant="primary" size="sm" disabled={logPage.page >= logPage.totalPages} href={applicationHref('/application/logs', applicationId, { ...(mode ? { mode } : {}), page: String(logPage.page + 1), pageSize: String(logPage.pageSize) })}>
+
                 Next
-              </FlowLink>
-            </Button>
+
+            </FlowLinkButton>
           </div>
         </div>
       ) : null}

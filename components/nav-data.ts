@@ -1,4 +1,19 @@
 import { permission } from "@neup/logica/permission";
+import {
+    AppWindow,
+    ArrowLeft,
+    Bell,
+    CreditCard,
+    Database,
+    Home,
+    Link2,
+    List,
+    LogOut,
+    ShieldCheck,
+    Terminal,
+    Trash2,
+    UserCircle,
+} from "@/components/icons";
 import { PROFILE_NAV_PERMISSIONS } from "@/inapp/permissions/profile-permissions";
 import { DATA_PRIVACY_NAV_PERMISSIONS } from "@/inapp/permissions/data-permissions";
 import {
@@ -47,58 +62,66 @@ export const navItems = {
             href: "/home", 
             label: "Home", 
             description: "Your central account management hub.",
+            icon: Home,
         },
         { 
             href: "/profile", 
             label: "Personal Info", 
             description: "Manage your personal details and contact information.",
+            icon: UserCircle,
         },
         { 
             href: "/notifications", 
             label: "Notifications", 
             description: "View and manage all your account notifications.",
+            icon: Bell,
         },
         { 
             href: "/security", 
             label: "Password & Security", 
             description: "Update your password and manage your account's security.",
+            icon: ShieldCheck,
         },
         { 
             href: "/data", 
             label: "Data & Privacy", 
             description: "See your data and the way we use it.",
+            icon: Database,
         },
         { 
             href: "/application", 
             label: "Applications", 
             description: "Manage and administer your applications.",
+            icon: AppWindow,
         },
         { 
             href: "/access", 
             label: "Access & Control", 
             description: "Manage who you share data and services with.",
+            icon: Link2,
         },
         { 
             href: "/payment", 
             label: "Payment & Subscription", 
             description: "Manage billing and subscriptions.",
+            icon: CreditCard,
         },
     ],
     managementNav: [
-        { href: "/manage", label: "Dashboard", description: "Admin dashboard — accounts, apps, and system overview." },
-        { href: "/manage/requests", label: "Requests", description: "Review and act on pending user requests." },
-        { href: "/data/appconnection?mode=root", label: "Applications", description: "Approve, reject, block, or activate applications." },
-        { href: "/cleanup", label: "Cleanup", description: "Delete expired guest accounts and their associated data." },
-        { href: "/site/config", label: "Configurations", description: "Manage payment settings and footer social accounts." },
+        { href: "/manage", label: "Dashboard", description: "Admin dashboard — accounts, apps, and system overview.", icon: Home },
+        { href: "/manage/requests", label: "Requests", description: "Review and act on pending user requests.", icon: List },
+        { href: "/data/appconnection?mode=root", label: "Applications", description: "Approve, reject, block, or activate applications.", icon: AppWindow },
+        { href: "/cleanup", label: "Cleanup", description: "Delete expired guest accounts and their associated data.", icon: Trash2 },
+        { href: "/site/config", label: "Configurations", description: "Manage payment settings and footer social accounts.", icon: Terminal },
     ],
     rootNav: [
-        { href: "/manage", label: "Manage", description: "Open the root management dashboard." },
-        { href: "/manage/requests", label: "Requests", description: "Review and act on pending user and application requests." },
-        { href: "/manage/cleanup", label: "Cleanup Accounts", description: "Delete expired guest accounts and their associated data." },
-        { href: "/site/config", label: "Site Config", description: "Open site-wide configuration tools." },
+        { href: "/manage", label: "Manage", description: "Open the root management dashboard.", icon: Home },
+        { href: "/manage/requests", label: "Requests", description: "Review and act on pending user and application requests.", icon: List },
+        { href: "/manage/cleanup", label: "Cleanup Accounts", description: "Delete expired guest accounts and their associated data.", icon: Trash2 },
+        { href: "/site/config", label: "Site Config", description: "Open site-wide configuration tools.", icon: Terminal },
     ],
     accountNav: [
-        { href: "/auth/signout", label: "SignOut Account", description: "Sign out of your account." },
+        { href: "/auth/signout", label: "SignOut Account", description: "Sign out of your account.", icon: LogOut },
     ],
 };
 

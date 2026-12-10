@@ -29,10 +29,32 @@ export default {
         primary: {
           DEFAULT: 'hsl(var(--primary))',
           foreground: 'hsl(var(--primary-foreground))',
+          hover: 'hsl(var(--primary-hover))',
+          press: 'hsl(var(--primary-press))',
         },
         secondary: {
           DEFAULT: 'hsl(var(--secondary))',
           foreground: 'hsl(var(--secondary-foreground))',
+          hover: 'hsl(var(--secondary-hover))',
+          press: 'hsl(var(--secondary-press))',
+        },
+        warning: {
+          DEFAULT: 'hsl(var(--warning))',
+          foreground: 'hsl(var(--warning-foreground))',
+          hover: 'hsl(var(--warning-hover))',
+          press: 'hsl(var(--warning-press))',
+        },
+        success: {
+          DEFAULT: 'hsl(var(--success))',
+          foreground: 'hsl(var(--success-foreground))',
+          hover: 'hsl(var(--success-hover))',
+          press: 'hsl(var(--success-press))',
+        },
+        informatic: {
+          DEFAULT: 'hsl(var(--informatic))',
+          foreground: 'hsl(var(--informatic-foreground))',
+          hover: 'hsl(var(--informatic-hover))',
+          press: 'hsl(var(--informatic-press))',
         },
         muted: {
           DEFAULT: 'hsl(var(--muted))',
@@ -45,6 +67,12 @@ export default {
         destructive: {
           DEFAULT: 'hsl(var(--destructive))',
           foreground: 'hsl(var(--destructive-foreground))',
+        },
+        danger: {
+          DEFAULT: 'hsl(var(--danger))',
+          foreground: 'hsl(var(--danger-foreground))',
+          hover: 'hsl(var(--danger-hover))',
+          press: 'hsl(var(--danger-press))',
         },
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',

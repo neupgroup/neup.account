@@ -320,8 +320,8 @@ export function AssignPermissionsWizard({
               <UserCircle className="h-4 w-4 text-muted-foreground" />
               <span className="text-sm font-medium">{selectedMember.displayName}</span>
             </div>
-            <Button htmlType="button" type="ghost" variant="tertiary" size="sm" onClick={() => setStep("member")}>
-              <ChevronLeft className="h-3.5 w-3.5 mr-1" />
+            <Button htmlType="button" type="ghost" variant="tertiary" size="sm" onClick={() => setStep("member")} preIcon={<ChevronLeft className="h-3.5 w-3.5 " />}>
+
               Back
             </Button>
           </div>
@@ -359,8 +359,8 @@ export function AssignPermissionsWizard({
                 setStep("asset-type");
                 setSelectedAssetIds(new Set());
               }}
-            >
-              <ChevronLeft className="h-3.5 w-3.5 mr-1" />
+             preIcon={<ChevronLeft className="h-3.5 w-3.5 " />}>
+
               Back
             </Button>
           </div>
@@ -407,9 +407,9 @@ export function AssignPermissionsWizard({
               size="sm"
               onClick={handleProceedToRoles}
               disabled={!canProceedFromAssets}
-            >
+             postIcon={<ChevronRight className="h-3.5 w-3.5 " />}>
               Next
-              <ChevronRight className="h-3.5 w-3.5 ml-1" />
+
             </Button>
           </div>
         </div>
@@ -425,8 +425,8 @@ export function AssignPermissionsWizard({
               type="ghost" variant="tertiary"
               size="sm"
               onClick={() => setStep("assets")}
-            >
-              <ChevronLeft className="h-3.5 w-3.5 mr-1" />
+             preIcon={<ChevronLeft className="h-3.5 w-3.5 " />}>
+
               Back
             </Button>
           </div>
@@ -461,9 +461,9 @@ export function AssignPermissionsWizard({
               size="sm"
               onClick={() => setStep("confirm")}
               disabled={!canProceedFromRoles}
-            >
+             postIcon={<ChevronRight className="h-3.5 w-3.5 " />}>
               Review
-              <ChevronRight className="h-3.5 w-3.5 ml-1" />
+
             </Button>
           </div>
         </div>
@@ -479,8 +479,8 @@ export function AssignPermissionsWizard({
 
           <div className="flex items-center justify-between">
             <p className="text-sm font-medium">Review and confirm</p>
-            <Button htmlType="button" type="ghost" variant="tertiary" size="sm" onClick={() => setStep("roles")}>
-              <ChevronLeft className="h-3.5 w-3.5 mr-1" />
+            <Button htmlType="button" type="ghost" variant="tertiary" size="sm" onClick={() => setStep("roles")} preIcon={<ChevronLeft className="h-3.5 w-3.5 " />}>
+
               Back
             </Button>
           </div>
@@ -548,15 +548,20 @@ export function AssignPermissionsWizard({
             <Button htmlType="button" type="outlined" variant="primary" size="sm" onClick={handleReset}>
               Cancel
             </Button>
-            <Button variant="primary" type="solid" htmlType="submit" size="sm" disabled={isPending}>
+            <Button
+              variant="primary"
+              type="solid"
+              htmlType="submit"
+              size="sm"
+              disabled={isPending}
+              preIcon={isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />}
+            >
               {isPending ? (
                 <>
-                  <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />
                   Saving…
                 </>
               ) : (
                 <>
-                  <Check className="h-3.5 w-3.5 mr-1.5" />
                   Save Permissions
                 </>
               )}

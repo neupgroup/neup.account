@@ -99,16 +99,16 @@ export function CleanupClient({ initialAccounts }: { initialAccounts: ExpiredGue
                         size="sm"
                         onClick={refresh}
                         disabled={isPending}
-                    >
-                        <RefreshCw className={`h-3.5 w-3.5 mr-1.5 ${isPending ? 'animate-spin' : ''}`} />
+                     htmlType="button" preIcon={<RefreshCw className={`h-3.5 w-3.5 ${isPending ? 'animate-spin' : ''}`} />}>
+
                         Refresh
                     </Button>
 
                     {accounts.length > 0 && (
                         <AlertDialog>
                             <AlertDialogTrigger asChild>
-                                <Button type="solid" variant="danger" size="sm" disabled={isPending}>
-                                    <Trash2 className="h-3.5 w-3.5 mr-1.5" />
+                                <Button type="solid" variant="danger" size="sm" disabled={isPending} htmlType="button" preIcon={<Trash2 className="h-3.5 w-3.5 " />}>
+
                                     Delete All ({accounts.length})
                                 </Button>
                             </AlertDialogTrigger>
@@ -179,15 +179,12 @@ export function CleanupClient({ initialAccounts }: { initialAccounts: ExpiredGue
                                         <AlertDialog>
                                             <AlertDialogTrigger asChild>
                                                 <Button
-                                                    type="ghost" variant="tertiary"
+                                                    type="ghost" variant="danger"
                                                     size="icon"
-                                                    className="h-8 w-8 text-muted-foreground hover:text-destructive"
+                                                    className="h-8 w-8"
                                                     disabled={isPending}
-                                                >
-                                                    {isDeleting
-                                                        ? <Loader2 className="h-4 w-4 animate-spin" />
-                                                        : <Trash2 className="h-4 w-4" />
-                                                    }
+                                                 htmlType="button" preIcon={isDeleting ? (<Loader2 className="h-4 w-4 animate-spin" />) : (<Trash2 className="h-4 w-4" />)}>
+
                                                 </Button>
                                             </AlertDialogTrigger>
                                             <AlertDialogContent>

@@ -1,10 +1,11 @@
-import { FlowLink } from '@/components/flow-link';
 import { redirect } from 'next/navigation';
-import { Button } from '@neup/components/ui/button';
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@neup/components/ui/card';
 import { AppWindow } from '@/components/icons';
 import { getAuthSignPageData } from '@/services/account/signPage';
 import Image from 'next/image';
+import { FlowLinkButton } from '@/components/flow-link-button';
+import { LinkButton } from '@neup/components/ui/link-button';
 
 type SignPageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -78,9 +79,9 @@ export default async function AuthSignPage({ searchParams }: SignPageProps) {
             </div>
           </CardHeader>
           <CardContent>
-            <Button variant="primary" type="solid" asChild className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
-              <FlowLink href={startPageUrl}>Sign In or Create Account</FlowLink>
-            </Button>
+            <FlowLinkButton variant="primary" type="solid" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" href={startPageUrl}>
+              Sign In or Create Account
+            </FlowLinkButton>
           </CardContent>
         </Card>
       </div>
@@ -106,12 +107,12 @@ export default async function AuthSignPage({ searchParams }: SignPageProps) {
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-2 gap-3 mt-6">
-              <Button asChild type="outlined" variant="primary" className="w-full">
-                <a href={cancelUrl}>Cancel</a>
-              </Button>
-              <Button variant="primary" type="solid" asChild className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
-                <FlowLink href={profileNextUrl}>Continue</FlowLink>
-              </Button>
+              <LinkButton type="outlined" variant="primary" className="w-full" href={cancelUrl}>
+                Cancel
+              </LinkButton>
+              <FlowLinkButton variant="primary" type="solid" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" href={profileNextUrl}>
+                Continue
+              </FlowLinkButton>
             </div>
           </CardContent>
         </Card>
@@ -144,12 +145,12 @@ export default async function AuthSignPage({ searchParams }: SignPageProps) {
               ))}
             </ul>
             <div className="grid grid-cols-2 gap-3 mt-2">
-              <Button asChild type="outlined" variant="primary" className="w-full">
-                <FlowLink href={accessBackUrl}>Back</FlowLink>
-              </Button>
-              <Button variant="primary" type="solid" asChild className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
-                <FlowLink href={accessNextUrl}>Continue</FlowLink>
-              </Button>
+              <FlowLinkButton type="outlined" variant="primary" className="w-full" href={accessBackUrl}>
+                Back
+              </FlowLinkButton>
+              <FlowLinkButton variant="primary" type="solid" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" href={accessNextUrl}>
+                Continue
+              </FlowLinkButton>
             </div>
           </CardContent>
         </Card>
@@ -194,12 +195,12 @@ export default async function AuthSignPage({ searchParams }: SignPageProps) {
               )}
             </div>
             <div className="grid grid-cols-2 gap-3 mt-2">
-              <Button asChild type="outlined" variant="primary" className="w-full">
-                <FlowLink href={termsBackUrl}>Back</FlowLink>
-              </Button>
-              <Button variant="primary" type="solid" asChild className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
-                <a href={continueUrl}>Agree &amp; Continue</a>
-              </Button>
+              <FlowLinkButton type="outlined" variant="primary" className="w-full" href={termsBackUrl}>
+                Back
+              </FlowLinkButton>
+              <LinkButton variant="primary" type="solid" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" href={continueUrl}>
+                Agree &amp; Continue
+              </LinkButton>
             </div>
           </CardContent>
         </Card>

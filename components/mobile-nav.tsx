@@ -7,27 +7,8 @@ import {
     Card,
     CardContent,
 } from "@neup/components/ui/card";
-import {
-    UserCircle,
-    Key,
-    type LucideIcon,
-    Home,
-    FolderGit2,
-    Database,
-    Combine,
-    HeartHandshake,
-    Gem,
-    Users,
-    LogOut,
-    ArrowLeft,
-    AppWindow,
-    AlertTriangle,
-    Wallet,
-    ShieldCheck,
-    Clock,
-} from "@/components/icons";
+import { ArrowLeft } from "@/components/icons";
 import { type NavSection, navItems, allPermissionsMap } from "./nav-data";
-import { NotificationBell } from "./warning-display";
 import { ListItem } from "@/components/ui/ListItem";
 import { useSession } from "@/inapp/auth/session-context";
 import { Skeleton } from "@neup/components/ui/skeleton";
@@ -47,30 +28,7 @@ const componentPermissions = [
     permission("payment.purchase_neup_pro.view", "for_individual", "component"),
 ];
 
-const iconMap: { [key: string]: LucideIcon | React.ElementType } = {
-    Home: Home,
-    PersonalInfo: UserCircle,
-    Notifications: NotificationBell,
-    PasswordAndSecurity: Key,
-    LinkedAccounts: Combine,
-    DataAndPrivacy: Database,
-    AccessAndControl: FolderGit2,
-    PeopleAndSharing: HeartHandshake,
-    PaymentAndSubscription: Gem,
-    SwitchAccount: Users,
-    SignOutAccount: LogOut,
-    SwitchBack: ArrowLeft,
-    Dashboard: Home,
-    "Account Management": Users,
-    "Requests Management": Clock,
-    "PermissionManagement": ShieldCheck,
-    "AppManagement": AppWindow,
-    "SystemErrors": AlertTriangle,
-    "PaymentDetails": Wallet,
-    "BrandInfo": UserCircle,
-    Profile: UserCircle,
-};
-
+// Return the configured navigation items with their labels and matching icons.
 export function MobileNav() {
     const { permissions, isManaging, profile, loading, refetch } = useSession();
     const router = useRouter();
@@ -140,17 +98,16 @@ export function MobileNav() {
     const navConfig: NavSection[] | null = useMemo(() => {
         if (loading || !permissions) return null;
 
-        const navItemsWithPerms = (items: Omit<any, 'requiredPermissions' | 'icon'>[]): any[] => {
+        const navItemsWithPerms = (items: Omit<any, 'requiredPermissions'>[]): any[] => {
             return items.map(item => ({
                 ...item,
-                icon: iconMap[item.label.replace(/\s/g, '')] || UserCircle,
                 requiredPermissions: allPermissionsMap[item.label] || []
             })).filter(item => hasAnyPermission(permissions, item.requiredPermissions));
         };
         
         const accountNavItems = isManaging
             ? navItems.accountNav
-                .concat([{ href: '__switch_back__', label: 'Switch Back', description: 'Return to your personal account.' }])
+                .concat([{ href: '__switch_back__', label: 'Switch Back', description: 'Return to your personal account.', icon: ArrowLeft }])
             : navItems.accountNav;
 
         const visibleNeupIdNav = navItemsWithPerms(navItems.neupIdNav);
@@ -164,13 +121,13 @@ export function MobileNav() {
         
         if (isManaging) {
             const managedPrimaryItems = [
-                { href: "/home", label: "Dashboard", description: "Your central account management hub.", icon: Home, requiredPermissions: [] as string[] },
-                { href: "/profile", label: "Brand Info", description: "Manage profile details.", icon: iconMap['BrandInfo'], requiredPermissions: PROFILE_NAV_PERMISSIONS },
-                { href: "/notifications", label: "Notifications", description: "View and manage account notifications.", icon: iconMap['Notifications'], requiredPermissions: ['neup_account.notifications.list'] },
-                { href: "/data", label: "Data & Privacy", description: "View data access, activity, and privacy controls for this account.", icon: iconMap['DataAndPrivacy'], requiredPermissions: DATA_PRIVACY_NAV_PERMISSIONS },
-                { href: "/access", label: "Access & Control", description: "Manage access, people, and linked accounts for this brand.", icon: iconMap['AccessAndControl'], requiredPermissions: [...ACCESS_VIEW_PERMISSIONS] },
-                { href: "/application", label: "Applications", description: "Manage applications owned by this brand account.", icon: AppWindow, requiredPermissions: ['application.view'] },
-                { href: "/payment", label: "Payment & Subscription", description: "Manage billing and subscriptions for this account.", icon: iconMap['PaymentAndSubscription'], requiredPermissions: ['payment.method.show', 'payment.transactions.show', 'payment.subscriptions.show', 'payment.purchase_neup_pro.view'] },
+                { href: "/home", label: "Dashboard", description: "Your central account management hub.", icon: navItems.neupIdNav[0].icon, requiredPermissions: [] as string[] },
+                { href: "/profile", label: "Brand Info", description: "Manage profile details.", icon: navItems.neupIdNav[1].icon, requiredPermissions: PROFILE_NAV_PERMISSIONS },
+                { href: "/notifications", label: "Notifications", description: "View and manage account notifications.", icon: navItems.neupIdNav[2].icon, requiredPermissions: ['neup_account.notifications.list'] },
+                { href: "/data", label: "Data & Privacy", description: "View data access, activity, and privacy controls for this account.", icon: navItems.neupIdNav[4].icon, requiredPermissions: DATA_PRIVACY_NAV_PERMISSIONS },
+                { href: "/access", label: "Access & Control", description: "Manage access, people, and linked accounts for this brand.", icon: navItems.neupIdNav[6].icon, requiredPermissions: [...ACCESS_VIEW_PERMISSIONS] },
+                { href: "/application", label: "Applications", description: "Manage applications owned by this brand account.", icon: navItems.neupIdNav[5].icon, requiredPermissions: ['application.view'] },
+                { href: "/payment", label: "Payment & Subscription", description: "Manage billing and subscriptions for this account.", icon: navItems.neupIdNav[7].icon, requiredPermissions: ['payment.method.show', 'payment.transactions.show', 'payment.subscriptions.show', 'payment.purchase_neup_pro.view'] },
             ].filter((item) => hasAnyPermission(permissions, item.requiredPermissions));
 
             if (managedPrimaryItems.length > 0) {
@@ -231,7 +188,7 @@ export function MobileNav() {
                                            disabled={isSwitching}
                                            className="flex items-center gap-4 py-4 px-4 w-full text-left hover:bg-muted/50 transition-colors"
                                        >
-                                           <ArrowLeft className="h-5 w-5 text-muted-foreground shrink-0" />
+                                           {item.icon && <item.icon className="h-5 w-5 text-muted-foreground shrink-0" aria-hidden="true" />}
                                            <div className="flex-grow">
                                                <p className="text-sm font-medium">{isSwitching ? 'Switching…' : item.label}</p>
                                                <p className="text-xs text-muted-foreground">{item.description}</p>

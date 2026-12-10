@@ -116,8 +116,8 @@ export function WarningDisplay() {
                                 onClick={() => handleDismiss(warning.id)}
                                 disabled={isPending}
                                 aria-label="Dismiss warning"
-                            >
-                                <X className="h-4 w-4" />
+                             htmlType="button" preIcon={<X className="h-4 w-4" />}>
+
                             </Button>
                         )}
                     </div>

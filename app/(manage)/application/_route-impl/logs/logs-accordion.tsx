@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Badge } from '@neup/components/ui/badge';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@neup/components/ui/card';
+import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import type { ApplicationDevLogEntry } from '@/services/applications/manage';
 
 type Props = {
@@ -37,12 +37,10 @@ function LogCard({
   log,
   isOpen,
   onToggle,
-  className,
 }: {
   log: ApplicationDevLogEntry;
   isOpen: boolean;
   onToggle: () => void;
-  className?: string;
 }) {
   const contentRef = useRef<HTMLDivElement | null>(null);
   const [contentHeight, setContentHeight] = useState(0);
@@ -66,28 +64,28 @@ function LogCard({
   const presentation = getLogPresentation(log);
 
   return (
-    <Card className={className}>
+    <CardGroupItem className="block">
       <button type="button" className="w-full text-left" onClick={onToggle} aria-expanded={isOpen}>
-        <CardHeader className={`text-sm leading-6 transition-all duration-300 ease-in-out ${isOpen ? 'pb-4' : 'pb-6'}`}>
-          <div className="min-w-0 space-y-2">
+        <div className={`space-y-1.5 text-sm leading-5 transition-all duration-300 ease-in-out ${isOpen ? 'pb-3' : 'pb-2'}`}>
+          <div className="min-w-0 space-y-1.5">
             <div className="flex items-center gap-1.5 sm:hidden">
               {presentation.isWebhook ? <Badge variant="outline">webhook</Badge> : null}
               <Badge variant={log.statusCode >= 400 ? 'destructive' : 'secondary'}>{log.statusCode}</Badge>
             </div>
             <div className={`flex min-w-0 items-start transition-all duration-300 ease-in-out ${isOpen ? 'gap-2' : 'gap-1.5'}`}>
-              <CardTitle className="min-w-0 flex-1 break-all sm:truncate sm:break-normal text-lg leading-7">
+              <p className="min-w-0 flex-1 break-all text-base font-semibold leading-6 sm:truncate sm:break-normal">
                 {log.method} {presentation.displayUrl}
-              </CardTitle>
+              </p>
               <div className="hidden shrink-0 items-center gap-1.5 sm:flex">
                 {presentation.isWebhook ? <Badge variant="outline">webhook</Badge> : null}
                 <Badge variant={log.statusCode >= 400 ? 'destructive' : 'secondary'}>{log.statusCode}</Badge>
               </div>
             </div>
           </div>
-          <CardDescription className={`text-sm leading-6 transition-all duration-300 ease-in-out ${isOpen ? 'mt-1 opacity-100' : 'mt-0.5 opacity-90'}`}>
+          <p className={`text-xs leading-5 text-muted-foreground transition-all duration-300 ease-in-out ${isOpen ? 'mt-1 opacity-100' : 'mt-0.5 opacity-90'}`}>
             {new Date(log.createdAt).toLocaleString()} | IP: {log.requesterIp ?? 'N/A'} | Origin: {log.origin ?? 'N/A'}
-          </CardDescription>
-        </CardHeader>
+          </p>
+        </div>
       </button>
 
       <div
@@ -99,7 +97,7 @@ function LogCard({
         }}
       >
         <div ref={contentRef}>
-          <CardContent className="space-y-3 pt-0 text-sm">
+          <div className="space-y-3 pt-0 text-sm">
             <div className="grid gap-1">
               <p><span className="font-medium">Referer:</span> {log.referer ?? 'N/A'}</p>
               <p><span className="font-medium">User-Agent:</span> {log.userAgent ?? 'N/A'}</p>
@@ -122,10 +120,10 @@ function LogCard({
               <summary className="cursor-pointer font-medium">Response Body</summary>
               <pre className="mt-2 max-h-80 overflow-auto whitespace-pre-wrap break-all rounded-md border bg-muted p-3 text-xs">{pretty(log.responseBody)}</pre>
             </details>
-          </CardContent>
+          </div>
         </div>
       </div>
-    </Card>
+    </CardGroupItem>
   );
 }
 
@@ -133,27 +131,17 @@ export function LogsAccordion({ logs }: Props) {
   const [openId, setOpenId] = useState<string | null>(null);
 
   return (
-    <div className="space-y-0">
-      {logs.map((log, index) => {
-        const isFirst = index === 0;
-        const isLast = index === logs.length - 1;
-        const cardClassName = [
-          'rounded-none',
-          !isFirst ? '-mt-px' : '',
-          isFirst ? 'rounded-t-2xl' : '',
-          isLast ? 'rounded-b-2xl' : '',
-        ].filter(Boolean).join(' ');
-
+    <CardGroup padding={12}>
+      {logs.map((log) => {
         return (
         <LogCard
           key={log.id}
           log={log}
           isOpen={openId === log.id}
           onToggle={() => setOpenId((current) => (current === log.id ? null : log.id))}
-          className={cardClassName}
         />
         );
       })}
-    </div>
+    </CardGroup>
   );
 }

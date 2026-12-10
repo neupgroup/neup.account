@@ -141,8 +141,8 @@ export default function AuthenticatorAppPage() {
                                 <Input name="token" placeholder="Enter 6-digit code" maxLength={6} required className="text-center tracking-[0.3em]" />
                                 <div className="grid grid-cols-2 gap-2">
                                     <Button type="solid" variant="danger" htmlType="button" onClick={() => setSetupState(null)}>Cancel</Button>
-                                    <Button variant="primary" type="solid" htmlType="submit" className="w-full" disabled={isPending}>
-                                        {isPending ? <Loader2 className="animate-spin" /> : 'Verify & Enable'}
+                                    <Button variant="primary" type="solid" htmlType="submit" className="w-full" disabled={isPending} preIcon={isPending ? (<Loader2 className="animate-spin" />) : (null)}>
+                                        {isPending ? (null) : ('Verify & Enable')}
                                     </Button>
                                 </div>
                             </form>
@@ -165,8 +165,8 @@ export default function AuthenticatorAppPage() {
                          <form action={handleDisable} className="mt-6 space-y-4">
                             <p className="text-sm font-medium">To disable 2FA, please enter your password.</p>
                             <Input name="password" type="password" placeholder="Enter your password" required />
-                            <Button htmlType="submit" type="solid" variant="danger" disabled={isPending}>
-                                {isPending ? <Loader2 className="animate-spin" /> : 'Disable Authenticator App'}
+                            <Button htmlType="submit" type="solid" variant="danger" disabled={isPending} preIcon={isPending ? (<Loader2 className="animate-spin" />) : (null)}>
+                                {isPending ? (null) : ('Disable Authenticator App')}
                             </Button>
                         </form>
                     </CardContent>
@@ -180,8 +180,8 @@ export default function AuthenticatorAppPage() {
                     <p className="text-sm text-muted-foreground">
                         Use an app like Google Authenticator, Authy, or 1Password to generate a unique code when you sign in. This helps protect your account from unauthorized access.
                     </p>
-                    <Button variant="primary" type="solid" onClick={handleSetup} disabled={isPending}>
-                        {isPending ? <Loader2 className="animate-spin" /> : <><Smartphone className="mr-2 h-4 w-4" />Set up Authenticator</>}
+                    <Button variant="primary" type="solid" onClick={handleSetup} disabled={isPending} htmlType="button" preIcon={isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Smartphone className="h-4 w-4" />}>
+                        {!isPending && 'Set up Authenticator'}
                     </Button>
                 </CardContent>
             </>

@@ -136,8 +136,8 @@ export function ManagedAccountAccessForm({
               onClick={handleLookup}
               disabled={!canEdit || isLookingUp || isSaving || !lookupValue.trim()}
               className="absolute right-1 top-1/2 h-8 w-8 -translate-y-1/2 text-muted-foreground hover:bg-accent"
-            >
-              {isLookingUp ? <Loader2 className="h-4 w-4 animate-spin" /> : <UserPlus className="h-4 w-4" />}
+             preIcon={isLookingUp ? (<Loader2 className="h-4 w-4 animate-spin" />) : (<UserPlus className="h-4 w-4" />)}>
+
               <span className="sr-only">Look up account</span>
             </Button>
           </div>
@@ -218,8 +218,8 @@ export function ManagedAccountAccessForm({
             htmlType="button"
             onClick={handleGrant}
             disabled={!canEdit || !resolvedMember || selectedRoleIds.size === 0 || isSaving}
-          >
-            {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+           preIcon={isSaving && (<Loader2 className=" h-4 w-4 animate-spin" />)}>
+
             Save Access
           </Button>
         </div>

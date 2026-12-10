@@ -46,12 +46,8 @@ export function InviteButton({ displayName, confirmDescription, action, redirect
     <div className="flex flex-col gap-1">
       <AlertDialog>
         <AlertDialogTrigger asChild>
-          <Button type="solid" variant="primary" size="sm" disabled={isPending} className="gap-1.5">
-            {isPending ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <UserPlus className="h-4 w-4" />
-            )}
+          <Button type="solid" variant="primary" size="sm" disabled={isPending} className="gap-1.5" htmlType="button" preIcon={isPending ? (<Loader2 className="h-4 w-4 animate-spin" />) : (<UserPlus className="h-4 w-4" />)}>
+
             Invite User
           </Button>
         </AlertDialogTrigger>

@@ -102,11 +102,11 @@ export default function BackupCodesPage() {
                                 ))}
                             </div>
                              <div className="flex flex-wrap gap-2 pt-4 border-t">
-                                <Button onClick={handleCopy} type="outlined" variant="primary" size="sm" disabled={isPending}>
-                                    <Copy className="mr-2 h-4 w-4" /> Copy Codes
+                                <Button onClick={handleCopy} type="outlined" variant="primary" size="sm" disabled={isPending} htmlType="button" preIcon={<Copy className=" h-4 w-4" />}>
+                                     Copy Codes
                                 </Button>
-                                <Button onClick={handleDownload} type="outlined" variant="primary" size="sm" disabled={isPending}>
-                                    <Download className="mr-2 h-4 w-4" /> Download
+                                <Button onClick={handleDownload} type="outlined" variant="primary" size="sm" disabled={isPending} htmlType="button" preIcon={<Download className=" h-4 w-4" />}>
+                                     Download
                                 </Button>
                             </div>
                         </>
@@ -117,8 +117,8 @@ export default function BackupCodesPage() {
                     )}
 
                     <div className="pt-6 border-t">
-                         <Button variant="primary" type="solid" onClick={handleGenerate} disabled={isPending}>
-                            {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <RefreshCw className="mr-2 h-4 w-4" />}
+                         <Button variant="primary" type="solid" onClick={handleGenerate} disabled={isPending} htmlType="button" preIcon={isPending ? (<Loader2 className=" h-4 w-4 animate-spin" />) : (<RefreshCw className=" h-4 w-4" />)}>
+
                             {codes.length > 0 ? 'Generate New Codes' : 'Generate Codes'}
                         </Button>
                     </div>

@@ -1,10 +1,7 @@
-import { Card, CardContent } from "@neup/components/ui/card";
-import React from "react";
 import { permission } from "@neup/logica/permission";
 import { getConnectedApplications } from "@/services/applications/connected";
-import { ListItem } from "@/components/ui/ListItem";
+import { CardGroup, CardGroupItem } from "@/components/ui/card-group";
 import { TitleSet } from '@neup/components/elements/titleset';
-import { History, Trash2, PowerOff, CalendarClock, AppWindow, Share2, type LucideIcon } from "@/components/icons";
 import { checkPermissions } from "@/services/user";
 import { DATA_PRIVACY_PERMISSION_GROUPS } from "@/inapp/permissions/data-permissions";
 
@@ -43,37 +40,37 @@ export default async function DataAndPrivacyPage() {
 
     const { firstParty, thirdParty } = canViewAppConnections ? await getConnectedApplications() : { firstParty: [], thirdParty: [] };
 
-    const privacyFeatures: { icon: LucideIcon; title: string; description: string; href: string; allowed: boolean; }[] = [
+    const privacyFeatures: { iconKey: 'activity' | 'delete' | 'deactivate' | 'schedule' | 'appWindow'; title: string; description: string; href: string; allowed: boolean; }[] = [
          {
-            icon: History,
+            iconKey: 'activity',
             title: "Your Account Activity",
             description: "View a log of recent actions performed on your account.",
             href: "/data/activity",
             allowed: true,
         },
         {
-            icon: Trash2,
+            iconKey: 'delete',
             title: "Delete Your Account",
             description: "Permanently delete your account and associated data.",
             href: "/data/delete",
             allowed: true,
         },
         {
-            icon: PowerOff,
+            iconKey: 'deactivate',
             title: "Deactivate Your Account",
             description: "Temporarily deactivate your account.",
             href: "/data/deactivate",
             allowed: true,
         },
         {
-            icon: CalendarClock,
+            iconKey: 'schedule',
             title: "Schedule Deletion (Materialization)",
             description: "Request data deletion after a period of inactivity.",
             href: "/data/materialization",
             allowed: true,
         },
         {
-            icon: AppWindow,
+            iconKey: 'appWindow',
             title: "Application Connections",
             description: "Manage your applications and connected application access.",
             href: "/data/appconnection",
@@ -81,11 +78,11 @@ export default async function DataAndPrivacyPage() {
         },
     ].filter((feature) => feature.allowed);
 
-    const appIconMap: Record<string, LucideIcon> = {
-        'app-window': AppWindow,
-        'building': AppWindow, // Placeholder
-        'bar-chart': AppWindow, // Placeholder
-        'share-2': Share2,
+    const appIconMap: Record<string, 'appWindow' | 'building' | 'chart' | 'share'> = {
+        'app-window': 'appWindow',
+        'building': 'building',
+        'bar-chart': 'chart',
+        'share-2': 'share',
     };
 
 
@@ -98,61 +95,55 @@ export default async function DataAndPrivacyPage() {
                 </p>
             </div>
             
-             <div className="space-y-2">
-                <Card>
-                    <CardContent className="divide-y p-2">
-                        {privacyFeatures.map((feature, index) => (
-                            <ListItem key={index} {...feature} />
-                        ))}
-                    </CardContent>
-                </Card>
+             <div>
+                <CardGroup>
+                    {privacyFeatures.map((feature) => (
+                        <CardGroupItem key={feature.href} iconKey={feature.iconKey} title={feature.title} description={feature.description} href={feature.href} />
+                    ))}
+                </CardGroup>
             </div>
 
             {firstParty.length > 0 && (
-                <div className="space-y-2">
+                <div className="grid gap-2">
                     <TitleSet level={2}
                         title="Data within Neup Group"
                         subtitle="Your data is shared across Neup Group services to provide a seamless experience. Review each service to understand how your data is used."
                         titleClassName="text-lg leading-7"
                         subtitleClassName="text-sm leading-6"
                     />
-                    <Card>
-                        <CardContent className="divide-y p-2">
-                            {firstParty.map((app) => (
-                                <ListItem 
-                                    key={app.id}
-                                    icon={app.icon ? appIconMap[app.icon] : AppWindow}
-                                    title={app.name}
-                                    description={app.description}
-                                    href={`/data/1/${app.id}`} 
-                                />
-                            ))}
-                        </CardContent>
-                    </Card>
+                    <CardGroup>
+                        {firstParty.map((app) => (
+                            <CardGroupItem
+                                key={app.id}
+                                iconKey={app.icon && appIconMap[app.icon] ? appIconMap[app.icon] : 'appWindow'}
+                                title={app.name}
+                                description={app.description}
+                                href={`/data/1/${app.id}`}
+                            />
+                        ))}
+                    </CardGroup>
                 </div>
             )}
 
             {thirdParty.length > 0 && (
-                <div className="space-y-2">
+                <div className="grid gap-2">
                     <TitleSet level={2}
                         title="Third-party Access"
                         subtitle="Control how your data is accessed by other applications and services."
                         titleClassName="text-lg leading-7"
                         subtitleClassName="text-sm leading-6"
                     />
-                    <Card>
-                        <CardContent className="divide-y p-2">
-                            {thirdParty.map((app) => (
-                                <ListItem 
-                                    key={app.id}
-                                    icon={app.icon ? appIconMap[app.icon] : Share2}
-                                    title={app.name}
-                                    description={app.description}
-                                    href={`/data/3/${app.id}`} 
-                                />
-                            ))}
-                        </CardContent>
-                    </Card>
+                    <CardGroup>
+                        {thirdParty.map((app) => (
+                            <CardGroupItem
+                                key={app.id}
+                                iconKey={app.icon && appIconMap[app.icon] ? appIconMap[app.icon] : 'share'}
+                                title={app.name}
+                                description={app.description}
+                                href={`/data/3/${app.id}`}
+                            />
+                        ))}
+                    </CardGroup>
                 </div>
             )}
         </div>

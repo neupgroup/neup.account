@@ -167,8 +167,8 @@ export function DisplayImagesManager({ initialResources, canAdd, canDelete, canU
           </div>
         </CardContent>
         <CardFooter>
-          <Button variant="primary" type="solid" htmlType="button" disabled={!canAdd || isPending} onClick={handleAdd}>
-            {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Plus className="mr-2 h-4 w-4" />}
+          <Button variant="primary" type="solid" htmlType="button" disabled={!canAdd || isPending} onClick={handleAdd} preIcon={isPending ? (<Loader2 className=" h-4 w-4 animate-spin" />) : (<Plus className=" h-4 w-4" />)}>
+
             Add Resource
           </Button>
         </CardFooter>
@@ -210,8 +210,8 @@ export function DisplayImagesManager({ initialResources, canAdd, canDelete, canU
                       type="tinted" variant="primary"
                       disabled={!canUpdate || isPending}
                       onClick={() => handleUpdateTitle(item.id)}
-                    >
-                      <Save className="mr-2 h-4 w-4" />
+                     preIcon={<Save className=" h-4 w-4" />}>
+
                       Save Title
                     </Button>
                     <Button
@@ -219,8 +219,8 @@ export function DisplayImagesManager({ initialResources, canAdd, canDelete, canU
                       type="solid" variant="danger"
                       disabled={!canDelete || isPending}
                       onClick={() => handleDelete(item.id)}
-                    >
-                      <Trash2 className="mr-2 h-4 w-4" />
+                     preIcon={<Trash2 className=" h-4 w-4" />}>
+
                       Delete
                     </Button>
                   </div>

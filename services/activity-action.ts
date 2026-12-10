@@ -23,6 +23,7 @@ export const activityAction = {
   login: () => "login",
   logout: () => "logout",
   passwordChanged: () => "security.password.changed",
+  passwordReset: () => "security.password.reset",
   totpEnabled: () => "security.totp.enabled",
   totpDisabled: () => "security.totp.disabled",
   accountDependentCreate: (dependentAccountId: string) =>
@@ -57,6 +58,9 @@ export function compileActivityAction(rawAction: string): CompiledActivityAction
   }
   if (raw === "security.password.changed") {
     return { raw, title: "You changed your password." };
+  }
+  if (raw === "security.password.reset") {
+    return { raw, title: "Password reset completed." };
   }
   if (raw === "security.totp.enabled") {
     return { raw, title: "Two-factor authentication was enabled." };

@@ -46,6 +46,8 @@ export type UserActivityLog = {
     timestamp: string;
     geolocation?: string;
     rawTimestamp: Date;
+    actorAccountId: string;
+    actorDisplayName: string;
 };
 
 export type UserPermissions = {
@@ -105,10 +107,32 @@ export async function getAccountDetails(accountId: string) {
 // Returns the last 20 activity log entries for an account.
 export async function getActivity(accountId: string): Promise<UserActivityLog[]> {
     const rows = await prisma.activity.findMany({
-        where: { memberId: accountId },
+        where: {
+            OR: [
+                { memberId: accountId },
+                {
+                    actorAccountId: accountId,
+                    action: { in: ['security.password.reset', 'Admin generated password reset link'] },
+                },
+            ],
+        },
         orderBy: { timestamp: 'desc' },
         take: 20,
     });
+    const actorIds = Array.from(new Set(rows.map((row) => row.actorAccountId)));
+    const actors = await prisma.account.findMany({
+        where: { id: { in: actorIds } },
+        select: {
+            id: true,
+            displayName: true,
+            individualProfile: { select: { firstName: true, lastName: true } },
+            brandProfile: { select: { brandName: true } },
+        },
+    });
+    const actorNames = new Map(actors.map((actor) => [
+        actor.id,
+        actor.brandProfile?.brandName || actor.displayName || `${actor.individualProfile?.firstName || ''} ${actor.individualProfile?.lastName || ''}`.trim() || 'Unknown account',
+    ]));
     return rows.map(row => ({
         id: row.id,
         action: row.action,
@@ -117,6 +141,8 @@ export async function getActivity(accountId: string): Promise<UserActivityLog[]>
         timestamp: new Date(row.timestamp).toLocaleString(),
         geolocation: row.geolocation || undefined,
         rawTimestamp: new Date(row.timestamp),
+        actorAccountId: row.actorAccountId,
+        actorDisplayName: actorNames.get(row.actorAccountId) || 'Unknown account',
     }));
 }
 

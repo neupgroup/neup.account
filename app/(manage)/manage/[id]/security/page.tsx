@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
-import { KeyRound, MonitorSmartphone, ShieldCheck } from 'lucide-react';
-import { BackButton } from '@neup/components/elements/backButton';
+import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
 import { TitleSet } from '@neup/components/elements/titleset';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@neup/components/ui/card';
 import { Skeleton } from '@neup/components/ui/skeleton';
@@ -9,16 +9,17 @@ import { getUserDetails } from '@/services/manage/users';
 import { getManagedAccountAccessMembers } from '@/services/manage/users';
 import { checkPermissions } from '@/services/user';
 import prisma from '@neup/core/database/prisma';
+import { ResetLinkManager } from './reset-link-manager';
+import { SessionExpirationManager } from './session-expiration-manager';
+import { ForcedPasswordChangeManager } from './forced-password-change-manager';
+import { AuthenticatorManager } from './authenticator-manager';
 
 // Load a managed account's security overview without returning credential values.
 async function getManagedAccountSecurity(accountId: string) {
-  const [authMethods, activeSessions, latestActivity] = await Promise.all([
+  const [authMethods, latestActivity] = await Promise.all([
     prisma.authnMethod.findMany({
       where: { accountId, status: 'active' },
       select: { type: true },
-    }),
-    prisma.authnSession.count({
-      where: { accountId, validTill: { gt: new Date() } },
     }),
     prisma.activity.findMany({
       where: { memberId: accountId },
@@ -29,10 +30,7 @@ async function getManagedAccountSecurity(accountId: string) {
   ]);
 
   return {
-    hasPassword: authMethods.some((method) => method.type === 'password'),
     hasAuthenticator: authMethods.some((method) => method.type === 'totpToken'),
-    hasBackupCodes: authMethods.some((method) => method.type === 'backupCodes'),
-    activeSessions,
     latestActivity,
   };
 }
@@ -57,7 +55,13 @@ export default async function ManagedAccountSecurityPage({
   return (
     <div className="grid gap-8">
       <div className="space-y-4">
-        <BackButton backsTo={`/manage/${id}`} />
+        <Link
+          href={`/manage/${id}`}
+          className="inline-flex items-center gap-2 pl-0 text-sm text-muted-foreground hover:text-foreground hover:underline"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Go back
+        </Link>
         <TitleSet
           level={1}
           title="Account Security"
@@ -67,89 +71,60 @@ export default async function ManagedAccountSecurityPage({
         />
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0">
-            <div className="space-y-1"><CardTitle className="text-base">Password</CardTitle><CardDescription>Primary sign-in method</CardDescription></div>
-            <KeyRound className="h-5 w-5 text-muted-foreground" />
-          </CardHeader>
-          <CardContent><p className="text-sm font-medium">{security.hasPassword ? 'Configured' : 'Not configured'}</p></CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0">
-            <div className="space-y-1"><CardTitle className="text-base">Authenticator</CardTitle><CardDescription>Two-factor sign-in</CardDescription></div>
-            <ShieldCheck className="h-5 w-5 text-muted-foreground" />
-          </CardHeader>
-          <CardContent><p className="text-sm font-medium">{security.hasAuthenticator ? 'Enabled' : 'Not enabled'}</p></CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0">
-            <div className="space-y-1"><CardTitle className="text-base">Active sessions</CardTitle><CardDescription>Sessions not yet expired</CardDescription></div>
-            <MonitorSmartphone className="h-5 w-5 text-muted-foreground" />
-          </CardHeader>
-          <CardContent><p className="text-sm font-medium">{security.activeSessions}</p></CardContent>
-        </Card>
-      </div>
+      <CardGroup>
+        <ResetLinkManager accountId={userDetails.accountId} groupPosition="first" />
+        <SessionExpirationManager accountId={userDetails.accountId} groupPosition="middle" />
+        <AuthenticatorManager accountId={userDetails.accountId} enabled={security.hasAuthenticator} groupPosition="middle" />
+        <ForcedPasswordChangeManager accountId={userDetails.accountId} groupPosition="last" />
+      </CardGroup>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Recovery and sign-in safeguards</CardTitle>
-          <CardDescription>Configured security methods for this account.</CardDescription>
-        </CardHeader>
-        <CardContent className="grid gap-3 text-sm sm:grid-cols-2">
-          <p className="flex items-center justify-between rounded-md border p-3"><span>Backup codes</span><span className="text-muted-foreground">{security.hasBackupCodes ? 'Available' : 'Not configured'}</span></p>
-          <p className="flex items-center justify-between rounded-md border p-3"><span>Authenticator app</span><span className="text-muted-foreground">{security.hasAuthenticator ? 'Enabled' : 'Not enabled'}</span></p>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Access and control</CardTitle>
-          <CardDescription>Direct grants to this account.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          {directGrants.length ? (
-            <CardGroup>
-              {directGrants.map((grant) => (
-                <CardGroupItem
-                  key={grant.accountId}
-                  iconKey="access"
-                  title={grant.displayName}
-                  description={`@${grant.neupId} · ${grant.roles.map((role) => role.name).join(', ')}`}
-                  trailing={<span className="shrink-0 text-xs text-muted-foreground">{grant.grantCount} {grant.grantCount === 1 ? 'grant' : 'grants'}</span>}
-                />
-              ))}
-            </CardGroup>
-          ) : (
-            <CardGroup>
+      <section className="grid gap-4">
+        <div className="space-y-1">
+          <h2 className="text-lg font-semibold">Access and control</h2>
+          <p className="text-sm text-muted-foreground">Direct grants to this account.</p>
+        </div>
+        {directGrants.length ? (
+          <CardGroup>
+            {directGrants.map((grant) => (
               <CardGroupItem
+                key={grant.accountId}
                 iconKey="access"
-                title="No one has direct access"
-                description="There are no direct grants to this account."
+                title={grant.displayName}
+                description={`@${grant.neupId} · ${grant.roles.map((role) => role.name).join(', ')}`}
+                trailing={<span className="shrink-0 text-xs text-muted-foreground">{grant.grantCount} {grant.grantCount === 1 ? 'grant' : 'grants'}</span>}
               />
-            </CardGroup>
-          )}
-        </CardContent>
-      </Card>
+            ))}
+          </CardGroup>
+        ) : (
+          <CardGroup>
+            <CardGroupItem
+              iconKey="access"
+              title="No one has direct access"
+              description="There are no direct grants to this account."
+            />
+          </CardGroup>
+        )}
+      </section>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Recent account activity</CardTitle>
-          <CardDescription>Latest recorded account events.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          {security.latestActivity.length ? (
-            <ul className="divide-y">
-              {security.latestActivity.map((activity) => (
-                <li key={activity.id} className="grid gap-1 py-3 text-sm sm:grid-cols-[1fr_auto]">
-                  <div><p className="font-medium">{activity.action}</p><p className="text-muted-foreground">{activity.status} · {activity.ip || 'Unknown IP'}{activity.geolocation ? ` · ${activity.geolocation}` : ''}</p></div>
-                  <time className="text-muted-foreground">{new Date(activity.timestamp).toLocaleString()}</time>
-                </li>
-              ))}
-            </ul>
-          ) : <p className="text-sm text-muted-foreground">No account activity has been recorded.</p>}
-        </CardContent>
-      </Card>
+      <section className="grid gap-4">
+        <div className="space-y-1">
+          <h2 className="text-lg font-semibold">Recent account activity</h2>
+          <p className="text-sm text-muted-foreground">Latest recorded account events.</p>
+        </div>
+        {security.latestActivity.length ? (
+          <CardGroup>
+            {security.latestActivity.map((activity) => (
+              <CardGroupItem
+                key={activity.id}
+                iconKey="activity"
+                title={activity.action}
+                description={`${activity.status} · ${activity.ip || 'Unknown IP'}${activity.geolocation ? ` · ${activity.geolocation}` : ''}`}
+                trailing={<time className="shrink-0 text-xs text-muted-foreground">{new Date(activity.timestamp).toLocaleString()}</time>}
+              />
+            ))}
+          </CardGroup>
+        ) : <p className="text-sm text-muted-foreground">No account activity has been recorded.</p>}
+      </section>
     </div>
   );
 }

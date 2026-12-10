@@ -6,7 +6,7 @@ import React, { useState, useEffect, useTransition, Suspense } from 'react';
 import NProgress from 'nprogress';
 
 import { useToast } from '@neup/core/hooks/useToast';
-import { submitNeupId, submitPassword, submitPasswordWithNeupId } from '@/services/auth/signin';
+import { completeRequiredPasswordChange, submitNeupId, submitPassword, submitPasswordWithNeupId } from '@/services/auth/signin';
 import { getSignupStepData } from '@/services/auth/signup';
 import { cancelAccountDeletion } from '@/services/data/delete';
 import { handleAuthRequest } from '@/app/auth/handleAuthRequest';
@@ -197,6 +197,9 @@ function PasswordStep() {
 
   const [neupId, setNeupId] = useState('');
   const [password, setPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmNewPassword, setConfirmNewPassword] = useState('');
+  const [mustChangePassword, setMustChangePassword] = useState(false);
   const [isSubmitting, startPasswordSubmit] = useTransition();
   const [authRequestId, setAuthRequestId] = useState<string | null>(null);
   const neupIdFromUrl = (searchParams.get('neupId') || '').trim().toLowerCase();
@@ -205,6 +208,32 @@ function PasswordStep() {
 
   const redirects = searchParams.get('redirects');
   const forgetUrl = appendRedirect(appendAuthCallbackContext('/auth/forget', searchParams), redirects);
+
+  const finishSignin = () => {
+    sessionStorage.clear();
+    const flowParams = getFlowParams(searchParams);
+    if (flowParams.backsTo) {
+      redirectInApp(flowParams.backsTo, null, { hard: true });
+      return;
+    }
+    if (shouldReturnToAuthStartForExternalAuthentication(searchParams)) {
+      redirectInApp(appendAuthCallbackContext('/auth/start', searchParams), null, { hard: true });
+      return;
+    }
+    if (redirects) {
+      redirectInApp(redirects, null, { hard: true });
+      return;
+    }
+    if (hasAuthCallbackContext(searchParams)) {
+      const params = new URLSearchParams(searchParams.toString());
+      params.delete('step');
+      params.delete('neupId');
+      params.set('step', 'access');
+      redirectInApp(`/auth/sign?${params.toString()}`, null, { hard: true });
+      return;
+    }
+    redirectInApp('/', null, { hard: true });
+  };
 
   useEffect(() => {
     let isMounted = true;
@@ -287,6 +316,36 @@ function PasswordStep() {
       toast({ variant: 'destructive', title: 'Error', description: 'Session not found. Please try again.' });
       return;
     }
+
+    if (mustChangePassword) {
+      if (newPassword !== confirmNewPassword) {
+        toast({ variant: 'destructive', title: 'Passwords do not match', description: 'Enter the same new password in both fields.' });
+        return;
+      }
+      NProgress.start();
+      startPasswordSubmit(async () => {
+        const changeResult = await completeRequiredPasswordChange({ authRequestId, currentPassword: password, newPassword });
+        if (!changeResult.success) {
+          toast({ variant: 'destructive', title: 'Password change failed', description: changeResult.error });
+          NProgress.done();
+          return;
+        }
+
+        setPassword(newPassword);
+        setMustChangePassword(false);
+        const signinResult = neupIdFromUrl
+          ? await submitPasswordWithNeupId({ neupId: neupIdFromUrl, password: newPassword, authRequestId })
+          : await submitPassword({ password: newPassword, authRequestId });
+        if (signinResult.success && !signinResult.mustChangePassword && !signinResult.isPendingDeletion && !signinResult.mfaRequired) {
+          finishSignin();
+        } else {
+          toast({ variant: 'destructive', title: 'Sign in failed', description: signinResult.error || 'Your password was changed. Please sign in again.' });
+          NProgress.done();
+        }
+      });
+      return;
+    }
+
     NProgress.start();
     startPasswordSubmit(async () => {
       let result = neupIdFromUrl
@@ -327,40 +386,15 @@ function PasswordStep() {
         if (result.isPendingDeletion) {
           setShowDeletionDialog(true);
           NProgress.done();
+        } else if (result.mustChangePassword) {
+          setMustChangePassword(true);
+          NProgress.done();
         } else if (result.mfaRequired) {
           const params = new URLSearchParams(searchParams.toString());
           params.set('step', 'mfa');
           redirectInApp(`/auth/signin?${params.toString()}`, router);
         } else {
-          sessionStorage.clear();
-
-          // Check if backsTo exists - if so, use that as the redirect
-          const flowParams = getFlowParams(searchParams);
-          if (flowParams.backsTo) {
-            redirectInApp(flowParams.backsTo, null, { hard: true });
-            return;
-          }
-
-          if (shouldReturnToAuthStartForExternalAuthentication(searchParams)) {
-            redirectInApp(appendAuthCallbackContext('/auth/start', searchParams), null, { hard: true });
-            return;
-          }
-
-          if (redirects) {
-            redirectInApp(redirects, null, { hard: true });
-            return;
-          }
-
-          if (hasAuthCallbackContext(searchParams)) {
-            const params = new URLSearchParams(searchParams.toString());
-            params.delete('step');
-            params.delete('neupId');
-            params.set('step', 'access');
-            redirectInApp(`/auth/sign?${params.toString()}`, null, { hard: true });
-            return;
-          }
-
-          redirectInApp('/', null, { hard: true });
+          finishSignin();
         }
       } else {
         toast({
@@ -426,28 +460,31 @@ function PasswordStep() {
       <Card className="mx-auto max-w-lg w-full border-0 shadow-none md:border md:shadow-sm">
         <CardHeader>
           <CardTitle className="font-headline text-2xl leading-8">Welcome back,</CardTitle>
-          <CardDescription className="text-sm leading-6">
-            @{neupId}, enter your password and you're a step closer to getting into your NeupID.
+            <CardDescription className="text-sm leading-6">
+            {mustChangePassword
+              ? 'Your administrator requires you to change your password before signing in.'
+              : `@${neupId}, enter your password and you're a step closer to getting into your NeupID.`}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form id="password-form" onSubmit={handlePasswordSubmit} className="grid gap-4">
             <div className="grid gap-2">
-              <Label htmlFor="password">Password</Label>
-              <Input
-                id="password"
-                name="password"
-                type="password"
-                required
-                autoFocus
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                disabled={isSubmitting}
-                autoComplete="current-password"
-              />
+              {mustChangePassword ? (
+                <>
+                  <Label htmlFor="new-password">New password</Label>
+                  <Input id="new-password" name="newPassword" type="password" required minLength={8} autoFocus value={newPassword} onChange={(e) => setNewPassword(e.target.value)} disabled={isSubmitting} autoComplete="new-password" />
+                  <Label htmlFor="confirm-new-password">Confirm new password</Label>
+                  <Input id="confirm-new-password" name="confirmNewPassword" type="password" required minLength={8} value={confirmNewPassword} onChange={(e) => setConfirmNewPassword(e.target.value)} disabled={isSubmitting} autoComplete="new-password" />
+                </>
+              ) : (
+                <>
+                  <Label htmlFor="password">Password</Label>
+                  <Input id="password" name="password" type="password" required autoFocus value={password} onChange={(e) => setPassword(e.target.value)} disabled={isSubmitting} autoComplete="current-password" />
+                </>
+              )}
             </div>
             <Button variant="primary" type="solid" htmlType="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" disabled={isSubmitting} preIcon={isSubmitting ? (<Loader2 className="animate-spin" />) : (null)}>
-              {isSubmitting ? (null) : ('Sign In')}
+              {isSubmitting ? (null) : (mustChangePassword ? 'Change Password & Sign In' : 'Sign In')}
             </Button>
             <div className="flex justify-between items-center text-sm">
               <FlowLink href={forgetUrl} className="underline text-primary">

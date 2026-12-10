@@ -71,6 +71,9 @@ export async function resolveBridgeSignin(neupIdInput: string, token: string, pa
     if (!neupId) return { status: 400, body: { success: false, error: 'auth.signin.neupid.missing' } };
     if (!password.trim()) return { status: 400, body: { success: false, error: 'auth.signin.password.empty' } };
     const result = await submitPasswordWithNeupId({ neupId, password, authRequestId: payload.id, deferCompletion: true });
+    if (result.mustChangePassword) {
+      return { status: 403, body: { success: false, error: 'auth.signin.password.change_required' } };
+    }
     return { status: result.success ? 200 : 401, body: result.success ? { success: true, continue: 'termsApproval' } : { success: false, error: 'auth.signin.password.invalid' } };
   }
 

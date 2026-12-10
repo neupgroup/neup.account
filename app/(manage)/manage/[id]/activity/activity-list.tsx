@@ -78,7 +78,9 @@ function ActivityRow({
         ? account.displayName.charAt(0).toUpperCase()
         : '?';
 
-    const displayName = account?.displayName ?? 'Unknown';
+    const displayName = log.actorAccountId === account?.id
+        ? account.displayName ?? 'Unknown'
+        : log.actorDisplayName;
 
     const roundingClass =
         isFirst && isLast ? 'rounded-lg'

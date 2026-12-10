@@ -122,6 +122,7 @@ type CardGroupItemProps = {
   titleClassName?: string;
   descriptionClassName?: string;
   className?: string;
+  groupPosition?: CardGroupStyle['position'];
 };
 
 // Render one linked card using the group's surface, padding, and position-aware corners.
@@ -138,12 +139,13 @@ export function CardGroupItem({
   titleClassName,
   descriptionClassName,
   className,
+  groupPosition,
   children,
 }: CardGroupItemProps) {
   const groupStyle = useContext(CardGroupItemStyleContext);
   const outerRadius = groupStyle?.outerRadius ?? 24;
   const innerRadius = groupStyle?.innerRadius ?? 6;
-  const position = groupStyle?.position ?? 'standalone';
+  const position = groupPosition ?? groupStyle?.position ?? 'standalone';
   const ItemIcon = Icon ?? (iconKey ? CARD_GROUP_ICONS[iconKey] : undefined);
   const radius = getCardGroupItemRadius(position, outerRadius, innerRadius);
   const style: CSSProperties = {

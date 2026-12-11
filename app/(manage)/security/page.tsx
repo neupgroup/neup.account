@@ -23,7 +23,6 @@ const pagePermissions = [
     permission('neup_account.security.recovery_email.view', 'for_individual', 'page'),
     permission('neup_account.security.recovery_email.add', 'for_individual', 'page'),
     permission('neup_account.security.recovery_email.remove', 'for_individual', 'page'),
-    permission('neup_account.security.login_devices.view', 'for_individual', 'page'),
     permission('neup_account.security.recent_activities.view', 'for_individual', 'page'),
     permission('access.connection.view.self', 'for_individual', 'page'),
     permission('access.connection.add.self', 'for_individual', 'page'),

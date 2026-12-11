@@ -1,15 +1,21 @@
 'use server';
 
-import { permission } from '@neup/logica/permission';
 import prisma from '@neup/core/database/prisma';
-import { getActiveAccountId, getActiveSession } from '@/services/account/verify';
+import { getActiveSession } from '@/services/account/verify';
+import { getAccountSelectorContext } from '@/services/account/accountSelector';
 import { logActivity } from '@/services/log-actions';
 import { logError } from '@neup/logica/logger/files';
-import { requireAnyPermission404 } from '@/services/account/permission-guards';
 
-const servicePermissions = [
-    permission('neup_account.security.login_devices.view', 'for_individual', 'service'),
-];
+async function resolveAuthorizedSessionAccountId(targetAccountId?: string): Promise<string | null> {
+    const { personalAccountId, activeAccountId } = await getAccountSelectorContext();
+    if (!personalAccountId || !activeAccountId) return null;
+    if (targetAccountId && targetAccountId !== activeAccountId) return null;
+    if (activeAccountId !== personalAccountId) {
+        const target = await prisma.account.findUnique({ where: { id: activeAccountId }, select: { accountType: true } });
+        if (target?.accountType !== 'dependent') return null;
+    }
+    return activeAccountId;
+}
 
 export type ManagedSession = {
     id: string;
@@ -23,10 +29,9 @@ export type ManagedSession = {
 /**
  * Function getUserSessions.
  */
-export async function getUserSessions(): Promise<ManagedSession[]> {
-    await requireAnyPermission404(['neup_account.security.login_devices.view']);
+export async function getUserSessions(targetAccountId?: string): Promise<ManagedSession[]> {
     try {
-        const accountId = await getActiveAccountId();
+        const accountId = await resolveAuthorizedSessionAccountId(targetAccountId);
         if (!accountId) {
             return [];
         }
@@ -64,12 +69,11 @@ export async function getUserSessions(): Promise<ManagedSession[]> {
 /**
  * Function logoutSessionById.
  */
-export async function logoutSessionById(sessionId: string): Promise<{ success: boolean, error?: string }> {
-    await requireAnyPermission404(['neup_account.security.login_devices.view']);
+export async function logoutSessionById(sessionId: string, targetAccountId?: string): Promise<{ success: boolean, error?: string }> {
     if (!sessionId) {
         return { success: false, error: "Session ID is required." };
     }
-    const accountId = await getActiveAccountId();
+    const accountId = await resolveAuthorizedSessionAccountId(targetAccountId);
     if (!accountId) return { success: false, error: "User not authenticated." };
     try {
         const updated = await prisma.authnSession.updateMany({
@@ -91,14 +95,15 @@ export async function logoutSessionById(sessionId: string): Promise<{ success: b
 /**
  * Function logoutAllOtherSessions.
  */
-export async function logoutAllOtherSessions(): Promise<{ success: boolean, error?: string }> {
-    await requireAnyPermission404(['neup_account.security.login_devices.view']);
+export async function logoutAllOtherSessions(targetAccountId?: string): Promise<{ success: boolean, error?: string }> {
     try {
         const currentSession = await getActiveSession();
-        if (!currentSession) {
+        const accountId = await resolveAuthorizedSessionAccountId(targetAccountId);
+        if (!accountId) return { success: false, error: "Account not accessible." };
+        if (!currentSession && !targetAccountId) {
             return { success: false, error: "No active session found." };
         }
-        const { accountId, sessionId: currentSessionId } = currentSession;
+        const currentSessionId = currentSession?.accountId === accountId ? currentSession.sessionId : null;
 
         const result = await prisma.$transaction(async (tx) => {
             // 1. Get all other session IDs
@@ -106,7 +111,7 @@ export async function logoutAllOtherSessions(): Promise<{ success: boolean, erro
                 where: {
                     accountId: accountId,
                     validTill: { gt: new Date() },
-                    id: { not: currentSessionId }
+                    ...(currentSessionId ? { id: { not: currentSessionId } } : {})
                 },
                 select: { id: true }
             });

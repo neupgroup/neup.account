@@ -1,4 +1,3 @@
-import { permission } from '@neup/logica/permission';
 import {
     Card,
 } from "@neup/components/ui/card";
@@ -7,23 +6,21 @@ import { SessionManager } from "@/app/(manage)/security/session-manager";
 import { getActiveSession } from '@/services/account/verify';
 import { BackButton } from "@neup/components/elements/backButton";
 import { TitleSet } from '@neup/components/elements/titleset';
-import { requireAnyPermission404 } from '@/services/account/permission-guards';
-import { SECURITY_PERMISSION_GROUPS } from '@/inapp/permissions/security-permissions';
+import { getAccountSelectorContext } from '@/services/account/accountSelector';
 
 export const dynamic = 'force-dynamic';
 
-const pagePermissions = [
-    permission('neup_account.security.login_devices.view', 'for_individual', 'page'),
-];
-
 export default async function DevicesPage() {
-    await requireAnyPermission404(SECURITY_PERMISSION_GROUPS.devices);
-
+    const { personalAccountId, activeAccountId, isManagingOtherAccount } = await getAccountSelectorContext();
+    if (!personalAccountId || !activeAccountId || !isManagingOtherAccount) {
+        // The page is available for the signed-in account as well as managed accounts.
+        if (!personalAccountId || !activeAccountId) return null;
+    }
     const [sessions, activeSession] = await Promise.all([
-        getUserSessions(),
+        getUserSessions(activeAccountId),
         getActiveSession()
     ]);
-    const currentSessionId = activeSession?.sessionId || null;
+    const currentSessionId = activeSession?.accountId === activeAccountId ? activeSession.sessionId : null;
 
 
     return (
@@ -46,6 +43,7 @@ export default async function DevicesPage() {
                     <SessionManager
                         initialSessions={sessions}
                         currentSessionId={currentSessionId}
+                        accountId={activeAccountId}
                     />
                 </Card>
             </div>

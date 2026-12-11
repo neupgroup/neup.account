@@ -243,7 +243,7 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
   const canBlockUsers = hasAnyPermission(permissions, ACCESS_BLOCK_VIEW_PERMISSIONS);
   const canSwitchAccounts = hasAnyPermission(permissions, ACCESS_ACCOUNTS_SWITCH_PERMISSIONS);
   const accountsToShow =
-    showLinkedAccounts && canSwitchAccounts && accessContext.isSelf && accessContext.isWorkingAsSignedIn
+    showLinkedAccounts && accessContext.isSelf && accessContext.isWorkingAsSignedIn
       ? await getAccessibleAccounts()
       : [];
   const previewAccounts = accountsToShow.slice(0, 3);
@@ -289,11 +289,11 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
         </div>
       )}
 
-      {showLinkedAccounts && canSwitchAccounts && accessContext.isSelf && accessContext.isWorkingAsSignedIn && (
+      {showLinkedAccounts && accessContext.isSelf && accessContext.isWorkingAsSignedIn && (
         <div className="space-y-2">
           <TitleSet level={2}
             title="Manage Accounts"
-            subtitle="Switch to another account you have access to."
+            subtitle={canSwitchAccounts ? "Switch to another account you have access to." : "View accounts your profile can access."}
             titleClassName="text-lg leading-7"
             subtitleClassName="text-sm leading-6"
           />
@@ -302,7 +302,9 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
               {accountsToShow.length > 0 ? (
                 <>
                 {previewAccounts.map((account) => (
-                  <AccountListItem key={account.aid} account={account} />
+                  canSwitchAccounts
+                    ? <AccountListItem key={account.aid} account={account} />
+                    : <div key={account.aid} className="px-4 py-4"><span className="font-medium">{account.displayName}</span></div>
                 ))}
                 <FlowLink
                   href="/access/accounts"

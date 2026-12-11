@@ -9,8 +9,8 @@ export default async function SecurityLayout({
   children: React.ReactNode;
 }) {
   const { personalAccountId, activeAccountId } = await getAccountSelectorContext();
-  if (!personalAccountId || activeAccountId !== personalAccountId) notFound();
-  await requireIndividualAccount404();
+  if (!personalAccountId || !activeAccountId) notFound();
+  if (activeAccountId === personalAccountId) await requireIndividualAccount404(personalAccountId);
   return children;
 }
 

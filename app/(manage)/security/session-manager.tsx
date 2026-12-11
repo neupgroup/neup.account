@@ -10,7 +10,7 @@ import type { ManagedSession } from '@/services/security/sessions';
 import { useToast } from '@neup/core/hooks/useToast';
 import { CardFooter } from '@neup/components/ui/card';
 
-export function SessionManager({ initialSessions, currentSessionId }: { initialSessions: ManagedSession[], currentSessionId: string | null }) {
+export function SessionManager({ initialSessions, currentSessionId, accountId }: { initialSessions: ManagedSession[], currentSessionId: string | null, accountId: string }) {
     const [sessions, setSessions] = useState(initialSessions);
     const [isPending, startTransition] = useTransition();
     const router = useRouter();
@@ -27,7 +27,7 @@ export function SessionManager({ initialSessions, currentSessionId }: { initialS
 
     const handleSignOut = async (sessionId: string) => {
         startTransition(async () => {
-            const result = await logoutSessionById(sessionId);
+            const result = await logoutSessionById(sessionId, accountId);
             if (result.success) {
                 toast({ title: "Success", description: "Session signed out successfully." });
                 setSessions(prev => prev.filter(s => s.id !== sessionId));
@@ -39,7 +39,7 @@ export function SessionManager({ initialSessions, currentSessionId }: { initialS
     
     const handleSignOutAllOthers = async () => {
         startTransition(async () => {
-            const result = await logoutAllOtherSessions();
+            const result = await logoutAllOtherSessions(accountId);
             if (result.success) {
                 toast({ title: "Success", description: "All other sessions have been signed out.", className: "bg-accent text-accent-foreground" });
                 setSessions(prev => prev.filter(s => s.id === currentSessionId));
@@ -85,7 +85,7 @@ export function SessionManager({ initialSessions, currentSessionId }: { initialS
                 {sessions.length === 0 && <p className="text-sm text-muted-foreground text-center py-4">No active sessions found.</p>}
             </div>
              <CardFooter className="flex justify-end pt-4">
-                <Button type="outlined" variant="primary" onClick={handleSignOutAllOthers} disabled={isPending || sessions.length <= 1} htmlType="button">
+                <Button type="outlined" variant="primary" onClick={handleSignOutAllOthers} disabled={isPending || sessions.filter((session) => session.id !== currentSessionId).length === 0} htmlType="button">
                      {isPending ? 'Signing out...' : 'Sign out all other devices'}
                 </Button>
             </CardFooter>

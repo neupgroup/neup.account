@@ -26,7 +26,7 @@ export const SECURITY_PERMISSION_GROUPS = {
     'neup_account.security.recovery_email.add',
     'neup_account.security.recovery_email.remove',
   ],
-  devices: ['neup_account.security.login_devices.view'],
+  devices: [],
   recentActivities: ['neup_account.security.recent_activities.view'],
   thirdParty: [
     ...ACCESS_CONNECTION_VIEW_PERMISSIONS,
@@ -57,7 +57,6 @@ export const SECURITY_ACTION_PERMISSIONS = {
   recoveryEmailView: 'neup_account.security.recovery_email.view',
   recoveryEmailAdd: 'neup_account.security.recovery_email.add',
   recoveryEmailRemove: 'neup_account.security.recovery_email.remove',
-  devicesView: 'neup_account.security.login_devices.view',
   recentActivitiesView: 'neup_account.security.recent_activities.view',
 } as const;
 

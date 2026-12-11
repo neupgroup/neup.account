@@ -1,6 +1,6 @@
 {
   "applicationId": "neup.account",
-  "permissionCount": 161,
+  "permissionCount": 159,
   "permissions": [
     {
       "legacyNames": [
@@ -2355,25 +2355,6 @@
     },
     {
       "legacyNames": [
-        "security.login_devices.view"
-      ],
-      "name": "security.login_devices.view",
-      "supportedAudiences": [
-        "self"
-      ],
-      "description": "Allows authorized accounts to view security login devices when their access scope permits it.",
-      "assignable": false,
-      "publiclyEnrollable": false,
-      "selfAssigned": true,
-      "rootManaged": false,
-      "publiclyRequestable": false,
-      "requestableToOwner": false,
-      "acquisitionType": "system_generated",
-      "approvalPolicy": "none",
-      "catalog": "account"
-    },
-    {
-      "legacyNames": [
         "security.pass.modify"
       ],
       "name": "security.pass.modify",
@@ -2909,25 +2890,6 @@
         "neup_account.security.recovery_email.remove"
       ],
       "name": "neup_account.security.recovery_email.remove",
-      "supportedAudiences": [
-        "self"
-      ],
-      "description": "Allows the account holder to manage this security feature for their own account.",
-      "assignable": false,
-      "publiclyEnrollable": false,
-      "selfAssigned": true,
-      "rootManaged": false,
-      "publiclyRequestable": false,
-      "requestableToOwner": false,
-      "acquisitionType": "system_generated",
-      "approvalPolicy": "none",
-      "catalog": "account"
-    },
-    {
-      "legacyNames": [
-        "neup_account.security.login_devices.view"
-      ],
-      "name": "neup_account.security.login_devices.view",
       "supportedAudiences": [
         "self"
       ],

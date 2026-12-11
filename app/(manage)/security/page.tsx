@@ -27,7 +27,6 @@ const pagePermissions = [
     permission('access.connection.view.self', 'for_individual', 'page'),
     permission('access.connection.add.self', 'for_individual', 'page'),
     permission('access.connection.remove.self', 'for_individual', 'page'),
-    permission('access.application.view.self', 'for_individual', 'page'),
     permission('access.application.add', 'for_individual', 'managable'),
     permission('access.application.remove.self', 'for_individual', 'page'),
 ];

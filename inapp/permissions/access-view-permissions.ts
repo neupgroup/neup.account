@@ -13,8 +13,8 @@ export const ACCESS_CONNECTION_CREATE_BRAND_PERMISSIONS = ['access.connection.cr
 export const ACCESS_CONNECTION_CREATE_DEPENDENT_PERMISSIONS = ['access.connection.create.dependent'] as const;
 export const ACCESS_CONNECTION_REMOVE_PERMISSIONS = ['access.connection.remove.self'] as const;
 
-export const ACCESS_APPLICATION_VIEW_PERMISSIONS = ['access.application.view.self'] as const;
 export const ACCESS_APPLICATION_ADD_PERMISSIONS = ['access.application.add'] as const;
+export const ACCESS_APPLICATION_VIEW_PERMISSIONS = ['access.application.view.self'] as const;
 export const ACCESS_APPLICATION_REMOVE_PERMISSIONS = ['access.application.remove.self'] as const;
 
 export const ACCESS_LINKED_ACCOUNT_VIEW_PERMISSIONS = ['access.linked_account.view.self'] as const;

@@ -174,11 +174,6 @@ async function getDirectTeamMembershipStatus(
 export async function getApplicationAccessPageData(
   options?: ApplicationAccessPageOptions,
 ): Promise<AppWithAccess[]> {
-  if (!options?.skipPermissionCheck) {
-    const canView = await checkPermissions([...ACCESS_APPLICATION_VIEW_PERMISSIONS]);
-    if (!canView) return [];
-  }
-
   const personalAccountId = options?.accountId ?? await getPersonalAccountId();
   if (!personalAccountId) return [];
 

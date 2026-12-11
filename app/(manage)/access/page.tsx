@@ -16,7 +16,6 @@ import { hasAnyPermission } from '@/inapp/permissions/profile-permissions';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
 import {
   ACCESS_ACCOUNTS_SWITCH_PERMISSIONS,
-  ACCESS_APPLICATION_VIEW_PERMISSIONS,
   ACCESS_BLOCK_VIEW_PERMISSIONS,
   ACCESS_CONNECTION_VIEW_PERMISSIONS,
   ACCESS_FAMILY_MEMBER_UPDATE_PERMISSIONS,
@@ -32,7 +31,6 @@ const pagePermissions = [
   permission('access.view.self', 'for_individual', 'page'),
   permission('access.team.view.self', 'for_individual', 'page'),
   permission('access.connection.view.self', 'for_individual', 'page'),
-  permission('access.application.view.self', 'for_individual', 'page'),
   permission('access.linked_account.view.self', 'for_individual', 'page'),
   permission('access.family.member.update.self', 'for_individual', 'page'),
   permission('access.family.partner.update.self', 'for_individual', 'page'),
@@ -232,7 +230,7 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
     activeProfile?.accountType === 'individual' || activeProfile?.accountType === 'dependent';
   const canViewTeam = hasAnyPermission(permissions, ACCESS_TEAM_VIEW_PERMISSIONS);
   const canViewConnections = hasAnyPermission(permissions, ACCESS_CONNECTION_VIEW_PERMISSIONS);
-  const canViewApplications = hasAnyPermission(permissions, ACCESS_APPLICATION_VIEW_PERMISSIONS);
+  const canViewApplications = true;
   const showLinkedAccounts = hasAnyPermission(permissions, LINKED_ACCOUNT_NAV_PERMISSIONS);
   const canCreateBrand = accessContext.isSelf && activeProfile?.accountType === 'individual';
   const canCreateDependent = canCreateBrand;

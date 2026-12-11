@@ -15,14 +15,12 @@ import { getApplicationAccessPageData } from '../connection/actions';
 import { AssignAppAccessForm } from '../connection/assign-app-access-form';
 import { RevokeAppAccessButton } from '../connection/revoke-app-access-form';
 import { formMetadata } from '@neup/core/metadata';
-import { ACCESS_APPLICATION_VIEW_PERMISSIONS } from '@/inapp/permissions/access-view-permissions';
 import { permission } from '@neup/logica/permission';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
 
 export const metadata: Metadata = formMetadata({ title: 'Application Management' });
 
 const pagePermissions = [
-  permission('access.application.view.self', 'for_individual', 'page'),
 ];
 
 type PageProps = {
@@ -340,7 +338,7 @@ export default async function ApplicationAccessPage({ searchParams }: PageProps)
   const accessContext = await resolveAccessProfileContext({
     selectedProfile,
     workingProfile,
-    requiredPermissions: ACCESS_APPLICATION_VIEW_PERMISSIONS,
+    requiredPermissions: [],
   });
 
   if (!accessContext) notFound();

@@ -2,8 +2,6 @@ import { permission } from "@neup/logica/permission";
 import { getConnectedApplications } from "@/services/applications/connected";
 import { CardGroup, CardGroupItem } from "@/components/ui/card-group";
 import { TitleSet } from '@neup/components/elements/titleset';
-import { checkPermissions } from "@/services/user";
-import { DATA_PRIVACY_PERMISSION_GROUPS } from "@/inapp/permissions/data-permissions";
 
 const pagePermissions = [
     permission("neup_account.data.delete_account.start", "for_individual", "page"),
@@ -11,7 +9,6 @@ const pagePermissions = [
     permission("neup_account.data.materialization.view", "for_individual", "page"),
     permission("neup_account.data.materialization.modify", "for_individual", "page"),
     permission("access.connection.view.self", "for_individual", "page"),
-    permission("access.application.view.self", "for_individual", "page"),
     permission("neup_account.security.recent_activities.view", "for_individual", "page"),
 ];
 
@@ -36,7 +33,7 @@ const pagePermissions = [
  * ::end
  */
 export default async function DataAndPrivacyPage() {
-    const canViewAppConnections = await checkPermissions(DATA_PRIVACY_PERMISSION_GROUPS.appConnections);
+    const canViewAppConnections = true;
 
     const { firstParty, thirdParty } = canViewAppConnections ? await getConnectedApplications() : { firstParty: [], thirdParty: [] };
 

@@ -9,7 +9,6 @@ const pagePermissions = [
   permission('neup_account.data.materialization.view', 'for_individual', 'page'),
   permission('neup_account.data.materialization.modify', 'for_individual', 'page'),
   permission('access.connection.view.self', 'for_individual', 'page'),
-  permission('access.application.view.self', 'for_individual', 'page'),
   permission('neup_account.security.recent_activities.view', 'for_individual', 'page'),
 ];
 

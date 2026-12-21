@@ -13,6 +13,7 @@ import {
     Terminal,
     Trash2,
     UserCircle,
+    Wallet,
 } from "@/components/icons";
 import { PROFILE_NAV_PERMISSIONS } from "@/inapp/permissions/profile-permissions";
 import { DATA_PRIVACY_NAV_PERMISSIONS } from "@/inapp/permissions/data-permissions";
@@ -105,6 +106,12 @@ export const navItems = {
             label: "Payment & Subscription", 
             description: "Manage billing and subscriptions.",
             icon: CreditCard,
+        },
+        {
+            href: "/vault",
+            label: "Vault",
+            description: "Open your account vault.",
+            icon: Wallet,
         },
     ],
     managementNav: [

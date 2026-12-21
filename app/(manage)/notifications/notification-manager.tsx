@@ -8,11 +8,10 @@ import { useToast } from '@neup/core/hooks/useToast';
 import { Button } from '@neup/components/ui/button';
 import { AlertTriangle, X, Bell, type LucideIcon, Handshake, UserPlus, MessageSquareWarning } from '@/components/icons';
 import type { AllNotifications, Notification } from '@/services/notifications';
-import { Card, CardContent } from '@neup/components/ui/card';
 import { markNotificationAsRead, deleteNotification } from '@/services/notifications';
 import { cn } from '@neup/core/utils';
 import { cva } from 'class-variance-authority';
-import { ListItem } from '@/components/ui/ListItem';
+import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 
 const warningVariants = cva(
   "relative w-full rounded-lg border p-4 [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4",
@@ -124,21 +123,18 @@ export function NotificationManager({ initialNotifications }: { initialNotificat
     }
 
     return (
-        <Card>
-            <CardContent className="divide-y p-0">
-                {allNotifications.map(notification => {
-                    const { iconName, message, href } = getNotificationDetails(notification);
-                    return (
-                        <ListItem
-                            key={notification.id}
-                            href={href}
-                            iconName={iconName}
-                            title={message}
-                            description={formatDate(notification.createdAt)}
-                        />
-                    )
-                })}
-            </CardContent>
-        </Card>
+        <CardGroup>
+            {allNotifications.map(notification => {
+                const { message, href } = getNotificationDetails(notification);
+                return (
+                    <CardGroupItem
+                        key={notification.id}
+                        href={href}
+                        title={message}
+                        description={formatDate(notification.createdAt)}
+                    />
+                );
+            })}
+        </CardGroup>
     );
 }

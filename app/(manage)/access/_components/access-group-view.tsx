@@ -1,8 +1,6 @@
-import { FlowLink } from '@/components/flow-link';
 import { BackButton } from '@neup/components/elements/backButton';
-import { Card, CardContent } from '@neup/components/ui/card';
+import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { TitleSet } from '@neup/components/elements/titleset';
-import { AppWindow, ChevronRight, Users } from '@/components/icons';
 
 export type AccessGroupMember = {
   id: string;
@@ -69,51 +67,32 @@ export function AccessGroupView({
           titleClassName="text-lg leading-7"
           subtitleClassName="text-sm leading-6"
         />
-        <Card>
-          <CardContent className="divide-y p-2">
-            {showMembers && (
-              <FlowLink
-                href={membersHref}
-                className="flex items-center gap-4 py-4 px-4 hover:bg-muted/50 transition-colors"
-              >
-                <Users className="h-5 w-5 text-muted-foreground flex-shrink-0" />
-                <div className="flex-grow min-w-0">
-                  <p className="font-medium text-foreground">Team</p>
-                  <p className="text-sm text-muted-foreground">See people who have access to this profile.</p>
-                </div>
-                <ChevronRight className="h-5 w-5 text-muted-foreground flex-shrink-0" />
-              </FlowLink>
-            )}
-
-            {showConnections && (
-              <FlowLink
-                href={connectionsHref}
-                className="flex items-center gap-4 py-4 px-4 hover:bg-muted/50 transition-colors"
-              >
-                <AppWindow className="h-5 w-5 text-muted-foreground flex-shrink-0" />
-                <div className="flex-grow min-w-0">
-                  <p className="font-medium text-foreground">Connections</p>
-                  <p className="text-sm text-muted-foreground">See all application this profile is connected to.</p>
-                </div>
-                <ChevronRight className="h-5 w-5 text-muted-foreground flex-shrink-0" />
-              </FlowLink>
-            )}
-
-            {showApplications && (
-              <FlowLink
-                href={applicationsHref}
-                className="flex items-center gap-4 py-4 px-4 hover:bg-muted/50 transition-colors"
-              >
-                <AppWindow className="h-5 w-5 text-muted-foreground flex-shrink-0" />
-                <div className="flex-grow min-w-0">
-                  <p className="font-medium text-foreground">Applications</p>
-                  <p className="text-sm text-muted-foreground">See all applications you have access to.</p>
-                </div>
-                <ChevronRight className="h-5 w-5 text-muted-foreground flex-shrink-0" />
-              </FlowLink>
-            )}
-          </CardContent>
-        </Card>
+        <CardGroup>
+          {showMembers && (
+            <CardGroupItem
+              href={membersHref}
+              iconKey="access"
+              title="Team"
+              description="See people who have access to this profile."
+            />
+          )}
+          {showConnections && (
+            <CardGroupItem
+              href={connectionsHref}
+              iconKey="appWindow"
+              title="Connections"
+              description="See all applications this profile is connected to."
+            />
+          )}
+          {showApplications && (
+            <CardGroupItem
+              href={applicationsHref}
+              iconKey="application"
+              title="Applications"
+              description="See all applications you have access to."
+            />
+          )}
+        </CardGroup>
       </div>
 
       {/* Section 2 — only on individual view (portfolios etc.) */}

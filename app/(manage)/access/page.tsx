@@ -1,12 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { FlowLink } from '@/components/flow-link';
-import { Card, CardContent } from '@neup/components/ui/card';
-import { FolderGit2, ChevronRight, Building, UserPlus, Users, MailQuestion, UserX } from '@/components/icons';
+import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { TitleSet } from '@neup/components/elements/titleset';
 import { getDirectAccessGroup } from '@/services/manage/access';
 import { AccessGroupView } from './_components/access-group-view';
-import { ListItem } from '@/components/ui/ListItem';
 import { AccountListItem } from '@/components/elements/account-item';
 import { permission } from '@neup/logica/permission';
 import { LINKED_ACCOUNT_NAV_PERMISSIONS } from '@/inapp/permissions/linked-account-permissions';
@@ -62,96 +59,6 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
   }
 
   return formMetadata({ title: 'Access & Control' });
-}
-
-function LinkAndCreateFeatures({
-  canLinkAccounts,
-  canCreateBrand,
-  canCreateDependent,
-  linkHref,
-  brandHref,
-  dependentHref,
-}: {
-  canLinkAccounts: boolean;
-  canCreateBrand: boolean;
-  canCreateDependent: boolean;
-  linkHref: string;
-  brandHref: string;
-  dependentHref: string;
-}) {
-  return (
-    <>
-      {canLinkAccounts && (
-        <ListItem
-          icon={FolderGit2}
-          title="Link Other Accounts"
-          description="Connect third-party platforms like WhatsApp."
-          href={linkHref}
-        />
-      )}
-      {canCreateBrand && (
-        <ListItem
-          icon={Building}
-          title="Create Brand Account"
-          description="Set up a new profile for a business or organization."
-          href={brandHref}
-        />
-      )}
-      {canCreateDependent && (
-        <ListItem
-          icon={UserPlus}
-          title="Create Dependent Account"
-          description="Create and manage an account for a family member."
-          href={dependentHref}
-        />
-      )}
-    </>
-  );
-}
-
-function PeopleAndSharingFeatures({
-  canViewFamily,
-  canViewInvitations,
-  canBlockUsers,
-  familyHref,
-  invitationsHref,
-  blockedHref,
-}: {
-  canViewFamily: boolean;
-  canViewInvitations: boolean;
-  canBlockUsers: boolean;
-  familyHref: string;
-  invitationsHref: string;
-  blockedHref: string;
-}) {
-  return (
-    <>
-      {canViewFamily && (
-        <ListItem
-          icon={Users}
-          title="Family Sharing"
-          description="Manage your family group and shared subscriptions."
-          href={familyHref}
-        />
-      )}
-      {canViewInvitations && (
-        <ListItem
-          icon={MailQuestion}
-          title="Invitations"
-          description="Accept or reject requests from other users."
-          href={invitationsHref}
-        />
-      )}
-      {canBlockUsers && (
-        <ListItem
-          icon={UserX}
-          title="Blocked Users"
-          description="Manage users you have blocked or restricted."
-          href={blockedHref}
-        />
-      )}
-    </>
-  );
 }
 
 function buildAccessHref(
@@ -272,18 +179,32 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
             titleClassName="text-lg leading-7"
             subtitleClassName="text-sm leading-6"
           />
-          <Card>
-            <CardContent className="divide-y p-0">
-              <LinkAndCreateFeatures
-                canLinkAccounts={showLinkedAccounts}
-                canCreateBrand={canCreateBrand}
-                canCreateDependent={canCreateDependent}
-                linkHref={buildAccessHref('/access/link', childHrefContext)}
-                brandHref={buildAccessHref('/access/createAccount?type=brand', childHrefContext)}
-                dependentHref={buildAccessHref('/access/createAccount?type=dependent', childHrefContext)}
+          <CardGroup>
+            {showLinkedAccounts && (
+              <CardGroupItem
+                href={buildAccessHref('/access/link', childHrefContext)}
+                iconKey="access"
+                title="Link Other Accounts"
+                description="Connect third-party platforms like WhatsApp."
               />
-            </CardContent>
-          </Card>
+            )}
+            {canCreateBrand && (
+              <CardGroupItem
+                href={buildAccessHref('/access/createAccount?type=brand', childHrefContext)}
+                iconKey="building"
+                title="Create Brand Account"
+                description="Set up a new profile for a business or organization."
+              />
+            )}
+            {canCreateDependent && (
+              <CardGroupItem
+                href={buildAccessHref('/access/createAccount?type=dependent', childHrefContext)}
+                iconKey="access"
+                title="Create Dependent Account"
+                description="Create and manage an account for a family member."
+              />
+            )}
+          </CardGroup>
         </div>
       )}
 
@@ -295,33 +216,25 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
             titleClassName="text-lg leading-7"
             subtitleClassName="text-sm leading-6"
           />
-          <Card>
-            <CardContent className="p-0 divide-y">
-              {accountsToShow.length > 0 ? (
-                <>
-                {previewAccounts.map((account) => (
-                  canSwitchAccounts
-                    ? <AccountListItem key={account.aid} account={account} />
-                    : <div key={account.aid} className="px-4 py-4"><span className="font-medium">{account.displayName}</span></div>
+          <CardGroup>
+            {accountsToShow.length > 0 ? (
+              <>
+                {previewAccounts.map((account) => canSwitchAccounts ? (
+                  <AccountListItem key={account.aid} account={account} />
+                ) : (
+                  <CardGroupItem key={account.aid} title={account.displayName} description="Account you can access" />
                 ))}
-                <FlowLink
-                  href="/access/accounts"
-                  className="flex items-center gap-4 px-4 py-4 transition-colors hover:bg-muted/50"
-                >
-                  <Users className="h-5 w-5 shrink-0 text-muted-foreground" />
-                  <div className="min-w-0 flex-grow">
-                    <p className="font-medium text-foreground">See all accounts you can access</p>
-                  </div>
-                  <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" />
-                </FlowLink>
-                </>
-              ) : (
-                <div className="p-4 text-center text-muted-foreground text-sm">
-                  No other accounts found.
-                </div>
-              )}
-            </CardContent>
-          </Card>
+                <CardGroupItem
+                  href={buildAccessHref('/access/accounts', childHrefContext)}
+                  iconKey="access"
+                  title="See all accounts you can access"
+                  description="View every account available to your profile."
+                />
+              </>
+            ) : (
+              <CardGroupItem title="No other accounts found" description="There are no additional accounts available to your profile." />
+            )}
+          </CardGroup>
         </div>
       )}
 
@@ -333,18 +246,32 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
             titleClassName="text-lg leading-7"
             subtitleClassName="text-sm leading-6"
           />
-          <Card>
-            <CardContent className="divide-y p-0">
-              <PeopleAndSharingFeatures
-                canViewFamily={canViewFamily}
-                canViewInvitations={canViewInvitations}
-                canBlockUsers={canBlockUsers}
-                familyHref={buildAccessHref('/access/family', childHrefContext)}
-                invitationsHref={buildAccessHref('/access/invitations', childHrefContext)}
-                blockedHref={buildAccessHref('/access/blocked', childHrefContext)}
+          <CardGroup>
+            {canViewFamily && (
+              <CardGroupItem
+                href={buildAccessHref('/access/family', childHrefContext)}
+                iconKey="access"
+                title="Family Sharing"
+                description="Manage your family group and shared subscriptions."
               />
-            </CardContent>
-          </Card>
+            )}
+            {canViewInvitations && (
+              <CardGroupItem
+                href={buildAccessHref('/access/invitations', childHrefContext)}
+                iconKey="requests"
+                title="Invitations"
+                description="Accept or reject requests from other users."
+              />
+            )}
+            {canBlockUsers && (
+              <CardGroupItem
+                href={buildAccessHref('/access/blocked', childHrefContext)}
+                iconKey="access"
+                title="Blocked Users"
+                description="Manage users you have blocked or restricted."
+              />
+            )}
+          </CardGroup>
         </div>
       )}
     </AccessGroupView>

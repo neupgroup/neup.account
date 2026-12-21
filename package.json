@@ -14,6 +14,8 @@
     "dev": "npx next dev --turbopack --experimental-https --hostname dev.neupgroup.com --port 2226",
     "build": "next build",
     "start": "next start --port 2226",
+    
+    "expo:start": "cd @expoapp && npx expo start",
 
     "seed": "tsx prisma/seed.ts",
     "sync:permissions:neup-account": "tsx prisma/sync-neup-account-denormalized-permissions.ts",

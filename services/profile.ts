@@ -201,14 +201,11 @@ export async function getSelectedProfilePageData(input: {
         };
     }
 
-    if (input.requiredPermissions.length === 0 && !await hasProfileDisplayPermission(input.selectedProfile, 'view')) {
-        return null;
-    }
-
     const accessContext = await resolveAccessProfileContext({
         selectedProfile: input.selectedProfile,
         workingProfile: input.workingProfile,
         requiredPermissions: input.requiredPermissions,
+        allowManagedAccountGrant: input.requiredPermissions.length === 0,
     });
     if (!accessContext) return null;
 

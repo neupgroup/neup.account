@@ -19,6 +19,7 @@ import { CardGroupItem } from '@/components/ui/card-group'
 import { Separator } from '@neup/components/ui/separator'
 import { ChevronDown, FileText } from '@/components/icons'
 import { cn } from '@neup/core/utils'
+import { useProfileInitialData } from '../profile-initial-data';
 
 const individualLegalFormSchema = z.object({
   nameFirst: z.string().min(1, "First name is required"),
@@ -38,7 +39,9 @@ type BrandLegalFormValues = z.infer<typeof brandLegalFormSchema>;
 
 /** Renders the legal profile editor inside the profile page's expandable card group. */
 export default function LegalProfileCard() {
-    const [loading, setLoading] = useState(true);
+    const initialProfileData = useProfileInitialData();
+    const initialProfile = initialProfileData?.selectedProfile.profile;
+    const [loading, setLoading] = useState(!initialProfileData);
     const { toast } = useToast();
     const geo = useContext(Geolocation);
     const {
@@ -64,11 +67,11 @@ export default function LegalProfileCard() {
 
     const individualForm = useForm<IndividualLegalFormValues>({
         resolver: zodResolver(individualLegalFormSchema),
-        defaultValues: { nameFirst: "", nameMiddle: "", nameLast: "" },
+        defaultValues: { nameFirst: initialProfile?.nameFirst || "", nameMiddle: initialProfile?.nameMiddle || "", nameLast: initialProfile?.nameLast || "" },
     });
     const brandForm = useForm<BrandLegalFormValues>({
         resolver: zodResolver(brandLegalFormSchema),
-        defaultValues: { isLegalEntity: false, nameLegal: "", incorporationDate: "", headOfficeLocation: "" },
+        defaultValues: { isLegalEntity: initialProfile?.isLegalEntity === true, nameLegal: initialProfile?.nameLegal || "", incorporationDate: initialProfile?.dateEstablished?.slice(0, 10) || "", headOfficeLocation: initialProfile?.headOfficeLocation || "" },
     });
 
     useEffect(() => {

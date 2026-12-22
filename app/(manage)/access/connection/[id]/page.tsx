@@ -77,6 +77,7 @@ function AccessCard({
   accountId,
   accountPhoto,
   roles,
+  hrefContext,
   className,
 }: {
   connectionId: string;
@@ -84,11 +85,12 @@ function AccessCard({
   accountId: string;
   accountPhoto?: string;
   roles: Array<{ roleId: string; roleName: string; roleDescription: string | null }>;
+  hrefContext: { selectedProfile?: string; mode?: string; workingProfile?: string };
   className?: string;
 }) {
   return (
     <FlowLink
-      href={`/access/assign?connection=${encodeURIComponent(connectionId)}&account=${encodeURIComponent(accountId)}`}
+      href={appendAccessContext(`/access/assign?connection=${encodeURIComponent(connectionId)}&account=${encodeURIComponent(accountId)}`, hrefContext)}
       className={`block border bg-background p-4 transition-colors duration-200 hover:relative hover:z-10 hover:border-muted-foreground/40 hover:bg-muted/20 ${className ?? ''}`}
     >
       <div className="flex items-start gap-3">
@@ -184,7 +186,7 @@ export default async function ConnectionDetailPage({ params, searchParams }: Pag
 
       <div className="overflow-hidden rounded-xl">
         {connection.canGrantDirectAccess ? (
-          <FlowLink href={`/access/assign?connection=${encodeURIComponent(connection.id)}`} className="block">
+          <FlowLink href={appendAccessContext(`/access/assign?connection=${encodeURIComponent(connection.id)}`, hrefContext)} className="block">
             <Card className="rounded-none border-b-0 transition-colors duration-200 hover:relative hover:z-10 hover:border-muted-foreground/40 hover:bg-muted/20">
               <CardContent className="p-4">
                 <div className="flex items-center justify-between gap-3">
@@ -225,6 +227,7 @@ export default async function ConnectionDetailPage({ params, searchParams }: Pag
                 accountId={member.accountId}
                 accountPhoto={member.accountPhoto}
                 roles={member.roles}
+                hrefContext={hrefContext}
                 className={className}
               />
               );

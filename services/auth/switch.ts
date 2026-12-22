@@ -1,29 +1,19 @@
 'use server';
 
-import { permission } from '@neup/logica/permission';
 import prisma from '@neup/core/database/prisma';
 import { logError } from '@neup/logica/logger/files';
-import { checkPermissions } from '@/services/user';
 import { getPersonalAccountId } from '@/services/account/verify';
 import { revalidatePath } from 'next/cache';
-import { requireAnyPermission404 } from '@/services/account/permission-guards';
 import { cleanupExpiredAccessModel } from '@/services/access-model';
 import { BRAND_OWNER_ROLE_ID } from '@/inapp/permissions/brand-roles';
-import { ACCESS_ACCOUNTS_SWITCH_PERMISSIONS } from '@/inapp/permissions/access-view-permissions';
-
-const servicePermissions = [
-  permission('access.accounts.switch.self', 'for_individual', 'service'),
-];
+import { logActivity } from '@/services/log-actions';
+import { activityAction } from '@/services/activity-action';
 
 /**
  * Validates access to any account the current user has been granted access to.
  * Selected-account state is URL-driven on the client.
  */
 export async function switchToAccount(memberId: string): Promise<{ success: boolean; error?: string }> {
-  await requireAnyPermission404([...ACCESS_ACCOUNTS_SWITCH_PERMISSIONS]);
-  const canSwitch = await checkPermissions([...ACCESS_ACCOUNTS_SWITCH_PERMISSIONS]);
-  if (!canSwitch) return { success: false, error: 'Permission denied.' };
-
   const personalAccountId = await getPersonalAccountId();
   if (!personalAccountId) return { success: false, error: 'Not authenticated.' };
 
@@ -42,6 +32,7 @@ export async function switchToAccount(memberId: string): Promise<{ success: bool
     });
     if (!grant) return { success: false, error: 'No access found for this account.' };
 
+    await logActivity(personalAccountId, activityAction.accountSwitch(), 'Success', undefined, personalAccountId, undefined, [{ targetAccountId: memberId }]);
     revalidatePath('/');
     return { success: true };
   } catch (error) {
@@ -55,10 +46,6 @@ export async function switchToAccount(memberId: string): Promise<{ success: bool
  * Selected-account state is URL-driven on the client.
  */
 export async function switchToBrand(brandId: string): Promise<{ success: boolean; error?: string }> {
-  await requireAnyPermission404([...ACCESS_ACCOUNTS_SWITCH_PERMISSIONS]);
-  const canSwitch = await checkPermissions([...ACCESS_ACCOUNTS_SWITCH_PERMISSIONS]);
-  if (!canSwitch) return { success: false, error: 'Permission denied.' };
-
   const personalAccountId = await getPersonalAccountId();
   if (!personalAccountId) return { success: false, error: 'Not authenticated.' };
 
@@ -78,6 +65,7 @@ export async function switchToBrand(brandId: string): Promise<{ success: boolean
     });
     if (!ownership) return { success: false, error: 'Brand account not found or not owned by you.' };
 
+    await logActivity(personalAccountId, activityAction.accountSwitch(), 'Success', undefined, personalAccountId, undefined, [{ targetAccountId: brandId }]);
     revalidatePath('/');
     return { success: true };
   } catch (error) {
@@ -91,10 +79,6 @@ export async function switchToBrand(brandId: string): Promise<{ success: boolean
  * Selected-account state is URL-driven on the client.
  */
 export async function switchToDependent(dependentId: string): Promise<{ success: boolean; error?: string }> {
-  await requireAnyPermission404([...ACCESS_ACCOUNTS_SWITCH_PERMISSIONS]);
-  const canSwitch = await checkPermissions([...ACCESS_ACCOUNTS_SWITCH_PERMISSIONS]);
-  if (!canSwitch) return { success: false, error: 'Permission denied.' };
-
   const personalAccountId = await getPersonalAccountId();
   if (!personalAccountId) return { success: false, error: 'Not authenticated.' };
 
@@ -114,6 +98,7 @@ export async function switchToDependent(dependentId: string): Promise<{ success:
     });
     if (!ownership) return { success: false, error: 'Dependent account not found or not owned by you.' };
 
+    await logActivity(personalAccountId, activityAction.accountSwitch(), 'Success', undefined, personalAccountId, undefined, [{ targetAccountId: dependentId }]);
     revalidatePath('/');
     return { success: true };
   } catch (error) {

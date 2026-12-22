@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { getSelectedProfilePageData, type SelectedProfilePageData } from '@/services/profile';
 import type { UserProfile } from '@/services/user';
+import { useProfileInitialData } from './profile-initial-data';
 
 /**
  * ::neup.documentation::profile-use-selected-profile-page
@@ -42,21 +43,26 @@ export function useSelectedProfilePage({
   sessionProfile,
 }: UseSelectedProfilePageInput) {
   const searchParams = useSearchParams();
-  const selectedProfile = searchParams.get('selectedProfile');
+  const initialData = useProfileInitialData()?.selectedProfile ?? null;
+  const explicitSelectedProfile = searchParams.get('selectedProfile');
   const workingProfile = searchParams.get('workingProfile');
+  // On the profile page, workingProfile is the active actor context. The server has
+  // already resolved that context to the account payload, so prefer that payload
+  // unless an explicit selectedProfile asks to inspect a different account.
+  const selectedProfile = explicitSelectedProfile || initialData?.accountId || workingProfile || null;
   const mode = searchParams.get('mode');
-  const [selectedData, setSelectedData] = useState<SelectedProfilePageData | null>(null);
+  const [selectedData, setSelectedData] = useState<SelectedProfilePageData | null>(initialData);
   const [loadingSelectedProfile, setLoadingSelectedProfile] = useState(false);
   const [selectedProfileDenied, setSelectedProfileDenied] = useState(false);
 
   const profileContextQuery = useMemo(() => {
     const params = new URLSearchParams();
-    if (selectedProfile) params.set('selectedProfile', selectedProfile);
+    if (explicitSelectedProfile) params.set('selectedProfile', explicitSelectedProfile);
     if (mode) params.set('mode', mode);
     if (workingProfile) params.set('workingProfile', workingProfile);
     const query = params.toString();
     return query ? `?${query}` : '';
-  }, [mode, selectedProfile, workingProfile]);
+  }, [explicitSelectedProfile, mode, workingProfile]);
 
   const refreshSelectedProfile = useCallback(async () => {
     if (!selectedProfile) {
@@ -66,7 +72,8 @@ export function useSelectedProfilePage({
       return;
     }
 
-    setLoadingSelectedProfile(true);
+    // Keep the current server rendered profile visible while refreshing after a save.
+    if (!selectedData) setLoadingSelectedProfile(true);
     const data = await getSelectedProfilePageData({
       selectedProfile,
       workingProfile,
@@ -75,11 +82,17 @@ export function useSelectedProfilePage({
     setSelectedData(data);
     setSelectedProfileDenied(!data);
     setLoadingSelectedProfile(false);
-  }, [requiredPermissions, selectedProfile, workingProfile]);
+  }, [requiredPermissions, selectedData, selectedProfile, workingProfile]);
 
   useEffect(() => {
+    if (initialData && (!explicitSelectedProfile || initialData.accountId === explicitSelectedProfile)) {
+      setSelectedData(initialData);
+      setSelectedProfileDenied(false);
+      setLoadingSelectedProfile(false);
+      return;
+    }
     void refreshSelectedProfile();
-  }, [refreshSelectedProfile]);
+  }, [explicitSelectedProfile, initialData, refreshSelectedProfile, selectedProfile]);
 
   return {
     selectedProfile,

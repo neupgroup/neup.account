@@ -1,9 +1,8 @@
 'use client';
 
-import { useSession } from '@/inapp/auth/session-context';
 import { Users, List, Terminal, AppWindow } from '@/components/icons';
 import { TitleSet } from '@neup/components/elements/titleset';
-import { CardGroup, CardGroupItem, CardGroupSkeleton } from '@/components/ui/card-group';
+import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 
 const managementItems = [
     {
@@ -36,14 +35,12 @@ const managementItems = [
     },
 ];
 
-export function SystemToolsCard() {
-    const { permissions, loading } = useSession();
-
+export function SystemToolsCard({ permissions }: { permissions: string[] }) {
     const visibleItems = managementItems.filter(
         (item) => !item.permission || permissions?.includes(item.permission)
     );
 
-    if (!loading && visibleItems.length === 0) return null;
+    if (visibleItems.length === 0) return null;
 
     return (
         <div className="space-y-2">
@@ -51,21 +48,17 @@ export function SystemToolsCard() {
                 title="System Tools"
                 subtitle="Access administrative tools and system configurations." titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6"
             />
-            {loading ? (
-                <CardGroupSkeleton count={managementItems.length} />
-            ) : (
-                <CardGroup>
-                    {visibleItems.map((item) => (
-                        <CardGroupItem
-                            key={item.href}
-                            href={item.href}
-                            icon={item.icon}
-                            title={item.label}
-                            description={item.description}
-                        />
-                    ))}
-                </CardGroup>
-            )}
+            <CardGroup>
+                {visibleItems.map((item) => (
+                    <CardGroupItem
+                        key={item.href}
+                        href={item.href}
+                        icon={item.icon}
+                        title={item.label}
+                        description={item.description}
+                    />
+                ))}
+            </CardGroup>
         </div>
     );
 }

@@ -8,7 +8,7 @@ import {
     CardContent,
 } from "@neup/components/ui/card";
 import { ArrowLeft } from "@/components/icons";
-import { type NavSection, navItems, allPermissionsMap } from "./nav-data";
+import { type NavSection, navItems, allPermissionsMap, withWorkingProfile } from "./nav-data";
 import { ListItem } from "@/components/ui/ListItem";
 import { useSession } from "@/inapp/auth/session-context";
 import { Skeleton } from "@neup/components/ui/skeleton";
@@ -197,7 +197,7 @@ export function MobileNav() {
                                    );
                                }
                                return (
-                                   <ListItem key={index} href={item.href} title={item.label} description={item.description} icon={(item as any).icon} />
+                                   <ListItem key={index} href={withWorkingProfile(item.href, workingProfile)} title={item.label} description={item.description} icon={(item as any).icon} />
                                );
                            })}
                         </CardContent>

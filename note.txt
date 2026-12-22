@@ -1,0 +1,49 @@
+proxy.ts
+isAuthenticated(auth_token) {
+
+    requestPath = /path
+    if path starts with /bridge/*
+    is resource path like favicon, webmanifest, or so more, we shall do is not do the checkups. defined ones.
+
+    then:
+    get x-auth and set its value in auth_token
+    else get cookie (auth) and set its value in auth_token
+
+
+    is_valid: true/false -> if true continue; if false, return false;
+    isGuest: true/false -> if true, return false; if false continue; 
+    is_expired? true/false {
+        if_renewable? if true -> renew and continue, if non renewable, return false 
+    }
+}
+
+
+sessionCheck.ts
+isSessionValid (auth_token) {
+    valid -> return true;
+    invalid -> return false;
+}
+
+
+for all the web pages:
+authenticateAppSession(auth_token) {
+    isSessionValid(auth_token) {
+        return true;
+    } else {
+        cookie.expire()
+        redirect to the auth page
+    }
+}
+
+
+for all services:
+getProfileBasics(auth_token, working_profile) {
+    !isSessionValid(auth_token) {
+        return error or auth invalid kind of error, whatever we're doing.
+    }
+    else {
+        return the payload
+    }
+}
+
+now all the apis will be working as dumb, the proxy.ts will run the soft auth, and the sessionCheck will be done by the services itself.

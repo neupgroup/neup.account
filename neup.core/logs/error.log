@@ -14,3 +14,15 @@ Message: Error: Connection terminated unexpectedly
     at async Ut.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:6842:21)
     at async Object.singleLoader (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7479:89)
 --------------------------------------------------------------------------------
+[2026-12-22T07:19:59.738Z] [unknown] [auto] [profile.page.permission_denied] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: a2614c495189cbad1cc02d5652c4af4c]
+Message: Missing profile permissions for account "f18af8c5-5099-4234-8f78-10cf52f08038" while viewing selected account "457be59e-dc19-4c8e-ada4-b5a2efe374e7".
+--------------------------------------------------------------------------------
+[2026-12-22T07:22:39.239Z] [unknown] [auto] [profile.page.permission_denied] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: a2614c495189cbad1cc02d5652c4af4c]
+Message: Missing profile permissions for account "f18af8c5-5099-4234-8f78-10cf52f08038" while viewing selected account "457be59e-dc19-4c8e-ada4-b5a2efe374e7".
+--------------------------------------------------------------------------------
+[2026-12-22T07:22:40.033Z] [unknown] [auto] [profile.page.permission_denied] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: a2614c495189cbad1cc02d5652c4af4c]
+Message: Missing profile permissions for account "f18af8c5-5099-4234-8f78-10cf52f08038" while viewing selected account "457be59e-dc19-4c8e-ada4-b5a2efe374e7".
+--------------------------------------------------------------------------------
+[2026-12-22T07:23:42.397Z] [unknown] [auto] [profile.page.permission_denied] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: a2614c495189cbad1cc02d5652c4af4c]
+Message: Missing profile permissions for account "f18af8c5-5099-4234-8f78-10cf52f08038" while viewing selected account "457be59e-dc19-4c8e-ada4-b5a2efe374e7".
+--------------------------------------------------------------------------------

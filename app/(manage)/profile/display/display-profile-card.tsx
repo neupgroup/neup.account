@@ -29,6 +29,7 @@ import { CardGroupItem } from '@/components/ui/card-group'
 import { PROFILE_SECTION_PERMISSIONS, PROFILE_READ_PERMISSION, hasAnyPermission } from '@/inapp/permissions/profile-permissions'
 import { permission } from '@neup/logica/permission';
 import { useSelectedProfilePage } from '../use-selected-profile-page';
+import { useProfileInitialData } from '../profile-initial-data';
 
 const pagePermissions = [
   permission(PROFILE_READ_PERMISSION, 'for_individual', 'page'),
@@ -55,7 +56,8 @@ type PhotoFormValues = z.infer<typeof photoFormSchema>;
 type NameFormValues = z.infer<typeof nameFormSchema>;
 
 export default function DisplayInfoPage({ inline = false, section }: { inline?: boolean; section?: 'image' | 'name' }) {
-    const [loading, setLoading] = useState(true);
+    const initialProfileData = useProfileInitialData();
+    const [loading, setLoading] = useState(!initialProfileData);
     const { toast } = useToast();
     const {
         profile: sessionProfile,
@@ -105,12 +107,12 @@ export default function DisplayInfoPage({ inline = false, section }: { inline?: 
 
     const photoForm = useForm<PhotoFormValues>({
         resolver: zodResolver(photoFormSchema),
-        defaultValues: { accountPhoto: "" }
+        defaultValues: { accountPhoto: targetProfile?.accountPhoto || "" }
     });
 
     const nameForm = useForm<NameFormValues>({
         resolver: zodResolver(nameFormSchema),
-        defaultValues: { selectedDisplayName: "", customDisplayName: "" }
+        defaultValues: { selectedDisplayName: targetProfile?.nameDisplay || targetProfile?.displayName || "", customDisplayName: "" }
     });
     
     const { formState: photoFormState } = photoForm;

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useTransition } from 'react';
 import { notFound } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { useToast } from '@neup/core/hooks/useToast';
 import { getInvitations, acceptRequest, rejectRequest } from '@/services/manage/people/invitations';
 import type { Invitation } from '@/services/manage/people/invitations';
@@ -102,6 +103,11 @@ function InvitationCard({
 }
 
 export default function InvitationsPage() {
+    const searchParams = useSearchParams();
+    const workingProfile = searchParams.get('workingProfile');
+    const backParams = new URLSearchParams();
+    if (workingProfile) backParams.set('workingProfile', workingProfile);
+    const backHref = backParams.size ? `/access?${backParams.toString()}` : '/access';
     const { permissions, loading: sessionLoading } = useSession();
     const [invitations, setInvitations] = useState<Invitation[]>([]);
     const [pageLoading, setPageLoading] = useState(true);
@@ -132,7 +138,7 @@ export default function InvitationsPage() {
 
     return (
         <div className="grid gap-8">
-            <BackButton backsTo="/access" />
+            <BackButton backsTo={backHref} />
             <div>
                 <h1 className="font-bold tracking-tight text-2xl leading-8">Invitations</h1>
                 <p className="text-muted-foreground text-sm leading-6">

@@ -22,12 +22,14 @@ export async function requireAnyPermission404(
 
   const securityPermissions = requiredPermissions.filter((name) => name.startsWith('neup_account.security.'));
   if (securityPermissions.length === requiredPermissions.length) {
-    const { personalAccountId, activeAccountId, isSelf } = await getAccountSelectorContext();
-    if (!personalAccountId || !isSelf || activeAccountId !== personalAccountId || (accountId && accountId !== personalAccountId)) notFound();
+    const { activeAccountId } = await getAccountSelectorContext(accountId);
+    if (!activeAccountId || (accountId && activeAccountId !== accountId)) notFound();
   }
 
   const grantedPermissions = accountId
-    ? await getAccountPermission(accountId)
+    ? securityPermissions.length === requiredPermissions.length
+      ? await getCurrentAccountPermission(accountId)
+      : await getAccountPermission(accountId)
     : await getCurrentAccountPermission();
 
   if (!hasAnyPermission(grantedPermissions, requiredPermissions)) {

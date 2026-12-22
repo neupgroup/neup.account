@@ -97,7 +97,7 @@ async function SelectedApplicationPage({
             <div className="flex shrink-0 items-center gap-2 pt-0.5">
               <StatusBadge status={app.status} />
               <FlowLink
-                href={`/data/appconnection/${app.id}`}
+                href={buildAccessHref(`/data/appconnection/${app.id}`, hrefContext)}
                 className="flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
               >
                 <ExternalLink className="h-3 w-3" />
@@ -318,7 +318,7 @@ async function ApplicationsOverviewPage({
               <p className="mt-1 max-w-xs text-xs text-muted-foreground">
                 Connect to an application from the{' '}
                 <a
-                  href="/application"
+                  href={buildAccessHref('/application', hrefContext)}
                   className="underline underline-offset-2 transition-colors hover:text-foreground"
                 >
                   Applications

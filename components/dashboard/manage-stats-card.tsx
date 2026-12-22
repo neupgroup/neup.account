@@ -1,5 +1,4 @@
 import { permission } from '@neup/logica/permission';
-import { checkPermissions } from '@/services/user';
 import { getUserStats } from '@/services/manage/accounts';
 import { Card, CardContent } from '@neup/components/ui/card';
 import { Users, UserCheck, UserPlus, ShieldCheck } from '@/components/icons';
@@ -30,8 +29,8 @@ const componentPermissions = [
  *
  * ::end
  */
-export async function ManageStatsCard() {
-    const canView = await checkPermissions(['root.dashboard.view']);
+export async function ManageStatsCard({ permissions = [] }: { permissions?: string[] } = {}) {
+    const canView = permissions.includes('root.dashboard.view');
     if (!canView) return null;
 
     const stats = await getUserStats();

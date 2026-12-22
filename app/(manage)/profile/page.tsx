@@ -1,14 +1,13 @@
 import React from "react";
 import { notFound } from "next/navigation";
 import { TitleSet } from '@neup/components/elements/titleset';
-import { checkPermissions, getUserProfile } from "@/services/user";
-import { logSystemError } from "@neup/logica/logger/files";
-import { PROFILE_READ_PERMISSION } from "@/inapp/permissions/profile-permissions";
+import { getUserProfile } from "@/services/user";
 import { getAccountSelectorContext } from "@/services/account/accountSelector";
-import { resolveAccessProfileContext } from "@/services/account/access-profile-context";
-import { permission } from '@neup/logica/permission';
-import { hasProfileDisplayPermission } from '@/services/account/profile-permissions';
+import { getWorkingProfile, resolveAccessProfileContext } from "@/services/account/access-profile-context";
 import ProfileSections from './profile-sections';
+import { ProfileInitialDataProvider } from './profile-initial-data';
+import { getProfileContacts, getProfileNeupIds } from '@/services/profile';
+import { getCurrentAccountPermission } from '@/services/user';
 
 /**
  * ::neup.documentation::profile-options-page
@@ -31,24 +30,16 @@ import ProfileSections from './profile-sections';
  * ::end
  */
 
-const pagePermissions = [
-    permission(PROFILE_READ_PERMISSION, 'for_individual', 'page'),
-];
-
-function isDebuggingEnabled() {
-    return (
-        process.env.NODE_ENV !== 'production' ||
-        process.env.DEBUGGING_MODE === 'true' ||
-        process.env.debugging_mode === 'true'
-    );
-}
-
 type PageProps = {
     searchParams: Promise<{ selectedProfile?: string; workingProfile?: string }>;
 };
 
 export default async function ProfilePage({ searchParams }: PageProps) {
     const { selectedProfile, workingProfile } = await searchParams;
+    const authenticatedWorkingProfile = await getWorkingProfile(workingProfile);
+    if (workingProfile && !authenticatedWorkingProfile) {
+        notFound();
+    }
     const selectorContext = await getAccountSelectorContext();
     const isSelectedPersonalProfile = Boolean(
         selectedProfile &&
@@ -70,6 +61,7 @@ export default async function ProfilePage({ searchParams }: PageProps) {
             selectedProfile,
             workingProfile,
             requiredPermissions: [],
+            allowManagedAccountGrant: true,
         })
         : null;
 
@@ -77,11 +69,8 @@ export default async function ProfilePage({ searchParams }: PageProps) {
         notFound();
     }
 
-    const accountId = selectedProfileContext?.selectedProfile ?? selectorContext.activeAccountId;
+    const accountId = selectedProfileContext?.selectedProfile ?? authenticatedWorkingProfile ?? selectorContext.activeAccountId;
     const personalAccountId = selectedProfileContext?.signedInProfile ?? selectorContext.personalAccountId;
-    const isManaging = selectedProfileContext
-        ? !selectedProfileContext.isSelf
-        : selectorContext.isManagingOtherAccount;
     if (!accountId) {
         notFound();
     }
@@ -95,24 +84,16 @@ export default async function ProfilePage({ searchParams }: PageProps) {
         notFound();
     }
 
-    const canViewProfile = accountId === personalAccountId || (
-        selectedProfileContext
-            ? await hasProfileDisplayPermission(accountId, 'view')
-            : isManaging
-                ? await hasProfileDisplayPermission(accountId, 'view')
-                : await checkPermissions([PROFILE_READ_PERMISSION])
-    );
-
-    if (!canViewProfile) {
-        if (isDebuggingEnabled()) {
-            const denialMessage = `Missing profile permissions for account "${personalAccountId}" while viewing selected account "${accountId}".`;
-            // eslint-disable-next-line no-console
-            console.error(denialMessage);
-            await logSystemError(denialMessage, 'profile.page.permission_denied');
-        }
-
-        notFound();
-    }
+    const [contacts, neupIdRows, permissions] = await Promise.all([
+        getProfileContacts(accountId).catch(() => ({})),
+        getProfileNeupIds(accountId).catch(() => []),
+        getCurrentAccountPermission(accountId),
+    ]);
+    const profileInitialData = {
+        selectedProfile: { accountId, profile: accountProfile, permissions },
+        contacts,
+        neupIds: neupIdRows.map((row) => row.id),
+    };
 
     return (
         <div className="grid gap-8">
@@ -127,7 +108,9 @@ export default async function ProfilePage({ searchParams }: PageProps) {
                 subtitleClassName="text-sm leading-6"
             />
 
-            <ProfileSections accountType={accountProfile.accountType ?? 'individual'} />
+            <ProfileInitialDataProvider value={profileInitialData}>
+                <ProfileSections accountType={accountProfile.accountType ?? 'individual'} />
+            </ProfileInitialDataProvider>
 
         </div>
     );

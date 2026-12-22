@@ -20,6 +20,8 @@ function unquote(value: string) {
 }
 
 export const activityAction = {
+  accessView: () => "access.view",
+  accountSwitch: () => "account.switch",
   login: () => "login",
   logout: () => "logout",
   passwordChanged: () => "security.password.changed",
@@ -54,6 +56,12 @@ export function compileActivityAction(rawAction: string, storedDetails?: unknown
   }
   if (raw === "logout") {
     return { raw, title: "Logged out." };
+  }
+  if (raw === "account.switch") {
+    return { raw, title: "Switched account." };
+  }
+  if (raw === "access.view") {
+    return { raw, title: "Viewed account access settings." };
   }
   if (raw === "security.password.changed") {
     return { raw, title: "You changed your password." };

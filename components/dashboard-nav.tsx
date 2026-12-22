@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { NavLink } from "@neup/components/ui/nav-link"
 import { Button } from "@neup/components/ui/button"
-import { type NavSection, navItems, allPermissionsMap } from "./nav-data"
+import { type NavSection, navItems, allPermissionsMap, withWorkingProfile } from "./nav-data"
 import { Skeleton } from "@neup/components/ui/skeleton";
 import { useSession } from "@/inapp/auth/session-context";
 import { switchToPersonal } from "@/services/auth/switch";
@@ -207,7 +207,7 @@ export function DashboardNav() {
                             return (
                                 <NavLink
                                     key={item.href}
-                                    href={item.href}
+                                    href={withWorkingProfile(item.href, workingProfile)}
                                     active={isActive}
                                     className={`w-full rounded-full px-3 py-2 text-sm tracking-normal transition-colors hover:bg-primary/10 hover:text-primary-hover active:bg-primary/20 ${isActive ? 'font-semibold' : 'font-medium'}`}
                                 >

@@ -12,6 +12,8 @@ import { cn } from '@neup/core/utils';
 import { deleteSessionData } from '@/inapp/auth/storage';
 import { getFallbackDisplayImage } from '@/inapp/display-image';
 import { LetterDisplayImage } from '@/components/elements/letterDisplayImage';
+import { switchToAccount, switchToBrand, switchToDependent } from '@/services/auth/switch';
+import { CardGroupItem } from '@/components/ui/card-group';
 
 type CombinedAccount = StoredAccount & {
     displayName?: string;
@@ -28,6 +30,7 @@ type AccountListItemProps = {
     interactive?: boolean;
     showActions?: boolean;
     showChevron?: boolean;
+    switchAccount?: boolean;
 };
 
 export function AccountListItem({
@@ -36,6 +39,7 @@ export function AccountListItem({
     interactive = true,
     showActions = true,
     showChevron = true,
+    switchAccount = false,
 }: AccountListItemProps) {
     const initialFallbackPhoto = getFallbackDisplayImage({
         accountType: account.accountType ?? (account.isBrand ? 'brand' : 'individual'),
@@ -109,6 +113,21 @@ export function AccountListItem({
             const targetAccountId = currentAccountId;
             if (!targetAccountId) return;
 
+            if (switchAccount) {
+                const result = finalAccount.isBrand
+                    ? await switchToBrand(targetAccountId)
+                    : finalAccount.isDependent
+                      ? await switchToDependent(targetAccountId)
+                      : await switchToAccount(targetAccountId);
+                if (result.success) {
+                    const params = new URLSearchParams(searchParams.toString());
+                    params.set('workingProfile', targetAccountId);
+                    const query = params.toString();
+                    router.push(query ? `/home?${query}` : '/home');
+                }
+                return;
+            }
+
             const currentWorkingProfileId = effectiveWorkingProfileId;
             if (currentWorkingProfileId === targetAccountId) {
                 return;
@@ -129,15 +148,31 @@ export function AccountListItem({
     };
 
     if (loading) {
+        if (switchAccount) {
+            return (
+                <CardGroupItem className="min-h-[76px] !cursor-default" ariaLabel="Loading account">
+                    <Skeleton className="h-11 w-11 shrink-0 rounded-full" />
+                    <span className="min-w-0 flex-1 space-y-2">
+                        <Skeleton className="h-5 w-36" />
+                        <Skeleton className="h-4 w-24" />
+                    </span>
+                    <Skeleton className="h-5 w-5 shrink-0" />
+                </CardGroupItem>
+            );
+        }
         return (
-            <div className="flex w-full items-center justify-between p-4 border rounded-lg">
-                <div className="flex items-center gap-4">
+            <div className={cn(
+                "flex w-full items-center justify-between",
+                switchAccount ? "min-h-20 px-4 py-3" : "p-4 border rounded-lg",
+            )}>
+                <div className="flex min-w-0 items-center gap-3">
+                    <Skeleton className="h-11 w-11 shrink-0 rounded-full" />
                     <div className="space-y-2">
-                        <Skeleton className="h-5 w-32" />
+                        <Skeleton className="h-5 w-36" />
                         <Skeleton className="h-4 w-24" />
                     </div>
                 </div>
-                <Skeleton className="h-5 w-5" />
+                <Skeleton className="h-9 w-9 rounded-full" />
             </div>
         );
     }
@@ -146,37 +181,74 @@ export function AccountListItem({
         Boolean(currentAccountId && effectiveWorkingProfileId === currentAccountId) ||
         Boolean(isActive);
 
+    if (switchAccount) {
+        return (
+            <CardGroupItem
+                onClick={() => {
+                    if (!interactive || isSwitching) return;
+                    startSwitchTransition(async () => {
+                        const result = finalAccount.isBrand
+                            ? await switchToBrand(currentAccountId)
+                            : finalAccount.isDependent
+                              ? await switchToDependent(currentAccountId)
+                              : await switchToAccount(currentAccountId);
+                        if (result.success) router.push(`/home?workingProfile=${encodeURIComponent(currentAccountId)}`);
+                    });
+                }}
+                ariaLabel={`Switch to ${finalAccount.displayName}`}
+                className="min-h-[76px]"
+            >
+                <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
+                    <LetterDisplayImage src={finalAccount.displayPhoto?.includes('/_plain_') ? null : finalAccount.displayPhoto} displayName={finalAccount.displayName} alt={finalAccount.displayName || 'Account'} className="h-11 w-11 shrink-0 rounded-full sm:h-12 sm:w-12" fontSize="1rem" />
+                    <div className="min-w-0 flex-1">
+                        <span className="block truncate font-semibold text-base leading-6 sm:text-lg sm:leading-7">{finalAccount.displayName}</span>
+                        <span className="block truncate text-sm text-muted-foreground">@{finalAccount.nid}</span>
+                    </div>
+                </div>
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted-foreground">
+                    {isSwitching ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-r-transparent" /> : <ChevronRight className="h-5 w-5" />}
+                </span>
+            </CardGroupItem>
+        );
+    }
+
     return (
         <div
             onClick={interactive ? handleClick : undefined}
             className={cn(
-                "w-full flex items-center justify-between p-4 border rounded-lg transition-colors",
-                interactive && "cursor-pointer",
-                isSelected
+                "group w-full flex items-center justify-between gap-4 text-left transition-colors",
+                switchAccount
+                    ? "min-h-20 px-4 py-3 hover:bg-accent/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+                    : "p-4 border rounded-lg",
+                interactive && !isSwitching && "cursor-pointer",
+                (!interactive || isSwitching) && "cursor-default",
+                isSelected && !switchAccount
                     ? "bg-accent/10 border-accent hover:bg-accent/20"
                     : interactive && "hover:bg-muted/50"
             )}
             role={interactive ? "button" : undefined}
-            tabIndex={interactive ? 0 : undefined}
-            aria-disabled={interactive ? undefined : true}
+            tabIndex={interactive && !isSwitching ? 0 : undefined}
+            aria-disabled={!interactive || isSwitching}
+            aria-busy={isSwitching}
+            aria-label={switchAccount ? `Switch to ${finalAccount.displayName}` : undefined}
             onKeyDown={(e) => {
-                if (!interactive) return;
+                if (!interactive || isSwitching) return;
                 if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
                     handleClick(e as any);
                 }
             }}
         >
-            <div className="flex items-center gap-4">
+            <div className="flex min-w-0 items-center gap-3 sm:gap-4">
                 <LetterDisplayImage
                     src={finalAccount.displayPhoto?.includes('/_plain_') ? null : finalAccount.displayPhoto}
                     displayName={finalAccount.displayName}
                     alt={finalAccount.displayName || 'Account'}
-                    className="h-12 w-12 rounded-full"
+                    className="h-11 w-11 shrink-0 rounded-full sm:h-12 sm:w-12"
                     fontSize="1rem"
                 />
-                <div>
-                    <h3 className={cn("font-semibold text-lg leading-7", isSelected && "text-accent")}>
+                <div className="min-w-0">
+                    <h3 className={cn("truncate font-semibold text-base leading-6 sm:text-lg sm:leading-7", isSelected && "text-accent")}>
                         {finalAccount.displayName}
                         {isOwnerAccount && (
                             <span className="ml-1 text-xs font-medium text-muted-foreground">
@@ -184,15 +256,23 @@ export function AccountListItem({
                             </span>
                         )}
                     </h3>
-                    <div className="flex items-center gap-2">
-                        <p className="text-sm text-muted-foreground">
+                    <div className="flex min-w-0 items-center gap-2">
+                        <p className="truncate text-sm text-muted-foreground">
                             @{finalAccount.nid}
                         </p>
-                        {showActions && <AccountActions account={finalAccount} />}
+                        {showActions && !switchAccount && <AccountActions account={finalAccount} />}
                     </div>
                 </div>
             </div>
-            {showChevron && <ChevronRight className={cn("h-5 w-5", isSelected ? "text-accent" : "text-muted-foreground")} />}
+            {showChevron && (
+                <span className={cn(
+                    "flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors",
+                    switchAccount && "group-hover:bg-accent/10",
+                    isSelected ? "text-accent" : "text-muted-foreground",
+                )}>
+                    {isSwitching ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-r-transparent" /> : <ChevronRight className="h-5 w-5" />}
+                </span>
+            )}
         </div>
     );
 }

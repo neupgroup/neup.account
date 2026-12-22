@@ -25,6 +25,7 @@ import { cn } from '@neup/core/utils'
 import { PROFILE_SECTION_PERMISSIONS, PROFILE_READ_PERMISSION, hasAnyPermission } from '@/inapp/permissions/profile-permissions'
 import { permission } from '@neup/logica/permission';
 import { useSelectedProfilePage } from '../use-selected-profile-page';
+import { useProfileInitialData } from '../profile-initial-data';
 
 const pagePermissions = [
   permission(PROFILE_READ_PERMISSION, 'for_individual', 'page'),
@@ -42,7 +43,8 @@ const contactFormSchema = z.object({
 type ContactFormValues = z.infer<typeof contactFormSchema>;
 
 export default function ContactPage({ inline = false }: { inline?: boolean } = {}) {
-    const [loading, setLoading] = useState(true);
+    const initialProfileData = useProfileInitialData();
+    const [loading, setLoading] = useState(!initialProfileData);
     const { toast } = useToast();
     const {
         profile: sessionProfile,
@@ -77,12 +79,12 @@ export default function ContactPage({ inline = false }: { inline?: boolean } = {
     const form = useForm<ContactFormValues>({
         resolver: zodResolver(contactFormSchema),
         defaultValues: {
-            primaryPhone: "",
-            secondaryPhone: "",
-            permanentLocation: "",
-            currentLocation: "",
-            workLocation: "",
-            otherLocation: "",
+            primaryPhone: initialProfileData?.contacts.primaryPhone || "",
+            secondaryPhone: initialProfileData?.contacts.secondaryPhone || "",
+            permanentLocation: initialProfileData?.contacts.permanentLocation || "",
+            currentLocation: initialProfileData?.contacts.currentLocation || "",
+            workLocation: initialProfileData?.contacts.workLocation || "",
+            otherLocation: initialProfileData?.contacts.otherLocation || "",
         },
     });
 
@@ -92,6 +94,18 @@ export default function ContactPage({ inline = false }: { inline?: boolean } = {
     const watchWorkLocation = useWatch({ control: form.control, name: "workLocation" });
 
     useEffect(() => {
+        if (initialProfileData) {
+            form.reset({
+                primaryPhone: initialProfileData.contacts.primaryPhone || "",
+                secondaryPhone: initialProfileData.contacts.secondaryPhone || "",
+                permanentLocation: initialProfileData.contacts.permanentLocation || "",
+                currentLocation: initialProfileData.contacts.currentLocation || "",
+                workLocation: initialProfileData.contacts.workLocation || "",
+                otherLocation: initialProfileData.contacts.otherLocation || "",
+            });
+            setLoading(false);
+            return;
+        }
         if (targetAccountId) {
             const fetchData = async () => {
                 const contactsData = await getProfileContacts(targetAccountId);
@@ -107,7 +121,7 @@ export default function ContactPage({ inline = false }: { inline?: boolean } = {
             }
             fetchData();
         }
-    }, [targetAccountId, form]);
+    }, [initialProfileData, targetAccountId, form]);
 
     async function onSubmit(data: ContactFormValues) {
         if (!targetAccountId) {

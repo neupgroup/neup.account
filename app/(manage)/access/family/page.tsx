@@ -22,7 +22,9 @@ const pagePermissions = [
     permission('access.family.partner.update.self', 'for_individual', 'page'),
 ];
 
-export default async function FamilySharingPage() {
+export default async function FamilySharingPage({ searchParams }: { searchParams: Promise<{ workingProfile?: string }> }) {
+    const { workingProfile } = await searchParams;
+    const backHref = workingProfile ? `/access?workingProfile=${encodeURIComponent(workingProfile)}` : '/access';
     const activeAccountId = await getActiveAccountId();
     if (!activeAccountId) return <p>Please log in.</p>;
 
@@ -41,7 +43,7 @@ export default async function FamilySharingPage() {
 
     return (
         <div className="grid gap-8">
-            <BackButton backsTo="/access" />
+            <BackButton backsTo={backHref} />
             <div>
                 <h1 className="font-bold tracking-tight text-2xl leading-8">Family Sharing</h1>
                 <p className="text-muted-foreground text-sm leading-6">

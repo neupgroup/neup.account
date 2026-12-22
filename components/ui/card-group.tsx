@@ -168,7 +168,7 @@ export function CardGroup({
   );
 }
 
-type CardGroupItemProps = {
+export type CardGroupItemProps = {
   id?: string;
   href?: string;
   onClick?: () => void;
@@ -185,6 +185,7 @@ type CardGroupItemProps = {
   className?: string;
   groupPosition?: CardGroupStyle['position'];
   paddingY?: number;
+  ariaLabel?: string;
 };
 
 // Render one linked card using the group's surface, padding, and position-aware corners.
@@ -204,6 +205,7 @@ export function CardGroupItem({
   className,
   groupPosition,
   paddingY,
+  ariaLabel,
   children,
 }: CardGroupItemProps) {
   const groupStyle = useContext(CardGroupItemStyleContext);
@@ -290,7 +292,7 @@ export function CardGroupItem({
   }
 
   if (onClick) {
-    return <button id={id} ref={itemRef as Ref<HTMLButtonElement>} type="button" onClick={onClick} style={style} className={cn(itemClassName, 'text-left')}>{content}</button>;
+    return <button id={id} ref={itemRef as Ref<HTMLButtonElement>} type="button" onClick={onClick} aria-label={ariaLabel} style={style} className={cn(itemClassName, 'text-left')}>{content}</button>;
   }
 
   if (href) {
@@ -372,7 +374,7 @@ export function CardGroupPlaceholder({ animationDelay = 0 }: { animationDelay?: 
 }
 
 // Return the corner radius pattern specified for each card position.
-function getCardGroupItemRadius(position: CardGroupStyle['position'], outer: number, inner: number) {
+export function getCardGroupItemRadius(position: CardGroupStyle['position'], outer: number, inner: number) {
   if (position === 'standalone') return outer;
   if (position === 'first') return `${outer}px ${outer}px ${inner}px ${inner}px`;
   if (position === 'last') return `${inner}px ${inner}px ${outer}px ${outer}px`;

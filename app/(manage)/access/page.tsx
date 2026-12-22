@@ -4,39 +4,24 @@ import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { TitleSet } from '@neup/components/elements/titleset';
 import { getDirectAccessGroup } from '@/services/manage/access';
 import { AccessGroupView } from './_components/access-group-view';
-import { AccountListItem } from '@/components/elements/account-item';
-import { permission } from '@neup/logica/permission';
+import { AccessibleAccountsList } from './_components/accessible-accounts-list';
 import { LINKED_ACCOUNT_NAV_PERMISSIONS } from '@/inapp/permissions/linked-account-permissions';
 import { getUserProfile } from '@/services/user';
 import { getAccessibleAccounts } from '@/services/manage/accounts';
 import { hasAnyPermission } from '@/inapp/permissions/profile-permissions';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
 import {
-  ACCESS_ACCOUNTS_SWITCH_PERMISSIONS,
   ACCESS_BLOCK_VIEW_PERMISSIONS,
   ACCESS_CONNECTION_VIEW_PERMISSIONS,
   ACCESS_FAMILY_MEMBER_UPDATE_PERMISSIONS,
   ACCESS_FAMILY_PARTNER_UPDATE_PERMISSIONS,
   ACCESS_INVITATIONS_VIEW_PERMISSIONS,
   ACCESS_TEAM_VIEW_PERMISSIONS,
-  ACCESS_VIEW_PERMISSIONS,
 } from '@/inapp/permissions/access-view-permissions';
 import { formMetadata } from '@neup/core/metadata';
 import { getPersonalAccountId } from '@/services/account/verify';
-
-const pagePermissions = [
-  permission('access.view.self', 'for_individual', 'page'),
-  permission('access.team.view.self', 'for_individual', 'page'),
-  permission('access.connection.view.self', 'for_individual', 'page'),
-  permission('access.linked_account.view.self', 'for_individual', 'page'),
-  permission('access.family.member.update.self', 'for_individual', 'page'),
-  permission('access.family.partner.update.self', 'for_individual', 'page'),
-  permission('access.invitations.view.self', 'for_individual', 'page'),
-  permission('access.block.view.self', 'for_individual', 'page'),
-  permission('access.accounts.switch.self', 'for_individual', 'page'),
-  permission('linked_accounts.brand.manage', 'for_brand', 'page'),
-  permission('linked_accounts.brand.manager', 'for_brand', 'page'),
-];
+import { logActivity } from '@/services/log-actions';
+import { activityAction } from '@/services/activity-action';
 
 type PageProps = {
   searchParams: Promise<{ portfolio?: string; selectedProfile?: string; mode?: string; workingProfile?: string }>;
@@ -99,7 +84,8 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
   let accessContext = await resolveAccessProfileContext({
     selectedProfile,
     workingProfile,
-    requiredPermissions: ACCESS_VIEW_PERMISSIONS,
+    requiredPermissions: [],
+    allowManagedAccountGrant: true,
   });
 
   if (!accessContext) {
@@ -123,6 +109,15 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
   }
 
   const selectedAccountId = accessContext.selectedProfile;
+  await logActivity(
+    selectedAccountId,
+    activityAction.accessView(),
+    'Success',
+    undefined,
+    accessContext.signedInProfile,
+    undefined,
+    [{ workingProfile: accessContext.workingProfile }],
+  );
   const directGroup = await getDirectAccessGroup(selectedAccountId, { skipPermissionCheck: true });
   if (!directGroup) notFound();
 
@@ -141,17 +136,16 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
   const showLinkedAccounts = hasAnyPermission(permissions, LINKED_ACCOUNT_NAV_PERMISSIONS);
   const canCreateBrand = accessContext.isSelf && activeProfile?.accountType === 'individual';
   const canCreateDependent = canCreateBrand;
+  const canViewManageAccounts = canCreateBrand || accessContext.isSelf;
   const canViewFamily =
     allowsFamilySettings &&
     hasAnyPermission(permissions, [...ACCESS_FAMILY_MEMBER_UPDATE_PERMISSIONS, ...ACCESS_FAMILY_PARTNER_UPDATE_PERMISSIONS]);
   const canViewInvitations = hasAnyPermission(permissions, ACCESS_INVITATIONS_VIEW_PERMISSIONS);
   const canBlockUsers = hasAnyPermission(permissions, ACCESS_BLOCK_VIEW_PERMISSIONS);
-  const canSwitchAccounts = hasAnyPermission(permissions, ACCESS_ACCOUNTS_SWITCH_PERMISSIONS);
   const accountsToShow =
-    showLinkedAccounts && accessContext.isSelf && accessContext.isWorkingAsSignedIn
+    canViewManageAccounts && accessContext.isSelf && accessContext.isWorkingAsSignedIn
       ? await getAccessibleAccounts()
       : [];
-  const previewAccounts = accountsToShow.slice(0, 3);
   const childHrefContext = {
     selectedProfile: selectedAccountId,
     mode,
@@ -208,33 +202,21 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
         </div>
       )}
 
-      {showLinkedAccounts && accessContext.isSelf && accessContext.isWorkingAsSignedIn && (
+      {canViewManageAccounts && accessContext.isSelf && accessContext.isWorkingAsSignedIn && (
         <div className="space-y-2">
           <TitleSet level={2}
             title="Manage Accounts"
-            subtitle={canSwitchAccounts ? "Switch to another account you have access to." : "View accounts your profile can access."}
+            subtitle="Switch to another account you have access to."
             titleClassName="text-lg leading-7"
             subtitleClassName="text-sm leading-6"
           />
-          <CardGroup>
-            {accountsToShow.length > 0 ? (
-              <>
-                {previewAccounts.map((account) => canSwitchAccounts ? (
-                  <AccountListItem key={account.aid} account={account} />
-                ) : (
-                  <CardGroupItem key={account.aid} title={account.displayName} description="Account you can access" />
-                ))}
-                <CardGroupItem
-                  href={buildAccessHref('/access/accounts', childHrefContext)}
-                  iconKey="access"
-                  title="See all accounts you can access"
-                  description="View every account available to your profile."
-                />
-              </>
-            ) : (
+          {accountsToShow.length > 0 ? (
+            <AccessibleAccountsList accounts={accountsToShow} />
+          ) : (
+            <CardGroup>
               <CardGroupItem title="No other accounts found" description="There are no additional accounts available to your profile." />
-            )}
-          </CardGroup>
+            </CardGroup>
+          )}
         </div>
       )}
 

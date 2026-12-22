@@ -5,7 +5,7 @@ import { getActiveAccountId } from '@/services/account/verify';
 import { logError } from '@neup/logica/logger/files';
 import { revalidatePath } from 'next/cache';
 import { getUserProfile } from '@/services/user';
-import { notFound } from 'next/navigation';
+import { getWorkingProfile } from '@/services/account/access-profile-context';
 import { hasSelectedAccountAnyPermission } from '@/services/account/profile-permissions';
 import { NOTIFICATION_ACTION_PERMISSIONS } from '@/inapp/permissions/profile-permissions';
 
@@ -106,14 +106,10 @@ export async function createNotification(data: NotificationCreate) {
 /**
  * Function getNotifications.
  */
-export async function getNotifications(): Promise<AllNotifications> {
-    const accountId = await getActiveAccountId();
+export async function getNotifications(selectedAccountId?: string): Promise<AllNotifications> {
+    const accountId = selectedAccountId ?? await getActiveAccountId();
     if (!accountId) return { sticky: [], requests: [], other: [] };
-
-    const canView = await hasSelectedAccountAnyPermission(accountId, [NOTIFICATION_ACTION_PERMISSIONS.list]);
-    if (!canView) {
-        notFound();
-    }
+    if (await getWorkingProfile(accountId) !== accountId) return { sticky: [], requests: [], other: [] };
 
     const notifications = await prisma.notification.findMany({
         where: { accountId },
@@ -214,12 +210,10 @@ export async function markNotificationAsRead(notificationId: string): Promise<{ 
     }
 }
 
-/** Loads one notification from the active account after checking its view action permission. */
+/** Loads one notification belonging to the selected active account. */
 export async function getNotification(notificationId: string): Promise<Notification | null> {
     const accountId = await getActiveAccountId();
     if (!accountId) return null;
-
-    if (!await hasSelectedAccountAnyPermission(accountId, [NOTIFICATION_ACTION_PERMISSIONS.view])) return null;
 
     const notification = await prisma.notification.findFirst({
         where: { id: notificationId, accountId },

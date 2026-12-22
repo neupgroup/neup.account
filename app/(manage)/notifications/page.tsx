@@ -1,18 +1,17 @@
-import { permission } from '@neup/logica/permission';
-import { getActiveAccountId } from '@/services/account/verify';
-import { NOTIFICATION_ACTION_PERMISSIONS } from '@/inapp/permissions/profile-permissions';
-import { assertHasSelectedAccountAnyPermission } from '@/services/account/profile-permissions';
+import { getWorkingProfile } from '@/services/account/access-profile-context';
 import { notFound } from 'next/navigation';
 import NotificationsPageClient from './page.client';
 
-const pagePermissions = [permission(NOTIFICATION_ACTION_PERMISSIONS.list, 'for_individual', 'page')];
+type NotificationsPageProps = {
+    searchParams: Promise<{ workingProfile?: string }>;
+};
 
-export default async function NotificationsPage() {
-    const accountId = await getActiveAccountId();
+export default async function NotificationsPage({ searchParams }: NotificationsPageProps) {
+    const { workingProfile } = await searchParams;
+    const accountId = await getWorkingProfile(workingProfile);
     if (!accountId) {
         notFound();
     }
 
-    await assertHasSelectedAccountAnyPermission(accountId, [NOTIFICATION_ACTION_PERMISSIONS.list]);
-    return <NotificationsPageClient />;
+    return <NotificationsPageClient accountId={accountId} />;
 }

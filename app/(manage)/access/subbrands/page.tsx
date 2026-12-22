@@ -24,7 +24,6 @@ import { FlowLinkButton } from '@/components/flow-link-button';
 
 const pagePermissions = [
     permission('access.linked_account.view.self', 'for_individual', 'page'),
-    permission('access.accounts.switch.self', 'for_individual', 'page'),
     permission('linked_accounts.brand.manage', 'for_brand', 'page'),
     permission('linked_accounts.brand.manager', 'for_brand', 'page'),
 ];

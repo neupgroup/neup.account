@@ -28,6 +28,7 @@ import { permission } from '@neup/logica/permission';
 import { useSelectedProfilePage } from '../use-selected-profile-page';
 import { CardGroupItem } from '@/components/ui/card-group';
 import { Separator } from '@neup/components/ui/separator';
+import { useProfileInitialData } from '../profile-initial-data';
 
 const pagePermissions = [
     permission(PROFILE_READ_PERMISSION, 'for_individual', 'page'),
@@ -43,7 +44,8 @@ const demographicsFormSchema = z.object({
 type DemographicsFormValues = z.infer<typeof demographicsFormSchema>;
 
 export default function DemographicsPage({ inline = false }: { inline?: boolean } = {}) {
-    const [loading, setLoading] = useState(true);
+    const initialProfileData = useProfileInitialData();
+    const [loading, setLoading] = useState(!initialProfileData);
     const { toast } = useToast();
     const {
         profile: sessionProfile,
@@ -80,13 +82,18 @@ export default function DemographicsPage({ inline = false }: { inline?: boolean 
         notFound();
     }
 
-    const [dateInput, setDateInput] = useState<string>('');
+    const [dateInput, setDateInput] = useState<string>(
+        initialProfileData?.selectedProfile.profile.dateBirth
+            ? format(new Date(initialProfileData.selectedProfile.profile.dateBirth), 'yyyy-MM-dd')
+            : '',
+    );
     const [isParsingDate, setIsParsingDate] = useState(false);
 
     const form = useForm<DemographicsFormValues>({
         resolver: zodResolver(demographicsFormSchema),
         defaultValues: {
-            gender: "prefer_not_to_say",
+            gender: (initialProfileData?.selectedProfile.profile.gender?.startsWith('c.') ? 'custom' : initialProfileData?.selectedProfile.profile.gender || "prefer_not_to_say") as DemographicsFormValues['gender'],
+            dateBirth: initialProfileData?.selectedProfile.profile.dateBirth ? new Date(initialProfileData.selectedProfile.profile.dateBirth) : undefined,
             customGender: "",
         },
     });

@@ -27,11 +27,11 @@ import { useToast } from "@neup/core/hooks/useToast"
 import { createBrandAccount } from "@/services/manage/accounts/brand"
 import { Textarea } from "@neup/components/ui/textarea"
 import { CheckCircle2, XCircle, Loader2 } from "@/components/icons"
-import { BackButton } from "@neup/components/elements/backButton"
 import { brandCreationSchema } from "@/services/manage/accounts/schema"
 import { checkNeupIdAvailability } from '@/services/user'
 import { TitleSet } from '@neup/components/elements/titleset';
 import { redirectInApp } from "@neup/core/helpers/link/navigation";
+import { FlowLink } from '@/components/flow-link';
 
 type FormData = z.infer<typeof brandCreationSchema>;
 
@@ -69,13 +69,17 @@ export default function CreateBrandPageClient({
     const [debouncedValue] = useDebounce(neupIdValue, 500);
 
     const checkAvailability = useCallback(async (id: string) => {
-        if (id.length < 3 || !/^[a-z0-9-]+@base/.test(id)) {
+        if (id.length < 3 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) {
             setNeupIdStatus('idle');
             return;
         }
         setNeupIdStatus('checking');
-        const { available } = await checkNeupIdAvailability(id);
-        setNeupIdStatus(available ? 'available' : 'unavailable');
+        try {
+            const { available } = await checkNeupIdAvailability(id);
+            setNeupIdStatus(available ? 'available' : 'unavailable');
+        } catch {
+            setNeupIdStatus('idle');
+        }
     }, []);
     
     useEffect(() => {
@@ -131,7 +135,12 @@ export default function CreateBrandPageClient({
 
     return (
         <div className="grid gap-8">
-            <BackButton backsTo={backHref} />
+            <FlowLink
+                href={backHref}
+                className="pl-0 text-muted-foreground transition-colors hover:bg-transparent hover:text-foreground hover:underline"
+            >
+                &lt; Go back
+            </FlowLink>
             <div>
                 <h1 className="font-bold tracking-tight text-2xl leading-8">Create a Brand Account</h1>
                 <p className="text-muted-foreground text-sm leading-6">

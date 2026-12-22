@@ -74,8 +74,8 @@ const formatDate = (isoString: string) => {
 };
 
 
-export async function NotificationsCard() {
-    const allNotifications = await getNotifications();
+export async function NotificationsCard({ accountId }: { accountId?: string } = {}) {
+    const allNotifications = await getNotifications(accountId);
 
     const prioritizedNotifications = [
         ...allNotifications.sticky,

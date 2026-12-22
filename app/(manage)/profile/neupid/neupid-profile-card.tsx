@@ -19,6 +19,7 @@ import { CardGroupItem } from '@/components/ui/card-group'
 import { Separator } from '@neup/components/ui/separator'
 import { AtSign, ChevronDown } from '@/components/icons'
 import { cn } from '@neup/core/utils'
+import { useProfileInitialData } from '../profile-initial-data';
 
 const neupidFormSchema = z.object({
   newNeupIdRequest: z.string().optional(),
@@ -28,8 +29,9 @@ type NeupidFormValues = z.infer<typeof neupidFormSchema>;
 
 /** Renders NeupID management inside the profile page's expandable card group. */
 export default function NeupidProfileCard() {
-    const [neupIds, setNeupIds] = useState<string[]>([]);
-    const [loading, setLoading] = useState(true);
+    const initialProfileData = useProfileInitialData();
+    const [neupIds, setNeupIds] = useState<string[]>(initialProfileData?.neupIds ?? []);
+    const [loading, setLoading] = useState(!initialProfileData);
     const [isPro] = useState(false);
     const { toast } = useToast();
     const {
@@ -52,6 +54,11 @@ export default function NeupidProfileCard() {
     });
 
     useEffect(() => {
+        if (initialProfileData) {
+            setNeupIds(initialProfileData.neupIds);
+            setLoading(false);
+            return;
+        }
         if (!targetAccountId) return;
         let active = true;
         const fetchNeupIds = async () => {
@@ -64,7 +71,7 @@ export default function NeupidProfileCard() {
         };
         void fetchNeupIds();
         return () => { active = false; };
-    }, [targetAccountId]);
+    }, [initialProfileData, targetAccountId]);
 
     async function onSubmit(data: NeupidFormValues) {
         if (!targetAccountId) {

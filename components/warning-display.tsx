@@ -65,14 +65,14 @@ const warningVariants = cva(
   }
 )
 
-export function WarningDisplay() {
+export function WarningDisplay({ accountId }: { accountId?: string } = {}) {
     const [warnings, setWarnings] = useState<NotificationType[]>([]);
     const [loading, setLoading] = useState(true);
     const [isPending, startTransition] = useTransition();
 
     useEffect(() => {
         const fetchWarnings = async () => {
-            const { sticky } = await getNotifications();
+            const { sticky } = await getNotifications(accountId);
             setWarnings(sticky as NotificationType[]);
             setLoading(false);
         };

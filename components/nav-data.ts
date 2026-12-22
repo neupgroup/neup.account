@@ -57,6 +57,15 @@ export type NavSection = {
     items: NavItem[];
 }
 
+// Preserve the delegated working account context when navigating from a sidebar item.
+export function withWorkingProfile(href: string, workingProfile: string | null) {
+    if (!workingProfile) return href;
+    const [pathname, query = ''] = href.split('?', 2);
+    const params = new URLSearchParams(query);
+    params.set('workingProfile', workingProfile);
+    return `${pathname}?${params.toString()}`;
+}
+
 export const navItems = {
     neupIdNav: [
         { 

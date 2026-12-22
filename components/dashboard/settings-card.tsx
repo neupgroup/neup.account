@@ -2,9 +2,8 @@
 
 import { useMemo, type ElementType } from 'react';
 import { ShieldCheck, Laptop, Link, AppWindow } from '@/components/icons';
-import { CardGroup, CardGroupItem, CardGroupSkeleton } from '@/components/ui/card-group';
+import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { TitleSet } from '@neup/components/elements/titleset';
-import { useSession } from '@/inapp/auth/session-context';
 import { hasAnyPermission } from '@/inapp/permissions/profile-permissions';
 import {
     SECURITY_PERMISSION_GROUPS,
@@ -59,33 +58,24 @@ const SETTINGS_ITEMS: SettingsItem[] = [
     },
 ];
 
-export function SettingsCard() {
-    const { permissions, profile, loading, isManaging } = useSession();
+export function SettingsCard({ accountType, permissions, isManaging }: {
+    accountType: string;
+    permissions: string[];
+    isManaging: boolean;
+}) {
 
     const visibleItems = useMemo(() => {
-        if (!profile || profile.accountType !== 'individual' || !permissions) {
+        if (accountType !== 'individual') {
             return [];
         }
 
         return SETTINGS_ITEMS.filter((item) =>
-            item.accountTypes.includes(profile.accountType ?? '') &&
+            item.accountTypes.includes(accountType) &&
             (item.id.startsWith('security-')
                 ? !isManaging
                 : hasAnyPermission(permissions, item.permissions))
         );
-    }, [isManaging, permissions, profile]);
-
-    if (loading) {
-        return (
-            <div className="space-y-2">
-                <TitleSet level={1}
-                    title="Account Settings"
-                    subtitle="Manage your account security and preferences." titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6"
-                />
-                <CardGroupSkeleton count={4} />
-            </div>
-        );
-    }
+    }, [accountType, isManaging, permissions]);
 
     if (visibleItems.length === 0) {
         return null;

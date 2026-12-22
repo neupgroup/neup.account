@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useTransition, useRef, useCallback } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { useToast } from '@neup/core/hooks/useToast';
 import {
   getBlockedUsers,
@@ -187,9 +188,12 @@ function UserListManager({
 }
 
 export default function BlockedUsersPage() {
+  const searchParams = useSearchParams();
+  const workingProfile = searchParams.get('workingProfile');
+  const backHref = workingProfile ? `/access?workingProfile=${encodeURIComponent(workingProfile)}` : '/access';
   return (
     <div className="grid gap-8">
-      <BackButton backsTo="/access" />
+      <BackButton backsTo={backHref} />
       <div>
         <h1 className="font-bold tracking-tight text-2xl leading-8">Blocked & Restricted Users</h1>
         <p className="text-muted-foreground text-sm leading-6">Manage users you have blocked or muted.</p>

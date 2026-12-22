@@ -6,7 +6,7 @@ import { notFound } from 'next/navigation';
 import { SECURITY_HUB_ITEMS } from '@/inapp/permissions/security-permissions';
 import { hasAnyPermission } from '@/inapp/permissions/profile-permissions';
 import { getCurrentAccountPermission } from '@/services/user';
-import { getActiveAccountId } from '@/services/account/verify';
+import { getWorkingProfile } from '@/services/account/access-profile-context';
 
 const pagePermissions = [
     permission('neup_account.security.password.modify', 'for_individual', 'page'),
@@ -46,16 +46,20 @@ const SECTION_META = {
   },
 } as const;
 
-export default async function SecurityPage() {
-  const accountId = await getActiveAccountId();
+type SecurityPageProps = {
+  searchParams: Promise<{ workingProfile?: string }>;
+};
+
+export default async function SecurityPage({ searchParams }: SecurityPageProps) {
+  const { workingProfile } = await searchParams;
+  const accountId = await getWorkingProfile(workingProfile);
   if (!accountId) {
     notFound();
   }
 
-  const permissions = await getCurrentAccountPermission();
+  const permissions = await getCurrentAccountPermission(accountId);
   const visibleItems = SECURITY_HUB_ITEMS.filter((item) =>
-    item.permissions.some((permission) => permission.startsWith('neup_account.security.')) ||
-    hasAnyPermission(permissions, item.permissions),
+    item.permissions.length > 0 && hasAnyPermission(permissions, item.permissions),
   );
 
   const sections = (Object.keys(SECTION_META) as Array<keyof typeof SECTION_META>).map((section) => ({

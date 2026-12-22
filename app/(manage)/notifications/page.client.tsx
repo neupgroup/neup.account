@@ -6,19 +6,19 @@ import type { AllNotifications } from '@/services/notifications';
 import { NotificationManager } from '@/app/(manage)/notifications/notification-manager';
 import { Skeleton } from '@neup/components/ui/skeleton';
 
-export default function NotificationsPage() {
+export default function NotificationsPage({ accountId }: { accountId: string }) {
     const [notifications, setNotifications] = useState<AllNotifications | null>(null);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         const fetchNotifications = async () => {
-            const fetchedNotifications = await getNotifications();
+            const fetchedNotifications = await getNotifications(accountId);
             setNotifications(fetchedNotifications as AllNotifications);
             setLoading(false);
         };
 
         fetchNotifications();
-    }, []);
+    }, [accountId]);
 
     if (loading || !notifications) {
         return (

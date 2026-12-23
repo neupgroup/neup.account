@@ -28,7 +28,7 @@ export async function authenticateAppSession(
 }
 
 /** Format an authentication failure for service result payloads. */
-export function invalidSessionResult(): SessionCheckFailure {
+export async function invalidSessionResult(): Promise<SessionCheckFailure> {
   return {
     status: false,
     error: {

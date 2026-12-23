@@ -468,5 +468,5 @@ Fields:
 > details: Json;
 > role: enum(member, owner, manager);
 > added_on: DateTime;
-.. portfolio_id references account.id;
+.. portfolio_id references portfolios.id;
 .. account_id references account.id;

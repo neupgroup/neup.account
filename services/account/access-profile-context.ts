@@ -66,11 +66,15 @@ async function hasActiveAccountManagementGrant(
 
   const grant = await prisma.access.findFirst({
     where: {
-      memberAccountId: signedInProfile,
-      parentAccountId: targetProfile,
+      accessFor: 'account',
+      accountId: targetProfile,
       status: 'active',
-      OR: [{ isTemporary: null }, { isTemporary: { gt: new Date() } }],
-      role: { appId: 'neup.account' },
+      member: {
+        accountId: signedInProfile,
+        status: 'active',
+        portfolio: { accountId: targetProfile },
+      },
+      role: { authzRole: { appId: 'neup.account' } },
     },
     select: { id: true },
   });
@@ -145,6 +149,18 @@ export async function resolveAccessProfileContext(
 
   if (workingProfile !== signedInProfile && workingProfile !== selectedProfile) {
     return null;
+  }
+
+  if (selectedProfile === signedInProfile && requiredPermissions.length === 0) {
+    return {
+      signedInProfile,
+      workingProfile,
+      selectedProfile,
+      permissions: [],
+      isSelf: true,
+      isWorkingAsSignedIn: workingProfile === signedInProfile,
+      accessMode: 'self',
+    };
   }
 
   const signedInPermissions = await getAccountPermission(signedInProfile);

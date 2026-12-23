@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation';
 import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { TitleSet } from '@neup/components/elements/titleset';
 import prisma from '@neup/core/database/prisma';
-import { getDirectAccessGroup } from '@/services/manage/access';
 import { AccessGroupView } from './_components/access-group-view';
 import { AccessibleAccountsList } from './_components/accessible-accounts-list';
 import { getUserProfile } from '@/services/user';
@@ -109,9 +108,6 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
     undefined,
     [{ workingProfile: accessContext.workingProfile }],
   );
-  const directGroup = await getDirectAccessGroup(selectedAccountId, { skipPermissionCheck: true });
-  if (!directGroup) notFound();
-
   const [activeProfile, portfolios] = await Promise.all([
     getUserProfile(selectedAccountId),
     prisma.portfolio.findMany({
@@ -120,6 +116,8 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
       orderBy: { createdOn: 'asc' },
     }),
   ]);
+  if (!activeProfile) notFound();
+  const accountName = activeProfile.nameDisplay || [activeProfile.nameFirst, activeProfile.nameLast].filter(Boolean).join(' ').trim() || selectedAccountId;
   const profileName = activeProfile?.nameDisplay || [activeProfile?.nameFirst, activeProfile?.nameLast].filter(Boolean).join(' ').trim() || 'Your';
   const canViewTeam = true;
   const canViewConnections = true;
@@ -154,7 +152,7 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
       showPageTitle={false}
       pageTitle="Access and Controls"
       pageDescription="Manage your account or brand accounts using the portfolio."
-      name={directGroup.name}
+      name={accountName}
       description="Direct access grants on this account."
       membersHref={buildAccessHref('/access/team', childHrefContext)}
       connectionsHref={buildAccessHref('/access/connections', childHrefContext)}

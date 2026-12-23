@@ -26,3 +26,1371 @@ Message: Missing profile permissions for account "f18af8c5-5099-4234-8f78-10cf52
 [2026-12-22T07:23:42.397Z] [unknown] [auto] [profile.page.permission_denied] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: a2614c495189cbad1cc02d5652c4af4c]
 Message: Missing profile permissions for account "f18af8c5-5099-4234-8f78-10cf52f08038" while viewing selected account "457be59e-dc19-4c8e-ada4-b5a2efe374e7".
 --------------------------------------------------------------------------------
+[2026-12-23T20:01:09.175Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.deleteMany()` invocation:
+
+{
+  where: {
+    isTemporary: {
+    ~~~~~~~~~~~
+      not: null,
+      lte: new Date("2026-12-23T20:01:09.160Z")
+    },
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   accessFor?: EnumAccessForFilter | AccessFor,
+?   accountId?: StringNullableFilter | String | Null,
+?   applicationId?: StringNullableFilter | String | Null,
+?   tempAssetAccountId?: StringNullableFilter | String | Null,
+?   tempAssetApplicationId?: StringNullableFilter | String | Null,
+?   roleId?: StringFilter | String,
+?   status?: EnumAccessStatusFilter | AccessStatus,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   account?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   application?: ApplicationNullableScalarRelationFilter | ApplicationWhereInput | Null,
+?   tempAssetAccount?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   tempAssetApplication?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  }
+}
+
+Unknown argument `isTemporary`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async cleanupExpiredAccessModel (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:92:5)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2315:9)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:456:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-23T20:01:09.178Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.deleteMany()` invocation:
+
+{
+  where: {
+    isTemporary: {
+    ~~~~~~~~~~~
+      not: null,
+      lte: new Date("2026-12-23T20:01:09.172Z")
+    },
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   accessFor?: EnumAccessForFilter | AccessFor,
+?   accountId?: StringNullableFilter | String | Null,
+?   applicationId?: StringNullableFilter | String | Null,
+?   tempAssetAccountId?: StringNullableFilter | String | Null,
+?   tempAssetApplicationId?: StringNullableFilter | String | Null,
+?   roleId?: StringFilter | String,
+?   status?: EnumAccessStatusFilter | AccessStatus,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   account?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   application?: ApplicationNullableScalarRelationFilter | ApplicationWhereInput | Null,
+?   tempAssetAccount?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   tempAssetApplication?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  }
+}
+
+Unknown argument `isTemporary`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async cleanupExpiredAccessModel (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:92:5)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2315:9)
+    at async resolveAccessProfileContext (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1u9mt4y._.js:804:33)
+    at async AccessControlPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1fbtyi_._.js:463:25)
+--------------------------------------------------------------------------------
+[2026-12-23T20:01:09.431Z] [database] [auto] [getDirectAccessGroup for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.findMany()` invocation:
+
+{
+  where: {
+    parentAccountId: "f18af8c5-5099-4234-8f78-10cf52f08038",
+    ~~~~~~~~~~~~~~~
+    status: "active",
+    OR: [
+      {
+        isTemporary: null
+      },
+      {
+        isTemporary: {
+          gt: new Date("2026-12-23T20:01:09.427Z")
+        }
+      }
+    ],
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   accessFor?: EnumAccessForFilter | AccessFor,
+?   accountId?: StringNullableFilter | String | Null,
+?   applicationId?: StringNullableFilter | String | Null,
+?   tempAssetAccountId?: StringNullableFilter | String | Null,
+?   tempAssetApplicationId?: StringNullableFilter | String | Null,
+?   roleId?: StringFilter | String,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   account?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   application?: ApplicationNullableScalarRelationFilter | ApplicationWhereInput | Null,
+?   tempAssetAccount?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   tempAssetApplication?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  },
+  select: {
+    id: true,
+    memberAccountId: true,
+    role: {
+      select: {
+        name: true
+      }
+    }
+  }
+}
+
+Unknown argument `parentAccountId`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async Promise.all (index 1)
+    at async getDirectAccessGroup (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1u9mt4y._.js:2278:42)
+    at async AccessControlPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1fbtyi_._.js:490:25)
+--------------------------------------------------------------------------------
+[2026-12-23T20:01:13.817Z] [database] [auto] [getAccountPermissionEntries — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.deleteMany()` invocation:
+
+{
+  where: {
+    isTemporary: {
+    ~~~~~~~~~~~
+      not: null,
+      lte: new Date("2026-12-23T20:01:13.808Z")
+    },
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   accessFor?: EnumAccessForFilter | AccessFor,
+?   accountId?: StringNullableFilter | String | Null,
+?   applicationId?: StringNullableFilter | String | Null,
+?   tempAssetAccountId?: StringNullableFilter | String | Null,
+?   tempAssetApplicationId?: StringNullableFilter | String | Null,
+?   roleId?: StringFilter | String,
+?   status?: EnumAccessStatusFilter | AccessStatus,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   account?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   application?: ApplicationNullableScalarRelationFilter | ApplicationWhereInput | Null,
+?   tempAssetAccount?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   tempAssetApplication?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  }
+}
+
+Unknown argument `isTemporary`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async cleanupExpiredAccessModel (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:92:5)
+    at async getAccountPermissionEntries (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2351:9)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2555:37)
+    at async /Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1913:32
+    at async Promise.allSettled (index 0)
+    at async Promise.all (index 1)
+    at async getApplicationsManagePageData (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1907:59)
+    at async ApplicationsManagePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__20a3cv8._.js:316:22)
+--------------------------------------------------------------------------------
+[2026-12-23T20:01:13.818Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.deleteMany()` invocation:
+
+{
+  where: {
+    isTemporary: {
+    ~~~~~~~~~~~
+      not: null,
+      lte: new Date("2026-12-23T20:01:13.809Z")
+    },
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   accessFor?: EnumAccessForFilter | AccessFor,
+?   accountId?: StringNullableFilter | String | Null,
+?   applicationId?: StringNullableFilter | String | Null,
+?   tempAssetAccountId?: StringNullableFilter | String | Null,
+?   tempAssetApplicationId?: StringNullableFilter | String | Null,
+?   roleId?: StringFilter | String,
+?   status?: EnumAccessStatusFilter | AccessStatus,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   account?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   application?: ApplicationNullableScalarRelationFilter | ApplicationWhereInput | Null,
+?   tempAssetAccount?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   tempAssetApplication?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  }
+}
+
+Unknown argument `isTemporary`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async cleanupExpiredAccessModel (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:92:5)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2315:9)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2559:81)
+    at async Promise.all (index 2)
+    at async getApplicationsManagePageData (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1907:59)
+    at async ApplicationsManagePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__20a3cv8._.js:316:22)
+--------------------------------------------------------------------------------
+[2026-12-23T20:01:14.142Z] [database] [auto] [getManagedApplications] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.findMany()` invocation:
+
+{
+  where: {
+    memberAccountId: "f18af8c5-5099-4234-8f78-10cf52f08038",
+    ~~~~~~~~~~~~~~~
+    assetApplicationId: {
+      not: null
+    },
+    status: "active",
+    OR: [
+      {
+        isTemporary: null
+      },
+      {
+        isTemporary: {
+          gt: new Date("2026-12-23T20:01:14.139Z")
+        }
+      }
+    ],
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   accessFor?: EnumAccessForFilter | AccessFor,
+?   accountId?: StringNullableFilter | String | Null,
+?   applicationId?: StringNullableFilter | String | Null,
+?   tempAssetAccountId?: StringNullableFilter | String | Null,
+?   tempAssetApplicationId?: StringNullableFilter | String | Null,
+?   roleId?: StringFilter | String,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   account?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   application?: ApplicationNullableScalarRelationFilter | ApplicationWhereInput | Null,
+?   tempAssetAccount?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   tempAssetApplication?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  },
+  orderBy: {
+    id: "desc"
+  },
+  select: {
+    roleId: true,
+    assetApplicationId: true,
+    role: {
+      select: {
+        name: true,
+        permissions: true
+      }
+    }
+  }
+}
+
+Unknown argument `memberAccountId`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async getManagedApplications (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:3272:28)
+    at async Promise.allSettled (index 0)
+    at async Promise.all (index 0)
+    at async getApplicationsManagePageData (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1907:59)
+    at async ApplicationsManagePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__20a3cv8._.js:316:22)
+--------------------------------------------------------------------------------
+[2026-12-23T20:01:14.462Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.deleteMany()` invocation:
+
+{
+  where: {
+    isTemporary: {
+    ~~~~~~~~~~~
+      not: null,
+      lte: new Date("2026-12-23T20:01:14.458Z")
+    },
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   accessFor?: EnumAccessForFilter | AccessFor,
+?   accountId?: StringNullableFilter | String | Null,
+?   applicationId?: StringNullableFilter | String | Null,
+?   tempAssetAccountId?: StringNullableFilter | String | Null,
+?   tempAssetApplicationId?: StringNullableFilter | String | Null,
+?   roleId?: StringFilter | String,
+?   status?: EnumAccessStatusFilter | AccessStatus,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   account?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   application?: ApplicationNullableScalarRelationFilter | ApplicationWhereInput | Null,
+?   tempAssetAccount?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   tempAssetApplication?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  }
+}
+
+Unknown argument `isTemporary`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async cleanupExpiredAccessModel (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:92:5)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2315:9)
+    at async resolveAccessProfileContext (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1u9mt4y._.js:804:33)
+    at async AccessControlPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1fbtyi_._.js:463:25)
+--------------------------------------------------------------------------------
+[2026-12-23T20:01:14.742Z] [database] [auto] [getDirectAccessGroup for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.findMany()` invocation:
+
+{
+  where: {
+    parentAccountId: "f18af8c5-5099-4234-8f78-10cf52f08038",
+    ~~~~~~~~~~~~~~~
+    status: "active",
+    OR: [
+      {
+        isTemporary: null
+      },
+      {
+        isTemporary: {
+          gt: new Date("2026-12-23T20:01:14.734Z")
+        }
+      }
+    ],
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   accessFor?: EnumAccessForFilter | AccessFor,
+?   accountId?: StringNullableFilter | String | Null,
+?   applicationId?: StringNullableFilter | String | Null,
+?   tempAssetAccountId?: StringNullableFilter | String | Null,
+?   tempAssetApplicationId?: StringNullableFilter | String | Null,
+?   roleId?: StringFilter | String,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   account?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   application?: ApplicationNullableScalarRelationFilter | ApplicationWhereInput | Null,
+?   tempAssetAccount?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   tempAssetApplication?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  },
+  select: {
+    id: true,
+    memberAccountId: true,
+    role: {
+      select: {
+        name: true
+      }
+    }
+  }
+}
+
+Unknown argument `parentAccountId`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async Promise.all (index 1)
+    at async getDirectAccessGroup (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1u9mt4y._.js:2278:42)
+    at async AccessControlPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1fbtyi_._.js:490:25)
+--------------------------------------------------------------------------------
+[2026-12-23T20:01:15.853Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.deleteMany()` invocation:
+
+{
+  where: {
+    isTemporary: {
+    ~~~~~~~~~~~
+      not: null,
+      lte: new Date("2026-12-23T20:01:15.844Z")
+    },
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   accessFor?: EnumAccessForFilter | AccessFor,
+?   accountId?: StringNullableFilter | String | Null,
+?   applicationId?: StringNullableFilter | String | Null,
+?   tempAssetAccountId?: StringNullableFilter | String | Null,
+?   tempAssetApplicationId?: StringNullableFilter | String | Null,
+?   roleId?: StringFilter | String,
+?   status?: EnumAccessStatusFilter | AccessStatus,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   account?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   application?: ApplicationNullableScalarRelationFilter | ApplicationWhereInput | Null,
+?   tempAssetAccount?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   tempAssetApplication?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  }
+}
+
+Unknown argument `isTemporary`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async cleanupExpiredAccessModel (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:92:5)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2315:9)
+    at async resolveAccessProfileContext (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1u9mt4y._.js:804:33)
+    at async AccessControlPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1fbtyi_._.js:463:25)
+--------------------------------------------------------------------------------
+[2026-12-23T20:01:16.048Z] [database] [auto] [getDirectAccessGroup for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.findMany()` invocation:
+
+{
+  where: {
+    parentAccountId: "f18af8c5-5099-4234-8f78-10cf52f08038",
+    ~~~~~~~~~~~~~~~
+    status: "active",
+    OR: [
+      {
+        isTemporary: null
+      },
+      {
+        isTemporary: {
+          gt: new Date("2026-12-23T20:01:16.043Z")
+        }
+      }
+    ],
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   accessFor?: EnumAccessForFilter | AccessFor,
+?   accountId?: StringNullableFilter | String | Null,
+?   applicationId?: StringNullableFilter | String | Null,
+?   tempAssetAccountId?: StringNullableFilter | String | Null,
+?   tempAssetApplicationId?: StringNullableFilter | String | Null,
+?   roleId?: StringFilter | String,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   account?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   application?: ApplicationNullableScalarRelationFilter | ApplicationWhereInput | Null,
+?   tempAssetAccount?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   tempAssetApplication?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  },
+  select: {
+    id: true,
+    memberAccountId: true,
+    role: {
+      select: {
+        name: true
+      }
+    }
+  }
+}
+
+Unknown argument `parentAccountId`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async Promise.all (index 1)
+    at async getDirectAccessGroup (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1u9mt4y._.js:2278:42)
+    at async AccessControlPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1fbtyi_._.js:490:25)
+--------------------------------------------------------------------------------
+[2026-12-23T20:01:16.109Z] [database] [auto] [getAccountPermissionEntries — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.deleteMany()` invocation:
+
+{
+  where: {
+    isTemporary: {
+    ~~~~~~~~~~~
+      not: null,
+      lte: new Date("2026-12-23T20:01:16.105Z")
+    },
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   accessFor?: EnumAccessForFilter | AccessFor,
+?   accountId?: StringNullableFilter | String | Null,
+?   applicationId?: StringNullableFilter | String | Null,
+?   tempAssetAccountId?: StringNullableFilter | String | Null,
+?   tempAssetApplicationId?: StringNullableFilter | String | Null,
+?   roleId?: StringFilter | String,
+?   status?: EnumAccessStatusFilter | AccessStatus,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   account?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   application?: ApplicationNullableScalarRelationFilter | ApplicationWhereInput | Null,
+?   tempAssetAccount?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   tempAssetApplication?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  }
+}
+
+Unknown argument `isTemporary`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async cleanupExpiredAccessModel (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:92:5)
+    at async getAccountPermissionEntries (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2351:9)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2555:37)
+    at async /Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1913:32
+    at async Promise.allSettled (index 0)
+    at async Promise.all (index 1)
+    at async getApplicationsManagePageData (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1907:59)
+    at async ApplicationsManagePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__20a3cv8._.js:316:22)
+--------------------------------------------------------------------------------
+[2026-12-23T20:01:16.110Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.deleteMany()` invocation:
+
+{
+  where: {
+    isTemporary: {
+    ~~~~~~~~~~~
+      not: null,
+      lte: new Date("2026-12-23T20:01:16.105Z")
+    },
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   accessFor?: EnumAccessForFilter | AccessFor,
+?   accountId?: StringNullableFilter | String | Null,
+?   applicationId?: StringNullableFilter | String | Null,
+?   tempAssetAccountId?: StringNullableFilter | String | Null,
+?   tempAssetApplicationId?: StringNullableFilter | String | Null,
+?   roleId?: StringFilter | String,
+?   status?: EnumAccessStatusFilter | AccessStatus,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   account?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   application?: ApplicationNullableScalarRelationFilter | ApplicationWhereInput | Null,
+?   tempAssetAccount?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   tempAssetApplication?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  }
+}
+
+Unknown argument `isTemporary`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async cleanupExpiredAccessModel (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:92:5)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2315:9)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2559:81)
+    at async Promise.all (index 2)
+    at async getApplicationsManagePageData (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1907:59)
+    at async ApplicationsManagePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__20a3cv8._.js:316:22)
+--------------------------------------------------------------------------------
+[2026-12-23T20:01:16.438Z] [database] [auto] [getManagedApplications] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.findMany()` invocation:
+
+{
+  where: {
+    memberAccountId: "f18af8c5-5099-4234-8f78-10cf52f08038",
+    ~~~~~~~~~~~~~~~
+    assetApplicationId: {
+      not: null
+    },
+    status: "active",
+    OR: [
+      {
+        isTemporary: null
+      },
+      {
+        isTemporary: {
+          gt: new Date("2026-12-23T20:01:16.430Z")
+        }
+      }
+    ],
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   accessFor?: EnumAccessForFilter | AccessFor,
+?   accountId?: StringNullableFilter | String | Null,
+?   applicationId?: StringNullableFilter | String | Null,
+?   tempAssetAccountId?: StringNullableFilter | String | Null,
+?   tempAssetApplicationId?: StringNullableFilter | String | Null,
+?   roleId?: StringFilter | String,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   account?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   application?: ApplicationNullableScalarRelationFilter | ApplicationWhereInput | Null,
+?   tempAssetAccount?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   tempAssetApplication?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  },
+  orderBy: {
+    id: "desc"
+  },
+  select: {
+    roleId: true,
+    assetApplicationId: true,
+    role: {
+      select: {
+        name: true,
+        permissions: true
+      }
+    }
+  }
+}
+
+Unknown argument `memberAccountId`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async getManagedApplications (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:3272:28)
+    at async Promise.allSettled (index 0)
+    at async Promise.all (index 0)
+    at async getApplicationsManagePageData (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1907:59)
+    at async ApplicationsManagePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__20a3cv8._.js:316:22)
+--------------------------------------------------------------------------------
+[2026-12-23T20:01:17.690Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.deleteMany()` invocation:
+
+{
+  where: {
+    isTemporary: {
+    ~~~~~~~~~~~
+      not: null,
+      lte: new Date("2026-12-23T20:01:17.685Z")
+    },
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   accessFor?: EnumAccessForFilter | AccessFor,
+?   accountId?: StringNullableFilter | String | Null,
+?   applicationId?: StringNullableFilter | String | Null,
+?   tempAssetAccountId?: StringNullableFilter | String | Null,
+?   tempAssetApplicationId?: StringNullableFilter | String | Null,
+?   roleId?: StringFilter | String,
+?   status?: EnumAccessStatusFilter | AccessStatus,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   account?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   application?: ApplicationNullableScalarRelationFilter | ApplicationWhereInput | Null,
+?   tempAssetAccount?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   tempAssetApplication?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  }
+}
+
+Unknown argument `isTemporary`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async cleanupExpiredAccessModel (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:92:5)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2315:9)
+    at async resolveAccessProfileContext (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1u9mt4y._.js:804:33)
+    at async AccessControlPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1fbtyi_._.js:463:25)
+--------------------------------------------------------------------------------
+[2026-12-23T20:01:17.952Z] [database] [auto] [getDirectAccessGroup for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.findMany()` invocation:
+
+{
+  where: {
+    parentAccountId: "f18af8c5-5099-4234-8f78-10cf52f08038",
+    ~~~~~~~~~~~~~~~
+    status: "active",
+    OR: [
+      {
+        isTemporary: null
+      },
+      {
+        isTemporary: {
+          gt: new Date("2026-12-23T20:01:17.946Z")
+        }
+      }
+    ],
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   accessFor?: EnumAccessForFilter | AccessFor,
+?   accountId?: StringNullableFilter | String | Null,
+?   applicationId?: StringNullableFilter | String | Null,
+?   tempAssetAccountId?: StringNullableFilter | String | Null,
+?   tempAssetApplicationId?: StringNullableFilter | String | Null,
+?   roleId?: StringFilter | String,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   account?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   application?: ApplicationNullableScalarRelationFilter | ApplicationWhereInput | Null,
+?   tempAssetAccount?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   tempAssetApplication?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  },
+  select: {
+    id: true,
+    memberAccountId: true,
+    role: {
+      select: {
+        name: true
+      }
+    }
+  }
+}
+
+Unknown argument `parentAccountId`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async Promise.all (index 1)
+    at async getDirectAccessGroup (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1u9mt4y._.js:2278:42)
+    at async AccessControlPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1fbtyi_._.js:490:25)
+--------------------------------------------------------------------------------
+[2026-12-23T20:02:12.193Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.deleteMany()` invocation:
+
+{
+  where: {
+    isTemporary: {
+    ~~~~~~~~~~~
+      not: null,
+      lte: new Date("2026-12-23T20:02:12.184Z")
+    },
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   accessFor?: EnumAccessForFilter | AccessFor,
+?   accountId?: StringNullableFilter | String | Null,
+?   applicationId?: StringNullableFilter | String | Null,
+?   tempAssetAccountId?: StringNullableFilter | String | Null,
+?   tempAssetApplicationId?: StringNullableFilter | String | Null,
+?   roleId?: StringFilter | String,
+?   status?: EnumAccessStatusFilter | AccessStatus,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   account?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   application?: ApplicationNullableScalarRelationFilter | ApplicationWhereInput | Null,
+?   tempAssetAccount?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   tempAssetApplication?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  }
+}
+
+Unknown argument `isTemporary`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async cleanupExpiredAccessModel (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:92:5)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2315:9)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:456:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-23T20:02:12.866Z] [database] [auto] [getAccessibleAccounts] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.deleteMany()` invocation:
+
+{
+  where: {
+    isTemporary: {
+    ~~~~~~~~~~~
+      not: null,
+      lte: new Date("2026-12-23T20:02:12.864Z")
+    },
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   accessFor?: EnumAccessForFilter | AccessFor,
+?   accountId?: StringNullableFilter | String | Null,
+?   applicationId?: StringNullableFilter | String | Null,
+?   tempAssetAccountId?: StringNullableFilter | String | Null,
+?   tempAssetApplicationId?: StringNullableFilter | String | Null,
+?   roleId?: StringFilter | String,
+?   status?: EnumAccessStatusFilter | AccessStatus,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   account?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   application?: ApplicationNullableScalarRelationFilter | ApplicationWhereInput | Null,
+?   tempAssetAccount?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   tempAssetApplication?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  }
+}
+
+Unknown argument `isTemporary`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async cleanupExpiredAccessModel (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:92:5)
+    at async getAccessibleAccounts (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1u9mt4y._.js:3029:9)
+    at async AccessControlPage (file:///Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__1fbtyi_._.js?id=%5Bproject%5D/app/(manage)/access/page.tsx+%5Bapp-rsc%5D+(ecmascript):148:113)
+--------------------------------------------------------------------------------
+[2026-12-23T20:02:15.190Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.deleteMany()` invocation:
+
+{
+  where: {
+    isTemporary: {
+    ~~~~~~~~~~~
+      not: null,
+      lte: new Date("2026-12-23T20:02:15.159Z")
+    },
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   accessFor?: EnumAccessForFilter | AccessFor,
+?   accountId?: StringNullableFilter | String | Null,
+?   applicationId?: StringNullableFilter | String | Null,
+?   tempAssetAccountId?: StringNullableFilter | String | Null,
+?   tempAssetApplicationId?: StringNullableFilter | String | Null,
+?   roleId?: StringFilter | String,
+?   status?: EnumAccessStatusFilter | AccessStatus,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   account?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   application?: ApplicationNullableScalarRelationFilter | ApplicationWhereInput | Null,
+?   tempAssetAccount?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   tempAssetApplication?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  }
+}
+
+Unknown argument `isTemporary`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async cleanupExpiredAccessModel (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:92:5)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2315:9)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:456:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-23T20:02:15.550Z] [database] [auto] [getAccessibleAccounts] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.deleteMany()` invocation:
+
+{
+  where: {
+    isTemporary: {
+    ~~~~~~~~~~~
+      not: null,
+      lte: new Date("2026-12-23T20:02:15.547Z")
+    },
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   accessFor?: EnumAccessForFilter | AccessFor,
+?   accountId?: StringNullableFilter | String | Null,
+?   applicationId?: StringNullableFilter | String | Null,
+?   tempAssetAccountId?: StringNullableFilter | String | Null,
+?   tempAssetApplicationId?: StringNullableFilter | String | Null,
+?   roleId?: StringFilter | String,
+?   status?: EnumAccessStatusFilter | AccessStatus,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   account?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   application?: ApplicationNullableScalarRelationFilter | ApplicationWhereInput | Null,
+?   tempAssetAccount?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   tempAssetApplication?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  }
+}
+
+Unknown argument `isTemporary`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async cleanupExpiredAccessModel (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:92:5)
+    at async getAccessibleAccounts (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1u9mt4y._.js:3029:9)
+    at async AccessControlPage (file:///Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__1fbtyi_._.js?id=%5Bproject%5D/app/(manage)/access/page.tsx+%5Bapp-rsc%5D+(ecmascript):148:113)
+--------------------------------------------------------------------------------
+[2026-12-23T20:02:18.371Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.deleteMany()` invocation:
+
+{
+  where: {
+    isTemporary: {
+    ~~~~~~~~~~~
+      not: null,
+      lte: new Date("2026-12-23T20:02:18.366Z")
+    },
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   accessFor?: EnumAccessForFilter | AccessFor,
+?   accountId?: StringNullableFilter | String | Null,
+?   applicationId?: StringNullableFilter | String | Null,
+?   tempAssetAccountId?: StringNullableFilter | String | Null,
+?   tempAssetApplicationId?: StringNullableFilter | String | Null,
+?   roleId?: StringFilter | String,
+?   status?: EnumAccessStatusFilter | AccessStatus,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   account?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   application?: ApplicationNullableScalarRelationFilter | ApplicationWhereInput | Null,
+?   tempAssetAccount?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   tempAssetApplication?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  }
+}
+
+Unknown argument `isTemporary`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async cleanupExpiredAccessModel (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:92:5)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2315:9)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:456:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-23T20:02:18.753Z] [database] [auto] [getAccessibleAccounts] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.deleteMany()` invocation:
+
+{
+  where: {
+    isTemporary: {
+    ~~~~~~~~~~~
+      not: null,
+      lte: new Date("2026-12-23T20:02:18.751Z")
+    },
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   accessFor?: EnumAccessForFilter | AccessFor,
+?   accountId?: StringNullableFilter | String | Null,
+?   applicationId?: StringNullableFilter | String | Null,
+?   tempAssetAccountId?: StringNullableFilter | String | Null,
+?   tempAssetApplicationId?: StringNullableFilter | String | Null,
+?   roleId?: StringFilter | String,
+?   status?: EnumAccessStatusFilter | AccessStatus,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   account?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   application?: ApplicationNullableScalarRelationFilter | ApplicationWhereInput | Null,
+?   tempAssetAccount?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   tempAssetApplication?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  }
+}
+
+Unknown argument `isTemporary`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async cleanupExpiredAccessModel (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:92:5)
+    at async getAccessibleAccounts (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1u9mt4y._.js:3029:9)
+    at async AccessControlPage (file:///Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__1fbtyi_._.js?id=%5Bproject%5D/app/(manage)/access/page.tsx+%5Bapp-rsc%5D+(ecmascript):148:113)
+--------------------------------------------------------------------------------
+[2026-12-23T20:02:41.705Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.deleteMany()` invocation:
+
+{
+  where: {
+    isTemporary: {
+    ~~~~~~~~~~~
+      not: null,
+      lte: new Date("2026-12-23T20:02:41.700Z")
+    },
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   accessFor?: EnumAccessForFilter | AccessFor,
+?   accountId?: StringNullableFilter | String | Null,
+?   applicationId?: StringNullableFilter | String | Null,
+?   tempAssetAccountId?: StringNullableFilter | String | Null,
+?   tempAssetApplicationId?: StringNullableFilter | String | Null,
+?   roleId?: StringFilter | String,
+?   status?: EnumAccessStatusFilter | AccessStatus,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   account?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   application?: ApplicationNullableScalarRelationFilter | ApplicationWhereInput | Null,
+?   tempAssetAccount?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   tempAssetApplication?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  }
+}
+
+Unknown argument `isTemporary`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async cleanupExpiredAccessModel (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:92:5)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2315:9)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:456:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-23T20:02:42.545Z] [database] [auto] [getAccessibleAccounts] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.deleteMany()` invocation:
+
+{
+  where: {
+    isTemporary: {
+    ~~~~~~~~~~~
+      not: null,
+      lte: new Date("2026-12-23T20:02:42.542Z")
+    },
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   accessFor?: EnumAccessForFilter | AccessFor,
+?   accountId?: StringNullableFilter | String | Null,
+?   applicationId?: StringNullableFilter | String | Null,
+?   tempAssetAccountId?: StringNullableFilter | String | Null,
+?   tempAssetApplicationId?: StringNullableFilter | String | Null,
+?   roleId?: StringFilter | String,
+?   status?: EnumAccessStatusFilter | AccessStatus,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   account?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   application?: ApplicationNullableScalarRelationFilter | ApplicationWhereInput | Null,
+?   tempAssetAccount?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   tempAssetApplication?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  }
+}
+
+Unknown argument `isTemporary`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async cleanupExpiredAccessModel (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:92:5)
+    at async getAccessibleAccounts (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1u9mt4y._.js:3029:9)
+    at async AccessControlPage (file:///Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__1fbtyi_._.js?id=%5Bproject%5D/app/(manage)/access/page.tsx+%5Bapp-rsc%5D+(ecmascript):148:113)
+--------------------------------------------------------------------------------
+[2026-12-23T20:02:47.231Z] [database] [auto] [getAccessibleAccounts] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.deleteMany()` invocation:
+
+{
+  where: {
+    isTemporary: {
+    ~~~~~~~~~~~
+      not: null,
+      lte: new Date("2026-12-23T20:02:47.222Z")
+    },
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   accessFor?: EnumAccessForFilter | AccessFor,
+?   accountId?: StringNullableFilter | String | Null,
+?   applicationId?: StringNullableFilter | String | Null,
+?   tempAssetAccountId?: StringNullableFilter | String | Null,
+?   tempAssetApplicationId?: StringNullableFilter | String | Null,
+?   roleId?: StringFilter | String,
+?   status?: EnumAccessStatusFilter | AccessStatus,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   account?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   application?: ApplicationNullableScalarRelationFilter | ApplicationWhereInput | Null,
+?   tempAssetAccount?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   tempAssetApplication?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  }
+}
+
+Unknown argument `isTemporary`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async cleanupExpiredAccessModel (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:92:5)
+    at async getAccessibleAccounts (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1u9mt4y._.js:3029:9)
+    at async AccessControlPage (file:///Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__1fbtyi_._.js?id=%5Bproject%5D/app/(manage)/access/page.tsx+%5Bapp-rsc%5D+(ecmascript):148:113)
+--------------------------------------------------------------------------------
+[2026-12-23T20:02:48.115Z] [database] [auto] [getAccountPermissionEntries — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.deleteMany()` invocation:
+
+{
+  where: {
+    isTemporary: {
+    ~~~~~~~~~~~
+      not: null,
+      lte: new Date("2026-12-23T20:02:48.110Z")
+    },
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   accessFor?: EnumAccessForFilter | AccessFor,
+?   accountId?: StringNullableFilter | String | Null,
+?   applicationId?: StringNullableFilter | String | Null,
+?   tempAssetAccountId?: StringNullableFilter | String | Null,
+?   tempAssetApplicationId?: StringNullableFilter | String | Null,
+?   roleId?: StringFilter | String,
+?   status?: EnumAccessStatusFilter | AccessStatus,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   account?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   application?: ApplicationNullableScalarRelationFilter | ApplicationWhereInput | Null,
+?   tempAssetAccount?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   tempAssetApplication?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  }
+}
+
+Unknown argument `isTemporary`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async cleanupExpiredAccessModel (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:92:5)
+    at async getAccountPermissionEntries (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2351:9)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2555:37)
+    at async /Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1913:32
+    at async Promise.allSettled (index 0)
+    at async Promise.all (index 1)
+    at async getApplicationsManagePageData (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1907:59)
+    at async ApplicationsManagePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__20a3cv8._.js:316:22)
+--------------------------------------------------------------------------------
+[2026-12-23T20:02:48.116Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.deleteMany()` invocation:
+
+{
+  where: {
+    isTemporary: {
+    ~~~~~~~~~~~
+      not: null,
+      lte: new Date("2026-12-23T20:02:48.110Z")
+    },
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   accessFor?: EnumAccessForFilter | AccessFor,
+?   accountId?: StringNullableFilter | String | Null,
+?   applicationId?: StringNullableFilter | String | Null,
+?   tempAssetAccountId?: StringNullableFilter | String | Null,
+?   tempAssetApplicationId?: StringNullableFilter | String | Null,
+?   roleId?: StringFilter | String,
+?   status?: EnumAccessStatusFilter | AccessStatus,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   account?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   application?: ApplicationNullableScalarRelationFilter | ApplicationWhereInput | Null,
+?   tempAssetAccount?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   tempAssetApplication?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  }
+}
+
+Unknown argument `isTemporary`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async cleanupExpiredAccessModel (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:92:5)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2315:9)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2559:81)
+    at async Promise.all (index 2)
+    at async getApplicationsManagePageData (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1907:59)
+    at async ApplicationsManagePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__20a3cv8._.js:316:22)
+--------------------------------------------------------------------------------
+[2026-12-23T20:02:48.383Z] [database] [auto] [getManagedApplications] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.findMany()` invocation:
+
+{
+  where: {
+    memberAccountId: "f18af8c5-5099-4234-8f78-10cf52f08038",
+    ~~~~~~~~~~~~~~~
+    assetApplicationId: {
+      not: null
+    },
+    status: "active",
+    OR: [
+      {
+        isTemporary: null
+      },
+      {
+        isTemporary: {
+          gt: new Date("2026-12-23T20:02:48.376Z")
+        }
+      }
+    ],
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   accessFor?: EnumAccessForFilter | AccessFor,
+?   accountId?: StringNullableFilter | String | Null,
+?   applicationId?: StringNullableFilter | String | Null,
+?   tempAssetAccountId?: StringNullableFilter | String | Null,
+?   tempAssetApplicationId?: StringNullableFilter | String | Null,
+?   roleId?: StringFilter | String,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   account?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   application?: ApplicationNullableScalarRelationFilter | ApplicationWhereInput | Null,
+?   tempAssetAccount?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   tempAssetApplication?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  },
+  orderBy: {
+    id: "desc"
+  },
+  select: {
+    roleId: true,
+    assetApplicationId: true,
+    role: {
+      select: {
+        name: true,
+        permissions: true
+      }
+    }
+  }
+}
+
+Unknown argument `memberAccountId`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async getManagedApplications (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:3272:28)
+    at async Promise.allSettled (index 0)
+    at async Promise.all (index 0)
+    at async getApplicationsManagePageData (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1907:59)
+    at async ApplicationsManagePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__20a3cv8._.js:316:22)
+--------------------------------------------------------------------------------
+[2026-12-23T20:02:50.756Z] [database] [auto] [getAccessibleAccounts] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.deleteMany()` invocation:
+
+{
+  where: {
+    isTemporary: {
+    ~~~~~~~~~~~
+      not: null,
+      lte: new Date("2026-12-23T20:02:50.750Z")
+    },
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   accessFor?: EnumAccessForFilter | AccessFor,
+?   accountId?: StringNullableFilter | String | Null,
+?   applicationId?: StringNullableFilter | String | Null,
+?   tempAssetAccountId?: StringNullableFilter | String | Null,
+?   tempAssetApplicationId?: StringNullableFilter | String | Null,
+?   roleId?: StringFilter | String,
+?   status?: EnumAccessStatusFilter | AccessStatus,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   account?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   application?: ApplicationNullableScalarRelationFilter | ApplicationWhereInput | Null,
+?   tempAssetAccount?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   tempAssetApplication?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  }
+}
+
+Unknown argument `isTemporary`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async cleanupExpiredAccessModel (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:92:5)
+    at async getAccessibleAccounts (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1u9mt4y._.js:3029:9)
+    at async AccessControlPage (file:///Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__1fbtyi_._.js?id=%5Bproject%5D/app/(manage)/access/page.tsx+%5Bapp-rsc%5D+(ecmascript):148:113)
+--------------------------------------------------------------------------------

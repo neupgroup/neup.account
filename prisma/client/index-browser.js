@@ -403,19 +403,14 @@ exports.Prisma.MemberScalarFieldEnum = {
 
 exports.Prisma.AccessScalarFieldEnum = {
   id: 'id',
-  accessType: 'accessType',
   memberId: 'memberId',
-  memberAccountId: 'memberAccountId',
-  parentAccountId: 'parentAccountId',
-  assetId: 'assetId',
-  assetAccountId: 'assetAccountId',
-  assetConnectionId: 'assetConnectionId',
-  assetApplicationId: 'assetApplicationId',
-  accessApplicationId: 'accessApplicationId',
-  isTemporary: 'isTemporary',
+  accessFor: 'accessFor',
+  accountId: 'accountId',
+  applicationId: 'applicationId',
+  tempAssetAccountId: 'tempAssetAccountId',
+  tempAssetApplicationId: 'tempAssetApplicationId',
   roleId: 'roleId',
-  status: 'status',
-  details: 'details'
+  status: 'status'
 };
 
 exports.Prisma.AccountOwnershipScalarFieldEnum = {
@@ -587,12 +582,15 @@ exports.AssetType = exports.$Enums.AssetType = {
   conn_in_acc: 'conn_in_acc'
 };
 
-exports.AccessType = exports.$Enums.AccessType = {
-  acc_self: 'acc_self',
-  acc_self_root: 'acc_self_root',
-  acc_in_acc: 'acc_in_acc',
-  app_in_acc: 'app_in_acc',
-  conn_in_acc: 'conn_in_acc'
+exports.AccessFor = exports.$Enums.AccessFor = {
+  account: 'account',
+  application: 'application',
+  tempasset: 'tempasset'
+};
+
+exports.AccessStatus = exports.$Enums.AccessStatus = {
+  active: 'active',
+  hold: 'hold'
 };
 
 exports.Prisma.ModelName = {

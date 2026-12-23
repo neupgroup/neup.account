@@ -47,12 +47,8 @@ function resolveTitle(pathname: string, searchParams: URLSearchParams) {
     return formatAppTitle('Team Management');
   }
 
-  if (pathname === '/access/connection') {
-    return formatAppTitle('Connection Management');
-  }
-
-  if (pathname === '/access/application') {
-    return formatAppTitle('Application Management');
+  if (pathname === '/access/connections') {
+    return formatAppTitle('Applications Connected');
   }
 
   if (pathname === '/access/link') {

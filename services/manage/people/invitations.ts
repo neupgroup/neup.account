@@ -8,6 +8,7 @@ import { getActiveAccountId } from '@/services/account/verify';
 import { logError } from '@neup/logica/logger/files';
 import { revalidatePath } from 'next/cache';
 import { ensureAccessMember } from '@/services/access-model';
+import { isActiveFamilyAccount, isSelfIndividualAccount } from '@/services/manage/people/access-policy';
 import {
   ACCESS_INVITATION_APPROVE_PERMISSIONS,
   ACCESS_INVITATIONS_VIEW_PERMISSIONS,
@@ -32,7 +33,7 @@ export type Invitation = {
  * Function getInvitations.
  */
 export async function getInvitations(): Promise<Invitation[]> {
-    const canView = await checkPermissions([...ACCESS_INVITATIONS_VIEW_PERMISSIONS]);
+    const canView = await isActiveFamilyAccount() || await checkPermissions([...ACCESS_INVITATIONS_VIEW_PERMISSIONS]);
     if (!canView) return [];
 
     const accountId = await getActiveAccountId();
@@ -44,9 +45,7 @@ export async function getInvitations(): Promise<Invitation[]> {
             where: {
                 recipientId: accountId,
                 status: 'pending',
-                action: {
-                    in: ['family_invitation', 'access_invitation'],
-                },
+                action: { in: (await isActiveFamilyAccount()) ? ['family_invitation', 'access_invitation'] : ['access_invitation'] },
             },
             orderBy: { createdAt: 'desc' },
         });
@@ -93,11 +92,10 @@ export async function getInvitations(): Promise<Invitation[]> {
  * Function acceptRequest.
  */
 export async function acceptRequest(requestId: string, notificationId: string): Promise<{ success: boolean; error?: string }> {
-     const canApprove = await checkPermissions([...ACCESS_INVITATION_APPROVE_PERMISSIONS]);
-    if (!canApprove) return { success: false, error: 'Permission denied.' };
-
      const inviteeId = await getActiveAccountId();
     if (!inviteeId) return { success: false, error: 'User not authenticated.' };
+    const canApprove = await isActiveFamilyAccount() || await isSelfIndividualAccount() || await checkPermissions([...ACCESS_INVITATION_APPROVE_PERMISSIONS]);
+    if (!canApprove) return { success: false, error: 'Permission denied.' };
 
     try {
         const request = await prisma.request.findUnique({
@@ -107,6 +105,9 @@ export async function acceptRequest(requestId: string, notificationId: string): 
         if (!request) return { success: false, error: 'Request not found.' };
         if (request.recipientId !== inviteeId) {
             return { success: false, error: 'This invitation is not for you.' };
+        }
+        if (request.action === 'family_invitation' && !(await isActiveFamilyAccount())) {
+            return { success: false, error: 'Family invitations are only available to individual and dependent accounts.' };
         }
         if (request.status !== 'pending') {
             return { success: false, error: 'This invitation has already been processed.' };
@@ -211,11 +212,10 @@ export async function acceptRequest(requestId: string, notificationId: string): 
  * Function rejectRequest.
  */
 export async function rejectRequest(requestId: string, notificationId: string): Promise<{ success: boolean; error?: string }> {
-    const canApprove = await checkPermissions([...ACCESS_INVITATION_APPROVE_PERMISSIONS]);
-    if (!canApprove) return { success: false, error: 'Permission denied.' };
-
     const inviteeId = await getActiveAccountId();
     if (!inviteeId) return { success: false, error: 'User not authenticated.' };
+    const canApprove = await isActiveFamilyAccount() || await isSelfIndividualAccount() || await checkPermissions([...ACCESS_INVITATION_APPROVE_PERMISSIONS]);
+    if (!canApprove) return { success: false, error: 'Permission denied.' };
 
     try {
         const request = await prisma.request.findUnique({
@@ -224,6 +224,9 @@ export async function rejectRequest(requestId: string, notificationId: string): 
 
         if (!request || request.recipientId !== inviteeId) {
             return { success: false, error: 'Request not found or you do not have permission to reject it.' };
+        }
+        if (request.action === 'family_invitation' && !(await isActiveFamilyAccount())) {
+            return { success: false, error: 'Family invitations are only available to individual and dependent accounts.' };
         }
 
         await prisma.$transaction(async (tx) => {

@@ -5,22 +5,12 @@ import { FamilyManager } from "./family-manager";
 import { PartnerManager } from "./partner-manager";
 import { BackButton } from "@neup/components/elements/backButton";
 import { getActiveAccountId } from '@/services/account/verify';
-import { getUserProfile, checkPermissions } from '@/services/user';
+import { getUserProfile } from '@/services/user';
 import { notFound } from "next/navigation";
 import { TitleSet } from '@neup/components/elements/titleset';
 import { formMetadata } from '@neup/core/metadata';
-import { permission } from '@neup/logica/permission';
-import {
-    ACCESS_FAMILY_MEMBER_UPDATE_PERMISSIONS,
-    ACCESS_FAMILY_PARTNER_UPDATE_PERMISSIONS,
-} from '@/inapp/permissions/access-view-permissions';
 
 export const metadata: Metadata = formMetadata({ title: 'Family Management' });
-
-const pagePermissions = [
-    permission('access.family.member.update.self', 'for_individual', 'page'),
-    permission('access.family.partner.update.self', 'for_individual', 'page'),
-];
 
 export default async function FamilySharingPage({ searchParams }: { searchParams: Promise<{ workingProfile?: string }> }) {
     const { workingProfile } = await searchParams;
@@ -28,16 +18,12 @@ export default async function FamilySharingPage({ searchParams }: { searchParams
     const activeAccountId = await getActiveAccountId();
     if (!activeAccountId) return <p>Please log in.</p>;
 
-    const [canAddFamily, canAddPartner, activeProfile] = await Promise.all([
-        checkPermissions([...ACCESS_FAMILY_MEMBER_UPDATE_PERMISSIONS]),
-        checkPermissions([...ACCESS_FAMILY_PARTNER_UPDATE_PERMISSIONS]),
-        getUserProfile(activeAccountId),
-    ]);
+    const activeProfile = await getUserProfile(activeAccountId);
     const allowsFamilySettings =
         activeProfile?.accountType === 'individual' || activeProfile?.accountType === 'dependent';
-    if ((!canAddFamily && !canAddPartner) || !allowsFamilySettings) {
-        notFound();
-    }
+    if (!allowsFamilySettings) notFound();
+    const canAddFamily = true;
+    const canAddPartner = true;
 
     const familyGroups = await getFamilyGroups();
 

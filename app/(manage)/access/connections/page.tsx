@@ -9,15 +9,17 @@ import { formMetadata } from '@neup/core/metadata';
 import { ACCESS_CONNECTION_VIEW_PERMISSIONS } from '@/inapp/permissions/access-view-permissions';
 import { permission } from '@neup/logica/permission';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
+import { getPersonalAccountId } from '@/services/account/verify';
+import { isSelfIndividualOrDependentAccount } from '@/services/manage/people/access-policy';
 
-export const metadata: Metadata = formMetadata({ title: 'Connection Management' });
+export const metadata: Metadata = formMetadata({ title: 'Applications Connected' });
 
 const pagePermissions = [
   permission('access.connection.view.self', 'for_individual', 'page'),
 ];
 
 type PageProps = {
-  searchParams: Promise<{ selectedProfile?: string; mode?: string; workingProfile?: string }>;
+  searchParams: Promise<{ selectedProfile?: string; mode?: string; workingProfile?: string; application?: string }>;
 };
 
 function buildAccessHref(
@@ -59,11 +61,18 @@ function AccessSummary({ accessCount }: { accessCount: number }) {
 }
 
 export default async function ConnectionPage({ searchParams }: PageProps) {
-  const { selectedProfile, mode, workingProfile } = await searchParams;
+  const { selectedProfile, mode, workingProfile, application } = await searchParams;
+  const personalAccountId = await getPersonalAccountId();
+  const isViewingOwnIndividualOrDependent = Boolean(
+    personalAccountId &&
+    (!selectedProfile || selectedProfile === personalAccountId) &&
+    (!workingProfile || workingProfile === personalAccountId) &&
+    await isSelfIndividualOrDependentAccount(),
+  );
   const accessContext = await resolveAccessProfileContext({
     selectedProfile,
     workingProfile,
-    requiredPermissions: ACCESS_CONNECTION_VIEW_PERMISSIONS,
+    requiredPermissions: isViewingOwnIndividualOrDependent ? [] : ACCESS_CONNECTION_VIEW_PERMISSIONS,
   });
 
   if (!accessContext) {
@@ -71,7 +80,12 @@ export default async function ConnectionPage({ searchParams }: PageProps) {
   }
 
   const hrefContext = { selectedProfile: accessContext.selectedProfile, mode, workingProfile };
-  const connections = await getConnectionPageData(accessContext.selectedProfile, { skipPermissionCheck: true });
+  const allConnections = await getConnectionPageData(accessContext.selectedProfile, {
+    skipPermissionCheck: isViewingOwnIndividualOrDependent,
+  });
+  const connections = application
+    ? allConnections.filter((connection) => connection.appId === application)
+    : allConnections;
 
   return (
     <div className="grid gap-8">
@@ -79,9 +93,9 @@ export default async function ConnectionPage({ searchParams }: PageProps) {
 
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <h1 className="font-bold tracking-tight text-2xl leading-8">Connections</h1>
+          <h1 className="font-bold tracking-tight text-2xl leading-8">Applications Connected</h1>
           <p className="mt-1 text-muted-foreground text-sm leading-6">
-            All application connections on this account.
+            Applications connected to your account.
           </p>
         </div>
         <div className="flex shrink-0 items-center gap-1.5 rounded-md bg-muted px-2.5 py-1 text-xs text-muted-foreground">
@@ -95,7 +109,7 @@ export default async function ConnectionPage({ searchParams }: PageProps) {
           {connections.map((connection) => (
             <FlowLink
               key={connection.id}
-              href={buildAccessHref(`/access/connection/${connection.id}`, hrefContext)}
+              href={buildAccessHref(`/access/connections/${connection.id}`, hrefContext)}
               className="block"
             >
               <Card className="transition-colors hover:border-muted-foreground/40 hover:bg-muted/20">

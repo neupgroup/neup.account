@@ -5,7 +5,8 @@ import { Card, CardContent } from '@neup/components/ui/card';
 import { Shield, ChevronRight } from '@/components/icons';
 import { getDirectMembers } from '@/services/manage/access';
 import { getTeamAssetPageData } from '@/services/manage/access/page-data';
-import { getUserProfile, isRootUser } from '@/services/user';
+import { getAccountType, getUserProfile, isRootUser } from '@/services/user';
+import { getActiveAccountId, getPersonalAccountId } from '@/services/account/verify';
 import { AssetMemberLookupForm } from '../_components/asset-member-lookup-form';
 import { AddUserForm } from '../add-user-form';
 import { FlowLink } from '@/components/flow-link';
@@ -160,12 +161,14 @@ async function DirectAccountPage({
   accountId,
   mode,
   workingProfile,
+  skipPermissionCheck,
 }: {
   accountId: string;
   mode?: string;
   workingProfile?: string;
+  skipPermissionCheck: boolean;
 }) {
-  const { accountName, members } = await getDirectMembers(accountId, { skipPermissionCheck: true });
+  const { accountName, members } = await getDirectMembers(accountId, { skipPermissionCheck });
   const hrefContext = { selectedProfile: accountId, mode, workingProfile };
 
   return (
@@ -255,10 +258,21 @@ async function AssetMembersPage({
 
 export default async function TeamPage({ searchParams }: PageProps) {
   const { portfolio, asset, mode, workingProfile, selectedProfile } = await searchParams;
+  const [personalAccountId, activeAccountId] = await Promise.all([
+    getPersonalAccountId(),
+    getActiveAccountId(),
+  ]);
+  const isViewingOwnIndividualOrDependent = Boolean(
+    personalAccountId &&
+    activeAccountId === personalAccountId &&
+    (!selectedProfile || selectedProfile === personalAccountId) &&
+    (!workingProfile || workingProfile === personalAccountId) &&
+    ['individual', 'dependent'].includes(await getAccountType(personalAccountId) ?? ''),
+  );
   const accessContext = await resolveAccessProfileContext({
     selectedProfile,
     workingProfile,
-    requiredPermissions: ACCESS_TEAM_VIEW_PERMISSIONS,
+    requiredPermissions: isViewingOwnIndividualOrDependent ? [] : ACCESS_TEAM_VIEW_PERMISSIONS,
   });
 
   if (!accessContext) notFound();
@@ -284,6 +298,7 @@ export default async function TeamPage({ searchParams }: PageProps) {
       accountId={accessContext.selectedProfile}
       mode={mode}
       workingProfile={workingProfile}
+      skipPermissionCheck={isViewingOwnIndividualOrDependent}
     />
   );
 }

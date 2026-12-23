@@ -382,7 +382,7 @@ export type DirectMember = {
  */
 export async function getDirectMembers(
   accountId: string,
-  _options: { skipPermissionCheck?: boolean } = {},
+  options: { skipPermissionCheck?: boolean } = {},
 ): Promise<{ accountName: string; members: DirectMember[] }> {
   /**
    * ::neup.documentation::manage-access-get-direct-members
@@ -405,7 +405,11 @@ export async function getDirectMembers(
    * ::end
    */
   const activeAccountId = await getActiveAccountId();
-  if (!activeAccountId || activeAccountId !== accountId || !(await checkPermissions([...ACCESS_TEAM_VIEW_PERMISSIONS]))) return { accountName: accountId, members: [] };
+  if (
+    !activeAccountId ||
+    activeAccountId !== accountId ||
+    (!options.skipPermissionCheck && !(await checkPermissions([...ACCESS_TEAM_VIEW_PERMISSIONS])))
+  ) return { accountName: accountId, members: [] };
 
   try {
     const [accountProfile, grants, activeMemberships, pendingInvitations] = await Promise.all([

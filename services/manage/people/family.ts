@@ -4,7 +4,8 @@ import { permission } from '@neup/logica/permission';
 import prisma from '@neup/core/database/prisma';
 import { getActiveAccountId } from '@/services/account/verify';
 import { logError } from '@neup/logica/logger/files';
-import { getUserProfile, checkPermissions } from '@/services/user';
+import { getUserProfile } from '@/services/user';
+import { isActiveFamilyAccount } from '@/services/manage/people/access-policy';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import {
@@ -45,6 +46,7 @@ async function createInvite(
   neupId: string,
   type: 'member' | 'partner'
 ): Promise<{ success: boolean; error?: string }> {
+  if (!(await isActiveFamilyAccount())) return { success: false, error: 'Family sharing is only available to individual and dependent accounts.' };
   const inviterAccountId = await getActiveAccountId();
   if (!inviterAccountId) return { success: false, error: 'User not authenticated.' };
 
@@ -135,8 +137,7 @@ async function createInvite(
 export async function addFamilyMember(
   formData: FormData
 ): Promise<{ success: boolean; error?: string }> {
-  const canAdd = await checkPermissions([...ACCESS_FAMILY_MEMBER_UPDATE_PERMISSIONS]);
-  if (!canAdd) return { success: false, error: 'Permission denied.' };
+  if (!(await isActiveFamilyAccount())) return { success: false, error: 'Family sharing is only available to individual and dependent accounts.' };
 
   const validation = addAccountSchema.safeParse({
     neupId: formData.get('neupId'),
@@ -156,8 +157,7 @@ export async function addFamilyMember(
 export async function addPartner(
   formData: FormData
 ): Promise<{ success: boolean; error?: string }> {
-  const canAdd = await checkPermissions([...ACCESS_FAMILY_PARTNER_UPDATE_PERMISSIONS]);
-  if (!canAdd) return { success: false, error: 'Permission denied.' };
+  if (!(await isActiveFamilyAccount())) return { success: false, error: 'Family sharing is only available to individual and dependent accounts.' };
 
   const validation = addAccountSchema.safeParse({
     neupId: formData.get('neupId'),
@@ -173,11 +173,7 @@ export async function addPartner(
 
 // --- DATA FETCHING FOR DISPLAY ---
 async function fetchFamilyGroups(): Promise<FamilyGroup[]> {
-  const [canManageMembers, canManagePartners] = await Promise.all([
-    checkPermissions([...ACCESS_FAMILY_MEMBER_UPDATE_PERMISSIONS]),
-    checkPermissions([...ACCESS_FAMILY_PARTNER_UPDATE_PERMISSIONS]),
-  ]);
-  if (!canManageMembers && !canManagePartners) return [];
+  if (!(await isActiveFamilyAccount())) return [];
   
   const accountId = await getActiveAccountId();
   if (!accountId) return [];
@@ -258,8 +254,7 @@ export async function removeFamilyMember(
   const removerId = await getActiveAccountId();
   if (!removerId) return { success: false, error: 'User not authenticated.' };
 
-  const canRemoveFamily = await checkPermissions([...ACCESS_FAMILY_MEMBER_UPDATE_PERMISSIONS]);
-  const canRemovePartner = await checkPermissions([...ACCESS_FAMILY_PARTNER_UPDATE_PERMISSIONS]);
+  if (!(await isActiveFamilyAccount())) return { success: false, error: 'Family sharing is only available to individual and dependent accounts.' };
 
   try {
     const family = await prisma.family.findUnique({

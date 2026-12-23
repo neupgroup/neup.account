@@ -14,7 +14,7 @@ import { getAccessAssetGroup } from '@/services/manage/access/assets';
 import { bulkAssignPermissionsFromForm } from '@/services/manage/access/actions';
 import { AssignPermissionsWizard } from '../_components/assign-permissions-wizard';
 import { getConnectionDetail } from '@/services/manage/access/connection-actions';
-import { AssignAppAccessForm } from '../connection/assign-app-access-form';
+import { AssignAppAccessForm } from '../connections/assign-app-access-form';
 import {
   getDirectMemberDetail,
   getPortfolioMemberDetail,
@@ -245,7 +245,7 @@ export default async function AssignPermissionsPage({ searchParams }: PageProps)
 
     return (
       <div className="grid gap-8">
-        <BackButton backsTo={appendAccessContext(`/access/connection/${connection.id}`)} />
+        <BackButton backsTo={appendAccessContext(`/access/connections/${connection.id}`)} />
         <TitleSet level={1}
           title={selectedMember ? 'Edit Connection Access' : 'Add People to This Connection'}
           subtitle={

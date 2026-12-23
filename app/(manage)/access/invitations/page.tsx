@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useTransition } from 'react';
-import { notFound } from 'next/navigation';
 import { useSearchParams } from 'next/navigation';
 import { useToast } from '@neup/core/hooks/useToast';
 import { getInvitations, acceptRequest, rejectRequest } from '@/services/manage/people/invitations';
@@ -108,11 +107,10 @@ export default function InvitationsPage() {
     const backParams = new URLSearchParams();
     if (workingProfile) backParams.set('workingProfile', workingProfile);
     const backHref = backParams.size ? `/access?${backParams.toString()}` : '/access';
-    const { permissions, loading: sessionLoading } = useSession();
+    const { permissions, loading: sessionLoading, profile } = useSession();
     const [invitations, setInvitations] = useState<Invitation[]>([]);
     const [pageLoading, setPageLoading] = useState(true);
-    const canViewInvitations = hasAnyPermission(permissions, [...ACCESS_INVITATIONS_VIEW_PERMISSIONS]);
-    const canApproveInvitations = hasAnyPermission(permissions, [...ACCESS_INVITATION_APPROVE_PERMISSIONS]);
+    const canApproveInvitations = profile?.accountType === 'individual' || profile?.accountType === 'dependent' || hasAnyPermission(permissions, [...ACCESS_INVITATION_APPROVE_PERMISSIONS]);
 
     const fetchInvitations = async () => {
         setPageLoading(true);
@@ -122,19 +120,10 @@ export default function InvitationsPage() {
     };
 
     useEffect(() => {
-        if (!sessionLoading && !canViewInvitations) {
-            setInvitations([]);
-            setPageLoading(false);
-            return;
-        }
         if (!sessionLoading) {
             fetchInvitations();
         }
-    }, [sessionLoading, canViewInvitations]);
-
-    if (!sessionLoading && !canViewInvitations) {
-        notFound();
-    }
+    }, [sessionLoading]);
 
     return (
         <div className="grid gap-8">

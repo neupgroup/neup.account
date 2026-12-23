@@ -705,12 +705,12 @@ export async function assignAppAccessToAccount(input: {
       }
     });
 
-    revalidatePath('/access/connection');
+    revalidatePath('/access/connections');
+    revalidatePath(`/application/${appId}/access`);
     if (input.connectionId) {
-      revalidatePath(`/access/connection/${input.connectionId}`);
+      revalidatePath(`/access/connections/${input.connectionId}`);
     }
-    revalidatePath('/access/application');
-    revalidatePath(`/access/application?application=${appId}`);
+    revalidatePath('/access/connections');
     return {
       success: true,
       invited: false,
@@ -745,7 +745,8 @@ export async function revokeAppAccessFromAccount(input: {
       });
     });
 
-    revalidatePath('/access/connection');
+    revalidatePath('/access/connections');
+    revalidatePath(`/application/${input.appId}/access`);
     return { success: true };
   } catch (error) {
     await logError('database', error, `revokeAppAccessFromAccount:${input.appId}:${input.memberId}`);

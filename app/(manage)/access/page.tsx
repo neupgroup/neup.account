@@ -116,12 +116,11 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
   ]);
   const canViewTeam = true;
   const canViewConnections = true;
-  const canViewApplications = true;
   const showLinkedAccounts = true;
   const canCreateBrand = accessContext.isSelf && activeProfile?.accountType === 'individual';
   const canCreateDependent = canCreateBrand;
   const canViewManageAccounts = canCreateBrand || accessContext.isSelf;
-  const canViewFamily = true;
+  const canViewFamily = activeProfile?.accountType === 'individual' || activeProfile?.accountType === 'dependent';
   const canViewInvitations = true;
   const canBlockUsers = true;
   const accountsToShow =
@@ -141,11 +140,9 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
       name={directGroup.name}
       description="Direct access grants on this account."
       membersHref={buildAccessHref('/access/team', childHrefContext)}
-      connectionsHref={buildAccessHref('/access/connection', childHrefContext)}
-      applicationsHref={buildAccessHref('/access/application', childHrefContext)}
+      connectionsHref={buildAccessHref('/access/connections', childHrefContext)}
       showMembers={canViewTeam}
       showConnections={canViewConnections}
-      showApplications={canViewApplications}
     >
       {(showLinkedAccounts || canCreateBrand) && (
         <div className="space-y-2">

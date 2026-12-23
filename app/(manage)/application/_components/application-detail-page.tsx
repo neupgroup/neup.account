@@ -10,7 +10,7 @@ entry stays in the same server-rendered context.
 */
 
 import { notFound } from 'next/navigation';
-import { BackButton } from '@neup/components/elements/backButton';
+import Link from 'next/link';
 import { Badge } from '@neup/components/ui/badge';
 import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { ApplicationDangerZone } from '@/app/(manage)/application/_components/application-danger-zone';
@@ -56,7 +56,6 @@ function getManagementCardIcon(key: string): 'configuration' | 'application' | '
 }
 
 export async function ApplicationDetailPage({ applicationId, mode, workingProfile }: Props) {
-  const modeSuffix = mode === 'root' ? '&mode=root' : '';
   const queryContext = { ...(mode ? { mode } : {}), ...(workingProfile ? { workingProfile } : {}) };
   const listParams = new URLSearchParams(queryContext);
   const applicationListHref = listParams.size ? `/application?${listParams.toString()}` : '/application';
@@ -115,9 +114,9 @@ export async function ApplicationDetailPage({ applicationId, mode, workingProfil
     permissions.canViewApplicationAccess
       ? {
           key: 'access',
-          href: `/access/application?application=${encodeURIComponent(applicationId)}${modeSuffix}${workingProfile ? `&workingProfile=${encodeURIComponent(workingProfile)}` : ''}`,
-          title: 'Access',
-          description: 'View who owns and has access to this application.',
+          href: applicationHref('/application/access', applicationId, queryContext),
+          title: 'Access & Sharing',
+          description: 'Grant this application to other accounts and manage their roles.',
         }
       : null,
     logPermissions.canViewLogs
@@ -140,7 +139,12 @@ export async function ApplicationDetailPage({ applicationId, mode, workingProfil
 
   return (
     <div className="grid gap-6">
-      <BackButton backsTo={applicationListHref} />
+      <Link
+        href={applicationListHref}
+        className="inline-flex w-fit items-center rounded-md pl-0 text-muted-foreground transition-colors hover:bg-transparent hover:text-foreground hover:underline"
+      >
+        &lt; Go back
+      </Link>
 
       <div className="flex items-start gap-4">
         <div className="flex items-center gap-3">

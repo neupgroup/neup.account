@@ -2,13 +2,12 @@
 
 import { permission } from '@neup/logica/permission';
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState, useTransition } from "react";
+import { useMemo, useState, useTransition } from "react";
 import { NavLink } from "@neup/components/ui/nav-link"
 import { Button } from "@neup/components/ui/button"
 import { type NavSection, navItems, allPermissionsMap, withWorkingProfile } from "./nav-data"
 import { Skeleton } from "@neup/components/ui/skeleton";
 import { useSession } from "@/inapp/auth/session-context";
-import { getWorkingProfileSummary } from "@/components/working-profile-summary";
 import { switchToPersonal } from "@/services/auth/switch";
 import { hasAnyPermission, PROFILE_NAV_PERMISSIONS } from "@/inapp/permissions/profile-permissions";
 import { DATA_PRIVACY_NAV_PERMISSIONS } from "@/inapp/permissions/data-permissions";
@@ -23,39 +22,23 @@ const componentPermissions = [
     permission('payment.purchase_neup_pro.view', 'for_individual', 'component'),
 ];
 
-export function DashboardNav() {
+type DashboardNavProps = {
+    activeProfile: { displayName: string | null; neupId: string | null } | null;
+    activePermissions: string[] | null;
+    activeAccountLoading: boolean;
+    activeIsManaging: boolean;
+};
+
+export function DashboardNav({ activeProfile, activePermissions, activeAccountLoading, activeIsManaging }: DashboardNavProps) {
     const pathname = usePathname();
     const router = useRouter();
     const searchParams = useSearchParams();
-    const { permissions, isManaging, profile, loading, refetch } = useSession();
+    const { refetch, loading: sessionLoading } = useSession();
     const [isSwitching, startSwitchTransition] = useTransition();
-    const [workingProfileNeupId, setWorkingProfileNeupId] = useState<string | null>(null);
-    const [workingProfileName, setWorkingProfileName] = useState<string | null>(null);
     const workingProfile = searchParams.get('workingProfile')?.trim() || null;
-
-    useEffect(() => {
-        let isMounted = true;
-
-        if (!workingProfile) {
-            setWorkingProfileNeupId(null);
-            setWorkingProfileName(null);
-            return () => { isMounted = false; };
-        }
-
-        getWorkingProfileSummary(workingProfile)
-            .then((summary) => {
-                if (!isMounted) return;
-                setWorkingProfileNeupId(summary?.neupIdPrimary ?? null);
-                setWorkingProfileName(summary?.nameDisplay ?? null);
-            })
-            .catch(() => {
-                if (!isMounted) return;
-                setWorkingProfileNeupId(null);
-                setWorkingProfileName(null);
-            });
-
-        return () => { isMounted = false; };
-    }, [workingProfile]);
+    const permissions = activePermissions;
+    const isManaging = activeIsManaging;
+    const loading = sessionLoading || activeAccountLoading;
 
     const handleSwitchBack = () => {
         startSwitchTransition(async () => {
@@ -85,9 +68,9 @@ export function DashboardNav() {
         const visibleRootNav = navItemsWithPerms(navItems.rootNav);
         const visibleAccountNav = navItemsWithPerms(accountNavItems);
 
-        const activeNeupId = workingProfileNeupId || profile?.neupIdPrimary || null;
+        const activeNeupId = activeProfile?.neupId ?? null;
         const primaryNeupId = activeNeupId ? `@${activeNeupId}` : 'NeupID';
-        const title = isManaging ? (workingProfileName || profile?.nameDisplay) : primaryNeupId;
+        const title = isManaging ? (activeProfile?.displayName || 'Account') : primaryNeupId;
 
         const config: NavSection[] = [];
 
@@ -120,7 +103,7 @@ export function DashboardNav() {
 
         return config;
 
-    }, [permissions, isManaging, profile, loading, workingProfileName, workingProfileNeupId]);
+    }, [permissions, isManaging, activeProfile, loading]);
 
     // Find the single active item: the one with the longest href that matches the current path
     const activeHref = useMemo(() => {

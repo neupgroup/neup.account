@@ -1,26 +1,83 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { DashboardNav } from '@/components/dashboard-nav';
 import { AuthProxy } from '@/components/auth/auth-proxy';
 import { useSession } from '@/inapp/auth/session-context';
 import { NeupIdLogo } from '@/components/neupid-logo';
+import { getWorkingProfileSummary, type WorkingProfileSummary } from '@/components/working-profile-summary';
 import { HeaderAddSidebarFullScreenV1 } from '@neup/components/layout/header.addSidebar.fullScreen.v1';
 
-// Read the current app session and pass its display fields into the shared full-screen shell.
+// Resolve the active working account once so the header and sidebar show the same profile.
 function DashboardFullScreenShell({ children }: { children: ReactNode }) {
-  const { profile } = useSession();
+  const { profile, permissions, personalAccountId, isManaging } = useSession();
+  const searchParams = useSearchParams();
+  const requestedWorkingProfile = searchParams.get('workingProfile')?.trim() || null;
+  const hasDifferentWorkingProfile = Boolean(
+    requestedWorkingProfile && requestedWorkingProfile !== personalAccountId,
+  );
+  const [workingProfile, setWorkingProfile] = useState<WorkingProfileSummary | null>(null);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    if (!hasDifferentWorkingProfile || !requestedWorkingProfile) {
+      setWorkingProfile(null);
+      return () => { isMounted = false; };
+    }
+
+    setWorkingProfile(null);
+    getWorkingProfileSummary(requestedWorkingProfile)
+      .then((summary) => {
+        if (isMounted) setWorkingProfile(summary);
+      })
+      .catch(() => {
+        if (isMounted) setWorkingProfile(null);
+      });
+
+    return () => { isMounted = false; };
+  }, [hasDifferentWorkingProfile, requestedWorkingProfile]);
+
+  const workingProfileIsResolved = workingProfile?.accountId === requestedWorkingProfile;
+  const activeProfile = hasDifferentWorkingProfile
+    ? workingProfileIsResolved && workingProfile ? {
+        displayName: workingProfile.nameDisplay,
+        displayImage: workingProfile.displayImage,
+        neupId: workingProfile.neupIdPrimary,
+      } : null
+    : {
+        displayName: profile?.nameDisplay ?? profile?.displayName ?? null,
+        displayImage: profile?.accountPhoto ?? null,
+        neupId: profile?.neupIdPrimary ?? profile?.neupId ?? null,
+      };
+  const activePermissions = hasDifferentWorkingProfile
+    ? workingProfileIsResolved && workingProfile ? workingProfile.permissions : null
+    : permissions;
+  const activeAccountLoading = hasDifferentWorkingProfile && !activeProfile;
+  const activeIsManaging = hasDifferentWorkingProfile || isManaging;
+  const activeProfileHref = requestedWorkingProfile
+    ? `/profile?workingProfile=${encodeURIComponent(requestedWorkingProfile)}`
+    : '/profile';
 
   return (
     <HeaderAddSidebarFullScreenV1
       brand={<NeupIdLogo iconHref="/home" textHref="/home" />}
-      profileHref="/profile"
+      profileHref={activeProfileHref}
       profile={{
-        displayName: profile?.nameDisplay ?? profile?.displayName ?? null,
-        displayImage: profile?.accountPhoto ?? null,
-        neupId: profile?.neupIdPrimary ?? profile?.neupId ?? null,
+        displayName: activeProfile?.displayName ?? null,
+        displayImage: activeProfile?.displayImage ?? null,
+        neupId: activeProfile?.neupId ?? null,
       }}
-      navigation={<DashboardNav />}
+      navigation={(
+        <DashboardNav
+          activeProfile={activeProfile}
+          activePermissions={activePermissions}
+          activeAccountLoading={activeAccountLoading}
+          activeIsManaging={activeIsManaging}
+        />
+      )}
     >
       {children}
     </HeaderAddSidebarFullScreenV1>

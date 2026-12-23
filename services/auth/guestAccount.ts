@@ -1,10 +1,58 @@
 import prisma from '@neup/core/database/prisma';
 import { logError } from '@neup/logica/logger/files';
 import crypto from 'crypto';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import type { StoredAccount } from '@/services/account/session';
 
 const GUEST_SESSION_DURATION_DAYS = 365;
 const ONE_MONTH_MS = 30 * 24 * 60 * 60 * 1000;
+const BOT_DEFINITIONS_URL = 'https://raw.githubusercontent.com/neupgroup/BotDefinitions/refs/heads/main/bots.txt';
+const BOT_DEFINITIONS_PATH = path.join(process.cwd(), 'local', 'bots.txt');
+const BOT_DEFINITIONS_CACHE_MS = 24 * 60 * 60 * 1000;
+
+let botPatterns: RegExp[] | null = null;
+let botPatternsLoadedAt = 0;
+
+/** Loads crawler patterns from the mounted file, refreshing from the source repo when needed. */
+async function getBotPatterns(): Promise<RegExp[]> {
+  if (botPatterns && Date.now() - botPatternsLoadedAt < BOT_DEFINITIONS_CACHE_MS) return botPatterns;
+
+  try {
+    let contents: string;
+    try {
+      contents = await readFile(BOT_DEFINITIONS_PATH, 'utf8');
+    } catch {
+      const response = await fetch(BOT_DEFINITIONS_URL, { cache: 'no-store', signal: AbortSignal.timeout(5_000) });
+      if (!response.ok) throw new Error(`Bot definitions fetch failed (${response.status})`);
+      contents = await response.text();
+    }
+
+    const parsed = contents.split(/\r?\n/).map((line) => line.trim()).filter(Boolean).map((line) => {
+      if (!line.startsWith('/') || line.lastIndexOf('/') === 0) throw new Error('Invalid bot definition line');
+      const delimiter = line.lastIndexOf('/');
+      return new RegExp(line.slice(1, delimiter), line.slice(delimiter + 1));
+    });
+    if (parsed.length === 0) throw new Error('Bot definitions are empty');
+    botPatterns = parsed;
+    botPatternsLoadedAt = Date.now();
+  } catch (error) {
+    await logError('auth', error, 'load_bot_definitions');
+    if (!botPatterns) botPatterns = [];
+    botPatternsLoadedAt = Date.now();
+  }
+  return botPatterns;
+}
+
+/** Returns whether the request user agent matches a named crawler definition. */
+export async function isNamedBotUserAgent(userAgent: string): Promise<boolean> {
+  if (!userAgent.trim()) return false;
+  const patterns = await getBotPatterns();
+  return patterns.some((pattern) => {
+    pattern.lastIndex = 0;
+    return pattern.test(userAgent);
+  });
+}
 
 /**
  * Creates a new guest Account + AuthnSession in a single transaction.
@@ -74,6 +122,7 @@ export async function resolveGuestAccount(
   }
 ): Promise<{ accountId: string; sessionId: string; sessionKey: string } | null> {
   try {
+    if (await isNamedBotUserAgent(input.userAgent)) return null;
     const linkedAccountId = input.linkedAccountId ?? null;
     const activeAccount = input.activeAccount ?? null;
 

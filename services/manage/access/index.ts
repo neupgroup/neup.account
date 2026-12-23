@@ -171,7 +171,7 @@ const statusOrder: Record<UserAccess['status'], number> = {
  */
 export async function getAccessList(accountId: string): Promise<UserAccess[]> {
   const activeAccountId = await getActiveAccountId();
-  if (!activeAccountId || activeAccountId !== accountId || !(await checkPermissions([...ACCESS_TEAM_VIEW_PERMISSIONS]))) return [];
+  if (!activeAccountId || activeAccountId !== accountId) return [];
   try {
     const grants = await prisma.member.findMany({
       where: {
@@ -235,7 +235,7 @@ export async function getAccessList(accountId: string): Promise<UserAccess[]> {
  */
 export async function getAccessListByGrant(accountId: string): Promise<UserAccessGrant[]> {
   const activeAccountId = await getActiveAccountId();
-  if (!activeAccountId || activeAccountId !== accountId || !(await checkPermissions([...ACCESS_TEAM_VIEW_PERMISSIONS]))) return [];
+  if (!activeAccountId || activeAccountId !== accountId) return [];
   try {
     const grants = await prisma.member.findMany({
       where: {
@@ -307,10 +307,8 @@ export async function getDirectAccessGroup(
   accountId: string,
   options: { skipPermissionCheck?: boolean } = {},
 ): Promise<DirectAccessGroup | null> {
-  if (!options.skipPermissionCheck) {
-    const activeAccountId = await getActiveAccountId();
-    if (!activeAccountId || activeAccountId !== accountId || !(await checkPermissions([...ACCESS_TEAM_VIEW_PERMISSIONS]))) return null;
-  }
+  const activeAccountId = await getActiveAccountId();
+  if (!activeAccountId || activeAccountId !== accountId) return null;
 
   try {
     const [accountProfile, grants] = await Promise.all([
@@ -407,8 +405,7 @@ export async function getDirectMembers(
   const activeAccountId = await getActiveAccountId();
   if (
     !activeAccountId ||
-    activeAccountId !== accountId ||
-    (!options.skipPermissionCheck && !(await checkPermissions([...ACCESS_TEAM_VIEW_PERMISSIONS])))
+    activeAccountId !== accountId
   ) return { accountName: accountId, members: [] };
 
   try {
@@ -544,7 +541,7 @@ export async function getAccessDetails(permitId: string): Promise<AccessDetails 
             return null;
         }
         const activeAccountId = await getActiveAccountId();
-        if (!activeAccountId || grant.accessTo !== activeAccountId || !(await checkPermissions([...ACCESS_TEAM_VIEW_PERMISSIONS]))) return null;
+        if (!activeAccountId || grant.accessTo !== activeAccountId) return null;
 
         // In member: accessTo = the account being managed,
         // memberId = the accessor who was granted access (grantedTo).
@@ -850,9 +847,6 @@ export async function getDirectMemberDetail(
 ): Promise<DirectMemberDetail | null> {
   const activeAccountId = await getActiveAccountId();
   if (!activeAccountId || activeAccountId !== accessTo) return null;
-  const canView = await checkPermissions([...ACCESS_TEAM_VIEW_PERMISSIONS]);
-  if (!canView) return null;
-
   try {
     const [profile, grants, membership, pendingInvitation] = await Promise.all([
       getUserProfile(memberAccountId),

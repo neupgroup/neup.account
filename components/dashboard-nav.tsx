@@ -11,7 +11,7 @@ import { useSession } from "@/inapp/auth/session-context";
 import { switchToPersonal } from "@/services/auth/switch";
 import { hasAnyPermission, PROFILE_NAV_PERMISSIONS } from "@/inapp/permissions/profile-permissions";
 import { DATA_PRIVACY_NAV_PERMISSIONS } from "@/inapp/permissions/data-permissions";
-import { ArrowLeft } from '@/components/icons';
+import { RefreshCw } from '@/components/icons';
 
 const componentPermissions = [
     permission('neup_account.notifications.list', 'for_individual', 'component'),
@@ -60,8 +60,7 @@ export function DashboardNav({ activeProfile, activePermissions, activeAccountLo
         };
 
         const accountNavItems = isManaging
-            ? navItems.accountNav
-                .concat([{ href: '__switch_back__', label: 'Switch Back', description: 'Return to your personal account.', icon: ArrowLeft }])
+            ? [{ href: '__switch_back__', label: 'Switch Back', description: 'Return to your personal account.', icon: RefreshCw }, ...navItems.accountNav]
             : navItems.accountNav;
 
         const visibleNeupIdNav = navItems.neupIdNav;
@@ -153,7 +152,7 @@ export function DashboardNav({ activeProfile, activePermissions, activeAccountLo
                                         key="switch-back"
                                         onClick={handleSwitchBack}
                                         disabled={isSwitching}
-                                        className="w-full justify-start rounded-full text-base transition-colors md:text-sm hover:bg-primary/10 hover:text-primary-hover active:bg-primary/20"
+                                        className="w-full rounded-full px-3 py-2 text-sm tracking-normal text-muted-foreground transition-colors duration-600 hover:bg-primary/10 hover:text-primary-hover active:bg-primary/20 active:text-primary-active"
                                         alignment="left"
                                         preIcon={item.icon ? <item.icon className="h-4 w-4 shrink-0" aria-hidden="true" /> : undefined}
                                      htmlType="button">

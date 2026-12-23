@@ -7,7 +7,7 @@ import {
     Card,
     CardContent,
 } from "@neup/components/ui/card";
-import { ArrowLeft } from "@/components/icons";
+import { RefreshCw } from "@/components/icons";
 import { type NavSection, navItems, allPermissionsMap, withWorkingProfile } from "./nav-data";
 import { ListItem } from "@/components/ui/ListItem";
 import { useSession } from "@/inapp/auth/session-context";
@@ -82,7 +82,7 @@ export function MobileNav() {
         
         const accountNavItems = isManaging
             ? navItems.accountNav
-                .concat([{ href: '__switch_back__', label: 'Switch Back', description: 'Return to your personal account.', icon: ArrowLeft }])
+                .concat([{ href: '__switch_back__', label: 'Switch Back', description: 'Return to your personal account.', icon: RefreshCw }])
             : navItems.accountNav;
 
         const visibleNeupIdNav = navItemsWithPerms(navItems.neupIdNav);

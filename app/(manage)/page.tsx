@@ -3,7 +3,7 @@ import HomePage from "./home/page";
 
 export const dynamic = 'force-dynamic';
 
-export default function ManagePage() {
+export default function ManagePage({ searchParams }: { searchParams: Promise<{ workingProfile?: string }> }) {
   return (
     <>
       {/* Mobile-only Navigation View - Always render MobileNav for small screens */}
@@ -13,7 +13,7 @@ export default function ManagePage() {
 
       {/* Desktop View - Renders the home page content */}
       <div className="hidden lg:block">
-        <HomePage />
+        <HomePage searchParams={searchParams} />
       </div>
     </>
   );

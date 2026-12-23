@@ -436,3 +436,11 @@ Fields:
 > valid_till: DateTime;
 > details: Json, default: [];
 .. app_id references application.id;
+
+Table: portfolios, Model: Portfolio
+Fields:
+> id: String, primary key, default: gen_random_uuid();
+> name: String;
+> created_on: DateTime, default: now();
+> account_id: String, nullable, unique;
+.. account_id references account.id;

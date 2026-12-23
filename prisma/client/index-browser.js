@@ -142,6 +142,13 @@ exports.Prisma.LinkedAccountScalarFieldEnum = {
   tokenData: 'tokenData'
 };
 
+exports.Prisma.PortfolioScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  createdOn: 'createdOn',
+  accountId: 'accountId'
+};
+
 exports.Prisma.ResourceScalarFieldEnum = {
   id: 'id',
   type: 'type',
@@ -546,6 +553,7 @@ exports.AccessType = exports.$Enums.AccessType = {
 exports.Prisma.ModelName = {
   Account: 'Account',
   LinkedAccount: 'LinkedAccount',
+  Portfolio: 'Portfolio',
   Resource: 'Resource',
   AccountTypeIndividual: 'AccountTypeIndividual',
   AccountTypeBrand: 'AccountTypeBrand',

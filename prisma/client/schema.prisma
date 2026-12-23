@@ -8,15 +8,16 @@ datasource db {
 }
 
 model Account {
-  id              String   @id(map: "accounts_pkey") @default(uuid())
+  id              String     @id(map: "accounts_pkey") @default(uuid())
   displayName     String?
-  accountType     String   @default("individual")
+  accountType     String     @default("individual")
   displayImage    String?
   status          String?
-  isVerified      Boolean  @default(false)
+  isVerified      Boolean    @default(false)
   details         Json?
-  createdAt       DateTime @default(now())
+  createdAt       DateTime   @default(now())
   linkedAccountId String?
+  portfolio       Portfolio?
 
   developedApplications   Application[]            @relation("ApplicationDeveloper")
   brandProfile            AccountTypeBrand?
@@ -73,6 +74,17 @@ model LinkedAccount {
   @@index([connectedBy], map: "linked_accounts_connected_by_idx")
   @@index([ownerId], map: "linked_accounts_owner_id_idx")
   @@map("linked_accounts")
+}
+
+model Portfolio {
+  id        String   @id @default(uuid())
+  name      String
+  createdOn DateTime @default(now()) @map("created_on")
+  accountId String?  @unique(map: "portfolios_account_id_key") @map("account_id")
+
+  account Account? @relation(fields: [accountId], references: [id], onDelete: SetNull, map: "portfolios_account_id_fkey")
+
+  @@map("portfolios")
 }
 
 model Resource {

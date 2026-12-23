@@ -5,19 +5,9 @@ import { TitleSet } from '@neup/components/elements/titleset';
 import { getDirectAccessGroup } from '@/services/manage/access';
 import { AccessGroupView } from './_components/access-group-view';
 import { AccessibleAccountsList } from './_components/accessible-accounts-list';
-import { LINKED_ACCOUNT_NAV_PERMISSIONS } from '@/inapp/permissions/linked-account-permissions';
 import { getUserProfile } from '@/services/user';
 import { getAccessibleAccounts } from '@/services/manage/accounts';
-import { hasAnyPermission } from '@/inapp/permissions/profile-permissions';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
-import {
-  ACCESS_BLOCK_VIEW_PERMISSIONS,
-  ACCESS_CONNECTION_VIEW_PERMISSIONS,
-  ACCESS_FAMILY_MEMBER_UPDATE_PERMISSIONS,
-  ACCESS_FAMILY_PARTNER_UPDATE_PERMISSIONS,
-  ACCESS_INVITATIONS_VIEW_PERMISSIONS,
-  ACCESS_TEAM_VIEW_PERMISSIONS,
-} from '@/inapp/permissions/access-view-permissions';
 import { formMetadata } from '@neup/core/metadata';
 import { getPersonalAccountId } from '@/services/account/verify';
 import { logActivity } from '@/services/log-actions';
@@ -124,24 +114,16 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
   const [activeProfile] = await Promise.all([
     getUserProfile(selectedAccountId),
   ]);
-  if (accessContext.accessMode === 'self' && accessContext.permissions.length === 0 && activeProfile?.accountType !== 'individual') {
-    notFound();
-  }
-  const permissions = accessContext.permissions;
-  const allowsFamilySettings =
-    activeProfile?.accountType === 'individual' || activeProfile?.accountType === 'dependent';
-  const canViewTeam = hasAnyPermission(permissions, ACCESS_TEAM_VIEW_PERMISSIONS);
-  const canViewConnections = hasAnyPermission(permissions, ACCESS_CONNECTION_VIEW_PERMISSIONS);
+  const canViewTeam = true;
+  const canViewConnections = true;
   const canViewApplications = true;
-  const showLinkedAccounts = hasAnyPermission(permissions, LINKED_ACCOUNT_NAV_PERMISSIONS);
+  const showLinkedAccounts = true;
   const canCreateBrand = accessContext.isSelf && activeProfile?.accountType === 'individual';
   const canCreateDependent = canCreateBrand;
   const canViewManageAccounts = canCreateBrand || accessContext.isSelf;
-  const canViewFamily =
-    allowsFamilySettings &&
-    hasAnyPermission(permissions, [...ACCESS_FAMILY_MEMBER_UPDATE_PERMISSIONS, ...ACCESS_FAMILY_PARTNER_UPDATE_PERMISSIONS]);
-  const canViewInvitations = hasAnyPermission(permissions, ACCESS_INVITATIONS_VIEW_PERMISSIONS);
-  const canBlockUsers = hasAnyPermission(permissions, ACCESS_BLOCK_VIEW_PERMISSIONS);
+  const canViewFamily = true;
+  const canViewInvitations = true;
+  const canBlockUsers = true;
   const accountsToShow =
     canViewManageAccounts && accessContext.isSelf && accessContext.isWorkingAsSignedIn
       ? await getAccessibleAccounts()

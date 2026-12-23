@@ -305,10 +305,12 @@ export type DirectAccessGroup = {
  */
 export async function getDirectAccessGroup(
   accountId: string,
-  _options: { skipPermissionCheck?: boolean } = {},
+  options: { skipPermissionCheck?: boolean } = {},
 ): Promise<DirectAccessGroup | null> {
-  const activeAccountId = await getActiveAccountId();
-  if (!activeAccountId || activeAccountId !== accountId || !(await checkPermissions([...ACCESS_TEAM_VIEW_PERMISSIONS]))) return null;
+  if (!options.skipPermissionCheck) {
+    const activeAccountId = await getActiveAccountId();
+    if (!activeAccountId || activeAccountId !== accountId || !(await checkPermissions([...ACCESS_TEAM_VIEW_PERMISSIONS]))) return null;
+  }
 
   try {
     const [accountProfile, grants] = await Promise.all([

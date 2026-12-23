@@ -19,7 +19,6 @@ import { PROFILE_NAV_PERMISSIONS } from "@/inapp/permissions/profile-permissions
 import { DATA_PRIVACY_NAV_PERMISSIONS } from "@/inapp/permissions/data-permissions";
 import {
     ACCESS_BLOCK_VIEW_PERMISSIONS,
-    ACCESS_VIEW_PERMISSIONS,
 } from "@/inapp/permissions/access-view-permissions";
 
 const navPermissions = [
@@ -149,7 +148,7 @@ export const allPermissionsMap: Record<string, string[]> = {
     "Notifications": ['neup_account.notifications.list'],
     "Password & Security": [],
     "Data & Privacy": [...DATA_PRIVACY_NAV_PERMISSIONS],
-    "Access & Control": [...ACCESS_VIEW_PERMISSIONS],
+    "Access & Control": [],
     "Payment & Subscription": ['payment.method.show', 'payment.transactions.show', 'payment.subscriptions.show', 'payment.purchase_neup_pro.view'],
     "Account": ["root.account.view", "root.account.search", "root.account.create_individual"],
     "Requests": ["requests.root_approval.view"],

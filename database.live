@@ -315,13 +315,11 @@ Fields:
 > id: String, primary key, default: uuid();
 > account_id: String;
 > app_id: String;
-> role_id: String, nullable;
 > status: String, default: active;
 > connected_at: DateTime, default: now();
 > details: Json, nullable;
 .. account_id references account.id;
 .. app_id references application.id;
-.. role_id references authz_role.id;
 
 Table: application_bridge, Model: ApplicationBridge
 Fields:

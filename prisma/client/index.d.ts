@@ -4739,7 +4739,6 @@ export namespace Prisma {
     accessRows: number
     permissionMappings: number
     memberRoles: number
-    connections: number
     defaultForApplications: number
   }
 
@@ -4748,7 +4747,6 @@ export namespace Prisma {
     accessRows?: boolean | AuthzRoleCountOutputTypeCountAccessRowsArgs
     permissionMappings?: boolean | AuthzRoleCountOutputTypeCountPermissionMappingsArgs
     memberRoles?: boolean | AuthzRoleCountOutputTypeCountMemberRolesArgs
-    connections?: boolean | AuthzRoleCountOutputTypeCountConnectionsArgs
     defaultForApplications?: boolean | AuthzRoleCountOutputTypeCountDefaultForApplicationsArgs
   }
 
@@ -4789,13 +4787,6 @@ export namespace Prisma {
    */
   export type AuthzRoleCountOutputTypeCountMemberRolesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: RoleWhereInput
-  }
-
-  /**
-   * AuthzRoleCountOutputType without action
-   */
-  export type AuthzRoleCountOutputTypeCountConnectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: ConnectionWhereInput
   }
 
   /**
@@ -34119,7 +34110,6 @@ export namespace Prisma {
     id: string | null
     accountId: string | null
     appId: string | null
-    roleId: string | null
     status: string | null
     connectedAt: Date | null
   }
@@ -34128,7 +34118,6 @@ export namespace Prisma {
     id: string | null
     accountId: string | null
     appId: string | null
-    roleId: string | null
     status: string | null
     connectedAt: Date | null
   }
@@ -34137,7 +34126,6 @@ export namespace Prisma {
     id: number
     accountId: number
     appId: number
-    roleId: number
     status: number
     connectedAt: number
     details: number
@@ -34149,7 +34137,6 @@ export namespace Prisma {
     id?: true
     accountId?: true
     appId?: true
-    roleId?: true
     status?: true
     connectedAt?: true
   }
@@ -34158,7 +34145,6 @@ export namespace Prisma {
     id?: true
     accountId?: true
     appId?: true
-    roleId?: true
     status?: true
     connectedAt?: true
   }
@@ -34167,7 +34153,6 @@ export namespace Prisma {
     id?: true
     accountId?: true
     appId?: true
-    roleId?: true
     status?: true
     connectedAt?: true
     details?: true
@@ -34250,7 +34235,6 @@ export namespace Prisma {
     id: string
     accountId: string
     appId: string
-    roleId: string | null
     status: string
     connectedAt: Date
     details: JsonValue | null
@@ -34277,13 +34261,11 @@ export namespace Prisma {
     id?: boolean
     accountId?: boolean
     appId?: boolean
-    roleId?: boolean
     status?: boolean
     connectedAt?: boolean
     details?: boolean
     account?: boolean | AccountDefaultArgs<ExtArgs>
     application?: boolean | ApplicationDefaultArgs<ExtArgs>
-    role?: boolean | Connection$roleArgs<ExtArgs>
     childAssets?: boolean | Connection$childAssetsArgs<ExtArgs>
     assetAccessRows?: boolean | Connection$assetAccessRowsArgs<ExtArgs>
     denormRoles?: boolean | Connection$denormRolesArgs<ExtArgs>
@@ -34294,43 +34276,37 @@ export namespace Prisma {
     id?: boolean
     accountId?: boolean
     appId?: boolean
-    roleId?: boolean
     status?: boolean
     connectedAt?: boolean
     details?: boolean
     account?: boolean | AccountDefaultArgs<ExtArgs>
     application?: boolean | ApplicationDefaultArgs<ExtArgs>
-    role?: boolean | Connection$roleArgs<ExtArgs>
   }, ExtArgs["result"]["connection"]>
 
   export type ConnectionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     accountId?: boolean
     appId?: boolean
-    roleId?: boolean
     status?: boolean
     connectedAt?: boolean
     details?: boolean
     account?: boolean | AccountDefaultArgs<ExtArgs>
     application?: boolean | ApplicationDefaultArgs<ExtArgs>
-    role?: boolean | Connection$roleArgs<ExtArgs>
   }, ExtArgs["result"]["connection"]>
 
   export type ConnectionSelectScalar = {
     id?: boolean
     accountId?: boolean
     appId?: boolean
-    roleId?: boolean
     status?: boolean
     connectedAt?: boolean
     details?: boolean
   }
 
-  export type ConnectionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "accountId" | "appId" | "roleId" | "status" | "connectedAt" | "details", ExtArgs["result"]["connection"]>
+  export type ConnectionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "accountId" | "appId" | "status" | "connectedAt" | "details", ExtArgs["result"]["connection"]>
   export type ConnectionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     account?: boolean | AccountDefaultArgs<ExtArgs>
     application?: boolean | ApplicationDefaultArgs<ExtArgs>
-    role?: boolean | Connection$roleArgs<ExtArgs>
     childAssets?: boolean | Connection$childAssetsArgs<ExtArgs>
     assetAccessRows?: boolean | Connection$assetAccessRowsArgs<ExtArgs>
     denormRoles?: boolean | Connection$denormRolesArgs<ExtArgs>
@@ -34339,12 +34315,10 @@ export namespace Prisma {
   export type ConnectionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     account?: boolean | AccountDefaultArgs<ExtArgs>
     application?: boolean | ApplicationDefaultArgs<ExtArgs>
-    role?: boolean | Connection$roleArgs<ExtArgs>
   }
   export type ConnectionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     account?: boolean | AccountDefaultArgs<ExtArgs>
     application?: boolean | ApplicationDefaultArgs<ExtArgs>
-    role?: boolean | Connection$roleArgs<ExtArgs>
   }
 
   export type $ConnectionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -34352,7 +34326,6 @@ export namespace Prisma {
     objects: {
       account: Prisma.$AccountPayload<ExtArgs>
       application: Prisma.$ApplicationPayload<ExtArgs>
-      role: Prisma.$AuthzRolePayload<ExtArgs> | null
       childAssets: Prisma.$AssetPayload<ExtArgs>[]
       assetAccessRows: Prisma.$AccessPayload<ExtArgs>[]
       denormRoles: Prisma.$RolePayload<ExtArgs>[]
@@ -34361,7 +34334,6 @@ export namespace Prisma {
       id: string
       accountId: string
       appId: string
-      roleId: string | null
       status: string
       connectedAt: Date
       details: Prisma.JsonValue | null
@@ -34761,7 +34733,6 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     account<T extends AccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AccountDefaultArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     application<T extends ApplicationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ApplicationDefaultArgs<ExtArgs>>): Prisma__ApplicationClient<$Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    role<T extends Connection$roleArgs<ExtArgs> = {}>(args?: Subset<T, Connection$roleArgs<ExtArgs>>): Prisma__AuthzRoleClient<$Result.GetResult<Prisma.$AuthzRolePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     childAssets<T extends Connection$childAssetsArgs<ExtArgs> = {}>(args?: Subset<T, Connection$childAssetsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     assetAccessRows<T extends Connection$assetAccessRowsArgs<ExtArgs> = {}>(args?: Subset<T, Connection$assetAccessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     denormRoles<T extends Connection$denormRolesArgs<ExtArgs> = {}>(args?: Subset<T, Connection$denormRolesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -34797,7 +34768,6 @@ export namespace Prisma {
     readonly id: FieldRef<"Connection", 'String'>
     readonly accountId: FieldRef<"Connection", 'String'>
     readonly appId: FieldRef<"Connection", 'String'>
-    readonly roleId: FieldRef<"Connection", 'String'>
     readonly status: FieldRef<"Connection", 'String'>
     readonly connectedAt: FieldRef<"Connection", 'DateTime'>
     readonly details: FieldRef<"Connection", 'Json'>
@@ -35199,25 +35169,6 @@ export namespace Prisma {
      * Limit how many Connections to delete.
      */
     limit?: number
-  }
-
-  /**
-   * Connection.role
-   */
-  export type Connection$roleArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AuthzRole
-     */
-    select?: AuthzRoleSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AuthzRole
-     */
-    omit?: AuthzRoleOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AuthzRoleInclude<ExtArgs> | null
-    where?: AuthzRoleWhereInput
   }
 
   /**
@@ -40047,7 +39998,6 @@ export namespace Prisma {
     accessRows?: boolean | AuthzRole$accessRowsArgs<ExtArgs>
     permissionMappings?: boolean | AuthzRole$permissionMappingsArgs<ExtArgs>
     memberRoles?: boolean | AuthzRole$memberRolesArgs<ExtArgs>
-    connections?: boolean | AuthzRole$connectionsArgs<ExtArgs>
     defaultForApplications?: boolean | AuthzRole$defaultForApplicationsArgs<ExtArgs>
     _count?: boolean | AuthzRoleCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["authzRole"]>
@@ -40103,7 +40053,6 @@ export namespace Prisma {
     accessRows?: boolean | AuthzRole$accessRowsArgs<ExtArgs>
     permissionMappings?: boolean | AuthzRole$permissionMappingsArgs<ExtArgs>
     memberRoles?: boolean | AuthzRole$memberRolesArgs<ExtArgs>
-    connections?: boolean | AuthzRole$connectionsArgs<ExtArgs>
     defaultForApplications?: boolean | AuthzRole$defaultForApplicationsArgs<ExtArgs>
     _count?: boolean | AuthzRoleCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -40122,7 +40071,6 @@ export namespace Prisma {
       accessRows: Prisma.$AccessPayload<ExtArgs>[]
       permissionMappings: Prisma.$AuthzRolePermissionMapPayload<ExtArgs>[]
       memberRoles: Prisma.$RolePayload<ExtArgs>[]
-      connections: Prisma.$ConnectionPayload<ExtArgs>[]
       defaultForApplications: Prisma.$ApplicationPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -40536,7 +40484,6 @@ export namespace Prisma {
     accessRows<T extends AuthzRole$accessRowsArgs<ExtArgs> = {}>(args?: Subset<T, AuthzRole$accessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     permissionMappings<T extends AuthzRole$permissionMappingsArgs<ExtArgs> = {}>(args?: Subset<T, AuthzRole$permissionMappingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthzRolePermissionMapPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     memberRoles<T extends AuthzRole$memberRolesArgs<ExtArgs> = {}>(args?: Subset<T, AuthzRole$memberRolesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    connections<T extends AuthzRole$connectionsArgs<ExtArgs> = {}>(args?: Subset<T, AuthzRole$connectionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConnectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     defaultForApplications<T extends AuthzRole$defaultForApplicationsArgs<ExtArgs> = {}>(args?: Subset<T, AuthzRole$defaultForApplicationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -41091,30 +41038,6 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: RoleScalarFieldEnum | RoleScalarFieldEnum[]
-  }
-
-  /**
-   * AuthzRole.connections
-   */
-  export type AuthzRole$connectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Connection
-     */
-    select?: ConnectionSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Connection
-     */
-    omit?: ConnectionOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: ConnectionInclude<ExtArgs> | null
-    where?: ConnectionWhereInput
-    orderBy?: ConnectionOrderByWithRelationInput | ConnectionOrderByWithRelationInput[]
-    cursor?: ConnectionWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: ConnectionScalarFieldEnum | ConnectionScalarFieldEnum[]
   }
 
   /**
@@ -45901,7 +45824,6 @@ export namespace Prisma {
     id: 'id',
     accountId: 'accountId',
     appId: 'appId',
-    roleId: 'roleId',
     status: 'status',
     connectedAt: 'connectedAt',
     details: 'details'
@@ -48152,13 +48074,11 @@ export namespace Prisma {
     id?: StringFilter<"Connection"> | string
     accountId?: StringFilter<"Connection"> | string
     appId?: StringFilter<"Connection"> | string
-    roleId?: StringNullableFilter<"Connection"> | string | null
     status?: StringFilter<"Connection"> | string
     connectedAt?: DateTimeFilter<"Connection"> | Date | string
     details?: JsonNullableFilter<"Connection">
     account?: XOR<AccountScalarRelationFilter, AccountWhereInput>
     application?: XOR<ApplicationScalarRelationFilter, ApplicationWhereInput>
-    role?: XOR<AuthzRoleNullableScalarRelationFilter, AuthzRoleWhereInput> | null
     childAssets?: AssetListRelationFilter
     assetAccessRows?: AccessListRelationFilter
     denormRoles?: RoleListRelationFilter
@@ -48168,13 +48088,11 @@ export namespace Prisma {
     id?: SortOrder
     accountId?: SortOrder
     appId?: SortOrder
-    roleId?: SortOrderInput | SortOrder
     status?: SortOrder
     connectedAt?: SortOrder
     details?: SortOrderInput | SortOrder
     account?: AccountOrderByWithRelationInput
     application?: ApplicationOrderByWithRelationInput
-    role?: AuthzRoleOrderByWithRelationInput
     childAssets?: AssetOrderByRelationAggregateInput
     assetAccessRows?: AccessOrderByRelationAggregateInput
     denormRoles?: RoleOrderByRelationAggregateInput
@@ -48188,13 +48106,11 @@ export namespace Prisma {
     NOT?: ConnectionWhereInput | ConnectionWhereInput[]
     accountId?: StringFilter<"Connection"> | string
     appId?: StringFilter<"Connection"> | string
-    roleId?: StringNullableFilter<"Connection"> | string | null
     status?: StringFilter<"Connection"> | string
     connectedAt?: DateTimeFilter<"Connection"> | Date | string
     details?: JsonNullableFilter<"Connection">
     account?: XOR<AccountScalarRelationFilter, AccountWhereInput>
     application?: XOR<ApplicationScalarRelationFilter, ApplicationWhereInput>
-    role?: XOR<AuthzRoleNullableScalarRelationFilter, AuthzRoleWhereInput> | null
     childAssets?: AssetListRelationFilter
     assetAccessRows?: AccessListRelationFilter
     denormRoles?: RoleListRelationFilter
@@ -48204,7 +48120,6 @@ export namespace Prisma {
     id?: SortOrder
     accountId?: SortOrder
     appId?: SortOrder
-    roleId?: SortOrderInput | SortOrder
     status?: SortOrder
     connectedAt?: SortOrder
     details?: SortOrderInput | SortOrder
@@ -48220,7 +48135,6 @@ export namespace Prisma {
     id?: StringWithAggregatesFilter<"Connection"> | string
     accountId?: StringWithAggregatesFilter<"Connection"> | string
     appId?: StringWithAggregatesFilter<"Connection"> | string
-    roleId?: StringNullableWithAggregatesFilter<"Connection"> | string | null
     status?: StringWithAggregatesFilter<"Connection"> | string
     connectedAt?: DateTimeWithAggregatesFilter<"Connection"> | Date | string
     details?: JsonNullableWithAggregatesFilter<"Connection">
@@ -48547,7 +48461,6 @@ export namespace Prisma {
     accessRows?: AccessListRelationFilter
     permissionMappings?: AuthzRolePermissionMapListRelationFilter
     memberRoles?: RoleListRelationFilter
-    connections?: ConnectionListRelationFilter
     defaultForApplications?: ApplicationListRelationFilter
   }
 
@@ -48568,7 +48481,6 @@ export namespace Prisma {
     accessRows?: AccessOrderByRelationAggregateInput
     permissionMappings?: AuthzRolePermissionMapOrderByRelationAggregateInput
     memberRoles?: RoleOrderByRelationAggregateInput
-    connections?: ConnectionOrderByRelationAggregateInput
     defaultForApplications?: ApplicationOrderByRelationAggregateInput
   }
 
@@ -48593,7 +48505,6 @@ export namespace Prisma {
     accessRows?: AccessListRelationFilter
     permissionMappings?: AuthzRolePermissionMapListRelationFilter
     memberRoles?: RoleListRelationFilter
-    connections?: ConnectionListRelationFilter
     defaultForApplications?: ApplicationListRelationFilter
   }, "id" | "name_appId">
 
@@ -50982,7 +50893,6 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     account: AccountCreateNestedOneWithoutConnectionsInput
     application: ApplicationCreateNestedOneWithoutConnectionsInput
-    role?: AuthzRoleCreateNestedOneWithoutConnectionsInput
     childAssets?: AssetCreateNestedManyWithoutChildConnectionInput
     assetAccessRows?: AccessCreateNestedManyWithoutAssetConnectionInput
     denormRoles?: RoleCreateNestedManyWithoutConnectionInput
@@ -50992,7 +50902,6 @@ export namespace Prisma {
     id?: string
     accountId: string
     appId: string
-    roleId?: string | null
     status?: string
     connectedAt?: Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -51008,7 +50917,6 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     account?: AccountUpdateOneRequiredWithoutConnectionsNestedInput
     application?: ApplicationUpdateOneRequiredWithoutConnectionsNestedInput
-    role?: AuthzRoleUpdateOneWithoutConnectionsNestedInput
     childAssets?: AssetUpdateManyWithoutChildConnectionNestedInput
     assetAccessRows?: AccessUpdateManyWithoutAssetConnectionNestedInput
     denormRoles?: RoleUpdateManyWithoutConnectionNestedInput
@@ -51018,7 +50926,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     accountId?: StringFieldUpdateOperationsInput | string
     appId?: StringFieldUpdateOperationsInput | string
-    roleId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
     connectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -51031,7 +50938,6 @@ export namespace Prisma {
     id?: string
     accountId: string
     appId: string
-    roleId?: string | null
     status?: string
     connectedAt?: Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -51048,7 +50954,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     accountId?: StringFieldUpdateOperationsInput | string
     appId?: StringFieldUpdateOperationsInput | string
-    roleId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
     connectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -51381,7 +51286,6 @@ export namespace Prisma {
     accessRows?: AccessCreateNestedManyWithoutRoleInput
     permissionMappings?: AuthzRolePermissionMapCreateNestedManyWithoutRoleInput
     memberRoles?: RoleCreateNestedManyWithoutAuthzRoleInput
-    connections?: ConnectionCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationCreateNestedManyWithoutDefaultRoleInput
   }
 
@@ -51401,7 +51305,6 @@ export namespace Prisma {
     accessRows?: AccessUncheckedCreateNestedManyWithoutRoleInput
     permissionMappings?: AuthzRolePermissionMapUncheckedCreateNestedManyWithoutRoleInput
     memberRoles?: RoleUncheckedCreateNestedManyWithoutAuthzRoleInput
-    connections?: ConnectionUncheckedCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationUncheckedCreateNestedManyWithoutDefaultRoleInput
   }
 
@@ -51421,7 +51324,6 @@ export namespace Prisma {
     accessRows?: AccessUpdateManyWithoutRoleNestedInput
     permissionMappings?: AuthzRolePermissionMapUpdateManyWithoutRoleNestedInput
     memberRoles?: RoleUpdateManyWithoutAuthzRoleNestedInput
-    connections?: ConnectionUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUpdateManyWithoutDefaultRoleNestedInput
   }
 
@@ -51441,7 +51343,6 @@ export namespace Prisma {
     accessRows?: AccessUncheckedUpdateManyWithoutRoleNestedInput
     permissionMappings?: AuthzRolePermissionMapUncheckedUpdateManyWithoutRoleNestedInput
     memberRoles?: RoleUncheckedUpdateManyWithoutAuthzRoleNestedInput
-    connections?: ConnectionUncheckedUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUncheckedUpdateManyWithoutDefaultRoleNestedInput
   }
 
@@ -53200,7 +53101,6 @@ export namespace Prisma {
     id?: SortOrder
     accountId?: SortOrder
     appId?: SortOrder
-    roleId?: SortOrder
     status?: SortOrder
     connectedAt?: SortOrder
     details?: SortOrder
@@ -53210,7 +53110,6 @@ export namespace Prisma {
     id?: SortOrder
     accountId?: SortOrder
     appId?: SortOrder
-    roleId?: SortOrder
     status?: SortOrder
     connectedAt?: SortOrder
   }
@@ -53219,7 +53118,6 @@ export namespace Prisma {
     id?: SortOrder
     accountId?: SortOrder
     appId?: SortOrder
-    roleId?: SortOrder
     status?: SortOrder
     connectedAt?: SortOrder
   }
@@ -56397,12 +56295,6 @@ export namespace Prisma {
     connect?: ApplicationWhereUniqueInput
   }
 
-  export type AuthzRoleCreateNestedOneWithoutConnectionsInput = {
-    create?: XOR<AuthzRoleCreateWithoutConnectionsInput, AuthzRoleUncheckedCreateWithoutConnectionsInput>
-    connectOrCreate?: AuthzRoleCreateOrConnectWithoutConnectionsInput
-    connect?: AuthzRoleWhereUniqueInput
-  }
-
   export type AssetCreateNestedManyWithoutChildConnectionInput = {
     create?: XOR<AssetCreateWithoutChildConnectionInput, AssetUncheckedCreateWithoutChildConnectionInput> | AssetCreateWithoutChildConnectionInput[] | AssetUncheckedCreateWithoutChildConnectionInput[]
     connectOrCreate?: AssetCreateOrConnectWithoutChildConnectionInput | AssetCreateOrConnectWithoutChildConnectionInput[]
@@ -56459,16 +56351,6 @@ export namespace Prisma {
     upsert?: ApplicationUpsertWithoutConnectionsInput
     connect?: ApplicationWhereUniqueInput
     update?: XOR<XOR<ApplicationUpdateToOneWithWhereWithoutConnectionsInput, ApplicationUpdateWithoutConnectionsInput>, ApplicationUncheckedUpdateWithoutConnectionsInput>
-  }
-
-  export type AuthzRoleUpdateOneWithoutConnectionsNestedInput = {
-    create?: XOR<AuthzRoleCreateWithoutConnectionsInput, AuthzRoleUncheckedCreateWithoutConnectionsInput>
-    connectOrCreate?: AuthzRoleCreateOrConnectWithoutConnectionsInput
-    upsert?: AuthzRoleUpsertWithoutConnectionsInput
-    disconnect?: AuthzRoleWhereInput | boolean
-    delete?: AuthzRoleWhereInput | boolean
-    connect?: AuthzRoleWhereUniqueInput
-    update?: XOR<XOR<AuthzRoleUpdateToOneWithWhereWithoutConnectionsInput, AuthzRoleUpdateWithoutConnectionsInput>, AuthzRoleUncheckedUpdateWithoutConnectionsInput>
   }
 
   export type AssetUpdateManyWithoutChildConnectionNestedInput = {
@@ -56751,13 +56633,6 @@ export namespace Prisma {
     connect?: RoleWhereUniqueInput | RoleWhereUniqueInput[]
   }
 
-  export type ConnectionCreateNestedManyWithoutRoleInput = {
-    create?: XOR<ConnectionCreateWithoutRoleInput, ConnectionUncheckedCreateWithoutRoleInput> | ConnectionCreateWithoutRoleInput[] | ConnectionUncheckedCreateWithoutRoleInput[]
-    connectOrCreate?: ConnectionCreateOrConnectWithoutRoleInput | ConnectionCreateOrConnectWithoutRoleInput[]
-    createMany?: ConnectionCreateManyRoleInputEnvelope
-    connect?: ConnectionWhereUniqueInput | ConnectionWhereUniqueInput[]
-  }
-
   export type ApplicationCreateNestedManyWithoutDefaultRoleInput = {
     create?: XOR<ApplicationCreateWithoutDefaultRoleInput, ApplicationUncheckedCreateWithoutDefaultRoleInput> | ApplicationCreateWithoutDefaultRoleInput[] | ApplicationUncheckedCreateWithoutDefaultRoleInput[]
     connectOrCreate?: ApplicationCreateOrConnectWithoutDefaultRoleInput | ApplicationCreateOrConnectWithoutDefaultRoleInput[]
@@ -56791,13 +56666,6 @@ export namespace Prisma {
     connectOrCreate?: RoleCreateOrConnectWithoutAuthzRoleInput | RoleCreateOrConnectWithoutAuthzRoleInput[]
     createMany?: RoleCreateManyAuthzRoleInputEnvelope
     connect?: RoleWhereUniqueInput | RoleWhereUniqueInput[]
-  }
-
-  export type ConnectionUncheckedCreateNestedManyWithoutRoleInput = {
-    create?: XOR<ConnectionCreateWithoutRoleInput, ConnectionUncheckedCreateWithoutRoleInput> | ConnectionCreateWithoutRoleInput[] | ConnectionUncheckedCreateWithoutRoleInput[]
-    connectOrCreate?: ConnectionCreateOrConnectWithoutRoleInput | ConnectionCreateOrConnectWithoutRoleInput[]
-    createMany?: ConnectionCreateManyRoleInputEnvelope
-    connect?: ConnectionWhereUniqueInput | ConnectionWhereUniqueInput[]
   }
 
   export type ApplicationUncheckedCreateNestedManyWithoutDefaultRoleInput = {
@@ -56873,20 +56741,6 @@ export namespace Prisma {
     deleteMany?: RoleScalarWhereInput | RoleScalarWhereInput[]
   }
 
-  export type ConnectionUpdateManyWithoutRoleNestedInput = {
-    create?: XOR<ConnectionCreateWithoutRoleInput, ConnectionUncheckedCreateWithoutRoleInput> | ConnectionCreateWithoutRoleInput[] | ConnectionUncheckedCreateWithoutRoleInput[]
-    connectOrCreate?: ConnectionCreateOrConnectWithoutRoleInput | ConnectionCreateOrConnectWithoutRoleInput[]
-    upsert?: ConnectionUpsertWithWhereUniqueWithoutRoleInput | ConnectionUpsertWithWhereUniqueWithoutRoleInput[]
-    createMany?: ConnectionCreateManyRoleInputEnvelope
-    set?: ConnectionWhereUniqueInput | ConnectionWhereUniqueInput[]
-    disconnect?: ConnectionWhereUniqueInput | ConnectionWhereUniqueInput[]
-    delete?: ConnectionWhereUniqueInput | ConnectionWhereUniqueInput[]
-    connect?: ConnectionWhereUniqueInput | ConnectionWhereUniqueInput[]
-    update?: ConnectionUpdateWithWhereUniqueWithoutRoleInput | ConnectionUpdateWithWhereUniqueWithoutRoleInput[]
-    updateMany?: ConnectionUpdateManyWithWhereWithoutRoleInput | ConnectionUpdateManyWithWhereWithoutRoleInput[]
-    deleteMany?: ConnectionScalarWhereInput | ConnectionScalarWhereInput[]
-  }
-
   export type ApplicationUpdateManyWithoutDefaultRoleNestedInput = {
     create?: XOR<ApplicationCreateWithoutDefaultRoleInput, ApplicationUncheckedCreateWithoutDefaultRoleInput> | ApplicationCreateWithoutDefaultRoleInput[] | ApplicationUncheckedCreateWithoutDefaultRoleInput[]
     connectOrCreate?: ApplicationCreateOrConnectWithoutDefaultRoleInput | ApplicationCreateOrConnectWithoutDefaultRoleInput[]
@@ -56955,20 +56809,6 @@ export namespace Prisma {
     update?: RoleUpdateWithWhereUniqueWithoutAuthzRoleInput | RoleUpdateWithWhereUniqueWithoutAuthzRoleInput[]
     updateMany?: RoleUpdateManyWithWhereWithoutAuthzRoleInput | RoleUpdateManyWithWhereWithoutAuthzRoleInput[]
     deleteMany?: RoleScalarWhereInput | RoleScalarWhereInput[]
-  }
-
-  export type ConnectionUncheckedUpdateManyWithoutRoleNestedInput = {
-    create?: XOR<ConnectionCreateWithoutRoleInput, ConnectionUncheckedCreateWithoutRoleInput> | ConnectionCreateWithoutRoleInput[] | ConnectionUncheckedCreateWithoutRoleInput[]
-    connectOrCreate?: ConnectionCreateOrConnectWithoutRoleInput | ConnectionCreateOrConnectWithoutRoleInput[]
-    upsert?: ConnectionUpsertWithWhereUniqueWithoutRoleInput | ConnectionUpsertWithWhereUniqueWithoutRoleInput[]
-    createMany?: ConnectionCreateManyRoleInputEnvelope
-    set?: ConnectionWhereUniqueInput | ConnectionWhereUniqueInput[]
-    disconnect?: ConnectionWhereUniqueInput | ConnectionWhereUniqueInput[]
-    delete?: ConnectionWhereUniqueInput | ConnectionWhereUniqueInput[]
-    connect?: ConnectionWhereUniqueInput | ConnectionWhereUniqueInput[]
-    update?: ConnectionUpdateWithWhereUniqueWithoutRoleInput | ConnectionUpdateWithWhereUniqueWithoutRoleInput[]
-    updateMany?: ConnectionUpdateManyWithWhereWithoutRoleInput | ConnectionUpdateManyWithWhereWithoutRoleInput[]
-    deleteMany?: ConnectionScalarWhereInput | ConnectionScalarWhereInput[]
   }
 
   export type ApplicationUncheckedUpdateManyWithoutDefaultRoleNestedInput = {
@@ -57493,7 +57333,6 @@ export namespace Prisma {
     connectedAt?: Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
     application: ApplicationCreateNestedOneWithoutConnectionsInput
-    role?: AuthzRoleCreateNestedOneWithoutConnectionsInput
     childAssets?: AssetCreateNestedManyWithoutChildConnectionInput
     assetAccessRows?: AccessCreateNestedManyWithoutAssetConnectionInput
     denormRoles?: RoleCreateNestedManyWithoutConnectionInput
@@ -57502,7 +57341,6 @@ export namespace Prisma {
   export type ConnectionUncheckedCreateWithoutAccountInput = {
     id?: string
     appId: string
-    roleId?: string | null
     status?: string
     connectedAt?: Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -58709,7 +58547,6 @@ export namespace Prisma {
     id?: StringFilter<"Connection"> | string
     accountId?: StringFilter<"Connection"> | string
     appId?: StringFilter<"Connection"> | string
-    roleId?: StringNullableFilter<"Connection"> | string | null
     status?: StringFilter<"Connection"> | string
     connectedAt?: DateTimeFilter<"Connection"> | Date | string
     details?: JsonNullableFilter<"Connection">
@@ -63391,7 +63228,6 @@ export namespace Prisma {
     accessRows?: AccessCreateNestedManyWithoutRoleInput
     permissionMappings?: AuthzRolePermissionMapCreateNestedManyWithoutRoleInput
     memberRoles?: RoleCreateNestedManyWithoutAuthzRoleInput
-    connections?: ConnectionCreateNestedManyWithoutRoleInput
   }
 
   export type AuthzRoleUncheckedCreateWithoutDefaultForApplicationsInput = {
@@ -63410,7 +63246,6 @@ export namespace Prisma {
     accessRows?: AccessUncheckedCreateNestedManyWithoutRoleInput
     permissionMappings?: AuthzRolePermissionMapUncheckedCreateNestedManyWithoutRoleInput
     memberRoles?: RoleUncheckedCreateNestedManyWithoutAuthzRoleInput
-    connections?: ConnectionUncheckedCreateNestedManyWithoutRoleInput
   }
 
   export type AuthzRoleCreateOrConnectWithoutDefaultForApplicationsInput = {
@@ -63424,7 +63259,6 @@ export namespace Prisma {
     connectedAt?: Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
     account: AccountCreateNestedOneWithoutConnectionsInput
-    role?: AuthzRoleCreateNestedOneWithoutConnectionsInput
     childAssets?: AssetCreateNestedManyWithoutChildConnectionInput
     assetAccessRows?: AccessCreateNestedManyWithoutAssetConnectionInput
     denormRoles?: RoleCreateNestedManyWithoutConnectionInput
@@ -63433,7 +63267,6 @@ export namespace Prisma {
   export type ConnectionUncheckedCreateWithoutApplicationInput = {
     id?: string
     accountId: string
-    roleId?: string | null
     status?: string
     connectedAt?: Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -63553,7 +63386,6 @@ export namespace Prisma {
     accessRows?: AccessCreateNestedManyWithoutRoleInput
     permissionMappings?: AuthzRolePermissionMapCreateNestedManyWithoutRoleInput
     memberRoles?: RoleCreateNestedManyWithoutAuthzRoleInput
-    connections?: ConnectionCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationCreateNestedManyWithoutDefaultRoleInput
   }
 
@@ -63572,7 +63404,6 @@ export namespace Prisma {
     accessRows?: AccessUncheckedCreateNestedManyWithoutRoleInput
     permissionMappings?: AuthzRolePermissionMapUncheckedCreateNestedManyWithoutRoleInput
     memberRoles?: RoleUncheckedCreateNestedManyWithoutAuthzRoleInput
-    connections?: ConnectionUncheckedCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationUncheckedCreateNestedManyWithoutDefaultRoleInput
   }
 
@@ -64060,7 +63891,6 @@ export namespace Prisma {
     accessRows?: AccessUpdateManyWithoutRoleNestedInput
     permissionMappings?: AuthzRolePermissionMapUpdateManyWithoutRoleNestedInput
     memberRoles?: RoleUpdateManyWithoutAuthzRoleNestedInput
-    connections?: ConnectionUpdateManyWithoutRoleNestedInput
   }
 
   export type AuthzRoleUncheckedUpdateWithoutDefaultForApplicationsInput = {
@@ -64079,7 +63909,6 @@ export namespace Prisma {
     accessRows?: AccessUncheckedUpdateManyWithoutRoleNestedInput
     permissionMappings?: AuthzRolePermissionMapUncheckedUpdateManyWithoutRoleNestedInput
     memberRoles?: RoleUncheckedUpdateManyWithoutAuthzRoleNestedInput
-    connections?: ConnectionUncheckedUpdateManyWithoutRoleNestedInput
   }
 
   export type ConnectionUpsertWithWhereUniqueWithoutApplicationInput = {
@@ -64685,7 +64514,6 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     account: AccountCreateNestedOneWithoutConnectionsInput
     application: ApplicationCreateNestedOneWithoutConnectionsInput
-    role?: AuthzRoleCreateNestedOneWithoutConnectionsInput
     assetAccessRows?: AccessCreateNestedManyWithoutAssetConnectionInput
     denormRoles?: RoleCreateNestedManyWithoutConnectionInput
   }
@@ -64694,7 +64522,6 @@ export namespace Prisma {
     id?: string
     accountId: string
     appId: string
-    roleId?: string | null
     status?: string
     connectedAt?: Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -65098,7 +64925,6 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     account?: AccountUpdateOneRequiredWithoutConnectionsNestedInput
     application?: ApplicationUpdateOneRequiredWithoutConnectionsNestedInput
-    role?: AuthzRoleUpdateOneWithoutConnectionsNestedInput
     assetAccessRows?: AccessUpdateManyWithoutAssetConnectionNestedInput
     denormRoles?: RoleUpdateManyWithoutConnectionNestedInput
   }
@@ -65107,7 +64933,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     accountId?: StringFieldUpdateOperationsInput | string
     appId?: StringFieldUpdateOperationsInput | string
-    roleId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
     connectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -66080,7 +65905,6 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     account: AccountCreateNestedOneWithoutConnectionsInput
     application: ApplicationCreateNestedOneWithoutConnectionsInput
-    role?: AuthzRoleCreateNestedOneWithoutConnectionsInput
     childAssets?: AssetCreateNestedManyWithoutChildConnectionInput
     denormRoles?: RoleCreateNestedManyWithoutConnectionInput
   }
@@ -66089,7 +65913,6 @@ export namespace Prisma {
     id?: string
     accountId: string
     appId: string
-    roleId?: string | null
     status?: string
     connectedAt?: Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -66255,7 +66078,6 @@ export namespace Prisma {
     assetsGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutRoleInput
     permissionMappings?: AuthzRolePermissionMapCreateNestedManyWithoutRoleInput
     memberRoles?: RoleCreateNestedManyWithoutAuthzRoleInput
-    connections?: ConnectionCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationCreateNestedManyWithoutDefaultRoleInput
   }
 
@@ -66274,7 +66096,6 @@ export namespace Prisma {
     assetsGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutRoleInput
     permissionMappings?: AuthzRolePermissionMapUncheckedCreateNestedManyWithoutRoleInput
     memberRoles?: RoleUncheckedCreateNestedManyWithoutAuthzRoleInput
-    connections?: ConnectionUncheckedCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationUncheckedCreateNestedManyWithoutDefaultRoleInput
   }
 
@@ -66670,7 +66491,6 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     account?: AccountUpdateOneRequiredWithoutConnectionsNestedInput
     application?: ApplicationUpdateOneRequiredWithoutConnectionsNestedInput
-    role?: AuthzRoleUpdateOneWithoutConnectionsNestedInput
     childAssets?: AssetUpdateManyWithoutChildConnectionNestedInput
     denormRoles?: RoleUpdateManyWithoutConnectionNestedInput
   }
@@ -66679,7 +66499,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     accountId?: StringFieldUpdateOperationsInput | string
     appId?: StringFieldUpdateOperationsInput | string
-    roleId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
     connectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -66863,7 +66682,6 @@ export namespace Prisma {
     assetsGrants?: AuthzAssetsAccessGrantUpdateManyWithoutRoleNestedInput
     permissionMappings?: AuthzRolePermissionMapUpdateManyWithoutRoleNestedInput
     memberRoles?: RoleUpdateManyWithoutAuthzRoleNestedInput
-    connections?: ConnectionUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUpdateManyWithoutDefaultRoleNestedInput
   }
 
@@ -66882,7 +66700,6 @@ export namespace Prisma {
     assetsGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutRoleNestedInput
     permissionMappings?: AuthzRolePermissionMapUncheckedUpdateManyWithoutRoleNestedInput
     memberRoles?: RoleUncheckedUpdateManyWithoutAuthzRoleNestedInput
-    connections?: ConnectionUncheckedUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUncheckedUpdateManyWithoutDefaultRoleNestedInput
   }
 
@@ -67432,49 +67249,6 @@ export namespace Prisma {
     create: XOR<ApplicationCreateWithoutConnectionsInput, ApplicationUncheckedCreateWithoutConnectionsInput>
   }
 
-  export type AuthzRoleCreateWithoutConnectionsInput = {
-    id?: string
-    name: string
-    description?: string | null
-    scopeFor?: JsonNullValueInput | InputJsonValue
-    scopeLevel?: string
-    acquisitionType?: string
-    approvalPolicy?: string
-    pushed?: boolean
-    applicableFor?: JsonNullValueInput | InputJsonValue
-    permissions?: NullableJsonNullValueInput | InputJsonValue
-    application?: ApplicationCreateNestedOneWithoutAuthzRolesInput
-    assetsGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutRoleInput
-    accessRows?: AccessCreateNestedManyWithoutRoleInput
-    permissionMappings?: AuthzRolePermissionMapCreateNestedManyWithoutRoleInput
-    memberRoles?: RoleCreateNestedManyWithoutAuthzRoleInput
-    defaultForApplications?: ApplicationCreateNestedManyWithoutDefaultRoleInput
-  }
-
-  export type AuthzRoleUncheckedCreateWithoutConnectionsInput = {
-    id?: string
-    name: string
-    description?: string | null
-    appId?: string | null
-    scopeFor?: JsonNullValueInput | InputJsonValue
-    scopeLevel?: string
-    acquisitionType?: string
-    approvalPolicy?: string
-    pushed?: boolean
-    applicableFor?: JsonNullValueInput | InputJsonValue
-    permissions?: NullableJsonNullValueInput | InputJsonValue
-    assetsGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutRoleInput
-    accessRows?: AccessUncheckedCreateNestedManyWithoutRoleInput
-    permissionMappings?: AuthzRolePermissionMapUncheckedCreateNestedManyWithoutRoleInput
-    memberRoles?: RoleUncheckedCreateNestedManyWithoutAuthzRoleInput
-    defaultForApplications?: ApplicationUncheckedCreateNestedManyWithoutDefaultRoleInput
-  }
-
-  export type AuthzRoleCreateOrConnectWithoutConnectionsInput = {
-    where: AuthzRoleWhereUniqueInput
-    create: XOR<AuthzRoleCreateWithoutConnectionsInput, AuthzRoleUncheckedCreateWithoutConnectionsInput>
-  }
-
   export type AssetCreateWithoutChildConnectionInput = {
     id?: string
     access_type: $Enums.AssetType
@@ -67765,55 +67539,6 @@ export namespace Prisma {
     assetAccessRows?: AccessUncheckedUpdateManyWithoutAssetApplicationNestedInput
     accessRows?: AccessUncheckedUpdateManyWithoutAccessApplicationNestedInput
     devLogs?: ApplicationDevLogUncheckedUpdateManyWithoutApplicationNestedInput
-  }
-
-  export type AuthzRoleUpsertWithoutConnectionsInput = {
-    update: XOR<AuthzRoleUpdateWithoutConnectionsInput, AuthzRoleUncheckedUpdateWithoutConnectionsInput>
-    create: XOR<AuthzRoleCreateWithoutConnectionsInput, AuthzRoleUncheckedCreateWithoutConnectionsInput>
-    where?: AuthzRoleWhereInput
-  }
-
-  export type AuthzRoleUpdateToOneWithWhereWithoutConnectionsInput = {
-    where?: AuthzRoleWhereInput
-    data: XOR<AuthzRoleUpdateWithoutConnectionsInput, AuthzRoleUncheckedUpdateWithoutConnectionsInput>
-  }
-
-  export type AuthzRoleUpdateWithoutConnectionsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
-    scopeFor?: JsonNullValueInput | InputJsonValue
-    scopeLevel?: StringFieldUpdateOperationsInput | string
-    acquisitionType?: StringFieldUpdateOperationsInput | string
-    approvalPolicy?: StringFieldUpdateOperationsInput | string
-    pushed?: BoolFieldUpdateOperationsInput | boolean
-    applicableFor?: JsonNullValueInput | InputJsonValue
-    permissions?: NullableJsonNullValueInput | InputJsonValue
-    application?: ApplicationUpdateOneWithoutAuthzRolesNestedInput
-    assetsGrants?: AuthzAssetsAccessGrantUpdateManyWithoutRoleNestedInput
-    accessRows?: AccessUpdateManyWithoutRoleNestedInput
-    permissionMappings?: AuthzRolePermissionMapUpdateManyWithoutRoleNestedInput
-    memberRoles?: RoleUpdateManyWithoutAuthzRoleNestedInput
-    defaultForApplications?: ApplicationUpdateManyWithoutDefaultRoleNestedInput
-  }
-
-  export type AuthzRoleUncheckedUpdateWithoutConnectionsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
-    appId?: NullableStringFieldUpdateOperationsInput | string | null
-    scopeFor?: JsonNullValueInput | InputJsonValue
-    scopeLevel?: StringFieldUpdateOperationsInput | string
-    acquisitionType?: StringFieldUpdateOperationsInput | string
-    approvalPolicy?: StringFieldUpdateOperationsInput | string
-    pushed?: BoolFieldUpdateOperationsInput | boolean
-    applicableFor?: JsonNullValueInput | InputJsonValue
-    permissions?: NullableJsonNullValueInput | InputJsonValue
-    assetsGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutRoleNestedInput
-    accessRows?: AccessUncheckedUpdateManyWithoutRoleNestedInput
-    permissionMappings?: AuthzRolePermissionMapUncheckedUpdateManyWithoutRoleNestedInput
-    memberRoles?: RoleUncheckedUpdateManyWithoutAuthzRoleNestedInput
-    defaultForApplications?: ApplicationUncheckedUpdateManyWithoutDefaultRoleNestedInput
   }
 
   export type AssetUpsertWithWhereUniqueWithoutChildConnectionInput = {
@@ -68279,7 +68004,6 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     account: AccountCreateNestedOneWithoutConnectionsInput
     application: ApplicationCreateNestedOneWithoutConnectionsInput
-    role?: AuthzRoleCreateNestedOneWithoutConnectionsInput
     childAssets?: AssetCreateNestedManyWithoutChildConnectionInput
     assetAccessRows?: AccessCreateNestedManyWithoutAssetConnectionInput
   }
@@ -68288,7 +68012,6 @@ export namespace Prisma {
     id?: string
     accountId: string
     appId: string
-    roleId?: string | null
     status?: string
     connectedAt?: Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -68349,7 +68072,6 @@ export namespace Prisma {
     assetsGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutRoleInput
     accessRows?: AccessCreateNestedManyWithoutRoleInput
     permissionMappings?: AuthzRolePermissionMapCreateNestedManyWithoutRoleInput
-    connections?: ConnectionCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationCreateNestedManyWithoutDefaultRoleInput
   }
 
@@ -68368,7 +68090,6 @@ export namespace Prisma {
     assetsGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutRoleInput
     accessRows?: AccessUncheckedCreateNestedManyWithoutRoleInput
     permissionMappings?: AuthzRolePermissionMapUncheckedCreateNestedManyWithoutRoleInput
-    connections?: ConnectionUncheckedCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationUncheckedCreateNestedManyWithoutDefaultRoleInput
   }
 
@@ -68527,7 +68248,6 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     account?: AccountUpdateOneRequiredWithoutConnectionsNestedInput
     application?: ApplicationUpdateOneRequiredWithoutConnectionsNestedInput
-    role?: AuthzRoleUpdateOneWithoutConnectionsNestedInput
     childAssets?: AssetUpdateManyWithoutChildConnectionNestedInput
     assetAccessRows?: AccessUpdateManyWithoutAssetConnectionNestedInput
   }
@@ -68536,7 +68256,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     accountId?: StringFieldUpdateOperationsInput | string
     appId?: StringFieldUpdateOperationsInput | string
-    roleId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
     connectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -68609,7 +68328,6 @@ export namespace Prisma {
     assetsGrants?: AuthzAssetsAccessGrantUpdateManyWithoutRoleNestedInput
     accessRows?: AccessUpdateManyWithoutRoleNestedInput
     permissionMappings?: AuthzRolePermissionMapUpdateManyWithoutRoleNestedInput
-    connections?: ConnectionUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUpdateManyWithoutDefaultRoleNestedInput
   }
 
@@ -68628,7 +68346,6 @@ export namespace Prisma {
     assetsGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutRoleNestedInput
     accessRows?: AccessUncheckedUpdateManyWithoutRoleNestedInput
     permissionMappings?: AuthzRolePermissionMapUncheckedUpdateManyWithoutRoleNestedInput
-    connections?: ConnectionUncheckedUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUncheckedUpdateManyWithoutDefaultRoleNestedInput
   }
 
@@ -69031,40 +68748,6 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type ConnectionCreateWithoutRoleInput = {
-    id?: string
-    status?: string
-    connectedAt?: Date | string
-    details?: NullableJsonNullValueInput | InputJsonValue
-    account: AccountCreateNestedOneWithoutConnectionsInput
-    application: ApplicationCreateNestedOneWithoutConnectionsInput
-    childAssets?: AssetCreateNestedManyWithoutChildConnectionInput
-    assetAccessRows?: AccessCreateNestedManyWithoutAssetConnectionInput
-    denormRoles?: RoleCreateNestedManyWithoutConnectionInput
-  }
-
-  export type ConnectionUncheckedCreateWithoutRoleInput = {
-    id?: string
-    accountId: string
-    appId: string
-    status?: string
-    connectedAt?: Date | string
-    details?: NullableJsonNullValueInput | InputJsonValue
-    childAssets?: AssetUncheckedCreateNestedManyWithoutChildConnectionInput
-    assetAccessRows?: AccessUncheckedCreateNestedManyWithoutAssetConnectionInput
-    denormRoles?: RoleUncheckedCreateNestedManyWithoutConnectionInput
-  }
-
-  export type ConnectionCreateOrConnectWithoutRoleInput = {
-    where: ConnectionWhereUniqueInput
-    create: XOR<ConnectionCreateWithoutRoleInput, ConnectionUncheckedCreateWithoutRoleInput>
-  }
-
-  export type ConnectionCreateManyRoleInputEnvelope = {
-    data: ConnectionCreateManyRoleInput | ConnectionCreateManyRoleInput[]
-    skipDuplicates?: boolean
-  }
-
   export type ApplicationCreateWithoutDefaultRoleInput = {
     id: string
     name: string
@@ -69278,22 +68961,6 @@ export namespace Prisma {
     data: XOR<RoleUpdateManyMutationInput, RoleUncheckedUpdateManyWithoutAuthzRoleInput>
   }
 
-  export type ConnectionUpsertWithWhereUniqueWithoutRoleInput = {
-    where: ConnectionWhereUniqueInput
-    update: XOR<ConnectionUpdateWithoutRoleInput, ConnectionUncheckedUpdateWithoutRoleInput>
-    create: XOR<ConnectionCreateWithoutRoleInput, ConnectionUncheckedCreateWithoutRoleInput>
-  }
-
-  export type ConnectionUpdateWithWhereUniqueWithoutRoleInput = {
-    where: ConnectionWhereUniqueInput
-    data: XOR<ConnectionUpdateWithoutRoleInput, ConnectionUncheckedUpdateWithoutRoleInput>
-  }
-
-  export type ConnectionUpdateManyWithWhereWithoutRoleInput = {
-    where: ConnectionScalarWhereInput
-    data: XOR<ConnectionUpdateManyMutationInput, ConnectionUncheckedUpdateManyWithoutRoleInput>
-  }
-
   export type ApplicationUpsertWithWhereUniqueWithoutDefaultRoleInput = {
     where: ApplicationWhereUniqueInput
     update: XOR<ApplicationUpdateWithoutDefaultRoleInput, ApplicationUncheckedUpdateWithoutDefaultRoleInput>
@@ -69325,7 +68992,6 @@ export namespace Prisma {
     assetsGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutRoleInput
     accessRows?: AccessCreateNestedManyWithoutRoleInput
     memberRoles?: RoleCreateNestedManyWithoutAuthzRoleInput
-    connections?: ConnectionCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationCreateNestedManyWithoutDefaultRoleInput
   }
 
@@ -69344,7 +69010,6 @@ export namespace Prisma {
     assetsGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutRoleInput
     accessRows?: AccessUncheckedCreateNestedManyWithoutRoleInput
     memberRoles?: RoleUncheckedCreateNestedManyWithoutAuthzRoleInput
-    connections?: ConnectionUncheckedCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationUncheckedCreateNestedManyWithoutDefaultRoleInput
   }
 
@@ -69410,7 +69075,6 @@ export namespace Prisma {
     assetsGrants?: AuthzAssetsAccessGrantUpdateManyWithoutRoleNestedInput
     accessRows?: AccessUpdateManyWithoutRoleNestedInput
     memberRoles?: RoleUpdateManyWithoutAuthzRoleNestedInput
-    connections?: ConnectionUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUpdateManyWithoutDefaultRoleNestedInput
   }
 
@@ -69429,7 +69093,6 @@ export namespace Prisma {
     assetsGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutRoleNestedInput
     accessRows?: AccessUncheckedUpdateManyWithoutRoleNestedInput
     memberRoles?: RoleUncheckedUpdateManyWithoutAuthzRoleNestedInput
-    connections?: ConnectionUncheckedUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUncheckedUpdateManyWithoutDefaultRoleNestedInput
   }
 
@@ -69611,7 +69274,6 @@ export namespace Prisma {
     accessRows?: AccessCreateNestedManyWithoutRoleInput
     permissionMappings?: AuthzRolePermissionMapCreateNestedManyWithoutRoleInput
     memberRoles?: RoleCreateNestedManyWithoutAuthzRoleInput
-    connections?: ConnectionCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationCreateNestedManyWithoutDefaultRoleInput
   }
 
@@ -69630,7 +69292,6 @@ export namespace Prisma {
     accessRows?: AccessUncheckedCreateNestedManyWithoutRoleInput
     permissionMappings?: AuthzRolePermissionMapUncheckedCreateNestedManyWithoutRoleInput
     memberRoles?: RoleUncheckedCreateNestedManyWithoutAuthzRoleInput
-    connections?: ConnectionUncheckedCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationUncheckedCreateNestedManyWithoutDefaultRoleInput
   }
 
@@ -69803,7 +69464,6 @@ export namespace Prisma {
     accessRows?: AccessUpdateManyWithoutRoleNestedInput
     permissionMappings?: AuthzRolePermissionMapUpdateManyWithoutRoleNestedInput
     memberRoles?: RoleUpdateManyWithoutAuthzRoleNestedInput
-    connections?: ConnectionUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUpdateManyWithoutDefaultRoleNestedInput
   }
 
@@ -69822,7 +69482,6 @@ export namespace Prisma {
     accessRows?: AccessUncheckedUpdateManyWithoutRoleNestedInput
     permissionMappings?: AuthzRolePermissionMapUncheckedUpdateManyWithoutRoleNestedInput
     memberRoles?: RoleUncheckedUpdateManyWithoutAuthzRoleNestedInput
-    connections?: ConnectionUncheckedUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUncheckedUpdateManyWithoutDefaultRoleNestedInput
   }
 
@@ -70377,7 +70036,6 @@ export namespace Prisma {
   export type ConnectionCreateManyAccountInput = {
     id?: string
     appId: string
-    roleId?: string | null
     status?: string
     connectedAt?: Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -70773,7 +70431,6 @@ export namespace Prisma {
     connectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
     application?: ApplicationUpdateOneRequiredWithoutConnectionsNestedInput
-    role?: AuthzRoleUpdateOneWithoutConnectionsNestedInput
     childAssets?: AssetUpdateManyWithoutChildConnectionNestedInput
     assetAccessRows?: AccessUpdateManyWithoutAssetConnectionNestedInput
     denormRoles?: RoleUpdateManyWithoutConnectionNestedInput
@@ -70782,7 +70439,6 @@ export namespace Prisma {
   export type ConnectionUncheckedUpdateWithoutAccountInput = {
     id?: StringFieldUpdateOperationsInput | string
     appId?: StringFieldUpdateOperationsInput | string
-    roleId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
     connectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -70794,7 +70450,6 @@ export namespace Prisma {
   export type ConnectionUncheckedUpdateManyWithoutAccountInput = {
     id?: StringFieldUpdateOperationsInput | string
     appId?: StringFieldUpdateOperationsInput | string
-    roleId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
     connectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -71937,7 +71592,6 @@ export namespace Prisma {
   export type ConnectionCreateManyApplicationInput = {
     id?: string
     accountId: string
-    roleId?: string | null
     status?: string
     connectedAt?: Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -72156,7 +71810,6 @@ export namespace Prisma {
     connectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
     account?: AccountUpdateOneRequiredWithoutConnectionsNestedInput
-    role?: AuthzRoleUpdateOneWithoutConnectionsNestedInput
     childAssets?: AssetUpdateManyWithoutChildConnectionNestedInput
     assetAccessRows?: AccessUpdateManyWithoutAssetConnectionNestedInput
     denormRoles?: RoleUpdateManyWithoutConnectionNestedInput
@@ -72165,7 +71818,6 @@ export namespace Prisma {
   export type ConnectionUncheckedUpdateWithoutApplicationInput = {
     id?: StringFieldUpdateOperationsInput | string
     accountId?: StringFieldUpdateOperationsInput | string
-    roleId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
     connectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -72177,7 +71829,6 @@ export namespace Prisma {
   export type ConnectionUncheckedUpdateManyWithoutApplicationInput = {
     id?: StringFieldUpdateOperationsInput | string
     accountId?: StringFieldUpdateOperationsInput | string
-    roleId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
     connectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -72281,7 +71932,6 @@ export namespace Prisma {
     accessRows?: AccessUpdateManyWithoutRoleNestedInput
     permissionMappings?: AuthzRolePermissionMapUpdateManyWithoutRoleNestedInput
     memberRoles?: RoleUpdateManyWithoutAuthzRoleNestedInput
-    connections?: ConnectionUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUpdateManyWithoutDefaultRoleNestedInput
   }
 
@@ -72300,7 +71950,6 @@ export namespace Prisma {
     accessRows?: AccessUncheckedUpdateManyWithoutRoleNestedInput
     permissionMappings?: AuthzRolePermissionMapUncheckedUpdateManyWithoutRoleNestedInput
     memberRoles?: RoleUncheckedUpdateManyWithoutAuthzRoleNestedInput
-    connections?: ConnectionUncheckedUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUncheckedUpdateManyWithoutDefaultRoleNestedInput
   }
 
@@ -73092,15 +72741,6 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
   }
 
-  export type ConnectionCreateManyRoleInput = {
-    id?: string
-    accountId: string
-    appId: string
-    status?: string
-    connectedAt?: Date | string
-    details?: NullableJsonNullValueInput | InputJsonValue
-  }
-
   export type ApplicationCreateManyDefaultRoleInput = {
     id: string
     name: string
@@ -73256,39 +72896,6 @@ export namespace Prisma {
     roleName?: NullableStringFieldUpdateOperationsInput | string | null
     permissions?: NullableJsonNullValueInput | InputJsonValue
     status?: StringFieldUpdateOperationsInput | string
-    details?: NullableJsonNullValueInput | InputJsonValue
-  }
-
-  export type ConnectionUpdateWithoutRoleInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
-    connectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    details?: NullableJsonNullValueInput | InputJsonValue
-    account?: AccountUpdateOneRequiredWithoutConnectionsNestedInput
-    application?: ApplicationUpdateOneRequiredWithoutConnectionsNestedInput
-    childAssets?: AssetUpdateManyWithoutChildConnectionNestedInput
-    assetAccessRows?: AccessUpdateManyWithoutAssetConnectionNestedInput
-    denormRoles?: RoleUpdateManyWithoutConnectionNestedInput
-  }
-
-  export type ConnectionUncheckedUpdateWithoutRoleInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    accountId?: StringFieldUpdateOperationsInput | string
-    appId?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
-    connectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    details?: NullableJsonNullValueInput | InputJsonValue
-    childAssets?: AssetUncheckedUpdateManyWithoutChildConnectionNestedInput
-    assetAccessRows?: AccessUncheckedUpdateManyWithoutAssetConnectionNestedInput
-    denormRoles?: RoleUncheckedUpdateManyWithoutConnectionNestedInput
-  }
-
-  export type ConnectionUncheckedUpdateManyWithoutRoleInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    accountId?: StringFieldUpdateOperationsInput | string
-    appId?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
-    connectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
   }
 

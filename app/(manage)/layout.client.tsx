@@ -11,20 +11,25 @@ import { getWorkingProfileSummary, type WorkingProfileSummary } from '@/componen
 import { HeaderAddSidebarFullScreenV1 } from '@neup/components/layout/header.addSidebar.fullScreen.v1';
 
 // Resolve the active working account once so the header and sidebar show the same profile.
-function DashboardFullScreenShell({ children }: { children: ReactNode }) {
+function DashboardFullScreenShell({ children, initialWorkingProfile }: { children: ReactNode; initialWorkingProfile: WorkingProfileSummary | null }) {
   const { profile, permissions, personalAccountId, isManaging } = useSession();
   const searchParams = useSearchParams();
   const requestedWorkingProfile = searchParams.get('workingProfile')?.trim() || null;
   const hasDifferentWorkingProfile = Boolean(
     requestedWorkingProfile && requestedWorkingProfile !== personalAccountId,
   );
-  const [workingProfile, setWorkingProfile] = useState<WorkingProfileSummary | null>(null);
+  const [workingProfile, setWorkingProfile] = useState<WorkingProfileSummary | null>(initialWorkingProfile);
 
   useEffect(() => {
     let isMounted = true;
 
     if (!hasDifferentWorkingProfile || !requestedWorkingProfile) {
       setWorkingProfile(null);
+      return () => { isMounted = false; };
+    }
+
+    if (initialWorkingProfile?.accountId === requestedWorkingProfile) {
+      setWorkingProfile(initialWorkingProfile);
       return () => { isMounted = false; };
     }
 
@@ -38,7 +43,7 @@ function DashboardFullScreenShell({ children }: { children: ReactNode }) {
       });
 
     return () => { isMounted = false; };
-  }, [hasDifferentWorkingProfile, requestedWorkingProfile]);
+  }, [hasDifferentWorkingProfile, requestedWorkingProfile, initialWorkingProfile]);
 
   const workingProfileIsResolved = workingProfile?.accountId === requestedWorkingProfile;
   const activeProfile = hasDifferentWorkingProfile
@@ -85,10 +90,10 @@ function DashboardFullScreenShell({ children }: { children: ReactNode }) {
 }
 
 // Render the authenticated dashboard shell with a fixed shared sidebar layout.
-export function DashboardLayoutClient({ children }: { children: ReactNode }) {
+export function DashboardLayoutClient({ children, initialWorkingProfile }: { children: ReactNode; initialWorkingProfile: WorkingProfileSummary | null }) {
   return (
     <AuthProxy>
-      <DashboardFullScreenShell>{children}</DashboardFullScreenShell>
+      <DashboardFullScreenShell initialWorkingProfile={initialWorkingProfile}>{children}</DashboardFullScreenShell>
     </AuthProxy>
   );
 }

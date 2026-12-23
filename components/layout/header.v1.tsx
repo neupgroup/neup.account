@@ -24,7 +24,7 @@ export function HeaderV1({ showUserNavOnAuth = false, logoUrl }: HeaderV1Props) 
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { profile } = useSession();
+  const { profile, permissions, loading, isManaging } = useSession();
   const isAuthPath = pathname?.startsWith('/auth');
   const shouldShowUserNav = showUserNavOnAuth || !isAuthPath;
   const resolvedLogoUrl = logoUrl || assets.logo.main;
@@ -121,7 +121,15 @@ export function HeaderV1({ showUserNavOnAuth = false, logoUrl }: HeaderV1Props) 
               >
                 <Userbar displayName={profile?.nameDisplay || ''} displayImage={profile?.accountPhoto} neupid={profile?.neupIdPrimary || ''} />
                 <div className="mt-4 min-h-0 flex-1 overflow-y-auto rounded-2xl border border-border/60 bg-background p-3">
-                  <DashboardNav />
+                  <DashboardNav
+                    activeProfile={{
+                      displayName: profile?.nameDisplay ?? profile?.displayName ?? null,
+                      neupId: profile?.neupIdPrimary ?? profile?.neupId ?? null,
+                    }}
+                    activePermissions={permissions}
+                    activeAccountLoading={loading}
+                    activeIsManaging={isManaging}
+                  />
                 </div>
               </div>
             </div>

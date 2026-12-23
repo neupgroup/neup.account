@@ -18,6 +18,8 @@ model Account {
   createdAt       DateTime @default(now())
   linkedAccountId String?
   portfolio       Portfolio?
+  portfolioAssetAccount PortfolioAsset_Account?
+  tempPortfolioAssets PortfolioAsset_TempAsset[]
 
   developedApplications Application[] @relation("ApplicationDeveloper")
   brandProfile            AccountTypeBrand?
@@ -85,6 +87,33 @@ model Portfolio {
   account Account? @relation(fields: [accountId], references: [id], onDelete: SetNull, map: "portfolios_account_id_fkey")
 
   @@map("portfolios")
+}
+
+model PortfolioAsset_Account {
+  id        String  @id @default(uuid())
+  accountId String  @unique(map: "portfolio_assets_accounts_account_id_key") @map("account_id")
+  account   Account @relation(fields: [accountId], references: [id], onDelete: Cascade, map: "portfolio_assets_accounts_account_id_fkey")
+
+  @@map("portfolio_assets_accounts")
+}
+
+model PortfolioAsset_Application {
+  id            String      @id @default(uuid())
+  applicationId String      @unique(map: "portfolio_assets_applications_application_id_key") @map("application_id")
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade, map: "portfolio_assets_applications_application_id_fkey")
+
+  @@map("portfolio_assets_applications")
+}
+
+model PortfolioAsset_TempAsset {
+  id            String                 @id @default(uuid())
+  assetType     PortfolioTempAssetType @map("asset_type")
+  applicationId String?                @map("application_id")
+  accountId     String?                @map("account_id")
+  application   Application?           @relation(fields: [applicationId], references: [id], onDelete: Cascade, map: "portfolio_assets_tempassets_application_id_fkey")
+  account       Account?               @relation(fields: [accountId], references: [id], onDelete: Cascade, map: "portfolio_assets_tempassets_account_id_fkey")
+
+  @@map("portfolio_assets_tempassets")
 }
 
 model Resource {
@@ -339,6 +368,8 @@ model Application {
   provider         ApplicationProvider? @relation(fields: [providerId], references: [id], map: "application_provider_id_fkey")
   defaultRole      AuthzRole?           @relation("ApplicationDefaultRole", fields: [defaultRoleId], references: [id], map: "application_def_role_id_fkey")
   connections      Connection[]
+  portfolioAssetApplication PortfolioAsset_Application?
+  tempPortfolioAssets PortfolioAsset_TempAsset[]
   bridge           ApplicationBridge[]
   policies         ApplicationPolicy[]
   authzPermissions AuthzPermission[]
@@ -529,6 +560,13 @@ enum AuthzGrantStatus {
   invited
   on_hold
   expired
+}
+
+enum PortfolioTempAssetType {
+  application
+  account
+
+  @@map("portfolio_temp_asset_type")
 }
 
 enum AssetType {

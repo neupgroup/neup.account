@@ -29,6 +29,21 @@ export type LinkedAccount = $Result.DefaultSelection<Prisma.$LinkedAccountPayloa
  */
 export type Portfolio = $Result.DefaultSelection<Prisma.$PortfolioPayload>
 /**
+ * Model PortfolioAsset_Account
+ * 
+ */
+export type PortfolioAsset_Account = $Result.DefaultSelection<Prisma.$PortfolioAsset_AccountPayload>
+/**
+ * Model PortfolioAsset_Application
+ * 
+ */
+export type PortfolioAsset_Application = $Result.DefaultSelection<Prisma.$PortfolioAsset_ApplicationPayload>
+/**
+ * Model PortfolioAsset_TempAsset
+ * 
+ */
+export type PortfolioAsset_TempAsset = $Result.DefaultSelection<Prisma.$PortfolioAsset_TempAssetPayload>
+/**
  * Model Resource
  * 
  */
@@ -220,6 +235,14 @@ export namespace $Enums {
 export type AuthzGrantStatus = (typeof AuthzGrantStatus)[keyof typeof AuthzGrantStatus]
 
 
+export const PortfolioTempAssetType: {
+  application: 'application',
+  account: 'account'
+};
+
+export type PortfolioTempAssetType = (typeof PortfolioTempAssetType)[keyof typeof PortfolioTempAssetType]
+
+
 export const AssetType: {
   acc_in_acc: 'acc_in_acc',
   app_in_acc: 'app_in_acc',
@@ -262,6 +285,10 @@ export type MemberStatus = (typeof MemberStatus)[keyof typeof MemberStatus]
 export type AuthzGrantStatus = $Enums.AuthzGrantStatus
 
 export const AuthzGrantStatus: typeof $Enums.AuthzGrantStatus
+
+export type PortfolioTempAssetType = $Enums.PortfolioTempAssetType
+
+export const PortfolioTempAssetType: typeof $Enums.PortfolioTempAssetType
 
 export type AssetType = $Enums.AssetType
 
@@ -429,6 +456,36 @@ export class PrismaClient<
     * ```
     */
   get portfolio(): Prisma.PortfolioDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.portfolioAsset_Account`: Exposes CRUD operations for the **PortfolioAsset_Account** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PortfolioAsset_Accounts
+    * const portfolioAsset_Accounts = await prisma.portfolioAsset_Account.findMany()
+    * ```
+    */
+  get portfolioAsset_Account(): Prisma.PortfolioAsset_AccountDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.portfolioAsset_Application`: Exposes CRUD operations for the **PortfolioAsset_Application** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PortfolioAsset_Applications
+    * const portfolioAsset_Applications = await prisma.portfolioAsset_Application.findMany()
+    * ```
+    */
+  get portfolioAsset_Application(): Prisma.PortfolioAsset_ApplicationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.portfolioAsset_TempAsset`: Exposes CRUD operations for the **PortfolioAsset_TempAsset** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PortfolioAsset_TempAssets
+    * const portfolioAsset_TempAssets = await prisma.portfolioAsset_TempAsset.findMany()
+    * ```
+    */
+  get portfolioAsset_TempAsset(): Prisma.PortfolioAsset_TempAssetDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.resource`: Exposes CRUD operations for the **Resource** model.
@@ -1209,6 +1266,9 @@ export namespace Prisma {
     Account: 'Account',
     LinkedAccount: 'LinkedAccount',
     Portfolio: 'Portfolio',
+    PortfolioAsset_Account: 'PortfolioAsset_Account',
+    PortfolioAsset_Application: 'PortfolioAsset_Application',
+    PortfolioAsset_TempAsset: 'PortfolioAsset_TempAsset',
     Resource: 'Resource',
     AccountTypeIndividual: 'AccountTypeIndividual',
     AccountTypeBrand: 'AccountTypeBrand',
@@ -1257,7 +1317,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "account" | "linkedAccount" | "portfolio" | "resource" | "accountTypeIndividual" | "accountTypeBrand" | "systemConfig" | "authnRequest" | "activity" | "notification" | "request" | "family" | "familyMember" | "verification" | "contact" | "neupId" | "authnMethod" | "authnSession" | "systemError" | "applicationProvider" | "application" | "applicationDevLog" | "asset" | "member" | "access" | "accountOwnership" | "connection" | "applicationBridge" | "applicationPolicy" | "role" | "authzPermission" | "authzRole" | "authzRolePermissionMap" | "authzAssetsAccessGrant" | "permit" | "identity"
+      modelProps: "account" | "linkedAccount" | "portfolio" | "portfolioAsset_Account" | "portfolioAsset_Application" | "portfolioAsset_TempAsset" | "resource" | "accountTypeIndividual" | "accountTypeBrand" | "systemConfig" | "authnRequest" | "activity" | "notification" | "request" | "family" | "familyMember" | "verification" | "contact" | "neupId" | "authnMethod" | "authnSession" | "systemError" | "applicationProvider" | "application" | "applicationDevLog" | "asset" | "member" | "access" | "accountOwnership" | "connection" | "applicationBridge" | "applicationPolicy" | "role" | "authzPermission" | "authzRole" | "authzRolePermissionMap" | "authzAssetsAccessGrant" | "permit" | "identity"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1480,6 +1540,228 @@ export namespace Prisma {
           count: {
             args: Prisma.PortfolioCountArgs<ExtArgs>
             result: $Utils.Optional<PortfolioCountAggregateOutputType> | number
+          }
+        }
+      }
+      PortfolioAsset_Account: {
+        payload: Prisma.$PortfolioAsset_AccountPayload<ExtArgs>
+        fields: Prisma.PortfolioAsset_AccountFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PortfolioAsset_AccountFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortfolioAsset_AccountPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PortfolioAsset_AccountFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortfolioAsset_AccountPayload>
+          }
+          findFirst: {
+            args: Prisma.PortfolioAsset_AccountFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortfolioAsset_AccountPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PortfolioAsset_AccountFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortfolioAsset_AccountPayload>
+          }
+          findMany: {
+            args: Prisma.PortfolioAsset_AccountFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortfolioAsset_AccountPayload>[]
+          }
+          create: {
+            args: Prisma.PortfolioAsset_AccountCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortfolioAsset_AccountPayload>
+          }
+          createMany: {
+            args: Prisma.PortfolioAsset_AccountCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PortfolioAsset_AccountCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortfolioAsset_AccountPayload>[]
+          }
+          delete: {
+            args: Prisma.PortfolioAsset_AccountDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortfolioAsset_AccountPayload>
+          }
+          update: {
+            args: Prisma.PortfolioAsset_AccountUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortfolioAsset_AccountPayload>
+          }
+          deleteMany: {
+            args: Prisma.PortfolioAsset_AccountDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PortfolioAsset_AccountUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PortfolioAsset_AccountUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortfolioAsset_AccountPayload>[]
+          }
+          upsert: {
+            args: Prisma.PortfolioAsset_AccountUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortfolioAsset_AccountPayload>
+          }
+          aggregate: {
+            args: Prisma.PortfolioAsset_AccountAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePortfolioAsset_Account>
+          }
+          groupBy: {
+            args: Prisma.PortfolioAsset_AccountGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PortfolioAsset_AccountGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PortfolioAsset_AccountCountArgs<ExtArgs>
+            result: $Utils.Optional<PortfolioAsset_AccountCountAggregateOutputType> | number
+          }
+        }
+      }
+      PortfolioAsset_Application: {
+        payload: Prisma.$PortfolioAsset_ApplicationPayload<ExtArgs>
+        fields: Prisma.PortfolioAsset_ApplicationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PortfolioAsset_ApplicationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortfolioAsset_ApplicationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PortfolioAsset_ApplicationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortfolioAsset_ApplicationPayload>
+          }
+          findFirst: {
+            args: Prisma.PortfolioAsset_ApplicationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortfolioAsset_ApplicationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PortfolioAsset_ApplicationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortfolioAsset_ApplicationPayload>
+          }
+          findMany: {
+            args: Prisma.PortfolioAsset_ApplicationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortfolioAsset_ApplicationPayload>[]
+          }
+          create: {
+            args: Prisma.PortfolioAsset_ApplicationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortfolioAsset_ApplicationPayload>
+          }
+          createMany: {
+            args: Prisma.PortfolioAsset_ApplicationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PortfolioAsset_ApplicationCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortfolioAsset_ApplicationPayload>[]
+          }
+          delete: {
+            args: Prisma.PortfolioAsset_ApplicationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortfolioAsset_ApplicationPayload>
+          }
+          update: {
+            args: Prisma.PortfolioAsset_ApplicationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortfolioAsset_ApplicationPayload>
+          }
+          deleteMany: {
+            args: Prisma.PortfolioAsset_ApplicationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PortfolioAsset_ApplicationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PortfolioAsset_ApplicationUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortfolioAsset_ApplicationPayload>[]
+          }
+          upsert: {
+            args: Prisma.PortfolioAsset_ApplicationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortfolioAsset_ApplicationPayload>
+          }
+          aggregate: {
+            args: Prisma.PortfolioAsset_ApplicationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePortfolioAsset_Application>
+          }
+          groupBy: {
+            args: Prisma.PortfolioAsset_ApplicationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PortfolioAsset_ApplicationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PortfolioAsset_ApplicationCountArgs<ExtArgs>
+            result: $Utils.Optional<PortfolioAsset_ApplicationCountAggregateOutputType> | number
+          }
+        }
+      }
+      PortfolioAsset_TempAsset: {
+        payload: Prisma.$PortfolioAsset_TempAssetPayload<ExtArgs>
+        fields: Prisma.PortfolioAsset_TempAssetFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PortfolioAsset_TempAssetFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortfolioAsset_TempAssetPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PortfolioAsset_TempAssetFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortfolioAsset_TempAssetPayload>
+          }
+          findFirst: {
+            args: Prisma.PortfolioAsset_TempAssetFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortfolioAsset_TempAssetPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PortfolioAsset_TempAssetFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortfolioAsset_TempAssetPayload>
+          }
+          findMany: {
+            args: Prisma.PortfolioAsset_TempAssetFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortfolioAsset_TempAssetPayload>[]
+          }
+          create: {
+            args: Prisma.PortfolioAsset_TempAssetCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortfolioAsset_TempAssetPayload>
+          }
+          createMany: {
+            args: Prisma.PortfolioAsset_TempAssetCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PortfolioAsset_TempAssetCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortfolioAsset_TempAssetPayload>[]
+          }
+          delete: {
+            args: Prisma.PortfolioAsset_TempAssetDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortfolioAsset_TempAssetPayload>
+          }
+          update: {
+            args: Prisma.PortfolioAsset_TempAssetUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortfolioAsset_TempAssetPayload>
+          }
+          deleteMany: {
+            args: Prisma.PortfolioAsset_TempAssetDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PortfolioAsset_TempAssetUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PortfolioAsset_TempAssetUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortfolioAsset_TempAssetPayload>[]
+          }
+          upsert: {
+            args: Prisma.PortfolioAsset_TempAssetUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortfolioAsset_TempAssetPayload>
+          }
+          aggregate: {
+            args: Prisma.PortfolioAsset_TempAssetAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePortfolioAsset_TempAsset>
+          }
+          groupBy: {
+            args: Prisma.PortfolioAsset_TempAssetGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PortfolioAsset_TempAssetGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PortfolioAsset_TempAssetCountArgs<ExtArgs>
+            result: $Utils.Optional<PortfolioAsset_TempAssetCountAggregateOutputType> | number
           }
         }
       }
@@ -4051,6 +4333,9 @@ export namespace Prisma {
     account?: AccountOmit
     linkedAccount?: LinkedAccountOmit
     portfolio?: PortfolioOmit
+    portfolioAsset_Account?: PortfolioAsset_AccountOmit
+    portfolioAsset_Application?: PortfolioAsset_ApplicationOmit
+    portfolioAsset_TempAsset?: PortfolioAsset_TempAssetOmit
     resource?: ResourceOmit
     accountTypeIndividual?: AccountTypeIndividualOmit
     accountTypeBrand?: AccountTypeBrandOmit
@@ -4164,6 +4449,7 @@ export namespace Prisma {
    */
 
   export type AccountCountOutputType = {
+    tempPortfolioAssets: number
     developedApplications: number
     connections: number
     authMethods: number
@@ -4198,6 +4484,7 @@ export namespace Prisma {
   }
 
   export type AccountCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tempPortfolioAssets?: boolean | AccountCountOutputTypeCountTempPortfolioAssetsArgs
     developedApplications?: boolean | AccountCountOutputTypeCountDevelopedApplicationsArgs
     connections?: boolean | AccountCountOutputTypeCountConnectionsArgs
     authMethods?: boolean | AccountCountOutputTypeCountAuthMethodsArgs
@@ -4240,6 +4527,13 @@ export namespace Prisma {
      * Select specific fields to fetch from the AccountCountOutputType
      */
     select?: AccountCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * AccountCountOutputType without action
+   */
+  export type AccountCountOutputTypeCountTempPortfolioAssetsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PortfolioAsset_TempAssetWhereInput
   }
 
   /**
@@ -4529,6 +4823,7 @@ export namespace Prisma {
   export type ApplicationCountOutputType = {
     permissionConsumers: number
     connections: number
+    tempPortfolioAssets: number
     bridge: number
     policies: number
     authzPermissions: number
@@ -4544,6 +4839,7 @@ export namespace Prisma {
   export type ApplicationCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     permissionConsumers?: boolean | ApplicationCountOutputTypeCountPermissionConsumersArgs
     connections?: boolean | ApplicationCountOutputTypeCountConnectionsArgs
+    tempPortfolioAssets?: boolean | ApplicationCountOutputTypeCountTempPortfolioAssetsArgs
     bridge?: boolean | ApplicationCountOutputTypeCountBridgeArgs
     policies?: boolean | ApplicationCountOutputTypeCountPoliciesArgs
     authzPermissions?: boolean | ApplicationCountOutputTypeCountAuthzPermissionsArgs
@@ -4579,6 +4875,13 @@ export namespace Prisma {
    */
   export type ApplicationCountOutputTypeCountConnectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ConnectionWhereInput
+  }
+
+  /**
+   * ApplicationCountOutputType without action
+   */
+  export type ApplicationCountOutputTypeCountTempPortfolioAssetsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PortfolioAsset_TempAssetWhereInput
   }
 
   /**
@@ -5085,6 +5388,8 @@ export namespace Prisma {
     createdAt?: boolean
     linkedAccountId?: boolean
     portfolio?: boolean | Account$portfolioArgs<ExtArgs>
+    portfolioAssetAccount?: boolean | Account$portfolioAssetAccountArgs<ExtArgs>
+    tempPortfolioAssets?: boolean | Account$tempPortfolioAssetsArgs<ExtArgs>
     developedApplications?: boolean | Account$developedApplicationsArgs<ExtArgs>
     brandProfile?: boolean | Account$brandProfileArgs<ExtArgs>
     individualProfile?: boolean | Account$individualProfileArgs<ExtArgs>
@@ -5163,6 +5468,8 @@ export namespace Prisma {
   export type AccountOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "displayName" | "accountType" | "displayImage" | "status" | "isVerified" | "details" | "createdAt" | "linkedAccountId", ExtArgs["result"]["account"]>
   export type AccountInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     portfolio?: boolean | Account$portfolioArgs<ExtArgs>
+    portfolioAssetAccount?: boolean | Account$portfolioAssetAccountArgs<ExtArgs>
+    tempPortfolioAssets?: boolean | Account$tempPortfolioAssetsArgs<ExtArgs>
     developedApplications?: boolean | Account$developedApplicationsArgs<ExtArgs>
     brandProfile?: boolean | Account$brandProfileArgs<ExtArgs>
     individualProfile?: boolean | Account$individualProfileArgs<ExtArgs>
@@ -5210,6 +5517,8 @@ export namespace Prisma {
     name: "Account"
     objects: {
       portfolio: Prisma.$PortfolioPayload<ExtArgs> | null
+      portfolioAssetAccount: Prisma.$PortfolioAsset_AccountPayload<ExtArgs> | null
+      tempPortfolioAssets: Prisma.$PortfolioAsset_TempAssetPayload<ExtArgs>[]
       developedApplications: Prisma.$ApplicationPayload<ExtArgs>[]
       brandProfile: Prisma.$AccountTypeBrandPayload<ExtArgs> | null
       individualProfile: Prisma.$AccountTypeIndividualPayload<ExtArgs> | null
@@ -5650,6 +5959,8 @@ export namespace Prisma {
   export interface Prisma__AccountClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     portfolio<T extends Account$portfolioArgs<ExtArgs> = {}>(args?: Subset<T, Account$portfolioArgs<ExtArgs>>): Prisma__PortfolioClient<$Result.GetResult<Prisma.$PortfolioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    portfolioAssetAccount<T extends Account$portfolioAssetAccountArgs<ExtArgs> = {}>(args?: Subset<T, Account$portfolioAssetAccountArgs<ExtArgs>>): Prisma__PortfolioAsset_AccountClient<$Result.GetResult<Prisma.$PortfolioAsset_AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    tempPortfolioAssets<T extends Account$tempPortfolioAssetsArgs<ExtArgs> = {}>(args?: Subset<T, Account$tempPortfolioAssetsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortfolioAsset_TempAssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     developedApplications<T extends Account$developedApplicationsArgs<ExtArgs> = {}>(args?: Subset<T, Account$developedApplicationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     brandProfile<T extends Account$brandProfileArgs<ExtArgs> = {}>(args?: Subset<T, Account$brandProfileArgs<ExtArgs>>): Prisma__AccountTypeBrandClient<$Result.GetResult<Prisma.$AccountTypeBrandPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     individualProfile<T extends Account$individualProfileArgs<ExtArgs> = {}>(args?: Subset<T, Account$individualProfileArgs<ExtArgs>>): Prisma__AccountTypeIndividualClient<$Result.GetResult<Prisma.$AccountTypeIndividualPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -6139,6 +6450,49 @@ export namespace Prisma {
      */
     include?: PortfolioInclude<ExtArgs> | null
     where?: PortfolioWhereInput
+  }
+
+  /**
+   * Account.portfolioAssetAccount
+   */
+  export type Account$portfolioAssetAccountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_Account
+     */
+    select?: PortfolioAsset_AccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_Account
+     */
+    omit?: PortfolioAsset_AccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_AccountInclude<ExtArgs> | null
+    where?: PortfolioAsset_AccountWhereInput
+  }
+
+  /**
+   * Account.tempPortfolioAssets
+   */
+  export type Account$tempPortfolioAssetsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_TempAsset
+     */
+    select?: PortfolioAsset_TempAssetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_TempAsset
+     */
+    omit?: PortfolioAsset_TempAssetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_TempAssetInclude<ExtArgs> | null
+    where?: PortfolioAsset_TempAssetWhereInput
+    orderBy?: PortfolioAsset_TempAssetOrderByWithRelationInput | PortfolioAsset_TempAssetOrderByWithRelationInput[]
+    cursor?: PortfolioAsset_TempAssetWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PortfolioAsset_TempAssetScalarFieldEnum | PortfolioAsset_TempAssetScalarFieldEnum[]
   }
 
   /**
@@ -9116,6 +9470,3150 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: PortfolioInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PortfolioAsset_Account
+   */
+
+  export type AggregatePortfolioAsset_Account = {
+    _count: PortfolioAsset_AccountCountAggregateOutputType | null
+    _min: PortfolioAsset_AccountMinAggregateOutputType | null
+    _max: PortfolioAsset_AccountMaxAggregateOutputType | null
+  }
+
+  export type PortfolioAsset_AccountMinAggregateOutputType = {
+    id: string | null
+    accountId: string | null
+  }
+
+  export type PortfolioAsset_AccountMaxAggregateOutputType = {
+    id: string | null
+    accountId: string | null
+  }
+
+  export type PortfolioAsset_AccountCountAggregateOutputType = {
+    id: number
+    accountId: number
+    _all: number
+  }
+
+
+  export type PortfolioAsset_AccountMinAggregateInputType = {
+    id?: true
+    accountId?: true
+  }
+
+  export type PortfolioAsset_AccountMaxAggregateInputType = {
+    id?: true
+    accountId?: true
+  }
+
+  export type PortfolioAsset_AccountCountAggregateInputType = {
+    id?: true
+    accountId?: true
+    _all?: true
+  }
+
+  export type PortfolioAsset_AccountAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PortfolioAsset_Account to aggregate.
+     */
+    where?: PortfolioAsset_AccountWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortfolioAsset_Accounts to fetch.
+     */
+    orderBy?: PortfolioAsset_AccountOrderByWithRelationInput | PortfolioAsset_AccountOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PortfolioAsset_AccountWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortfolioAsset_Accounts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortfolioAsset_Accounts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PortfolioAsset_Accounts
+    **/
+    _count?: true | PortfolioAsset_AccountCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PortfolioAsset_AccountMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PortfolioAsset_AccountMaxAggregateInputType
+  }
+
+  export type GetPortfolioAsset_AccountAggregateType<T extends PortfolioAsset_AccountAggregateArgs> = {
+        [P in keyof T & keyof AggregatePortfolioAsset_Account]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePortfolioAsset_Account[P]>
+      : GetScalarType<T[P], AggregatePortfolioAsset_Account[P]>
+  }
+
+
+
+
+  export type PortfolioAsset_AccountGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PortfolioAsset_AccountWhereInput
+    orderBy?: PortfolioAsset_AccountOrderByWithAggregationInput | PortfolioAsset_AccountOrderByWithAggregationInput[]
+    by: PortfolioAsset_AccountScalarFieldEnum[] | PortfolioAsset_AccountScalarFieldEnum
+    having?: PortfolioAsset_AccountScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PortfolioAsset_AccountCountAggregateInputType | true
+    _min?: PortfolioAsset_AccountMinAggregateInputType
+    _max?: PortfolioAsset_AccountMaxAggregateInputType
+  }
+
+  export type PortfolioAsset_AccountGroupByOutputType = {
+    id: string
+    accountId: string
+    _count: PortfolioAsset_AccountCountAggregateOutputType | null
+    _min: PortfolioAsset_AccountMinAggregateOutputType | null
+    _max: PortfolioAsset_AccountMaxAggregateOutputType | null
+  }
+
+  type GetPortfolioAsset_AccountGroupByPayload<T extends PortfolioAsset_AccountGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PortfolioAsset_AccountGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PortfolioAsset_AccountGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PortfolioAsset_AccountGroupByOutputType[P]>
+            : GetScalarType<T[P], PortfolioAsset_AccountGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PortfolioAsset_AccountSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    accountId?: boolean
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["portfolioAsset_Account"]>
+
+  export type PortfolioAsset_AccountSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    accountId?: boolean
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["portfolioAsset_Account"]>
+
+  export type PortfolioAsset_AccountSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    accountId?: boolean
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["portfolioAsset_Account"]>
+
+  export type PortfolioAsset_AccountSelectScalar = {
+    id?: boolean
+    accountId?: boolean
+  }
+
+  export type PortfolioAsset_AccountOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "accountId", ExtArgs["result"]["portfolioAsset_Account"]>
+  export type PortfolioAsset_AccountInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+  }
+  export type PortfolioAsset_AccountIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+  }
+  export type PortfolioAsset_AccountIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+  }
+
+  export type $PortfolioAsset_AccountPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PortfolioAsset_Account"
+    objects: {
+      account: Prisma.$AccountPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      accountId: string
+    }, ExtArgs["result"]["portfolioAsset_Account"]>
+    composites: {}
+  }
+
+  type PortfolioAsset_AccountGetPayload<S extends boolean | null | undefined | PortfolioAsset_AccountDefaultArgs> = $Result.GetResult<Prisma.$PortfolioAsset_AccountPayload, S>
+
+  type PortfolioAsset_AccountCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PortfolioAsset_AccountFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PortfolioAsset_AccountCountAggregateInputType | true
+    }
+
+  export interface PortfolioAsset_AccountDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PortfolioAsset_Account'], meta: { name: 'PortfolioAsset_Account' } }
+    /**
+     * Find zero or one PortfolioAsset_Account that matches the filter.
+     * @param {PortfolioAsset_AccountFindUniqueArgs} args - Arguments to find a PortfolioAsset_Account
+     * @example
+     * // Get one PortfolioAsset_Account
+     * const portfolioAsset_Account = await prisma.portfolioAsset_Account.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PortfolioAsset_AccountFindUniqueArgs>(args: SelectSubset<T, PortfolioAsset_AccountFindUniqueArgs<ExtArgs>>): Prisma__PortfolioAsset_AccountClient<$Result.GetResult<Prisma.$PortfolioAsset_AccountPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PortfolioAsset_Account that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PortfolioAsset_AccountFindUniqueOrThrowArgs} args - Arguments to find a PortfolioAsset_Account
+     * @example
+     * // Get one PortfolioAsset_Account
+     * const portfolioAsset_Account = await prisma.portfolioAsset_Account.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PortfolioAsset_AccountFindUniqueOrThrowArgs>(args: SelectSubset<T, PortfolioAsset_AccountFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PortfolioAsset_AccountClient<$Result.GetResult<Prisma.$PortfolioAsset_AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PortfolioAsset_Account that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortfolioAsset_AccountFindFirstArgs} args - Arguments to find a PortfolioAsset_Account
+     * @example
+     * // Get one PortfolioAsset_Account
+     * const portfolioAsset_Account = await prisma.portfolioAsset_Account.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PortfolioAsset_AccountFindFirstArgs>(args?: SelectSubset<T, PortfolioAsset_AccountFindFirstArgs<ExtArgs>>): Prisma__PortfolioAsset_AccountClient<$Result.GetResult<Prisma.$PortfolioAsset_AccountPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PortfolioAsset_Account that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortfolioAsset_AccountFindFirstOrThrowArgs} args - Arguments to find a PortfolioAsset_Account
+     * @example
+     * // Get one PortfolioAsset_Account
+     * const portfolioAsset_Account = await prisma.portfolioAsset_Account.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PortfolioAsset_AccountFindFirstOrThrowArgs>(args?: SelectSubset<T, PortfolioAsset_AccountFindFirstOrThrowArgs<ExtArgs>>): Prisma__PortfolioAsset_AccountClient<$Result.GetResult<Prisma.$PortfolioAsset_AccountPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PortfolioAsset_Accounts that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortfolioAsset_AccountFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PortfolioAsset_Accounts
+     * const portfolioAsset_Accounts = await prisma.portfolioAsset_Account.findMany()
+     * 
+     * // Get first 10 PortfolioAsset_Accounts
+     * const portfolioAsset_Accounts = await prisma.portfolioAsset_Account.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const portfolioAsset_AccountWithIdOnly = await prisma.portfolioAsset_Account.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PortfolioAsset_AccountFindManyArgs>(args?: SelectSubset<T, PortfolioAsset_AccountFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortfolioAsset_AccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PortfolioAsset_Account.
+     * @param {PortfolioAsset_AccountCreateArgs} args - Arguments to create a PortfolioAsset_Account.
+     * @example
+     * // Create one PortfolioAsset_Account
+     * const PortfolioAsset_Account = await prisma.portfolioAsset_Account.create({
+     *   data: {
+     *     // ... data to create a PortfolioAsset_Account
+     *   }
+     * })
+     * 
+     */
+    create<T extends PortfolioAsset_AccountCreateArgs>(args: SelectSubset<T, PortfolioAsset_AccountCreateArgs<ExtArgs>>): Prisma__PortfolioAsset_AccountClient<$Result.GetResult<Prisma.$PortfolioAsset_AccountPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PortfolioAsset_Accounts.
+     * @param {PortfolioAsset_AccountCreateManyArgs} args - Arguments to create many PortfolioAsset_Accounts.
+     * @example
+     * // Create many PortfolioAsset_Accounts
+     * const portfolioAsset_Account = await prisma.portfolioAsset_Account.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PortfolioAsset_AccountCreateManyArgs>(args?: SelectSubset<T, PortfolioAsset_AccountCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PortfolioAsset_Accounts and returns the data saved in the database.
+     * @param {PortfolioAsset_AccountCreateManyAndReturnArgs} args - Arguments to create many PortfolioAsset_Accounts.
+     * @example
+     * // Create many PortfolioAsset_Accounts
+     * const portfolioAsset_Account = await prisma.portfolioAsset_Account.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PortfolioAsset_Accounts and only return the `id`
+     * const portfolioAsset_AccountWithIdOnly = await prisma.portfolioAsset_Account.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PortfolioAsset_AccountCreateManyAndReturnArgs>(args?: SelectSubset<T, PortfolioAsset_AccountCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortfolioAsset_AccountPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a PortfolioAsset_Account.
+     * @param {PortfolioAsset_AccountDeleteArgs} args - Arguments to delete one PortfolioAsset_Account.
+     * @example
+     * // Delete one PortfolioAsset_Account
+     * const PortfolioAsset_Account = await prisma.portfolioAsset_Account.delete({
+     *   where: {
+     *     // ... filter to delete one PortfolioAsset_Account
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PortfolioAsset_AccountDeleteArgs>(args: SelectSubset<T, PortfolioAsset_AccountDeleteArgs<ExtArgs>>): Prisma__PortfolioAsset_AccountClient<$Result.GetResult<Prisma.$PortfolioAsset_AccountPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PortfolioAsset_Account.
+     * @param {PortfolioAsset_AccountUpdateArgs} args - Arguments to update one PortfolioAsset_Account.
+     * @example
+     * // Update one PortfolioAsset_Account
+     * const portfolioAsset_Account = await prisma.portfolioAsset_Account.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PortfolioAsset_AccountUpdateArgs>(args: SelectSubset<T, PortfolioAsset_AccountUpdateArgs<ExtArgs>>): Prisma__PortfolioAsset_AccountClient<$Result.GetResult<Prisma.$PortfolioAsset_AccountPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PortfolioAsset_Accounts.
+     * @param {PortfolioAsset_AccountDeleteManyArgs} args - Arguments to filter PortfolioAsset_Accounts to delete.
+     * @example
+     * // Delete a few PortfolioAsset_Accounts
+     * const { count } = await prisma.portfolioAsset_Account.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PortfolioAsset_AccountDeleteManyArgs>(args?: SelectSubset<T, PortfolioAsset_AccountDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PortfolioAsset_Accounts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortfolioAsset_AccountUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PortfolioAsset_Accounts
+     * const portfolioAsset_Account = await prisma.portfolioAsset_Account.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PortfolioAsset_AccountUpdateManyArgs>(args: SelectSubset<T, PortfolioAsset_AccountUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PortfolioAsset_Accounts and returns the data updated in the database.
+     * @param {PortfolioAsset_AccountUpdateManyAndReturnArgs} args - Arguments to update many PortfolioAsset_Accounts.
+     * @example
+     * // Update many PortfolioAsset_Accounts
+     * const portfolioAsset_Account = await prisma.portfolioAsset_Account.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more PortfolioAsset_Accounts and only return the `id`
+     * const portfolioAsset_AccountWithIdOnly = await prisma.portfolioAsset_Account.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PortfolioAsset_AccountUpdateManyAndReturnArgs>(args: SelectSubset<T, PortfolioAsset_AccountUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortfolioAsset_AccountPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one PortfolioAsset_Account.
+     * @param {PortfolioAsset_AccountUpsertArgs} args - Arguments to update or create a PortfolioAsset_Account.
+     * @example
+     * // Update or create a PortfolioAsset_Account
+     * const portfolioAsset_Account = await prisma.portfolioAsset_Account.upsert({
+     *   create: {
+     *     // ... data to create a PortfolioAsset_Account
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PortfolioAsset_Account we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PortfolioAsset_AccountUpsertArgs>(args: SelectSubset<T, PortfolioAsset_AccountUpsertArgs<ExtArgs>>): Prisma__PortfolioAsset_AccountClient<$Result.GetResult<Prisma.$PortfolioAsset_AccountPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PortfolioAsset_Accounts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortfolioAsset_AccountCountArgs} args - Arguments to filter PortfolioAsset_Accounts to count.
+     * @example
+     * // Count the number of PortfolioAsset_Accounts
+     * const count = await prisma.portfolioAsset_Account.count({
+     *   where: {
+     *     // ... the filter for the PortfolioAsset_Accounts we want to count
+     *   }
+     * })
+    **/
+    count<T extends PortfolioAsset_AccountCountArgs>(
+      args?: Subset<T, PortfolioAsset_AccountCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PortfolioAsset_AccountCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PortfolioAsset_Account.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortfolioAsset_AccountAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PortfolioAsset_AccountAggregateArgs>(args: Subset<T, PortfolioAsset_AccountAggregateArgs>): Prisma.PrismaPromise<GetPortfolioAsset_AccountAggregateType<T>>
+
+    /**
+     * Group by PortfolioAsset_Account.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortfolioAsset_AccountGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PortfolioAsset_AccountGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PortfolioAsset_AccountGroupByArgs['orderBy'] }
+        : { orderBy?: PortfolioAsset_AccountGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PortfolioAsset_AccountGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPortfolioAsset_AccountGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PortfolioAsset_Account model
+   */
+  readonly fields: PortfolioAsset_AccountFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PortfolioAsset_Account.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PortfolioAsset_AccountClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    account<T extends AccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AccountDefaultArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PortfolioAsset_Account model
+   */
+  interface PortfolioAsset_AccountFieldRefs {
+    readonly id: FieldRef<"PortfolioAsset_Account", 'String'>
+    readonly accountId: FieldRef<"PortfolioAsset_Account", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PortfolioAsset_Account findUnique
+   */
+  export type PortfolioAsset_AccountFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_Account
+     */
+    select?: PortfolioAsset_AccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_Account
+     */
+    omit?: PortfolioAsset_AccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_AccountInclude<ExtArgs> | null
+    /**
+     * Filter, which PortfolioAsset_Account to fetch.
+     */
+    where: PortfolioAsset_AccountWhereUniqueInput
+  }
+
+  /**
+   * PortfolioAsset_Account findUniqueOrThrow
+   */
+  export type PortfolioAsset_AccountFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_Account
+     */
+    select?: PortfolioAsset_AccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_Account
+     */
+    omit?: PortfolioAsset_AccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_AccountInclude<ExtArgs> | null
+    /**
+     * Filter, which PortfolioAsset_Account to fetch.
+     */
+    where: PortfolioAsset_AccountWhereUniqueInput
+  }
+
+  /**
+   * PortfolioAsset_Account findFirst
+   */
+  export type PortfolioAsset_AccountFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_Account
+     */
+    select?: PortfolioAsset_AccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_Account
+     */
+    omit?: PortfolioAsset_AccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_AccountInclude<ExtArgs> | null
+    /**
+     * Filter, which PortfolioAsset_Account to fetch.
+     */
+    where?: PortfolioAsset_AccountWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortfolioAsset_Accounts to fetch.
+     */
+    orderBy?: PortfolioAsset_AccountOrderByWithRelationInput | PortfolioAsset_AccountOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PortfolioAsset_Accounts.
+     */
+    cursor?: PortfolioAsset_AccountWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortfolioAsset_Accounts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortfolioAsset_Accounts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PortfolioAsset_Accounts.
+     */
+    distinct?: PortfolioAsset_AccountScalarFieldEnum | PortfolioAsset_AccountScalarFieldEnum[]
+  }
+
+  /**
+   * PortfolioAsset_Account findFirstOrThrow
+   */
+  export type PortfolioAsset_AccountFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_Account
+     */
+    select?: PortfolioAsset_AccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_Account
+     */
+    omit?: PortfolioAsset_AccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_AccountInclude<ExtArgs> | null
+    /**
+     * Filter, which PortfolioAsset_Account to fetch.
+     */
+    where?: PortfolioAsset_AccountWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortfolioAsset_Accounts to fetch.
+     */
+    orderBy?: PortfolioAsset_AccountOrderByWithRelationInput | PortfolioAsset_AccountOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PortfolioAsset_Accounts.
+     */
+    cursor?: PortfolioAsset_AccountWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortfolioAsset_Accounts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortfolioAsset_Accounts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PortfolioAsset_Accounts.
+     */
+    distinct?: PortfolioAsset_AccountScalarFieldEnum | PortfolioAsset_AccountScalarFieldEnum[]
+  }
+
+  /**
+   * PortfolioAsset_Account findMany
+   */
+  export type PortfolioAsset_AccountFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_Account
+     */
+    select?: PortfolioAsset_AccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_Account
+     */
+    omit?: PortfolioAsset_AccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_AccountInclude<ExtArgs> | null
+    /**
+     * Filter, which PortfolioAsset_Accounts to fetch.
+     */
+    where?: PortfolioAsset_AccountWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortfolioAsset_Accounts to fetch.
+     */
+    orderBy?: PortfolioAsset_AccountOrderByWithRelationInput | PortfolioAsset_AccountOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PortfolioAsset_Accounts.
+     */
+    cursor?: PortfolioAsset_AccountWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortfolioAsset_Accounts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortfolioAsset_Accounts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PortfolioAsset_Accounts.
+     */
+    distinct?: PortfolioAsset_AccountScalarFieldEnum | PortfolioAsset_AccountScalarFieldEnum[]
+  }
+
+  /**
+   * PortfolioAsset_Account create
+   */
+  export type PortfolioAsset_AccountCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_Account
+     */
+    select?: PortfolioAsset_AccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_Account
+     */
+    omit?: PortfolioAsset_AccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_AccountInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PortfolioAsset_Account.
+     */
+    data: XOR<PortfolioAsset_AccountCreateInput, PortfolioAsset_AccountUncheckedCreateInput>
+  }
+
+  /**
+   * PortfolioAsset_Account createMany
+   */
+  export type PortfolioAsset_AccountCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PortfolioAsset_Accounts.
+     */
+    data: PortfolioAsset_AccountCreateManyInput | PortfolioAsset_AccountCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PortfolioAsset_Account createManyAndReturn
+   */
+  export type PortfolioAsset_AccountCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_Account
+     */
+    select?: PortfolioAsset_AccountSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_Account
+     */
+    omit?: PortfolioAsset_AccountOmit<ExtArgs> | null
+    /**
+     * The data used to create many PortfolioAsset_Accounts.
+     */
+    data: PortfolioAsset_AccountCreateManyInput | PortfolioAsset_AccountCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_AccountIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PortfolioAsset_Account update
+   */
+  export type PortfolioAsset_AccountUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_Account
+     */
+    select?: PortfolioAsset_AccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_Account
+     */
+    omit?: PortfolioAsset_AccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_AccountInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PortfolioAsset_Account.
+     */
+    data: XOR<PortfolioAsset_AccountUpdateInput, PortfolioAsset_AccountUncheckedUpdateInput>
+    /**
+     * Choose, which PortfolioAsset_Account to update.
+     */
+    where: PortfolioAsset_AccountWhereUniqueInput
+  }
+
+  /**
+   * PortfolioAsset_Account updateMany
+   */
+  export type PortfolioAsset_AccountUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PortfolioAsset_Accounts.
+     */
+    data: XOR<PortfolioAsset_AccountUpdateManyMutationInput, PortfolioAsset_AccountUncheckedUpdateManyInput>
+    /**
+     * Filter which PortfolioAsset_Accounts to update
+     */
+    where?: PortfolioAsset_AccountWhereInput
+    /**
+     * Limit how many PortfolioAsset_Accounts to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PortfolioAsset_Account updateManyAndReturn
+   */
+  export type PortfolioAsset_AccountUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_Account
+     */
+    select?: PortfolioAsset_AccountSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_Account
+     */
+    omit?: PortfolioAsset_AccountOmit<ExtArgs> | null
+    /**
+     * The data used to update PortfolioAsset_Accounts.
+     */
+    data: XOR<PortfolioAsset_AccountUpdateManyMutationInput, PortfolioAsset_AccountUncheckedUpdateManyInput>
+    /**
+     * Filter which PortfolioAsset_Accounts to update
+     */
+    where?: PortfolioAsset_AccountWhereInput
+    /**
+     * Limit how many PortfolioAsset_Accounts to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_AccountIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PortfolioAsset_Account upsert
+   */
+  export type PortfolioAsset_AccountUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_Account
+     */
+    select?: PortfolioAsset_AccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_Account
+     */
+    omit?: PortfolioAsset_AccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_AccountInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PortfolioAsset_Account to update in case it exists.
+     */
+    where: PortfolioAsset_AccountWhereUniqueInput
+    /**
+     * In case the PortfolioAsset_Account found by the `where` argument doesn't exist, create a new PortfolioAsset_Account with this data.
+     */
+    create: XOR<PortfolioAsset_AccountCreateInput, PortfolioAsset_AccountUncheckedCreateInput>
+    /**
+     * In case the PortfolioAsset_Account was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PortfolioAsset_AccountUpdateInput, PortfolioAsset_AccountUncheckedUpdateInput>
+  }
+
+  /**
+   * PortfolioAsset_Account delete
+   */
+  export type PortfolioAsset_AccountDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_Account
+     */
+    select?: PortfolioAsset_AccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_Account
+     */
+    omit?: PortfolioAsset_AccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_AccountInclude<ExtArgs> | null
+    /**
+     * Filter which PortfolioAsset_Account to delete.
+     */
+    where: PortfolioAsset_AccountWhereUniqueInput
+  }
+
+  /**
+   * PortfolioAsset_Account deleteMany
+   */
+  export type PortfolioAsset_AccountDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PortfolioAsset_Accounts to delete
+     */
+    where?: PortfolioAsset_AccountWhereInput
+    /**
+     * Limit how many PortfolioAsset_Accounts to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PortfolioAsset_Account without action
+   */
+  export type PortfolioAsset_AccountDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_Account
+     */
+    select?: PortfolioAsset_AccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_Account
+     */
+    omit?: PortfolioAsset_AccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_AccountInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PortfolioAsset_Application
+   */
+
+  export type AggregatePortfolioAsset_Application = {
+    _count: PortfolioAsset_ApplicationCountAggregateOutputType | null
+    _min: PortfolioAsset_ApplicationMinAggregateOutputType | null
+    _max: PortfolioAsset_ApplicationMaxAggregateOutputType | null
+  }
+
+  export type PortfolioAsset_ApplicationMinAggregateOutputType = {
+    id: string | null
+    applicationId: string | null
+  }
+
+  export type PortfolioAsset_ApplicationMaxAggregateOutputType = {
+    id: string | null
+    applicationId: string | null
+  }
+
+  export type PortfolioAsset_ApplicationCountAggregateOutputType = {
+    id: number
+    applicationId: number
+    _all: number
+  }
+
+
+  export type PortfolioAsset_ApplicationMinAggregateInputType = {
+    id?: true
+    applicationId?: true
+  }
+
+  export type PortfolioAsset_ApplicationMaxAggregateInputType = {
+    id?: true
+    applicationId?: true
+  }
+
+  export type PortfolioAsset_ApplicationCountAggregateInputType = {
+    id?: true
+    applicationId?: true
+    _all?: true
+  }
+
+  export type PortfolioAsset_ApplicationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PortfolioAsset_Application to aggregate.
+     */
+    where?: PortfolioAsset_ApplicationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortfolioAsset_Applications to fetch.
+     */
+    orderBy?: PortfolioAsset_ApplicationOrderByWithRelationInput | PortfolioAsset_ApplicationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PortfolioAsset_ApplicationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortfolioAsset_Applications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortfolioAsset_Applications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PortfolioAsset_Applications
+    **/
+    _count?: true | PortfolioAsset_ApplicationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PortfolioAsset_ApplicationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PortfolioAsset_ApplicationMaxAggregateInputType
+  }
+
+  export type GetPortfolioAsset_ApplicationAggregateType<T extends PortfolioAsset_ApplicationAggregateArgs> = {
+        [P in keyof T & keyof AggregatePortfolioAsset_Application]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePortfolioAsset_Application[P]>
+      : GetScalarType<T[P], AggregatePortfolioAsset_Application[P]>
+  }
+
+
+
+
+  export type PortfolioAsset_ApplicationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PortfolioAsset_ApplicationWhereInput
+    orderBy?: PortfolioAsset_ApplicationOrderByWithAggregationInput | PortfolioAsset_ApplicationOrderByWithAggregationInput[]
+    by: PortfolioAsset_ApplicationScalarFieldEnum[] | PortfolioAsset_ApplicationScalarFieldEnum
+    having?: PortfolioAsset_ApplicationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PortfolioAsset_ApplicationCountAggregateInputType | true
+    _min?: PortfolioAsset_ApplicationMinAggregateInputType
+    _max?: PortfolioAsset_ApplicationMaxAggregateInputType
+  }
+
+  export type PortfolioAsset_ApplicationGroupByOutputType = {
+    id: string
+    applicationId: string
+    _count: PortfolioAsset_ApplicationCountAggregateOutputType | null
+    _min: PortfolioAsset_ApplicationMinAggregateOutputType | null
+    _max: PortfolioAsset_ApplicationMaxAggregateOutputType | null
+  }
+
+  type GetPortfolioAsset_ApplicationGroupByPayload<T extends PortfolioAsset_ApplicationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PortfolioAsset_ApplicationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PortfolioAsset_ApplicationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PortfolioAsset_ApplicationGroupByOutputType[P]>
+            : GetScalarType<T[P], PortfolioAsset_ApplicationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PortfolioAsset_ApplicationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    applicationId?: boolean
+    application?: boolean | ApplicationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["portfolioAsset_Application"]>
+
+  export type PortfolioAsset_ApplicationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    applicationId?: boolean
+    application?: boolean | ApplicationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["portfolioAsset_Application"]>
+
+  export type PortfolioAsset_ApplicationSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    applicationId?: boolean
+    application?: boolean | ApplicationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["portfolioAsset_Application"]>
+
+  export type PortfolioAsset_ApplicationSelectScalar = {
+    id?: boolean
+    applicationId?: boolean
+  }
+
+  export type PortfolioAsset_ApplicationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "applicationId", ExtArgs["result"]["portfolioAsset_Application"]>
+  export type PortfolioAsset_ApplicationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    application?: boolean | ApplicationDefaultArgs<ExtArgs>
+  }
+  export type PortfolioAsset_ApplicationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    application?: boolean | ApplicationDefaultArgs<ExtArgs>
+  }
+  export type PortfolioAsset_ApplicationIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    application?: boolean | ApplicationDefaultArgs<ExtArgs>
+  }
+
+  export type $PortfolioAsset_ApplicationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PortfolioAsset_Application"
+    objects: {
+      application: Prisma.$ApplicationPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      applicationId: string
+    }, ExtArgs["result"]["portfolioAsset_Application"]>
+    composites: {}
+  }
+
+  type PortfolioAsset_ApplicationGetPayload<S extends boolean | null | undefined | PortfolioAsset_ApplicationDefaultArgs> = $Result.GetResult<Prisma.$PortfolioAsset_ApplicationPayload, S>
+
+  type PortfolioAsset_ApplicationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PortfolioAsset_ApplicationFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PortfolioAsset_ApplicationCountAggregateInputType | true
+    }
+
+  export interface PortfolioAsset_ApplicationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PortfolioAsset_Application'], meta: { name: 'PortfolioAsset_Application' } }
+    /**
+     * Find zero or one PortfolioAsset_Application that matches the filter.
+     * @param {PortfolioAsset_ApplicationFindUniqueArgs} args - Arguments to find a PortfolioAsset_Application
+     * @example
+     * // Get one PortfolioAsset_Application
+     * const portfolioAsset_Application = await prisma.portfolioAsset_Application.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PortfolioAsset_ApplicationFindUniqueArgs>(args: SelectSubset<T, PortfolioAsset_ApplicationFindUniqueArgs<ExtArgs>>): Prisma__PortfolioAsset_ApplicationClient<$Result.GetResult<Prisma.$PortfolioAsset_ApplicationPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PortfolioAsset_Application that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PortfolioAsset_ApplicationFindUniqueOrThrowArgs} args - Arguments to find a PortfolioAsset_Application
+     * @example
+     * // Get one PortfolioAsset_Application
+     * const portfolioAsset_Application = await prisma.portfolioAsset_Application.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PortfolioAsset_ApplicationFindUniqueOrThrowArgs>(args: SelectSubset<T, PortfolioAsset_ApplicationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PortfolioAsset_ApplicationClient<$Result.GetResult<Prisma.$PortfolioAsset_ApplicationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PortfolioAsset_Application that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortfolioAsset_ApplicationFindFirstArgs} args - Arguments to find a PortfolioAsset_Application
+     * @example
+     * // Get one PortfolioAsset_Application
+     * const portfolioAsset_Application = await prisma.portfolioAsset_Application.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PortfolioAsset_ApplicationFindFirstArgs>(args?: SelectSubset<T, PortfolioAsset_ApplicationFindFirstArgs<ExtArgs>>): Prisma__PortfolioAsset_ApplicationClient<$Result.GetResult<Prisma.$PortfolioAsset_ApplicationPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PortfolioAsset_Application that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortfolioAsset_ApplicationFindFirstOrThrowArgs} args - Arguments to find a PortfolioAsset_Application
+     * @example
+     * // Get one PortfolioAsset_Application
+     * const portfolioAsset_Application = await prisma.portfolioAsset_Application.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PortfolioAsset_ApplicationFindFirstOrThrowArgs>(args?: SelectSubset<T, PortfolioAsset_ApplicationFindFirstOrThrowArgs<ExtArgs>>): Prisma__PortfolioAsset_ApplicationClient<$Result.GetResult<Prisma.$PortfolioAsset_ApplicationPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PortfolioAsset_Applications that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortfolioAsset_ApplicationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PortfolioAsset_Applications
+     * const portfolioAsset_Applications = await prisma.portfolioAsset_Application.findMany()
+     * 
+     * // Get first 10 PortfolioAsset_Applications
+     * const portfolioAsset_Applications = await prisma.portfolioAsset_Application.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const portfolioAsset_ApplicationWithIdOnly = await prisma.portfolioAsset_Application.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PortfolioAsset_ApplicationFindManyArgs>(args?: SelectSubset<T, PortfolioAsset_ApplicationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortfolioAsset_ApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PortfolioAsset_Application.
+     * @param {PortfolioAsset_ApplicationCreateArgs} args - Arguments to create a PortfolioAsset_Application.
+     * @example
+     * // Create one PortfolioAsset_Application
+     * const PortfolioAsset_Application = await prisma.portfolioAsset_Application.create({
+     *   data: {
+     *     // ... data to create a PortfolioAsset_Application
+     *   }
+     * })
+     * 
+     */
+    create<T extends PortfolioAsset_ApplicationCreateArgs>(args: SelectSubset<T, PortfolioAsset_ApplicationCreateArgs<ExtArgs>>): Prisma__PortfolioAsset_ApplicationClient<$Result.GetResult<Prisma.$PortfolioAsset_ApplicationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PortfolioAsset_Applications.
+     * @param {PortfolioAsset_ApplicationCreateManyArgs} args - Arguments to create many PortfolioAsset_Applications.
+     * @example
+     * // Create many PortfolioAsset_Applications
+     * const portfolioAsset_Application = await prisma.portfolioAsset_Application.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PortfolioAsset_ApplicationCreateManyArgs>(args?: SelectSubset<T, PortfolioAsset_ApplicationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PortfolioAsset_Applications and returns the data saved in the database.
+     * @param {PortfolioAsset_ApplicationCreateManyAndReturnArgs} args - Arguments to create many PortfolioAsset_Applications.
+     * @example
+     * // Create many PortfolioAsset_Applications
+     * const portfolioAsset_Application = await prisma.portfolioAsset_Application.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PortfolioAsset_Applications and only return the `id`
+     * const portfolioAsset_ApplicationWithIdOnly = await prisma.portfolioAsset_Application.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PortfolioAsset_ApplicationCreateManyAndReturnArgs>(args?: SelectSubset<T, PortfolioAsset_ApplicationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortfolioAsset_ApplicationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a PortfolioAsset_Application.
+     * @param {PortfolioAsset_ApplicationDeleteArgs} args - Arguments to delete one PortfolioAsset_Application.
+     * @example
+     * // Delete one PortfolioAsset_Application
+     * const PortfolioAsset_Application = await prisma.portfolioAsset_Application.delete({
+     *   where: {
+     *     // ... filter to delete one PortfolioAsset_Application
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PortfolioAsset_ApplicationDeleteArgs>(args: SelectSubset<T, PortfolioAsset_ApplicationDeleteArgs<ExtArgs>>): Prisma__PortfolioAsset_ApplicationClient<$Result.GetResult<Prisma.$PortfolioAsset_ApplicationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PortfolioAsset_Application.
+     * @param {PortfolioAsset_ApplicationUpdateArgs} args - Arguments to update one PortfolioAsset_Application.
+     * @example
+     * // Update one PortfolioAsset_Application
+     * const portfolioAsset_Application = await prisma.portfolioAsset_Application.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PortfolioAsset_ApplicationUpdateArgs>(args: SelectSubset<T, PortfolioAsset_ApplicationUpdateArgs<ExtArgs>>): Prisma__PortfolioAsset_ApplicationClient<$Result.GetResult<Prisma.$PortfolioAsset_ApplicationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PortfolioAsset_Applications.
+     * @param {PortfolioAsset_ApplicationDeleteManyArgs} args - Arguments to filter PortfolioAsset_Applications to delete.
+     * @example
+     * // Delete a few PortfolioAsset_Applications
+     * const { count } = await prisma.portfolioAsset_Application.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PortfolioAsset_ApplicationDeleteManyArgs>(args?: SelectSubset<T, PortfolioAsset_ApplicationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PortfolioAsset_Applications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortfolioAsset_ApplicationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PortfolioAsset_Applications
+     * const portfolioAsset_Application = await prisma.portfolioAsset_Application.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PortfolioAsset_ApplicationUpdateManyArgs>(args: SelectSubset<T, PortfolioAsset_ApplicationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PortfolioAsset_Applications and returns the data updated in the database.
+     * @param {PortfolioAsset_ApplicationUpdateManyAndReturnArgs} args - Arguments to update many PortfolioAsset_Applications.
+     * @example
+     * // Update many PortfolioAsset_Applications
+     * const portfolioAsset_Application = await prisma.portfolioAsset_Application.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more PortfolioAsset_Applications and only return the `id`
+     * const portfolioAsset_ApplicationWithIdOnly = await prisma.portfolioAsset_Application.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PortfolioAsset_ApplicationUpdateManyAndReturnArgs>(args: SelectSubset<T, PortfolioAsset_ApplicationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortfolioAsset_ApplicationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one PortfolioAsset_Application.
+     * @param {PortfolioAsset_ApplicationUpsertArgs} args - Arguments to update or create a PortfolioAsset_Application.
+     * @example
+     * // Update or create a PortfolioAsset_Application
+     * const portfolioAsset_Application = await prisma.portfolioAsset_Application.upsert({
+     *   create: {
+     *     // ... data to create a PortfolioAsset_Application
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PortfolioAsset_Application we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PortfolioAsset_ApplicationUpsertArgs>(args: SelectSubset<T, PortfolioAsset_ApplicationUpsertArgs<ExtArgs>>): Prisma__PortfolioAsset_ApplicationClient<$Result.GetResult<Prisma.$PortfolioAsset_ApplicationPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PortfolioAsset_Applications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortfolioAsset_ApplicationCountArgs} args - Arguments to filter PortfolioAsset_Applications to count.
+     * @example
+     * // Count the number of PortfolioAsset_Applications
+     * const count = await prisma.portfolioAsset_Application.count({
+     *   where: {
+     *     // ... the filter for the PortfolioAsset_Applications we want to count
+     *   }
+     * })
+    **/
+    count<T extends PortfolioAsset_ApplicationCountArgs>(
+      args?: Subset<T, PortfolioAsset_ApplicationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PortfolioAsset_ApplicationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PortfolioAsset_Application.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortfolioAsset_ApplicationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PortfolioAsset_ApplicationAggregateArgs>(args: Subset<T, PortfolioAsset_ApplicationAggregateArgs>): Prisma.PrismaPromise<GetPortfolioAsset_ApplicationAggregateType<T>>
+
+    /**
+     * Group by PortfolioAsset_Application.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortfolioAsset_ApplicationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PortfolioAsset_ApplicationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PortfolioAsset_ApplicationGroupByArgs['orderBy'] }
+        : { orderBy?: PortfolioAsset_ApplicationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PortfolioAsset_ApplicationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPortfolioAsset_ApplicationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PortfolioAsset_Application model
+   */
+  readonly fields: PortfolioAsset_ApplicationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PortfolioAsset_Application.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PortfolioAsset_ApplicationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    application<T extends ApplicationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ApplicationDefaultArgs<ExtArgs>>): Prisma__ApplicationClient<$Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PortfolioAsset_Application model
+   */
+  interface PortfolioAsset_ApplicationFieldRefs {
+    readonly id: FieldRef<"PortfolioAsset_Application", 'String'>
+    readonly applicationId: FieldRef<"PortfolioAsset_Application", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PortfolioAsset_Application findUnique
+   */
+  export type PortfolioAsset_ApplicationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_Application
+     */
+    select?: PortfolioAsset_ApplicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_Application
+     */
+    omit?: PortfolioAsset_ApplicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_ApplicationInclude<ExtArgs> | null
+    /**
+     * Filter, which PortfolioAsset_Application to fetch.
+     */
+    where: PortfolioAsset_ApplicationWhereUniqueInput
+  }
+
+  /**
+   * PortfolioAsset_Application findUniqueOrThrow
+   */
+  export type PortfolioAsset_ApplicationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_Application
+     */
+    select?: PortfolioAsset_ApplicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_Application
+     */
+    omit?: PortfolioAsset_ApplicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_ApplicationInclude<ExtArgs> | null
+    /**
+     * Filter, which PortfolioAsset_Application to fetch.
+     */
+    where: PortfolioAsset_ApplicationWhereUniqueInput
+  }
+
+  /**
+   * PortfolioAsset_Application findFirst
+   */
+  export type PortfolioAsset_ApplicationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_Application
+     */
+    select?: PortfolioAsset_ApplicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_Application
+     */
+    omit?: PortfolioAsset_ApplicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_ApplicationInclude<ExtArgs> | null
+    /**
+     * Filter, which PortfolioAsset_Application to fetch.
+     */
+    where?: PortfolioAsset_ApplicationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortfolioAsset_Applications to fetch.
+     */
+    orderBy?: PortfolioAsset_ApplicationOrderByWithRelationInput | PortfolioAsset_ApplicationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PortfolioAsset_Applications.
+     */
+    cursor?: PortfolioAsset_ApplicationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortfolioAsset_Applications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortfolioAsset_Applications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PortfolioAsset_Applications.
+     */
+    distinct?: PortfolioAsset_ApplicationScalarFieldEnum | PortfolioAsset_ApplicationScalarFieldEnum[]
+  }
+
+  /**
+   * PortfolioAsset_Application findFirstOrThrow
+   */
+  export type PortfolioAsset_ApplicationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_Application
+     */
+    select?: PortfolioAsset_ApplicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_Application
+     */
+    omit?: PortfolioAsset_ApplicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_ApplicationInclude<ExtArgs> | null
+    /**
+     * Filter, which PortfolioAsset_Application to fetch.
+     */
+    where?: PortfolioAsset_ApplicationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortfolioAsset_Applications to fetch.
+     */
+    orderBy?: PortfolioAsset_ApplicationOrderByWithRelationInput | PortfolioAsset_ApplicationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PortfolioAsset_Applications.
+     */
+    cursor?: PortfolioAsset_ApplicationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortfolioAsset_Applications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortfolioAsset_Applications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PortfolioAsset_Applications.
+     */
+    distinct?: PortfolioAsset_ApplicationScalarFieldEnum | PortfolioAsset_ApplicationScalarFieldEnum[]
+  }
+
+  /**
+   * PortfolioAsset_Application findMany
+   */
+  export type PortfolioAsset_ApplicationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_Application
+     */
+    select?: PortfolioAsset_ApplicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_Application
+     */
+    omit?: PortfolioAsset_ApplicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_ApplicationInclude<ExtArgs> | null
+    /**
+     * Filter, which PortfolioAsset_Applications to fetch.
+     */
+    where?: PortfolioAsset_ApplicationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortfolioAsset_Applications to fetch.
+     */
+    orderBy?: PortfolioAsset_ApplicationOrderByWithRelationInput | PortfolioAsset_ApplicationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PortfolioAsset_Applications.
+     */
+    cursor?: PortfolioAsset_ApplicationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortfolioAsset_Applications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortfolioAsset_Applications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PortfolioAsset_Applications.
+     */
+    distinct?: PortfolioAsset_ApplicationScalarFieldEnum | PortfolioAsset_ApplicationScalarFieldEnum[]
+  }
+
+  /**
+   * PortfolioAsset_Application create
+   */
+  export type PortfolioAsset_ApplicationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_Application
+     */
+    select?: PortfolioAsset_ApplicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_Application
+     */
+    omit?: PortfolioAsset_ApplicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_ApplicationInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PortfolioAsset_Application.
+     */
+    data: XOR<PortfolioAsset_ApplicationCreateInput, PortfolioAsset_ApplicationUncheckedCreateInput>
+  }
+
+  /**
+   * PortfolioAsset_Application createMany
+   */
+  export type PortfolioAsset_ApplicationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PortfolioAsset_Applications.
+     */
+    data: PortfolioAsset_ApplicationCreateManyInput | PortfolioAsset_ApplicationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PortfolioAsset_Application createManyAndReturn
+   */
+  export type PortfolioAsset_ApplicationCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_Application
+     */
+    select?: PortfolioAsset_ApplicationSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_Application
+     */
+    omit?: PortfolioAsset_ApplicationOmit<ExtArgs> | null
+    /**
+     * The data used to create many PortfolioAsset_Applications.
+     */
+    data: PortfolioAsset_ApplicationCreateManyInput | PortfolioAsset_ApplicationCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_ApplicationIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PortfolioAsset_Application update
+   */
+  export type PortfolioAsset_ApplicationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_Application
+     */
+    select?: PortfolioAsset_ApplicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_Application
+     */
+    omit?: PortfolioAsset_ApplicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_ApplicationInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PortfolioAsset_Application.
+     */
+    data: XOR<PortfolioAsset_ApplicationUpdateInput, PortfolioAsset_ApplicationUncheckedUpdateInput>
+    /**
+     * Choose, which PortfolioAsset_Application to update.
+     */
+    where: PortfolioAsset_ApplicationWhereUniqueInput
+  }
+
+  /**
+   * PortfolioAsset_Application updateMany
+   */
+  export type PortfolioAsset_ApplicationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PortfolioAsset_Applications.
+     */
+    data: XOR<PortfolioAsset_ApplicationUpdateManyMutationInput, PortfolioAsset_ApplicationUncheckedUpdateManyInput>
+    /**
+     * Filter which PortfolioAsset_Applications to update
+     */
+    where?: PortfolioAsset_ApplicationWhereInput
+    /**
+     * Limit how many PortfolioAsset_Applications to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PortfolioAsset_Application updateManyAndReturn
+   */
+  export type PortfolioAsset_ApplicationUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_Application
+     */
+    select?: PortfolioAsset_ApplicationSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_Application
+     */
+    omit?: PortfolioAsset_ApplicationOmit<ExtArgs> | null
+    /**
+     * The data used to update PortfolioAsset_Applications.
+     */
+    data: XOR<PortfolioAsset_ApplicationUpdateManyMutationInput, PortfolioAsset_ApplicationUncheckedUpdateManyInput>
+    /**
+     * Filter which PortfolioAsset_Applications to update
+     */
+    where?: PortfolioAsset_ApplicationWhereInput
+    /**
+     * Limit how many PortfolioAsset_Applications to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_ApplicationIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PortfolioAsset_Application upsert
+   */
+  export type PortfolioAsset_ApplicationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_Application
+     */
+    select?: PortfolioAsset_ApplicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_Application
+     */
+    omit?: PortfolioAsset_ApplicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_ApplicationInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PortfolioAsset_Application to update in case it exists.
+     */
+    where: PortfolioAsset_ApplicationWhereUniqueInput
+    /**
+     * In case the PortfolioAsset_Application found by the `where` argument doesn't exist, create a new PortfolioAsset_Application with this data.
+     */
+    create: XOR<PortfolioAsset_ApplicationCreateInput, PortfolioAsset_ApplicationUncheckedCreateInput>
+    /**
+     * In case the PortfolioAsset_Application was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PortfolioAsset_ApplicationUpdateInput, PortfolioAsset_ApplicationUncheckedUpdateInput>
+  }
+
+  /**
+   * PortfolioAsset_Application delete
+   */
+  export type PortfolioAsset_ApplicationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_Application
+     */
+    select?: PortfolioAsset_ApplicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_Application
+     */
+    omit?: PortfolioAsset_ApplicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_ApplicationInclude<ExtArgs> | null
+    /**
+     * Filter which PortfolioAsset_Application to delete.
+     */
+    where: PortfolioAsset_ApplicationWhereUniqueInput
+  }
+
+  /**
+   * PortfolioAsset_Application deleteMany
+   */
+  export type PortfolioAsset_ApplicationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PortfolioAsset_Applications to delete
+     */
+    where?: PortfolioAsset_ApplicationWhereInput
+    /**
+     * Limit how many PortfolioAsset_Applications to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PortfolioAsset_Application without action
+   */
+  export type PortfolioAsset_ApplicationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_Application
+     */
+    select?: PortfolioAsset_ApplicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_Application
+     */
+    omit?: PortfolioAsset_ApplicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_ApplicationInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PortfolioAsset_TempAsset
+   */
+
+  export type AggregatePortfolioAsset_TempAsset = {
+    _count: PortfolioAsset_TempAssetCountAggregateOutputType | null
+    _min: PortfolioAsset_TempAssetMinAggregateOutputType | null
+    _max: PortfolioAsset_TempAssetMaxAggregateOutputType | null
+  }
+
+  export type PortfolioAsset_TempAssetMinAggregateOutputType = {
+    id: string | null
+    assetType: $Enums.PortfolioTempAssetType | null
+    applicationId: string | null
+    accountId: string | null
+  }
+
+  export type PortfolioAsset_TempAssetMaxAggregateOutputType = {
+    id: string | null
+    assetType: $Enums.PortfolioTempAssetType | null
+    applicationId: string | null
+    accountId: string | null
+  }
+
+  export type PortfolioAsset_TempAssetCountAggregateOutputType = {
+    id: number
+    assetType: number
+    applicationId: number
+    accountId: number
+    _all: number
+  }
+
+
+  export type PortfolioAsset_TempAssetMinAggregateInputType = {
+    id?: true
+    assetType?: true
+    applicationId?: true
+    accountId?: true
+  }
+
+  export type PortfolioAsset_TempAssetMaxAggregateInputType = {
+    id?: true
+    assetType?: true
+    applicationId?: true
+    accountId?: true
+  }
+
+  export type PortfolioAsset_TempAssetCountAggregateInputType = {
+    id?: true
+    assetType?: true
+    applicationId?: true
+    accountId?: true
+    _all?: true
+  }
+
+  export type PortfolioAsset_TempAssetAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PortfolioAsset_TempAsset to aggregate.
+     */
+    where?: PortfolioAsset_TempAssetWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortfolioAsset_TempAssets to fetch.
+     */
+    orderBy?: PortfolioAsset_TempAssetOrderByWithRelationInput | PortfolioAsset_TempAssetOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PortfolioAsset_TempAssetWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortfolioAsset_TempAssets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortfolioAsset_TempAssets.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PortfolioAsset_TempAssets
+    **/
+    _count?: true | PortfolioAsset_TempAssetCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PortfolioAsset_TempAssetMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PortfolioAsset_TempAssetMaxAggregateInputType
+  }
+
+  export type GetPortfolioAsset_TempAssetAggregateType<T extends PortfolioAsset_TempAssetAggregateArgs> = {
+        [P in keyof T & keyof AggregatePortfolioAsset_TempAsset]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePortfolioAsset_TempAsset[P]>
+      : GetScalarType<T[P], AggregatePortfolioAsset_TempAsset[P]>
+  }
+
+
+
+
+  export type PortfolioAsset_TempAssetGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PortfolioAsset_TempAssetWhereInput
+    orderBy?: PortfolioAsset_TempAssetOrderByWithAggregationInput | PortfolioAsset_TempAssetOrderByWithAggregationInput[]
+    by: PortfolioAsset_TempAssetScalarFieldEnum[] | PortfolioAsset_TempAssetScalarFieldEnum
+    having?: PortfolioAsset_TempAssetScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PortfolioAsset_TempAssetCountAggregateInputType | true
+    _min?: PortfolioAsset_TempAssetMinAggregateInputType
+    _max?: PortfolioAsset_TempAssetMaxAggregateInputType
+  }
+
+  export type PortfolioAsset_TempAssetGroupByOutputType = {
+    id: string
+    assetType: $Enums.PortfolioTempAssetType
+    applicationId: string | null
+    accountId: string | null
+    _count: PortfolioAsset_TempAssetCountAggregateOutputType | null
+    _min: PortfolioAsset_TempAssetMinAggregateOutputType | null
+    _max: PortfolioAsset_TempAssetMaxAggregateOutputType | null
+  }
+
+  type GetPortfolioAsset_TempAssetGroupByPayload<T extends PortfolioAsset_TempAssetGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PortfolioAsset_TempAssetGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PortfolioAsset_TempAssetGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PortfolioAsset_TempAssetGroupByOutputType[P]>
+            : GetScalarType<T[P], PortfolioAsset_TempAssetGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PortfolioAsset_TempAssetSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    assetType?: boolean
+    applicationId?: boolean
+    accountId?: boolean
+    application?: boolean | PortfolioAsset_TempAsset$applicationArgs<ExtArgs>
+    account?: boolean | PortfolioAsset_TempAsset$accountArgs<ExtArgs>
+  }, ExtArgs["result"]["portfolioAsset_TempAsset"]>
+
+  export type PortfolioAsset_TempAssetSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    assetType?: boolean
+    applicationId?: boolean
+    accountId?: boolean
+    application?: boolean | PortfolioAsset_TempAsset$applicationArgs<ExtArgs>
+    account?: boolean | PortfolioAsset_TempAsset$accountArgs<ExtArgs>
+  }, ExtArgs["result"]["portfolioAsset_TempAsset"]>
+
+  export type PortfolioAsset_TempAssetSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    assetType?: boolean
+    applicationId?: boolean
+    accountId?: boolean
+    application?: boolean | PortfolioAsset_TempAsset$applicationArgs<ExtArgs>
+    account?: boolean | PortfolioAsset_TempAsset$accountArgs<ExtArgs>
+  }, ExtArgs["result"]["portfolioAsset_TempAsset"]>
+
+  export type PortfolioAsset_TempAssetSelectScalar = {
+    id?: boolean
+    assetType?: boolean
+    applicationId?: boolean
+    accountId?: boolean
+  }
+
+  export type PortfolioAsset_TempAssetOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "assetType" | "applicationId" | "accountId", ExtArgs["result"]["portfolioAsset_TempAsset"]>
+  export type PortfolioAsset_TempAssetInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    application?: boolean | PortfolioAsset_TempAsset$applicationArgs<ExtArgs>
+    account?: boolean | PortfolioAsset_TempAsset$accountArgs<ExtArgs>
+  }
+  export type PortfolioAsset_TempAssetIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    application?: boolean | PortfolioAsset_TempAsset$applicationArgs<ExtArgs>
+    account?: boolean | PortfolioAsset_TempAsset$accountArgs<ExtArgs>
+  }
+  export type PortfolioAsset_TempAssetIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    application?: boolean | PortfolioAsset_TempAsset$applicationArgs<ExtArgs>
+    account?: boolean | PortfolioAsset_TempAsset$accountArgs<ExtArgs>
+  }
+
+  export type $PortfolioAsset_TempAssetPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PortfolioAsset_TempAsset"
+    objects: {
+      application: Prisma.$ApplicationPayload<ExtArgs> | null
+      account: Prisma.$AccountPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      assetType: $Enums.PortfolioTempAssetType
+      applicationId: string | null
+      accountId: string | null
+    }, ExtArgs["result"]["portfolioAsset_TempAsset"]>
+    composites: {}
+  }
+
+  type PortfolioAsset_TempAssetGetPayload<S extends boolean | null | undefined | PortfolioAsset_TempAssetDefaultArgs> = $Result.GetResult<Prisma.$PortfolioAsset_TempAssetPayload, S>
+
+  type PortfolioAsset_TempAssetCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PortfolioAsset_TempAssetFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PortfolioAsset_TempAssetCountAggregateInputType | true
+    }
+
+  export interface PortfolioAsset_TempAssetDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PortfolioAsset_TempAsset'], meta: { name: 'PortfolioAsset_TempAsset' } }
+    /**
+     * Find zero or one PortfolioAsset_TempAsset that matches the filter.
+     * @param {PortfolioAsset_TempAssetFindUniqueArgs} args - Arguments to find a PortfolioAsset_TempAsset
+     * @example
+     * // Get one PortfolioAsset_TempAsset
+     * const portfolioAsset_TempAsset = await prisma.portfolioAsset_TempAsset.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PortfolioAsset_TempAssetFindUniqueArgs>(args: SelectSubset<T, PortfolioAsset_TempAssetFindUniqueArgs<ExtArgs>>): Prisma__PortfolioAsset_TempAssetClient<$Result.GetResult<Prisma.$PortfolioAsset_TempAssetPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PortfolioAsset_TempAsset that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PortfolioAsset_TempAssetFindUniqueOrThrowArgs} args - Arguments to find a PortfolioAsset_TempAsset
+     * @example
+     * // Get one PortfolioAsset_TempAsset
+     * const portfolioAsset_TempAsset = await prisma.portfolioAsset_TempAsset.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PortfolioAsset_TempAssetFindUniqueOrThrowArgs>(args: SelectSubset<T, PortfolioAsset_TempAssetFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PortfolioAsset_TempAssetClient<$Result.GetResult<Prisma.$PortfolioAsset_TempAssetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PortfolioAsset_TempAsset that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortfolioAsset_TempAssetFindFirstArgs} args - Arguments to find a PortfolioAsset_TempAsset
+     * @example
+     * // Get one PortfolioAsset_TempAsset
+     * const portfolioAsset_TempAsset = await prisma.portfolioAsset_TempAsset.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PortfolioAsset_TempAssetFindFirstArgs>(args?: SelectSubset<T, PortfolioAsset_TempAssetFindFirstArgs<ExtArgs>>): Prisma__PortfolioAsset_TempAssetClient<$Result.GetResult<Prisma.$PortfolioAsset_TempAssetPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PortfolioAsset_TempAsset that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortfolioAsset_TempAssetFindFirstOrThrowArgs} args - Arguments to find a PortfolioAsset_TempAsset
+     * @example
+     * // Get one PortfolioAsset_TempAsset
+     * const portfolioAsset_TempAsset = await prisma.portfolioAsset_TempAsset.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PortfolioAsset_TempAssetFindFirstOrThrowArgs>(args?: SelectSubset<T, PortfolioAsset_TempAssetFindFirstOrThrowArgs<ExtArgs>>): Prisma__PortfolioAsset_TempAssetClient<$Result.GetResult<Prisma.$PortfolioAsset_TempAssetPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PortfolioAsset_TempAssets that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortfolioAsset_TempAssetFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PortfolioAsset_TempAssets
+     * const portfolioAsset_TempAssets = await prisma.portfolioAsset_TempAsset.findMany()
+     * 
+     * // Get first 10 PortfolioAsset_TempAssets
+     * const portfolioAsset_TempAssets = await prisma.portfolioAsset_TempAsset.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const portfolioAsset_TempAssetWithIdOnly = await prisma.portfolioAsset_TempAsset.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PortfolioAsset_TempAssetFindManyArgs>(args?: SelectSubset<T, PortfolioAsset_TempAssetFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortfolioAsset_TempAssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PortfolioAsset_TempAsset.
+     * @param {PortfolioAsset_TempAssetCreateArgs} args - Arguments to create a PortfolioAsset_TempAsset.
+     * @example
+     * // Create one PortfolioAsset_TempAsset
+     * const PortfolioAsset_TempAsset = await prisma.portfolioAsset_TempAsset.create({
+     *   data: {
+     *     // ... data to create a PortfolioAsset_TempAsset
+     *   }
+     * })
+     * 
+     */
+    create<T extends PortfolioAsset_TempAssetCreateArgs>(args: SelectSubset<T, PortfolioAsset_TempAssetCreateArgs<ExtArgs>>): Prisma__PortfolioAsset_TempAssetClient<$Result.GetResult<Prisma.$PortfolioAsset_TempAssetPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PortfolioAsset_TempAssets.
+     * @param {PortfolioAsset_TempAssetCreateManyArgs} args - Arguments to create many PortfolioAsset_TempAssets.
+     * @example
+     * // Create many PortfolioAsset_TempAssets
+     * const portfolioAsset_TempAsset = await prisma.portfolioAsset_TempAsset.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PortfolioAsset_TempAssetCreateManyArgs>(args?: SelectSubset<T, PortfolioAsset_TempAssetCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PortfolioAsset_TempAssets and returns the data saved in the database.
+     * @param {PortfolioAsset_TempAssetCreateManyAndReturnArgs} args - Arguments to create many PortfolioAsset_TempAssets.
+     * @example
+     * // Create many PortfolioAsset_TempAssets
+     * const portfolioAsset_TempAsset = await prisma.portfolioAsset_TempAsset.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PortfolioAsset_TempAssets and only return the `id`
+     * const portfolioAsset_TempAssetWithIdOnly = await prisma.portfolioAsset_TempAsset.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PortfolioAsset_TempAssetCreateManyAndReturnArgs>(args?: SelectSubset<T, PortfolioAsset_TempAssetCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortfolioAsset_TempAssetPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a PortfolioAsset_TempAsset.
+     * @param {PortfolioAsset_TempAssetDeleteArgs} args - Arguments to delete one PortfolioAsset_TempAsset.
+     * @example
+     * // Delete one PortfolioAsset_TempAsset
+     * const PortfolioAsset_TempAsset = await prisma.portfolioAsset_TempAsset.delete({
+     *   where: {
+     *     // ... filter to delete one PortfolioAsset_TempAsset
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PortfolioAsset_TempAssetDeleteArgs>(args: SelectSubset<T, PortfolioAsset_TempAssetDeleteArgs<ExtArgs>>): Prisma__PortfolioAsset_TempAssetClient<$Result.GetResult<Prisma.$PortfolioAsset_TempAssetPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PortfolioAsset_TempAsset.
+     * @param {PortfolioAsset_TempAssetUpdateArgs} args - Arguments to update one PortfolioAsset_TempAsset.
+     * @example
+     * // Update one PortfolioAsset_TempAsset
+     * const portfolioAsset_TempAsset = await prisma.portfolioAsset_TempAsset.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PortfolioAsset_TempAssetUpdateArgs>(args: SelectSubset<T, PortfolioAsset_TempAssetUpdateArgs<ExtArgs>>): Prisma__PortfolioAsset_TempAssetClient<$Result.GetResult<Prisma.$PortfolioAsset_TempAssetPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PortfolioAsset_TempAssets.
+     * @param {PortfolioAsset_TempAssetDeleteManyArgs} args - Arguments to filter PortfolioAsset_TempAssets to delete.
+     * @example
+     * // Delete a few PortfolioAsset_TempAssets
+     * const { count } = await prisma.portfolioAsset_TempAsset.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PortfolioAsset_TempAssetDeleteManyArgs>(args?: SelectSubset<T, PortfolioAsset_TempAssetDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PortfolioAsset_TempAssets.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortfolioAsset_TempAssetUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PortfolioAsset_TempAssets
+     * const portfolioAsset_TempAsset = await prisma.portfolioAsset_TempAsset.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PortfolioAsset_TempAssetUpdateManyArgs>(args: SelectSubset<T, PortfolioAsset_TempAssetUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PortfolioAsset_TempAssets and returns the data updated in the database.
+     * @param {PortfolioAsset_TempAssetUpdateManyAndReturnArgs} args - Arguments to update many PortfolioAsset_TempAssets.
+     * @example
+     * // Update many PortfolioAsset_TempAssets
+     * const portfolioAsset_TempAsset = await prisma.portfolioAsset_TempAsset.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more PortfolioAsset_TempAssets and only return the `id`
+     * const portfolioAsset_TempAssetWithIdOnly = await prisma.portfolioAsset_TempAsset.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PortfolioAsset_TempAssetUpdateManyAndReturnArgs>(args: SelectSubset<T, PortfolioAsset_TempAssetUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortfolioAsset_TempAssetPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one PortfolioAsset_TempAsset.
+     * @param {PortfolioAsset_TempAssetUpsertArgs} args - Arguments to update or create a PortfolioAsset_TempAsset.
+     * @example
+     * // Update or create a PortfolioAsset_TempAsset
+     * const portfolioAsset_TempAsset = await prisma.portfolioAsset_TempAsset.upsert({
+     *   create: {
+     *     // ... data to create a PortfolioAsset_TempAsset
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PortfolioAsset_TempAsset we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PortfolioAsset_TempAssetUpsertArgs>(args: SelectSubset<T, PortfolioAsset_TempAssetUpsertArgs<ExtArgs>>): Prisma__PortfolioAsset_TempAssetClient<$Result.GetResult<Prisma.$PortfolioAsset_TempAssetPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PortfolioAsset_TempAssets.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortfolioAsset_TempAssetCountArgs} args - Arguments to filter PortfolioAsset_TempAssets to count.
+     * @example
+     * // Count the number of PortfolioAsset_TempAssets
+     * const count = await prisma.portfolioAsset_TempAsset.count({
+     *   where: {
+     *     // ... the filter for the PortfolioAsset_TempAssets we want to count
+     *   }
+     * })
+    **/
+    count<T extends PortfolioAsset_TempAssetCountArgs>(
+      args?: Subset<T, PortfolioAsset_TempAssetCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PortfolioAsset_TempAssetCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PortfolioAsset_TempAsset.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortfolioAsset_TempAssetAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PortfolioAsset_TempAssetAggregateArgs>(args: Subset<T, PortfolioAsset_TempAssetAggregateArgs>): Prisma.PrismaPromise<GetPortfolioAsset_TempAssetAggregateType<T>>
+
+    /**
+     * Group by PortfolioAsset_TempAsset.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortfolioAsset_TempAssetGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PortfolioAsset_TempAssetGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PortfolioAsset_TempAssetGroupByArgs['orderBy'] }
+        : { orderBy?: PortfolioAsset_TempAssetGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PortfolioAsset_TempAssetGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPortfolioAsset_TempAssetGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PortfolioAsset_TempAsset model
+   */
+  readonly fields: PortfolioAsset_TempAssetFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PortfolioAsset_TempAsset.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PortfolioAsset_TempAssetClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    application<T extends PortfolioAsset_TempAsset$applicationArgs<ExtArgs> = {}>(args?: Subset<T, PortfolioAsset_TempAsset$applicationArgs<ExtArgs>>): Prisma__ApplicationClient<$Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    account<T extends PortfolioAsset_TempAsset$accountArgs<ExtArgs> = {}>(args?: Subset<T, PortfolioAsset_TempAsset$accountArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PortfolioAsset_TempAsset model
+   */
+  interface PortfolioAsset_TempAssetFieldRefs {
+    readonly id: FieldRef<"PortfolioAsset_TempAsset", 'String'>
+    readonly assetType: FieldRef<"PortfolioAsset_TempAsset", 'PortfolioTempAssetType'>
+    readonly applicationId: FieldRef<"PortfolioAsset_TempAsset", 'String'>
+    readonly accountId: FieldRef<"PortfolioAsset_TempAsset", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PortfolioAsset_TempAsset findUnique
+   */
+  export type PortfolioAsset_TempAssetFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_TempAsset
+     */
+    select?: PortfolioAsset_TempAssetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_TempAsset
+     */
+    omit?: PortfolioAsset_TempAssetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_TempAssetInclude<ExtArgs> | null
+    /**
+     * Filter, which PortfolioAsset_TempAsset to fetch.
+     */
+    where: PortfolioAsset_TempAssetWhereUniqueInput
+  }
+
+  /**
+   * PortfolioAsset_TempAsset findUniqueOrThrow
+   */
+  export type PortfolioAsset_TempAssetFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_TempAsset
+     */
+    select?: PortfolioAsset_TempAssetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_TempAsset
+     */
+    omit?: PortfolioAsset_TempAssetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_TempAssetInclude<ExtArgs> | null
+    /**
+     * Filter, which PortfolioAsset_TempAsset to fetch.
+     */
+    where: PortfolioAsset_TempAssetWhereUniqueInput
+  }
+
+  /**
+   * PortfolioAsset_TempAsset findFirst
+   */
+  export type PortfolioAsset_TempAssetFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_TempAsset
+     */
+    select?: PortfolioAsset_TempAssetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_TempAsset
+     */
+    omit?: PortfolioAsset_TempAssetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_TempAssetInclude<ExtArgs> | null
+    /**
+     * Filter, which PortfolioAsset_TempAsset to fetch.
+     */
+    where?: PortfolioAsset_TempAssetWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortfolioAsset_TempAssets to fetch.
+     */
+    orderBy?: PortfolioAsset_TempAssetOrderByWithRelationInput | PortfolioAsset_TempAssetOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PortfolioAsset_TempAssets.
+     */
+    cursor?: PortfolioAsset_TempAssetWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortfolioAsset_TempAssets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortfolioAsset_TempAssets.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PortfolioAsset_TempAssets.
+     */
+    distinct?: PortfolioAsset_TempAssetScalarFieldEnum | PortfolioAsset_TempAssetScalarFieldEnum[]
+  }
+
+  /**
+   * PortfolioAsset_TempAsset findFirstOrThrow
+   */
+  export type PortfolioAsset_TempAssetFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_TempAsset
+     */
+    select?: PortfolioAsset_TempAssetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_TempAsset
+     */
+    omit?: PortfolioAsset_TempAssetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_TempAssetInclude<ExtArgs> | null
+    /**
+     * Filter, which PortfolioAsset_TempAsset to fetch.
+     */
+    where?: PortfolioAsset_TempAssetWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortfolioAsset_TempAssets to fetch.
+     */
+    orderBy?: PortfolioAsset_TempAssetOrderByWithRelationInput | PortfolioAsset_TempAssetOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PortfolioAsset_TempAssets.
+     */
+    cursor?: PortfolioAsset_TempAssetWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortfolioAsset_TempAssets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortfolioAsset_TempAssets.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PortfolioAsset_TempAssets.
+     */
+    distinct?: PortfolioAsset_TempAssetScalarFieldEnum | PortfolioAsset_TempAssetScalarFieldEnum[]
+  }
+
+  /**
+   * PortfolioAsset_TempAsset findMany
+   */
+  export type PortfolioAsset_TempAssetFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_TempAsset
+     */
+    select?: PortfolioAsset_TempAssetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_TempAsset
+     */
+    omit?: PortfolioAsset_TempAssetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_TempAssetInclude<ExtArgs> | null
+    /**
+     * Filter, which PortfolioAsset_TempAssets to fetch.
+     */
+    where?: PortfolioAsset_TempAssetWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortfolioAsset_TempAssets to fetch.
+     */
+    orderBy?: PortfolioAsset_TempAssetOrderByWithRelationInput | PortfolioAsset_TempAssetOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PortfolioAsset_TempAssets.
+     */
+    cursor?: PortfolioAsset_TempAssetWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortfolioAsset_TempAssets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortfolioAsset_TempAssets.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PortfolioAsset_TempAssets.
+     */
+    distinct?: PortfolioAsset_TempAssetScalarFieldEnum | PortfolioAsset_TempAssetScalarFieldEnum[]
+  }
+
+  /**
+   * PortfolioAsset_TempAsset create
+   */
+  export type PortfolioAsset_TempAssetCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_TempAsset
+     */
+    select?: PortfolioAsset_TempAssetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_TempAsset
+     */
+    omit?: PortfolioAsset_TempAssetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_TempAssetInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PortfolioAsset_TempAsset.
+     */
+    data: XOR<PortfolioAsset_TempAssetCreateInput, PortfolioAsset_TempAssetUncheckedCreateInput>
+  }
+
+  /**
+   * PortfolioAsset_TempAsset createMany
+   */
+  export type PortfolioAsset_TempAssetCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PortfolioAsset_TempAssets.
+     */
+    data: PortfolioAsset_TempAssetCreateManyInput | PortfolioAsset_TempAssetCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PortfolioAsset_TempAsset createManyAndReturn
+   */
+  export type PortfolioAsset_TempAssetCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_TempAsset
+     */
+    select?: PortfolioAsset_TempAssetSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_TempAsset
+     */
+    omit?: PortfolioAsset_TempAssetOmit<ExtArgs> | null
+    /**
+     * The data used to create many PortfolioAsset_TempAssets.
+     */
+    data: PortfolioAsset_TempAssetCreateManyInput | PortfolioAsset_TempAssetCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_TempAssetIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PortfolioAsset_TempAsset update
+   */
+  export type PortfolioAsset_TempAssetUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_TempAsset
+     */
+    select?: PortfolioAsset_TempAssetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_TempAsset
+     */
+    omit?: PortfolioAsset_TempAssetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_TempAssetInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PortfolioAsset_TempAsset.
+     */
+    data: XOR<PortfolioAsset_TempAssetUpdateInput, PortfolioAsset_TempAssetUncheckedUpdateInput>
+    /**
+     * Choose, which PortfolioAsset_TempAsset to update.
+     */
+    where: PortfolioAsset_TempAssetWhereUniqueInput
+  }
+
+  /**
+   * PortfolioAsset_TempAsset updateMany
+   */
+  export type PortfolioAsset_TempAssetUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PortfolioAsset_TempAssets.
+     */
+    data: XOR<PortfolioAsset_TempAssetUpdateManyMutationInput, PortfolioAsset_TempAssetUncheckedUpdateManyInput>
+    /**
+     * Filter which PortfolioAsset_TempAssets to update
+     */
+    where?: PortfolioAsset_TempAssetWhereInput
+    /**
+     * Limit how many PortfolioAsset_TempAssets to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PortfolioAsset_TempAsset updateManyAndReturn
+   */
+  export type PortfolioAsset_TempAssetUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_TempAsset
+     */
+    select?: PortfolioAsset_TempAssetSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_TempAsset
+     */
+    omit?: PortfolioAsset_TempAssetOmit<ExtArgs> | null
+    /**
+     * The data used to update PortfolioAsset_TempAssets.
+     */
+    data: XOR<PortfolioAsset_TempAssetUpdateManyMutationInput, PortfolioAsset_TempAssetUncheckedUpdateManyInput>
+    /**
+     * Filter which PortfolioAsset_TempAssets to update
+     */
+    where?: PortfolioAsset_TempAssetWhereInput
+    /**
+     * Limit how many PortfolioAsset_TempAssets to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_TempAssetIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PortfolioAsset_TempAsset upsert
+   */
+  export type PortfolioAsset_TempAssetUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_TempAsset
+     */
+    select?: PortfolioAsset_TempAssetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_TempAsset
+     */
+    omit?: PortfolioAsset_TempAssetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_TempAssetInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PortfolioAsset_TempAsset to update in case it exists.
+     */
+    where: PortfolioAsset_TempAssetWhereUniqueInput
+    /**
+     * In case the PortfolioAsset_TempAsset found by the `where` argument doesn't exist, create a new PortfolioAsset_TempAsset with this data.
+     */
+    create: XOR<PortfolioAsset_TempAssetCreateInput, PortfolioAsset_TempAssetUncheckedCreateInput>
+    /**
+     * In case the PortfolioAsset_TempAsset was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PortfolioAsset_TempAssetUpdateInput, PortfolioAsset_TempAssetUncheckedUpdateInput>
+  }
+
+  /**
+   * PortfolioAsset_TempAsset delete
+   */
+  export type PortfolioAsset_TempAssetDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_TempAsset
+     */
+    select?: PortfolioAsset_TempAssetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_TempAsset
+     */
+    omit?: PortfolioAsset_TempAssetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_TempAssetInclude<ExtArgs> | null
+    /**
+     * Filter which PortfolioAsset_TempAsset to delete.
+     */
+    where: PortfolioAsset_TempAssetWhereUniqueInput
+  }
+
+  /**
+   * PortfolioAsset_TempAsset deleteMany
+   */
+  export type PortfolioAsset_TempAssetDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PortfolioAsset_TempAssets to delete
+     */
+    where?: PortfolioAsset_TempAssetWhereInput
+    /**
+     * Limit how many PortfolioAsset_TempAssets to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PortfolioAsset_TempAsset.application
+   */
+  export type PortfolioAsset_TempAsset$applicationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Application
+     */
+    select?: ApplicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Application
+     */
+    omit?: ApplicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ApplicationInclude<ExtArgs> | null
+    where?: ApplicationWhereInput
+  }
+
+  /**
+   * PortfolioAsset_TempAsset.account
+   */
+  export type PortfolioAsset_TempAsset$accountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Account
+     */
+    select?: AccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Account
+     */
+    omit?: AccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountInclude<ExtArgs> | null
+    where?: AccountWhereInput
+  }
+
+  /**
+   * PortfolioAsset_TempAsset without action
+   */
+  export type PortfolioAsset_TempAssetDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_TempAsset
+     */
+    select?: PortfolioAsset_TempAssetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_TempAsset
+     */
+    omit?: PortfolioAsset_TempAssetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_TempAssetInclude<ExtArgs> | null
   }
 
 
@@ -27761,6 +31259,8 @@ export namespace Prisma {
     provider?: boolean | Application$providerArgs<ExtArgs>
     defaultRole?: boolean | Application$defaultRoleArgs<ExtArgs>
     connections?: boolean | Application$connectionsArgs<ExtArgs>
+    portfolioAssetApplication?: boolean | Application$portfolioAssetApplicationArgs<ExtArgs>
+    tempPortfolioAssets?: boolean | Application$tempPortfolioAssetsArgs<ExtArgs>
     bridge?: boolean | Application$bridgeArgs<ExtArgs>
     policies?: boolean | Application$policiesArgs<ExtArgs>
     authzPermissions?: boolean | Application$authzPermissionsArgs<ExtArgs>
@@ -27853,6 +31353,8 @@ export namespace Prisma {
     provider?: boolean | Application$providerArgs<ExtArgs>
     defaultRole?: boolean | Application$defaultRoleArgs<ExtArgs>
     connections?: boolean | Application$connectionsArgs<ExtArgs>
+    portfolioAssetApplication?: boolean | Application$portfolioAssetApplicationArgs<ExtArgs>
+    tempPortfolioAssets?: boolean | Application$tempPortfolioAssetsArgs<ExtArgs>
     bridge?: boolean | Application$bridgeArgs<ExtArgs>
     policies?: boolean | Application$policiesArgs<ExtArgs>
     authzPermissions?: boolean | Application$authzPermissionsArgs<ExtArgs>
@@ -27887,6 +31389,8 @@ export namespace Prisma {
       provider: Prisma.$ApplicationProviderPayload<ExtArgs> | null
       defaultRole: Prisma.$AuthzRolePayload<ExtArgs> | null
       connections: Prisma.$ConnectionPayload<ExtArgs>[]
+      portfolioAssetApplication: Prisma.$PortfolioAsset_ApplicationPayload<ExtArgs> | null
+      tempPortfolioAssets: Prisma.$PortfolioAsset_TempAssetPayload<ExtArgs>[]
       bridge: Prisma.$ApplicationBridgePayload<ExtArgs>[]
       policies: Prisma.$ApplicationPolicyPayload<ExtArgs>[]
       authzPermissions: Prisma.$AuthzPermissionPayload<ExtArgs>[]
@@ -28317,6 +31821,8 @@ export namespace Prisma {
     provider<T extends Application$providerArgs<ExtArgs> = {}>(args?: Subset<T, Application$providerArgs<ExtArgs>>): Prisma__ApplicationProviderClient<$Result.GetResult<Prisma.$ApplicationProviderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     defaultRole<T extends Application$defaultRoleArgs<ExtArgs> = {}>(args?: Subset<T, Application$defaultRoleArgs<ExtArgs>>): Prisma__AuthzRoleClient<$Result.GetResult<Prisma.$AuthzRolePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     connections<T extends Application$connectionsArgs<ExtArgs> = {}>(args?: Subset<T, Application$connectionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConnectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    portfolioAssetApplication<T extends Application$portfolioAssetApplicationArgs<ExtArgs> = {}>(args?: Subset<T, Application$portfolioAssetApplicationArgs<ExtArgs>>): Prisma__PortfolioAsset_ApplicationClient<$Result.GetResult<Prisma.$PortfolioAsset_ApplicationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    tempPortfolioAssets<T extends Application$tempPortfolioAssetsArgs<ExtArgs> = {}>(args?: Subset<T, Application$tempPortfolioAssetsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortfolioAsset_TempAssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     bridge<T extends Application$bridgeArgs<ExtArgs> = {}>(args?: Subset<T, Application$bridgeArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationBridgePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     policies<T extends Application$policiesArgs<ExtArgs> = {}>(args?: Subset<T, Application$policiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationPolicyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     authzPermissions<T extends Application$authzPermissionsArgs<ExtArgs> = {}>(args?: Subset<T, Application$authzPermissionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthzPermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -28896,6 +32402,49 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ConnectionScalarFieldEnum | ConnectionScalarFieldEnum[]
+  }
+
+  /**
+   * Application.portfolioAssetApplication
+   */
+  export type Application$portfolioAssetApplicationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_Application
+     */
+    select?: PortfolioAsset_ApplicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_Application
+     */
+    omit?: PortfolioAsset_ApplicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_ApplicationInclude<ExtArgs> | null
+    where?: PortfolioAsset_ApplicationWhereInput
+  }
+
+  /**
+   * Application.tempPortfolioAssets
+   */
+  export type Application$tempPortfolioAssetsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortfolioAsset_TempAsset
+     */
+    select?: PortfolioAsset_TempAssetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortfolioAsset_TempAsset
+     */
+    omit?: PortfolioAsset_TempAssetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortfolioAsset_TempAssetInclude<ExtArgs> | null
+    where?: PortfolioAsset_TempAssetWhereInput
+    orderBy?: PortfolioAsset_TempAssetOrderByWithRelationInput | PortfolioAsset_TempAssetOrderByWithRelationInput[]
+    cursor?: PortfolioAsset_TempAssetWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PortfolioAsset_TempAssetScalarFieldEnum | PortfolioAsset_TempAssetScalarFieldEnum[]
   }
 
   /**
@@ -46694,6 +50243,32 @@ export namespace Prisma {
   export type PortfolioScalarFieldEnum = (typeof PortfolioScalarFieldEnum)[keyof typeof PortfolioScalarFieldEnum]
 
 
+  export const PortfolioAsset_AccountScalarFieldEnum: {
+    id: 'id',
+    accountId: 'accountId'
+  };
+
+  export type PortfolioAsset_AccountScalarFieldEnum = (typeof PortfolioAsset_AccountScalarFieldEnum)[keyof typeof PortfolioAsset_AccountScalarFieldEnum]
+
+
+  export const PortfolioAsset_ApplicationScalarFieldEnum: {
+    id: 'id',
+    applicationId: 'applicationId'
+  };
+
+  export type PortfolioAsset_ApplicationScalarFieldEnum = (typeof PortfolioAsset_ApplicationScalarFieldEnum)[keyof typeof PortfolioAsset_ApplicationScalarFieldEnum]
+
+
+  export const PortfolioAsset_TempAssetScalarFieldEnum: {
+    id: 'id',
+    assetType: 'assetType',
+    applicationId: 'applicationId',
+    accountId: 'accountId'
+  };
+
+  export type PortfolioAsset_TempAssetScalarFieldEnum = (typeof PortfolioAsset_TempAssetScalarFieldEnum)[keyof typeof PortfolioAsset_TempAssetScalarFieldEnum]
+
+
   export const ResourceScalarFieldEnum: {
     id: 'id',
     type: 'type',
@@ -47254,6 +50829,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'PortfolioTempAssetType'
+   */
+  export type EnumPortfolioTempAssetTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PortfolioTempAssetType'>
+    
+
+
+  /**
+   * Reference to a field of type 'PortfolioTempAssetType[]'
+   */
+  export type ListEnumPortfolioTempAssetTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PortfolioTempAssetType[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Int'
    */
   export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
@@ -47326,6 +50915,8 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Account"> | Date | string
     linkedAccountId?: StringNullableFilter<"Account"> | string | null
     portfolio?: XOR<PortfolioNullableScalarRelationFilter, PortfolioWhereInput> | null
+    portfolioAssetAccount?: XOR<PortfolioAsset_AccountNullableScalarRelationFilter, PortfolioAsset_AccountWhereInput> | null
+    tempPortfolioAssets?: PortfolioAsset_TempAssetListRelationFilter
     developedApplications?: ApplicationListRelationFilter
     brandProfile?: XOR<AccountTypeBrandNullableScalarRelationFilter, AccountTypeBrandWhereInput> | null
     individualProfile?: XOR<AccountTypeIndividualNullableScalarRelationFilter, AccountTypeIndividualWhereInput> | null
@@ -47373,6 +50964,8 @@ export namespace Prisma {
     createdAt?: SortOrder
     linkedAccountId?: SortOrderInput | SortOrder
     portfolio?: PortfolioOrderByWithRelationInput
+    portfolioAssetAccount?: PortfolioAsset_AccountOrderByWithRelationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetOrderByRelationAggregateInput
     developedApplications?: ApplicationOrderByRelationAggregateInput
     brandProfile?: AccountTypeBrandOrderByWithRelationInput
     individualProfile?: AccountTypeIndividualOrderByWithRelationInput
@@ -47423,6 +51016,8 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Account"> | Date | string
     linkedAccountId?: StringNullableFilter<"Account"> | string | null
     portfolio?: XOR<PortfolioNullableScalarRelationFilter, PortfolioWhereInput> | null
+    portfolioAssetAccount?: XOR<PortfolioAsset_AccountNullableScalarRelationFilter, PortfolioAsset_AccountWhereInput> | null
+    tempPortfolioAssets?: PortfolioAsset_TempAssetListRelationFilter
     developedApplications?: ApplicationListRelationFilter
     brandProfile?: XOR<AccountTypeBrandNullableScalarRelationFilter, AccountTypeBrandWhereInput> | null
     individualProfile?: XOR<AccountTypeIndividualNullableScalarRelationFilter, AccountTypeIndividualWhereInput> | null
@@ -47605,6 +51200,139 @@ export namespace Prisma {
     name?: StringWithAggregatesFilter<"Portfolio"> | string
     createdOn?: DateTimeWithAggregatesFilter<"Portfolio"> | Date | string
     accountId?: StringNullableWithAggregatesFilter<"Portfolio"> | string | null
+  }
+
+  export type PortfolioAsset_AccountWhereInput = {
+    AND?: PortfolioAsset_AccountWhereInput | PortfolioAsset_AccountWhereInput[]
+    OR?: PortfolioAsset_AccountWhereInput[]
+    NOT?: PortfolioAsset_AccountWhereInput | PortfolioAsset_AccountWhereInput[]
+    id?: StringFilter<"PortfolioAsset_Account"> | string
+    accountId?: StringFilter<"PortfolioAsset_Account"> | string
+    account?: XOR<AccountScalarRelationFilter, AccountWhereInput>
+  }
+
+  export type PortfolioAsset_AccountOrderByWithRelationInput = {
+    id?: SortOrder
+    accountId?: SortOrder
+    account?: AccountOrderByWithRelationInput
+  }
+
+  export type PortfolioAsset_AccountWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    accountId?: string
+    AND?: PortfolioAsset_AccountWhereInput | PortfolioAsset_AccountWhereInput[]
+    OR?: PortfolioAsset_AccountWhereInput[]
+    NOT?: PortfolioAsset_AccountWhereInput | PortfolioAsset_AccountWhereInput[]
+    account?: XOR<AccountScalarRelationFilter, AccountWhereInput>
+  }, "id" | "accountId">
+
+  export type PortfolioAsset_AccountOrderByWithAggregationInput = {
+    id?: SortOrder
+    accountId?: SortOrder
+    _count?: PortfolioAsset_AccountCountOrderByAggregateInput
+    _max?: PortfolioAsset_AccountMaxOrderByAggregateInput
+    _min?: PortfolioAsset_AccountMinOrderByAggregateInput
+  }
+
+  export type PortfolioAsset_AccountScalarWhereWithAggregatesInput = {
+    AND?: PortfolioAsset_AccountScalarWhereWithAggregatesInput | PortfolioAsset_AccountScalarWhereWithAggregatesInput[]
+    OR?: PortfolioAsset_AccountScalarWhereWithAggregatesInput[]
+    NOT?: PortfolioAsset_AccountScalarWhereWithAggregatesInput | PortfolioAsset_AccountScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PortfolioAsset_Account"> | string
+    accountId?: StringWithAggregatesFilter<"PortfolioAsset_Account"> | string
+  }
+
+  export type PortfolioAsset_ApplicationWhereInput = {
+    AND?: PortfolioAsset_ApplicationWhereInput | PortfolioAsset_ApplicationWhereInput[]
+    OR?: PortfolioAsset_ApplicationWhereInput[]
+    NOT?: PortfolioAsset_ApplicationWhereInput | PortfolioAsset_ApplicationWhereInput[]
+    id?: StringFilter<"PortfolioAsset_Application"> | string
+    applicationId?: StringFilter<"PortfolioAsset_Application"> | string
+    application?: XOR<ApplicationScalarRelationFilter, ApplicationWhereInput>
+  }
+
+  export type PortfolioAsset_ApplicationOrderByWithRelationInput = {
+    id?: SortOrder
+    applicationId?: SortOrder
+    application?: ApplicationOrderByWithRelationInput
+  }
+
+  export type PortfolioAsset_ApplicationWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    applicationId?: string
+    AND?: PortfolioAsset_ApplicationWhereInput | PortfolioAsset_ApplicationWhereInput[]
+    OR?: PortfolioAsset_ApplicationWhereInput[]
+    NOT?: PortfolioAsset_ApplicationWhereInput | PortfolioAsset_ApplicationWhereInput[]
+    application?: XOR<ApplicationScalarRelationFilter, ApplicationWhereInput>
+  }, "id" | "applicationId">
+
+  export type PortfolioAsset_ApplicationOrderByWithAggregationInput = {
+    id?: SortOrder
+    applicationId?: SortOrder
+    _count?: PortfolioAsset_ApplicationCountOrderByAggregateInput
+    _max?: PortfolioAsset_ApplicationMaxOrderByAggregateInput
+    _min?: PortfolioAsset_ApplicationMinOrderByAggregateInput
+  }
+
+  export type PortfolioAsset_ApplicationScalarWhereWithAggregatesInput = {
+    AND?: PortfolioAsset_ApplicationScalarWhereWithAggregatesInput | PortfolioAsset_ApplicationScalarWhereWithAggregatesInput[]
+    OR?: PortfolioAsset_ApplicationScalarWhereWithAggregatesInput[]
+    NOT?: PortfolioAsset_ApplicationScalarWhereWithAggregatesInput | PortfolioAsset_ApplicationScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PortfolioAsset_Application"> | string
+    applicationId?: StringWithAggregatesFilter<"PortfolioAsset_Application"> | string
+  }
+
+  export type PortfolioAsset_TempAssetWhereInput = {
+    AND?: PortfolioAsset_TempAssetWhereInput | PortfolioAsset_TempAssetWhereInput[]
+    OR?: PortfolioAsset_TempAssetWhereInput[]
+    NOT?: PortfolioAsset_TempAssetWhereInput | PortfolioAsset_TempAssetWhereInput[]
+    id?: StringFilter<"PortfolioAsset_TempAsset"> | string
+    assetType?: EnumPortfolioTempAssetTypeFilter<"PortfolioAsset_TempAsset"> | $Enums.PortfolioTempAssetType
+    applicationId?: StringNullableFilter<"PortfolioAsset_TempAsset"> | string | null
+    accountId?: StringNullableFilter<"PortfolioAsset_TempAsset"> | string | null
+    application?: XOR<ApplicationNullableScalarRelationFilter, ApplicationWhereInput> | null
+    account?: XOR<AccountNullableScalarRelationFilter, AccountWhereInput> | null
+  }
+
+  export type PortfolioAsset_TempAssetOrderByWithRelationInput = {
+    id?: SortOrder
+    assetType?: SortOrder
+    applicationId?: SortOrderInput | SortOrder
+    accountId?: SortOrderInput | SortOrder
+    application?: ApplicationOrderByWithRelationInput
+    account?: AccountOrderByWithRelationInput
+  }
+
+  export type PortfolioAsset_TempAssetWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: PortfolioAsset_TempAssetWhereInput | PortfolioAsset_TempAssetWhereInput[]
+    OR?: PortfolioAsset_TempAssetWhereInput[]
+    NOT?: PortfolioAsset_TempAssetWhereInput | PortfolioAsset_TempAssetWhereInput[]
+    assetType?: EnumPortfolioTempAssetTypeFilter<"PortfolioAsset_TempAsset"> | $Enums.PortfolioTempAssetType
+    applicationId?: StringNullableFilter<"PortfolioAsset_TempAsset"> | string | null
+    accountId?: StringNullableFilter<"PortfolioAsset_TempAsset"> | string | null
+    application?: XOR<ApplicationNullableScalarRelationFilter, ApplicationWhereInput> | null
+    account?: XOR<AccountNullableScalarRelationFilter, AccountWhereInput> | null
+  }, "id">
+
+  export type PortfolioAsset_TempAssetOrderByWithAggregationInput = {
+    id?: SortOrder
+    assetType?: SortOrder
+    applicationId?: SortOrderInput | SortOrder
+    accountId?: SortOrderInput | SortOrder
+    _count?: PortfolioAsset_TempAssetCountOrderByAggregateInput
+    _max?: PortfolioAsset_TempAssetMaxOrderByAggregateInput
+    _min?: PortfolioAsset_TempAssetMinOrderByAggregateInput
+  }
+
+  export type PortfolioAsset_TempAssetScalarWhereWithAggregatesInput = {
+    AND?: PortfolioAsset_TempAssetScalarWhereWithAggregatesInput | PortfolioAsset_TempAssetScalarWhereWithAggregatesInput[]
+    OR?: PortfolioAsset_TempAssetScalarWhereWithAggregatesInput[]
+    NOT?: PortfolioAsset_TempAssetScalarWhereWithAggregatesInput | PortfolioAsset_TempAssetScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PortfolioAsset_TempAsset"> | string
+    assetType?: EnumPortfolioTempAssetTypeWithAggregatesFilter<"PortfolioAsset_TempAsset"> | $Enums.PortfolioTempAssetType
+    applicationId?: StringNullableWithAggregatesFilter<"PortfolioAsset_TempAsset"> | string | null
+    accountId?: StringNullableWithAggregatesFilter<"PortfolioAsset_TempAsset"> | string | null
   }
 
   export type ResourceWhereInput = {
@@ -48718,6 +52446,8 @@ export namespace Prisma {
     provider?: XOR<ApplicationProviderNullableScalarRelationFilter, ApplicationProviderWhereInput> | null
     defaultRole?: XOR<AuthzRoleNullableScalarRelationFilter, AuthzRoleWhereInput> | null
     connections?: ConnectionListRelationFilter
+    portfolioAssetApplication?: XOR<PortfolioAsset_ApplicationNullableScalarRelationFilter, PortfolioAsset_ApplicationWhereInput> | null
+    tempPortfolioAssets?: PortfolioAsset_TempAssetListRelationFilter
     bridge?: ApplicationBridgeListRelationFilter
     policies?: ApplicationPolicyListRelationFilter
     authzPermissions?: AuthzPermissionListRelationFilter
@@ -48755,6 +52485,8 @@ export namespace Prisma {
     provider?: ApplicationProviderOrderByWithRelationInput
     defaultRole?: AuthzRoleOrderByWithRelationInput
     connections?: ConnectionOrderByRelationAggregateInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationOrderByWithRelationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetOrderByRelationAggregateInput
     bridge?: ApplicationBridgeOrderByRelationAggregateInput
     policies?: ApplicationPolicyOrderByRelationAggregateInput
     authzPermissions?: AuthzPermissionOrderByRelationAggregateInput
@@ -48795,6 +52527,8 @@ export namespace Prisma {
     provider?: XOR<ApplicationProviderNullableScalarRelationFilter, ApplicationProviderWhereInput> | null
     defaultRole?: XOR<AuthzRoleNullableScalarRelationFilter, AuthzRoleWhereInput> | null
     connections?: ConnectionListRelationFilter
+    portfolioAssetApplication?: XOR<PortfolioAsset_ApplicationNullableScalarRelationFilter, PortfolioAsset_ApplicationWhereInput> | null
+    tempPortfolioAssets?: PortfolioAsset_TempAssetListRelationFilter
     bridge?: ApplicationBridgeListRelationFilter
     policies?: ApplicationPolicyListRelationFilter
     authzPermissions?: AuthzPermissionListRelationFilter
@@ -50072,6 +53806,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -50119,6 +53855,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -50164,6 +53902,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -50211,6 +53951,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -50394,6 +54136,121 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    accountId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type PortfolioAsset_AccountCreateInput = {
+    id?: string
+    account: AccountCreateNestedOneWithoutPortfolioAssetAccountInput
+  }
+
+  export type PortfolioAsset_AccountUncheckedCreateInput = {
+    id?: string
+    accountId: string
+  }
+
+  export type PortfolioAsset_AccountUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    account?: AccountUpdateOneRequiredWithoutPortfolioAssetAccountNestedInput
+  }
+
+  export type PortfolioAsset_AccountUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type PortfolioAsset_AccountCreateManyInput = {
+    id?: string
+    accountId: string
+  }
+
+  export type PortfolioAsset_AccountUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type PortfolioAsset_AccountUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type PortfolioAsset_ApplicationCreateInput = {
+    id?: string
+    application: ApplicationCreateNestedOneWithoutPortfolioAssetApplicationInput
+  }
+
+  export type PortfolioAsset_ApplicationUncheckedCreateInput = {
+    id?: string
+    applicationId: string
+  }
+
+  export type PortfolioAsset_ApplicationUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    application?: ApplicationUpdateOneRequiredWithoutPortfolioAssetApplicationNestedInput
+  }
+
+  export type PortfolioAsset_ApplicationUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    applicationId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type PortfolioAsset_ApplicationCreateManyInput = {
+    id?: string
+    applicationId: string
+  }
+
+  export type PortfolioAsset_ApplicationUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type PortfolioAsset_ApplicationUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    applicationId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type PortfolioAsset_TempAssetCreateInput = {
+    id?: string
+    assetType: $Enums.PortfolioTempAssetType
+    application?: ApplicationCreateNestedOneWithoutTempPortfolioAssetsInput
+    account?: AccountCreateNestedOneWithoutTempPortfolioAssetsInput
+  }
+
+  export type PortfolioAsset_TempAssetUncheckedCreateInput = {
+    id?: string
+    assetType: $Enums.PortfolioTempAssetType
+    applicationId?: string | null
+    accountId?: string | null
+  }
+
+  export type PortfolioAsset_TempAssetUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    assetType?: EnumPortfolioTempAssetTypeFieldUpdateOperationsInput | $Enums.PortfolioTempAssetType
+    application?: ApplicationUpdateOneWithoutTempPortfolioAssetsNestedInput
+    account?: AccountUpdateOneWithoutTempPortfolioAssetsNestedInput
+  }
+
+  export type PortfolioAsset_TempAssetUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    assetType?: EnumPortfolioTempAssetTypeFieldUpdateOperationsInput | $Enums.PortfolioTempAssetType
+    applicationId?: NullableStringFieldUpdateOperationsInput | string | null
+    accountId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type PortfolioAsset_TempAssetCreateManyInput = {
+    id?: string
+    assetType: $Enums.PortfolioTempAssetType
+    applicationId?: string | null
+    accountId?: string | null
+  }
+
+  export type PortfolioAsset_TempAssetUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    assetType?: EnumPortfolioTempAssetTypeFieldUpdateOperationsInput | $Enums.PortfolioTempAssetType
+  }
+
+  export type PortfolioAsset_TempAssetUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    assetType?: EnumPortfolioTempAssetTypeFieldUpdateOperationsInput | $Enums.PortfolioTempAssetType
+    applicationId?: NullableStringFieldUpdateOperationsInput | string | null
     accountId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
@@ -51557,6 +55414,8 @@ export namespace Prisma {
     provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
     defaultRole?: AuthzRoleCreateNestedOneWithoutDefaultForApplicationsInput
     connections?: ConnectionCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
     authzPermissions?: AuthzPermissionCreateNestedManyWithoutApplicationInput
@@ -51590,6 +55449,8 @@ export namespace Prisma {
     defaultRoleId?: string | null
     permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
     authzPermissions?: AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput
@@ -51623,6 +55484,8 @@ export namespace Prisma {
     provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
     defaultRole?: AuthzRoleUpdateOneWithoutDefaultForApplicationsNestedInput
     connections?: ConnectionUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
     authzPermissions?: AuthzPermissionUpdateManyWithoutApplicationNestedInput
@@ -51656,6 +55519,8 @@ export namespace Prisma {
     defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
     authzPermissions?: AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput
@@ -53031,6 +56896,17 @@ export namespace Prisma {
     isNot?: PortfolioWhereInput | null
   }
 
+  export type PortfolioAsset_AccountNullableScalarRelationFilter = {
+    is?: PortfolioAsset_AccountWhereInput | null
+    isNot?: PortfolioAsset_AccountWhereInput | null
+  }
+
+  export type PortfolioAsset_TempAssetListRelationFilter = {
+    every?: PortfolioAsset_TempAssetWhereInput
+    some?: PortfolioAsset_TempAssetWhereInput
+    none?: PortfolioAsset_TempAssetWhereInput
+  }
+
   export type ApplicationListRelationFilter = {
     every?: ApplicationWhereInput
     some?: ApplicationWhereInput
@@ -53175,6 +57051,10 @@ export namespace Prisma {
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
+  }
+
+  export type PortfolioAsset_TempAssetOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type ApplicationOrderByRelationAggregateInput = {
@@ -53480,6 +57360,84 @@ export namespace Prisma {
     accountId?: SortOrder
   }
 
+  export type PortfolioAsset_AccountCountOrderByAggregateInput = {
+    id?: SortOrder
+    accountId?: SortOrder
+  }
+
+  export type PortfolioAsset_AccountMaxOrderByAggregateInput = {
+    id?: SortOrder
+    accountId?: SortOrder
+  }
+
+  export type PortfolioAsset_AccountMinOrderByAggregateInput = {
+    id?: SortOrder
+    accountId?: SortOrder
+  }
+
+  export type ApplicationScalarRelationFilter = {
+    is?: ApplicationWhereInput
+    isNot?: ApplicationWhereInput
+  }
+
+  export type PortfolioAsset_ApplicationCountOrderByAggregateInput = {
+    id?: SortOrder
+    applicationId?: SortOrder
+  }
+
+  export type PortfolioAsset_ApplicationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    applicationId?: SortOrder
+  }
+
+  export type PortfolioAsset_ApplicationMinOrderByAggregateInput = {
+    id?: SortOrder
+    applicationId?: SortOrder
+  }
+
+  export type EnumPortfolioTempAssetTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.PortfolioTempAssetType | EnumPortfolioTempAssetTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.PortfolioTempAssetType[] | ListEnumPortfolioTempAssetTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PortfolioTempAssetType[] | ListEnumPortfolioTempAssetTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumPortfolioTempAssetTypeFilter<$PrismaModel> | $Enums.PortfolioTempAssetType
+  }
+
+  export type ApplicationNullableScalarRelationFilter = {
+    is?: ApplicationWhereInput | null
+    isNot?: ApplicationWhereInput | null
+  }
+
+  export type PortfolioAsset_TempAssetCountOrderByAggregateInput = {
+    id?: SortOrder
+    assetType?: SortOrder
+    applicationId?: SortOrder
+    accountId?: SortOrder
+  }
+
+  export type PortfolioAsset_TempAssetMaxOrderByAggregateInput = {
+    id?: SortOrder
+    assetType?: SortOrder
+    applicationId?: SortOrder
+    accountId?: SortOrder
+  }
+
+  export type PortfolioAsset_TempAssetMinOrderByAggregateInput = {
+    id?: SortOrder
+    assetType?: SortOrder
+    applicationId?: SortOrder
+    accountId?: SortOrder
+  }
+
+  export type EnumPortfolioTempAssetTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PortfolioTempAssetType | EnumPortfolioTempAssetTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.PortfolioTempAssetType[] | ListEnumPortfolioTempAssetTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PortfolioTempAssetType[] | ListEnumPortfolioTempAssetTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumPortfolioTempAssetTypeWithAggregatesFilter<$PrismaModel> | $Enums.PortfolioTempAssetType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPortfolioTempAssetTypeFilter<$PrismaModel>
+    _max?: NestedEnumPortfolioTempAssetTypeFilter<$PrismaModel>
+  }
+
   export type ResourceCountOrderByAggregateInput = {
     id?: SortOrder
     type?: SortOrder
@@ -53662,11 +57620,6 @@ export namespace Prisma {
     ip?: SortOrder
     timestamp?: SortOrder
     geolocation?: SortOrder
-  }
-
-  export type ApplicationNullableScalarRelationFilter = {
-    is?: ApplicationWhereInput | null
-    isNot?: ApplicationWhereInput | null
   }
 
   export type NotificationCountOrderByAggregateInput = {
@@ -54029,6 +57982,11 @@ export namespace Prisma {
     isNot?: AuthzRoleWhereInput | null
   }
 
+  export type PortfolioAsset_ApplicationNullableScalarRelationFilter = {
+    is?: PortfolioAsset_ApplicationWhereInput | null
+    isNot?: PortfolioAsset_ApplicationWhereInput | null
+  }
+
   export type ApplicationBridgeListRelationFilter = {
     every?: ApplicationBridgeWhereInput
     some?: ApplicationBridgeWhereInput
@@ -54166,11 +58124,6 @@ export namespace Prisma {
     _sum?: NestedIntFilter<$PrismaModel>
     _min?: NestedIntFilter<$PrismaModel>
     _max?: NestedIntFilter<$PrismaModel>
-  }
-
-  export type ApplicationScalarRelationFilter = {
-    is?: ApplicationWhereInput
-    isNot?: ApplicationWhereInput
   }
 
   export type ApplicationDevLogCountOrderByAggregateInput = {
@@ -54765,6 +58718,19 @@ export namespace Prisma {
     connect?: PortfolioWhereUniqueInput
   }
 
+  export type PortfolioAsset_AccountCreateNestedOneWithoutAccountInput = {
+    create?: XOR<PortfolioAsset_AccountCreateWithoutAccountInput, PortfolioAsset_AccountUncheckedCreateWithoutAccountInput>
+    connectOrCreate?: PortfolioAsset_AccountCreateOrConnectWithoutAccountInput
+    connect?: PortfolioAsset_AccountWhereUniqueInput
+  }
+
+  export type PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput = {
+    create?: XOR<PortfolioAsset_TempAssetCreateWithoutAccountInput, PortfolioAsset_TempAssetUncheckedCreateWithoutAccountInput> | PortfolioAsset_TempAssetCreateWithoutAccountInput[] | PortfolioAsset_TempAssetUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: PortfolioAsset_TempAssetCreateOrConnectWithoutAccountInput | PortfolioAsset_TempAssetCreateOrConnectWithoutAccountInput[]
+    createMany?: PortfolioAsset_TempAssetCreateManyAccountInputEnvelope
+    connect?: PortfolioAsset_TempAssetWhereUniqueInput | PortfolioAsset_TempAssetWhereUniqueInput[]
+  }
+
   export type ApplicationCreateNestedManyWithoutDeveloperAccountInput = {
     create?: XOR<ApplicationCreateWithoutDeveloperAccountInput, ApplicationUncheckedCreateWithoutDeveloperAccountInput> | ApplicationCreateWithoutDeveloperAccountInput[] | ApplicationUncheckedCreateWithoutDeveloperAccountInput[]
     connectOrCreate?: ApplicationCreateOrConnectWithoutDeveloperAccountInput | ApplicationCreateOrConnectWithoutDeveloperAccountInput[]
@@ -55004,6 +58970,19 @@ export namespace Prisma {
     create?: XOR<PortfolioCreateWithoutAccountInput, PortfolioUncheckedCreateWithoutAccountInput>
     connectOrCreate?: PortfolioCreateOrConnectWithoutAccountInput
     connect?: PortfolioWhereUniqueInput
+  }
+
+  export type PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput = {
+    create?: XOR<PortfolioAsset_AccountCreateWithoutAccountInput, PortfolioAsset_AccountUncheckedCreateWithoutAccountInput>
+    connectOrCreate?: PortfolioAsset_AccountCreateOrConnectWithoutAccountInput
+    connect?: PortfolioAsset_AccountWhereUniqueInput
+  }
+
+  export type PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput = {
+    create?: XOR<PortfolioAsset_TempAssetCreateWithoutAccountInput, PortfolioAsset_TempAssetUncheckedCreateWithoutAccountInput> | PortfolioAsset_TempAssetCreateWithoutAccountInput[] | PortfolioAsset_TempAssetUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: PortfolioAsset_TempAssetCreateOrConnectWithoutAccountInput | PortfolioAsset_TempAssetCreateOrConnectWithoutAccountInput[]
+    createMany?: PortfolioAsset_TempAssetCreateManyAccountInputEnvelope
+    connect?: PortfolioAsset_TempAssetWhereUniqueInput | PortfolioAsset_TempAssetWhereUniqueInput[]
   }
 
   export type ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput = {
@@ -55259,6 +59238,30 @@ export namespace Prisma {
     delete?: PortfolioWhereInput | boolean
     connect?: PortfolioWhereUniqueInput
     update?: XOR<XOR<PortfolioUpdateToOneWithWhereWithoutAccountInput, PortfolioUpdateWithoutAccountInput>, PortfolioUncheckedUpdateWithoutAccountInput>
+  }
+
+  export type PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput = {
+    create?: XOR<PortfolioAsset_AccountCreateWithoutAccountInput, PortfolioAsset_AccountUncheckedCreateWithoutAccountInput>
+    connectOrCreate?: PortfolioAsset_AccountCreateOrConnectWithoutAccountInput
+    upsert?: PortfolioAsset_AccountUpsertWithoutAccountInput
+    disconnect?: PortfolioAsset_AccountWhereInput | boolean
+    delete?: PortfolioAsset_AccountWhereInput | boolean
+    connect?: PortfolioAsset_AccountWhereUniqueInput
+    update?: XOR<XOR<PortfolioAsset_AccountUpdateToOneWithWhereWithoutAccountInput, PortfolioAsset_AccountUpdateWithoutAccountInput>, PortfolioAsset_AccountUncheckedUpdateWithoutAccountInput>
+  }
+
+  export type PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput = {
+    create?: XOR<PortfolioAsset_TempAssetCreateWithoutAccountInput, PortfolioAsset_TempAssetUncheckedCreateWithoutAccountInput> | PortfolioAsset_TempAssetCreateWithoutAccountInput[] | PortfolioAsset_TempAssetUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: PortfolioAsset_TempAssetCreateOrConnectWithoutAccountInput | PortfolioAsset_TempAssetCreateOrConnectWithoutAccountInput[]
+    upsert?: PortfolioAsset_TempAssetUpsertWithWhereUniqueWithoutAccountInput | PortfolioAsset_TempAssetUpsertWithWhereUniqueWithoutAccountInput[]
+    createMany?: PortfolioAsset_TempAssetCreateManyAccountInputEnvelope
+    set?: PortfolioAsset_TempAssetWhereUniqueInput | PortfolioAsset_TempAssetWhereUniqueInput[]
+    disconnect?: PortfolioAsset_TempAssetWhereUniqueInput | PortfolioAsset_TempAssetWhereUniqueInput[]
+    delete?: PortfolioAsset_TempAssetWhereUniqueInput | PortfolioAsset_TempAssetWhereUniqueInput[]
+    connect?: PortfolioAsset_TempAssetWhereUniqueInput | PortfolioAsset_TempAssetWhereUniqueInput[]
+    update?: PortfolioAsset_TempAssetUpdateWithWhereUniqueWithoutAccountInput | PortfolioAsset_TempAssetUpdateWithWhereUniqueWithoutAccountInput[]
+    updateMany?: PortfolioAsset_TempAssetUpdateManyWithWhereWithoutAccountInput | PortfolioAsset_TempAssetUpdateManyWithWhereWithoutAccountInput[]
+    deleteMany?: PortfolioAsset_TempAssetScalarWhereInput | PortfolioAsset_TempAssetScalarWhereInput[]
   }
 
   export type ApplicationUpdateManyWithoutDeveloperAccountNestedInput = {
@@ -55733,6 +59736,30 @@ export namespace Prisma {
     delete?: PortfolioWhereInput | boolean
     connect?: PortfolioWhereUniqueInput
     update?: XOR<XOR<PortfolioUpdateToOneWithWhereWithoutAccountInput, PortfolioUpdateWithoutAccountInput>, PortfolioUncheckedUpdateWithoutAccountInput>
+  }
+
+  export type PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput = {
+    create?: XOR<PortfolioAsset_AccountCreateWithoutAccountInput, PortfolioAsset_AccountUncheckedCreateWithoutAccountInput>
+    connectOrCreate?: PortfolioAsset_AccountCreateOrConnectWithoutAccountInput
+    upsert?: PortfolioAsset_AccountUpsertWithoutAccountInput
+    disconnect?: PortfolioAsset_AccountWhereInput | boolean
+    delete?: PortfolioAsset_AccountWhereInput | boolean
+    connect?: PortfolioAsset_AccountWhereUniqueInput
+    update?: XOR<XOR<PortfolioAsset_AccountUpdateToOneWithWhereWithoutAccountInput, PortfolioAsset_AccountUpdateWithoutAccountInput>, PortfolioAsset_AccountUncheckedUpdateWithoutAccountInput>
+  }
+
+  export type PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput = {
+    create?: XOR<PortfolioAsset_TempAssetCreateWithoutAccountInput, PortfolioAsset_TempAssetUncheckedCreateWithoutAccountInput> | PortfolioAsset_TempAssetCreateWithoutAccountInput[] | PortfolioAsset_TempAssetUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: PortfolioAsset_TempAssetCreateOrConnectWithoutAccountInput | PortfolioAsset_TempAssetCreateOrConnectWithoutAccountInput[]
+    upsert?: PortfolioAsset_TempAssetUpsertWithWhereUniqueWithoutAccountInput | PortfolioAsset_TempAssetUpsertWithWhereUniqueWithoutAccountInput[]
+    createMany?: PortfolioAsset_TempAssetCreateManyAccountInputEnvelope
+    set?: PortfolioAsset_TempAssetWhereUniqueInput | PortfolioAsset_TempAssetWhereUniqueInput[]
+    disconnect?: PortfolioAsset_TempAssetWhereUniqueInput | PortfolioAsset_TempAssetWhereUniqueInput[]
+    delete?: PortfolioAsset_TempAssetWhereUniqueInput | PortfolioAsset_TempAssetWhereUniqueInput[]
+    connect?: PortfolioAsset_TempAssetWhereUniqueInput | PortfolioAsset_TempAssetWhereUniqueInput[]
+    update?: PortfolioAsset_TempAssetUpdateWithWhereUniqueWithoutAccountInput | PortfolioAsset_TempAssetUpdateWithWhereUniqueWithoutAccountInput[]
+    updateMany?: PortfolioAsset_TempAssetUpdateManyWithWhereWithoutAccountInput | PortfolioAsset_TempAssetUpdateManyWithWhereWithoutAccountInput[]
+    deleteMany?: PortfolioAsset_TempAssetScalarWhereInput | PortfolioAsset_TempAssetScalarWhereInput[]
   }
 
   export type ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput = {
@@ -56233,6 +60260,70 @@ export namespace Prisma {
     update?: XOR<XOR<AccountUpdateToOneWithWhereWithoutPortfolioInput, AccountUpdateWithoutPortfolioInput>, AccountUncheckedUpdateWithoutPortfolioInput>
   }
 
+  export type AccountCreateNestedOneWithoutPortfolioAssetAccountInput = {
+    create?: XOR<AccountCreateWithoutPortfolioAssetAccountInput, AccountUncheckedCreateWithoutPortfolioAssetAccountInput>
+    connectOrCreate?: AccountCreateOrConnectWithoutPortfolioAssetAccountInput
+    connect?: AccountWhereUniqueInput
+  }
+
+  export type AccountUpdateOneRequiredWithoutPortfolioAssetAccountNestedInput = {
+    create?: XOR<AccountCreateWithoutPortfolioAssetAccountInput, AccountUncheckedCreateWithoutPortfolioAssetAccountInput>
+    connectOrCreate?: AccountCreateOrConnectWithoutPortfolioAssetAccountInput
+    upsert?: AccountUpsertWithoutPortfolioAssetAccountInput
+    connect?: AccountWhereUniqueInput
+    update?: XOR<XOR<AccountUpdateToOneWithWhereWithoutPortfolioAssetAccountInput, AccountUpdateWithoutPortfolioAssetAccountInput>, AccountUncheckedUpdateWithoutPortfolioAssetAccountInput>
+  }
+
+  export type ApplicationCreateNestedOneWithoutPortfolioAssetApplicationInput = {
+    create?: XOR<ApplicationCreateWithoutPortfolioAssetApplicationInput, ApplicationUncheckedCreateWithoutPortfolioAssetApplicationInput>
+    connectOrCreate?: ApplicationCreateOrConnectWithoutPortfolioAssetApplicationInput
+    connect?: ApplicationWhereUniqueInput
+  }
+
+  export type ApplicationUpdateOneRequiredWithoutPortfolioAssetApplicationNestedInput = {
+    create?: XOR<ApplicationCreateWithoutPortfolioAssetApplicationInput, ApplicationUncheckedCreateWithoutPortfolioAssetApplicationInput>
+    connectOrCreate?: ApplicationCreateOrConnectWithoutPortfolioAssetApplicationInput
+    upsert?: ApplicationUpsertWithoutPortfolioAssetApplicationInput
+    connect?: ApplicationWhereUniqueInput
+    update?: XOR<XOR<ApplicationUpdateToOneWithWhereWithoutPortfolioAssetApplicationInput, ApplicationUpdateWithoutPortfolioAssetApplicationInput>, ApplicationUncheckedUpdateWithoutPortfolioAssetApplicationInput>
+  }
+
+  export type ApplicationCreateNestedOneWithoutTempPortfolioAssetsInput = {
+    create?: XOR<ApplicationCreateWithoutTempPortfolioAssetsInput, ApplicationUncheckedCreateWithoutTempPortfolioAssetsInput>
+    connectOrCreate?: ApplicationCreateOrConnectWithoutTempPortfolioAssetsInput
+    connect?: ApplicationWhereUniqueInput
+  }
+
+  export type AccountCreateNestedOneWithoutTempPortfolioAssetsInput = {
+    create?: XOR<AccountCreateWithoutTempPortfolioAssetsInput, AccountUncheckedCreateWithoutTempPortfolioAssetsInput>
+    connectOrCreate?: AccountCreateOrConnectWithoutTempPortfolioAssetsInput
+    connect?: AccountWhereUniqueInput
+  }
+
+  export type EnumPortfolioTempAssetTypeFieldUpdateOperationsInput = {
+    set?: $Enums.PortfolioTempAssetType
+  }
+
+  export type ApplicationUpdateOneWithoutTempPortfolioAssetsNestedInput = {
+    create?: XOR<ApplicationCreateWithoutTempPortfolioAssetsInput, ApplicationUncheckedCreateWithoutTempPortfolioAssetsInput>
+    connectOrCreate?: ApplicationCreateOrConnectWithoutTempPortfolioAssetsInput
+    upsert?: ApplicationUpsertWithoutTempPortfolioAssetsInput
+    disconnect?: ApplicationWhereInput | boolean
+    delete?: ApplicationWhereInput | boolean
+    connect?: ApplicationWhereUniqueInput
+    update?: XOR<XOR<ApplicationUpdateToOneWithWhereWithoutTempPortfolioAssetsInput, ApplicationUpdateWithoutTempPortfolioAssetsInput>, ApplicationUncheckedUpdateWithoutTempPortfolioAssetsInput>
+  }
+
+  export type AccountUpdateOneWithoutTempPortfolioAssetsNestedInput = {
+    create?: XOR<AccountCreateWithoutTempPortfolioAssetsInput, AccountUncheckedCreateWithoutTempPortfolioAssetsInput>
+    connectOrCreate?: AccountCreateOrConnectWithoutTempPortfolioAssetsInput
+    upsert?: AccountUpsertWithoutTempPortfolioAssetsInput
+    disconnect?: AccountWhereInput | boolean
+    delete?: AccountWhereInput | boolean
+    connect?: AccountWhereUniqueInput
+    update?: XOR<XOR<AccountUpdateToOneWithWhereWithoutTempPortfolioAssetsInput, AccountUpdateWithoutTempPortfolioAssetsInput>, AccountUncheckedUpdateWithoutTempPortfolioAssetsInput>
+  }
+
   export type AccountCreateNestedOneWithoutResourcesInput = {
     create?: XOR<AccountCreateWithoutResourcesInput, AccountUncheckedCreateWithoutResourcesInput>
     connectOrCreate?: AccountCreateOrConnectWithoutResourcesInput
@@ -56613,6 +60704,19 @@ export namespace Prisma {
     connect?: ConnectionWhereUniqueInput | ConnectionWhereUniqueInput[]
   }
 
+  export type PortfolioAsset_ApplicationCreateNestedOneWithoutApplicationInput = {
+    create?: XOR<PortfolioAsset_ApplicationCreateWithoutApplicationInput, PortfolioAsset_ApplicationUncheckedCreateWithoutApplicationInput>
+    connectOrCreate?: PortfolioAsset_ApplicationCreateOrConnectWithoutApplicationInput
+    connect?: PortfolioAsset_ApplicationWhereUniqueInput
+  }
+
+  export type PortfolioAsset_TempAssetCreateNestedManyWithoutApplicationInput = {
+    create?: XOR<PortfolioAsset_TempAssetCreateWithoutApplicationInput, PortfolioAsset_TempAssetUncheckedCreateWithoutApplicationInput> | PortfolioAsset_TempAssetCreateWithoutApplicationInput[] | PortfolioAsset_TempAssetUncheckedCreateWithoutApplicationInput[]
+    connectOrCreate?: PortfolioAsset_TempAssetCreateOrConnectWithoutApplicationInput | PortfolioAsset_TempAssetCreateOrConnectWithoutApplicationInput[]
+    createMany?: PortfolioAsset_TempAssetCreateManyApplicationInputEnvelope
+    connect?: PortfolioAsset_TempAssetWhereUniqueInput | PortfolioAsset_TempAssetWhereUniqueInput[]
+  }
+
   export type ApplicationBridgeCreateNestedManyWithoutApplicationInput = {
     create?: XOR<ApplicationBridgeCreateWithoutApplicationInput, ApplicationBridgeUncheckedCreateWithoutApplicationInput> | ApplicationBridgeCreateWithoutApplicationInput[] | ApplicationBridgeUncheckedCreateWithoutApplicationInput[]
     connectOrCreate?: ApplicationBridgeCreateOrConnectWithoutApplicationInput | ApplicationBridgeCreateOrConnectWithoutApplicationInput[]
@@ -56695,6 +60799,19 @@ export namespace Prisma {
     connectOrCreate?: ConnectionCreateOrConnectWithoutApplicationInput | ConnectionCreateOrConnectWithoutApplicationInput[]
     createMany?: ConnectionCreateManyApplicationInputEnvelope
     connect?: ConnectionWhereUniqueInput | ConnectionWhereUniqueInput[]
+  }
+
+  export type PortfolioAsset_ApplicationUncheckedCreateNestedOneWithoutApplicationInput = {
+    create?: XOR<PortfolioAsset_ApplicationCreateWithoutApplicationInput, PortfolioAsset_ApplicationUncheckedCreateWithoutApplicationInput>
+    connectOrCreate?: PortfolioAsset_ApplicationCreateOrConnectWithoutApplicationInput
+    connect?: PortfolioAsset_ApplicationWhereUniqueInput
+  }
+
+  export type PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutApplicationInput = {
+    create?: XOR<PortfolioAsset_TempAssetCreateWithoutApplicationInput, PortfolioAsset_TempAssetUncheckedCreateWithoutApplicationInput> | PortfolioAsset_TempAssetCreateWithoutApplicationInput[] | PortfolioAsset_TempAssetUncheckedCreateWithoutApplicationInput[]
+    connectOrCreate?: PortfolioAsset_TempAssetCreateOrConnectWithoutApplicationInput | PortfolioAsset_TempAssetCreateOrConnectWithoutApplicationInput[]
+    createMany?: PortfolioAsset_TempAssetCreateManyApplicationInputEnvelope
+    connect?: PortfolioAsset_TempAssetWhereUniqueInput | PortfolioAsset_TempAssetWhereUniqueInput[]
   }
 
   export type ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput = {
@@ -56851,6 +60968,30 @@ export namespace Prisma {
     update?: ConnectionUpdateWithWhereUniqueWithoutApplicationInput | ConnectionUpdateWithWhereUniqueWithoutApplicationInput[]
     updateMany?: ConnectionUpdateManyWithWhereWithoutApplicationInput | ConnectionUpdateManyWithWhereWithoutApplicationInput[]
     deleteMany?: ConnectionScalarWhereInput | ConnectionScalarWhereInput[]
+  }
+
+  export type PortfolioAsset_ApplicationUpdateOneWithoutApplicationNestedInput = {
+    create?: XOR<PortfolioAsset_ApplicationCreateWithoutApplicationInput, PortfolioAsset_ApplicationUncheckedCreateWithoutApplicationInput>
+    connectOrCreate?: PortfolioAsset_ApplicationCreateOrConnectWithoutApplicationInput
+    upsert?: PortfolioAsset_ApplicationUpsertWithoutApplicationInput
+    disconnect?: PortfolioAsset_ApplicationWhereInput | boolean
+    delete?: PortfolioAsset_ApplicationWhereInput | boolean
+    connect?: PortfolioAsset_ApplicationWhereUniqueInput
+    update?: XOR<XOR<PortfolioAsset_ApplicationUpdateToOneWithWhereWithoutApplicationInput, PortfolioAsset_ApplicationUpdateWithoutApplicationInput>, PortfolioAsset_ApplicationUncheckedUpdateWithoutApplicationInput>
+  }
+
+  export type PortfolioAsset_TempAssetUpdateManyWithoutApplicationNestedInput = {
+    create?: XOR<PortfolioAsset_TempAssetCreateWithoutApplicationInput, PortfolioAsset_TempAssetUncheckedCreateWithoutApplicationInput> | PortfolioAsset_TempAssetCreateWithoutApplicationInput[] | PortfolioAsset_TempAssetUncheckedCreateWithoutApplicationInput[]
+    connectOrCreate?: PortfolioAsset_TempAssetCreateOrConnectWithoutApplicationInput | PortfolioAsset_TempAssetCreateOrConnectWithoutApplicationInput[]
+    upsert?: PortfolioAsset_TempAssetUpsertWithWhereUniqueWithoutApplicationInput | PortfolioAsset_TempAssetUpsertWithWhereUniqueWithoutApplicationInput[]
+    createMany?: PortfolioAsset_TempAssetCreateManyApplicationInputEnvelope
+    set?: PortfolioAsset_TempAssetWhereUniqueInput | PortfolioAsset_TempAssetWhereUniqueInput[]
+    disconnect?: PortfolioAsset_TempAssetWhereUniqueInput | PortfolioAsset_TempAssetWhereUniqueInput[]
+    delete?: PortfolioAsset_TempAssetWhereUniqueInput | PortfolioAsset_TempAssetWhereUniqueInput[]
+    connect?: PortfolioAsset_TempAssetWhereUniqueInput | PortfolioAsset_TempAssetWhereUniqueInput[]
+    update?: PortfolioAsset_TempAssetUpdateWithWhereUniqueWithoutApplicationInput | PortfolioAsset_TempAssetUpdateWithWhereUniqueWithoutApplicationInput[]
+    updateMany?: PortfolioAsset_TempAssetUpdateManyWithWhereWithoutApplicationInput | PortfolioAsset_TempAssetUpdateManyWithWhereWithoutApplicationInput[]
+    deleteMany?: PortfolioAsset_TempAssetScalarWhereInput | PortfolioAsset_TempAssetScalarWhereInput[]
   }
 
   export type ApplicationBridgeUpdateManyWithoutApplicationNestedInput = {
@@ -57019,6 +61160,30 @@ export namespace Prisma {
     update?: ConnectionUpdateWithWhereUniqueWithoutApplicationInput | ConnectionUpdateWithWhereUniqueWithoutApplicationInput[]
     updateMany?: ConnectionUpdateManyWithWhereWithoutApplicationInput | ConnectionUpdateManyWithWhereWithoutApplicationInput[]
     deleteMany?: ConnectionScalarWhereInput | ConnectionScalarWhereInput[]
+  }
+
+  export type PortfolioAsset_ApplicationUncheckedUpdateOneWithoutApplicationNestedInput = {
+    create?: XOR<PortfolioAsset_ApplicationCreateWithoutApplicationInput, PortfolioAsset_ApplicationUncheckedCreateWithoutApplicationInput>
+    connectOrCreate?: PortfolioAsset_ApplicationCreateOrConnectWithoutApplicationInput
+    upsert?: PortfolioAsset_ApplicationUpsertWithoutApplicationInput
+    disconnect?: PortfolioAsset_ApplicationWhereInput | boolean
+    delete?: PortfolioAsset_ApplicationWhereInput | boolean
+    connect?: PortfolioAsset_ApplicationWhereUniqueInput
+    update?: XOR<XOR<PortfolioAsset_ApplicationUpdateToOneWithWhereWithoutApplicationInput, PortfolioAsset_ApplicationUpdateWithoutApplicationInput>, PortfolioAsset_ApplicationUncheckedUpdateWithoutApplicationInput>
+  }
+
+  export type PortfolioAsset_TempAssetUncheckedUpdateManyWithoutApplicationNestedInput = {
+    create?: XOR<PortfolioAsset_TempAssetCreateWithoutApplicationInput, PortfolioAsset_TempAssetUncheckedCreateWithoutApplicationInput> | PortfolioAsset_TempAssetCreateWithoutApplicationInput[] | PortfolioAsset_TempAssetUncheckedCreateWithoutApplicationInput[]
+    connectOrCreate?: PortfolioAsset_TempAssetCreateOrConnectWithoutApplicationInput | PortfolioAsset_TempAssetCreateOrConnectWithoutApplicationInput[]
+    upsert?: PortfolioAsset_TempAssetUpsertWithWhereUniqueWithoutApplicationInput | PortfolioAsset_TempAssetUpsertWithWhereUniqueWithoutApplicationInput[]
+    createMany?: PortfolioAsset_TempAssetCreateManyApplicationInputEnvelope
+    set?: PortfolioAsset_TempAssetWhereUniqueInput | PortfolioAsset_TempAssetWhereUniqueInput[]
+    disconnect?: PortfolioAsset_TempAssetWhereUniqueInput | PortfolioAsset_TempAssetWhereUniqueInput[]
+    delete?: PortfolioAsset_TempAssetWhereUniqueInput | PortfolioAsset_TempAssetWhereUniqueInput[]
+    connect?: PortfolioAsset_TempAssetWhereUniqueInput | PortfolioAsset_TempAssetWhereUniqueInput[]
+    update?: PortfolioAsset_TempAssetUpdateWithWhereUniqueWithoutApplicationInput | PortfolioAsset_TempAssetUpdateWithWhereUniqueWithoutApplicationInput[]
+    updateMany?: PortfolioAsset_TempAssetUpdateManyWithWhereWithoutApplicationInput | PortfolioAsset_TempAssetUpdateManyWithWhereWithoutApplicationInput[]
+    deleteMany?: PortfolioAsset_TempAssetScalarWhereInput | PortfolioAsset_TempAssetScalarWhereInput[]
   }
 
   export type ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput = {
@@ -58495,6 +62660,23 @@ export namespace Prisma {
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
+  export type NestedEnumPortfolioTempAssetTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.PortfolioTempAssetType | EnumPortfolioTempAssetTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.PortfolioTempAssetType[] | ListEnumPortfolioTempAssetTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PortfolioTempAssetType[] | ListEnumPortfolioTempAssetTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumPortfolioTempAssetTypeFilter<$PrismaModel> | $Enums.PortfolioTempAssetType
+  }
+
+  export type NestedEnumPortfolioTempAssetTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PortfolioTempAssetType | EnumPortfolioTempAssetTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.PortfolioTempAssetType[] | ListEnumPortfolioTempAssetTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PortfolioTempAssetType[] | ListEnumPortfolioTempAssetTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumPortfolioTempAssetTypeWithAggregatesFilter<$PrismaModel> | $Enums.PortfolioTempAssetType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPortfolioTempAssetTypeFilter<$PrismaModel>
+    _max?: NestedEnumPortfolioTempAssetTypeFilter<$PrismaModel>
+  }
+
   export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -58598,6 +62780,41 @@ export namespace Prisma {
     create: XOR<PortfolioCreateWithoutAccountInput, PortfolioUncheckedCreateWithoutAccountInput>
   }
 
+  export type PortfolioAsset_AccountCreateWithoutAccountInput = {
+    id?: string
+  }
+
+  export type PortfolioAsset_AccountUncheckedCreateWithoutAccountInput = {
+    id?: string
+  }
+
+  export type PortfolioAsset_AccountCreateOrConnectWithoutAccountInput = {
+    where: PortfolioAsset_AccountWhereUniqueInput
+    create: XOR<PortfolioAsset_AccountCreateWithoutAccountInput, PortfolioAsset_AccountUncheckedCreateWithoutAccountInput>
+  }
+
+  export type PortfolioAsset_TempAssetCreateWithoutAccountInput = {
+    id?: string
+    assetType: $Enums.PortfolioTempAssetType
+    application?: ApplicationCreateNestedOneWithoutTempPortfolioAssetsInput
+  }
+
+  export type PortfolioAsset_TempAssetUncheckedCreateWithoutAccountInput = {
+    id?: string
+    assetType: $Enums.PortfolioTempAssetType
+    applicationId?: string | null
+  }
+
+  export type PortfolioAsset_TempAssetCreateOrConnectWithoutAccountInput = {
+    where: PortfolioAsset_TempAssetWhereUniqueInput
+    create: XOR<PortfolioAsset_TempAssetCreateWithoutAccountInput, PortfolioAsset_TempAssetUncheckedCreateWithoutAccountInput>
+  }
+
+  export type PortfolioAsset_TempAssetCreateManyAccountInputEnvelope = {
+    data: PortfolioAsset_TempAssetCreateManyAccountInput | PortfolioAsset_TempAssetCreateManyAccountInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ApplicationCreateWithoutDeveloperAccountInput = {
     id: string
     name: string
@@ -58618,6 +62835,8 @@ export namespace Prisma {
     provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
     defaultRole?: AuthzRoleCreateNestedOneWithoutDefaultForApplicationsInput
     connections?: ConnectionCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
     authzPermissions?: AuthzPermissionCreateNestedManyWithoutApplicationInput
@@ -58650,6 +62869,8 @@ export namespace Prisma {
     defaultRoleId?: string | null
     permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
     authzPermissions?: AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput
@@ -59400,6 +63621,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -59446,6 +63669,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -59495,6 +63720,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -59540,6 +63767,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -59842,6 +64071,51 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortfolioAsset_AccountUpsertWithoutAccountInput = {
+    update: XOR<PortfolioAsset_AccountUpdateWithoutAccountInput, PortfolioAsset_AccountUncheckedUpdateWithoutAccountInput>
+    create: XOR<PortfolioAsset_AccountCreateWithoutAccountInput, PortfolioAsset_AccountUncheckedCreateWithoutAccountInput>
+    where?: PortfolioAsset_AccountWhereInput
+  }
+
+  export type PortfolioAsset_AccountUpdateToOneWithWhereWithoutAccountInput = {
+    where?: PortfolioAsset_AccountWhereInput
+    data: XOR<PortfolioAsset_AccountUpdateWithoutAccountInput, PortfolioAsset_AccountUncheckedUpdateWithoutAccountInput>
+  }
+
+  export type PortfolioAsset_AccountUpdateWithoutAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type PortfolioAsset_AccountUncheckedUpdateWithoutAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type PortfolioAsset_TempAssetUpsertWithWhereUniqueWithoutAccountInput = {
+    where: PortfolioAsset_TempAssetWhereUniqueInput
+    update: XOR<PortfolioAsset_TempAssetUpdateWithoutAccountInput, PortfolioAsset_TempAssetUncheckedUpdateWithoutAccountInput>
+    create: XOR<PortfolioAsset_TempAssetCreateWithoutAccountInput, PortfolioAsset_TempAssetUncheckedCreateWithoutAccountInput>
+  }
+
+  export type PortfolioAsset_TempAssetUpdateWithWhereUniqueWithoutAccountInput = {
+    where: PortfolioAsset_TempAssetWhereUniqueInput
+    data: XOR<PortfolioAsset_TempAssetUpdateWithoutAccountInput, PortfolioAsset_TempAssetUncheckedUpdateWithoutAccountInput>
+  }
+
+  export type PortfolioAsset_TempAssetUpdateManyWithWhereWithoutAccountInput = {
+    where: PortfolioAsset_TempAssetScalarWhereInput
+    data: XOR<PortfolioAsset_TempAssetUpdateManyMutationInput, PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountInput>
+  }
+
+  export type PortfolioAsset_TempAssetScalarWhereInput = {
+    AND?: PortfolioAsset_TempAssetScalarWhereInput | PortfolioAsset_TempAssetScalarWhereInput[]
+    OR?: PortfolioAsset_TempAssetScalarWhereInput[]
+    NOT?: PortfolioAsset_TempAssetScalarWhereInput | PortfolioAsset_TempAssetScalarWhereInput[]
+    id?: StringFilter<"PortfolioAsset_TempAsset"> | string
+    assetType?: EnumPortfolioTempAssetTypeFilter<"PortfolioAsset_TempAsset"> | $Enums.PortfolioTempAssetType
+    applicationId?: StringNullableFilter<"PortfolioAsset_TempAsset"> | string | null
+    accountId?: StringNullableFilter<"PortfolioAsset_TempAsset"> | string | null
   }
 
   export type ApplicationUpsertWithWhereUniqueWithoutDeveloperAccountInput = {
@@ -60506,6 +64780,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -60552,6 +64828,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -60809,6 +65087,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -60855,6 +65135,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -60904,6 +65186,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -60950,6 +65234,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -61010,6 +65296,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -61056,6 +65344,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -61111,6 +65401,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -61157,6 +65449,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -61200,6 +65494,8 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -61246,6 +65542,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     linkedAccountId?: string | null
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -61306,6 +65604,8 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -61352,6 +65652,720 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
+    developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
+    brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
+    individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
+    connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
+    authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
+    sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
+    contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
+    neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
+    familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
+    verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
+    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
+    parentAssets?: AssetUncheckedUpdateManyWithoutParentAccountNestedInput
+    childAssets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
+    accessMembers?: MemberUncheckedUpdateManyWithoutMemberAccountNestedInput
+    parentAccountMembers?: MemberUncheckedUpdateManyWithoutParentAccountNestedInput
+    accessMemberRows?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
+    accessParentRows?: AccessUncheckedUpdateManyWithoutParentAccountNestedInput
+    accessAssetAccountRows?: AccessUncheckedUpdateManyWithoutAssetAccountNestedInput
+    denormRoles?: RoleUncheckedUpdateManyWithoutAccountNestedInput
+    permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
+    permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
+    parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
+    childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
+    linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
+    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
+    uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
+    receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
+    sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
+    errorLogs?: SystemErrorUncheckedUpdateManyWithoutAccountNestedInput
+    verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
+  }
+
+  export type AccountCreateWithoutPortfolioAssetAccountInput = {
+    id?: string
+    displayName?: string | null
+    accountType?: string
+    displayImage?: string | null
+    status?: string | null
+    isVerified?: boolean
+    details?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
+    developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
+    brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
+    individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
+    connections?: ConnectionCreateNestedManyWithoutAccountInput
+    authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
+    sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
+    contacts?: ContactCreateNestedManyWithoutAccountInput
+    neupIds?: NeupIdCreateNestedManyWithoutAccountInput
+    notifications?: NotificationCreateNestedManyWithoutAccountInput
+    familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
+    verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
+    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
+    parentAssets?: AssetCreateNestedManyWithoutParentAccountInput
+    childAssets?: AssetCreateNestedManyWithoutChildAccountInput
+    accessMembers?: MemberCreateNestedManyWithoutMemberAccountInput
+    parentAccountMembers?: MemberCreateNestedManyWithoutParentAccountInput
+    accessMemberRows?: AccessCreateNestedManyWithoutMemberAccountInput
+    accessParentRows?: AccessCreateNestedManyWithoutParentAccountInput
+    accessAssetAccountRows?: AccessCreateNestedManyWithoutAssetAccountInput
+    denormRoles?: RoleCreateNestedManyWithoutAccountInput
+    permits?: PermitCreateNestedManyWithoutAccountInput
+    permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
+    parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
+    childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
+    linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
+    linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
+    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    resources?: ResourceCreateNestedManyWithoutAccountInput
+    uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
+    receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
+    sentRequests?: RequestCreateNestedManyWithoutSenderInput
+    errorLogs?: SystemErrorCreateNestedManyWithoutAccountInput
+    verifications?: VerificationCreateNestedManyWithoutAccountInput
+  }
+
+  export type AccountUncheckedCreateWithoutPortfolioAssetAccountInput = {
+    id?: string
+    displayName?: string | null
+    accountType?: string
+    displayImage?: string | null
+    status?: string | null
+    isVerified?: boolean
+    details?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    linkedAccountId?: string | null
+    portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
+    developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
+    brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
+    individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
+    connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
+    authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
+    sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
+    contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
+    neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
+    familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
+    verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
+    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
+    parentAssets?: AssetUncheckedCreateNestedManyWithoutParentAccountInput
+    childAssets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
+    accessMembers?: MemberUncheckedCreateNestedManyWithoutMemberAccountInput
+    parentAccountMembers?: MemberUncheckedCreateNestedManyWithoutParentAccountInput
+    accessMemberRows?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
+    accessParentRows?: AccessUncheckedCreateNestedManyWithoutParentAccountInput
+    accessAssetAccountRows?: AccessUncheckedCreateNestedManyWithoutAssetAccountInput
+    denormRoles?: RoleUncheckedCreateNestedManyWithoutAccountInput
+    permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
+    permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
+    parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
+    childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
+    linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
+    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
+    uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
+    receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
+    sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
+    errorLogs?: SystemErrorUncheckedCreateNestedManyWithoutAccountInput
+    verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
+  }
+
+  export type AccountCreateOrConnectWithoutPortfolioAssetAccountInput = {
+    where: AccountWhereUniqueInput
+    create: XOR<AccountCreateWithoutPortfolioAssetAccountInput, AccountUncheckedCreateWithoutPortfolioAssetAccountInput>
+  }
+
+  export type AccountUpsertWithoutPortfolioAssetAccountInput = {
+    update: XOR<AccountUpdateWithoutPortfolioAssetAccountInput, AccountUncheckedUpdateWithoutPortfolioAssetAccountInput>
+    create: XOR<AccountCreateWithoutPortfolioAssetAccountInput, AccountUncheckedCreateWithoutPortfolioAssetAccountInput>
+    where?: AccountWhereInput
+  }
+
+  export type AccountUpdateToOneWithWhereWithoutPortfolioAssetAccountInput = {
+    where?: AccountWhereInput
+    data: XOR<AccountUpdateWithoutPortfolioAssetAccountInput, AccountUncheckedUpdateWithoutPortfolioAssetAccountInput>
+  }
+
+  export type AccountUpdateWithoutPortfolioAssetAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: NullableStringFieldUpdateOperationsInput | string | null
+    accountType?: StringFieldUpdateOperationsInput | string
+    displayImage?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    details?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
+    developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
+    brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
+    individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
+    connections?: ConnectionUpdateManyWithoutAccountNestedInput
+    authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
+    sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
+    contacts?: ContactUpdateManyWithoutAccountNestedInput
+    neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
+    notifications?: NotificationUpdateManyWithoutAccountNestedInput
+    familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
+    verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
+    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
+    parentAssets?: AssetUpdateManyWithoutParentAccountNestedInput
+    childAssets?: AssetUpdateManyWithoutChildAccountNestedInput
+    accessMembers?: MemberUpdateManyWithoutMemberAccountNestedInput
+    parentAccountMembers?: MemberUpdateManyWithoutParentAccountNestedInput
+    accessMemberRows?: AccessUpdateManyWithoutMemberAccountNestedInput
+    accessParentRows?: AccessUpdateManyWithoutParentAccountNestedInput
+    accessAssetAccountRows?: AccessUpdateManyWithoutAssetAccountNestedInput
+    denormRoles?: RoleUpdateManyWithoutAccountNestedInput
+    permits?: PermitUpdateManyWithoutAccountNestedInput
+    permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
+    parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
+    childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
+    linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
+    linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
+    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    resources?: ResourceUpdateManyWithoutAccountNestedInput
+    uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
+    receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
+    sentRequests?: RequestUpdateManyWithoutSenderNestedInput
+    errorLogs?: SystemErrorUpdateManyWithoutAccountNestedInput
+    verifications?: VerificationUpdateManyWithoutAccountNestedInput
+  }
+
+  export type AccountUncheckedUpdateWithoutPortfolioAssetAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: NullableStringFieldUpdateOperationsInput | string | null
+    accountType?: StringFieldUpdateOperationsInput | string
+    displayImage?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    details?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
+    portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
+    developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
+    brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
+    individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
+    connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
+    authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
+    sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
+    contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
+    neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
+    familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
+    verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
+    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
+    parentAssets?: AssetUncheckedUpdateManyWithoutParentAccountNestedInput
+    childAssets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
+    accessMembers?: MemberUncheckedUpdateManyWithoutMemberAccountNestedInput
+    parentAccountMembers?: MemberUncheckedUpdateManyWithoutParentAccountNestedInput
+    accessMemberRows?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
+    accessParentRows?: AccessUncheckedUpdateManyWithoutParentAccountNestedInput
+    accessAssetAccountRows?: AccessUncheckedUpdateManyWithoutAssetAccountNestedInput
+    denormRoles?: RoleUncheckedUpdateManyWithoutAccountNestedInput
+    permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
+    permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
+    parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
+    childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
+    linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
+    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
+    uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
+    receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
+    sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
+    errorLogs?: SystemErrorUncheckedUpdateManyWithoutAccountNestedInput
+    verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
+  }
+
+  export type ApplicationCreateWithoutPortfolioAssetApplicationInput = {
+    id: string
+    name: string
+    description?: string | null
+    icon?: string | null
+    website?: string | null
+    appSecret?: string | null
+    createdAt?: Date | string
+    endpoints?: NullableJsonNullValueInput | InputJsonValue
+    status?: string
+    isInternal?: boolean
+    responseFields?: ApplicationCreateresponseFieldsInput | string[]
+    tokenFields?: ApplicationCreatetokenFieldsInput | string[]
+    details?: NullableJsonNullValueInput | InputJsonValue
+    party?: number
+    developerAccount?: AccountCreateNestedOneWithoutDevelopedApplicationsInput
+    permissionSource?: ApplicationCreateNestedOneWithoutPermissionConsumersInput
+    permissionConsumers?: ApplicationCreateNestedManyWithoutPermissionSourceInput
+    provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
+    defaultRole?: AuthzRoleCreateNestedOneWithoutDefaultForApplicationsInput
+    connections?: ConnectionCreateNestedManyWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutApplicationInput
+    bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
+    policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
+    authzPermissions?: AuthzPermissionCreateNestedManyWithoutApplicationInput
+    authzRoles?: AuthzRoleCreateNestedManyWithoutApplicationInput
+    identities?: IdentityCreateNestedManyWithoutApplicationInput
+    notifications?: NotificationCreateNestedManyWithoutApplicationInput
+    childAssets?: AssetCreateNestedManyWithoutChildApplicationInput
+    assetAccessRows?: AccessCreateNestedManyWithoutAssetApplicationInput
+    accessRows?: AccessCreateNestedManyWithoutAccessApplicationInput
+    devLogs?: ApplicationDevLogCreateNestedManyWithoutApplicationInput
+  }
+
+  export type ApplicationUncheckedCreateWithoutPortfolioAssetApplicationInput = {
+    id: string
+    name: string
+    description?: string | null
+    icon?: string | null
+    website?: string | null
+    appSecret?: string | null
+    createdAt?: Date | string
+    endpoints?: NullableJsonNullValueInput | InputJsonValue
+    status?: string
+    isInternal?: boolean
+    responseFields?: ApplicationCreateresponseFieldsInput | string[]
+    tokenFields?: ApplicationCreatetokenFieldsInput | string[]
+    details?: NullableJsonNullValueInput | InputJsonValue
+    party?: number
+    developer?: string | null
+    usePermissionFrom?: string | null
+    providerId?: string | null
+    defaultRoleId?: string | null
+    permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
+    connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutApplicationInput
+    bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
+    policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
+    authzPermissions?: AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput
+    authzRoles?: AuthzRoleUncheckedCreateNestedManyWithoutApplicationInput
+    identities?: IdentityUncheckedCreateNestedManyWithoutApplicationInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutApplicationInput
+    childAssets?: AssetUncheckedCreateNestedManyWithoutChildApplicationInput
+    assetAccessRows?: AccessUncheckedCreateNestedManyWithoutAssetApplicationInput
+    accessRows?: AccessUncheckedCreateNestedManyWithoutAccessApplicationInput
+    devLogs?: ApplicationDevLogUncheckedCreateNestedManyWithoutApplicationInput
+  }
+
+  export type ApplicationCreateOrConnectWithoutPortfolioAssetApplicationInput = {
+    where: ApplicationWhereUniqueInput
+    create: XOR<ApplicationCreateWithoutPortfolioAssetApplicationInput, ApplicationUncheckedCreateWithoutPortfolioAssetApplicationInput>
+  }
+
+  export type ApplicationUpsertWithoutPortfolioAssetApplicationInput = {
+    update: XOR<ApplicationUpdateWithoutPortfolioAssetApplicationInput, ApplicationUncheckedUpdateWithoutPortfolioAssetApplicationInput>
+    create: XOR<ApplicationCreateWithoutPortfolioAssetApplicationInput, ApplicationUncheckedCreateWithoutPortfolioAssetApplicationInput>
+    where?: ApplicationWhereInput
+  }
+
+  export type ApplicationUpdateToOneWithWhereWithoutPortfolioAssetApplicationInput = {
+    where?: ApplicationWhereInput
+    data: XOR<ApplicationUpdateWithoutPortfolioAssetApplicationInput, ApplicationUncheckedUpdateWithoutPortfolioAssetApplicationInput>
+  }
+
+  export type ApplicationUpdateWithoutPortfolioAssetApplicationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    icon?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    appSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endpoints?: NullableJsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    isInternal?: BoolFieldUpdateOperationsInput | boolean
+    responseFields?: ApplicationUpdateresponseFieldsInput | string[]
+    tokenFields?: ApplicationUpdatetokenFieldsInput | string[]
+    details?: NullableJsonNullValueInput | InputJsonValue
+    party?: IntFieldUpdateOperationsInput | number
+    developerAccount?: AccountUpdateOneWithoutDevelopedApplicationsNestedInput
+    permissionSource?: ApplicationUpdateOneWithoutPermissionConsumersNestedInput
+    permissionConsumers?: ApplicationUpdateManyWithoutPermissionSourceNestedInput
+    provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
+    defaultRole?: AuthzRoleUpdateOneWithoutDefaultForApplicationsNestedInput
+    connections?: ConnectionUpdateManyWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutApplicationNestedInput
+    bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
+    policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
+    authzPermissions?: AuthzPermissionUpdateManyWithoutApplicationNestedInput
+    authzRoles?: AuthzRoleUpdateManyWithoutApplicationNestedInput
+    identities?: IdentityUpdateManyWithoutApplicationNestedInput
+    notifications?: NotificationUpdateManyWithoutApplicationNestedInput
+    childAssets?: AssetUpdateManyWithoutChildApplicationNestedInput
+    assetAccessRows?: AccessUpdateManyWithoutAssetApplicationNestedInput
+    accessRows?: AccessUpdateManyWithoutAccessApplicationNestedInput
+    devLogs?: ApplicationDevLogUpdateManyWithoutApplicationNestedInput
+  }
+
+  export type ApplicationUncheckedUpdateWithoutPortfolioAssetApplicationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    icon?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    appSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endpoints?: NullableJsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    isInternal?: BoolFieldUpdateOperationsInput | boolean
+    responseFields?: ApplicationUpdateresponseFieldsInput | string[]
+    tokenFields?: ApplicationUpdatetokenFieldsInput | string[]
+    details?: NullableJsonNullValueInput | InputJsonValue
+    party?: IntFieldUpdateOperationsInput | number
+    developer?: NullableStringFieldUpdateOperationsInput | string | null
+    usePermissionFrom?: NullableStringFieldUpdateOperationsInput | string | null
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
+    connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutApplicationNestedInput
+    bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
+    policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
+    authzPermissions?: AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput
+    authzRoles?: AuthzRoleUncheckedUpdateManyWithoutApplicationNestedInput
+    identities?: IdentityUncheckedUpdateManyWithoutApplicationNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutApplicationNestedInput
+    childAssets?: AssetUncheckedUpdateManyWithoutChildApplicationNestedInput
+    assetAccessRows?: AccessUncheckedUpdateManyWithoutAssetApplicationNestedInput
+    accessRows?: AccessUncheckedUpdateManyWithoutAccessApplicationNestedInput
+    devLogs?: ApplicationDevLogUncheckedUpdateManyWithoutApplicationNestedInput
+  }
+
+  export type ApplicationCreateWithoutTempPortfolioAssetsInput = {
+    id: string
+    name: string
+    description?: string | null
+    icon?: string | null
+    website?: string | null
+    appSecret?: string | null
+    createdAt?: Date | string
+    endpoints?: NullableJsonNullValueInput | InputJsonValue
+    status?: string
+    isInternal?: boolean
+    responseFields?: ApplicationCreateresponseFieldsInput | string[]
+    tokenFields?: ApplicationCreatetokenFieldsInput | string[]
+    details?: NullableJsonNullValueInput | InputJsonValue
+    party?: number
+    developerAccount?: AccountCreateNestedOneWithoutDevelopedApplicationsInput
+    permissionSource?: ApplicationCreateNestedOneWithoutPermissionConsumersInput
+    permissionConsumers?: ApplicationCreateNestedManyWithoutPermissionSourceInput
+    provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
+    defaultRole?: AuthzRoleCreateNestedOneWithoutDefaultForApplicationsInput
+    connections?: ConnectionCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationCreateNestedOneWithoutApplicationInput
+    bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
+    policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
+    authzPermissions?: AuthzPermissionCreateNestedManyWithoutApplicationInput
+    authzRoles?: AuthzRoleCreateNestedManyWithoutApplicationInput
+    identities?: IdentityCreateNestedManyWithoutApplicationInput
+    notifications?: NotificationCreateNestedManyWithoutApplicationInput
+    childAssets?: AssetCreateNestedManyWithoutChildApplicationInput
+    assetAccessRows?: AccessCreateNestedManyWithoutAssetApplicationInput
+    accessRows?: AccessCreateNestedManyWithoutAccessApplicationInput
+    devLogs?: ApplicationDevLogCreateNestedManyWithoutApplicationInput
+  }
+
+  export type ApplicationUncheckedCreateWithoutTempPortfolioAssetsInput = {
+    id: string
+    name: string
+    description?: string | null
+    icon?: string | null
+    website?: string | null
+    appSecret?: string | null
+    createdAt?: Date | string
+    endpoints?: NullableJsonNullValueInput | InputJsonValue
+    status?: string
+    isInternal?: boolean
+    responseFields?: ApplicationCreateresponseFieldsInput | string[]
+    tokenFields?: ApplicationCreatetokenFieldsInput | string[]
+    details?: NullableJsonNullValueInput | InputJsonValue
+    party?: number
+    developer?: string | null
+    usePermissionFrom?: string | null
+    providerId?: string | null
+    defaultRoleId?: string | null
+    permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
+    connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedCreateNestedOneWithoutApplicationInput
+    bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
+    policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
+    authzPermissions?: AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput
+    authzRoles?: AuthzRoleUncheckedCreateNestedManyWithoutApplicationInput
+    identities?: IdentityUncheckedCreateNestedManyWithoutApplicationInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutApplicationInput
+    childAssets?: AssetUncheckedCreateNestedManyWithoutChildApplicationInput
+    assetAccessRows?: AccessUncheckedCreateNestedManyWithoutAssetApplicationInput
+    accessRows?: AccessUncheckedCreateNestedManyWithoutAccessApplicationInput
+    devLogs?: ApplicationDevLogUncheckedCreateNestedManyWithoutApplicationInput
+  }
+
+  export type ApplicationCreateOrConnectWithoutTempPortfolioAssetsInput = {
+    where: ApplicationWhereUniqueInput
+    create: XOR<ApplicationCreateWithoutTempPortfolioAssetsInput, ApplicationUncheckedCreateWithoutTempPortfolioAssetsInput>
+  }
+
+  export type AccountCreateWithoutTempPortfolioAssetsInput = {
+    id?: string
+    displayName?: string | null
+    accountType?: string
+    displayImage?: string | null
+    status?: string | null
+    isVerified?: boolean
+    details?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
+    brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
+    individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
+    connections?: ConnectionCreateNestedManyWithoutAccountInput
+    authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
+    sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
+    contacts?: ContactCreateNestedManyWithoutAccountInput
+    neupIds?: NeupIdCreateNestedManyWithoutAccountInput
+    notifications?: NotificationCreateNestedManyWithoutAccountInput
+    familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
+    verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
+    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
+    parentAssets?: AssetCreateNestedManyWithoutParentAccountInput
+    childAssets?: AssetCreateNestedManyWithoutChildAccountInput
+    accessMembers?: MemberCreateNestedManyWithoutMemberAccountInput
+    parentAccountMembers?: MemberCreateNestedManyWithoutParentAccountInput
+    accessMemberRows?: AccessCreateNestedManyWithoutMemberAccountInput
+    accessParentRows?: AccessCreateNestedManyWithoutParentAccountInput
+    accessAssetAccountRows?: AccessCreateNestedManyWithoutAssetAccountInput
+    denormRoles?: RoleCreateNestedManyWithoutAccountInput
+    permits?: PermitCreateNestedManyWithoutAccountInput
+    permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
+    parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
+    childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
+    linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
+    linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
+    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    resources?: ResourceCreateNestedManyWithoutAccountInput
+    uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
+    receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
+    sentRequests?: RequestCreateNestedManyWithoutSenderInput
+    errorLogs?: SystemErrorCreateNestedManyWithoutAccountInput
+    verifications?: VerificationCreateNestedManyWithoutAccountInput
+  }
+
+  export type AccountUncheckedCreateWithoutTempPortfolioAssetsInput = {
+    id?: string
+    displayName?: string | null
+    accountType?: string
+    displayImage?: string | null
+    status?: string | null
+    isVerified?: boolean
+    details?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    linkedAccountId?: string | null
+    portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
+    brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
+    individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
+    connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
+    authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
+    sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
+    contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
+    neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
+    familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
+    verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
+    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
+    parentAssets?: AssetUncheckedCreateNestedManyWithoutParentAccountInput
+    childAssets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
+    accessMembers?: MemberUncheckedCreateNestedManyWithoutMemberAccountInput
+    parentAccountMembers?: MemberUncheckedCreateNestedManyWithoutParentAccountInput
+    accessMemberRows?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
+    accessParentRows?: AccessUncheckedCreateNestedManyWithoutParentAccountInput
+    accessAssetAccountRows?: AccessUncheckedCreateNestedManyWithoutAssetAccountInput
+    denormRoles?: RoleUncheckedCreateNestedManyWithoutAccountInput
+    permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
+    permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
+    parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
+    childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
+    linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
+    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
+    uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
+    receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
+    sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
+    errorLogs?: SystemErrorUncheckedCreateNestedManyWithoutAccountInput
+    verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
+  }
+
+  export type AccountCreateOrConnectWithoutTempPortfolioAssetsInput = {
+    where: AccountWhereUniqueInput
+    create: XOR<AccountCreateWithoutTempPortfolioAssetsInput, AccountUncheckedCreateWithoutTempPortfolioAssetsInput>
+  }
+
+  export type ApplicationUpsertWithoutTempPortfolioAssetsInput = {
+    update: XOR<ApplicationUpdateWithoutTempPortfolioAssetsInput, ApplicationUncheckedUpdateWithoutTempPortfolioAssetsInput>
+    create: XOR<ApplicationCreateWithoutTempPortfolioAssetsInput, ApplicationUncheckedCreateWithoutTempPortfolioAssetsInput>
+    where?: ApplicationWhereInput
+  }
+
+  export type ApplicationUpdateToOneWithWhereWithoutTempPortfolioAssetsInput = {
+    where?: ApplicationWhereInput
+    data: XOR<ApplicationUpdateWithoutTempPortfolioAssetsInput, ApplicationUncheckedUpdateWithoutTempPortfolioAssetsInput>
+  }
+
+  export type ApplicationUpdateWithoutTempPortfolioAssetsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    icon?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    appSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endpoints?: NullableJsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    isInternal?: BoolFieldUpdateOperationsInput | boolean
+    responseFields?: ApplicationUpdateresponseFieldsInput | string[]
+    tokenFields?: ApplicationUpdatetokenFieldsInput | string[]
+    details?: NullableJsonNullValueInput | InputJsonValue
+    party?: IntFieldUpdateOperationsInput | number
+    developerAccount?: AccountUpdateOneWithoutDevelopedApplicationsNestedInput
+    permissionSource?: ApplicationUpdateOneWithoutPermissionConsumersNestedInput
+    permissionConsumers?: ApplicationUpdateManyWithoutPermissionSourceNestedInput
+    provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
+    defaultRole?: AuthzRoleUpdateOneWithoutDefaultForApplicationsNestedInput
+    connections?: ConnectionUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUpdateOneWithoutApplicationNestedInput
+    bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
+    policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
+    authzPermissions?: AuthzPermissionUpdateManyWithoutApplicationNestedInput
+    authzRoles?: AuthzRoleUpdateManyWithoutApplicationNestedInput
+    identities?: IdentityUpdateManyWithoutApplicationNestedInput
+    notifications?: NotificationUpdateManyWithoutApplicationNestedInput
+    childAssets?: AssetUpdateManyWithoutChildApplicationNestedInput
+    assetAccessRows?: AccessUpdateManyWithoutAssetApplicationNestedInput
+    accessRows?: AccessUpdateManyWithoutAccessApplicationNestedInput
+    devLogs?: ApplicationDevLogUpdateManyWithoutApplicationNestedInput
+  }
+
+  export type ApplicationUncheckedUpdateWithoutTempPortfolioAssetsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    icon?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    appSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endpoints?: NullableJsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    isInternal?: BoolFieldUpdateOperationsInput | boolean
+    responseFields?: ApplicationUpdateresponseFieldsInput | string[]
+    tokenFields?: ApplicationUpdatetokenFieldsInput | string[]
+    details?: NullableJsonNullValueInput | InputJsonValue
+    party?: IntFieldUpdateOperationsInput | number
+    developer?: NullableStringFieldUpdateOperationsInput | string | null
+    usePermissionFrom?: NullableStringFieldUpdateOperationsInput | string | null
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
+    permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
+    connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedUpdateOneWithoutApplicationNestedInput
+    bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
+    policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
+    authzPermissions?: AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput
+    authzRoles?: AuthzRoleUncheckedUpdateManyWithoutApplicationNestedInput
+    identities?: IdentityUncheckedUpdateManyWithoutApplicationNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutApplicationNestedInput
+    childAssets?: AssetUncheckedUpdateManyWithoutChildApplicationNestedInput
+    assetAccessRows?: AccessUncheckedUpdateManyWithoutAssetApplicationNestedInput
+    accessRows?: AccessUncheckedUpdateManyWithoutAccessApplicationNestedInput
+    devLogs?: ApplicationDevLogUncheckedUpdateManyWithoutApplicationNestedInput
+  }
+
+  export type AccountUpsertWithoutTempPortfolioAssetsInput = {
+    update: XOR<AccountUpdateWithoutTempPortfolioAssetsInput, AccountUncheckedUpdateWithoutTempPortfolioAssetsInput>
+    create: XOR<AccountCreateWithoutTempPortfolioAssetsInput, AccountUncheckedCreateWithoutTempPortfolioAssetsInput>
+    where?: AccountWhereInput
+  }
+
+  export type AccountUpdateToOneWithWhereWithoutTempPortfolioAssetsInput = {
+    where?: AccountWhereInput
+    data: XOR<AccountUpdateWithoutTempPortfolioAssetsInput, AccountUncheckedUpdateWithoutTempPortfolioAssetsInput>
+  }
+
+  export type AccountUpdateWithoutTempPortfolioAssetsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: NullableStringFieldUpdateOperationsInput | string | null
+    accountType?: StringFieldUpdateOperationsInput | string
+    displayImage?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    details?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
+    brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
+    individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
+    connections?: ConnectionUpdateManyWithoutAccountNestedInput
+    authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
+    sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
+    contacts?: ContactUpdateManyWithoutAccountNestedInput
+    neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
+    notifications?: NotificationUpdateManyWithoutAccountNestedInput
+    familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
+    verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
+    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
+    parentAssets?: AssetUpdateManyWithoutParentAccountNestedInput
+    childAssets?: AssetUpdateManyWithoutChildAccountNestedInput
+    accessMembers?: MemberUpdateManyWithoutMemberAccountNestedInput
+    parentAccountMembers?: MemberUpdateManyWithoutParentAccountNestedInput
+    accessMemberRows?: AccessUpdateManyWithoutMemberAccountNestedInput
+    accessParentRows?: AccessUpdateManyWithoutParentAccountNestedInput
+    accessAssetAccountRows?: AccessUpdateManyWithoutAssetAccountNestedInput
+    denormRoles?: RoleUpdateManyWithoutAccountNestedInput
+    permits?: PermitUpdateManyWithoutAccountNestedInput
+    permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
+    parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
+    childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
+    linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
+    linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
+    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    resources?: ResourceUpdateManyWithoutAccountNestedInput
+    uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
+    receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
+    sentRequests?: RequestUpdateManyWithoutSenderNestedInput
+    errorLogs?: SystemErrorUpdateManyWithoutAccountNestedInput
+    verifications?: VerificationUpdateManyWithoutAccountNestedInput
+  }
+
+  export type AccountUncheckedUpdateWithoutTempPortfolioAssetsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: NullableStringFieldUpdateOperationsInput | string | null
+    accountType?: StringFieldUpdateOperationsInput | string
+    displayImage?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    details?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
+    portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -61397,6 +66411,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -61443,6 +66459,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -61492,6 +66510,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -61538,6 +66558,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -61598,6 +66620,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -61644,6 +66668,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -61699,6 +66725,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -61745,6 +66773,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -61789,6 +66819,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     connections?: ConnectionCreateNestedManyWithoutAccountInput
@@ -61835,6 +66867,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
@@ -61895,6 +66929,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     connections?: ConnectionUpdateManyWithoutAccountNestedInput
@@ -61941,6 +66977,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
@@ -61985,6 +67023,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
     connections?: ConnectionCreateNestedManyWithoutAccountInput
@@ -62031,6 +67071,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
@@ -62091,6 +67133,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
     connections?: ConnectionUpdateManyWithoutAccountNestedInput
@@ -62137,6 +67181,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
@@ -62181,6 +67227,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -62227,6 +67275,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -62287,6 +67337,8 @@ export namespace Prisma {
     provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
     defaultRole?: AuthzRoleCreateNestedOneWithoutDefaultForApplicationsInput
     connections?: ConnectionCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
     authzPermissions?: AuthzPermissionCreateNestedManyWithoutApplicationInput
@@ -62319,6 +67371,8 @@ export namespace Prisma {
     defaultRoleId?: string | null
     permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
     authzPermissions?: AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput
@@ -62356,6 +67410,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -62402,6 +67458,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -62468,6 +67526,8 @@ export namespace Prisma {
     provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
     defaultRole?: AuthzRoleUpdateOneWithoutDefaultForApplicationsNestedInput
     connections?: ConnectionUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
     authzPermissions?: AuthzPermissionUpdateManyWithoutApplicationNestedInput
@@ -62500,6 +67560,8 @@ export namespace Prisma {
     defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
     authzPermissions?: AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput
@@ -62521,6 +67583,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -62567,6 +67631,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -62616,6 +67682,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -62662,6 +67730,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -62722,6 +67792,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -62768,6 +67840,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -62823,6 +67897,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -62869,6 +67945,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -62968,6 +68046,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -63014,6 +68094,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -63097,6 +68179,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -63143,6 +68227,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -63187,6 +68273,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -63233,6 +68321,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -63282,6 +68372,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -63328,6 +68420,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -63388,6 +68482,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -63434,6 +68530,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -63489,6 +68587,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -63535,6 +68635,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -63579,6 +68681,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -63625,6 +68729,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -63685,6 +68791,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -63731,6 +68839,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -63775,6 +68885,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -63821,6 +68933,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -63881,6 +68995,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -63927,6 +69043,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -63971,6 +69089,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -64017,6 +69137,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -64077,6 +69199,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -64123,6 +69247,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -64167,6 +69293,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -64213,6 +69341,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -64273,6 +69403,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -64319,6 +69451,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -64363,6 +69497,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -64409,6 +69545,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -64469,6 +69607,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -64515,6 +69655,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -64569,6 +69711,8 @@ export namespace Prisma {
     permissionConsumers?: ApplicationCreateNestedManyWithoutPermissionSourceInput
     defaultRole?: AuthzRoleCreateNestedOneWithoutDefaultForApplicationsInput
     connections?: ConnectionCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
     authzPermissions?: AuthzPermissionCreateNestedManyWithoutApplicationInput
@@ -64601,6 +69745,8 @@ export namespace Prisma {
     defaultRoleId?: string | null
     permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
     authzPermissions?: AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput
@@ -64649,6 +69795,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
     connections?: ConnectionCreateNestedManyWithoutAccountInput
@@ -64695,6 +69843,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
@@ -64754,6 +69904,8 @@ export namespace Prisma {
     provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
     defaultRole?: AuthzRoleCreateNestedOneWithoutDefaultForApplicationsInput
     connections?: ConnectionCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
     authzPermissions?: AuthzPermissionCreateNestedManyWithoutApplicationInput
@@ -64786,6 +69938,8 @@ export namespace Prisma {
     providerId?: string | null
     defaultRoleId?: string | null
     connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
     authzPermissions?: AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput
@@ -64823,6 +69977,8 @@ export namespace Prisma {
     provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
     defaultRole?: AuthzRoleCreateNestedOneWithoutDefaultForApplicationsInput
     connections?: ConnectionCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
     authzPermissions?: AuthzPermissionCreateNestedManyWithoutApplicationInput
@@ -64855,6 +70011,8 @@ export namespace Prisma {
     defaultRoleId?: string | null
     permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
     authzPermissions?: AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput
@@ -64966,6 +70124,41 @@ export namespace Prisma {
 
   export type ConnectionCreateManyApplicationInputEnvelope = {
     data: ConnectionCreateManyApplicationInput | ConnectionCreateManyApplicationInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PortfolioAsset_ApplicationCreateWithoutApplicationInput = {
+    id?: string
+  }
+
+  export type PortfolioAsset_ApplicationUncheckedCreateWithoutApplicationInput = {
+    id?: string
+  }
+
+  export type PortfolioAsset_ApplicationCreateOrConnectWithoutApplicationInput = {
+    where: PortfolioAsset_ApplicationWhereUniqueInput
+    create: XOR<PortfolioAsset_ApplicationCreateWithoutApplicationInput, PortfolioAsset_ApplicationUncheckedCreateWithoutApplicationInput>
+  }
+
+  export type PortfolioAsset_TempAssetCreateWithoutApplicationInput = {
+    id?: string
+    assetType: $Enums.PortfolioTempAssetType
+    account?: AccountCreateNestedOneWithoutTempPortfolioAssetsInput
+  }
+
+  export type PortfolioAsset_TempAssetUncheckedCreateWithoutApplicationInput = {
+    id?: string
+    assetType: $Enums.PortfolioTempAssetType
+    accountId?: string | null
+  }
+
+  export type PortfolioAsset_TempAssetCreateOrConnectWithoutApplicationInput = {
+    where: PortfolioAsset_TempAssetWhereUniqueInput
+    create: XOR<PortfolioAsset_TempAssetCreateWithoutApplicationInput, PortfolioAsset_TempAssetUncheckedCreateWithoutApplicationInput>
+  }
+
+  export type PortfolioAsset_TempAssetCreateManyApplicationInputEnvelope = {
+    data: PortfolioAsset_TempAssetCreateManyApplicationInput | PortfolioAsset_TempAssetCreateManyApplicationInput[]
     skipDuplicates?: boolean
   }
 
@@ -65354,6 +70547,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
     connections?: ConnectionUpdateManyWithoutAccountNestedInput
@@ -65400,6 +70595,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
@@ -65465,6 +70662,8 @@ export namespace Prisma {
     provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
     defaultRole?: AuthzRoleUpdateOneWithoutDefaultForApplicationsNestedInput
     connections?: ConnectionUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
     authzPermissions?: AuthzPermissionUpdateManyWithoutApplicationNestedInput
@@ -65497,6 +70696,8 @@ export namespace Prisma {
     providerId?: NullableStringFieldUpdateOperationsInput | string | null
     defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
     authzPermissions?: AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput
@@ -65611,6 +70812,41 @@ export namespace Prisma {
   export type ConnectionUpdateManyWithWhereWithoutApplicationInput = {
     where: ConnectionScalarWhereInput
     data: XOR<ConnectionUpdateManyMutationInput, ConnectionUncheckedUpdateManyWithoutApplicationInput>
+  }
+
+  export type PortfolioAsset_ApplicationUpsertWithoutApplicationInput = {
+    update: XOR<PortfolioAsset_ApplicationUpdateWithoutApplicationInput, PortfolioAsset_ApplicationUncheckedUpdateWithoutApplicationInput>
+    create: XOR<PortfolioAsset_ApplicationCreateWithoutApplicationInput, PortfolioAsset_ApplicationUncheckedCreateWithoutApplicationInput>
+    where?: PortfolioAsset_ApplicationWhereInput
+  }
+
+  export type PortfolioAsset_ApplicationUpdateToOneWithWhereWithoutApplicationInput = {
+    where?: PortfolioAsset_ApplicationWhereInput
+    data: XOR<PortfolioAsset_ApplicationUpdateWithoutApplicationInput, PortfolioAsset_ApplicationUncheckedUpdateWithoutApplicationInput>
+  }
+
+  export type PortfolioAsset_ApplicationUpdateWithoutApplicationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type PortfolioAsset_ApplicationUncheckedUpdateWithoutApplicationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type PortfolioAsset_TempAssetUpsertWithWhereUniqueWithoutApplicationInput = {
+    where: PortfolioAsset_TempAssetWhereUniqueInput
+    update: XOR<PortfolioAsset_TempAssetUpdateWithoutApplicationInput, PortfolioAsset_TempAssetUncheckedUpdateWithoutApplicationInput>
+    create: XOR<PortfolioAsset_TempAssetCreateWithoutApplicationInput, PortfolioAsset_TempAssetUncheckedCreateWithoutApplicationInput>
+  }
+
+  export type PortfolioAsset_TempAssetUpdateWithWhereUniqueWithoutApplicationInput = {
+    where: PortfolioAsset_TempAssetWhereUniqueInput
+    data: XOR<PortfolioAsset_TempAssetUpdateWithoutApplicationInput, PortfolioAsset_TempAssetUncheckedUpdateWithoutApplicationInput>
+  }
+
+  export type PortfolioAsset_TempAssetUpdateManyWithWhereWithoutApplicationInput = {
+    where: PortfolioAsset_TempAssetScalarWhereInput
+    data: XOR<PortfolioAsset_TempAssetUpdateManyMutationInput, PortfolioAsset_TempAssetUncheckedUpdateManyWithoutApplicationInput>
   }
 
   export type ApplicationBridgeUpsertWithWhereUniqueWithoutApplicationInput = {
@@ -65884,6 +71120,8 @@ export namespace Prisma {
     provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
     defaultRole?: AuthzRoleCreateNestedOneWithoutDefaultForApplicationsInput
     connections?: ConnectionCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
     authzPermissions?: AuthzPermissionCreateNestedManyWithoutApplicationInput
@@ -65916,6 +71154,8 @@ export namespace Prisma {
     defaultRoleId?: string | null
     permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
     authzPermissions?: AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput
@@ -65964,6 +71204,8 @@ export namespace Prisma {
     provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
     defaultRole?: AuthzRoleUpdateOneWithoutDefaultForApplicationsNestedInput
     connections?: ConnectionUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
     authzPermissions?: AuthzPermissionUpdateManyWithoutApplicationNestedInput
@@ -65996,6 +71238,8 @@ export namespace Prisma {
     defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
     authzPermissions?: AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput
@@ -66017,6 +71261,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -66063,6 +71309,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -66112,6 +71360,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -66158,6 +71408,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -66245,6 +71497,8 @@ export namespace Prisma {
     provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
     defaultRole?: AuthzRoleCreateNestedOneWithoutDefaultForApplicationsInput
     connections?: ConnectionCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
     authzPermissions?: AuthzPermissionCreateNestedManyWithoutApplicationInput
@@ -66277,6 +71531,8 @@ export namespace Prisma {
     defaultRoleId?: string | null
     permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
     authzPermissions?: AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput
@@ -66420,6 +71676,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -66466,6 +71724,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -66521,6 +71781,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -66567,6 +71829,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -66666,6 +71930,8 @@ export namespace Prisma {
     provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
     defaultRole?: AuthzRoleUpdateOneWithoutDefaultForApplicationsNestedInput
     connections?: ConnectionUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
     authzPermissions?: AuthzPermissionUpdateManyWithoutApplicationNestedInput
@@ -66698,6 +71964,8 @@ export namespace Prisma {
     defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
     authzPermissions?: AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput
@@ -66767,6 +72035,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -66813,6 +72083,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -66862,6 +72134,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -66908,6 +72182,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -67048,6 +72324,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -67094,6 +72372,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -67149,6 +72429,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -67195,6 +72477,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -67298,6 +72582,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -67344,6 +72630,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -67393,6 +72681,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -67439,6 +72729,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -67521,6 +72813,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -67567,6 +72861,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -67654,6 +72950,8 @@ export namespace Prisma {
     provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
     defaultRole?: AuthzRoleCreateNestedOneWithoutDefaultForApplicationsInput
     connections?: ConnectionCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
     authzPermissions?: AuthzPermissionCreateNestedManyWithoutApplicationInput
@@ -67686,6 +72984,8 @@ export namespace Prisma {
     defaultRoleId?: string | null
     permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
     authzPermissions?: AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput
@@ -67723,6 +73023,8 @@ export namespace Prisma {
     provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
     defaultRole?: AuthzRoleCreateNestedOneWithoutDefaultForApplicationsInput
     connections?: ConnectionCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
     authzPermissions?: AuthzPermissionCreateNestedManyWithoutApplicationInput
@@ -67755,6 +73057,8 @@ export namespace Prisma {
     defaultRoleId?: string | null
     permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
     authzPermissions?: AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput
@@ -67866,6 +73170,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -67912,6 +73218,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -67967,6 +73275,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -68013,6 +73323,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -68107,6 +73419,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -68153,6 +73467,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -68252,6 +73568,8 @@ export namespace Prisma {
     provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
     defaultRole?: AuthzRoleUpdateOneWithoutDefaultForApplicationsNestedInput
     connections?: ConnectionUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
     authzPermissions?: AuthzPermissionUpdateManyWithoutApplicationNestedInput
@@ -68284,6 +73602,8 @@ export namespace Prisma {
     defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
     authzPermissions?: AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput
@@ -68327,6 +73647,8 @@ export namespace Prisma {
     provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
     defaultRole?: AuthzRoleUpdateOneWithoutDefaultForApplicationsNestedInput
     connections?: ConnectionUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
     authzPermissions?: AuthzPermissionUpdateManyWithoutApplicationNestedInput
@@ -68359,6 +73681,8 @@ export namespace Prisma {
     defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
     authzPermissions?: AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput
@@ -68427,6 +73751,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -68473,6 +73799,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -68522,6 +73850,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -68568,6 +73898,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -68628,6 +73960,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -68674,6 +74008,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -68729,6 +74065,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -68775,6 +74113,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -68819,6 +74159,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -68865,6 +74207,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -68924,6 +74268,8 @@ export namespace Prisma {
     permissionConsumers?: ApplicationCreateNestedManyWithoutPermissionSourceInput
     provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
     defaultRole?: AuthzRoleCreateNestedOneWithoutDefaultForApplicationsInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
     authzPermissions?: AuthzPermissionCreateNestedManyWithoutApplicationInput
@@ -68956,6 +74302,8 @@ export namespace Prisma {
     providerId?: string | null
     defaultRoleId?: string | null
     permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
     authzPermissions?: AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput
@@ -69112,6 +74460,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -69158,6 +74508,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -69223,6 +74575,8 @@ export namespace Prisma {
     permissionConsumers?: ApplicationUpdateManyWithoutPermissionSourceNestedInput
     provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
     defaultRole?: AuthzRoleUpdateOneWithoutDefaultForApplicationsNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
     authzPermissions?: AuthzPermissionUpdateManyWithoutApplicationNestedInput
@@ -69255,6 +74609,8 @@ export namespace Prisma {
     providerId?: NullableStringFieldUpdateOperationsInput | string | null
     defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
     authzPermissions?: AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput
@@ -69336,6 +74692,8 @@ export namespace Prisma {
     provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
     defaultRole?: AuthzRoleCreateNestedOneWithoutDefaultForApplicationsInput
     connections?: ConnectionCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
     authzPermissions?: AuthzPermissionCreateNestedManyWithoutApplicationInput
     authzRoles?: AuthzRoleCreateNestedManyWithoutApplicationInput
@@ -69368,6 +74726,8 @@ export namespace Prisma {
     defaultRoleId?: string | null
     permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
     authzPermissions?: AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput
     authzRoles?: AuthzRoleUncheckedCreateNestedManyWithoutApplicationInput
@@ -69416,6 +74776,8 @@ export namespace Prisma {
     provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
     defaultRole?: AuthzRoleUpdateOneWithoutDefaultForApplicationsNestedInput
     connections?: ConnectionUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
     authzPermissions?: AuthzPermissionUpdateManyWithoutApplicationNestedInput
     authzRoles?: AuthzRoleUpdateManyWithoutApplicationNestedInput
@@ -69448,6 +74810,8 @@ export namespace Prisma {
     defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
     authzPermissions?: AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput
     authzRoles?: AuthzRoleUncheckedUpdateManyWithoutApplicationNestedInput
@@ -69480,6 +74844,8 @@ export namespace Prisma {
     provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
     defaultRole?: AuthzRoleCreateNestedOneWithoutDefaultForApplicationsInput
     connections?: ConnectionCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
     authzPermissions?: AuthzPermissionCreateNestedManyWithoutApplicationInput
     authzRoles?: AuthzRoleCreateNestedManyWithoutApplicationInput
@@ -69512,6 +74878,8 @@ export namespace Prisma {
     defaultRoleId?: string | null
     permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
     authzPermissions?: AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput
     authzRoles?: AuthzRoleUncheckedCreateNestedManyWithoutApplicationInput
@@ -69560,6 +74928,8 @@ export namespace Prisma {
     provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
     defaultRole?: AuthzRoleUpdateOneWithoutDefaultForApplicationsNestedInput
     connections?: ConnectionUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
     authzPermissions?: AuthzPermissionUpdateManyWithoutApplicationNestedInput
     authzRoles?: AuthzRoleUpdateManyWithoutApplicationNestedInput
@@ -69592,6 +74962,8 @@ export namespace Prisma {
     defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
     authzPermissions?: AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput
     authzRoles?: AuthzRoleUncheckedUpdateManyWithoutApplicationNestedInput
@@ -69640,6 +75012,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -69686,6 +75060,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -69880,6 +75256,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -69926,6 +75304,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -70100,6 +75480,8 @@ export namespace Prisma {
     provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
     defaultRole?: AuthzRoleCreateNestedOneWithoutDefaultForApplicationsInput
     connections?: ConnectionCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
     authzRoles?: AuthzRoleCreateNestedManyWithoutApplicationInput
@@ -70132,6 +75514,8 @@ export namespace Prisma {
     defaultRoleId?: string | null
     permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
     authzRoles?: AuthzRoleUncheckedCreateNestedManyWithoutApplicationInput
@@ -70206,6 +75590,8 @@ export namespace Prisma {
     provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
     defaultRole?: AuthzRoleUpdateOneWithoutDefaultForApplicationsNestedInput
     connections?: ConnectionUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
     authzRoles?: AuthzRoleUpdateManyWithoutApplicationNestedInput
@@ -70238,6 +75624,8 @@ export namespace Prisma {
     defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
     authzRoles?: AuthzRoleUncheckedUpdateManyWithoutApplicationNestedInput
@@ -70298,6 +75686,8 @@ export namespace Prisma {
     provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
     defaultRole?: AuthzRoleCreateNestedOneWithoutDefaultForApplicationsInput
     connections?: ConnectionCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
     authzPermissions?: AuthzPermissionCreateNestedManyWithoutApplicationInput
@@ -70330,6 +75720,8 @@ export namespace Prisma {
     defaultRoleId?: string | null
     permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
     authzPermissions?: AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput
@@ -70498,6 +75890,8 @@ export namespace Prisma {
     permissionConsumers?: ApplicationCreateNestedManyWithoutPermissionSourceInput
     provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
     connections?: ConnectionCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
     authzPermissions?: AuthzPermissionCreateNestedManyWithoutApplicationInput
@@ -70530,6 +75924,8 @@ export namespace Prisma {
     providerId?: string | null
     permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
     authzPermissions?: AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput
@@ -70584,6 +75980,8 @@ export namespace Prisma {
     provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
     defaultRole?: AuthzRoleUpdateOneWithoutDefaultForApplicationsNestedInput
     connections?: ConnectionUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
     authzPermissions?: AuthzPermissionUpdateManyWithoutApplicationNestedInput
@@ -70616,6 +76014,8 @@ export namespace Prisma {
     defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
     authzPermissions?: AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput
@@ -70906,6 +76306,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -70952,6 +76354,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -71092,6 +76496,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -71138,6 +76544,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -71229,6 +76637,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -71275,6 +76685,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -71324,6 +76736,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     portfolio?: PortfolioCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -71370,6 +76784,8 @@ export namespace Prisma {
     createdAt?: Date | string
     linkedAccountId?: string | null
     portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedCreateNestedOneWithoutAccountInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -71430,6 +76846,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -71476,6 +76894,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -71531,6 +76951,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -71577,6 +76999,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -71632,6 +77056,8 @@ export namespace Prisma {
     provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
     defaultRole?: AuthzRoleCreateNestedOneWithoutDefaultForApplicationsInput
     connections?: ConnectionCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
     authzPermissions?: AuthzPermissionCreateNestedManyWithoutApplicationInput
@@ -71664,6 +77090,8 @@ export namespace Prisma {
     defaultRoleId?: string | null
     permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedCreateNestedOneWithoutApplicationInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
     authzPermissions?: AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput
@@ -71712,6 +77140,8 @@ export namespace Prisma {
     provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
     defaultRole?: AuthzRoleUpdateOneWithoutDefaultForApplicationsNestedInput
     connections?: ConnectionUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
     authzPermissions?: AuthzPermissionUpdateManyWithoutApplicationNestedInput
@@ -71744,6 +77174,8 @@ export namespace Prisma {
     defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
     authzPermissions?: AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput
@@ -71753,6 +77185,12 @@ export namespace Prisma {
     assetAccessRows?: AccessUncheckedUpdateManyWithoutAssetApplicationNestedInput
     accessRows?: AccessUncheckedUpdateManyWithoutAccessApplicationNestedInput
     devLogs?: ApplicationDevLogUncheckedUpdateManyWithoutApplicationNestedInput
+  }
+
+  export type PortfolioAsset_TempAssetCreateManyAccountInput = {
+    id?: string
+    assetType: $Enums.PortfolioTempAssetType
+    applicationId?: string | null
   }
 
   export type ApplicationCreateManyDeveloperAccountInput = {
@@ -72083,6 +77521,24 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
+  export type PortfolioAsset_TempAssetUpdateWithoutAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    assetType?: EnumPortfolioTempAssetTypeFieldUpdateOperationsInput | $Enums.PortfolioTempAssetType
+    application?: ApplicationUpdateOneWithoutTempPortfolioAssetsNestedInput
+  }
+
+  export type PortfolioAsset_TempAssetUncheckedUpdateWithoutAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    assetType?: EnumPortfolioTempAssetTypeFieldUpdateOperationsInput | $Enums.PortfolioTempAssetType
+    applicationId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    assetType?: EnumPortfolioTempAssetTypeFieldUpdateOperationsInput | $Enums.PortfolioTempAssetType
+    applicationId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
   export type ApplicationUpdateWithoutDeveloperAccountInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -72103,6 +77559,8 @@ export namespace Prisma {
     provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
     defaultRole?: AuthzRoleUpdateOneWithoutDefaultForApplicationsNestedInput
     connections?: ConnectionUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
     authzPermissions?: AuthzPermissionUpdateManyWithoutApplicationNestedInput
@@ -72135,6 +77593,8 @@ export namespace Prisma {
     defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
     authzPermissions?: AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput
@@ -72860,6 +78320,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -72905,6 +78367,8 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
+    portfolioAssetAccount?: PortfolioAsset_AccountUncheckedUpdateOneWithoutAccountNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -73249,6 +78713,8 @@ export namespace Prisma {
     permissionConsumers?: ApplicationUpdateManyWithoutPermissionSourceNestedInput
     defaultRole?: AuthzRoleUpdateOneWithoutDefaultForApplicationsNestedInput
     connections?: ConnectionUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
     authzPermissions?: AuthzPermissionUpdateManyWithoutApplicationNestedInput
@@ -73281,6 +78747,8 @@ export namespace Prisma {
     defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
     authzPermissions?: AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput
@@ -73339,6 +78807,12 @@ export namespace Prisma {
     status?: string
     connectedAt?: Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type PortfolioAsset_TempAssetCreateManyApplicationInput = {
+    id?: string
+    assetType: $Enums.PortfolioTempAssetType
+    accountId?: string | null
   }
 
   export type ApplicationBridgeCreateManyApplicationInput = {
@@ -73484,6 +78958,8 @@ export namespace Prisma {
     provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
     defaultRole?: AuthzRoleUpdateOneWithoutDefaultForApplicationsNestedInput
     connections?: ConnectionUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
     authzPermissions?: AuthzPermissionUpdateManyWithoutApplicationNestedInput
@@ -73516,6 +78992,8 @@ export namespace Prisma {
     defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
     authzPermissions?: AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput
@@ -73576,6 +79054,24 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     connectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type PortfolioAsset_TempAssetUpdateWithoutApplicationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    assetType?: EnumPortfolioTempAssetTypeFieldUpdateOperationsInput | $Enums.PortfolioTempAssetType
+    account?: AccountUpdateOneWithoutTempPortfolioAssetsNestedInput
+  }
+
+  export type PortfolioAsset_TempAssetUncheckedUpdateWithoutApplicationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    assetType?: EnumPortfolioTempAssetTypeFieldUpdateOperationsInput | $Enums.PortfolioTempAssetType
+    accountId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type PortfolioAsset_TempAssetUncheckedUpdateManyWithoutApplicationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    assetType?: EnumPortfolioTempAssetTypeFieldUpdateOperationsInput | $Enums.PortfolioTempAssetType
+    accountId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ApplicationBridgeUpdateWithoutApplicationInput = {
@@ -74663,6 +80159,8 @@ export namespace Prisma {
     permissionConsumers?: ApplicationUpdateManyWithoutPermissionSourceNestedInput
     provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
     connections?: ConnectionUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
     authzPermissions?: AuthzPermissionUpdateManyWithoutApplicationNestedInput
@@ -74695,6 +80193,8 @@ export namespace Prisma {
     providerId?: NullableStringFieldUpdateOperationsInput | string | null
     permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
+    portfolioAssetApplication?: PortfolioAsset_ApplicationUncheckedUpdateOneWithoutApplicationNestedInput
+    tempPortfolioAssets?: PortfolioAsset_TempAssetUncheckedUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
     authzPermissions?: AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput

@@ -8,16 +8,18 @@ datasource db {
 }
 
 model Account {
-  id              String     @id(map: "accounts_pkey") @default(uuid())
-  displayName     String?
-  accountType     String     @default("individual")
-  displayImage    String?
-  status          String?
-  isVerified      Boolean    @default(false)
-  details         Json?
-  createdAt       DateTime   @default(now())
-  linkedAccountId String?
-  portfolio       Portfolio?
+  id                    String                     @id(map: "accounts_pkey") @default(uuid())
+  displayName           String?
+  accountType           String                     @default("individual")
+  displayImage          String?
+  status                String?
+  isVerified            Boolean                    @default(false)
+  details               Json?
+  createdAt             DateTime                   @default(now())
+  linkedAccountId       String?
+  portfolio             Portfolio?
+  portfolioAssetAccount PortfolioAsset_Account?
+  tempPortfolioAssets   PortfolioAsset_TempAsset[]
 
   developedApplications   Application[]            @relation("ApplicationDeveloper")
   brandProfile            AccountTypeBrand?
@@ -85,6 +87,33 @@ model Portfolio {
   account Account? @relation(fields: [accountId], references: [id], onDelete: SetNull, map: "portfolios_account_id_fkey")
 
   @@map("portfolios")
+}
+
+model PortfolioAsset_Account {
+  id        String  @id @default(uuid())
+  accountId String  @unique(map: "portfolio_assets_accounts_account_id_key") @map("account_id")
+  account   Account @relation(fields: [accountId], references: [id], onDelete: Cascade, map: "portfolio_assets_accounts_account_id_fkey")
+
+  @@map("portfolio_assets_accounts")
+}
+
+model PortfolioAsset_Application {
+  id            String      @id @default(uuid())
+  applicationId String      @unique(map: "portfolio_assets_applications_application_id_key") @map("application_id")
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade, map: "portfolio_assets_applications_application_id_fkey")
+
+  @@map("portfolio_assets_applications")
+}
+
+model PortfolioAsset_TempAsset {
+  id            String                 @id @default(uuid())
+  assetType     PortfolioTempAssetType @map("asset_type")
+  applicationId String?                @map("application_id")
+  accountId     String?                @map("account_id")
+  application   Application?           @relation(fields: [applicationId], references: [id], onDelete: Cascade, map: "portfolio_assets_tempassets_application_id_fkey")
+  account       Account?               @relation(fields: [accountId], references: [id], onDelete: Cascade, map: "portfolio_assets_tempassets_account_id_fkey")
+
+  @@map("portfolio_assets_tempassets")
 }
 
 model Resource {
@@ -315,40 +344,42 @@ model ApplicationProvider {
 }
 
 model Application {
-  id                  String               @id(map: "applications_pkey")
-  name                String
-  description         String?
-  icon                String?
-  website             String?
-  appSecret           String?              @map("app_secret")
-  createdAt           DateTime             @default(now()) @map("created_at")
-  endpoints           Json?
-  status              String               @default("development")
-  isInternal          Boolean              @default(false) @map("is_internal")
-  responseFields      String[]             @default([]) @map("response_fields")
-  tokenFields         String[]             @default([]) @map("token_fields")
-  details             Json?
-  party               Int                  @default(1)
-  developer           String?
-  developerAccount    Account?             @relation("ApplicationDeveloper", fields: [developer], references: [id], onDelete: SetNull, onUpdate: Cascade)
-  usePermissionFrom   String?
-  permissionSource    Application?         @relation("ApplicationPermissionSource", fields: [usePermissionFrom], references: [id], onDelete: Restrict, onUpdate: Cascade)
-  permissionConsumers Application[]        @relation("ApplicationPermissionSource")
-  providerId          String?              @map("provider_id")
-  defaultRoleId       String?              @map("def_role_id")
-  provider            ApplicationProvider? @relation(fields: [providerId], references: [id], map: "application_provider_id_fkey")
-  defaultRole         AuthzRole?           @relation("ApplicationDefaultRole", fields: [defaultRoleId], references: [id], map: "application_def_role_id_fkey")
-  connections         Connection[]
-  bridge              ApplicationBridge[]
-  policies            ApplicationPolicy[]
-  authzPermissions    AuthzPermission[]
-  authzRoles          AuthzRole[]
-  identities          Identity[]
-  notifications       Notification[]
-  childAssets         Asset[]              @relation("AssetChildApplication")
-  assetAccessRows     Access[]             @relation("AccessAssetApplication")
-  accessRows          Access[]             @relation("AccessApplication")
-  devLogs             ApplicationDevLog[]
+  id                        String                      @id(map: "applications_pkey")
+  name                      String
+  description               String?
+  icon                      String?
+  website                   String?
+  appSecret                 String?                     @map("app_secret")
+  createdAt                 DateTime                    @default(now()) @map("created_at")
+  endpoints                 Json?
+  status                    String                      @default("development")
+  isInternal                Boolean                     @default(false) @map("is_internal")
+  responseFields            String[]                    @default([]) @map("response_fields")
+  tokenFields               String[]                    @default([]) @map("token_fields")
+  details                   Json?
+  party                     Int                         @default(1)
+  developer                 String?
+  developerAccount          Account?                    @relation("ApplicationDeveloper", fields: [developer], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  usePermissionFrom         String?
+  permissionSource          Application?                @relation("ApplicationPermissionSource", fields: [usePermissionFrom], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  permissionConsumers       Application[]               @relation("ApplicationPermissionSource")
+  providerId                String?                     @map("provider_id")
+  defaultRoleId             String?                     @map("def_role_id")
+  provider                  ApplicationProvider?        @relation(fields: [providerId], references: [id], map: "application_provider_id_fkey")
+  defaultRole               AuthzRole?                  @relation("ApplicationDefaultRole", fields: [defaultRoleId], references: [id], map: "application_def_role_id_fkey")
+  connections               Connection[]
+  portfolioAssetApplication PortfolioAsset_Application?
+  tempPortfolioAssets       PortfolioAsset_TempAsset[]
+  bridge                    ApplicationBridge[]
+  policies                  ApplicationPolicy[]
+  authzPermissions          AuthzPermission[]
+  authzRoles                AuthzRole[]
+  identities                Identity[]
+  notifications             Notification[]
+  childAssets               Asset[]                     @relation("AssetChildApplication")
+  assetAccessRows           Access[]                    @relation("AccessAssetApplication")
+  accessRows                Access[]                    @relation("AccessApplication")
+  devLogs                   ApplicationDevLog[]
 
   @@index([developer])
   @@index([usePermissionFrom])
@@ -529,6 +560,13 @@ enum AuthzGrantStatus {
   invited
   on_hold
   expired
+}
+
+enum PortfolioTempAssetType {
+  application
+  account
+
+  @@map("portfolio_temp_asset_type")
 }
 
 enum AssetType {

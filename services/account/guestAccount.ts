@@ -7,7 +7,10 @@ import {
   rotateGuestAccountOnLogout as rotateGuestAccountOnLogoutService,
 } from '@/services/auth/guestAccount';
 
-export async function resolveGuestAccount(linkedAccountId: string | null = null): Promise<void> {
+export async function resolveGuestAccount(
+  linkedAccountId: string | null = null,
+  request?: { method: string; path: string },
+): Promise<void> {
   const headersList = await headers();
   const activeAccount = await getAccount();
   const result = await resolveGuestAccountService({
@@ -15,6 +18,8 @@ export async function resolveGuestAccount(linkedAccountId: string | null = null)
     activeAccount,
     ipAddress: headersList.get('x-forwarded-for') ?? 'Unknown IP',
     userAgent: headersList.get('user-agent') ?? 'Unknown',
+    requestMethod: request?.method,
+    requestPath: request?.path,
   });
 
   if (result) {

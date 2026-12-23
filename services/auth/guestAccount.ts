@@ -2,6 +2,7 @@ import prisma from '@neup/core/database/prisma';
 import { logError } from '@neup/logica/logger/files';
 import crypto from 'crypto';
 import { readFile } from 'node:fs/promises';
+import fs from 'node:fs';
 import path from 'node:path';
 import type { StoredAccount } from '@/services/account/session';
 
@@ -52,6 +53,25 @@ export async function isNamedBotUserAgent(userAgent: string): Promise<boolean> {
     pattern.lastIndex = 0;
     return pattern.test(userAgent);
   });
+}
+
+/** Returns the configured crawler name for a matching request user agent. */
+export async function getNamedBotForUserAgent(userAgent: string): Promise<string | null> {
+  if (!userAgent.trim()) return null;
+  const patterns = await getBotPatterns();
+  for (const pattern of patterns) {
+    pattern.lastIndex = 0;
+    const match = pattern.exec(userAgent);
+    if (match) return match[0];
+  }
+  return null;
+}
+
+/** Writes a recognized crawler request to the bot request log. */
+function logBotRequest(botName: string, method: string, requestPath: string): void {
+  const logPath = path.join(process.cwd(), '@logs', 'requests', 'bot.log');
+  fs.mkdirSync(path.dirname(logPath), { recursive: true });
+  fs.appendFileSync(logPath, `${botName} requested ${method} ${requestPath}\n`, 'utf8');
 }
 
 /**
@@ -119,10 +139,22 @@ export async function resolveGuestAccount(
     activeAccount?: StoredAccount | null;
     ipAddress: string;
     userAgent: string;
+    requestMethod?: string;
+    requestPath?: string;
   }
 ): Promise<{ accountId: string; sessionId: string; sessionKey: string } | null> {
   try {
-    if (await isNamedBotUserAgent(input.userAgent)) return null;
+    const botName = await getNamedBotForUserAgent(input.userAgent);
+    if (botName) {
+      if (input.requestMethod && input.requestPath) {
+        try {
+          logBotRequest(botName, input.requestMethod, input.requestPath);
+        } catch (error) {
+          console.error('Could not write bot request log.', error);
+        }
+      }
+      return null;
+    }
     const linkedAccountId = input.linkedAccountId ?? null;
     const activeAccount = input.activeAccount ?? null;
 

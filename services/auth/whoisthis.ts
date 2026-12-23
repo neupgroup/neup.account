@@ -336,7 +336,10 @@ export async function handleWhoIsThis(request: NextRequest) {
   // 2) Cookie session fallback (first-party).
   if (!cookieToken) {
     // 4) No cookie and no token: create/resolve guest account and use it.
-    await resolveGuestAccount(null);
+    await resolveGuestAccount(null, {
+      method: request.method,
+      path: `${request.nextUrl.pathname}${request.nextUrl.search}`,
+    });
     const guest = await getSessionCookies();
 
     if (!guest.accountId || !guest.sessionId || !guest.sessionKey) {

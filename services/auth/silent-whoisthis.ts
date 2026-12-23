@@ -246,7 +246,10 @@ export async function handleSilentWhoIsThis(request: NextRequest): Promise<Respo
   }
 
   // 7. Initialize guest account if needed
-  await resolveGuestAccount(isAuthenticated ? (accountId || null) : null);
+  await resolveGuestAccount(isAuthenticated ? (accountId || null) : null, {
+    method: request.method,
+    path: `${request.nextUrl.pathname}${request.nextUrl.search}`,
+  });
 
   const allAccounts = await getAccounts();
   const guestEntry = allAccounts.find(a => a.def === 1 && !a.nid);

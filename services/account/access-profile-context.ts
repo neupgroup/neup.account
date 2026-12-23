@@ -57,6 +57,41 @@ function normalizeProfileId(profileId?: string | null): string | null {
   return normalized ? normalized : null;
 }
 
+/** Checks for a live direct account-management grant from the signed-in profile. */
+async function hasActiveAccountManagementGrant(
+  signedInProfile: string,
+  targetProfile: string,
+): Promise<boolean> {
+  if (signedInProfile === targetProfile) return true;
+
+  const grant = await prisma.access.findFirst({
+    where: {
+      memberAccountId: signedInProfile,
+      parentAccountId: targetProfile,
+      status: 'active',
+      OR: [{ isTemporary: null }, { isTemporary: { gt: new Date() } }],
+      role: { appId: 'neup.account' },
+    },
+    select: { id: true },
+  });
+
+  return Boolean(grant);
+}
+
+/** Resolves a requested working profile after the caller has authenticated its owner. */
+async function resolveWorkingProfileForSignedInAccount(
+  signedInProfile: string,
+  explicitWorkingProfile?: string | null,
+): Promise<string | null> {
+  const requestedWorkingProfile = normalizeProfileId(
+    await getUrlParam('workingProfile', explicitWorkingProfile),
+  );
+  const workingProfile = requestedWorkingProfile ?? signedInProfile;
+  return await hasActiveAccountManagementGrant(signedInProfile, workingProfile)
+    ? workingProfile
+    : null;
+}
+
 function hasAnyRootPermission(
   grantedPermissions: string[],
   requiredPermissions: readonly string[],
@@ -88,25 +123,7 @@ export async function getWorkingProfile(
 
   const signedIn = signedInProfile ?? authenticatedSession.accountId;
   if (signedIn !== authenticatedSession.accountId) return null;
-
-  const requestedWorkingProfile = normalizeProfileId(
-    await getUrlParam('workingProfile', explicitWorkingProfile),
-  );
-  const workingProfile = requestedWorkingProfile ?? signedIn;
-  if (workingProfile === signedIn) return workingProfile;
-
-  const activeGrant = await prisma.access.findFirst({
-    where: {
-      memberAccountId: signedIn,
-      parentAccountId: workingProfile,
-      status: 'active',
-      OR: [{ isTemporary: null }, { isTemporary: { gt: new Date() } }],
-      role: { appId: 'neup.account' },
-    },
-    select: { id: true },
-  });
-
-  return activeGrant ? workingProfile : null;
+  return resolveWorkingProfileForSignedInAccount(signedIn, explicitWorkingProfile);
 }
 
 export async function resolveAccessProfileContext(
@@ -116,7 +133,10 @@ export async function resolveAccessProfileContext(
   const signedInProfile = await getSignedInProfile();
   if (!signedInProfile) return null;
 
-  const workingProfile = await getWorkingProfile(input.workingProfile, signedInProfile);
+  const workingProfile = await resolveWorkingProfileForSignedInAccount(
+    signedInProfile,
+    input.workingProfile,
+  );
   if (!workingProfile) return null;
 
   const selectedProfile =
@@ -147,16 +167,7 @@ export async function resolveAccessProfileContext(
   const hasManagedAccess = requiredPermissions.length > 0 && hasAnyPermission(managedPermissions, requiredPermissions);
   const hasRootAccess = requiredPermissions.length > 0 && hasAnyRootPermission(signedInPermissions, requiredPermissions);
   const hasManagedAccountGrant = input.allowManagedAccountGrant
-    ? Boolean(await prisma.access.findFirst({
-        where: {
-          memberAccountId: signedInProfile,
-          parentAccountId: selectedProfile,
-          status: 'active',
-          OR: [{ isTemporary: null }, { isTemporary: { gt: new Date() } }],
-          role: { appId: 'neup.account' },
-        },
-        select: { id: true },
-      }))
+    ? await hasActiveAccountManagementGrant(signedInProfile, selectedProfile)
     : false;
 
   if (!hasManagedAccess && !hasRootAccess && !hasManagedAccountGrant) {

@@ -1,6 +1,7 @@
 import { permission } from "@neup/logica/permission";
 import { getConnectedApplications } from "@/services/applications/connected";
 import { CardGroup, CardGroupItem } from "@/components/ui/card-group";
+import { withWorkingProfile } from "@/app/(manage)/manage/working-profile-href";
 import { TitleSet } from '@neup/components/elements/titleset';
 
 const pagePermissions = [
@@ -32,8 +33,16 @@ const pagePermissions = [
  *
  * ::end
  */
-export default async function DataAndPrivacyPage() {
-    const canViewAppConnections = true;
+type DataPrivacyPermissions = {
+    canViewAppConnections: boolean;
+    canViewActivity: boolean;
+    canRequestDeletion: boolean;
+    canDeactivate: boolean;
+    canManageMaterialization: boolean;
+};
+
+export default async function DataAndPrivacyPage({ permissions, workingProfile }: { permissions: DataPrivacyPermissions; workingProfile: string }) {
+    const { canViewAppConnections, canViewActivity, canRequestDeletion, canDeactivate, canManageMaterialization } = permissions;
 
     const { firstParty, thirdParty } = canViewAppConnections ? await getConnectedApplications() : { firstParty: [], thirdParty: [] };
 
@@ -43,28 +52,28 @@ export default async function DataAndPrivacyPage() {
             title: "Your Account Activity",
             description: "View a log of recent actions performed on your account.",
             href: "/data/activity",
-            allowed: true,
+            allowed: canViewActivity,
         },
         {
             iconKey: 'delete',
             title: "Delete Your Account",
             description: "Permanently delete your account and associated data.",
             href: "/data/delete",
-            allowed: true,
+            allowed: canRequestDeletion,
         },
         {
             iconKey: 'deactivate',
             title: "Deactivate Your Account",
             description: "Temporarily deactivate your account.",
             href: "/data/deactivate",
-            allowed: true,
+            allowed: canDeactivate,
         },
         {
             iconKey: 'schedule',
             title: "Schedule Deletion (Materialization)",
             description: "Request data deletion after a period of inactivity.",
             href: "/data/materialization",
-            allowed: true,
+            allowed: canManageMaterialization,
         },
         {
             iconKey: 'appWindow',
@@ -96,7 +105,7 @@ export default async function DataAndPrivacyPage() {
              <div>
                 <CardGroup>
                     {visiblePrivacyFeatures.map((feature) => (
-                        <CardGroupItem key={feature.href} iconKey={feature.iconKey} title={feature.title} description={feature.description} href={feature.href} />
+                        <CardGroupItem key={feature.href} iconKey={feature.iconKey} title={feature.title} description={feature.description} href={withWorkingProfile(feature.href, workingProfile)} />
                     ))}
                 </CardGroup>
             </div>
@@ -116,7 +125,7 @@ export default async function DataAndPrivacyPage() {
                                 iconKey={app.icon && appIconMap[app.icon] ? appIconMap[app.icon] : 'appWindow'}
                                 title={app.name}
                                 description={app.description}
-                                href={`/data/1/${app.id}`}
+                                href={withWorkingProfile(`/data/appconnection/${encodeURIComponent(app.id)}`, workingProfile)}
                             />
                         ))}
                     </CardGroup>
@@ -138,7 +147,7 @@ export default async function DataAndPrivacyPage() {
                                 iconKey={app.icon && appIconMap[app.icon] ? appIconMap[app.icon] : 'share'}
                                 title={app.name}
                                 description={app.description}
-                                href={`/data/3/${app.id}`}
+                                href={withWorkingProfile(`/data/appconnection/${encodeURIComponent(app.id)}`, workingProfile)}
                             />
                         ))}
                     </CardGroup>

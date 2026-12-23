@@ -16,7 +16,7 @@ Use this component from the application permission detail page to update or remo
 */
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useToast } from '@neup/core/hooks/useToast';
 import { Button } from '@neup/components/ui/button';
 import { Input } from '@neup/components/ui/input';
@@ -45,6 +45,7 @@ export function PermissionDetailEditor({
   mode,
 }: Props) {
   const router = useRouter();
+  const workingProfile = useSearchParams().get('workingProfile')?.trim();
   const { toast } = useToast();
   const [description, setDescription] = useState(permission.description ?? '');
   const [scopeFor, setScopeFor] = useState(permission.scopeFor);
@@ -87,7 +88,7 @@ export function PermissionDetailEditor({
     }
 
     toast({ title: 'Permission removed' });
-    router.push(applicationHref('/application/permissions', appId, mode ? { mode } : undefined));
+    router.push(applicationHref('/application/permissions', appId, { ...(mode ? { mode } : {}), ...(workingProfile ? { workingProfile } : {}) }));
   };
 
   return (
@@ -154,7 +155,7 @@ export function PermissionDetailEditor({
         ) : null}
 
         <div className="flex justify-end gap-2">
-          <BackButton backsTo={applicationHref('/application/permissions', appId, { mode })} className="mr-auto" />
+        <BackButton backsTo={applicationHref('/application/permissions', appId, { mode, ...(workingProfile ? { workingProfile } : {}) })} className="mr-auto" />
           <Button
             htmlType="button"
             type="outlined" variant="danger"

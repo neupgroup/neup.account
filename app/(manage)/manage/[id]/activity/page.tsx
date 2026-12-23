@@ -1,13 +1,16 @@
 'use client';
 
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import { BackButton } from "@neup/components/elements/backButton";
 import { ActivityList } from "./activity-list";
 import { getAccountBasics, type AccountBasics } from "@/services/manage/accounts";
+import { withWorkingProfile } from '@/app/(manage)/manage/working-profile-href';
 
 export default function UserActivityPage() {
     const params = useParams<{ id: string }>();
+    const searchParams = useSearchParams();
+    const workingProfile = searchParams.get('workingProfile');
     const [account, setAccount] = useState<AccountBasics | null>(null);
     const [, startTransition] = useTransition();
 
@@ -28,7 +31,7 @@ export default function UserActivityPage() {
 
     return (
          <div className="grid gap-8">
-            <BackButton backsTo={`/manage/${params.id}`} />
+            <BackButton backsTo={withWorkingProfile(`/manage/${params.id}`, workingProfile)} />
             <div>
                 <h1 className="font-bold tracking-tight text-2xl leading-8">Account Activity</h1>
                 <p className="text-muted-foreground text-sm leading-6">

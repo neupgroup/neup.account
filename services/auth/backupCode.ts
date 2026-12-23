@@ -1,7 +1,7 @@
-"use server";
+import 'server-only';
 
 import { permission } from '@neup/logica/permission';
-import prisma from '@neup/core/database/prisma';
+import prisma, { Prisma } from '@neup/core/database/prisma';
 import crypto from 'crypto';
 import { getPersonalAccountId } from '@/services/account/verify';
 import { logActivity } from '@/services/log-actions';
@@ -79,6 +79,25 @@ function writeBackupCodes(codes: BackupCode[]) {
 	};
 }
 
+/** Atomically consumes one code so concurrent verification cannot reuse it. */
+async function consumeBackupCode(accountId: string, code: string): Promise<boolean> {
+	const existing = await prisma.authnMethod.findFirst({
+		where: { accountId, type: AUTH_METHOD_BACKUP_TYPE, order: 'backup', status: 'active' },
+		select: { id: true, detail: true },
+	});
+	if (!existing) return false;
+
+	const currentCodes = readBackupCodes(existing.detail);
+	if (!currentCodes.some((item) => item.code === code && !item.used)) return false;
+
+	const nextCodes = currentCodes.map((item) => item.code === code ? { ...item, used: true } : item);
+	const result = await prisma.authnMethod.updateMany({
+		where: { id: existing.id, detail: { equals: existing.detail as Prisma.InputJsonValue } },
+		data: { detail: writeBackupCodes(nextCodes) as Prisma.InputJsonValue },
+	});
+	return result.count === 1;
+}
+
 
 /**
  * Verifies a backup code and marks it used when valid.
@@ -92,35 +111,7 @@ export async function verifyBackupCode(input: VerifyBackupCodeInput): Promise<Ba
 	}
 
 	try {
-		const existing = await prisma.authnMethod.findFirst({
-			where: {
-				accountId,
-				type: AUTH_METHOD_BACKUP_TYPE,
-				order: 'backup',
-				status: 'active',
-			},
-			select: { id: true, detail: true },
-		});
-
-		if (!existing) {
-			return { success: false, error: 'Invalid backup code.' };
-		}
-
-		const currentCodes = readBackupCodes(existing.detail);
-		const target = currentCodes.find((item) => item.code === code && !item.used);
-		if (!target) {
-			return { success: false, error: 'Invalid backup code.' };
-		}
-
-		const nextCodes = currentCodes.map((item) =>
-			item.code === code ? { ...item, used: true } : item
-		);
-
-		await prisma.authnMethod.update({
-			where: { id: existing.id },
-			data: { detail: writeBackupCodes(nextCodes) as any },
-		});
-
+		if (!(await consumeBackupCode(accountId, code))) return { success: false, error: 'Invalid backup code.' };
 		return { success: true };
 	} catch (error) {
 		await logError('database', error, `verifyBackupCode:${accountId}`);
@@ -225,35 +216,9 @@ export async function expireBackupCode(input: ExpireBackupCodeInput): Promise<Ba
 	}
 
 	try {
-		const existing = await prisma.authnMethod.findFirst({
-			where: {
-				accountId,
-				type: AUTH_METHOD_BACKUP_TYPE,
-				order: 'backup',
-				status: 'active',
-			},
-			select: { id: true, detail: true },
-		});
-
-		if (!existing) {
+		if (!(await consumeBackupCode(accountId, code))) {
 			return { success: false, error: 'Backup code not found or already expired.' };
 		}
-
-		const currentCodes = readBackupCodes(existing.detail);
-		const target = currentCodes.find((item) => item.code === code && !item.used);
-		if (!target) {
-			return { success: false, error: 'Backup code not found or already expired.' };
-		}
-
-		const nextCodes = currentCodes.map((item) =>
-			item.code === code ? { ...item, used: true } : item
-		);
-
-		await prisma.authnMethod.update({
-			where: { id: existing.id },
-			data: { detail: writeBackupCodes(nextCodes) as any },
-		});
-
 		return { success: true, code };
 	} catch (error) {
 		await logError('database', error, `expireBackupCode:${accountId}`);

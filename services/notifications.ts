@@ -111,6 +111,7 @@ export async function getNotifications(selectedAccountId?: string): Promise<AllN
     if (!accountId) return { sticky: [], requests: [], other: [] };
     if (await getWorkingProfile(accountId) !== accountId) return { sticky: [], requests: [], other: [] };
 
+    try {
     const notifications = await prisma.notification.findMany({
         where: { accountId },
         orderBy: { createdAt: 'desc' }
@@ -184,15 +185,20 @@ export async function getNotifications(selectedAccountId?: string): Promise<AllN
     }
 
     return { sticky, requests, other };
+    } catch (error) {
+        await logError('database', error, `getNotifications:${accountId}`);
+        return { sticky: [], requests: [], other: [] };
+    }
 }
 
 
 /**
  * Function markNotificationAsRead.
  */
-export async function markNotificationAsRead(notificationId: string): Promise<{ success: boolean }> {
-    const accountId = await getActiveAccountId();
+export async function markNotificationAsRead(notificationId: string, selectedAccountId?: string): Promise<{ success: boolean }> {
+    const accountId = selectedAccountId ?? await getActiveAccountId();
     if (!accountId) return { success: false };
+    if (await getWorkingProfile(accountId) !== accountId) return { success: false };
 
     const canMarkAsRead = await hasSelectedAccountAnyPermission(accountId, [NOTIFICATION_ACTION_PERMISSIONS.read]);
     if (!canMarkAsRead) return { success: false };
@@ -214,6 +220,7 @@ export async function markNotificationAsRead(notificationId: string): Promise<{ 
 export async function getNotification(notificationId: string): Promise<Notification | null> {
     const accountId = await getActiveAccountId();
     if (!accountId) return null;
+    if (await getWorkingProfile(accountId) !== accountId) return null;
 
     const notification = await prisma.notification.findFirst({
         where: { id: notificationId, accountId },
@@ -259,4 +266,15 @@ export async function deleteNotification(notificationId: string): Promise<{ succ
         logError('database', error, 'deleteNotification');
         return { success: false, error: "Could not delete notification." };
     }
+}
+
+
+/** Lists notifications belonging to an authenticated request session. */
+export async function getMyNotifications(accountId: string) {
+  return prisma.notification.findMany({ where: { accountId }, orderBy: { createdAt: 'desc' } });
+}
+
+/** Marks one notification as read only when it belongs to the authenticated account. */
+export async function markMyNotificationRead(accountId: string, notificationId: string) {
+  return prisma.notification.updateMany({ where: { id: notificationId, accountId }, data: { read: true } });
 }

@@ -14,7 +14,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@neup/components/ui/alert-dialog';
-import { expireManagedAccountSessions, getManagedAccountActiveSessionCount } from './actions';
+import { expireManagedAccountSessions, getManagedAccountActiveSessionCount } from '@/services/manage/security/managed-account';
 
 // Provide a confirmed action to expire every active session for this account.
 export function SessionExpirationManager({ accountId, groupPosition }: { accountId: string; groupPosition?: 'standalone' | 'first' | 'middle' | 'last' }) {

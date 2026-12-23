@@ -1,5 +1,5 @@
 import { permission } from '@neup/logica/permission';
-import { requirePersonalAccount404 } from '@/services/account/permission-guards';
+import { requireAnyPermission404, requirePersonalAccount404 } from '@/services/account/permission-guards';
 import DeactivateAccountPage from './page.client';
 
 const pagePermissions = [
@@ -28,5 +28,6 @@ const pagePermissions = [
  */
 export default async function DeactivateDataPage() {
   await requirePersonalAccount404();
+  await requireAnyPermission404(['neup_account.data.deactivate_account.start']);
   return <DeactivateAccountPage />;
 }

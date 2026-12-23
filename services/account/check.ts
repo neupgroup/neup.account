@@ -36,7 +36,7 @@ export async function checkSession(selectedAccountId?: string | null, options: C
         activeAccountId: activeId,
         personalAccountId: personalId,
         isManagingOtherAccount,
-    } = await getAccountSelectorContext(selectedAccountId);
+    } = await getAccountSelectorContext(selectedAccountId, session.accountId);
 
     if (!activeId || !personalId) {
         return { valid: false };

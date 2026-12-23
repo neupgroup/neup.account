@@ -180,6 +180,7 @@ export async function acceptRequest(requestId: string, notificationId: string): 
 
             await tx.notification.deleteMany({
                 where: {
+                    accountId: inviteeId,
                     OR: [
                         { id: notificationId },
                         {
@@ -240,6 +241,7 @@ export async function rejectRequest(requestId: string, notificationId: string): 
             });
             await tx.notification.deleteMany({
                 where: {
+                    accountId: inviteeId,
                     OR: [
                         { id: notificationId },
                         {

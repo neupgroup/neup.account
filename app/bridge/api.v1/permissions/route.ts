@@ -1,6 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { getAccountPermission } from '@/services/user';
-import { getActiveSession } from '@/services/account/verify';
+import { getBridgePermissions } from '@/services/user';
 import { getRequestAuthToken } from '@/services/auth/request-auth';
 
 /**
@@ -44,16 +43,10 @@ export async function GET(request: NextRequest) {
      *
      * ::end
      */
-    const session = await getActiveSession({ authToken: getRequestAuthToken(request) });
-
-    if (!session) {
+    const result = await getBridgePermissions(getRequestAuthToken(request));
+    if (!result.valid) {
         return NextResponse.json({ success: false, error: 'Unauthenticated.' }, { status: 401 });
     }
 
-    const permissions = await getAccountPermission(session.accountId);
-
-    return NextResponse.json({
-        success: true,
-        permissions,
-    });
+    return NextResponse.json({ success: true, permissions: result.permissions });
 }

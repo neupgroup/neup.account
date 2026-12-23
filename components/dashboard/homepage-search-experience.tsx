@@ -13,14 +13,16 @@ type HomepageSearchContextValue = {
 const HomepageSearchContext = createContext<HomepageSearchContextValue | null>(null);
 
 // Keep the typed search query available and animate the homepage before opening results.
-export function HomepageSearchExperience({ children }: { children: ReactNode }) {
+export function HomepageSearchExperience({ children, workingProfile }: { children: ReactNode; workingProfile?: string }) {
   const [query, setQuery] = useState('');
   const router = useRouter();
 
   function submit() {
     const normalizedQuery = query.trim();
     if (!normalizedQuery) return;
-    redirectInApp(router, `/search?q=${encodeURIComponent(normalizedQuery)}`);
+    const params = new URLSearchParams({ q: normalizedQuery });
+    if (workingProfile) params.set('workingProfile', workingProfile);
+    redirectInApp(router, `/search?${params.toString()}`);
   }
 
   return (

@@ -8,10 +8,11 @@ import { Button } from '@neup/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@neup/components/ui/card';
 import { Loader2, Download, Copy, RefreshCw } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@neup/components/ui/alert';
+import { withWorkingProfile } from '@/app/(manage)/manage/working-profile-href';
 import { BackButton } from '@neup/components/elements/backButton';
 import { TitleSet } from '@neup/components/elements/titleset';
 
-export default function BackupCodesPage() {
+export default function BackupCodesPage({ workingProfile }: { workingProfile: string }) {
     const [codes, setCodes] = useState<BackupCode[]>([]);
     const [loading, setLoading] = useState(true);
     const [isPending, startTransition] = useTransition();
@@ -62,7 +63,7 @@ export default function BackupCodesPage() {
 
     return (
         <div className="grid gap-8">
-            <BackButton backsTo="/manage/security" />
+            <BackButton backsTo={withWorkingProfile("/manage/security", workingProfile)} />
             <div>
                 <h1 className="font-bold tracking-tight text-2xl leading-8">Backup Codes</h1>
                 <p className="text-muted-foreground text-sm leading-6">

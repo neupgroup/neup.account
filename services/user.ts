@@ -1027,3 +1027,12 @@ export async function isRootUser(accountId: string): Promise<boolean> {
     return false;
   }
 }
+
+
+/** Resolves permission names for an authenticated bridge session token. */
+export async function getBridgePermissions(authToken: string | null) {
+  const { getActiveSession } = await import('@/services/account/verify');
+  const session = await getActiveSession({ authToken });
+  if (!session) return { valid: false as const, permissions: [] as string[] };
+  return { valid: true as const, permissions: await getAccountPermission(session.accountId) };
+}

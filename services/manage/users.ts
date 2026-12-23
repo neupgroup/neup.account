@@ -83,6 +83,7 @@ export type UserDetailsLimited = {
 
 // Returns the full profile and account type for a given account ID.
 export async function getUserDetails(accountId: string): Promise<UserDetails | null> {
+  if (!(await checkPermissions(['root.account.view']))) return null;
   const profile = await fetchUserProfile(accountId);
   if (!profile) return null;
   return {
@@ -95,6 +96,7 @@ export async function getUserDetails(accountId: string): Promise<UserDetails | n
 
 // Returns block status and other details from the account's JSON details field.
 export async function getAccountDetails(accountId: string) {
+    if (!(await checkPermissions(['root.account.view']))) return null;
     const account = await prisma.account.findUnique({
         where: { id: accountId },
         select: { details: true },
@@ -106,6 +108,7 @@ export async function getAccountDetails(accountId: string) {
 
 // Returns the last 20 activity log entries for an account.
 export async function getActivity(accountId: string): Promise<UserActivityLog[]> {
+    if (!(await checkPermissions(['root.account.view']))) return [];
     const rows = await prisma.activity.findMany({
         where: {
             OR: [
@@ -148,6 +151,7 @@ export async function getActivity(accountId: string): Promise<UserActivityLog[]>
 
 // Returns the last activity stats (IP, location, active time) for an account.
 export async function getUserDashboardStats(accountId: string): Promise<UserDashboardStats> {
+    if (!(await checkPermissions(['root.account.view']))) return { lastIpAddress: 'N/A', lastLocation: 'N/A', lastActive: 'N/A' };
     const last = await prisma.activity.findFirst({
         where: { memberId: accountId },
         orderBy: { timestamp: 'desc' },
@@ -163,6 +167,9 @@ export async function getUserDashboardStats(accountId: string): Promise<UserDash
 // Returns the resolved permission and restriction sets for an account.
 // Reads from authzAccountAccessGrant + authzRolePermission — the same path as checkPermissions().
 export async function getPermissions(accountId: string): Promise<UserPermissions> {
+    if (!(await checkPermissions(['root.permission.view']))) {
+        return { assignedPermissions: [], restrictedPermissions: [], allPermissions: [] };
+    }
     const { getAccountPermission } = await import('@/services/user');
     const allPermissions = await getAccountPermission(accountId);
     return {
@@ -174,6 +181,7 @@ export async function getPermissions(accountId: string): Promise<UserPermissions
 
 // Returns the roles currently assigned to an account (self-grants).
 export async function getAccountRoles(accountId: string): Promise<{ id: string; name: string; description: string | null }[]> {
+    if (!(await checkPermissions(['root.permission.view']))) return [];
     try {
         const grants = await prisma.access.findMany({
             where: {
@@ -204,6 +212,7 @@ export async function getAccountRoles(accountId: string): Promise<{ id: string; 
 
 // Returns all roles available for assignment (scoped to neup.account, excluding per-account custom roles).
 export async function getAvailableRoles(): Promise<{ id: string; name: string; description: string | null }[]> {
+    if (!(await checkPermissions(['root.permission.view']))) return [];
     try {
         const roles = await prisma.authzRole.findMany({
             where: {
@@ -258,6 +267,7 @@ function managedAccessRoleId(accountId: string, memberId: string) {
 }
 
 export async function getManagedAccountAccessAssignableRoles(): Promise<ManagedAccountAccessAssignableRole[]> {
+  if (!(await checkPermissions(ACCOUNT_ACCESS_PERMISSION_GROUPS.edit))) return [];
   try {
     const roles = await prisma.authzRole.findMany({
       where: {
@@ -282,6 +292,7 @@ export async function getManagedAccountAccessAssignableRoles(): Promise<ManagedA
 }
 
 export async function getManagedAccountAccessMembers(accountId: string): Promise<ManagedAccountAccessMember[]> {
+  if (!(await checkPermissions(ACCOUNT_ACCESS_PERMISSION_GROUPS.view))) return [];
   try {
     await cleanupExpiredAccessModel();
 
@@ -352,6 +363,7 @@ export async function getManagedAccountAccessMembers(accountId: string): Promise
 }
 
 export async function getAccountByNeupId(neupId: string): Promise<{ accountId: string; displayName: string; accountPhoto?: string } | null> {
+  if (!(await checkPermissions(ACCOUNT_ACCESS_PERMISSION_GROUPS.edit))) return null;
   const normalized = neupId.trim().toLowerCase();
   if (!normalized) return null;
 

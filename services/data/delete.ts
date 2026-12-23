@@ -9,7 +9,7 @@ import { logError } from "@neup/logica/logger/files";
 import prisma from '@neup/core/database/prisma';
 import bcrypt from "bcryptjs";
 import { logoutActiveSession } from "@/services/account/logout";
-import { requirePersonalAccount404 } from "@/services/account/permission-guards";
+import { requireAnyPermission404, requirePersonalAccount404 } from "@/services/account/permission-guards";
 
 const formSchema = z.object({
     password: z.string().min(1, "Password is required to request deletion."),
@@ -24,6 +24,7 @@ const servicePermissions = [
  */
 export async function requestAccountDeletion(data: z.infer<typeof formSchema>, geolocation?: string): Promise<{ success: boolean; error?: string; }> {
   await requirePersonalAccount404();
+  await requireAnyPermission404(['neup_account.data.delete_account.start']);
 
   const accountId = await getActiveAccountId();
   if (!accountId) {
@@ -98,12 +99,20 @@ export async function requestAccountDeletion(data: z.infer<typeof formSchema>, g
 /**
  * Function cancelAccountDeletion.
  */
-export async function cancelAccountDeletion(accountId: string): Promise<{ success: boolean; error?: string }> {
+export async function cancelAccountDeletion(requestedAccountId?: string): Promise<{ success: boolean; error?: string }> {
+    await requirePersonalAccount404();
+    await requireAnyPermission404(['neup_account.data.delete_account.start']);
+    const accountId = await getActiveAccountId();
+    if (!accountId || (requestedAccountId && requestedAccountId !== accountId)) {
+        return { success: false, error: 'Permission denied.' };
+    }
+
     try {
-        await prisma.account.update({
-            where: { id: accountId },
-            data: { status: 'active' }
+        const result = await prisma.account.updateMany({
+            where: { id: accountId, status: 'deletion_requested' },
+            data: { status: 'active' },
         });
+        if (result.count !== 1) return { success: false, error: 'No pending deletion request was found.' };
 
         await logActivity(accountId, "Account Deletion Cancelled", "Success");
         return { success: true };

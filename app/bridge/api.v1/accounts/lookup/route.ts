@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import prisma from '@neup/core/database/prisma';
+import { getBridgeApplicationCredentials, getBridgeLookupAccount, getBridgeLookupConnection, getBridgeLookupLastActive } from '@/services/bridge/accounts';
 import { logError } from '@neup/logica/logger/files';
 import { writeApplicationDevLog } from '@/services/bridge/dev-logs';
 import { resolveDisplayImage } from '@/inapp/display-image';
@@ -106,8 +106,8 @@ const thirdPartyLookupFields = [
 const lookupFieldSet = new Set<LookupField>(lookupFields);
 const thirdPartyLookupFieldSet = new Set<LookupField>(thirdPartyLookupFields);
 
-type AccountRecord = NonNullable<Awaited<ReturnType<typeof getLookupAccount>>>;
-type ConnectionRecord = Awaited<ReturnType<typeof getLookupConnection>>;
+type AccountRecord = NonNullable<Awaited<ReturnType<typeof getBridgeLookupAccount>>>;
+type ConnectionRecord = Awaited<ReturnType<typeof getBridgeLookupConnection>>;
 
 export async function GET() {
   return NextResponse.json(
@@ -173,77 +173,6 @@ function calculateAge(dob: Date | null): number | null {
 
 function readDetails(value: unknown): Record<string, unknown> {
   return value && typeof value === 'object' ? (value as Record<string, unknown>) : {};
-}
-
-async function getLookupAccount(accountId: string) {
-  return prisma.account.findUnique({
-    where: { id: accountId },
-    select: {
-      id: true,
-      displayName: true,
-      displayImage: true,
-      accountType: true,
-      details: true,
-      createdAt: true,
-      individualProfile: {
-        select: {
-          firstName: true,
-          middleName: true,
-          lastName: true,
-          dateOfBirth: true,
-          details: true,
-        },
-      },
-      brandProfile: {
-        select: {
-          brandName: true,
-        },
-      },
-      neupIds: {
-        where: { isPrimary: true },
-        select: { neupId: true },
-        take: 1,
-      },
-    },
-  });
-}
-
-async function getLookupConnection(input: { appId: string; accountId?: string | null; connectionId?: string | null }) {
-  if (input.connectionId) {
-    return prisma.connection.findUnique({
-      where: { id: input.connectionId },
-      select: {
-        id: true,
-        accountId: true,
-        appId: true,
-        status: true,
-        connectedAt: true,
-      },
-    });
-  }
-
-  if (!input.accountId) return null;
-
-  return prisma.connection.findUnique({
-    where: { accountId_appId: { accountId: input.accountId, appId: input.appId } },
-    select: {
-      id: true,
-      accountId: true,
-      appId: true,
-      status: true,
-      connectedAt: true,
-    },
-  });
-}
-
-async function getLatestActiveIso(accountId: string): Promise<string | null> {
-  const latestSession = await prisma.authnSession.findFirst({
-    where: { accountId },
-    orderBy: { lastLoggedIn: 'desc' },
-    select: { lastLoggedIn: true },
-  });
-
-  return latestSession?.lastLoggedIn?.toISOString() ?? null;
 }
 
 function buildProfile(input: {
@@ -389,10 +318,7 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const application = await prisma.application.findUnique({
-      where: { id: appId },
-      select: { id: true, appSecret: true, party: true },
-    });
+    const application = await getBridgeApplicationCredentials(appId);
 
     if (!application) {
       return respond(
@@ -428,7 +354,7 @@ export async function POST(request: NextRequest) {
       }
 
       if (connectionId) {
-        connection = await getLookupConnection({ appId, connectionId });
+        connection = await getBridgeLookupConnection({ appId, connectionId });
         if (!connection || connection.appId !== appId) {
           return respond(
             { success: false, error: 'connection_not_found' },
@@ -478,7 +404,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const account = await getLookupAccount(targetAccountId);
+    const account = await getBridgeLookupAccount(targetAccountId);
 
     if (!account) {
       return respond(
@@ -496,7 +422,7 @@ export async function POST(request: NextRequest) {
 
     // Resolve the connection when available so connectionId can be returned and restrictions can be checked.
     if (!connection) {
-      connection = await getLookupConnection({ appId, accountId: account.id });
+      connection = await getBridgeLookupConnection({ appId, accountId: account.id });
     }
 
     if (isRestrictedAppSecretLookup && !connection) {
@@ -524,7 +450,7 @@ export async function POST(request: NextRequest) {
     }
 
     const selectedFields = selectFields(requestedFields, allowedFields);
-    const lastActive = selectedFields.includes('lastActive') ? await getLatestActiveIso(account.id) : null;
+    const lastActive = selectedFields.includes('lastActive') ? await getBridgeLookupLastActive(account.id) : null;
     const profile = buildProfile({ account, connection, appId, lastActive, fields: selectedFields });
 
     return respond({

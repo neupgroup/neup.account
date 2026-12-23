@@ -83,7 +83,12 @@ export async function readValidAuthAccountCookiePayload<TPayload extends AuthAcc
   const token = options.token?.trim();
   if (!token) return null;
 
-  const payload = await options.verifyToken(token);
+  let payload: TPayload | null;
+  try {
+    payload = await options.verifyToken(token);
+  } catch {
+    return null;
+  }
   if (!payload || isAuthAccountCookiePayloadExpired(payload, options.now)) {
     return null;
   }
@@ -122,12 +127,17 @@ export async function validateAuthAccountCookieSession<
     return { valid: false };
   }
 
-  const validation = await options.validateSession({
-    accountId: normalized.accountId,
-    sessionId: normalized.sessionId,
-    sessionKey: normalized.sessionKey,
-    expectedGuest: options.expectedGuest,
-  });
+  let validation: TValidationResult;
+  try {
+    validation = await options.validateSession({
+      accountId: normalized.accountId,
+      sessionId: normalized.sessionId,
+      sessionKey: normalized.sessionKey,
+      expectedGuest: options.expectedGuest,
+    });
+  } catch {
+    return { valid: false };
+  }
 
   if (!validation.valid) {
     return { valid: false };

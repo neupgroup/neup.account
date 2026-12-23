@@ -175,6 +175,9 @@ export async function getAllRequests(options: GetRequestsOptions = {}): Promise<
       for (const row of rows) {
         const payload = (row.data ?? {}) as Record<string, unknown>;
 
+        // Application-scoped access must never expose unrelated root request types.
+        if (!canViewRoot && row.action !== 'applicationRoleRequest' && row.action !== 'applicationChange') continue;
+
         // Application-scoped requests — filter by appId if requested
         if ((row.action === 'applicationChange' || row.action === 'applicationRoleRequest') && application) {
           if (payload.appId !== application) continue;

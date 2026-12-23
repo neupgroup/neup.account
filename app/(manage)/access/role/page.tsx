@@ -7,7 +7,7 @@ import { Badge } from '@neup/components/ui/badge';
 import { UserCircle, Clock } from '@/components/icons';
 import { getActiveAccountId } from '@/services/account/verify';
 import { getUserProfile } from '@/services/user';
-import prisma from '@neup/core/database/prisma';
+import { hasPendingDirectAccessInvitation } from '@/services/manage/access/page-data';
 import {
   getDirectMemberDetail,
   getPortfolioMemberDetail,
@@ -24,7 +24,7 @@ import {
   inviteToPortfolio,
   inviteDirectMember,
   getDirectAccessAssignmentOptions,
-} from '../_components/actions';
+} from '@/services/manage/access/ui-actions';
 import { FlowLink } from '@/components/flow-link';
 import { DirectMemberAccessForm } from '../_components/direct-member-access-form';
 import { requireAnyPermission404 } from '@/services/account/permission-guards';
@@ -46,26 +46,6 @@ const DIRECT_CUSTOM_ROLE_PREFIX = 'account.access.';
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
-async function hasPendingDirectInvitation(
-  senderAccountId: string,
-  recipientAccountId: string,
-): Promise<boolean> {
-  const reqs = await prisma.request.findMany({
-    where: {
-      action: 'access_invitation',
-      senderId: senderAccountId,
-      recipientId: recipientAccountId,
-      status: 'pending',
-    },
-    select: { data: true },
-  });
-  // A direct invitation has no parentPortfolioId in data
-  return reqs.some(
-    (r) => !(r.data as Record<string, unknown> | null)?.parentPortfolioId,
-  );
-}
-
-/** Returns the portfolio name, or null if not found. */
 async function getPortfolioName(parentPortfolioId: string): Promise<string | null> {
   void parentPortfolioId;
   return null;
@@ -318,7 +298,7 @@ async function MemberDirectRolesView({ memberAccountId }: { memberAccountId: str
   const [detail, ownerProfile, isPendingInvitation, assignmentOptions] = await Promise.all([
     getDirectMemberDetail(accountId, memberAccountId),
     getUserProfile(accountId),
-    hasPendingDirectInvitation(accountId, memberAccountId),
+    hasPendingDirectAccessInvitation(accountId, memberAccountId),
     getDirectAccessAssignmentOptions(),
   ]);
 

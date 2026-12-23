@@ -16,7 +16,7 @@ This component powers the role detail page where managers adjust permission memb
 */
 
 import { useEffect, useMemo, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useToast } from '@neup/core/hooks/useToast';
 import { BackButton } from '@neup/components/elements/backButton';
 import { Button } from '@neup/components/ui/button';
@@ -52,6 +52,7 @@ type Props = {
   canManage: boolean;
   applicableForOptions: ApplicationAuthzDefinitionOption[];
   mode?: string;
+  workingProfile?: string;
   editingInfo?: boolean;
 };
 
@@ -63,9 +64,12 @@ export function RoleDetailEditor({
   canManage,
   applicableForOptions,
   mode,
+  workingProfile: initialWorkingProfile,
   editingInfo = false,
 }: Props) {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const workingProfile = initialWorkingProfile || searchParams.get('workingProfile')?.trim();
   const { toast } = useToast();
   const [description, setDescription] = useState(role.description ?? '');
   const [scopeFor, setScopeFor] = useState(role.scopeFor);
@@ -151,7 +155,7 @@ export function RoleDetailEditor({
     toast({ title: 'Role updated' });
     redirectInApp(
       router,
-      applicationHref(`/application/roles/${role.id}`, appId, mode ? { mode } : undefined),
+      applicationHref(`/application/roles/${role.id}`, appId, { ...(mode ? { mode } : {}), ...(workingProfile ? { workingProfile } : {}) }),
     );
   };
 
@@ -184,7 +188,7 @@ export function RoleDetailEditor({
     }
 
     toast({ title: 'Role deleted' });
-    redirectInApp(router, applicationHref('/application/roles', appId, mode ? { mode } : { mode: 'root' }));
+    redirectInApp(router, applicationHref('/application/roles', appId, { ...(mode ? { mode } : { mode: 'root' }), ...(workingProfile ? { workingProfile } : {}) }));
   };
 
   if (editingInfo) {
@@ -224,7 +228,7 @@ export function RoleDetailEditor({
         <div className="flex justify-end gap-2">
           <Button
             type="outlined" variant="primary"
-            onClick={() => redirectInApp(router, applicationHref(`/application/roles/${role.id}`, appId, mode ? { mode } : undefined))}
+            onClick={() => redirectInApp(router, applicationHref(`/application/roles/${role.id}`, appId, { ...(mode ? { mode } : {}), ...(workingProfile ? { workingProfile } : {}) }))}
            htmlType="button">
             Cancel
           </Button>
@@ -366,11 +370,11 @@ export function RoleDetailEditor({
       </CardGroup>
 
       <div className="flex justify-end gap-2">
-        <BackButton backsTo={applicationHref('/application/roles', appId, mode ? { mode } : { mode: 'root' })} className="mr-auto" />
+        <BackButton backsTo={applicationHref('/application/roles', appId, { ...(mode ? { mode } : { mode: 'root' }), ...(workingProfile ? { workingProfile } : {}) })} className="mr-auto" />
         <Button
           htmlType="button"
           type="outlined" variant="primary"
-          onClick={() => redirectInApp(router, applicationHref(`/application/roles/${role.id}/edit`, appId, mode ? { mode } : undefined))}
+          onClick={() => redirectInApp(router, applicationHref(`/application/roles/${role.id}/edit`, appId, { ...(mode ? { mode } : {}), ...(workingProfile ? { workingProfile } : {}) }))}
         >
           Edit info
         </Button>

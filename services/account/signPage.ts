@@ -1,20 +1,8 @@
-import { getSessionCookies } from '@/services/auth/session-cookies';
 import { getValidatedStoredAccounts } from '@/services/account/session';
-import { getAppDisplayName, buildAuthQuery, getServerAuthContext, buildAuthPath, buildAuthCallbackWithStatus, getServerFlowParams } from '@/inapp/auth/callbacks';
+import { getActiveSession } from '@/services/account/verify';
+import { getAppDisplayName, buildAuthQuery, getServerAuthContext, buildAuthCallbackWithStatus } from '@/inapp/auth/callbacks';
 import prisma from '@neup/core/database/prisma';
-import { randomBytes } from 'crypto';
-import jwt from 'jsonwebtoken';
 import { getUserProfile } from '@/services/user';
-import { validateExternalRequest } from '@/services/auth/validate';
-import { getApplicationDefaultRoleId } from '@/services/applications/default-role';
-import { applicationPartyValues, type ApplicationParty } from '@/services/applications/types';
-import { verifyAccountToken } from '@/services/auth/account-token';
-import { validateAuthSession } from '@/services/auth/session';
-
-const EXTERNAL_LOGIN_PREFIX = 'external_app:';
-function externalLoginType(appId: string) {
-	return `${EXTERNAL_LOGIN_PREFIX}${appId}`;
-}
 
 /**
  * Type AuthSignStep.
@@ -239,14 +227,16 @@ export async function getAuthSignPageData(
 	const displayAppName = getAppDisplayName(applicationData?.name);
 	const appIcon = application?.icon ?? null;
 
-	const storedAccounts = await getValidatedStoredAccounts();
-	const { accountId, sessionId, sessionKey } = await getSessionCookies();
-	const hasActiveSession = Boolean(accountId && sessionId && sessionKey);
+	const [storedAccounts, activeSession] = await Promise.all([
+		getValidatedStoredAccounts(),
+		getActiveSession(),
+	]);
+	const hasActiveSession = Boolean(activeSession);
 
 	// Resolve the signed-in user's display name
 	let userDisplayName = 'there';
-	if (hasActiveSession && accountId) {
-		const profile = await getUserProfile(accountId);
+	if (activeSession) {
+		const profile = await getUserProfile(activeSession.accountId);
 		userDisplayName = profile?.nameDisplay
 			|| (profile?.nameFirst ? profile.nameFirst : null)
 			|| 'there';

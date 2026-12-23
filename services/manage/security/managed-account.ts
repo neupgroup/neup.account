@@ -20,6 +20,20 @@ type PasswordResetRequestStatus = {
   recentRequests: Array<{ id: string; timestamp: string; status: string }>;
 };
 
+/** Load safe overview fields for the managed-account security page. */
+export async function getManagedAccountSecurityOverview(accountId: string) {
+  const [authMethods, latestActivity] = await Promise.all([
+    prisma.authnMethod.findMany({ where: { accountId, status: 'active' }, select: { type: true } }),
+    prisma.activity.findMany({
+      where: { memberId: accountId },
+      orderBy: { timestamp: 'desc' },
+      take: 5,
+      select: { id: true, action: true, status: true, timestamp: true, ip: true, geolocation: true },
+    }),
+  ]);
+  return { hasAuthenticator: authMethods.some((method) => method.type === 'totpToken'), latestActivity };
+}
+
 // Return the number of currently valid sessions for a managed account.
 export async function getManagedAccountActiveSessionCount(accountId: string) {
   if (!(await checkPermissions(['root.account.view']))) return null;

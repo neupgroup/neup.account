@@ -19,6 +19,7 @@ import {
 import { Loader2 } from 'lucide-react';
 import { redirectInApp } from '@neup/core/helpers/link/navigation';
 import type { UnifiedRequest } from '@/services/manage/requests/types';
+import { withWorkingProfile } from '@/app/(manage)/manage/working-profile-href';
 
 // Per-type server actions
 import { approveNeupIdRequest, denyNeupIdRequest } from '@/services/manage/requests/neupid';
@@ -30,9 +31,9 @@ import { approveApplicationChangeRequest, denyApplicationChangeRequest } from '@
 import { approveApplicationRoleRequest, denyApplicationRoleRequest } from '@/services/applications/role-requests';
 import { reissueRequestWithRemarks } from '@/services/manage/requests/reissue';
 
-type Props = { request: UnifiedRequest };
+type Props = { request: UnifiedRequest; workingProfile: string };
 
-export function RequestActionForm({ request }: Props) {
+export function RequestActionForm({ request, workingProfile }: Props) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [remarks, setRemarks] = useState('');
   const router = useRouter();
@@ -41,7 +42,7 @@ export function RequestActionForm({ request }: Props) {
   const done = (success: boolean, message: string) => {
     if (success) {
       toast({ title: 'Done', description: message });
-      redirectInApp(router, '/requests');
+      redirectInApp(router, withWorkingProfile('/requests', workingProfile));
       router.refresh();
     } else {
       toast({ variant: 'destructive', title: 'Error', description: message });

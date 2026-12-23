@@ -19,8 +19,9 @@ import {
 } from "@neup/components/ui/card"
 import { Button } from "@neup/components/ui/button";
 import { Badge } from "@neup/components/ui/badge"
-import { getActivities, ActivityLog } from "@/services/log-actions"
+import { getActivities, type ActivityLog } from "@/services/activity/read"
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { withWorkingProfile } from '@/app/(manage)/manage/working-profile-href';
 import { BackButton } from "@neup/components/elements/backButton";
 import { useEffect, useState, useCallback } from "react";
 import { Skeleton } from "@neup/components/ui/skeleton";
@@ -47,7 +48,7 @@ function getStatusPill(log: ActivityLog): { label: string; variant: "default" | 
     return { label: log.status, variant: statusVariantMap[log.status] || "secondary" };
 }
 
-function SecurityActivityPageComponent({ after }: { after?: string }) {
+function SecurityActivityPageComponent({ after, workingProfile }: { after?: string; workingProfile: string }) {
     const [contentLoading, setContentLoading] = useState(true);
     const [logs, setLogs] = useState<ActivityLog[]>([]);
     const [page, setPage] = useState(1);
@@ -74,7 +75,7 @@ function SecurityActivityPageComponent({ after }: { after?: string }) {
             const newHistory = [...pageHistory, lastId];
             setPageHistory(newHistory);
             setPage(p => p + 1);
-            redirectInApp(router, `/manage/security/activity?after=${lastId}`);
+            redirectInApp(router, withWorkingProfile(`/manage/security/activity?after=${lastId}`, workingProfile));
         }
     };
 
@@ -83,13 +84,13 @@ function SecurityActivityPageComponent({ after }: { after?: string }) {
         const prevAfterId = prevPageHistory[prevPageHistory.length - 1];
         setPageHistory(prevPageHistory);
         setPage(p => p - 1);
-        const url = prevAfterId ? `/manage/security/activity?after=${prevAfterId}` : '/manage/security/activity';
+        const url = withWorkingProfile(prevAfterId ? `/manage/security/activity?after=${prevAfterId}` : '/manage/security/activity', workingProfile);
         redirectInApp(router, url);
     };
 
     return (
         <div className="grid gap-8">
-            <BackButton backsTo="/manage/security" />
+            <BackButton backsTo={withWorkingProfile("/manage/security", workingProfile)} />
             <Card>
                 <CardHeader>
                     <CardTitle className="text-lg leading-7">Recent Account Activity</CardTitle>
@@ -153,8 +154,8 @@ function SecurityActivityPageComponent({ after }: { after?: string }) {
     )
 }
 
-export default function SecurityActivityPage() {
+export default function SecurityActivityPage({ workingProfile }: { workingProfile: string }) {
     const searchParams = useSearchParams();
     const after = searchParams.get('after') || undefined;
-    return <SecurityActivityPageComponent after={after} />;
+    return <SecurityActivityPageComponent after={after} workingProfile={workingProfile} />;
 }

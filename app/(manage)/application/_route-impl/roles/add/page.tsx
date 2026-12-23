@@ -15,18 +15,19 @@ import { applicationHref, getQueryParam } from '@/app/(manage)/application/_lib/
 import { toApplicationAuthzDefinitionOptions } from '@/services/applications/authz-config';
 
 type Props = {
-  searchParams: Promise<{ application?: string | string[]; mode?: string }>;
+  searchParams: Promise<{ application?: string | string[]; mode?: string; workingProfile?: string }>;
 };
 
 export default async function AddRoleQueryPage({ searchParams }: Props) {
-  const { application, mode } = await searchParams;
+  const { application, mode, workingProfile } = await searchParams;
   const applicationId = getQueryParam(application);
 
   if (applicationId) notFound();
   notFound();
 }
 
-export async function AddRolePage({ applicationId, mode }: { applicationId: string; mode?: string }) {
+export async function AddRolePage({ applicationId, mode, workingProfile }: { applicationId: string; mode?: string; workingProfile?: string }) {
+  const routeContext = { ...(mode ? { mode } : {}), ...(workingProfile ? { workingProfile } : {}) };
   const details = await getApplicationDetailsForViewerV2(applicationId, { rootMode: mode === 'root' });
   if (!details) notFound();
   if (mode === 'root') await logRootApplicationActivity(applicationId, 'roles/add');
@@ -36,7 +37,7 @@ export async function AddRolePage({ applicationId, mode }: { applicationId: stri
     return (
       <div className="grid gap-8">
         <div className="space-y-4">
-          <BackButton backsTo={applicationHref('/application/roles', applicationId, mode ? { mode } : undefined)} />
+          <BackButton backsTo={applicationHref('/application/roles', applicationId, routeContext)} />
           <TitleSet level={1} title="Add Role" subtitle={`Create a role for ${details.name}.`} titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" />
         </div>
         <Alert variant="destructive">
@@ -57,7 +58,7 @@ export async function AddRolePage({ applicationId, mode }: { applicationId: stri
   return (
     <div className="grid gap-8">
       <div className="space-y-4">
-        <BackButton backsTo={applicationHref('/application/roles', applicationId, mode ? { mode } : undefined)} />
+        <BackButton backsTo={applicationHref('/application/roles', applicationId, routeContext)} />
         <TitleSet level={1} title="Add Role" subtitle={`Create a role for ${details.name}. Permissions are mapped after the role is created.`} titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" />
       </div>
       <RoleCreateForm

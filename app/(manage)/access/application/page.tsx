@@ -11,7 +11,7 @@ import {
   Users,
 } from '@/components/icons';
 import { FlowLink } from '@/components/flow-link';
-import { getApplicationAccessPageData } from '../connection/actions';
+import { getApplicationAccessPageData } from '@/services/manage/access/connection-actions';
 import { AssignAppAccessForm } from '../connection/assign-app-access-form';
 import { RevokeAppAccessButton } from '../connection/revoke-app-access-form';
 import { formMetadata } from '@neup/core/metadata';

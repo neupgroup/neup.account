@@ -8,7 +8,7 @@ import { Button } from '@neup/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@neup/components/ui/card';
 import { Input } from '@neup/components/ui/input';
 import { Label } from '@neup/components/ui/label';
-import { getPasswordResetTokenStatus, resetPasswordWithToken } from './actions';
+import { getPasswordResetTokenStatus, resetPasswordWithToken } from '@/services/auth/password-reset';
 
 // Render the reset form and submit a new password against its one-time link.
 export default function ResetPasswordPage() {

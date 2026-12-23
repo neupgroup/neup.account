@@ -16,7 +16,7 @@ Use this form from the application role creation page to define a role before as
 */
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useToast } from '@neup/core/hooks/useToast';
 import { Button } from '@neup/components/ui/button';
 import { Input } from '@neup/components/ui/input';
@@ -36,6 +36,7 @@ type Props = {
 
 export function RoleCreateForm({ appId, applicableForOptions }: Props) {
   const router = useRouter();
+  const workingProfile = useSearchParams().get('workingProfile')?.trim();
   const { toast } = useToast();
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
@@ -66,7 +67,7 @@ export function RoleCreateForm({ appId, applicableForOptions }: Props) {
     }
 
     toast({ title: 'Role created' });
-    redirectInApp(router, applicationHref(`/application/roles/${result.role.id}`, appId, { mode: 'root' }));
+    redirectInApp(router, applicationHref(`/application/roles/${result.role.id}`, appId, { mode: 'root', ...(workingProfile ? { workingProfile } : {}) }));
     router.refresh();
   };
 
@@ -88,7 +89,7 @@ export function RoleCreateForm({ appId, applicableForOptions }: Props) {
       />
 
       <div className="flex justify-end gap-2">
-        <Button type="outlined" variant="primary" onClick={() => redirectInApp(router, applicationHref('/application/roles', appId, { mode: 'root' }))} htmlType="button">
+        <Button type="outlined" variant="primary" onClick={() => redirectInApp(router, applicationHref('/application/roles', appId, { mode: 'root', ...(workingProfile ? { workingProfile } : {}) }))} htmlType="button">
           Cancel
         </Button>
         <Button variant="primary" type="solid" onClick={handleSubmit} disabled={pending || !name.trim()} htmlType="button">

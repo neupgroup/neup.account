@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { getActiveSession } from '@/services/account/verify';
 import { getRequestAuthToken } from '@/services/auth/request-auth';
 import { resolveAppTokenAuth } from '@/services/auth/appTokenAuth';
-import prisma from '@neup/core/database/prisma';
+import { getBridgeApplicationCredentials, ensureBridgeAccountConnection } from '@/services/bridge/accounts';
 import { getApplicationDefaultRoleId } from '@/services/applications/default-role';
 import { canCreateConnectionForAccount, getCreatableConnectionAccounts } from '@/services/bridge/creatable-connections';
 import { getAccessableAccountsWithPermissions } from '@/services/manage/accounts';
@@ -230,10 +230,7 @@ export async function POST(request: NextRequest) {
         );
     }
 
-    const application = await prisma.application.findUnique({
-        where: { id: appId },
-        select: { id: true, appSecret: true, status: true },
-    });
+    const application = await getBridgeApplicationCredentials(appId);
 
     if (!application) {
         return NextResponse.json(
@@ -283,20 +280,7 @@ export async function POST(request: NextRequest) {
     const defaultRoleId = await getApplicationDefaultRoleId(appId, {
         accountType: targetAccount.accountType,
     });
-    const connection = await prisma.connection.upsert({
-        where: { accountId_appId: { accountId, appId } },
-        update: {},
-        create: {
-            accountId,
-            appId,
-            status: 'active',
-            roleId: defaultRoleId,
-        },
-        select: {
-            id: true,
-            status: true,
-        },
-    });
+    const connection = await ensureBridgeAccountConnection({ accountId, appId, defaultRoleId });
 
     return NextResponse.json({
         success: true,

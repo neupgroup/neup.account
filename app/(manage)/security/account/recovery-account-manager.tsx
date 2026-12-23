@@ -112,7 +112,7 @@ function AddAccountForm({ onAdd, disabled }: { onAdd: (account: RecoveryAccount)
     )
 }
 
-export function RecoveryAccountManager({ initialAccounts }: { initialAccounts: RecoveryAccount[] }) {
+export function RecoveryAccountManager({ initialAccounts, workingProfile }: { initialAccounts: RecoveryAccount[]; workingProfile: string }) {
     const [accounts, setAccounts] = useState(initialAccounts);
     const { toast } = useToast();
 
@@ -142,7 +142,7 @@ export function RecoveryAccountManager({ initialAccounts }: { initialAccounts: R
     const canAddMore = accounts.length < 5;
 
     return (
-        <div>
+        <div data-working-profile={workingProfile}>
              <div className="divide-y divide-border">
                 {accounts.length > 0 ? (
                     accounts.map(acc => (

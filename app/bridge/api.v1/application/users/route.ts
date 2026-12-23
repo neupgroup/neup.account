@@ -1,8 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { permission } from '@neup/logica/permission';
-import { getApplicationUsers } from '@/services/bridge/application-users';
-import { validateSilentSsoOrigin } from '@/services/auth/silent-sso';
-import prisma from '@neup/core/database/prisma';
+import { getApplicationUsers, validateApplicationUsersCaller } from '@/services/bridge/application-users';
 import { writeApplicationDevLog } from '@/services/bridge/dev-logs';
 import { normalizeApplicationId } from '@/services/applications/identifiers';
 
@@ -140,18 +138,6 @@ function readNormalizedBodyValue(body: Record<string, unknown>, canonical: strin
   return null;
 }
 
-function getClientIp(request: NextRequest): string | null {
-  const forwarded = request.headers.get('x-forwarded-for');
-  if (forwarded) {
-    const first = forwarded.split(',')[0]?.trim();
-    if (first) return first;
-  }
-  const cfIp = request.headers.get('cf-connecting-ip')?.trim();
-  if (cfIp) return cfIp;
-  const realIp = request.headers.get('x-real-ip')?.trim();
-  if (realIp) return realIp;
-  return null;
-}
 
 export async function POST(request: NextRequest) {
   const sp = request.nextUrl.searchParams;
@@ -203,38 +189,12 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const app = await prisma.application.findUnique({
-    where: { id: appId },
-    select: { details: true },
-  });
-  const appDetails =
-    app?.details && typeof app.details === 'object'
-      ? (app.details as Record<string, unknown>)
-      : {};
-  const allowDevModeForApp = Boolean(appDetails.allowDevMode);
-  const allowDevIpModeForApp = Boolean(appDetails.allowDevIpMode);
-
-  if (!allowDevModeForApp) {
-    if (origin) {
-      const { valid, appId: originAppId } = await validateSilentSsoOrigin(origin);
-      if (!valid || originAppId !== appId) {
-        return respond({ success: false, error: 'forbidden_invalidOrigin' }, 403);
-      }
-    } else if (!allowDevIpModeForApp) {
-      const clientIp = getClientIp(request);
-      if (!clientIp) {
-        return respond({ success: false, error: 'forbidden_invalidServerIp' }, 403);
-      }
-
-      const serverIp = await prisma.applicationBridge.findFirst({
-        where: { appId, type: 'serverIp', value: clientIp.toLowerCase() },
-        select: { id: true },
-      });
-      if (!serverIp) {
-        return respond({ success: false, error: 'forbidden_invalidServerIp' }, 403);
-      }
-    }
-  }
+  const clientIp = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
+    || request.headers.get('cf-connecting-ip')?.trim()
+    || request.headers.get('x-real-ip')?.trim()
+    || null;
+  const caller = await validateApplicationUsersCaller({ appId, origin, clientIp });
+  if (!caller.valid) return respond({ success: false, error: caller.error }, caller.status);
 
   const result = await getApplicationUsers({
     appId,

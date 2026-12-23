@@ -7,6 +7,9 @@ import { BackButton } from "@neup/components/elements/backButton";
 import { TitleSet } from '@neup/components/elements/titleset';
 import { requireAnyPermission404 } from '@/services/account/permission-guards';
 import { SECURITY_PERMISSION_GROUPS } from '@/inapp/permissions/security-permissions';
+import { getWorkingProfile } from '@/services/account/access-profile-context';
+import { notFound } from 'next/navigation';
+import { withWorkingProfile } from '@/app/(manage)/manage/working-profile-href';
 
 const pagePermissions = [
     permission('neup_account.security.recovery_accounts.view', 'for_individual', 'page'),
@@ -14,13 +17,16 @@ const pagePermissions = [
     permission('neup_account.security.recovery_accounts.remove', 'for_individual', 'page'),
 ];
 
-export default async function RecoveryAccountPage() {
-    await requireAnyPermission404(SECURITY_PERMISSION_GROUPS.recoveryAccounts);
+export default async function RecoveryAccountPage({ searchParams }: { searchParams: Promise<{ workingProfile?: string }> }) {
+    const { workingProfile } = await searchParams;
+    const accountId = await getWorkingProfile(workingProfile);
+    if (!accountId) notFound();
+    await requireAnyPermission404(SECURITY_PERMISSION_GROUPS.recoveryAccounts, accountId);
     const initialAccounts = await getRecoveryAccounts();
 
     return (
         <div className="grid gap-8">
-            <BackButton backsTo="/manage/security" />
+            <BackButton backsTo={withWorkingProfile("/manage/security", workingProfile || accountId)} />
             <div>
                 <h1 className="font-bold tracking-tight text-2xl leading-8">Recovery Accounts</h1>
                 <p className="text-muted-foreground text-sm leading-6">
@@ -43,7 +49,7 @@ export default async function RecoveryAccountPage() {
                                If a recovery contact reports that your account is compromised, your account will be <span className="font-bold">immediately locked</span> to prevent further unauthorized access. You will then need to go through a verification process to regain access.
                             </p>
                         </div>
-                        <RecoveryAccountManager initialAccounts={initialAccounts} />
+                        <RecoveryAccountManager initialAccounts={initialAccounts} workingProfile={workingProfile || accountId} />
                     </CardContent>
                 </Card>
             </div>

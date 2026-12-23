@@ -3,6 +3,7 @@ import { getNotifications } from '@/services/notifications';
 import { ListItem } from '@/components/ui/ListItem';
 import { TitleSet } from '@neup/components/elements/titleset';
 import type { Notification as NotificationType } from '@/services/notifications';
+import { withWorkingProfile } from '@/components/nav-data';
 
 function getNotificationDetails(notification: NotificationType): { iconName: string, message: string, href: string } {
     const defaultHref = '/notifications';
@@ -74,7 +75,8 @@ const formatDate = (isoString: string) => {
 };
 
 
-export async function NotificationsCard({ accountId }: { accountId?: string } = {}) {
+/** Renders notifications for one resolved account and keeps that account in navigation URLs. */
+export async function NotificationsCard({ accountId, workingProfile }: { accountId?: string; workingProfile?: string } = {}) {
     const allNotifications = await getNotifications(accountId);
 
     const prioritizedNotifications = [
@@ -103,7 +105,7 @@ export async function NotificationsCard({ accountId }: { accountId?: string } = 
                         return (
                             <ListItem
                                 key={notification.id}
-                                href={href}
+                                href={withWorkingProfile(href, workingProfile ?? null)}
                                 iconName={iconName}
                                 title={message}
                                 description={formatDate(notification.createdAt)}
@@ -112,7 +114,7 @@ export async function NotificationsCard({ accountId }: { accountId?: string } = 
                     })}
                      {showAllButton && (
                         <ListItem
-                            href="/notifications"
+                            href={withWorkingProfile('/notifications', workingProfile ?? null)}
                             iconName="Bell"
                             title="See all notifications"
                             description={`You have ${prioritizedNotifications.length} total unread notifications.`}

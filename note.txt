@@ -41,9 +41,11 @@ getProfileBasics(auth_token, working_profile) {
     !isSessionValid(auth_token) {
         return error or auth invalid kind of error, whatever we're doing.
     }
-    else {
-        return the payload
+    hasPermissionDoTheAction() {
+        return error that it cant be accessed or so in our format.
     }
+    // if everything is valid.
+    return the value here if the code reaches to this point
 }
 
 now all the apis will be working as dumb, the proxy.ts will run the soft auth, and the sessionCheck will be done by the services itself.

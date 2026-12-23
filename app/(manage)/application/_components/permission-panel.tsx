@@ -16,7 +16,7 @@ This panel powers the top-level permissions page, including search and creation 
 */
 
 import { useMemo, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useToast } from '@neup/core/hooks/useToast';
 import { Button } from '@neup/components/ui/button';
 import { Input } from '@neup/components/ui/input';
@@ -112,6 +112,7 @@ export function PermissionPanel({
   mode,
 }: Props) {
   const router = useRouter();
+  const workingProfile = useSearchParams().get('workingProfile')?.trim();
   const { toast } = useToast();
   const [permissions, setPermissions] = useState<AppPermission[]>(initialPermissions);
   const [search, setSearch] = useState('');
@@ -177,7 +178,7 @@ export function PermissionPanel({
     const createdPermission = result.permission;
     if (result.existing) {
       setAddOpen(false);
-      redirectInApp(router, applicationHref(permissionDetailPath(createdPermission.id), appId, { mode }));
+      redirectInApp(router, applicationHref(permissionDetailPath(createdPermission.id), appId, { mode, ...(workingProfile ? { workingProfile } : {}) }));
       return;
     }
 
@@ -190,7 +191,7 @@ export function PermissionPanel({
     setAddStatus('');
     setAddOpen(false);
     toast({ title: 'Permission created' });
-    redirectInApp(router, applicationHref(permissionDetailPath(createdPermission.id), appId, { mode }));
+    redirectInApp(router, applicationHref(permissionDetailPath(createdPermission.id), appId, { mode, ...(workingProfile ? { workingProfile } : {}) }));
   };
 
   return (
@@ -223,7 +224,7 @@ export function PermissionPanel({
             return (
               <CardGroupItem
                 key={permission.id}
-                href={applicationHref(permissionDetailPath(permission.id), appId, { mode })}
+                href={applicationHref(permissionDetailPath(permission.id), appId, { mode, ...(workingProfile ? { workingProfile } : {}) })}
                 className="items-start"
               >
                 <div className="flex w-full min-w-0 items-start gap-4">

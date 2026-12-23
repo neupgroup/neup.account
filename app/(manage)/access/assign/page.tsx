@@ -9,11 +9,11 @@ import { FlowLink } from '@/components/flow-link';
 import { Clock, UserCircle } from '@/components/icons';
 import { getActiveAccountId } from '@/services/account/verify';
 import { getUserProfile } from '@/services/user';
-import prisma from '@neup/core/database/prisma';
+import { hasPendingDirectAccessInvitation } from '@/services/manage/access/page-data';
 import { getAccessAssetGroup } from '@/services/manage/access/assets';
 import { bulkAssignPermissionsFromForm } from '@/services/manage/access/actions';
 import { AssignPermissionsWizard } from '../_components/assign-permissions-wizard';
-import { getConnectionDetail } from '../connection/actions';
+import { getConnectionDetail } from '@/services/manage/access/connection-actions';
 import { AssignAppAccessForm } from '../connection/assign-app-access-form';
 import {
   getDirectMemberDetail,
@@ -30,7 +30,7 @@ import {
   inviteToPortfolio,
   removeDirectMember,
   removePortfolioMember,
-} from '../_components/actions';
+} from '@/services/manage/access/ui-actions';
 import { DirectMemberAccessForm } from '../_components/direct-member-access-form';
 import { AddUserForm } from '../add-user-form';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
@@ -52,24 +52,6 @@ type PageProps = {
 const NEUPID_LOGO = 'https://neupgroup.com/assets/branding/neup.group/logo.svg';
 const FALLBACK_PHOTO = 'https://neupgroup.com/assets/user.png';
 const DIRECT_CUSTOM_ROLE_PREFIX = 'account.access.';
-
-async function hasPendingDirectInvitation(
-  senderAccountId: string,
-  recipientAccountId: string,
-): Promise<boolean> {
-  const reqs = await prisma.request.findMany({
-    where: {
-      action: 'access_invitation',
-      senderId: senderAccountId,
-      recipientId: recipientAccountId,
-      status: 'pending',
-    },
-    select: { data: true },
-  });
-  return reqs.some(
-    (r) => !(r.data as Record<string, unknown> | null)?.parentPortfolioId,
-  );
-}
 
 async function getPortfolioName(parentPortfolioId: string): Promise<string | null> {
   void parentPortfolioId;
@@ -538,7 +520,7 @@ export default async function AssignPermissionsPage({ searchParams }: PageProps)
     const [detail, ownerProfile, isPendingInvitation, assignmentOptions] = await Promise.all([
       getDirectMemberDetail(activeAccountId, accountId),
       getUserProfile(activeAccountId),
-      hasPendingDirectInvitation(activeAccountId, accountId),
+      hasPendingDirectAccessInvitation(activeAccountId, accountId),
       getDirectAccessAssignmentOptions(selectedOwnerContext),
     ]);
 

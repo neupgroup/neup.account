@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useToast } from '@neup/core/hooks/useToast';
 import { Button } from '@neup/components/ui/button';
 import { Input } from '@neup/components/ui/input';
@@ -20,6 +20,7 @@ type AvailabilityState =
 /** Creates an application after checking its requested identifier is available. */
 export function ApplicationCreateForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { toast } = useToast();
   const [name, setName] = useState('');
   const [appId, setAppId] = useState('');
@@ -73,7 +74,8 @@ export function ApplicationCreateForm() {
       return;
     }
 
-    redirectInApp(router, applicationHref('/application', result.appId));
+    const workingProfile = searchParams.get('workingProfile')?.trim();
+    redirectInApp(router, applicationHref('/application', result.appId, workingProfile ? { workingProfile } : undefined));
     router.refresh();
   };
 

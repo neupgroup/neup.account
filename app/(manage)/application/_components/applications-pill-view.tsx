@@ -56,15 +56,17 @@ function AppRow({
   app,
   showStatus,
   mode,
+  workingProfile,
 }: {
   app: FlatAppItem;
   showStatus?: boolean;
   mode?: string;
+  workingProfile?: string;
 }) {
   const Icon = iconFor(app.icon);
   return (
     <CardGroupItem
-      href={applicationHref('/application', app.id, mode ? { mode } : undefined)}
+      href={applicationHref('/application', app.id, { ...(mode ? { mode } : {}), ...(workingProfile ? { workingProfile } : {}) })}
       className="group justify-between"
     >
       <div className="flex min-w-0 flex-1 items-center justify-between gap-4">
@@ -92,10 +94,14 @@ function AppRow({
   );
 }
 
-function CreateAppRow({ mode }: { mode?: string }) {
+function CreateAppRow({ mode, workingProfile }: { mode?: string; workingProfile?: string }) {
+  const params = new URLSearchParams();
+  if (mode) params.set('mode', mode);
+  if (workingProfile) params.set('workingProfile', workingProfile);
+  const query = params.toString();
   return (
     <CardGroupItem
-      href={mode ? `/application/add?mode=${encodeURIComponent(mode)}` : '/application/add'}
+      href={query ? `/application/add?${query}` : '/application/add'}
       className="group justify-between"
     >
       <div className="flex min-w-0 flex-1 items-center justify-between gap-4">
@@ -130,12 +136,14 @@ type Props = {
   sections: ApplicationSection[];
   canCreateApplication: boolean;
   initialTab?: ApplicationOverviewTab;
+  workingProfile?: string;
 };
 
-export function ApplicationsPillView({ sections, canCreateApplication, initialTab }: Props) {
+export function ApplicationsPillView({ sections, canCreateApplication, initialTab, workingProfile: initialWorkingProfile }: Props) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const mode = searchParams.get('mode') === 'root' ? 'root' : undefined;
+  const workingProfile = initialWorkingProfile || searchParams.get('workingProfile')?.trim() || undefined;
 
   const tabParam = searchParams.get('tab');
   const resolvedTab =
@@ -201,12 +209,13 @@ export function ApplicationsPillView({ sections, canCreateApplication, initialTa
           </div>
         ) : (
           <CardGroup>
-            {showCreate && <CreateAppRow key="create-application" mode={activeMode} />}
+            {showCreate && <CreateAppRow key="create-application" mode={activeMode} workingProfile={workingProfile} />}
             {currentSection.apps.map((app) => (
               <AppRow
                 key={app.id}
                 app={app}
                 mode={activeMode}
+                workingProfile={workingProfile}
                 showStatus={currentSection.label === 'Root'}
               />
             ))}

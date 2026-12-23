@@ -7,6 +7,7 @@ import { SECURITY_HUB_ITEMS } from '@/inapp/permissions/security-permissions';
 import { hasAnyPermission } from '@/inapp/permissions/profile-permissions';
 import { getCurrentAccountPermission } from '@/services/user';
 import { getWorkingProfile } from '@/services/account/access-profile-context';
+import { withWorkingProfile } from '@/app/(manage)/manage/working-profile-href';
 
 const pagePermissions = [
     permission('neup_account.security.password.modify', 'for_individual', 'page'),
@@ -83,7 +84,7 @@ export default async function SecurityPage({ searchParams }: SecurityPageProps) 
             {section.items.map((item) => (
               <CardGroupItem
                 key={item.href}
-                href={item.href}
+                href={withWorkingProfile(item.href, workingProfile || accountId)}
                 title={item.title}
                 description={item.description}
               />

@@ -136,6 +136,15 @@ export async function approveNeupIdRequest(requestId: string, accountId: string,
     }
 
     try {
+        const request = await prisma.request.findUnique({ where: { id: requestId } });
+        if (!request || request.action !== 'neupid_request' || request.senderId !== accountId || request.status !== 'pending') {
+            return { success: false, error: 'NeupID request not found or already processed.' };
+        }
+        const requestData = request.data as Record<string, unknown> | null;
+        const requestedNeupId = String(requestData?.requestedNeupId ?? requestData?.requestedId ?? '').toLowerCase();
+        if (!requestedNeupId || requestedNeupId !== newNeupId.toLowerCase()) {
+            return { success: false, error: 'NeupID does not match the pending request.' };
+        }
         await prisma.$transaction(async (tx) => {
             await tx.request.update({
                 where: { id: requestId },
@@ -190,7 +199,7 @@ export async function denyNeupIdRequest(requestId: string): Promise<{success: bo
     
     try {
         const request = await prisma.request.findUnique({ where: { id: requestId } });
-        if (!request) return { success: false, error: 'Request not found.' };
+        if (!request || request.action !== 'neupid_request' || request.status !== 'pending') return { success: false, error: 'Request not found or already processed.' };
 
         await prisma.$transaction(async (tx) => {
             await tx.request.update({

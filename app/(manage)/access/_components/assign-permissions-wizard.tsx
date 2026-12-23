@@ -11,7 +11,7 @@ import {
   ChevronRight,
   ChevronLeft,
 } from "@/components/icons";
-import { getSelectableAssets, type AssetType, type SelectableAsset } from "./actions";
+import { getSelectableAssets, type AssetType, type SelectableAsset } from '@/services/manage/access/ui-actions';
 import {
   getRolesForAssetType,
   getMemberAssetGrants,

@@ -10,7 +10,7 @@ import { getQueryParam } from '@/app/(manage)/application/_lib/query-param';
 
 type Props = {
   params: Promise<{ appid: string }>;
-  searchParams: Promise<{ mode?: string; role?: string | string[] }>;
+  searchParams: Promise<{ mode?: string; role?: string | string[]; workingProfile?: string }>;
 };
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
@@ -27,6 +27,6 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
 
 export default async function ApplicationUsersCanonicalPage({ params, searchParams }: Props) {
   const { appid } = await params;
-  const { mode, role } = await searchParams;
-  return ApplicationUsersPage({ applicationId: appid, mode, role: getQueryParam(role) });
+  const { mode, role, workingProfile } = await searchParams;
+  return ApplicationUsersPage({ applicationId: appid, mode, role: getQueryParam(role), workingProfile });
 }

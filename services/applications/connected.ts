@@ -3,7 +3,7 @@
 // Handles applications the user has connected to or signed into.
 
 import prisma from '@neup/core/database/prisma';
-import { getPersonalAccountId } from '@/services/account/verify';
+import { getActiveAccountId, getPersonalAccountId } from '@/services/account/verify';
 import { logError } from '@neup/logica/logger/files';
 import type { Application } from '@/services/applications/types';
 
@@ -32,8 +32,8 @@ function isInternalApp(appId: string): boolean {
 }
 
 // Returns applications the user is connected to, split by first/third party.
-export async function getConnectedApplications(): Promise<ConnectedApplications> {
-    const accountId = await getPersonalAccountId();
+export async function getConnectedApplications(targetAccountId?: string): Promise<ConnectedApplications> {
+    const accountId = await getActiveAccountId(targetAccountId);
     if (!accountId) return { firstParty: [], thirdParty: [] };
 
     try {

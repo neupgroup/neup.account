@@ -21,6 +21,7 @@ type Props = {
     page?: string;
     pageSize?: string;
     mode?: string;
+    workingProfile?: string;
   }>;
 };
 
@@ -41,6 +42,7 @@ export async function ApplicationLogsPage({
     page?: string;
     pageSize?: string;
     mode?: string;
+    workingProfile?: string;
   };
 }) {
   const DEFAULT_PAGE = 1;
@@ -61,9 +63,12 @@ export async function ApplicationLogsPage({
   const page = normalizePositiveInt(searchParams.page, DEFAULT_PAGE);
   const pageSize = normalizePageSize(searchParams.pageSize);
   const mode = searchParams.mode?.trim();
+  const workingProfile = searchParams.workingProfile?.trim();
+  const routeContext = { ...(mode ? { mode } : {}), ...(workingProfile ? { workingProfile } : {}) };
 
   const canonical = new URLSearchParams();
   if (mode) canonical.set('mode', mode);
+  if (workingProfile) canonical.set('workingProfile', workingProfile);
   canonical.set('page', String(page));
   canonical.set('pageSize', String(pageSize));
 
@@ -91,7 +96,7 @@ export async function ApplicationLogsPage({
   return (
     <div className="grid gap-6">
       <div className="space-y-4">
-        <BackButton backsTo={applicationHref('/application', applicationId, mode ? { mode } : undefined)} />
+        <BackButton backsTo={applicationHref('/application', applicationId, routeContext)} />
         <TitleSet level={1}
           title="Development Logs"
           subtitle={`Request/response debug logs for ${details.name}. Logs are captured only while app status is development.`}
@@ -132,7 +137,7 @@ export async function ApplicationLogsPage({
             ) : null}
           </div>
           <div className="flex items-center justify-end gap-2">
-            <FlowLinkButton type="outlined" variant="primary" size="sm" disabled={logPage.page <= 1} href={applicationHref('/application/logs', applicationId, { ...(mode ? { mode } : {}), page: String(logPage.page - 1), pageSize: String(logPage.pageSize) })}>
+            <FlowLinkButton type="outlined" variant="primary" size="sm" disabled={logPage.page <= 1} href={applicationHref('/application/logs', applicationId, { ...routeContext, page: String(logPage.page - 1), pageSize: String(logPage.pageSize) })}>
 
                 Previous
 
@@ -140,7 +145,7 @@ export async function ApplicationLogsPage({
             <span className="text-sm text-muted-foreground">
               Page {logPage.page} of {logPage.totalPages}
             </span>
-            <FlowLinkButton type="outlined" variant="primary" size="sm" disabled={logPage.page >= logPage.totalPages} href={applicationHref('/application/logs', applicationId, { ...(mode ? { mode } : {}), page: String(logPage.page + 1), pageSize: String(logPage.pageSize) })}>
+            <FlowLinkButton type="outlined" variant="primary" size="sm" disabled={logPage.page >= logPage.totalPages} href={applicationHref('/application/logs', applicationId, { ...routeContext, page: String(logPage.page + 1), pageSize: String(logPage.pageSize) })}>
 
                 Next
 

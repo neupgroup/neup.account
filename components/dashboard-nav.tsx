@@ -8,11 +8,11 @@ import { Button } from "@neup/components/ui/button"
 import { type NavSection, navItems, allPermissionsMap, withWorkingProfile } from "./nav-data"
 import { Skeleton } from "@neup/components/ui/skeleton";
 import { useSession } from "@/inapp/auth/session-context";
+import { getWorkingProfileSummary } from "@/components/working-profile-summary";
 import { switchToPersonal } from "@/services/auth/switch";
 import { hasAnyPermission, PROFILE_NAV_PERMISSIONS } from "@/inapp/permissions/profile-permissions";
 import { DATA_PRIVACY_NAV_PERMISSIONS } from "@/inapp/permissions/data-permissions";
 import { ACCESS_VIEW_PERMISSIONS } from "@/inapp/permissions/access-view-permissions";
-import { APP_BASE_PATH } from '@neup/core/appconfig';
 import { ArrowLeft } from '@/components/icons';
 
 const componentPermissions = [
@@ -40,46 +40,22 @@ export function DashboardNav() {
         if (!workingProfile) {
             setWorkingProfileNeupId(null);
             setWorkingProfileName(null);
-            return () => {
-                isMounted = false;
-            };
+            return () => { isMounted = false; };
         }
 
-        const fetchWorkingProfile = async () => {
-            try {
-                const sessionUrl = new URL(`${APP_BASE_PATH}/bridge/api.v1/auth/me`, window.location.origin);
-                sessionUrl.searchParams.set('workingProfile', workingProfile);
-                const response = await fetch(sessionUrl.toString(), {
-                    cache: 'no-store',
-                    credentials: 'include',
-                });
-
-                if (!response.ok) {
-                    if (isMounted) {
-                        setWorkingProfileNeupId(null);
-                        setWorkingProfileName(null);
-                    }
-                    return;
-                }
-
-                const data = await response.json().catch(() => null);
+        getWorkingProfileSummary(workingProfile)
+            .then((summary) => {
                 if (!isMounted) return;
+                setWorkingProfileNeupId(summary?.neupIdPrimary ?? null);
+                setWorkingProfileName(summary?.nameDisplay ?? null);
+            })
+            .catch(() => {
+                if (!isMounted) return;
+                setWorkingProfileNeupId(null);
+                setWorkingProfileName(null);
+            });
 
-                const profileInfo = data && typeof data === 'object' ? (data as { profileInfo?: { neupIdPrimary?: string; nameDisplay?: string } }).profileInfo : null;
-                setWorkingProfileNeupId(profileInfo?.neupIdPrimary || null);
-                setWorkingProfileName(profileInfo?.nameDisplay || null);
-            } catch {
-                if (isMounted) {
-                    setWorkingProfileNeupId(null);
-                    setWorkingProfileName(null);
-                }
-            }
-        };
-
-        void fetchWorkingProfile();
-        return () => {
-            isMounted = false;
-        };
+        return () => { isMounted = false; };
     }, [workingProfile]);
 
     const handleSwitchBack = () => {

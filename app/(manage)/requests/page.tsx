@@ -1,18 +1,20 @@
 import { Suspense } from 'react';
-import { checkPermissions } from '@/services/user';
 import { getAllRequests } from '@/services/manage/requests/all';
 import { REQUEST_TYPE_LABELS } from '@/services/manage/requests/types';
-import { Alert, AlertDescription, AlertTitle } from '@neup/components/ui/alert';
 import { Card, CardContent } from '@neup/components/ui/card';
 import { Badge } from '@neup/components/ui/badge';
-import { Ban, ChevronRight } from '@/components/icons';
+import { ChevronRight } from '@/components/icons';
 import { FlowLink } from '@/components/flow-link';
 import Link from 'next/link';
 import { cn } from '@neup/core/utils';
 import { permission } from '@neup/logica/permission';
+import { getWorkingProfile } from '@/services/account/access-profile-context';
+import { requireAnyPermission404 } from '@/services/account/permission-guards';
+import { withWorkingProfile } from '@/app/(manage)/manage/working-profile-href';
+import { notFound } from 'next/navigation';
 
 type Props = {
-  searchParams: Promise<{ type?: string; application?: string }>;
+  searchParams: Promise<{ type?: string; application?: string; workingProfile?: string }>;
 };
 
 const pagePermissions = [
@@ -67,18 +69,11 @@ function formatHumanReadableTimestamp(value?: string) {
   return `${years} year${years === 1 ? '' : 's'} ago`;
 }
 
-async function RequestsList({ type, application }: { type?: string; application?: string }) {
-  const canView = await checkPermissions(['requests.root_approval.view']);
+async function RequestsList({ type, application, workingProfile }: { type?: string; application?: string; workingProfile: string }) {
+  const accountId = await getWorkingProfile(workingProfile);
+  if (!accountId) notFound();
+  await requireAnyPermission404(['requests.root_approval.view'], accountId);
 
-  if (!canView) {
-    return (
-      <Alert variant="destructive">
-        <Ban className="h-4 w-4" />
-        <AlertTitle>Permission Denied</AlertTitle>
-        <AlertDescription>You do not have permission to view requests.</AlertDescription>
-      </Alert>
-    );
-  }
 
   const requests = await getAllRequests({ type, application });
 
@@ -99,7 +94,7 @@ async function RequestsList({ type, application }: { type?: string; application?
           {requests.map((req) => (
             <FlowLink
               key={req.id}
-              href={`/requests/${req.id}`}
+              href={withWorkingProfile(`/requests/${req.id}`, workingProfile)}
               className="group flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-muted/40"
             >
               <div className="min-w-0 space-y-0.5">
@@ -129,7 +124,7 @@ async function RequestsList({ type, application }: { type?: string; application?
 }
 
 export default async function RequestsPage({ searchParams }: Props) {
-  const { type, application } = await searchParams;
+  const { type, application, workingProfile } = await searchParams;
 
   return (
     <div className="grid gap-6">
@@ -145,8 +140,8 @@ export default async function RequestsPage({ searchParams }: Props) {
         {TYPE_FILTERS.map((filter) => {
           const isActive = filter.key === type || (!filter.key && !type);
           const href = filter.key
-            ? `/requests?type=${filter.key}${application ? `&application=${application}` : ''}`
-            : `/requests${application ? `?application=${application}` : ''}`;
+            ? withWorkingProfile(`/requests?type=${filter.key}${application ? `&application=${application}` : ''}`, workingProfile)
+            : withWorkingProfile(`/requests${application ? `?application=${application}` : ''}`, workingProfile);
           return (
             <Link
               key={filter.label}
@@ -173,7 +168,7 @@ export default async function RequestsPage({ searchParams }: Props) {
           </Card>
         }
       >
-        <RequestsList type={type} application={application} />
+        <RequestsList type={type} application={application} workingProfile={workingProfile || ""} />
       </Suspense>
     </div>
   );

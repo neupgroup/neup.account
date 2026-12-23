@@ -21,12 +21,12 @@ This route serves `/application/[appid]/permissions/[permid]` and preserves `mod
 
 type Props = {
   params: Promise<{ appid: string; permid: string }>;
-  searchParams: Promise<{ mode?: string }>;
+  searchParams: Promise<{ mode?: string; workingProfile?: string }>;
 };
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { appid, permid } = await params;
-  const { mode } = await searchParams;
+  const { mode, workingProfile } = await searchParams;
   const details = await getApplicationDetailsForViewerV2(appid, { rootMode: mode === 'root' });
   const permissions = await getAppPermissions(appid);
   const permission = permissions.find((item) => item.id === permid);
@@ -42,11 +42,12 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
 
 export default async function ApplicationPermissionDetailCanonicalPage({ params, searchParams }: Props) {
   const { appid, permid } = await params;
-  const { mode } = await searchParams;
+  const { mode, workingProfile } = await searchParams;
 
   return ApplicationPermissionsPage({
     applicationId: appid,
     permissionId: permid,
     mode,
+    workingProfile,
   });
 }

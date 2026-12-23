@@ -4,7 +4,7 @@ import { BackButton } from '@neup/components/elements/backButton';
 import { Card, CardContent, CardHeader, CardTitle } from '@neup/components/ui/card';
 import { AppWindow, ChevronRight, Users } from '@/components/icons';
 import { FlowLink } from '@/components/flow-link';
-import { getConnectionPageData } from './actions';
+import { getConnectionPageData } from '@/services/manage/access/connection-actions';
 import { formMetadata } from '@neup/core/metadata';
 import { ACCESS_CONNECTION_VIEW_PERMISSIONS } from '@/inapp/permissions/access-view-permissions';
 import { permission } from '@neup/logica/permission';

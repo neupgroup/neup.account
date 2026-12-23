@@ -165,7 +165,7 @@ function UserListSkeleton() {
  *
  * ::end
  */
-function UsersListInner({ appId, roleId }: { appId: string; roleId?: string }) {
+function UsersListInner({ appId, roleId, workingProfile }: { appId: string; roleId?: string; workingProfile?: string }) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const mode = searchParams.get('mode');
@@ -203,6 +203,7 @@ function UsersListInner({ appId, roleId }: { appId: string; roleId?: string }) {
   const syncUrl = useCallback((query: string, status: string, since: string, nextSort: AppUserSortKey) => {
     const params: Record<string, string | undefined> = {};
     if (mode) params.mode = mode;
+    if (workingProfile) params.workingProfile = workingProfile;
     if (currentRoleId) params.role = currentRoleId;
     if (query.trim()) params.query = query.trim();
     if (status !== 'all') params.status = status;
@@ -213,7 +214,7 @@ function UsersListInner({ appId, roleId }: { appId: string; roleId?: string }) {
     const currentHref = `${window.location.pathname}${window.location.search}`;
     if (href === currentHref || `${APP_BASE_PATH}${href}` === currentHref) return;
     redirectInApp(router, href, { replace: true, scroll: false });
-  }, [appId, currentRoleId, mode, router]);
+  }, [appId, currentRoleId, mode, router, workingProfile]);
 
   useEffect(() => {
     const t = setTimeout(() => { setDebouncedSearch(search); setPage(1); }, 300);
@@ -249,6 +250,7 @@ function UsersListInner({ appId, roleId }: { appId: string; roleId?: string }) {
 
   const detailLinkParams = {
     mode: mode ?? undefined,
+    workingProfile,
     role: currentRoleId,
     query: debouncedSearch.trim() || undefined,
     status: activeStatus !== 'all' ? activeStatus : undefined,
@@ -398,10 +400,10 @@ function UsersListInner({ appId, roleId }: { appId: string; roleId?: string }) {
   );
 }
 
-export function UsersList({ appId, roleId }: { appId: string; roleId?: string }) {
+export function UsersList({ appId, roleId, workingProfile }: { appId: string; roleId?: string; workingProfile?: string }) {
   return (
     <Suspense fallback={<UserListSkeleton />}>
-      <UsersListInner appId={appId} roleId={roleId} />
+      <UsersListInner appId={appId} roleId={roleId} workingProfile={workingProfile} />
     </Suspense>
   );
 }

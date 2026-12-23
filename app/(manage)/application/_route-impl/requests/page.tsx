@@ -20,7 +20,8 @@ export default async function ApplicationRequestsQueryPage({ searchParams }: Pro
   notFound();
 }
 
-export async function ApplicationRequestsPage({ applicationId, mode }: { applicationId: string; mode?: string }) {
+export async function ApplicationRequestsPage({ applicationId, mode, workingProfile }: { applicationId: string; mode?: string; workingProfile?: string }) {
+  const routeContext = { ...(mode ? { mode } : {}), ...(workingProfile ? { workingProfile } : {}) };
   const details = await getApplicationDetailsForViewerV2(applicationId, { rootMode: mode === 'root' });
   if (!details) notFound();
   if (mode === 'root') await logRootApplicationActivity(applicationId, 'requests');
@@ -55,7 +56,7 @@ export async function ApplicationRequestsPage({ applicationId, mode }: { applica
 
   return (
     <div className="grid gap-6">
-      <BackButton backsTo={applicationHref('/application', applicationId, mode ? { mode } : undefined)} />
+      <BackButton backsTo={applicationHref('/application', applicationId, routeContext)} />
 
       <div>
         <h1 className="font-bold tracking-tight text-2xl leading-8">Requests</h1>
@@ -75,7 +76,7 @@ export async function ApplicationRequestsPage({ applicationId, mode }: { applica
               {requests.map((request) => (
                 <FlowLink
                   key={request.id}
-                  href={`/requests/${request.id}`}
+                  href={applicationHref(`/requests/${request.id}`, applicationId, routeContext)}
                   className="group flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-muted/40"
                 >
                   <div className="min-w-0 space-y-0.5">

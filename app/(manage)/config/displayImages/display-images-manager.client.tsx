@@ -24,9 +24,10 @@ type Props = {
   canAdd: boolean;
   canDelete: boolean;
   canUpdate: boolean;
+  workingProfile: string;
 };
 
-export function DisplayImagesManager({ initialResources, canAdd, canDelete, canUpdate }: Props) {
+export function DisplayImagesManager({ initialResources, canAdd, canDelete, canUpdate, workingProfile }: Props) {
   const [resources, setResources] = useState<ManagedResource[]>(initialResources);
   const [isPending, startTransition] = useTransition();
   const [type, setType] = useState<(typeof resourceTypeOptions)[number]['value']>('display_image');
@@ -55,7 +56,7 @@ export function DisplayImagesManager({ initialResources, canAdd, canDelete, canU
     formData.append('title', title);
 
     startTransition(async () => {
-      const result = await createResource(formData);
+      const result = await createResource(formData, workingProfile);
       if (!result.success || !result.resource) {
         toast({ variant: 'destructive', title: 'Create failed', description: result.error || 'Unable to create resource.' });
         return;
@@ -75,7 +76,7 @@ export function DisplayImagesManager({ initialResources, canAdd, canDelete, canU
     formData.append('resourceId', resourceId);
 
     startTransition(async () => {
-      const result = await deleteResource(formData);
+      const result = await deleteResource(formData, workingProfile);
       if (!result.success) {
         toast({ variant: 'destructive', title: 'Delete failed', description: result.error || 'Unable to delete resource.' });
         return;
@@ -97,7 +98,7 @@ export function DisplayImagesManager({ initialResources, canAdd, canDelete, canU
     formData.append('title', (titleDrafts[resourceId] || '').trim());
 
     startTransition(async () => {
-      const result = await updateResourceTitle(formData);
+      const result = await updateResourceTitle(formData, workingProfile);
       if (!result.success || !result.resource) {
         toast({ variant: 'destructive', title: 'Update failed', description: result.error || 'Unable to update title.' });
         return;

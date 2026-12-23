@@ -109,7 +109,7 @@ export default async function ProfilePage({ searchParams }: PageProps) {
             />
 
             <ProfileInitialDataProvider value={profileInitialData}>
-                <ProfileSections accountType={accountProfile.accountType ?? 'individual'} />
+                <ProfileSections accountId={accountId} accountType={accountProfile.accountType ?? 'individual'} />
             </ProfileInitialDataProvider>
 
         </div>

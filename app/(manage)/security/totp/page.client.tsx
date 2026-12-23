@@ -11,6 +11,7 @@ import { Skeleton } from '@neup/components/ui/skeleton';
 import { Alert, AlertDescription, AlertTitle } from '@neup/components/ui/alert';
 import { getTotpStatus, generateTotpSecret, verifyAndEnableTotp, disableTotp, getServerTime } from '@/services/security/totp';
 import { Smartphone, Loader2, Clock } from '@/components/icons';
+import { withWorkingProfile } from '@/app/(manage)/manage/working-profile-href';
 import { BackButton } from '@neup/components/elements/backButton';
 import { TitleSet } from '@neup/components/elements/titleset';
 
@@ -59,7 +60,7 @@ function ServerTimeDisplay() {
     );
 }
 
-export default function AuthenticatorAppPage() {
+export default function AuthenticatorAppPage({ workingProfile }: { workingProfile: string }) {
     const [isEnabled, setIsEnabled] = useState<boolean | null>(null);
     const [setupState, setSetupState] = useState<SetupState>(null);
     const [isPending, startTransition] = useTransition();
@@ -190,7 +191,7 @@ export default function AuthenticatorAppPage() {
 
     return (
         <div className="grid gap-8">
-            <BackButton backsTo="/manage/security" />
+            <BackButton backsTo={withWorkingProfile("/manage/security", workingProfile)} />
             <div>
                 <h1 className="font-bold tracking-tight text-2xl leading-8">Authenticator App</h1>
                 <p className="text-muted-foreground text-sm leading-6">

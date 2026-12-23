@@ -25,7 +25,32 @@ export type AccountTokenPayload = {
   skey: string;
   nid?: string;
   guest?: 1;
+  exp?: number;
 };
+
+/** Decodes a base64url token part and rejects invalid UTF-8/JSON input upstream. */
+function decodePayload(body: string): AccountTokenPayload | null {
+  try {
+    const parsed: unknown = JSON.parse(base64urlDecode(body));
+    if (!parsed || typeof parsed !== 'object') return null;
+
+    const payload = parsed as Record<string, unknown>;
+    if (
+      typeof payload.aid !== 'string' || !payload.aid.trim() ||
+      typeof payload.sid !== 'string' || !payload.sid.trim() ||
+      typeof payload.skey !== 'string' || !payload.skey.trim()
+    ) return null;
+    if (payload.nid !== undefined && typeof payload.nid !== 'string') return null;
+    if (payload.guest !== undefined && payload.guest !== 1) return null;
+    if (payload.exp !== undefined && (typeof payload.exp !== 'number' || !Number.isFinite(payload.exp))) return null;
+    if (payload.guest === 1 && payload.nid) return null;
+    if (typeof payload.exp === 'number' && payload.exp * 1000 <= Date.now()) return null;
+
+    return payload as AccountTokenPayload;
+  } catch {
+    return null;
+  }
+}
 
 function normalizePem(pem: string): string {
   const normalized = pem.trim().replace(/\\n/g, '\n');
@@ -102,12 +127,7 @@ export async function verifyAccountToken(token: string): Promise<AccountTokenPay
     if (requireKeys()) {
       return null;
     }
-
-    try {
-      return JSON.parse(base64urlDecode(body)) as AccountTokenPayload;
-    } catch {
-      return null;
-    }
+    return decodePayload(body);
   }
 
   const publicKey = loadPublicKey();
@@ -116,15 +136,14 @@ export async function verifyAccountToken(token: string): Promise<AccountTokenPay
     if (requireKeys()) {
       return null;
     }
-
-    try {
-      return JSON.parse(base64urlDecode(body)) as AccountTokenPayload;
-    } catch {
-      return null;
-    }
+    return decodePayload(body);
   }
 
   try {
+    const parsedHeader: unknown = JSON.parse(base64urlDecode(header));
+    if (!parsedHeader || typeof parsedHeader !== 'object' || (parsedHeader as Record<string, unknown>).alg !== 'RS256') {
+      return null;
+    }
     const { createVerify } = await import('crypto');
     const signingInput = `${header}.${body}`;
     const verify = createVerify('RSA-SHA256');
@@ -137,7 +156,7 @@ export async function verifyAccountToken(token: string): Promise<AccountTokenPay
     const valid = verify.verify(publicKey, sigBuffer);
     if (!valid) return null;
 
-    return JSON.parse(base64urlDecode(body)) as AccountTokenPayload;
+    return decodePayload(body);
   } catch {
     return null;
   }

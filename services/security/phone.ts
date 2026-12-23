@@ -7,7 +7,7 @@ import { logError } from '@neup/logica/logger/files';
 import { phoneFormSchema } from '@/services/security/schema';
 import { z } from 'zod';
 import { revalidatePath } from 'next/cache';
-import { getPersonalAccountId } from '@/services/account/verify';
+import { getActiveAccountId } from '@/services/account/verify';
 import { createNotification } from '../notifications';
 import { requireAnyPermission404 } from '@/services/account/permission-guards';
 
@@ -25,7 +25,7 @@ const servicePermissions = [
 export async function getRecoveryPhone(): Promise<string | null> {
     await requireAnyPermission404(['neup_account.security.recovery_phone.view']);
     
-    const accountId = await getPersonalAccountId();
+    const accountId = await getActiveAccountId();
     if (!accountId) return null;
 
     try {
@@ -50,7 +50,7 @@ export async function getRecoveryPhone(): Promise<string | null> {
 export async function addRecoveryPhone(data: z.infer<typeof phoneFormSchema>): Promise<{ success: boolean; error?: string; }> {
     await requireAnyPermission404(['neup_account.security.recovery_phone.add']);
     
-    const accountId = await getPersonalAccountId();
+    const accountId = await getActiveAccountId();
     if (!accountId) {
         return { success: false, error: "User not authenticated." };
     }
@@ -106,7 +106,7 @@ export async function addRecoveryPhone(data: z.infer<typeof phoneFormSchema>): P
 export async function removeRecoveryPhone(): Promise<{ success: boolean; error?: string; }> {
     await requireAnyPermission404(['neup_account.security.recovery_phone.remove']);
 
-    const accountId = await getPersonalAccountId();
+    const accountId = await getActiveAccountId();
     if (!accountId) {
         return { success: false, error: "User not authenticated." };
     }

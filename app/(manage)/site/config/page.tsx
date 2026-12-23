@@ -7,6 +7,8 @@ import { checkPermissions } from '@/services/user';
 import { TitleSet } from '@neup/components/elements/titleset';
 import { formMetadata } from '@neup/core/metadata';
 import { permission } from '@neup/logica/permission';
+import { getWorkingProfile } from '@/services/account/access-profile-context';
+import { withWorkingProfile } from '@/app/(manage)/manage/working-profile-href';
 
 export const metadata: Metadata = formMetadata({ title: 'Site Configuration' });
 
@@ -36,7 +38,10 @@ const configItems = [
   },
 ];
 
-export default async function SiteConfigPage() {
+export default async function SiteConfigPage({ searchParams }: { searchParams: Promise<{ workingProfile?: string }> }) {
+  const { workingProfile } = await searchParams;
+  const accountId = await getWorkingProfile(workingProfile);
+  if (!accountId) notFound();
   const [canViewPaymentConfig, canViewDisplayImages] = await Promise.all([
     checkPermissions(['root.payment_config.view']),
     checkPermissions(['root.display_images.view']),
@@ -53,7 +58,7 @@ export default async function SiteConfigPage() {
 
   return (
     <div className="grid gap-8">
-      <BackButton backsTo="/home" />
+      <BackButton backsTo={withWorkingProfile("/home", workingProfile || accountId)} />
 
       <TitleSet level={1}
         title="Configurations"
@@ -64,7 +69,7 @@ export default async function SiteConfigPage() {
 
       <CardGroup>
         {visibleItems.map((item) => (
-          <CardGroupItem key={item.href} href={item.href} className="min-h-24">
+          <CardGroupItem key={item.href} href={withWorkingProfile(item.href, workingProfile || accountId)} className="min-h-24">
             <div className="flex min-w-0 flex-1 items-center gap-4">
               <span className="shrink-0 rounded-lg bg-primary/10 p-2 text-primary">
                 <item.icon className="h-5 w-5" />

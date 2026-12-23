@@ -5,23 +5,24 @@ import { TitleSet } from '@neup/components/elements/titleset';
 import { Alert, AlertDescription, AlertTitle } from '@neup/components/ui/alert';
 import { ShieldAlert } from 'lucide-react';
 import { AppEditForm } from '@/app/(manage)/application/_components/app-edit-form';
-import prisma from '@neup/core/database/prisma';
+import { hasPendingApplicationChange } from '@/services/manage/access/page-data';
 import { getActiveAccountId } from '@/services/account/verify';
 import { applicationHref, getQueryParam } from '@/app/(manage)/application/_lib/query-param';
 
 type Props = {
-  searchParams: Promise<{ application?: string | string[]; mode?: string }>;
+  searchParams: Promise<{ application?: string | string[]; mode?: string; workingProfile?: string }>;
 };
 
 export default async function ApplicationEditQueryPage({ searchParams }: Props) {
-  const { application, mode } = await searchParams;
+  const { application, mode, workingProfile } = await searchParams;
   const applicationId = getQueryParam(application);
 
   if (applicationId) notFound();
   notFound();
 }
 
-export async function ApplicationEditPage({ applicationId, mode }: { applicationId: string; mode?: string }) {
+export async function ApplicationEditPage({ applicationId, mode, workingProfile }: { applicationId: string; mode?: string; workingProfile?: string }) {
+  const routeContext = { ...(mode ? { mode } : {}), ...(workingProfile ? { workingProfile } : {}) };
   const details = await getApplicationDetailsForViewerV2(applicationId, { rootMode: mode === 'root' });
   if (!details) notFound();
   if (mode === 'root') await logRootApplicationActivity(applicationId, 'edit');
@@ -31,7 +32,7 @@ export async function ApplicationEditPage({ applicationId, mode }: { application
     return (
       <div className="grid gap-8">
         <div className="space-y-4">
-          <BackButton backsTo={applicationHref('/application', applicationId, mode ? { mode } : undefined)} />
+          <BackButton backsTo={applicationHref('/application', applicationId, routeContext)} />
           <TitleSet level={1} title="Basic Information" subtitle="Application details." titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" />
         </div>
         <Alert variant="destructive">
@@ -46,7 +47,7 @@ export async function ApplicationEditPage({ applicationId, mode }: { application
   return (
     <div className="grid gap-8">
       <div className="space-y-4">
-        <BackButton backsTo={applicationHref('/application', applicationId, mode ? { mode } : undefined)} />
+        <BackButton backsTo={applicationHref('/application', applicationId, routeContext)} />
         <TitleSet level={1}
           title="Basic Information"
           subtitle={`Update the details for ${details.name}.`}
@@ -63,13 +64,8 @@ export async function ApplicationEditPage({ applicationId, mode }: { application
         initialWebsite={details.website}
         initialStatus={details.status ?? 'development'}
         hasPendingRequest={await (async () => {
-          const accountId = await getActiveAccountId();
-          if (!accountId) return false;
-          const existing = await prisma.request.findFirst({
-            where: { action: 'applicationChange', status: 'pending', senderId: accountId },
-            select: { id: true },
-          });
-          return !!existing;
+          const accountId = await getActiveAccountId(workingProfile);
+          return accountId ? hasPendingApplicationChange(accountId) : false;
         })()}
       />
     </div>

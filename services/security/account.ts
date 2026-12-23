@@ -2,7 +2,7 @@
  
  import { permission } from '@neup/logica/permission';
  import prisma from '@neup/core/database/prisma';
-import { getPersonalAccountId } from '@/services/account/verify';
+import { getActiveAccountId } from '@/services/account/verify';
 import { logError } from '@neup/logica/logger/files';
 import { getUserProfile } from '@/services/user';
 import { revalidatePath } from 'next/cache';
@@ -46,7 +46,7 @@ const statusOrder: Record<RecoveryAccount['status'], number> = {
 export async function getRecoveryAccounts(): Promise<RecoveryAccount[]> {
    await requireAnyPermission404(['neup_account.security.recovery_accounts.view']);
  
-   const accessTo = await getPersonalAccountId();
+   const accessTo = await getActiveAccountId();
    if (!accessTo) return [];
  
    try {
@@ -98,7 +98,7 @@ export async function getRecoveryAccounts(): Promise<RecoveryAccount[]> {
 export async function addRecoveryAccount(formData: FormData): Promise<{ success: boolean; error?: string; newAccount?: RecoveryAccount }> {
    await requireAnyPermission404(['neup_account.security.recovery_accounts.add']);
  
-   const accessTo = await getPersonalAccountId();
+   const accessTo = await getActiveAccountId();
    if (!accessTo) return { success: false, error: 'User not authenticated.' };
  
    const validation = addAccountSchema.safeParse({ neupId: formData.get('neupId') });
@@ -178,7 +178,7 @@ export async function addRecoveryAccount(formData: FormData): Promise<{ success:
 export async function removeRecoveryAccount(id: string): Promise<{ success: boolean; error?: string }> {
    await requireAnyPermission404(['neup_account.security.recovery_accounts.remove']);
  
-   const accessTo = await getPersonalAccountId();
+   const accessTo = await getActiveAccountId();
    if (!accessTo) return { success: false, error: 'User not authenticated.' };
  
    try {

@@ -29,6 +29,7 @@ import { Alert, AlertDescription, AlertTitle } from "@neup/components/ui/alert";
 import { TitleSet } from '@neup/components/elements/titleset';
 import { useSearchParams } from 'next/navigation';
 import { CardGroup, CardGroupItem, CardGroupSkeleton } from '@/components/ui/card-group';
+import { withWorkingProfile } from './working-profile-href';
 
 const PAGE_SIZE = 10;
 
@@ -47,7 +48,7 @@ function StatusDot({ status }: { status: string | null }) {
     return <span className={`inline-block h-2 w-2 rounded-full shrink-0 ${color}`} />;
 }
 
-function AccountRow({ acc }: { acc: AccountBasics }) {
+function AccountRow({ acc, workingProfile }: { acc: AccountBasics; workingProfile?: string }) {
     const lastActive = acc.lastActivityAt
         ? new Date(acc.lastActivityAt).toLocaleString(undefined, {
               dateStyle: 'medium',
@@ -56,7 +57,7 @@ function AccountRow({ acc }: { acc: AccountBasics }) {
         : null;
 
     return (
-        <CardGroupItem href={`/manage/${acc.id}`}>
+        <CardGroupItem href={withWorkingProfile(`/manage/${acc.id}`, workingProfile)}>
             <div className="flex min-w-0 flex-1 items-center gap-4">
                 <Avatar className="h-9 w-9 rounded-md shrink-0">
                     <AvatarImage src={acc.displayImage ?? undefined} alt={acc.displayName ?? ''} className="object-cover" />
@@ -107,6 +108,7 @@ function AccountListSkeleton() {
 
 function AccountsPageInner() {
     const searchParams = useSearchParams();
+    const workingProfile = searchParams.get('workingProfile')?.trim() || undefined;
 
     const [accounts, setAccounts]           = useState<AccountBasics[]>([]);
     const [total, setTotal]                 = useState(0);
@@ -189,7 +191,7 @@ function AccountsPageInner() {
 
     return (
         <div className="grid gap-6">
-            <BackButton backsTo="/manage" />
+            <BackButton backsTo={withWorkingProfile('/manage', workingProfile)} />
             <div>
                 <h1 className="font-bold tracking-tight text-2xl leading-8">Accounts</h1>
                 <p className="text-muted-foreground text-sm leading-6">
@@ -248,7 +250,7 @@ function AccountsPageInner() {
                 <AccountListSkeleton />
             ) : accounts.length > 0 ? (
                 <CardGroup>
-                    {accounts.map((acc) => <AccountRow key={acc.id} acc={acc} />)}
+                    {accounts.map((acc) => <AccountRow key={acc.id} acc={acc} workingProfile={workingProfile} />)}
                 </CardGroup>
             ) : (
                 <div className="py-16 text-center text-muted-foreground">

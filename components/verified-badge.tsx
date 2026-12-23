@@ -17,11 +17,15 @@ export function VerifiedBadge({ accountId, className }: { accountId: string, cla
     const [verificationDetails, setVerificationDetails] = useState<VerificationDetails | null>(null);
 
     useEffect(() => {
-        if (!accountId) return;
+        let isMounted = true;
+        setIsVerified(false);
+        setVerificationDetails(null);
+        if (!accountId) return () => { isMounted = false; };
 
         const checkVerification = async () => {
             try {
                 const data = await getAccountVerification(accountId);
+                if (!isMounted) return;
                 if (data && data.verified) {
                     setIsVerified(true);
                     setVerificationDetails({
@@ -32,12 +36,14 @@ export function VerifiedBadge({ accountId, className }: { accountId: string, cla
                     setIsVerified(false);
                 }
             } catch (error) {
+                if (!isMounted) return;
                 console.error("Error fetching verification status:", error);
                 setIsVerified(false);
             }
         };
 
-        checkVerification();
+        void checkVerification();
+        return () => { isMounted = false; };
     }, [accountId]);
 
     if (!isVerified) {

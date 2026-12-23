@@ -69,7 +69,7 @@ export function AccountListItem({
 
 
 
-            if (account.displayName) {
+            if (account.displayName && account.nid) {
                 if (isMounted) setLoading(false);
                 return;
             }

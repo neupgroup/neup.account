@@ -44,11 +44,13 @@ async function canManageSelectedAccount(
 
 export async function getAccountSelectorContext(
   selectedAccountId?: string | null,
+  authenticatedAccountId?: string | null,
 ): Promise<AccountSelectorContext> {
-  const [{ accountId: personalAccountId }, requestedSelectedAccountId] = await Promise.all([
-    getSessionCookies(),
+  const [{ accountId: cookieAccountId }, requestedSelectedAccountId] = await Promise.all([
+    authenticatedAccountId ? Promise.resolve({ accountId: authenticatedAccountId }) : getSessionCookies(),
     resolveRequestedSelectedAccountId(selectedAccountId),
   ]);
+  const personalAccountId = authenticatedAccountId || cookieAccountId || null;
 
   if (!personalAccountId) {
     return {

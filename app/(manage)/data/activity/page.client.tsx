@@ -3,15 +3,15 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@neup/components/ui/button";
 import { Badge } from "@neup/components/ui/badge"
-import { getActivities } from "@/services/log-actions"
+import { getActivities, type ActivityLog } from "@/services/activity/read"
 import { ChevronLeft, ChevronRight } from "@/components/icons";
 import { BackButton } from "@neup/components/elements/backButton";
 import { useEffect, useState, useCallback } from "react";
 import { Skeleton } from "@neup/components/ui/skeleton";
 import { redirectInApp } from "@neup/core/helpers/link/navigation";
-import type { ActivityLog } from "@/services/log-actions";
 import { applicationHref } from "@/app/(manage)/application/_lib/query-param";
 import { CardGroup, CardGroupItem } from "@/components/ui/card-group";
+import { withWorkingProfile } from "@/app/(manage)/manage/working-profile-href";
 
 const statusVariantMap: { [key: string]: "default" | "destructive" | "secondary" } = {
     Success: "default",
@@ -95,7 +95,7 @@ function formatActivityTimestamp(timestamp: string) {
     return `On ${date.getFullYear()} ${MONTHS_FULL[date.getMonth()]} ${date.getDate()}`;
 }
 
-function DataActivityPageComponent({ after, applicationId, history }: { after?: string; applicationId?: string; history: string[] }) {
+function DataActivityPageComponent({ after, applicationId, history, workingProfile }: { after?: string; applicationId?: string; history: string[]; workingProfile: string }) {
     const [loading, setLoading] = useState(true);
     const [logs, setLogs] = useState<ActivityLog[]>([]);
     const [hasNextPage, setHasNextPage] = useState(false);
@@ -110,7 +110,7 @@ function DataActivityPageComponent({ after, applicationId, history }: { after?: 
             params.append('h', item);
         }
         const qs = params.toString();
-        return `/data/activity${qs ? `?${qs}` : ''}`;
+        return withWorkingProfile(`/data/activity${qs ? `?${qs}` : ''}`, workingProfile);
     };
 
     const fetchData = useCallback(async (startAfter?: string) => {
@@ -118,11 +118,12 @@ function DataActivityPageComponent({ after, applicationId, history }: { after?: 
         const { logs, hasNextPage: newHasNextPage } = await getActivities({
             startAfter,
             targetId: applicationId,
+            workingProfile,
         });
         setLogs(logs as any[]);
         setHasNextPage(newHasNextPage);
         setLoading(false);
-    }, [applicationId]);
+    }, [applicationId, workingProfile]);
 
     useEffect(() => {
         fetchData(after);
@@ -143,7 +144,7 @@ function DataActivityPageComponent({ after, applicationId, history }: { after?: 
         redirectInApp(router, buildUrl(prevAfterId, newHistory));
     };
 
-    const backHref = applicationId ? applicationHref('/application', applicationId) : '/data';
+    const backHref = withWorkingProfile(applicationId ? applicationHref('/application', applicationId) : '/data', workingProfile);
 
     return (
         <div className="grid gap-8">
@@ -250,10 +251,10 @@ function DataActivityPageComponent({ after, applicationId, history }: { after?: 
     )
 }
 
-export default function DataActivityPage() {
+export default function DataActivityPage({ workingProfile }: { workingProfile: string }) {
     const searchParams = useSearchParams();
     const after = searchParams.get('after') || undefined;
     const applicationId = searchParams.get('application') || undefined;
     const history = searchParams.getAll('h');
-    return <DataActivityPageComponent after={after} applicationId={applicationId} history={history} />;
+    return <DataActivityPageComponent after={after} applicationId={applicationId} history={history} workingProfile={workingProfile} />;
 }

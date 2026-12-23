@@ -2,7 +2,7 @@
 
 import { permission } from '@neup/logica/permission';
 import prisma from '@neup/core/database/prisma';
-import { getPersonalAccountId } from '@/services/account/verify';
+import { getActiveAccountId } from '@/services/account/verify';
 import { logActivity } from '@/services/log-actions';
 import { logError } from '@neup/logica/logger/files';
 import { revalidatePath } from 'next/cache';
@@ -63,7 +63,7 @@ function writeBackupCodes(codes: BackupCode[]) {
 export async function getBackupCodes(): Promise<BackupCode[]> {
     await requireAnyPermission404(['neup_account.security.backup_codes.view']);
 
-    const accountId = await getPersonalAccountId();
+    const accountId = await getActiveAccountId();
     if (!accountId) return [];
 
     try {
@@ -92,7 +92,7 @@ export async function getBackupCodes(): Promise<BackupCode[]> {
 export async function generateBackupCodes(): Promise<BackupCode[]> {
     await requireAnyPermission404(['neup_account.security.backup_codes.create']);
 
-    const accountId = await getPersonalAccountId();
+    const accountId = await getActiveAccountId();
     if (!accountId) {
         throw new Error("User not authenticated.");
     }

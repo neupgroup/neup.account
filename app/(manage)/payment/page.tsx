@@ -5,6 +5,8 @@ import { Alert, AlertDescription, AlertTitle } from "@neup/components/ui/alert";
 import { TitleSet } from '@neup/components/elements/titleset';
 import { Ban } from "@/components/icons";
 import { permission } from '@neup/logica/permission';
+import { getWorkingProfile } from '@/services/account/access-profile-context';
+import { notFound } from 'next/navigation';
 
 const pagePermissions = [
     permission('payment.method.show', 'for_individual', 'page'),
@@ -13,12 +15,15 @@ const pagePermissions = [
     permission('payment.purchase_neup_pro.view', 'for_individual', 'page'),
 ];
 
-export default async function PaymentSubscriptionPage() {
+export default async function PaymentSubscriptionPage({ searchParams }: { searchParams: Promise<{ workingProfile?: string }> }) {
+    const { workingProfile: requestedWorkingProfile } = await searchParams;
+    const workingProfile = await getWorkingProfile(requestedWorkingProfile);
+    if (!workingProfile) notFound();
     const [canViewMethods, canViewHistory, canViewSubscriptions, canViewNeupPro] = await Promise.all([
-        checkPermissions(['payment.method.show']),
-        checkPermissions(['payment.transactions.show']),
-        checkPermissions(['payment.subscriptions.show']),
-        checkPermissions(['payment.purchase_neup_pro.view']),
+        checkPermissions(['payment.method.show'], workingProfile),
+        checkPermissions(['payment.transactions.show'], workingProfile),
+        checkPermissions(['payment.subscriptions.show'], workingProfile),
+        checkPermissions(['payment.purchase_neup_pro.view'], workingProfile),
     ]);
 
     const features = [
@@ -50,7 +55,7 @@ export default async function PaymentSubscriptionPage() {
             iconKey: 'gem',
             title: "Purchase Neup.Pro",
             description: "Upgrade your account to access premium features.",
-            href: "/payment/neup.pro",
+            href: `/payment/neup.pro?workingProfile=${encodeURIComponent(workingProfile)}`,
             show: canViewNeupPro,
         },
     ] as const;

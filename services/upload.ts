@@ -3,6 +3,8 @@
 
 import { getActiveAccountId, getPersonalAccountId } from '@/services/account/verify';
 import { logError } from '@neup/logica/logger/files';
+import { checkGrantedPermissions, checkPermissions } from '@/services/user';
+import { hasProfileDisplayPermission } from '@/services/account/profile-permissions';
 
 const UPLOAD_URL = 'https://cdn.neupgroup.com/bridge/api/v1/upload.php';
 
@@ -86,6 +88,20 @@ export async function uploadFile(
   const memberId = forAccountId || await getActiveAccountId();
   if (!memberId) {
     return { success: false, error: 'Target account could not be determined.' };
+  }
+  const activeAccountId = await getActiveAccountId();
+  if (!activeAccountId || activeAccountId !== memberId || platform !== 'neup.account') {
+    return { success: false, error: 'Target account is not the active working account.' };
+  }
+
+  const [canUpdateDisplay, canUpdateKyc] = await Promise.all([
+    hasProfileDisplayPermission(memberId, 'update'),
+    memberId === actorAccountId
+      ? checkPermissions(['profile.kyc.update'])
+      : checkGrantedPermissions(['profile.kyc.update'], actorAccountId, memberId),
+  ]);
+  if (!canUpdateDisplay && !canUpdateKyc) {
+    return { success: false, error: 'You do not have permission to upload files for this account.' };
   }
 
   const contentIds = [memberId, contentId];

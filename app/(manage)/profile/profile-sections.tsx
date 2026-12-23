@@ -40,7 +40,7 @@ function openProfileSectionFromHash() {
 }
 
 /** Renders the profile sections as one exclusive expandable card group. */
-export default function ProfileSections({ accountType }: { accountType: string }) {
+export default function ProfileSections({ accountId, accountType }: { accountId: string; accountType: string }) {
     useEffect(() => {
         let cancelOpeningSection = openProfileSectionFromHash();
         const handleHashChange = () => {
@@ -56,7 +56,7 @@ export default function ProfileSections({ accountType }: { accountType: string }
 
     return (
         <section aria-label="Profile details" className="scroll-mt-6">
-            <CardGroup gap={4} exclusiveExpansion>
+            <CardGroup key={accountId} gap={4} exclusiveExpansion>
                 <DisplayInfoPage inline section="image" />
                 <DisplayInfoPage inline section="name" />
                 <LegalProfileCard />

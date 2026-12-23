@@ -3,7 +3,7 @@ export const DATA_PRIVACY_PERMISSION_GROUPS = {
   deleteAccount: ['neup_account.data.delete_account.start'],
   deactivateAccount: ['neup_account.data.deactivate_account.start'],
   materialization: ['neup_account.data.materialization.view', 'neup_account.data.materialization.modify'],
-  appConnections: [],
+  appConnections: ['access.connection.view.self'],
   recentActivities: ['neup_account.security.recent_activities.view'],
 } as const;
 

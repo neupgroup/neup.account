@@ -9,10 +9,10 @@ import { Button } from '@neup/components/ui/button';
 import { Card, CardContent } from '@neup/components/ui/card';
 import { AlertTriangle, X, Bell, type LucideIcon, Handshake, UserPlus, MessageSquareWarning } from '@/components/icons';
 import type { AllNotifications, Notification } from '@/services/notifications';
-import { markNotificationAsRead, deleteNotification } from '@/services/notifications';
 import { cn } from '@neup/core/utils';
 import { cva } from 'class-variance-authority';
 import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
+import { withWorkingProfile } from '@/app/(manage)/manage/working-profile-href';
 
 const warningVariants = cva(
   "relative w-full rounded-lg border p-4 [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4",
@@ -31,7 +31,7 @@ const warningVariants = cva(
   }
 )
 
-function getNotificationDetails(notification: Notification): { iconName: string; message: string; href: string } {
+function getNotificationDetails(notification: Notification, workingProfile?: string): { iconName: string; message: string; href: string } {
     const defaultHref = '/manage/notifications';
     let href = defaultHref;
     let message = notification.message || 'You have a new notification.';
@@ -71,7 +71,7 @@ function getNotificationDetails(notification: Notification): { iconName: string;
         message = notification.message || 'An important notice was posted.';
     }
 
-    return { iconName, message, href };
+    return { iconName, message, href: withWorkingProfile(href, workingProfile) };
 }
 
 
@@ -102,7 +102,7 @@ const formatDate = (isoString: string) => {
 };
 
 
-export function NotificationManager({ initialNotifications }: { initialNotifications: AllNotifications }) {
+export function NotificationManager({ initialNotifications, workingProfile }: { initialNotifications: AllNotifications; workingProfile?: string }) {
     const [notifications, setNotifications] = useState(initialNotifications);
     
     const allNotifications = [
@@ -126,7 +126,7 @@ export function NotificationManager({ initialNotifications }: { initialNotificat
     return (
         <CardGroup>
             {allNotifications.map(notification => {
-                const { message, href } = getNotificationDetails(notification);
+                const { message, href } = getNotificationDetails(notification, workingProfile);
                 return (
                     <CardGroupItem
                         key={notification.id}

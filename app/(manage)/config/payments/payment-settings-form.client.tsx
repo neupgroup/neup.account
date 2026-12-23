@@ -12,16 +12,17 @@ import { updatePaymentSettings, type PaymentSettings } from '@/services/manage/s
 
 type PaymentSettingsFormProps = {
   initialSettings: PaymentSettings;
+  workingProfile: string;
 };
 
-export function PaymentSettingsForm({ initialSettings }: PaymentSettingsFormProps) {
+export function PaymentSettingsForm({ initialSettings, workingProfile }: PaymentSettingsFormProps) {
   const [isPending, startTransition] = useTransition();
   const [settings, setSettings] = useState<PaymentSettings>(initialSettings);
   const { toast } = useToast();
 
   const handleSubmit = (formData: FormData) => {
     startTransition(async () => {
-      const result = await updatePaymentSettings(formData);
+      const result = await updatePaymentSettings(formData, workingProfile);
 
       if (!result.success) {
         toast({

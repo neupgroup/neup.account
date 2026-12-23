@@ -488,6 +488,9 @@ async function getApplicationAuthzConfigForValidation(appId: string): Promise<Ap
 }
 
 export async function getAppDefaultRoleId(appId: string): Promise<string | null> {
+  const auth = await assertCanViewAuthz(appId);
+  if ('error' in auth) return null;
+
   try {
     const app = await prisma.application.findUnique({
       where: { id: appId },

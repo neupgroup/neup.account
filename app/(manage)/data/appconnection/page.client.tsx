@@ -1,3 +1,4 @@
+import { withWorkingProfile } from '@/app/(manage)/manage/working-profile-href';
 import { getConnectedApplicationsPageData } from '@/services/applications/form-actions';
 import { Alert, AlertDescription, AlertTitle } from '@neup/components/ui/alert';
 import { AlertTriangle } from '@/components/icons';
@@ -14,7 +15,7 @@ function iconFor(appIcon?: string): LucideIcon {
   return appIcon ? (map[appIcon] || AppWindow) : AppWindow;
 }
 
-export default async function ApplicationsPage() {
+export default async function ApplicationsPage({ workingProfile }: { workingProfile: string }) {
   const { apps, error } = await getConnectedApplicationsPageData();
 
   return (
@@ -54,7 +55,7 @@ export default async function ApplicationsPage() {
             return (
               <FlowLink
                 key={app.id}
-                href={`/data/appconnection/${app.id}`}
+                href={withWorkingProfile(`/data/appconnection/${app.id}`, workingProfile)}
                 className="group flex items-center justify-between gap-4 border-b px-4 py-4 transition-colors hover:bg-muted/40 last:border-b-0 sm:px-5"
               >
                 <div className="flex min-w-0 items-center gap-3">

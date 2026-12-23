@@ -14,7 +14,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@neup/components/ui/alert-dialog';
-import { disableManagedAccountAuthenticator } from './actions';
+import { disableManagedAccountAuthenticator } from '@/services/manage/security/managed-account';
 
 // Provide a confirmed administrator action to disable the account owner's authenticator.
 export function AuthenticatorManager({ accountId, enabled, groupPosition }: {

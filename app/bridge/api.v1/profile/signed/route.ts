@@ -1,13 +1,13 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { permission } from '@neup/logica/permission';
 import { getUserProfile } from '@/services/user';
-import { getActiveSession } from '@/services/account/verify';
 import { getRequestAuthToken } from '@/services/auth/request-auth';
 import { logError } from '@neup/logica/logger/files';
 import { notFound } from 'next/navigation';
-import { getAccountPermission } from '@/services/user';
+
 import { getProfileContacts, getProfileNeupIds } from '@/services/profile';
-import { PROFILE_READ_PERMISSION, hasAnyPermission } from '@/inapp/permissions/profile-permissions';
+import { canReadPublicProfile, getSignedProfileAccess } from '@/services/bridge/profile-access';
+import { PROFILE_READ_PERMISSION } from '@/inapp/permissions/profile-permissions';
 
 const routePermissions = [
     permission(PROFILE_READ_PERMISSION, 'for_individual', 'default'),
@@ -72,23 +72,21 @@ export async function POST(request: NextRequest) {
      *
      * ::end
      */
-    const session = await getActiveSession({ authToken: getRequestAuthToken(request) });
+    const access = await getSignedProfileAccess(getRequestAuthToken(request));
 
-    if (!session) {
+    if (!access.accountId) {
         return NextResponse.json({ success: false, error: 'Unauthenticated.' }, { status: 401 });
     }
 
-    const permissions = await getAccountPermission();
-    const canAccess = hasAnyPermission(permissions, [PROFILE_READ_PERMISSION]);
-    if (!canAccess) {
+    if (!access.allowed) {
         notFound();
     }
 
     try {
         const [profile, contacts, neupIds] = await Promise.all([
-            getUserProfile(session.accountId),
-            getProfileContacts(session.accountId),
-            getProfileNeupIds(session.accountId)
+            getUserProfile(access.accountId),
+            getProfileContacts(access.accountId),
+            getProfileNeupIds(access.accountId)
         ]);
 
         if (!profile) {

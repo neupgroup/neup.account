@@ -412,6 +412,14 @@ export async function approveApplicationChangeRequest(
     const proposed = ((payload.requestedData ?? payload.proposed ?? {}) as Record<string, string | null>);
 
     await prisma.$transaction(async (tx) => {
+      const claimedRequest = await tx.request.updateMany({
+        where: { id: requestId, action: 'applicationChange', status: 'pending' },
+        data: { status: 'approved' },
+      });
+      if (claimedRequest.count !== 1) {
+        throw new Error('This request has already been processed.');
+      }
+
       await tx.application.update({
         where: { id: appId },
         data: {
@@ -421,10 +429,6 @@ export async function approveApplicationChangeRequest(
           website: proposed.website ?? null,
           status: proposed.status ?? undefined,
         },
-      });
-      await tx.request.update({
-        where: { id: requestId },
-        data: { status: 'approved' },
       });
       const account = await tx.account.findUnique({
         where: { id: req.senderId },
@@ -475,10 +479,13 @@ export async function denyApplicationChangeRequest(
     const appId = typeof payload.appId === 'string' ? payload.appId : '';
 
     await prisma.$transaction(async (tx) => {
-      await tx.request.update({
-        where: { id: requestId },
+      const claimedRequest = await tx.request.updateMany({
+        where: { id: requestId, action: 'applicationChange', status: 'pending' },
         data: { status: 'denied' },
       });
+      if (claimedRequest.count !== 1) {
+        throw new Error('This request has already been processed.');
+      }
       const account = await tx.account.findUnique({
         where: { id: req.senderId },
         select: { details: true },

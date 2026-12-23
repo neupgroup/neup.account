@@ -2,11 +2,11 @@ import { ApplicationConfigPage } from '@/app/(manage)/application/_route-impl/co
 
 type Props = {
   params: Promise<{ appid: string }>;
-  searchParams: Promise<{ mode?: string }>;
+  searchParams: Promise<{ mode?: string; workingProfile?: string }>;
 };
 
 export default async function ApplicationConfigCanonicalPage({ params, searchParams }: Props) {
   const { appid } = await params;
-  const { mode } = await searchParams;
-  return ApplicationConfigPage({ applicationId: appid, mode });
+  const { mode, workingProfile } = await searchParams;
+  return ApplicationConfigPage({ applicationId: appid, mode, workingProfile });
 }

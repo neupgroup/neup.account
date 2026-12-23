@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { Button } from "@neup/components/ui/button";
 import { Input } from "@neup/components/ui/input";
 import { Loader2, UserPlus, UserCircle } from "@/components/icons";
-import { assignOrInviteAssetMember, getAssignableRolesForAsset, resolveNeupId } from "./actions";
+import { assignOrInviteAssetMember, getAssignableRolesForAsset, resolveNeupId } from '@/services/manage/access/ui-actions';
 
 type ResolvedAccount = {
   accountId: string;

@@ -1,9 +1,10 @@
 
 import { NextResponse, type NextRequest } from 'next/server';
 import { permission } from '@neup/logica/permission';
-import { getUserProfile, getAccountPermission } from '@/services/user';
+import { getUserProfile } from '@/services/user';
 import { notFound } from 'next/navigation';
-import { PROFILE_READ_PERMISSION, hasAnyPermission } from '@/inapp/permissions/profile-permissions';
+import { canReadPublicProfile, getSignedProfileAccess } from '@/services/bridge/profile-access';
+import { PROFILE_READ_PERMISSION } from '@/inapp/permissions/profile-permissions';
 
 const routePermissions = [
     permission(PROFILE_READ_PERMISSION, 'for_individual', 'default'),
@@ -69,8 +70,7 @@ export async function GET(request: NextRequest) {
         return NextResponse.json({ success: false, error: 'accountId is required.' }, { status: 400 });
     }
 
-    const permissions = await getAccountPermission();
-    const canAccess = hasAnyPermission(permissions, [PROFILE_READ_PERMISSION]);
+    const canAccess = await canReadPublicProfile();
     if (!canAccess) {
         notFound();
     }

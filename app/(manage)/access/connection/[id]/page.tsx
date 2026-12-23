@@ -5,7 +5,7 @@ import { Badge } from '@neup/components/ui/badge';
 import { Card, CardContent } from '@neup/components/ui/card';
 import { FlowLink } from '@/components/flow-link';
 import { AppWindow, ChevronRight, Plus, UserCircle, Users } from '@/components/icons';
-import { getConnectionDetail } from '../actions';
+import { getConnectionDetail } from '@/services/manage/access/connection-actions';
 import { ACCESS_CONNECTION_VIEW_PERMISSIONS } from '@/inapp/permissions/access-view-permissions';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
 

@@ -87,6 +87,12 @@ export async function getDeletionRequests(): Promise<DeletionRequest[]> {
  */
 export async function getDeletionStatus(accountId: string): Promise<{status: 'none' | 'pending' | 'deleted' | 'is_root', requestedAt?: string | null}> {
     try {
+        const viewerAccountId = await getPersonalAccountId();
+        const canViewRequests = await checkPermissions(['requests.root_approval.view']);
+        if (!viewerAccountId || (viewerAccountId !== accountId && !canViewRequests)) {
+            return { status: 'none' };
+        }
+
         const isTargetRoot = await isRootUser(accountId);
         if (isTargetRoot) {
             return { status: 'is_root' };

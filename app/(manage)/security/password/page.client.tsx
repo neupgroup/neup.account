@@ -13,6 +13,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { Input } from "@neup/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@neup/components/ui/form";
 import { useState, useContext, useTransition } from "react";
+import { withWorkingProfile } from '@/app/(manage)/manage/working-profile-href';
 import { BackButton } from "@neup/components/elements/backButton";
 import { Geolocation } from "@neup/core/providers/geolocation";
 import { TitleSet } from '@neup/components/elements/titleset';
@@ -20,7 +21,7 @@ import { Loader2 } from "@/components/icons";
 
 type ChangePasswordFormValues = z.infer<typeof changePasswordSchema>;
 
-export default function ChangePasswordPage() {
+export default function ChangePasswordPage({ workingProfile }: { workingProfile: string }) {
     const { toast } = useToast();
     const [isSubmitting, startTransition] = useTransition();
     const geo = useContext(Geolocation);
@@ -53,7 +54,7 @@ export default function ChangePasswordPage() {
 
     return (
         <div className="grid gap-8">
-            <BackButton backsTo="/manage/security" />
+            <BackButton backsTo={withWorkingProfile("/manage/security", workingProfile)} />
             <div>
                 <h1 className="font-bold tracking-tight text-2xl leading-8">Change Password</h1>
                 <p className="text-muted-foreground text-sm leading-6">

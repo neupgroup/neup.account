@@ -6,11 +6,13 @@ import { SearchResultCards } from '@/components/search/search-result-cards';
 import type { SearchResult } from '@/services/search';
 
 // Reveal staggered card placeholders before filling them with the fetched results.
-export function SearchResultsFill({ results }: { results: SearchResult[] }) {
+export function SearchResultsFill({ results, workingProfile }: { results: SearchResult[]; workingProfile?: string }) {
   const [visibleCount, setVisibleCount] = useState(0);
   const [showEmptyState, setShowEmptyState] = useState(false);
 
   useEffect(() => {
+    setVisibleCount(0);
+    setShowEmptyState(false);
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const timer = window.setTimeout(() => {
       if (results.length === 0) {
@@ -20,7 +22,7 @@ export function SearchResultsFill({ results }: { results: SearchResult[] }) {
       }
     }, reducedMotion ? 120 : 780);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [results.length]);
 
   useEffect(() => {
     if (visibleCount === 0 || visibleCount >= results.length) return;
@@ -52,6 +54,7 @@ export function SearchResultsFill({ results }: { results: SearchResult[] }) {
     <SearchResultCards
       results={results.slice(0, visibleCount)}
       placeholderCount={placeholderCount}
+      workingProfile={workingProfile}
     />
   );
 }

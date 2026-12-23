@@ -9,6 +9,7 @@ import { BackButton } from '@neup/components/elements/backButton';
 import { VerifiedBadge } from '@/components/verified-badge';
 import { ACCOUNT_ACCESS_PERMISSION_GROUPS } from '@/inapp/permissions/account-access-permissions';
 import { permission } from '@neup/logica/permission';
+import { withWorkingProfile } from '@/app/(manage)/manage/working-profile-href';
 
 const pagePermissions = [
   permission('root.account.view', 'for_individual', 'page'),
@@ -16,69 +17,70 @@ const pagePermissions = [
 ];
 
 // Define account management destinations with serializable icon keys for the shared card group.
-const accountManagementFeatures = (accountId: string) => [
+const accountManagementFeatures = (accountId: string, workingProfile?: string) => [
   {
     iconKey: 'display' as const,
     title: 'Profile Information',
     description: 'View and manage user profile details.',
-    href: `/profile?selectedProfile=${encodeURIComponent(accountId)}`,
+    href: withWorkingProfile(`/profile?selectedProfile=${encodeURIComponent(accountId)}`, workingProfile),
   },
   {
     iconKey: 'verification' as const,
     title: 'Permissions',
     description: 'Assign or restrict permission sets for this user.',
-    href: `/manage/${accountId}/permissions`,
+    href: withWorkingProfile(`/manage/${accountId}/permissions`, workingProfile),
   },
   {
     iconKey: 'verification' as const,
     title: 'Security',
     description: 'Review sign-in methods, active sessions, and recent security activity.',
-    href: `/manage/${accountId}/security`,
+    href: withWorkingProfile(`/manage/${accountId}/security`, workingProfile),
   },
   {
     iconKey: 'verification' as const,
     title: 'Access',
     description: 'Grant direct access to other accounts without invitations.',
-    href: `/access?selectedProfile=${encodeURIComponent(accountId)}`,
+    href: withWorkingProfile(`/access?selectedProfile=${encodeURIComponent(accountId)}`, workingProfile),
   },
   {
     iconKey: 'history' as const,
     title: 'Account Activity',
     description: 'View a log of recent actions performed on this account.',
-    href: `/manage/${accountId}/activity`,
+    href: withWorkingProfile(`/manage/${accountId}/activity`, workingProfile),
   },
 ];
 
 // Define administrative destinations with serializable icon keys for the shared card group.
-const adminActions = (accountId: string) => [
+const adminActions = (accountId: string, workingProfile?: string) => [
     {
         iconKey: 'verification' as const,
         title: 'Verification',
         description: 'Manage the user\'s verified status.',
-        href: `/manage/${accountId}/verification`,
+        href: withWorkingProfile(`/manage/${accountId}/verification`, workingProfile),
     },
     {
         iconKey: 'verification' as const,
         title: 'Bans & Warnings',
         description: 'Send warnings, block access, or take other admin actions.',
-        href: `/manage/${accountId}/notice`,
+        href: withWorkingProfile(`/manage/${accountId}/notice`, workingProfile),
     },
     {
         iconKey: 'verification' as const,
         title: 'Deletion',
         description: 'Manage the account deletion process.',
-        href: `/manage/${accountId}/deletion`,
+        href: withWorkingProfile(`/manage/${accountId}/deletion`, workingProfile),
     },
     {
         iconKey: 'gem' as const,
         title: 'Neup.Pro',
         description: 'Activate or deactivate the user\'s Pro subscription.',
-        href: `/manage/${accountId}/pro`,
+        href: withWorkingProfile(`/manage/${accountId}/pro`, workingProfile),
     }
 ]
 
-export default async function AccountDetailsPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function AccountDetailsPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ workingProfile?: string }> }) {
   const { id } = await params;
+  const workingProfile = (await searchParams).workingProfile;
   const [canView, canViewAccess] = await Promise.all([
     checkPermissions(['root.account.view']),
     checkPermissions(ACCOUNT_ACCESS_PERMISSION_GROUPS.view),
@@ -93,14 +95,14 @@ export default async function AccountDetailsPage({ params }: { params: Promise<{
     notFound();
   }
 
-  const features = accountManagementFeatures(id).filter((feature) =>
+  const features = accountManagementFeatures(id, workingProfile).filter((feature) =>
     feature.title !== 'Access' || canViewAccess,
   );
-  const adminFeatures = adminActions(id);
+  const adminFeatures = adminActions(id, workingProfile);
 
   return (
     <div className="grid gap-8">
-      <BackButton backsTo="/manage" />
+      <BackButton backsTo={withWorkingProfile('/manage', workingProfile)} />
       <div className="flex items-center gap-4">
         <Avatar className="h-16 w-16">
           <AvatarImage

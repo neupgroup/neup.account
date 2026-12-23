@@ -5,8 +5,9 @@ import { Laptop, ChevronRight } from '@/components/icons';
 import { FlowLinkButton } from '@/components/flow-link-button';
 
 
-export async function SecurityCard() {
-    const sessions = await getUserSessions();
+/** Shows active sessions for the selected account. */
+export async function SecurityCard({ accountId, workingProfile }: { accountId?: string; workingProfile?: string }) {
+    const sessions = await getUserSessions(accountId);
 
     return (
         <Card>
@@ -26,7 +27,7 @@ export async function SecurityCard() {
                         </div>
                     ))}
                  </div>
-                 <FlowLinkButton type="outlined" variant="primary" className="w-full" postIcon={<ChevronRight className=" h-4 w-4" />} href="/security/devices">
+                 <FlowLinkButton type="outlined" variant="primary" className="w-full" postIcon={<ChevronRight className=" h-4 w-4" />} href={workingProfile ? `/security/devices?workingProfile=${encodeURIComponent(workingProfile)}` : '/security/devices'}>
                     Manage All Devices
                 </FlowLinkButton>
             </CardContent>

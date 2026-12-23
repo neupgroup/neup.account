@@ -6,16 +6,18 @@ import { Ban } from 'lucide-react';
 import { getExpiredGuestAccounts } from '@/services/manage/accounts/cleanup';
 import { CleanupClient } from './cleanup-client';
 import { formMetadata } from '@neup/core/metadata';
+import { withWorkingProfile } from '@/app/(manage)/manage/working-profile-href';
 
 export const metadata: Metadata = formMetadata({ title: 'Accounts Cleanup' });
 
-export default async function AccountCleanupPage() {
+export default async function AccountCleanupPage({ searchParams }: { searchParams: Promise<{ workingProfile?: string }> }) {
+    const { workingProfile } = await searchParams;
     const { accounts, error } = await getExpiredGuestAccounts();
 
     return (
         <div className="grid gap-8">
             <div className="space-y-4">
-                <BackButton backsTo="/manage/accounts" />
+                <BackButton backsTo={withWorkingProfile('/manage/accounts', workingProfile)} />
                 <TitleSet level={1}
                     title="Account Cleanup"
                     subtitle="Permanently delete expired guest accounts and all their associated data."

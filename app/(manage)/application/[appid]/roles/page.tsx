@@ -5,7 +5,7 @@ import { getApplicationDetailsForViewerV2 } from '@/services/applications/manage
 
 type Props = {
   params: Promise<{ appid: string }>;
-  searchParams: Promise<{ mode?: string }>;
+  searchParams: Promise<{ mode?: string; workingProfile?: string }>;
 };
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
@@ -21,6 +21,6 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
 
 export default async function ApplicationRolesCanonicalPage({ params, searchParams }: Props) {
   const { appid } = await params;
-  const { mode } = await searchParams;
-  return ApplicationRolesPage({ applicationId: appid, mode });
+  const { mode, workingProfile } = await searchParams;
+  return ApplicationRolesPage({ applicationId: appid, mode, workingProfile });
 }

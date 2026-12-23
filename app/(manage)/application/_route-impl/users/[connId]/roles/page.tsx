@@ -18,15 +18,16 @@ import { RoleSelector } from '../_components/role-selector';
 
 type Props = {
   params: Promise<{ connId: string }>;
-  searchParams: Promise<{ application?: string | string[] }>;
+  searchParams: Promise<{ application?: string | string[]; mode?: string; workingProfile?: string }>;
 };
 
 export default async function ApplicationUserRolesQueryPage({ params, searchParams }: Props) {
   const { connId } = await params;
-  const { application } = await searchParams;
+  const { application, mode, workingProfile } = await searchParams;
   const applicationId = getQueryParam(application);
 
   if (applicationId) notFound();
+  if (mode || workingProfile) notFound();
   notFound();
 }
 
@@ -34,10 +35,12 @@ export async function ApplicationUserRolesPage({
   applicationId,
   connId,
   mode,
+  workingProfile,
 }: {
   applicationId: string;
   connId: string;
   mode?: string;
+  workingProfile?: string;
 }) {
   if (
     mode === 'root' &&
@@ -71,7 +74,7 @@ export async function ApplicationUserRolesPage({
 
   return (
     <div className="grid gap-6">
-      <BackButton backsTo={applicationHref(`/application/users/${details.connectionId}`, applicationId, mode ? { mode } : undefined)} />
+      <BackButton backsTo={applicationHref(`/application/users/${details.connectionId}`, applicationId, { ...(mode ? { mode } : {}), ...(workingProfile ? { workingProfile } : {}) })} />
 
       <div className="grid gap-0.5">
         <h1 className="font-bold tracking-tight text-2xl leading-8">Role Management</h1>

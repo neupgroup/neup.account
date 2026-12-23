@@ -3,9 +3,11 @@ import { getUserDetails, getAccountRoles, getAvailableRoles } from "@/services/m
 import { BackButton } from "@neup/components/elements/backButton";
 import { RoleEditor } from "./form";
 import { TitleSet } from '@neup/components/elements/titleset';
+import { withWorkingProfile } from '@/app/(manage)/manage/working-profile-href';
 
-export default async function UserPermissionsPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function UserPermissionsPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ workingProfile?: string }> }) {
     const { id } = await params;
+    const { workingProfile } = await searchParams;
     const userDetails = await getUserDetails(id);
     if (!userDetails) {
         notFound();
@@ -18,7 +20,7 @@ export default async function UserPermissionsPage({ params }: { params: Promise<
 
     return (
         <div className="grid gap-8">
-            <BackButton backsTo={`/manage/${id}`} />
+            <BackButton backsTo={withWorkingProfile(`/manage/${id}`, workingProfile)} />
             <TitleSet level={1}
                 title="Manage Roles"
                 subtitle={`Assign roles to @${userDetails.neupId}. Roles determine what the account can access.`}

@@ -7,7 +7,7 @@ import { CardGroupSkeleton } from '@/components/ui/card-group';
 import { SearchResultsFill } from '@/components/search/search-results-fill';
 import { SearchPageBar } from '@/components/search/search-page-bar';
 
-async function SearchResults({ query }: { query: string }) {
+async function SearchResults({ query, workingProfile }: { query: string; workingProfile?: string }) {
     const results = await searchAll(query);
 
     return (
@@ -19,7 +19,7 @@ async function SearchResults({ query }: { query: string }) {
                 </p>
             </div>
            
-            <SearchResultsFill key={query} results={results} />
+            <SearchResultsFill key={query} results={results} workingProfile={workingProfile} />
         </div>
     );
 }
@@ -37,16 +37,17 @@ function SearchSkeleton() {
 }
 
 
-export default async function SearchPage(props: { searchParams?: Promise<{ q?: string }> }) {
+export default async function SearchPage(props: { searchParams?: Promise<{ q?: string; workingProfile?: string }> }) {
     const searchParams = await props.searchParams;
     const query = searchParams?.q || '';
+    const workingProfile = searchParams?.workingProfile;
 
     return (
         <div className="grid gap-6">
-            <SearchPageBar initialQuery={query} />
-            <BackButton backsTo="/manage/home" />
+            <SearchPageBar initialQuery={query} workingProfile={workingProfile} />
+            <BackButton backsTo={workingProfile ? `/home?workingProfile=${encodeURIComponent(workingProfile)}` : '/manage/home'} />
             <Suspense fallback={<SearchSkeleton />}>
-                <SearchResults query={query} />
+                <SearchResults query={query} workingProfile={workingProfile} />
             </Suspense>
         </div>
     );

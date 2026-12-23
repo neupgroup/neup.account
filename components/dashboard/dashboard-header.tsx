@@ -12,7 +12,7 @@ function getGreeting() {
 }
 
 /** Renders homepage profile details and the profile image on the server. */
-export async function DashboardHeader({ accountId }: { accountId: string }) {
+export async function DashboardHeader({ accountId, workingProfile }: { accountId: string; workingProfile?: string }) {
   const profile = await getUserProfile(accountId);
   if (!profile) return null;
 

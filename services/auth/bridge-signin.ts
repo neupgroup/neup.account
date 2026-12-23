@@ -84,9 +84,26 @@ export async function resolveBridgeSignin(neupIdInput: string, token: string, pa
     if (approve !== true) return { status: 400, body: { success: false, error: 'auth.signin.terms.not_approved' } };
     if (!request.data.accountId) return { status: 401, body: { success: false, error: 'auth.signin.request.invalid' } };
 
+    const claimedRequest = await prisma.authnRequest.updateMany({
+      where: { id: request.id, type: 'signin', status: 'pending_terms' },
+      data: { status: 'pending_completion' },
+    });
+    if (claimedRequest.count !== 1) {
+      return { status: 409, body: { success: false, error: 'auth.signin.request.invalid' } };
+    }
+
     const sessionResult = await makeSessionFromRequest({ accountId: request.data.accountId, loginType: 'Password' });
-    if (!sessionResult.success) return { status: 500, body: { success: false, error: 'auth.signin.session.failed' } };
-    await prisma.authnRequest.update({ where: { id: request.id }, data: { data: { ...(request.data.data as object), termsApproved: true } as any, status: 'completed' } });
+    if (!sessionResult.success) {
+      await prisma.authnRequest.updateMany({
+        where: { id: request.id, type: 'signin', status: 'pending_completion' },
+        data: { status: 'pending_terms' },
+      });
+      return { status: 500, body: { success: false, error: 'auth.signin.session.failed' } };
+    }
+    await prisma.authnRequest.updateMany({
+      where: { id: request.id, type: 'signin', status: 'pending_completion' },
+      data: { data: { ...(request.data.data as object), termsApproved: true } as any, status: 'completed' },
+    });
     const authAccount = await cookieProvider.getCookie('auth');
     return { status: 200, body: { success: true, continue: 'saveTotp', token: authAccount } };
   }

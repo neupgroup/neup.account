@@ -1,41 +1,11 @@
 import { checkGrantedPermissions, checkPermissions, getAccountPermission, getCurrentAccountPermission } from '@/services/user';
 import { notFound } from 'next/navigation';
 import { getAccountSelectorContext } from '@/services/account/accountSelector';
-import { permission } from '@neup/logica/permission';
 import prisma from '@neup/core/database/prisma';
 import {
   hasAnyPermission,
   PROFILE_DISPLAY_PERMISSION_GROUPS,
-  PROFILE_READ_PERMISSION,
 } from '@/inapp/permissions/profile-permissions';
-
-const helperPermissions = [
-  permission('neup_account.notifications.list', 'for_individual', 'helper'),
-  permission('neup_account.notifications.view', 'for_individual', 'helper'),
-  permission('neup_account.notifications.read', 'for_individual', 'helper'),
-  permission(PROFILE_READ_PERMISSION, 'for_individual', 'helper'),
-  permission(`${PROFILE_READ_PERMISSION}.root`, 'for_individual', 'helper'),
-  permission('profile.display.view.self', 'for_individual', 'helper'),
-  permission('profile.display.update.self', 'for_individual', 'helper'),
-  permission('profile.display.view.managed', 'for_individual', 'helper'),
-  permission('profile.display.update.managed', 'for_individual', 'helper'),
-  permission('profile.display.view.root', 'for_individual', 'helper'),
-  permission('profile.display.update.root', 'for_individual', 'helper'),
-  permission('profile.legal.view.self', 'for_individual', 'helper'),
-  permission('profile.legal.update.self', 'for_individual', 'helper'),
-  permission('profile.demographics.view.self', 'for_individual', 'helper'),
-  permission('profile.demographics.update.self', 'for_individual', 'helper'),
-  permission('profile.neupid.view.self', 'for_individual', 'helper'),
-  permission('profile.neupid.update.self', 'for_individual', 'helper'),
-  permission('profile.neupid.request.self', 'for_individual', 'helper'),
-  permission('profile.neupid.remove.self', 'for_individual', 'helper'),
-  permission('profile.contact.view.self', 'for_individual', 'helper'),
-  permission('profile.contact.update.self', 'for_individual', 'helper'),
-  permission('profile.kyc.view.self', 'for_individual', 'helper'),
-  permission('profile.kyc.update.self', 'for_individual', 'helper'),
-  permission('notification.read.self', 'for_individual', 'helper'),
-  permission('notification.delete.self', 'for_individual', 'helper'),
-];
 
 /**
  * ::neup.documentation::profile-permissions-module
@@ -170,9 +140,13 @@ export async function hasProfileDisplayPermission(
   const { personalAccountId } = await getAccountSelectorContext();
   if (!personalAccountId) return false;
 
-  if (action === 'view') {
-    if (targetAccountId === personalAccountId) return true;
+  if (targetAccountId === personalAccountId) {
+    if (action === 'view') return true;
+    const selfPermission = PROFILE_DISPLAY_PERMISSION_GROUPS.self[1];
+    return checkPermissions([selfPermission], personalAccountId);
+  }
 
+  if (action === 'view') {
     const accountAccess = await prisma.access.findFirst({
       where: {
         memberAccountId: personalAccountId,
@@ -195,7 +169,7 @@ export async function hasProfileDisplayPermission(
 
   const [canManageTarget, canRootAccess] = await Promise.all([
     checkGrantedPermissions([managedPermission], personalAccountId, targetAccountId),
-    checkPermissions([rootPermission]),
+    checkPermissions([rootPermission], personalAccountId),
   ]);
 
   return canManageTarget || canRootAccess;

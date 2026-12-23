@@ -28,12 +28,13 @@ import {
 import { PhoneInput } from "@neup/components/ui/phone-input";
 import { Skeleton } from "@neup/components/ui/skeleton";
 import { Loader2, Plus, Trash2 } from "@/components/icons";
+import { withWorkingProfile } from '@/app/(manage)/manage/working-profile-href';
 import { BackButton } from "@neup/components/elements/backButton";
 import { TitleSet } from '@neup/components/elements/titleset';
 
 type PhoneFormValues = z.infer<typeof phoneFormSchema>;
 
-export default function RecoveryPhonePage() {
+export default function RecoveryPhonePage({ workingProfile }: { workingProfile: string }) {
     const [phone, setPhone] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
     const { toast } = useToast();
@@ -84,7 +85,7 @@ export default function RecoveryPhonePage() {
 
     return (
         <div className="grid gap-8">
-            <BackButton backsTo="/manage/security" />
+            <BackButton backsTo={withWorkingProfile("/manage/security", workingProfile)} />
             <div>
                 <h1 className="font-bold tracking-tight text-2xl leading-8">Recovery Phone</h1>
                 <p className="text-muted-foreground text-sm leading-6">

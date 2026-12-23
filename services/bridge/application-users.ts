@@ -17,6 +17,7 @@ import prisma from '@neup/core/database/prisma';
 import { logError } from '@neup/logica/logger/files';
 import { extractGenderFromDetails, resolveDisplayImage } from '@/inapp/display-image';
 import { normalizeApplicationId } from '@/services/applications/identifiers';
+import { validateSilentSsoOrigin } from '@/services/auth/silent-sso';
 
 /*
 ::neup.documentation::application-users-service
@@ -278,4 +279,38 @@ export async function getApplicationUsers(params: {
       body: { success: false, error: 'Internal server error.' },
     };
   }
+}
+
+
+/** Validates the configured origin or server-IP caller policy for the app users export. */
+export async function validateApplicationUsersCaller(input: {
+  appId: string;
+  origin: string | null;
+  clientIp: string | null;
+}): Promise<{ valid: true } | { valid: false; status: 403; error: string }> {
+  const app = await prisma.application.findUnique({
+    where: { id: input.appId },
+    select: { details: true },
+  });
+  const details = app?.details && typeof app.details === 'object'
+    ? app.details as Record<string, unknown>
+    : {};
+
+  if (Boolean(details.allowDevMode)) return { valid: true };
+  if (input.origin) {
+    const result = await validateSilentSsoOrigin(input.origin);
+    return result.valid && result.appId === input.appId
+      ? { valid: true }
+      : { valid: false, status: 403, error: 'forbidden_invalidOrigin' };
+  }
+  if (Boolean(details.allowDevIpMode)) return { valid: true };
+  if (!input.clientIp) return { valid: false, status: 403, error: 'forbidden_invalidServerIp' };
+
+  const serverIp = await prisma.applicationBridge.findFirst({
+    where: { appId: input.appId, type: 'serverIp', value: input.clientIp.toLowerCase() },
+    select: { id: true },
+  });
+  return serverIp
+    ? { valid: true }
+    : { valid: false, status: 403, error: 'forbidden_invalidServerIp' };
 }

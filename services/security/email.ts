@@ -5,7 +5,7 @@ import { logActivity } from '@/services/log-actions';
 import { logError } from '@neup/logica/logger/files';
 import { z } from 'zod';
 import { revalidatePath } from 'next/cache';
-import { getPersonalAccountId } from '@/services/account/verify';
+import { getActiveAccountId } from '@/services/account/verify';
 import { emailFormSchema } from '@/services/security/schema';
 import { createNotification } from '../notifications';
 import prisma from '@neup/core/database/prisma';
@@ -26,7 +26,7 @@ export async function getRecoveryEmail(): Promise<string | null> {
     try {
         await requireAnyPermission404(['neup_account.security.recovery_email.view']);
 
-        const accountId = await getPersonalAccountId();
+        const accountId = await getActiveAccountId();
         if (!accountId) return null;
 
         const contact = await prisma.contact.findFirst({
@@ -36,7 +36,7 @@ export async function getRecoveryEmail(): Promise<string | null> {
 
         return null;
     } catch (error) {
-        const accountId = await getPersonalAccountId();
+        const accountId = await getActiveAccountId();
         await logError('database', error, `getRecoveryEmail: ${accountId}`);
         return null;
     }
@@ -47,7 +47,7 @@ export async function getRecoveryEmail(): Promise<string | null> {
  * Function addRecoveryEmail.
  */
 export async function addRecoveryEmail(data: z.infer<typeof emailFormSchema>): Promise<{ success: boolean; error?: string; }> {
-    const accountId = await getPersonalAccountId();
+    const accountId = await getActiveAccountId();
     if (!accountId) {
         return { success: false, error: "User not authenticated." };
     }
@@ -97,7 +97,7 @@ export async function addRecoveryEmail(data: z.infer<typeof emailFormSchema>): P
  * Function removeRecoveryEmail.
  */
 export async function removeRecoveryEmail(): Promise<{ success: boolean; error?: string; }> {
-    const accountId = await getPersonalAccountId();
+    const accountId = await getActiveAccountId();
     if (!accountId) {
         return { success: false, error: "User not authenticated." };
     }

@@ -29,7 +29,7 @@ a blank content area while client query-param helpers hydrate.
 */
 
 type Props = {
-  searchParams: Promise<{ application?: string | string[]; mode?: string; tab?: string }>;
+  searchParams: Promise<{ application?: string | string[]; mode?: string; tab?: string; workingProfile?: string }>;
 };
 
 function ApplicationsPillViewSkeleton() {
@@ -71,6 +71,7 @@ export default async function ApplicationsManagePage({ searchParams }: Props) {
   const mode = getApplicationMode(resolvedSearchParams.mode);
   const rootMode = mode === 'root';
   const initialTab = getApplicationOverviewTab(resolvedSearchParams.tab, resolvedSearchParams.mode);
+  const workingProfile = resolvedSearchParams.workingProfile?.trim() || undefined;
 
   if (rootMode) {
     const canUseRootMode = await canCurrentAccountUseRootApplicationMode();
@@ -115,6 +116,7 @@ export default async function ApplicationsManagePage({ searchParams }: Props) {
             sections={sections}
             canCreateApplication={canCreateApplication}
             initialTab={initialTab}
+            workingProfile={workingProfile}
           />
         </Suspense>
       )}

@@ -5,7 +5,10 @@ import { revalidatePath } from 'next/cache';
 import prisma from '@neup/core/database/prisma';
 import { getActiveAccountId } from '@/services/account/verify';
 import { logError } from '@neup/logica/logger/files';
-import { canCurrentAccountManageApplicationRoles } from '@/services/applications/manage';
+import {
+  canCurrentAccountManageApplicationRoles,
+  canCurrentAccountViewApplicationRoles,
+} from '@/services/applications/manage';
 
 const BRIDGE_TYPE = 'authzWebhook';
 
@@ -17,6 +20,14 @@ const BRIDGE_TYPE = 'authzWebhook';
  * Returns the registered authz webhook URL for an app, or null if not set.
  */
 export async function getAuthzWebhookUrl(appId: string): Promise<string | null> {
+  const canViewRoles = await canCurrentAccountViewApplicationRoles(appId);
+  if (!canViewRoles) return null;
+
+  return readAuthzWebhookUrl(appId);
+}
+
+/** Read the webhook configuration for an authorized caller or internal dispatch. */
+async function readAuthzWebhookUrl(appId: string): Promise<string | null> {
   try {
     const record = await prisma.applicationBridge.findFirst({
       where: { appId, type: BRIDGE_TYPE },
@@ -128,7 +139,7 @@ export async function dispatchAuthzWebhook(
   payload: WebhookPayload
 ): Promise<void> {
   try {
-    const webhookUrl = await getAuthzWebhookUrl(appId);
+    const webhookUrl = await readAuthzWebhookUrl(appId);
     if (!webhookUrl) return;
 
     const secret = process.env.BRIDGE_WEBHOOK_SECRET;

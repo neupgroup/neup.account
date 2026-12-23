@@ -136,7 +136,7 @@ export default function LegalProfileCard() {
     const isLegalEntity = brandForm.watch('isLegalEntity');
 
     return (
-        <CardGroupItem id="legal-name" children={({ expanded, toggle }) => (
+        <CardGroupItem key={targetAccountId} id="legal-name" children={({ expanded, toggle }) => (
             <div className="w-full">
                 <button type="button" aria-expanded={expanded} onClick={toggle} className="flex w-full items-center justify-between text-left text-card-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                     <span className="flex items-center gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground"><FileText className="h-5 w-5" /></span><span><span className="block font-medium">Legal Name</span><span className="mt-1 block text-sm text-muted-foreground">Manage your legal first, middle, and last name.</span></span></span>

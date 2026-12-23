@@ -4,7 +4,9 @@ import { permission } from '@neup/logica/permission';
 import { z } from 'zod';
 import { revalidatePath } from 'next/cache';
 import prisma from '@neup/core/database/prisma';
-import { checkPermissions } from '@/services/user';
+import { getCurrentAccountPermission } from '@/services/user';
+import { getWorkingProfile } from '@/services/account/access-profile-context';
+import { hasAnyPermission } from '@/inapp/permissions/profile-permissions';
 import { getPersonalAccountId } from '@/services/account/verify';
 import { logError } from '@neup/logica/logger/files';
 
@@ -14,6 +16,13 @@ const servicePermissions = [
   permission('root.display_images.delete', 'for_individual', 'service'),
   permission('root.display_images.update', 'for_individual', 'service'),
 ];
+
+/** Checks a display-image capability against the authenticated working profile. */
+async function hasWorkingProfilePermission(workingProfile: string | undefined, requiredPermission: string): Promise<boolean> {
+  const accountId = await getWorkingProfile(workingProfile);
+  if (!accountId) return false;
+  return hasAnyPermission(await getCurrentAccountPermission(accountId), [requiredPermission]);
+}
 
 /**
  * ::neup.documentation::manage-site-resources-module
@@ -89,16 +98,16 @@ function normalizeResourceRow(row: any): ManagedResource {
   };
 }
 
-export async function getResources(options?: { requirePermission?: boolean }): Promise<ManagedResource[]> {
+export async function getResources(workingProfile?: string): Promise<ManagedResource[]> {
   /**
    * ::neup.documentation::manage-site-resources-get-resources
-   * ::function getResources(options)
+   * ::function getResources()
    *
    * Returns the managed resource list.
    *
    * ::public
    *
-   * Callers can optionally skip the permission gate by passing `requirePermission: false`.
+   * Callers need the display-image view permission to read the managed resource list.
    *
    * ::public end
    *
@@ -110,11 +119,8 @@ export async function getResources(options?: { requirePermission?: boolean }): P
    *
    * ::end
    */
-  const requirePermission = options?.requirePermission ?? true;
-  if (requirePermission) {
-    const canView = await checkPermissions(['root.display_images.view']);
-    if (!canView) return [];
-  }
+  const canView = await hasWorkingProfilePermission(workingProfile, 'root.display_images.view');
+  if (!canView) return [];
 
   try {
     const rows = await prisma.resource.findMany({
@@ -129,7 +135,7 @@ export async function getResources(options?: { requirePermission?: boolean }): P
   }
 }
 
-export async function createResource(formData: FormData): Promise<{ success: boolean; error?: string; resource?: ManagedResource }> {
+export async function createResource(formData: FormData, workingProfile?: string): Promise<{ success: boolean; error?: string; resource?: ManagedResource }> {
   /**
    * ::neup.documentation::manage-site-resources-create-resource
    * ::function createResource(formData)
@@ -150,7 +156,7 @@ export async function createResource(formData: FormData): Promise<{ success: boo
    *
    * ::end
    */
-  const canAdd = await checkPermissions(['root.display_images.add']);
+  const canAdd = await hasWorkingProfilePermission(workingProfile, 'root.display_images.add');
   if (!canAdd) {
     return { success: false, error: 'Permission denied.' };
   }
@@ -200,7 +206,7 @@ export async function createResource(formData: FormData): Promise<{ success: boo
   }
 }
 
-export async function deleteResource(formData: FormData): Promise<{ success: boolean; error?: string }> {
+export async function deleteResource(formData: FormData, workingProfile?: string): Promise<{ success: boolean; error?: string }> {
   /**
    * ::neup.documentation::manage-site-resources-delete-resource
    * ::function deleteResource(formData)
@@ -221,7 +227,7 @@ export async function deleteResource(formData: FormData): Promise<{ success: boo
    *
    * ::end
    */
-  const canDelete = await checkPermissions(['root.display_images.delete']);
+  const canDelete = await hasWorkingProfilePermission(workingProfile, 'root.display_images.delete');
   if (!canDelete) {
     return { success: false, error: 'Permission denied.' };
   }
@@ -243,7 +249,7 @@ export async function deleteResource(formData: FormData): Promise<{ success: boo
   }
 }
 
-export async function updateResourceTitle(formData: FormData): Promise<{ success: boolean; error?: string; resource?: ManagedResource }> {
+export async function updateResourceTitle(formData: FormData, workingProfile?: string): Promise<{ success: boolean; error?: string; resource?: ManagedResource }> {
   /**
    * ::neup.documentation::manage-site-resources-update-resource-title
    * ::function updateResourceTitle(formData)
@@ -264,7 +270,7 @@ export async function updateResourceTitle(formData: FormData): Promise<{ success
    *
    * ::end
    */
-  const canUpdate = await checkPermissions(['root.display_images.update']);
+  const canUpdate = await hasWorkingProfilePermission(workingProfile, 'root.display_images.update');
   if (!canUpdate) {
     return { success: false, error: 'Permission denied.' };
   }

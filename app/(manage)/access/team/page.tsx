@@ -4,9 +4,8 @@ import { BackButton } from '@neup/components/elements/backButton';
 import { Card, CardContent } from '@neup/components/ui/card';
 import { Shield, ChevronRight } from '@/components/icons';
 import { getDirectMembers } from '@/services/manage/access';
-import prisma from '@neup/core/database/prisma';
+import { getTeamAssetPageData } from '@/services/manage/access/page-data';
 import { getUserProfile, isRootUser } from '@/services/user';
-import { resolveAssetName } from '@/services/manage/access/asset-resolvers';
 import { AssetMemberLookupForm } from '../_components/asset-member-lookup-form';
 import { AddUserForm } from '../add-user-form';
 import { FlowLink } from '@/components/flow-link';
@@ -222,52 +221,11 @@ async function AssetMembersPage({
     member_connection_id: string | null;
   }) => row.member_account_id ?? row.access_application_id ?? row.member_connection_id ?? row.id;
 
-  const resolved = await prisma.asset.findFirst({
-    where: {
-      OR: [
-        { id: assetRef },
-        { member_account_id: assetRef },
-        { access_application_id: assetRef },
-        { member_connection_id: assetRef },
-      ],
-    },
-      select: {
-        id: true,
-        member_account_id: true,
-        access_application_id: true,
-        member_connection_id: true,
-      access_type: true,
-    },
-  });
-
-  if (!resolved) notFound();
-  const resolvedAssetId = toLogicalAssetId(resolved);
-
-  const allRows = await prisma.asset.findMany({
-    where: {
-      OR: [
-        { member_account_id: resolvedAssetId },
-        { access_application_id: resolvedAssetId },
-        { member_connection_id: resolvedAssetId },
-      ],
-      access_type: resolved.access_type,
-    },
-    select: { id: true },
-  });
-
-  if (allRows.length === 0) notFound();
-
-  const rowIds = allRows.map((r) => r.id);
-  if (!rootMode) {
-    const canView = await prisma.member.findFirst({
-      where: { memberAccountId: accountId },
-      select: { id: true },
-    });
-    if (!canView) notFound();
-  }
-
-  const asset = await resolveAssetName(resolvedAssetId, resolved.access_type);
-  const assetName = asset.name;
+  const pageData = await getTeamAssetPageData({ assetRef, accountId, rootMode });
+  if (!pageData) notFound();
+  const resolvedAssetId = pageData.assetId;
+  const rowIds = pageData.rowIds;
+  const assetName = pageData.assetName;
   const rootAssetLabel = rootMode ? 'Root asset' : 'Asset members';
 
   return (
@@ -276,14 +234,14 @@ async function AssetMembersPage({
       description={`${rootAssetLabel} for ${assetName}`}
       addForm={<AssetMemberLookupForm assetId={resolvedAssetId} rootMode={rootMode} />}
       content={
-        allRows.length > 0 ? (
+        rowIds.length > 0 ? (
           <MembersCards
-            rows={allRows.map((row) => ({
-              id: row.id,
+            rows={rowIds.map((id) => ({
+              id,
               name: assetName,
               description: 'Direct asset access',
               status: 'active',
-              actionHref: appendAccessContext(`/access/team?asset=${encodeURIComponent(row.id)}`, hrefContext),
+              actionHref: appendAccessContext(`/access/team?asset=${encodeURIComponent(id)}`, hrefContext),
             }))}
           />
         ) : (

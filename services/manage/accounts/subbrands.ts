@@ -251,15 +251,14 @@ export async function checkSubbrandNeupIdAvailability(
  */
 export async function getSubbrands(
     brandId: string,
-    options: { skipPermissionCheck?: boolean } = {},
+    _options: { skipPermissionCheck?: boolean } = {},
 ): Promise<SubbrandAccount[]> {
     if (!brandId) return [];
-
-    if (!options.skipPermissionCheck) {
-        await requireAnyPermission404(['linked_accounts.brand.manage']);
-        const canManage = await checkPermissions(['linked_accounts.brand.manage']);
-        if (!canManage) return [];
-    }
+    const activeAccountId = await getActiveAccountId();
+    if (!activeAccountId || activeAccountId !== brandId) return [];
+    await requireAnyPermission404(['linked_accounts.brand.manage']);
+    const canManage = await checkPermissions(['linked_accounts.brand.manage']);
+    if (!canManage) return [];
 
     try {
         const subbrands = await prisma.account.findMany({

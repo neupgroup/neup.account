@@ -44,11 +44,11 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     const canFindUser = hasAnyPermission(permissions, ['root.account.view']);
     
     return (
-        <HomepageSearchExperience>
+        <HomepageSearchExperience workingProfile={workingProfile || accountId}>
             <div className="grid gap-8">
-                <DashboardHeader accountId={accountId} />
+                <DashboardHeader accountId={accountId} workingProfile={workingProfile || accountId} />
                 <WarningDisplay accountId={accountId} />
-                {canViewNotifications && <NotificationsCard accountId={accountId} />}
+                {canViewNotifications && <NotificationsCard accountId={accountId} workingProfile={workingProfile || accountId} />}
                 {showPersonalSettings && <SettingsCard accountType={accountType} permissions={permissions} isManaging={isManagingOtherAccount} />}
                 {canViewBilling && <BillingCard />}
                 {!isManagingOtherAccount && <ManageStatsCard permissions={permissions} />}

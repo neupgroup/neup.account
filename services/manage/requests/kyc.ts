@@ -144,6 +144,10 @@ export async function approveKycRequest(kycId: string, accountId: string): Promi
     if (!canApprove) return { success: false, error: 'Permission denied.' };
 
     try {
+        const request = await prisma.request.findUnique({ where: { id: kycId } });
+        if (!request || request.action !== 'kyc_request' || request.senderId !== accountId || request.status !== 'pending') {
+            return { success: false, error: 'KYC request not found or already processed.' };
+        }
         await prisma.$transaction([
             prisma.request.update({
                 where: { id: kycId },
@@ -193,6 +197,10 @@ export async function rejectKycRequest(kycId: string, accountId: string, reason:
     if (!canDeny) return { success: false, error: 'Permission denied.' };
 
     try {
+        const request = await prisma.request.findUnique({ where: { id: kycId } });
+        if (!request || request.action !== 'kyc_request' || request.senderId !== accountId || request.status !== 'pending') {
+            return { success: false, error: 'KYC request not found or already processed.' };
+        }
         await prisma.request.update({
             where: { id: kycId },
             data: { status: 'rejected' }

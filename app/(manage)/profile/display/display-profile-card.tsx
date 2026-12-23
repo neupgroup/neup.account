@@ -323,7 +323,7 @@ export default function DisplayInfoPage({ inline = false, section }: { inline?: 
         <div className={inline ? 'contents' : 'space-y-8'}>
             {!inline && <BackButton backsTo={profileBackHref} />}
 
-            {showImageSection && <CardGroupItem id="display-image" children={({ expanded, toggle }) => (
+            {showImageSection && <CardGroupItem key={`${targetAccountId}-display-image`} id="display-image" children={({ expanded, toggle }) => (
               <div className="w-full">
                 {inline ? (
                     <button type="button" aria-expanded={expanded} onClick={toggle} className="flex w-full items-center justify-between text-left text-card-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
@@ -473,7 +473,7 @@ export default function DisplayInfoPage({ inline = false, section }: { inline?: 
               </div>
             )} />}
 
-            {showNameSection && <CardGroupItem id="display-name" children={({ expanded, toggle }) => (
+            {showNameSection && <CardGroupItem key={`${targetAccountId}-display-name`} id="display-name" children={({ expanded, toggle }) => (
               <div className="w-full">
                 {inline ? (
                     <button type="button" aria-expanded={expanded} onClick={toggle} className="flex w-full items-center justify-between text-left text-card-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">

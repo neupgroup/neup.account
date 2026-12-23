@@ -307,6 +307,9 @@ export async function requestAppPublication(
 export async function getAppPublicationRequestStatus(
   appId: string,
 ): Promise<'none' | 'pending'> {
+  const accountId = await getActiveAccountId();
+  if (!accountId || !(await canCurrentAccountViewApplication(appId))) return 'none';
+
   try {
     const record = await prisma.applicationBridge.findFirst({
       where: { appId, type: 'publicationRequest', value: 'pending' },

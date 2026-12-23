@@ -77,11 +77,14 @@ export async function ApplicationPermissionsPage({
   applicationId,
   permissionId,
   mode,
+  workingProfile,
 }: {
   applicationId: string;
   permissionId?: string;
   mode?: string;
+  workingProfile?: string;
 }) {
+  const routeContext = { ...(mode ? { mode } : {}), ...(workingProfile ? { workingProfile } : {}) };
   const details = await getApplicationDetailsForViewerV2(applicationId, { rootMode: mode === 'root' });
   if (!details) notFound();
   if (mode === 'root') await logRootApplicationActivity(applicationId, 'permissions');
@@ -95,7 +98,7 @@ export async function ApplicationPermissionsPage({
     return (
       <div className="grid gap-8">
         <div className="space-y-4">
-          <BackButton backsTo={applicationHref('/application', applicationId, mode ? { mode } : undefined)} />
+          <BackButton backsTo={applicationHref('/application', applicationId, routeContext)} />
           <TitleSet level={1}
             title="Permissions"
             subtitle={`Manage permissions for ${details.name}.`}
@@ -126,7 +129,7 @@ export async function ApplicationPermissionsPage({
     return (
       <div className="grid gap-8">
         <div className="space-y-4">
-          <BackButton backsTo={applicationHref('/application/permissions', applicationId, mode ? { mode } : undefined)} />
+          <BackButton backsTo={applicationHref('/application/permissions', applicationId, routeContext)} />
           <TitleSet level={1}
             title={permission.name}
             subtitle={permission.description || `Manage permission metadata for ${details.name}.`}
@@ -148,7 +151,7 @@ export async function ApplicationPermissionsPage({
   return (
     <div className="grid gap-8">
       <div className="space-y-4">
-        <BackButton backsTo={applicationHref('/application', applicationId, mode ? { mode } : undefined)} />
+        <BackButton backsTo={applicationHref('/application', applicationId, routeContext)} />
         <TitleSet level={1}
           title="Permissions"
           subtitle={`Define and manage permissions for ${details.name}.`}

@@ -4,7 +4,9 @@ import { permission } from '@neup/logica/permission';
 import {z} from 'zod';
 import {revalidatePath} from 'next/cache';
 import {logError} from '@neup/logica/logger/files';
-import {checkPermissions} from '@/services/user';
+import { getCurrentAccountPermission } from '@/services/user';
+import { getWorkingProfile } from '@/services/account/access-profile-context';
+import { hasAnyPermission } from '@/inapp/permissions/profile-permissions';
 import crypto from 'crypto';
 import { SYSTEM_CONFIG_KEYS, readSystemConfigData, writeSystemConfigData } from '@/services/manage/site/system-config';
 
@@ -12,6 +14,13 @@ const servicePermissions = [
     permission('site.socials.read', 'for_individual', 'service'),
     permission('site.socials.update', 'for_individual', 'service'),
 ];
+
+/** Checks social-link access against the authenticated working profile. */
+async function hasWorkingProfilePermission(workingProfile: string | undefined, requiredPermission: string): Promise<boolean> {
+    const accountId = await getWorkingProfile(workingProfile);
+    if (!accountId) return false;
+    return hasAnyPermission(await getCurrentAccountPermission(accountId), [requiredPermission]);
+}
 
 /**
  * ::neup.documentation::manage-site-socials-module
@@ -46,7 +55,7 @@ const formSchema = z.object({
     url: z.string().url("Please enter a valid URL."),
 });
 
-export async function getSocialLinks(): Promise<SocialLink[]> {
+export async function getSocialLinks(workingProfile?: string): Promise<SocialLink[]> {
     /**
      * ::neup.documentation::manage-site-socials-get-links
      * ::function getSocialLinks()
@@ -68,8 +77,8 @@ export async function getSocialLinks(): Promise<SocialLink[]> {
      * ::end
      */
     const canView =
-        (await checkPermissions(['site.socials.read'])) ||
-        (await checkPermissions(['site.socials.update']));
+        (await hasWorkingProfilePermission(workingProfile, 'site.socials.read')) ||
+        (await hasWorkingProfilePermission(workingProfile, 'site.socials.update'));
     if (!canView) return [];
 
     try {
@@ -86,7 +95,7 @@ export async function getSocialLinks(): Promise<SocialLink[]> {
 }
 
 
-export async function addSocialLink(formData: FormData): Promise<{
+export async function addSocialLink(formData: FormData, workingProfile?: string): Promise<{
     success: boolean;
     error?: string;
     newLink?: SocialLink
@@ -111,7 +120,7 @@ export async function addSocialLink(formData: FormData): Promise<{
      *
      * ::end
      */
-    const canAdd = await checkPermissions(['site.socials.update']);
+    const canAdd = await hasWorkingProfilePermission(workingProfile, 'site.socials.update');
     if (!canAdd) return {success: false, error: 'Permission denied.'};
     
     const rawData = Object.fromEntries(formData.entries());
@@ -158,7 +167,7 @@ export async function addSocialLink(formData: FormData): Promise<{
 }
 
 
-export async function toggleSocialLinkVisibility(id: string, isVisible: boolean): Promise<{
+export async function toggleSocialLinkVisibility(id: string, isVisible: boolean, workingProfile?: string): Promise<{
     success: boolean;
     error?: string
 }> {
@@ -182,7 +191,7 @@ export async function toggleSocialLinkVisibility(id: string, isVisible: boolean)
      *
      * ::end
      */
-    const canEdit = await checkPermissions(['site.socials.update']);
+    const canEdit = await hasWorkingProfilePermission(workingProfile, 'site.socials.update');
     if (!canEdit) return {success: false, error: 'Permission denied.'};
 
     try {
@@ -213,7 +222,7 @@ export async function toggleSocialLinkVisibility(id: string, isVisible: boolean)
 }
 
 
-export async function deleteSocialLink(id: string): Promise<{ success: boolean; error?: string }> {
+export async function deleteSocialLink(id: string, workingProfile?: string): Promise<{ success: boolean; error?: string }> {
     /**
      * ::neup.documentation::manage-site-socials-delete-link
      * ::function deleteSocialLink(id)
@@ -234,7 +243,7 @@ export async function deleteSocialLink(id: string): Promise<{ success: boolean; 
      *
      * ::end
      */
-    const canDelete = await checkPermissions(['site.socials.update']);
+    const canDelete = await hasWorkingProfilePermission(workingProfile, 'site.socials.update');
     if (!canDelete) return {success: false, error: 'Permission denied.'};
 
     try {

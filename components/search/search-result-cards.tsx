@@ -4,11 +4,13 @@ import { ShieldCheck, UserCircle } from 'lucide-react';
 import { Badge } from '@neup/components/ui/badge';
 import { CardGroup, CardGroupItem, CardGroupPlaceholder } from '@/components/ui/card-group';
 import type { SearchResult } from '@/services/search';
+import { withWorkingProfile } from '@/components/nav-data';
 
 // Render search results as the same position-aware cards used on the homepage.
-export function SearchResultCards({ results, placeholderCount = 0 }: {
+export function SearchResultCards({ results, placeholderCount = 0, workingProfile }: {
   results: SearchResult[];
   placeholderCount?: number;
+  workingProfile?: string;
 }) {
   return (
     <CardGroup>
@@ -18,7 +20,7 @@ export function SearchResultCards({ results, placeholderCount = 0 }: {
           className="search-result-card-enter"
         >
           <CardGroupItem
-            href={item.url}
+            href={withWorkingProfile(item.url, workingProfile ?? null)}
             icon={item.type === 'permission' ? ShieldCheck : UserCircle}
             title={item.title}
             description={item.description}

@@ -10,19 +10,11 @@ import bcrypt from 'bcryptjs';
 import { logActivity } from '@/services/log-actions';
 import { logError } from '@neup/logica/logger/files';
 import { z } from 'zod';
-import crypto from 'crypto';
 import { totpEnableSchema, totpDisableSchema } from '@/services/security/schema';
 import { createNotification } from '../notifications';
-import { createHash, randomBytes } from 'crypto';
 import { activityAction } from '@/services/activity-action';
 import { requireAnyPermission404 } from '@/services/account/permission-guards';
-
-// We need a consistent secret for encryption. STORE THIS IN A SECURE VAULT.
-// For this example, it's in an environment variable.
-const ENCRYPTION_KEY = process.env.NEXT_PUBLIC_TOTP_ENCRYPTION_KEY;
-if (!ENCRYPTION_KEY || ENCRYPTION_KEY.length < 64) {
-    throw new Error('A 32-byte (64-character hex) NEXT_PUBLIC_TOTP_ENCRYPTION_KEY must be set in .env');
-}
+import { encryptTotpSecret } from '@/services/security/totp-crypto';
 
 const AUTH_METHOD_TOTP_TYPE = 'totpToken';
 
@@ -30,35 +22,6 @@ const servicePermissions = [
     permission('neup_account.security.totp.add', 'for_individual', 'service'),
     permission('neup_account.security.totp.remove', 'for_individual', 'service'),
 ];
-
-// Basic encryption/decryption functions using Node.js crypto
-// In a production app, use a dedicated KMS for this.
-export async function encrypt(text: string): Promise<string> {
-    const { subtle } = await import('crypto');
-    const key = await subtle.importKey('raw', Buffer.from(ENCRYPTION_KEY!, 'hex'), { name: 'AES-GCM' }, false, ['encrypt']);
-    const iv = crypto.randomBytes(12);
-    const encoded = new TextEncoder().encode(text);
-    const encrypted = await subtle.encrypt({ name: 'AES-GCM', iv }, key, encoded);
-    return `${iv.toString('hex')}:${Buffer.from(encrypted).toString('hex')}`;
-}
-
-
-/**
- * Function decrypt.
- */
-export async function decrypt(encryptedText: string): Promise<string> {
-    const { subtle } = await import('crypto');
-    const [ivHex, encryptedHex] = encryptedText.split(':');
-    if (!ivHex || !encryptedHex) throw new Error('Invalid encrypted text format');
-    
-    const key = await subtle.importKey('raw', Buffer.from(ENCRYPTION_KEY!, 'hex'), { name: 'AES-GCM' }, false, ['decrypt']);
-    const iv = Buffer.from(ivHex, 'hex');
-    const encrypted = Buffer.from(encryptedHex, 'hex');
-    
-    const decrypted = await subtle.decrypt({ name: 'AES-GCM', iv }, key, encrypted);
-    return new TextDecoder().decode(decrypted);
-}
-
 
 // Check if TOTP is enabled for the current user
 export async function getTotpStatus(): Promise<{ isEnabled: boolean }> {
@@ -116,7 +79,7 @@ export async function verifyAndEnableTotp(data: z.infer<typeof totpEnableSchema>
     }
 
     try {
-        const encryptedSecret = await encrypt(secret);
+        const encryptedSecret = await encryptTotpSecret(secret);
         
         await prisma.$transaction([
             prisma.authnMethod.deleteMany({

@@ -14,7 +14,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@neup/components/ui/alert-dialog';
-import { requirePasswordChangeAtNextSignIn } from './actions';
+import { requirePasswordChangeAtNextSignIn } from '@/services/manage/security/managed-account';
 
 // Let an administrator require a password change before the account's next session.
 export function ForcedPasswordChangeManager({ accountId, groupPosition }: { accountId: string; groupPosition?: 'standalone' | 'first' | 'middle' | 'last' }) {

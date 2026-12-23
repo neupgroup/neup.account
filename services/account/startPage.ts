@@ -19,9 +19,12 @@ function getFirstValue(value: string | string[] | undefined) {
  * Function getAuthStartPageData.
  */
 export async function getAuthStartPageData(searchParams: Record<string, string | string[] | undefined>) {
-  // Filter out guest accounts — they cannot sign in and should not appear in the UI
-  let accounts = (await getValidatedStoredAccounts()).filter(a => !a.guest);
-  const activeSession = await getActiveSession();
+  const [validatedAccounts, activeSession] = await Promise.all([
+    getValidatedStoredAccounts(),
+    getActiveSession(),
+  ]);
+  // Guest accounts cannot sign in and should not appear in the account chooser.
+  let accounts = validatedAccounts.filter((account) => !account.guest);
   const appId = getFirstValue(searchParams.app) || getFirstValue(searchParams.appId) || getFirstValue(searchParams.appid);
   const authenticatesTo = getFirstValue(searchParams.authenticatesTo) || getFirstValue(searchParams.authenticatesto);
 

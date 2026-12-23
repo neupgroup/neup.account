@@ -35,10 +35,12 @@ export async function approveApplicationRoleRequest(requestId: string): Promise<
   try {
     const request = await prisma.request.findUnique({
       where: { id: requestId },
-      select: { id: true, status: true, data: true, recipientId: true },
+      select: { id: true, status: true, type: true, data: true, recipientId: true },
     });
     if (!request) return { success: false, error: 'Request not found.' };
-    if (request.status !== 'pending') return { success: false, error: 'Request is not pending.' };
+    if (request.type !== 'applicationRoleRequest' || request.status !== 'pending') {
+      return { success: false, error: 'Request is not pending.' };
+    }
 
     const data = request.data && typeof request.data === 'object' ? request.data as Record<string, unknown> : {};
     const appId = typeof data.appId === 'string' ? data.appId : '';
@@ -88,6 +90,11 @@ export async function approveApplicationRoleRequest(requestId: string): Promise<
       }
 
       await prisma.$transaction(async (tx) => {
+        const claimedRequest = await tx.request.updateMany({
+          where: { id: requestId, type: 'applicationRoleRequest', status: 'pending' },
+          data: { status: 'approved' },
+        });
+        if (claimedRequest.count !== 1) throw new Error('Request is no longer pending.');
         await cleanupExpiredAccessModel(tx);
 
         for (const role of roles) {
@@ -105,10 +112,6 @@ export async function approveApplicationRoleRequest(requestId: string): Promise<
           });
         }
 
-        await tx.request.update({
-          where: { id: requestId },
-          data: { status: 'approved' },
-        });
       });
     } else {
       const invalidRole = roles.find((role) =>
@@ -125,6 +128,11 @@ export async function approveApplicationRoleRequest(requestId: string): Promise<
       }
 
       await prisma.$transaction(async (tx) => {
+        const claimedRequest = await tx.request.updateMany({
+          where: { id: requestId, type: 'applicationRoleRequest', status: 'pending' },
+          data: { status: 'approved' },
+        });
+        if (claimedRequest.count !== 1) throw new Error('Request is no longer pending.');
         await cleanupExpiredAccessModel(tx);
 
         const connection = connectionId
@@ -146,10 +154,6 @@ export async function approveApplicationRoleRequest(requestId: string): Promise<
           });
         }
 
-        await tx.request.update({
-          where: { id: requestId },
-          data: { status: 'approved' },
-        });
       });
     }
 
@@ -179,9 +183,12 @@ export async function denyApplicationRoleRequest(requestId: string): Promise<{ s
   try {
     const request = await prisma.request.findUnique({
       where: { id: requestId },
-      select: { data: true, recipientId: true },
+      select: { data: true, recipientId: true, status: true, type: true },
     });
     if (!request) return { success: false, error: 'Request not found.' };
+    if (request.type !== 'applicationRoleRequest' || request.status !== 'pending') {
+      return { success: false, error: 'Request is not pending.' };
+    }
 
     const data = request.data && typeof request.data === 'object' ? request.data as Record<string, unknown> : {};
     const appId = typeof data.appId === 'string' ? data.appId : '';
@@ -192,10 +199,11 @@ export async function denyApplicationRoleRequest(requestId: string): Promise<{ s
       (requestTarget === 'owner' ? request.recipientId === actorAccountId : canManageAppRoles);
     if (!canDeny) return { success: false, error: 'Permission denied.' };
 
-    await prisma.request.update({
-      where: { id: requestId },
+    const denied = await prisma.request.updateMany({
+      where: { id: requestId, type: 'applicationRoleRequest', status: 'pending' },
       data: { status: 'denied' },
     });
+    if (denied.count !== 1) return { success: false, error: 'Request is no longer pending.' };
     revalidatePath('/requests');
     revalidatePath(`/requests/${requestId}`);
     return { success: true };

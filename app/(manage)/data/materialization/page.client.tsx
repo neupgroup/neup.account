@@ -39,7 +39,7 @@ import { Geolocation } from "@neup/core/providers/geolocation";
 import { TitleSet } from '@neup/components/elements/titleset';
 
 const formSchema = z.object({
-    inactivityDays: z.string().min(1, "Please select a time period."),
+    inactivityDays: z.enum(["60", "90", "180", "365"], { required_error: "Please select a time period." }),
     password: z.string().optional(),
 });
 
@@ -67,7 +67,7 @@ export default function MaterializationPage() {
 
     startTransition(async () => {
       const locationString = geo?.latitude && geo?.longitude ? `${geo.latitude},${geo.longitude}` : undefined;
-      const result = await scheduleMaterialization(data as {inactivityDays: string, password: string}, locationString);
+      const result = await scheduleMaterialization(data as { inactivityDays: "60" | "90" | "180" | "365"; password: string }, locationString);
       if (result.success) {
         toast({
           title: "Deletion Scheduled",
@@ -88,7 +88,7 @@ export default function MaterializationPage() {
 
   return (
     <div className="grid gap-8">
-        <BackButton backsTo="/manage/data" />
+        <BackButton backsTo="/data" />
       <div>
         <h1 className="font-bold tracking-tight text-2xl leading-8">Schedule Deletion (Materialization)</h1>
         <p className="text-muted-foreground text-sm leading-6">

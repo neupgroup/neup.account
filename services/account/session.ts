@@ -42,7 +42,8 @@ export type StoredAccount = {
   accountType?: string;
 };
 
-import { setStoredAccountsCookie, getSessionCookies } from '@/services/auth/session-cookies';
+import { clearSessionCookies, setStoredAccountsCookie, getSessionCookies } from '@/services/auth/session-cookies';
+import { getAccount } from '@/services/account/accounts';
 import { getUserNeupIds, validateNeupId } from '@/services/user';
 
 const SESSION_DURATION_DAYS = 30;
@@ -106,68 +107,25 @@ export async function createAndSetSession(
 
 // Returns all accounts stored in the auth_accounts cookie, normalized.
 export async function getStoredAccounts(): Promise<StoredAccount[]> {
-  const { allAccounts } = await getSessionCookies();
-  return allAccounts.map(normalizeStoredAccount);
+  const account = await getAccount();
+  return account ? [normalizeStoredAccount(account)] : [];
 }
 
 // Returns all stored accounts, but validates the active account (def: 1) against the DB.
 // If the active session is expired or invalid, it is demoted to def: 0.
 export async function getValidatedStoredAccounts(): Promise<StoredAccount[]> {
-  const { allAccounts } = await getSessionCookies();
-  if (allAccounts.length === 0) {
-    return [];
-  }
-
-  const validatedAccounts = await Promise.all(
-    allAccounts.map(async (rawAccount: StoredAccount) => {
-      const account = normalizeStoredAccount(rawAccount);
-
-      // Only validate the active account — inactive ones are trusted as-is
-      if (account.def !== 1) return account;
-      if (!account.sid || !account.skey) return { ...account, def: 0 as const };
-
-      try {
-        const session = await prisma.authnSession.findUnique({
-          where: { id: account.sid },
-          select: {
-            id: true,
-            accountId: true,
-            key: true,
-            validTill: true,
-          },
-        });
-
-        if (!session) return { ...account, def: 0 as const, sid: undefined, skey: undefined };
-
-        const dbValidTill = session.validTill;
-        const dbKey = session.key;
-
-        const isInvalid =
-          !dbValidTill ||
-          dbValidTill < new Date() ||
-          session.accountId !== account.aid ||
-          !dbKey ||
-          dbKey !== account.skey;
-
-        if (isInvalid) {
-            return { ...account, def: 0 as const, sid: undefined, skey: undefined };
-        }
-
-        return account;
-
-      } catch (e) {
-        await logError('database', e, 'getValidatedStoredAccounts');
-        return { ...account, def: 0 as const, sid: undefined, skey: undefined };
-      }
-    })
-  );
-  return validatedAccounts;
+  return getStoredAccounts();
 }
 
 // Validates all stored accounts, strips session keys from expired ones,
 // and removes any accounts that no longer exist in the database.
 export async function cleanupExpiredStoredSessions(): Promise<StoredAccount[]> {
   const validatedAccounts = await getValidatedStoredAccounts();
+
+  if (validatedAccounts.length === 0) {
+    await clearSessionCookies();
+    return [];
+  }
 
   const cleanedAccounts = validatedAccounts
     .map((rawAccount) => {

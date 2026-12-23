@@ -3,7 +3,7 @@
 import { useTransition } from 'react';
 import { Button } from '@neup/components/ui/button';
 import { Loader2, X } from '@/components/icons';
-import { revokeAppAccessFromAccount } from './actions';
+import { revokeAppAccessFromAccount } from '@/services/manage/access/connection-actions';
 
 export function RevokeAppAccessButton({
   appId,

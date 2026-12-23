@@ -6,7 +6,7 @@ import { useToast } from '@neup/core/hooks/useToast';
 import { Button } from '@neup/components/ui/button';
 import { Input } from '@neup/components/ui/input';
 import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
-import { generateManagedPasswordResetLink, getManagedPasswordResetRequestStatus } from './actions';
+import { generateManagedPasswordResetLink, getManagedPasswordResetRequestStatus } from '@/services/manage/security/managed-account';
 import {
   Dialog,
   DialogContent,

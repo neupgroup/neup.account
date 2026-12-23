@@ -3,6 +3,7 @@
 import { permission } from '@neup/logica/permission';
 import prisma from '@neup/core/database/prisma';
 import { getPersonalAccountId } from '@/services/account/verify';
+import { getWorkingProfile } from '@/services/account/access-profile-context';
 import { logError } from '@neup/logica/logger/files';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
@@ -189,9 +190,12 @@ export async function getSelectedProfilePageData(input: {
      */
     if (!input.selectedProfile) return null;
 
+    const workingProfile = await getWorkingProfile(input.workingProfile);
+    if (!workingProfile) return null;
+
     const personalAccountId = await getPersonalAccountId();
     if (personalAccountId && input.selectedProfile === personalAccountId) {
-        if (input.workingProfile && input.workingProfile !== personalAccountId) return null;
+        if (workingProfile !== personalAccountId) return null;
         const profile = await getUserProfile(personalAccountId);
         if (!profile) return null;
         return {
@@ -203,7 +207,7 @@ export async function getSelectedProfilePageData(input: {
 
     const accessContext = await resolveAccessProfileContext({
         selectedProfile: input.selectedProfile,
-        workingProfile: input.workingProfile,
+        workingProfile,
         requiredPermissions: input.requiredPermissions,
         allowManagedAccountGrant: input.requiredPermissions.length === 0,
     });

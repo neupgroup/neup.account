@@ -2,7 +2,7 @@
 
 import { permission } from '@neup/logica/permission';
 import prisma from '@neup/core/database/prisma';
-import { getPersonalAccountId } from '@/services/account/verify';
+import { getActiveAccountId } from '@/services/account/verify';
 import { logActivity } from '@/services/log-actions';
 import { logError } from '@neup/logica/logger/files';
 import { emailFormSchema } from '@/services/security/schema';
@@ -24,7 +24,7 @@ const servicePermissions = [
 export async function getRecoveryEmail(): Promise<string | null> {
     await requireAnyPermission404(['neup_account.security.recovery_email.view']);
 
-    const accountId = await getPersonalAccountId();
+    const accountId = await getActiveAccountId();
     if (!accountId) return null;
 
     try {
@@ -49,7 +49,7 @@ export async function getRecoveryEmail(): Promise<string | null> {
 export async function addRecoveryEmail(data: z.infer<typeof emailFormSchema>): Promise<{ success: boolean; error?: string; }> {
     await requireAnyPermission404(['neup_account.security.recovery_email.add']);
 
-    const accountId = await getPersonalAccountId();
+    const accountId = await getActiveAccountId();
     if (!accountId) {
         return { success: false, error: "User not authenticated." };
     }
@@ -98,7 +98,7 @@ export async function addRecoveryEmail(data: z.infer<typeof emailFormSchema>): P
 export async function removeRecoveryEmail(): Promise<{ success: boolean; error?: string; }> {
     await requireAnyPermission404(['neup_account.security.recovery_email.remove']);
     
-    const accountId = await getPersonalAccountId();
+    const accountId = await getActiveAccountId();
     if (!accountId) {
         return { success: false, error: "User not authenticated." };
     }

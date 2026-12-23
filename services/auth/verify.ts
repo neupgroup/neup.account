@@ -92,7 +92,7 @@ export async function verifyActiveSession(
             session.accountId !== accountId ||
             session.key !== sessionKey ||
             !session.validTill ||
-            session.validTill < new Date()
+            session.validTill <= new Date()
         ) {
             return { valid: false };
         }

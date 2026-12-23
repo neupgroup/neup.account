@@ -1,4 +1,7 @@
 import { notFound } from 'next/navigation';
+import { getWorkingProfile } from '@/services/account/access-profile-context';
+import { requireAnyPermission404 } from '@/services/account/permission-guards';
+import { withWorkingProfile } from '@/app/(manage)/manage/working-profile-href';
 import Link from 'next/link';
 import { getRequestDetail } from '@/services/manage/requests/all';
 import { Card, CardContent, CardHeader, CardTitle } from '@neup/components/ui/card';
@@ -11,7 +14,7 @@ import { applicationHref } from '@/app/(manage)/application/_lib/query-param';
 import { formatRoleScopeForDisplay } from '@/services/role-scopes';
 import { deriveLegacyRoleScopesFromPolicy, normalizeAuthzScopeFor, normalizeSingleAuthzScopeLevel } from '@/services/applications/authz-scope-policy';
 
-type Props = { params: Promise<{ id: string }> };
+type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ workingProfile?: string }> };
 
 const statusVariant: Record<string, 'default' | 'secondary' | 'destructive' | 'outline'> = {
   pending:  'secondary',
@@ -228,8 +231,11 @@ function RequestDetailBody({ request }: { request: Awaited<ReturnType<typeof get
   }
 }
 
-export default async function RequestDetailPage({ params }: Props) {
-  const { id } = await params;
+export default async function RequestDetailPage({ params, searchParams }: Props) {
+  const [{ id }, { workingProfile }] = await Promise.all([params, searchParams]);
+  const accountId = await getWorkingProfile(workingProfile);
+  if (!accountId) notFound();
+  await requireAnyPermission404(['requests.root_approval.view'], accountId);
   const request = await getRequestDetail(id);
 
   if (!request) notFound();
@@ -250,7 +256,7 @@ export default async function RequestDetailPage({ params }: Props) {
 
   return (
     <div className="grid gap-6">
-      <BackButton backsTo="/requests" />
+      <BackButton backsTo={withWorkingProfile("/requests", workingProfile || accountId)} />
 
       <section className="space-y-2">
         <div className="flex items-start justify-between gap-3 flex-wrap">
@@ -295,9 +301,9 @@ export default async function RequestDetailPage({ params }: Props) {
         <section className="space-y-3">
           <h3 className="font-semibold text-lg leading-7">Take Action</h3>
           {isPending ? (
-            <RequestActionForm request={request} />
+            <RequestActionForm request={request} workingProfile={workingProfile || accountId} />
           ) : ['denied', 'cancelled', 'rejected'].includes(request.status) ? (
-            <RequestActionForm request={request} />
+            <RequestActionForm request={request} workingProfile={workingProfile || accountId} />
           ) : (
             <Alert>
               <Terminal className="h-4 w-4" />

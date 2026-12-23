@@ -9,12 +9,13 @@ type Props = {
     status?: string;
     activeSince?: string;
     sort?: string;
+    workingProfile?: string;
   }>;
 };
 
 export default async function ApplicationUserDetailsCanonicalPage({ params, searchParams }: Props) {
   const { appid, userid } = await params;
-  const { mode, query, role, status, activeSince, sort } = await searchParams;
+  const { mode, query, role, status, activeSince, sort, workingProfile } = await searchParams;
   return ApplicationUserDetailsPage({
     appId: appid,
     connId: userid,
@@ -24,5 +25,6 @@ export default async function ApplicationUserDetailsCanonicalPage({ params, sear
     status,
     activeSince,
     sort,
+    workingProfile,
   });
 }

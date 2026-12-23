@@ -405,6 +405,12 @@ export async function getAppConfigData(appId: string, options?: { rootMode?: boo
 }
 
 export async function getApplicationAuthzConfig(appId: string): Promise<ApplicationAuthzConfig | null> {
+  const accountId = await getActiveAccountId();
+  if (!accountId) return null;
+
+  const canViewRoles = await canCurrentAccountViewApplicationRoles(appId);
+  if (!canViewRoles) return null;
+
   try {
     const app = await prisma.application.findUnique({
       where: { id: appId },

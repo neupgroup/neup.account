@@ -19,7 +19,7 @@ import { applicationHref, getQueryParam } from '@/app/(manage)/application/_lib/
 import { formMetadata } from '@neup/core/metadata';
 
 type Props = {
-  searchParams: Promise<{ application?: string | string[]; mode?: string }>;
+  searchParams: Promise<{ application?: string | string[]; mode?: string; workingProfile?: string }>;
 };
 
 /**
@@ -43,7 +43,7 @@ type Props = {
  * ::end
  */
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const { application, mode } = await searchParams;
+  const { application, mode, workingProfile } = await searchParams;
   const applicationId = getQueryParam(application);
 
   if (!applicationId) {
@@ -59,14 +59,15 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 }
 
 export default async function ApplicationRolesQueryPage({ searchParams }: Props) {
-  const { application, mode } = await searchParams;
+  const { application } = await searchParams;
   const applicationId = getQueryParam(application);
 
   if (applicationId) notFound();
   notFound();
 }
 
-export async function ApplicationRolesPage({ applicationId, mode }: { applicationId: string; mode?: string }) {
+export async function ApplicationRolesPage({ applicationId, mode, workingProfile }: { applicationId: string; mode?: string; workingProfile?: string }) {
+  const routeContext = { ...(mode ? { mode } : {}), ...(workingProfile ? { workingProfile } : {}) };
   const details = await getApplicationDetailsForViewerV2(applicationId, { rootMode: mode === 'root' });
   if (!details) notFound();
   if (mode === 'root') await logRootApplicationActivity(applicationId, 'roles');
@@ -80,7 +81,7 @@ export async function ApplicationRolesPage({ applicationId, mode }: { applicatio
     return (
       <div className="grid gap-8">
         <div className="space-y-4">
-          <BackButton backsTo={applicationHref('/application', applicationId, mode ? { mode } : undefined)} />
+          <BackButton backsTo={applicationHref('/application', applicationId, routeContext)} />
           <TitleSet level={1}
             title="Roles & Permissions"
             subtitle={`Manage permissions and roles for ${details.name}.`}
@@ -110,7 +111,7 @@ export async function ApplicationRolesPage({ applicationId, mode }: { applicatio
   return (
     <div className="grid gap-8">
       <div className="space-y-4">
-        <BackButton backsTo={applicationHref('/application', applicationId, mode ? { mode } : undefined)} />
+        <BackButton backsTo={applicationHref('/application', applicationId, routeContext)} />
         <TitleSet level={1}
           title="Roles & Permissions"
           subtitle={`Manage roles for ${details.name}. Open a role to assign permissions.`}

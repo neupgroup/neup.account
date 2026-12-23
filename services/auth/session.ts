@@ -6,6 +6,7 @@ import { getActiveSession } from '@/services/account/verify';
 import { makeNotification } from '@/services/notifications';
 import { logActivity } from '@/services/log-actions';
 import { activityAction } from '@/services/activity-action';
+import { verifyActiveSession } from '@/services/auth/verify';
 
 /*
 ::neup.documentation::auth-session-service
@@ -353,7 +354,7 @@ export async function bridgeValidateAndRefreshSession(input: {
 	try {
 		const session = await prisma.authnSession.findUnique({
 			where: { id: sid },
-			include: { account: true },
+			select: { accountId: true, key: true, validTill: true, deviceType: true },
 		});
 
 		if (!session || session.accountId !== aid || session.key !== skey) {
@@ -363,10 +364,18 @@ export async function bridgeValidateAndRefreshSession(input: {
 			};
 		}
 
-		if (session.validTill && session.validTill < new Date()) {
+		if (!session.validTill || session.validTill <= new Date()) {
 			return {
 				status: 401,
 				body: { error: 'session_expired', error_description: 'Session has expired' },
+			};
+		}
+
+		const activeSession = await verifyActiveSession({ accountId: aid, sessionId: sid, sessionKey: skey });
+		if (!activeSession.valid) {
+			return {
+				status: 401,
+				body: { error: 'invalid_session', error_description: 'Session is not active' },
 			};
 		}
 
@@ -500,56 +509,6 @@ export async function validateSession(input: ValidateSessionInput): Promise<Vali
 		return { valid: false };
 	}
 
-	try {
-		// 1. Verify the session exists and matches the provided values
-		const session = await prisma.authnSession.findUnique({
-			where: { id: sessionId },
-			select: {
-				accountId: true,
-				key: true,
-				validTill: true,
-			},
-		});
-
-		if (!session) {
-			return { valid: false };
-		}
-
-		// 2. Verify session credentials match
-		if (session.accountId !== accountId || session.key !== sessionKey) {
-			return { valid: false };
-		}
-
-		// 3. Check if session is expired
-		const now = new Date();
-		if (!session.validTill || session.validTill <= now) {
-			return { valid: false };
-		}
-
-		// 4. Verify the account is not blocked
-		const account = await prisma.account.findUnique({
-			where: { id: accountId },
-			select: {
-				id: true,
-				status: true,
-				details: true,
-			},
-		});
-
-		if (!account) {
-			return { valid: false };
-		}
-
-		const details = account.details as Record<string, unknown> | null;
-		const block = (details?.block as BlockInfo) || null;
-
-		if (account.status === 'blocked' && hasActiveBlock(block, now)) {
-			return { valid: false };
-		}
-
-		// All checks passed
-		return { valid: true };
-	} catch {
-		return { valid: false };
-	}
+	const result = await verifyActiveSession({ accountId, sessionId, sessionKey });
+	return { valid: result.valid };
 }

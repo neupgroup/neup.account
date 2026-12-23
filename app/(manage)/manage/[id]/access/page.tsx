@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation';
+import { withWorkingProfile } from '@/app/(manage)/manage/working-profile-href';
 
 /**
  * ::neup.documentation::managed-account-access-redirect-page
@@ -22,10 +23,13 @@ import { redirect } from 'next/navigation';
  */
 export default async function ManagedAccountAccessRedirectPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ workingProfile?: string }>;
 }) {
   const { id } = await params;
+  const { workingProfile } = await searchParams;
 
-  redirect(`/access?selectedProfile=${encodeURIComponent(id)}`);
+  redirect(withWorkingProfile(`/access?selectedProfile=${encodeURIComponent(id)}`, workingProfile));
 }

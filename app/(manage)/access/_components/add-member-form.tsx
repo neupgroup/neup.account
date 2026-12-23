@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@neup/components/ui/button";
 import { Input } from "@neup/components/ui/input";
 import { Loader2, UserPlus } from "@/components/icons";
-import { resolveNeupId } from "./actions";
+import { resolveNeupId } from '@/services/manage/access/ui-actions';
 import { redirectInApp } from "@neup/core/helpers/link/navigation";
 
 /**

@@ -11,12 +11,12 @@ import {
 
 type Props = {
   params: Promise<{ appid: string }>;
-  searchParams: Promise<{ mode?: string; tab?: string }>;
+  searchParams: Promise<{ mode?: string; tab?: string; workingProfile?: string }>;
 };
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { appid } = await params;
-  const { mode } = await searchParams;
+  const { mode, workingProfile } = await searchParams;
   const rootMode = getApplicationMode(mode) === 'root';
 
   if (rootMode) {
@@ -36,7 +36,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
 
 export default async function ApplicationCanonicalPage({ params, searchParams }: Props) {
   const { appid } = await params;
-  const { mode } = await searchParams;
+  const { mode, workingProfile } = await searchParams;
   const resolvedMode = getApplicationMode(mode);
 
   if (resolvedMode === 'root') {
@@ -45,5 +45,5 @@ export default async function ApplicationCanonicalPage({ params, searchParams }:
     await logRootApplicationActivity(appid, 'overview');
   }
 
-  return <ApplicationDetailPage applicationId={appid} mode={resolvedMode} />;
+  return <ApplicationDetailPage applicationId={appid} mode={resolvedMode} workingProfile={workingProfile} />;
 }

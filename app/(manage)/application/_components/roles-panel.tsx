@@ -16,6 +16,7 @@ The panel shows each role's `scope_for`, `scope_level`, and default-role state, 
 */
 
 import { useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { useToast } from '@neup/core/hooks/useToast';
 import { Button } from '@neup/components/ui/button';
 import { Badge } from '@neup/components/ui/badge';
@@ -39,6 +40,7 @@ type Props = {
 };
 
 export function RolesPanel({ appId, canManage, canResetPush, initialRoles, hasWebhook, defaultRoleId }: Props) {
+  const workingProfile = useSearchParams().get('workingProfile')?.trim();
   const { toast } = useToast();
   const [pushPending, setPushPending] = useState(false);
   const [clearPending, setClearPending] = useState(false);
@@ -81,7 +83,7 @@ export function RolesPanel({ appId, canManage, canResetPush, initialRoles, hasWe
       <CardGroup>
         {canManage ? (
           <CardGroupItem
-            href={applicationHref('/application/roles/add', appId, { mode: 'root' })}
+            href={applicationHref('/application/roles/add', appId, { mode: 'root', ...(workingProfile ? { workingProfile } : {}) })}
             iconKey="roles"
             title="Create a role"
             description="Define the role title, description, and scope policy."
@@ -92,7 +94,7 @@ export function RolesPanel({ appId, canManage, canResetPush, initialRoles, hasWe
           initialRoles.map((role) => (
             <CardGroupItem
               key={role.id}
-              href={applicationHref(`/application/roles/${role.id}`, appId, { mode: 'root' })}
+              href={applicationHref(`/application/roles/${role.id}`, appId, { mode: 'root', ...(workingProfile ? { workingProfile } : {}) })}
               className="items-start"
             >
               <ShieldCheck className="h-5 w-5 shrink-0 text-muted-foreground" />

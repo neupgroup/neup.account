@@ -41,6 +41,7 @@ const statusVariant: Record<string, 'default' | 'secondary' | 'destructive' | 'o
 type Props = {
   applicationId: string;
   mode?: string;
+  workingProfile?: string;
 };
 
 // Map application destinations to serializable keys supported by CardGroupItem.
@@ -54,8 +55,11 @@ function getManagementCardIcon(key: string): 'configuration' | 'application' | '
   return 'developmentLogs';
 }
 
-export async function ApplicationDetailPage({ applicationId, mode }: Props) {
+export async function ApplicationDetailPage({ applicationId, mode, workingProfile }: Props) {
   const modeSuffix = mode === 'root' ? '&mode=root' : '';
+  const queryContext = { ...(mode ? { mode } : {}), ...(workingProfile ? { workingProfile } : {}) };
+  const listParams = new URLSearchParams(queryContext);
+  const applicationListHref = listParams.size ? `/application?${listParams.toString()}` : '/application';
   const pageData = await getApplicationDetailPageData(applicationId, { rootMode: mode === 'root' });
   if (!pageData) notFound();
   const { details, userStats, logPermissions, permissions } = pageData;
@@ -64,14 +68,14 @@ export async function ApplicationDetailPage({ applicationId, mode }: Props) {
   const deleteAction = deleteManagedApplicationFromDetailsPage.bind(
     null,
     applicationId,
-    mode === 'root' ? '/application?mode=root' : '/application',
+    applicationListHref,
   );
 
   const managementCards = [
     permissions.canEditBasics
       ? {
           key: 'basics',
-          href: applicationHref('/application/edit', applicationId, mode ? { mode } : undefined),
+          href: applicationHref('/application/edit', applicationId, queryContext),
           title: 'Basic Information',
           description: 'Update name, description, icon, website, and status.',
         }
@@ -79,7 +83,7 @@ export async function ApplicationDetailPage({ applicationId, mode }: Props) {
     permissions.canViewConfig
       ? {
           key: 'config',
-          href: applicationHref('/application/config', applicationId, mode ? { mode } : undefined),
+          href: applicationHref('/application/config', applicationId, queryContext),
           title: 'Configuration',
           description: 'API secret, response fields, and silent SSO origins.',
         }
@@ -87,7 +91,7 @@ export async function ApplicationDetailPage({ applicationId, mode }: Props) {
     permissions.canViewRoles && !details.usePermissionFrom
       ? {
           key: 'roles',
-          href: applicationHref('/application/roles', applicationId, mode ? { mode } : undefined),
+          href: applicationHref('/application/roles', applicationId, queryContext),
           title: 'Roles & Permissions',
           description: 'Define permissions and group them into roles for access grants.',
         }
@@ -95,7 +99,7 @@ export async function ApplicationDetailPage({ applicationId, mode }: Props) {
     permissions.canViewRoles && !details.usePermissionFrom
       ? {
           key: 'permissions',
-          href: applicationHref('/application/permissions', applicationId, mode ? { mode } : undefined),
+          href: applicationHref('/application/permissions', applicationId, queryContext),
           title: 'Permissions',
           description: 'Create and manage permission definitions for this application.',
         }
@@ -103,7 +107,7 @@ export async function ApplicationDetailPage({ applicationId, mode }: Props) {
     permissions.canViewRoles
       ? {
           key: 'requests',
-          href: applicationHref('/application/requests', applicationId, mode ? { mode } : undefined),
+          href: applicationHref('/application/requests', applicationId, queryContext),
           title: 'Requests',
           description: 'Review role assignment requests waiting for approval.',
         }
@@ -111,7 +115,7 @@ export async function ApplicationDetailPage({ applicationId, mode }: Props) {
     permissions.canViewApplicationAccess
       ? {
           key: 'access',
-          href: `/access/application?application=${applicationId}${modeSuffix}`,
+          href: `/access/application?application=${encodeURIComponent(applicationId)}${modeSuffix}${workingProfile ? `&workingProfile=${encodeURIComponent(workingProfile)}` : ''}`,
           title: 'Access',
           description: 'View who owns and has access to this application.',
         }
@@ -119,7 +123,7 @@ export async function ApplicationDetailPage({ applicationId, mode }: Props) {
     logPermissions.canViewLogs
         ? {
           key: 'logs',
-          href: `/data/activity?application=${applicationId}`,
+          href: `/data/activity?application=${encodeURIComponent(applicationId)}${workingProfile ? `&workingProfile=${encodeURIComponent(workingProfile)}` : ''}`,
           title: 'Application Logs',
           description: 'View activity and change history for this application.',
         }
@@ -127,7 +131,7 @@ export async function ApplicationDetailPage({ applicationId, mode }: Props) {
     logPermissions.canViewDevLogs
         ? {
           key: 'dev-logs',
-          href: applicationHref('/application/logs', applicationId, mode ? { mode } : undefined),
+          href: applicationHref('/application/logs', applicationId, queryContext),
           title: 'Development API Logs',
           description: 'Inspect request and response logs captured while app status is development.',
         }
@@ -136,7 +140,7 @@ export async function ApplicationDetailPage({ applicationId, mode }: Props) {
 
   return (
     <div className="grid gap-6">
-      <BackButton backsTo={mode === 'root' ? '/application?mode=root' : '/application'} />
+      <BackButton backsTo={applicationListHref} />
 
       <div className="flex items-start gap-4">
         <div className="flex items-center gap-3">

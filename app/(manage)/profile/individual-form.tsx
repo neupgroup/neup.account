@@ -27,12 +27,17 @@ import { Label } from '@neup/components/ui/label'
 import { Avatar, AvatarImage, AvatarFallback } from '@neup/components/ui/avatar'
 import { Geolocation } from '@neup/core/providers/geolocation'
 import { Loader2 } from '@/components/icons'
+import { useProfileInitialData } from './profile-initial-data';
 
 type ProfileFormValues = z.infer<typeof profileFormSchema>;
 
 export function IndividualProfileForm({ accountId }: { accountId: string }) {
-    const [neupIds, setNeupIds] = useState<string[]>([]);
-    const [loading, setLoading] = useState(true);
+    const initialData = useProfileInitialData();
+    const initialProfile = initialData?.selectedProfile.accountId === accountId ? initialData.selectedProfile.profile : null;
+    const initialContacts = initialData?.selectedProfile.accountId === accountId ? initialData.contacts : null;
+    const initialNeupIds = initialData?.selectedProfile.accountId === accountId ? initialData.neupIds : null;
+    const [neupIds, setNeupIds] = useState<string[]>(initialNeupIds ?? []);
+    const [loading, setLoading] = useState(!initialProfile);
     const [error, setError] = useState<string | null>(null);
     const { toast } = useToast()
     const geo = useContext(Geolocation);
@@ -62,6 +67,30 @@ export function IndividualProfileForm({ accountId }: { accountId: string }) {
 
     useEffect(() => {
         if (!accountId) return;
+        if (initialProfile && initialContacts && initialNeupIds) {
+            const dobDate = initialProfile.dateBirth ? new Date(initialProfile.dateBirth) : undefined;
+            if (dobDate && !Number.isNaN(dobDate.getTime())) setDateInput(format(dobDate, 'yyyy-MM-dd'));
+            const gender = initialProfile.gender || 'prefer_not_to_say';
+            form.reset({
+                nameFirst: initialProfile.nameFirst || '',
+                nameMiddle: initialProfile.nameMiddle || '',
+                nameLast: initialProfile.nameLast || '',
+                nameDisplay: initialProfile.nameDisplay || `${initialProfile.nameFirst || ''} ${initialProfile.nameLast || ''}`.trim(),
+                accountPhoto: initialProfile.accountPhoto || '',
+                gender: (gender.startsWith('c.') ? 'custom' : gender) as ProfileFormValues['gender'],
+                customGender: gender.startsWith('c.') ? gender.slice(2) : '',
+                dateBirth: dobDate,
+                primaryPhone: initialContacts.primaryPhone || '',
+                secondaryPhone: initialContacts.secondaryPhone || '',
+                permanentLocation: initialContacts.permanentLocation || '',
+                currentLocation: initialContacts.currentLocation || '',
+                newNeupIdRequest: '',
+            });
+            setNeupIds(initialNeupIds);
+            setIsPro(initialProfile.pro === true);
+            setLoading(false);
+            return;
+        }
 
         const fetchData = async () => {
             try {
@@ -119,7 +148,7 @@ export function IndividualProfileForm({ accountId }: { accountId: string }) {
 
         fetchData();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [accountId]);
+    }, [accountId, initialProfile, initialContacts, initialNeupIds, form]);
 
     const handleDateInputBlur = async () => {
         if (!dateInput) return;

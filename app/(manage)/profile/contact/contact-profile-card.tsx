@@ -145,7 +145,7 @@ export default function ContactPage({ inline = false }: { inline?: boolean } = {
     return (
         <div className={inline ? 'contents' : 'space-y-8'}>
             {!inline && <BackButton backsTo={profileBackHref} />}
-            {inline ? <CardGroupItem id="contact-information" children={({ expanded, toggle }) => (
+            {inline ? <CardGroupItem key={targetAccountId} id="contact-information" children={({ expanded, toggle }) => (
               <div className="w-full">
                 <button type="button" aria-expanded={expanded} onClick={toggle} className="flex w-full items-center justify-between text-left text-card-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                     <span className="flex items-center gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground"><Contact className="h-5 w-5" /></span><span><span className="block font-medium">Contact Information</span><span className="mt-1 block text-sm text-muted-foreground">Manage your phone numbers and addresses.</span></span></span>

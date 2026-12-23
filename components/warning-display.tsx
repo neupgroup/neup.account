@@ -7,7 +7,7 @@ import { Button } from '@neup/components/ui/button';
 import { AlertTriangle, X, Bell } from '@/components/icons';
 import { cn } from '@neup/core/utils';
 import { Skeleton } from '@neup/components/ui/skeleton';
-import { usePathname } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { cva, type VariantProps } from 'class-variance-authority';
 import type { Notification as NotificationType } from '@/services/notifications';
 
@@ -15,18 +15,20 @@ export function NotificationBell({ className }: { className?: string}) {
     const [hasNotifications, setHasNotifications] = useState(false);
     const [loading, setLoading] = useState(true);
     const pathname = usePathname();
+    const searchParams = useSearchParams();
+    const workingProfile = searchParams.get('workingProfile')?.trim() || undefined;
 
     useEffect(() => {
         const fetchNotifications = async () => {
             setLoading(true);
-            const fetchedNotifications = await getNotifications();
+            const fetchedNotifications = await getNotifications(workingProfile);
             const unreadCount = fetchedNotifications.sticky.length + fetchedNotifications.requests.length;
             setHasNotifications(unreadCount > 0);
             setLoading(false);
         };
 
         fetchNotifications();
-    }, [pathname]); // Refetch on path change
+    }, [pathname, workingProfile]);
 
     if (loading) {
         return <Skeleton className={cn("h-6 w-6 rounded-full", className)} />;
@@ -71,18 +73,21 @@ export function WarningDisplay({ accountId }: { accountId?: string } = {}) {
     const [isPending, startTransition] = useTransition();
 
     useEffect(() => {
+        let active = true;
         const fetchWarnings = async () => {
             const { sticky } = await getNotifications(accountId);
+            if (!active) return;
             setWarnings(sticky as NotificationType[]);
             setLoading(false);
         };
 
         fetchWarnings();
-    }, []);
+        return () => { active = false; };
+    }, [accountId]);
 
     const handleDismiss = async (warningId: string) => {
         startTransition(async () => {
-            await markNotificationAsRead(warningId);
+            await markNotificationAsRead(warningId, accountId);
             setWarnings(prev => prev.filter(w => w.id !== warningId));
         });
     };

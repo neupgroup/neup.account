@@ -9,7 +9,7 @@ import { logActivity } from '@/services/log-actions';
 import { activityAction } from '@/services/activity-action';
 import { logError } from '@neup/logica/logger/files';
 import { createNotification } from '@/services/notifications';
-import { encrypt, decrypt } from '@/services/security/totp';
+import { encryptTotpSecret, decryptTotpSecret } from '@/services/security/totp-crypto';
 import { makeSessionFromRequest } from '@/services/account/makeSession';
 import { getAuthRequest } from './auth-request';
 import { requireAnyPermission404 } from '@/services/account/permission-guards';
@@ -60,7 +60,7 @@ export type VerifyTotpFromRequestInput = {
 
 
 const verifyTotpRequestSchema = z.object({
-	token: z.string().length(6, 'Your one-time password must be 6 characters.'),
+	token: z.string().regex(/^\d{6}$/, 'Your one-time password must be 6 digits.'),
 	authRequestId: z.string().min(1),
 });
 
@@ -94,7 +94,7 @@ export async function addTotp(input: AddTotpInput): Promise<TotpActionResult> {
 	}
 
 	try {
-		const encryptedSecret = await encrypt(secret);
+		const encryptedSecret = await encryptTotpSecret(secret);
 
 		await prisma.$transaction([
 			prisma.authnMethod.deleteMany({
@@ -189,7 +189,7 @@ export async function revokeTotp(input: RevokeTotpInput): Promise<TotpActionResu
 /**
  * Verifies a TOTP token for a specific account.
  */
-export async function verifyTotp(input: VerifyTotpInput): Promise<TotpActionResult> {
+async function verifyTotp(input: VerifyTotpInput): Promise<TotpActionResult> {
 	const accountId = input.accountId?.trim();
 	const token = input.token?.trim();
 
@@ -211,7 +211,7 @@ export async function verifyTotp(input: VerifyTotpInput): Promise<TotpActionResu
 			return { success: false, error: 'TOTP not enabled for this account.' };
 		}
 
-		const secret = await decrypt(totp.value);
+		const secret = await decryptTotpSecret(totp.value);
 		const isValid = authenticator.verify({ token, secret });
 
 		if (!isValid) {
@@ -240,7 +240,7 @@ export async function verifyTotpFromPost(
 	}
 
 	const { token, authRequestId } = validation.data;
-	const request = await getAuthRequest(authRequestId, { expectedType: 'signin' });
+	const request = await getAuthRequest(authRequestId, { expectedType: 'signin', expectedStatuses: ['pending_mfa'] });
 
 	if (!request || !request.data.accountId) {
 		return { success: false, error: 'Your session has expired. Please try again.' };
@@ -257,13 +257,30 @@ export async function verifyTotpFromPost(
 		return verification;
 	}
 
+	const claimedRequest = await prisma.authnRequest.updateMany({
+		where: { id: request.id, type: 'signin', status: 'pending_mfa' },
+		data: { status: 'pending_completion' },
+	});
+	if (claimedRequest.count !== 1) {
+		return { success: false, error: 'Invalid authentication request state.' };
+	}
+
 	const sessionResult = await makeSessionFromRequest({
 		accountId,
 		loginType: 'Password + TOTP',
 	});
 	if (!sessionResult.success) {
+		await prisma.authnRequest.updateMany({
+			where: { id: request.id, type: 'signin', status: 'pending_completion' },
+			data: { status: 'pending_mfa' },
+		});
 		return { success: false, error: sessionResult.error || 'Failed to create session.' };
 	}
+
+	await prisma.authnRequest.updateMany({
+		where: { id: request.id, type: 'signin', status: 'pending_completion' },
+		data: { status: 'completed' },
+	});
 
 	return { success: true };
 }

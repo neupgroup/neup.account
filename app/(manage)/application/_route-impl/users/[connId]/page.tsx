@@ -30,6 +30,7 @@ type Props = {
     status?: string;
     activeSince?: string;
     sort?: string;
+    workingProfile?: string;
   }>;
 };
 
@@ -51,6 +52,7 @@ export async function ApplicationUserDetailsPage({
   status,
   activeSince,
   sort,
+  workingProfile,
 }: {
   appId: string;
   connId: string;
@@ -60,7 +62,9 @@ export async function ApplicationUserDetailsPage({
   status?: string;
   activeSince?: string;
   sort?: string;
+  workingProfile?: string;
 }) {
+  const routeContext = { ...(mode ? { mode } : {}), ...(workingProfile ? { workingProfile } : {}) };
   if (
     mode === 'root' &&
     !(await canCurrentAccountUseRootApplicationMode([
@@ -103,7 +107,7 @@ export async function ApplicationUserDetailsPage({
     <div className="grid gap-6">
       <BackButton
         backsTo={applicationHref('/application/users', appId, {
-          mode,
+          ...routeContext,
           query,
           role,
           status,
@@ -172,7 +176,7 @@ export async function ApplicationUserDetailsPage({
       <div className="overflow-hidden rounded-2xl border bg-card">
         {canUpdateUserRole ? (
           <FlowLink
-            href={applicationHref(`/application/users/${details.connectionId}/roles`, appId, mode ? { mode } : undefined)}
+            href={applicationHref(`/application/users/${details.connectionId}/roles`, appId, routeContext)}
             className="group flex items-center justify-between gap-4 border-b px-4 py-4 transition-colors hover:bg-muted/40 sm:px-5"
           >
             <div className="min-w-0">
@@ -185,7 +189,7 @@ export async function ApplicationUserDetailsPage({
 
         {canRemoveUser ? (
           <FlowLink
-            href={applicationHref(`/application/users/${details.connectionId}/delete`, appId, mode ? { mode } : undefined)}
+            href={applicationHref(`/application/users/${details.connectionId}/delete`, appId, routeContext)}
             className="group flex items-center justify-between gap-4 border-b px-4 py-4 transition-colors hover:bg-muted/40 sm:px-5"
           >
             <div className="min-w-0">
@@ -197,7 +201,7 @@ export async function ApplicationUserDetailsPage({
         ) : null}
 
         <FlowLink
-          href={applicationHref(`/application/users/${details.connectionId}/activity`, appId, mode ? { mode } : undefined)}
+          href={applicationHref(`/application/users/${details.connectionId}/activity`, appId, routeContext)}
           className="group flex items-center justify-between gap-4 px-4 py-4 transition-colors hover:bg-muted/40 sm:px-5"
         >
           <div className="min-w-0">

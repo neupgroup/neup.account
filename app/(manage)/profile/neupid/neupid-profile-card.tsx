@@ -96,7 +96,7 @@ export default function NeupidProfileCard() {
     const canRequestNeupId = neupIds.length < neupIdLimit;
 
     return (
-        <CardGroupItem id="neupid" children={({ expanded, toggle }) => (
+        <CardGroupItem key={targetAccountId} id="neupid" children={({ expanded, toggle }) => (
             <div className="w-full">
                 <button type="button" aria-expanded={expanded} onClick={toggle} className="flex w-full items-center justify-between text-left text-card-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                     <span className="flex items-center gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground"><AtSign className="h-5 w-5" /></span><span><span className="block font-medium">NeupID</span><span className="mt-1 block text-sm text-muted-foreground">Manage your unique NeupIDs.</span></span></span>

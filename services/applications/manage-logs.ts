@@ -259,6 +259,10 @@ export async function getApplicationLogPermissions(appId: string, options?: Appl
 export async function logRootApplicationActivity(appId: string, page: string): Promise<void> {
   const accountId = await getActiveAccountId();
   if (!accountId) return;
+  if (!(await hasRootApplicationPermission(ROOT_APPLICATION_VIEW_PERMISSION))) return;
 
-  await logActivity(appId, `Root application access: ${page}`, 'Success', undefined, accountId);
+  const normalizedPage = page.trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 80);
+  if (!normalizedPage) return;
+
+  await logActivity(appId, `Root application access: ${normalizedPage}`, 'Success', undefined, accountId);
 }

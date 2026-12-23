@@ -8,13 +8,17 @@ import { checkPermissions } from '@/services/user';
 import { Alert, AlertDescription, AlertTitle } from "@neup/components/ui/alert";
 import { notFound } from "next/navigation";
 import { permission } from '@neup/logica/permission';
+import { getWorkingProfile } from '@/services/account/access-profile-context';
 
 const pagePermissions = [
     permission('payment.purchase_neup_pro.view', 'for_individual', 'page'),
 ];
 
-export default async function NeupProPage() {
-    const canView = await checkPermissions(['payment.purchase_neup_pro.view']);
+export default async function NeupProPage({ searchParams }: { searchParams: Promise<{ workingProfile?: string }> }) {
+    const { workingProfile: requestedWorkingProfile } = await searchParams;
+    const workingProfile = await getWorkingProfile(requestedWorkingProfile);
+    if (!workingProfile) notFound();
+    const canView = await checkPermissions(['payment.purchase_neup_pro.view'], workingProfile);
     if (!canView) {
         notFound();
     }
@@ -53,7 +57,7 @@ export default async function NeupProPage() {
 
     return (
         <div className="grid gap-8">
-            <BackButton backsTo="/payment" />
+            <BackButton backsTo={`/payment?workingProfile=${encodeURIComponent(workingProfile)}`} />
             <div>
                 <h1 className="font-bold tracking-tight text-2xl leading-8">Purchase Neup.Pro</h1>
                 <p className="text-muted-foreground text-sm leading-6">

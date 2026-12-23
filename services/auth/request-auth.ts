@@ -3,11 +3,6 @@ import { getActiveSession, type Session } from '@/services/account/verify';
 
 type AuthRequest = Request | NextRequest;
 
-/** Returns whether the request path is under the bridge API namespace. */
-function isBridgeRequest(request: AuthRequest): boolean {
-  return new URL(request.url).pathname.split('/').includes('bridge');
-}
-
 /** Reads a cookie value from a standard Request header. */
 function readCookie(request: AuthRequest, name: string): string | null {
   const nextRequest = request as NextRequest;
@@ -30,8 +25,9 @@ function readCookie(request: AuthRequest, name: string): string | null {
 
 /** Resolves the canonical auth token for a request. */
 export function getRequestAuthToken(request: AuthRequest): string | null {
-  const headerToken = isBridgeRequest(request) ? request.headers.get('x-auth')?.trim() : null;
-  return headerToken || readCookie(request, 'auth');
+  const forwardedToken = request.headers.get('x-auth-token')?.trim();
+  const bridgeToken = request.headers.get('x-auth')?.trim();
+  return forwardedToken || bridgeToken || readCookie(request, 'auth');
 }
 
 /** Returns the validated database-backed session for a request. */

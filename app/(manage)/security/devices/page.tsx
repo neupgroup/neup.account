@@ -6,16 +6,15 @@ import { SessionManager } from "@/app/(manage)/security/session-manager";
 import { getActiveSession } from '@/services/account/verify';
 import { BackButton } from "@neup/components/elements/backButton";
 import { TitleSet } from '@neup/components/elements/titleset';
-import { getAccountSelectorContext } from '@/services/account/accountSelector';
+import { getWorkingProfile } from '@/services/account/access-profile-context';
+import { notFound } from 'next/navigation';
 
 export const dynamic = 'force-dynamic';
 
-export default async function DevicesPage() {
-    const { personalAccountId, activeAccountId, isManagingOtherAccount } = await getAccountSelectorContext();
-    if (!personalAccountId || !activeAccountId || !isManagingOtherAccount) {
-        // The page is available for the signed-in account as well as managed accounts.
-        if (!personalAccountId || !activeAccountId) return null;
-    }
+export default async function DevicesPage({ searchParams }: { searchParams: Promise<{ workingProfile?: string }> }) {
+    const { workingProfile } = await searchParams;
+    const activeAccountId = await getWorkingProfile(workingProfile);
+    if (!activeAccountId) notFound();
     const [sessions, activeSession] = await Promise.all([
         getUserSessions(activeAccountId),
         getActiveSession()

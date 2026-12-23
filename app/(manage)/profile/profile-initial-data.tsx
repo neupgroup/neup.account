@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useContext, type ReactNode } from 'react';
+import { useSearchParams } from 'next/navigation';
 import type { SelectedProfilePageData } from '@/services/profile';
 
 export type ProfileInitialData = {
@@ -18,5 +19,9 @@ export function ProfileInitialDataProvider({ value, children }: { value: Profile
 
 // Read the server-provided profile payload used to initialize each profile editor.
 export function useProfileInitialData() {
-  return useContext(ProfileInitialDataContext);
+  const value = useContext(ProfileInitialDataContext);
+  const searchParams = useSearchParams();
+  const expectedProfile = searchParams.get('selectedProfile') || searchParams.get('workingProfile');
+  if (expectedProfile && value?.selectedProfile.accountId !== expectedProfile) return null;
+  return value;
 }

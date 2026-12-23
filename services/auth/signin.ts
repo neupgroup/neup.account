@@ -198,6 +198,44 @@ export async function submitPasswordWithNeupId(data: { neupId: string; password:
     return { success: true, mfaRequired: false };
 }
 
+/** Cancel a pending deletion only from its verified sign-in challenge. */
+export async function cancelDeletionDuringSignin(input: { authRequestId: string; password: string }): Promise<{ success: boolean; error?: string }> {
+    const authRequestId = input.authRequestId?.trim();
+    const password = input.password ?? '';
+    if (!authRequestId || !password) return { success: false, error: 'Invalid authentication request.' };
+
+    const request = await getAuthRequest(authRequestId, {
+        expectedType: 'signin',
+        expectedStatuses: ['pending_deletion_confirmation'],
+    });
+    if (!request?.data.accountId) return { success: false, error: getAuthTimeoutError('signin') };
+
+    try {
+        const [account, passwordRecord] = await Promise.all([
+            prisma.account.findUnique({ where: { id: request.data.accountId }, select: { status: true } }),
+            prisma.authnMethod.findFirst({
+                where: { accountId: request.data.accountId, type: 'password', order: 'primary', status: 'active' },
+                select: { value: true },
+            }),
+        ]);
+        if (!account || !['pending_deletion', 'deletion_requested'].includes(account.status ?? '')) {
+            return { success: false, error: 'No pending deletion request was found.' };
+        }
+        if (!passwordRecord?.value || (await verifyPassword({ password, storedHash: passwordRecord.value })).status !== 'valid') {
+            return { success: false, error: 'Invalid credentials.' };
+        }
+
+        const cancelled = await prisma.account.updateMany({
+            where: { id: request.data.accountId, status: account.status },
+            data: { status: 'active' },
+        });
+        if (cancelled.count !== 1) return { success: false, error: 'No pending deletion request was found.' };
+        return { success: true };
+    } catch {
+        return { success: false, error: 'Could not cancel the deletion request.' };
+    }
+}
+
 
 /**
  * Function submitPassword.

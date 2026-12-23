@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { createHmac } from 'node:crypto';
-import { getActiveSession } from '@/services/account/verify';
+import { getActiveAccountId, getActiveSession } from '@/services/account/verify';
 import { stringUuid } from '@neup/core/data/uuid';
 
 export const dynamic = 'force-dynamic';
@@ -26,6 +26,7 @@ function signState(payload: StatePayload, secret: string): string {
   return `${toBase64Url(body)}.${signature}`;
 }
 
+/** Starts GitHub linking for the selected account after resolving its access context. */
 export async function GET(request: NextRequest) {
   const session = await getActiveSession();
   if (!session) {
@@ -51,7 +52,14 @@ export async function GET(request: NextRequest) {
   }
 
   const selectedProfile = request.nextUrl.searchParams.get('selectedProfile')?.trim();
-  const ownerId = selectedProfile || session.accountId;
+  const workingProfile = request.nextUrl.searchParams.get('workingProfile')?.trim();
+  const ownerId = await getActiveAccountId(selectedProfile || workingProfile || null);
+  if (!ownerId) {
+    return NextResponse.json(
+      { success: false, error: 'You do not have access to link an account for this profile.' },
+      { status: 403 },
+    );
+  }
 
   const state = signState(
     {

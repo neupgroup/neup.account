@@ -8,6 +8,7 @@ type Props = {
     status?: string;
     q?: string;
     limit?: string;
+    workingProfile?: string;
   }>;
 };
 

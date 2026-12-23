@@ -3,7 +3,9 @@
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { permission } from '@neup/logica/permission';
-import { checkPermissions } from '@/services/user';
+import { getCurrentAccountPermission } from '@/services/user';
+import { getWorkingProfile } from '@/services/account/access-profile-context';
+import { hasAnyPermission } from '@/inapp/permissions/profile-permissions';
 import { logError } from '@neup/logica/logger/files';
 import { SYSTEM_CONFIG_KEYS, readSystemConfigData, writeSystemConfigData } from '@/services/manage/site/system-config';
 
@@ -58,6 +60,13 @@ const servicePermissions = [
   permission('root.payment_config.view', 'for_individual', 'service'),
 ];
 
+/** Checks payment configuration access against the authenticated working profile. */
+async function hasWorkingProfilePermission(workingProfile: string | undefined, requiredPermission: string): Promise<boolean> {
+  const accountId = await getWorkingProfile(workingProfile);
+  if (!accountId) return false;
+  return hasAnyPermission(await getCurrentAccountPermission(accountId), [requiredPermission]);
+}
+
 /**
  * ::neup.documentation::manage-site-payments-module
  * ::title Site Payment Settings Service
@@ -82,7 +91,7 @@ const servicePermissions = [
 /**
  * Function getPaymentSettings.
  */
-export async function getPaymentSettings(options?: { requirePermission?: boolean }): Promise<PaymentSettings> {
+export async function getPaymentSettings(options?: { requirePermission?: boolean; workingProfile?: string }): Promise<PaymentSettings> {
   /**
    * ::neup.documentation::manage-site-payments-get-settings
    * ::function getPaymentSettings(options)
@@ -105,7 +114,7 @@ export async function getPaymentSettings(options?: { requirePermission?: boolean
    */
   const requirePermission = options?.requirePermission ?? true;
   if (requirePermission) {
-    const canView = await checkPermissions(['root.payment_config.view']);
+    const canView = await hasWorkingProfilePermission(options?.workingProfile, 'root.payment_config.view');
     if (!canView) return defaultPaymentSettings;
   }
 
@@ -129,6 +138,7 @@ export async function getPaymentSettings(options?: { requirePermission?: boolean
  */
 export async function updatePaymentSettings(
   formData: FormData,
+  workingProfile?: string,
 ): Promise<{ success: boolean; error?: string; data?: PaymentSettings }> {
   /**
    * ::neup.documentation::manage-site-payments-update-settings
@@ -150,7 +160,7 @@ export async function updatePaymentSettings(
    *
    * ::end
    */
-  const canEdit = await checkPermissions(['root.payment_config.view']);
+  const canEdit = await hasWorkingProfilePermission(workingProfile, 'root.payment_config.view');
   if (!canEdit) {
     return { success: false, error: 'Permission denied.' };
   }

@@ -11,7 +11,7 @@ import { useToast } from "@neup/core/hooks/useToast";
 import {
   updateDirectMemberAccess,
   type DirectAccessAssignableRole,
-} from "./actions";
+} from '@/services/manage/access/ui-actions';
 
 const CUSTOM_ROLE_PREFIX = "account.access.";
 

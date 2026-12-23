@@ -8,40 +8,23 @@ import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { getUserDetails } from '@/services/manage/users';
 import { getManagedAccountAccessMembers } from '@/services/manage/users';
 import { checkPermissions } from '@/services/user';
-import prisma from '@neup/core/database/prisma';
+import { getManagedAccountSecurityOverview } from '@/services/manage/security/managed-account';
 import { ResetLinkManager } from './reset-link-manager';
 import { SessionExpirationManager } from './session-expiration-manager';
 import { ForcedPasswordChangeManager } from './forced-password-change-manager';
 import { AuthenticatorManager } from './authenticator-manager';
-
-// Load a managed account's security overview without returning credential values.
-async function getManagedAccountSecurity(accountId: string) {
-  const [authMethods, latestActivity] = await Promise.all([
-    prisma.authnMethod.findMany({
-      where: { accountId, status: 'active' },
-      select: { type: true },
-    }),
-    prisma.activity.findMany({
-      where: { memberId: accountId },
-      orderBy: { timestamp: 'desc' },
-      take: 5,
-      select: { id: true, action: true, status: true, timestamp: true, ip: true, geolocation: true },
-    }),
-  ]);
-
-  return {
-    hasAuthenticator: authMethods.some((method) => method.type === 'totpToken'),
-    latestActivity,
-  };
-}
+import { withWorkingProfile } from '@/app/(manage)/manage/working-profile-href';
 
 // Describe account security settings without exposing authentication secrets.
 export default async function ManagedAccountSecurityPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ workingProfile?: string }>;
 }) {
   const { id } = await params;
+  const { workingProfile } = await searchParams;
   const [canView, userDetails] = await Promise.all([
     checkPermissions(['root.account.view']),
     getUserDetails(id),
@@ -49,14 +32,14 @@ export default async function ManagedAccountSecurityPage({
 
   if (!canView || !userDetails) notFound();
 
-  const security = await getManagedAccountSecurity(userDetails.accountId);
+  const security = await getManagedAccountSecurityOverview(userDetails.accountId);
   const directGrants = await getManagedAccountAccessMembers(userDetails.accountId);
 
   return (
     <div className="grid gap-8">
       <div className="space-y-4">
         <Link
-          href={`/manage/${id}`}
+          href={withWorkingProfile(`/manage/${id}`, workingProfile)}
           className="inline-flex items-center gap-2 pl-0 text-sm text-muted-foreground hover:text-foreground hover:underline"
         >
           <ArrowLeft className="h-4 w-4" />

@@ -21,7 +21,7 @@
  * ::end
  */
 
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import { getCookie, setCookies } from '@neup/core/helpers/cookie';
 import { signAccountToken, verifyAccountToken } from '@/services/auth/account-token';
 import { getContextAuthToken } from '@/services/auth/request-auth-context';
@@ -82,7 +82,9 @@ function getEmptySessionCookiePayload(): SessionCookiePayload {
 }
 
 export async function getSessionCookies(): Promise<SessionCookiePayload> {
-  const raw = getContextAuthToken() || await getCookie('auth');
+  const requestHeaders = await headers().catch(() => null);
+  const forwardedToken = requestHeaders?.get('x-auth-token')?.trim();
+  const raw = getContextAuthToken() || forwardedToken || await getCookie('auth');
   if (!raw) {
     return getEmptySessionCookiePayload();
   }

@@ -35,12 +35,12 @@ import { toApplicationAuthzDefinitionOptions } from '@/services/applications/aut
 
 type Props = {
   params: Promise<{ roleId: string }>;
-  searchParams: Promise<{ application?: string | string[]; mode?: string }>;
+  searchParams: Promise<{ application?: string | string[]; mode?: string; workingProfile?: string }>;
 };
 
 export default async function RoleDetailsQueryPage({ params, searchParams }: Props) {
   const { roleId } = await params;
-  const { application, mode } = await searchParams;
+  const { application, mode, workingProfile } = await searchParams;
   const applicationId = getQueryParam(application);
 
   if (applicationId) notFound();
@@ -51,14 +51,17 @@ export async function RoleDetailsPage({
   applicationId,
   roleId,
   mode,
+  workingProfile,
   editingInfo,
 }: {
   applicationId: string;
   roleId: string;
   mode?: string;
+  workingProfile?: string;
   editingInfo?: boolean;
 }) {
   const isEditingInfo = editingInfo === true;
+  const routeContext = { ...(mode ? { mode } : {}), ...(workingProfile ? { workingProfile } : {}) };
   const details = await getApplicationDetailsForViewerV2(applicationId, { rootMode: mode === 'root' });
   if (!details) notFound();
   if (mode === 'root') await logRootApplicationActivity(applicationId, `roles/${roleId}`);
@@ -71,7 +74,7 @@ export async function RoleDetailsPage({
     return (
       <div className="grid gap-8">
         <div className="space-y-4">
-          <BackButton backsTo={applicationHref('/application/roles', applicationId, mode ? { mode } : undefined)} />
+          <BackButton backsTo={applicationHref('/application/roles', applicationId, routeContext)} />
           <TitleSet level={1} title="Role Details" subtitle={`Manage role permissions for ${details.name}.`} titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" />
         </div>
         <Alert variant="destructive">
@@ -98,14 +101,14 @@ export async function RoleDetailsPage({
   const roleAccountCount = await getAppRoleAccountCount(applicationId, role.id);
   const roleAccountLabel = `${roleAccountCount.toLocaleString()} Account`;
   const roleUsersHref = applicationHref('/application/users', applicationId, {
-    ...(mode ? { mode } : undefined),
+    ...routeContext,
     role: role.id,
   });
 
   return (
     <div className="grid gap-8">
       <div className="space-y-4">
-        <BackButton backsTo={applicationHref('/application/roles', applicationId, mode ? { mode } : undefined)} />
+        <BackButton backsTo={applicationHref('/application/roles', applicationId, routeContext)} />
         <div>
           <h1 className="font-bold tracking-tight text-2xl leading-8">
             {isEditingInfo ? `Edit Role Info: ${role.name}` : `Role: ${role.name}`}{' '}
@@ -129,6 +132,7 @@ export async function RoleDetailsPage({
         canManage={canManageRoles}
         applicableForOptions={toApplicationAuthzDefinitionOptions(authzConfig?.applicableForDefinitions ?? [])}
         mode={mode}
+        workingProfile={workingProfile}
         editingInfo={isEditingInfo}
       />
     </div>

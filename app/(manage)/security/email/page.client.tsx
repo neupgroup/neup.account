@@ -28,13 +28,14 @@ import {
 import { Skeleton } from "@neup/components/ui/skeleton";
 import { Loader2, Plus, Trash2 } from "@/components/icons";
 import { cn } from "@neup/core/utils";
+import { withWorkingProfile } from '@/app/(manage)/manage/working-profile-href';
 import { BackButton } from "@neup/components/elements/backButton";
 import { emailFormSchema } from "@/services/security/schema";
 import { TitleSet } from '@neup/components/elements/titleset';
 
 type EmailFormValues = z.infer<typeof emailFormSchema>;
 
-export default function RecoveryEmailPage() {
+export default function RecoveryEmailPage({ workingProfile }: { workingProfile: string }) {
     const [email, setEmail] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
     const { toast } = useToast();
@@ -87,7 +88,7 @@ export default function RecoveryEmailPage() {
 
     return (
         <div className="grid gap-8">
-            <BackButton backsTo="/manage/security" />
+            <BackButton backsTo={withWorkingProfile("/manage/security", workingProfile)} />
             <div>
                 <h1 className="font-bold tracking-tight text-2xl leading-8">Recovery Email</h1>
                 <p className="text-muted-foreground text-sm leading-6">

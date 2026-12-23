@@ -478,13 +478,26 @@ export async function getApplicationUsersPaginated(params: {
   sort?: AppUserSortKey;
   rootMode?: boolean;
 }): Promise<AppUsersPage> {
+  const appId = params.appId.trim();
+  if (!appId) return { users: [], total: 0, page: 1, pageSize: 10, totalPages: 0 };
+
   const accountId = await getActiveAccountId();
   if (!accountId) return { users: [], total: 0, page: 1, pageSize: 10, totalPages: 0 };
 
-  const canView = await canCurrentAccountViewApplicationUsers(params.appId, { rootMode: params.rootMode });
+  const canView = await canCurrentAccountViewApplicationUsers(appId, { rootMode: params.rootMode });
   if (!canView) return { users: [], total: 0, page: 1, pageSize: 10, totalPages: 0 };
 
-  const { appId, page, pageSize = 20, search = '', role, status, activeSince, sort = 'newest' } = params;
+  const page = Number.isFinite(params.page) ? Math.max(1, Math.floor(params.page)) : 1;
+  const pageSize = Number.isFinite(params.pageSize)
+    ? Math.min(100, Math.max(1, Math.floor(params.pageSize as number)))
+    : 20;
+  const search = (params.search ?? '').slice(0, 500);
+  const role = params.role?.slice(0, 160);
+  const status = params.status;
+  const activeSince = params.activeSince;
+  const sort = params.sort && ['newest', 'oldest', 'name_asc', 'name_desc'].includes(params.sort)
+    ? params.sort
+    : 'newest';
 
   try {
     const parsedSearch = parseApplicationUserSearch(search);

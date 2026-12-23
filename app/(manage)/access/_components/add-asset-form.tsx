@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { Button } from "@neup/components/ui/button";
 import { AppWindow, Building, Database, Loader2, Plus, X } from "@/components/icons";
-import { getSelectableAssets, type AssetType, type SelectableAsset } from "./actions";
+import { getSelectableAssets, type AssetType, type SelectableAsset } from '@/services/manage/access/ui-actions';
 
 const ASSET_TYPES: { type: AssetType; label: string; icon: React.ReactNode }[] = [
   {

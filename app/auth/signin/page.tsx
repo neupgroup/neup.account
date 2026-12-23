@@ -6,9 +6,8 @@ import React, { useState, useEffect, useTransition, Suspense } from 'react';
 import NProgress from 'nprogress';
 
 import { useToast } from '@neup/core/hooks/useToast';
-import { completeRequiredPasswordChange, submitNeupId, submitPassword, submitPasswordWithNeupId } from '@/services/auth/signin';
+import { cancelDeletionDuringSignin, completeRequiredPasswordChange, submitNeupId, submitPassword, submitPasswordWithNeupId } from '@/services/auth/signin';
 import { getSignupStepData } from '@/services/auth/signup';
-import { cancelAccountDeletion } from '@/services/data/delete';
 import { handleAuthRequest } from '@/app/auth/handleAuthRequest';
 import { verifyTotpFromPost } from '@/services/auth/totp';
 import { redirectInApp } from '@neup/core/helpers/link/redirect';
@@ -412,14 +411,7 @@ function PasswordStep() {
     if (!authRequestId) return;
     NProgress.start();
     startPasswordSubmit(async () => {
-      const { data } = await getSignupStepData(authRequestId);
-      if (!data?.accountId) {
-        toast({ variant: "destructive", title: "Error", description: "Could not find account to cancel deletion." });
-        NProgress.done();
-        return;
-      }
-
-      const result = await cancelAccountDeletion(data.accountId);
+      const result = await cancelDeletionDuringSignin({ authRequestId, password });
       if (result.success) {
         toast({ title: "Deletion Cancelled", description: "Your account deletion request has been cancelled. Welcome back!", className: "bg-accent text-accent-foreground" });
         const loginResult = await submitPassword({ password, authRequestId });

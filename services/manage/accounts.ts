@@ -88,6 +88,7 @@ export type AccountBasicsWithPermissions = AccountBasics & {
  * Type AccessibleAccount - extends StoredAccount with display fields.
  */
 export type AccessibleAccount = StoredAccount & {
+    neupId: string;
     displayName: string;
     displayPhoto?: string;
     isBrand: boolean;

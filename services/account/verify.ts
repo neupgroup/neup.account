@@ -11,6 +11,7 @@ import { getAccountSelectorContext } from '@/services/account/accountSelector';
 import { getCookie } from '@neup/core/helpers/cookie';
 import { validateAuthAccountCookieSession } from '@/services/account/session-validation';
 import { getContextAuthToken } from '@/services/auth/request-auth-context';
+import { headers } from 'next/headers';
 
 // Represents an active session with both shorthand and legacy field names.
 export type Session = {
@@ -39,7 +40,8 @@ export async function hasActiveSessionCookies(): Promise<boolean> {
 // Reads the current auth cookie and validates its session against the database via services/auth/verify.
 // Returns null if the session is missing, expired, or tampered with.
 export async function getActiveSession(options: GetActiveSessionOptions = {}): Promise<Session | null> {
-  const rawToken = options.authToken?.trim() || options.authAccountToken?.trim() || getContextAuthToken() || await getCookie('auth');
+  const forwardedToken = (await headers().catch(() => null))?.get('x-auth-token')?.trim();
+  const rawToken = options.authToken?.trim() || options.authAccountToken?.trim() || getContextAuthToken() || forwardedToken || await getCookie('auth');
   const { verifyAccountToken } = await import('@/services/auth/account-token');
   const result = await validateAuthAccountCookieSession({
     token: rawToken,
@@ -72,14 +74,16 @@ export async function validateCurrentSession() {
 }
 
 export async function getActiveAccountId(selectedAccountId?: string | null): Promise<string | null> {
-    const { activeAccountId } = await getAccountSelectorContext(selectedAccountId);
+    const session = await getActiveSession();
+    if (!session) return null;
+    const { activeAccountId } = await getAccountSelectorContext(selectedAccountId, session.accountId);
     return activeAccountId;
 }
 
 // Always returns the personal (logged-in) account ID, regardless of managing context.
 export async function getPersonalAccountId(): Promise<string | null> {
-    const { personalAccountId } = await getAccountSelectorContext();
-    return personalAccountId;
+    const session = await getActiveSession();
+    return session?.accountId ?? null;
 }
 
 // Placeholder for future server-side session refresh logic.

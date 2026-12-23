@@ -1,5 +1,5 @@
 import { permission } from '@neup/logica/permission';
-import { requirePersonalAccount404 } from '@/services/account/permission-guards';
+import { requireAnyPermission404, requirePersonalAccount404 } from '@/services/account/permission-guards';
 import MaterializationPage from './page.client';
 
 const pagePermissions = [
@@ -29,5 +29,6 @@ const pagePermissions = [
  */
 export default async function MaterializationDataPage() {
   await requirePersonalAccount404();
+  await requireAnyPermission404(['neup_account.data.materialization.view']);
   return <MaterializationPage />;
 }

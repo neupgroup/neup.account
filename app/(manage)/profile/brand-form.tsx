@@ -25,11 +25,14 @@ import { Checkbox } from '@neup/components/ui/checkbox'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@neup/components/ui/select'
 import { Geolocation } from '@neup/core/providers/geolocation'
 import { Loader2 } from '@/components/icons'
+import { useProfileInitialData } from './profile-initial-data';
 
 type BrandFormValues = z.infer<typeof brandProfileFormSchema>;
 
 export function BrandProfileForm({ accountId, children }: { accountId: string, children: React.ReactNode }) {
-    const [loading, setLoading] = useState(true);
+    const initialData = useProfileInitialData();
+    const initialProfile = initialData?.selectedProfile.accountId === accountId ? initialData.selectedProfile.profile : null;
+    const [loading, setLoading] = useState(!initialProfile);
     const [error, setError] = useState<string | null>(null);
     const { toast } = useToast();
     const geo = useContext(Geolocation);
@@ -52,6 +55,21 @@ export function BrandProfileForm({ accountId, children }: { accountId: string, c
 
     useEffect(() => {
         if (!accountId) return;
+        if (initialProfile) {
+            const estDate = initialProfile.dateEstablished ? new Date(initialProfile.dateEstablished) : undefined;
+            setDateInput(estDate && !Number.isNaN(estDate.getTime()) ? format(estDate, 'yyyy-MM-dd') : '');
+            form.reset({
+                nameDisplay: initialProfile.nameDisplay || '',
+                accountPhoto: initialProfile.accountPhoto || '',
+                isLegalEntity: initialProfile.isLegalEntity || false,
+                nameLegal: initialProfile.nameLegal || '',
+                registrationId: initialProfile.registrationId || '',
+                countryOfOrigin: initialProfile.countryOfOrigin || '',
+                dateEstablished: estDate,
+            });
+            setLoading(false);
+            return;
+        }
 
         const fetchData = async () => {
             try {
@@ -83,7 +101,7 @@ export function BrandProfileForm({ accountId, children }: { accountId: string, c
         }
 
         fetchData();
-    }, [accountId, form]);
+    }, [accountId, form, initialProfile]);
 
     const handleDateInputBlur = async () => {
         if (!dateInput) return;

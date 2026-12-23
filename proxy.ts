@@ -32,6 +32,13 @@ type JwtPayload = {
   skey?: string;
   nid?: string;
   guest?: number;
+  exp?: number;
+};
+
+type SoftAuthResult = {
+  isValid: boolean;
+  isGuest: boolean;
+  isExpired: boolean;
 };
 
 // ---------------------------------------------------------------------------
@@ -100,7 +107,8 @@ async function verifyJwt(token: string): Promise<JwtPayload | null> {
   const publicKey = await getPublicKey();
 
   if (!publicKey) {
-    // No key available — decode without verification (dev fallback only)
+    // Never accept unsigned or unverifiable account tokens in production.
+    if (process.env.NODE_ENV === 'production') return null;
     try { return JSON.parse(b64urlDecode(body)); } catch { return null; }
   }
 
@@ -127,6 +135,17 @@ async function verifyJwt(token: string): Promise<JwtPayload | null> {
   }
 }
 
+/** Performs the proxy's fast token checks; database session validity is checked by services. */
+async function isAuthenticated(authToken: string | null | undefined): Promise<SoftAuthResult> {
+  if (!authToken?.trim()) return { isValid: false, isGuest: false, isExpired: false };
+  const payload = await verifyJwt(authToken.trim());
+  if (!payload) return { isValid: false, isGuest: false, isExpired: false };
+
+  const isGuest = payload.guest === 1 || !payload.nid;
+  const isExpired = typeof payload.exp === 'number' && payload.exp * 1000 <= Date.now();
+  return { isValid: true, isGuest, isExpired };
+}
+
 // ---------------------------------------------------------------------------
 // Redirect helper
 // ---------------------------------------------------------------------------
@@ -138,7 +157,16 @@ function redirectToStart(request: NextRequest, pathname: string) {
   if (pathname !== '/' && pathname !== '') {
     url.searchParams.set('redirects', pathname + request.nextUrl.search);
   }
-  return NextResponse.redirect(url);
+  const response = NextResponse.redirect(url);
+  response.cookies.set('auth', '', {
+    httpOnly: true,
+    secure: true,
+    sameSite: 'lax',
+    path: '/',
+    domain: '.neupgroup.com',
+    expires: new Date(0),
+  });
+  return response;
 }
 
 
@@ -195,6 +223,12 @@ export default async function proxy(request: NextRequest) {
   if (
     pathname.startsWith('/_next') ||
     pathname === '/favicon.ico' ||
+    pathname === '/favicon.png' ||
+    pathname === '/site.webmanifest' ||
+    pathname.endsWith('.webmanifest') ||
+    pathname === '/robots.txt' ||
+    pathname === '/sitemap.xml' ||
+    pathname === '/humans.txt' ||
     pathname.startsWith('/.well-known')
   ) {
     return NextResponse.next({
@@ -218,21 +252,17 @@ export default async function proxy(request: NextRequest) {
   const raw = isBridgeRoute
     ? request.headers.get('x-auth')?.trim() || request.cookies.get('auth')?.value
     : request.cookies.get('auth')?.value;
+  const authState = await isAuthenticated(raw);
 
-  if (!raw) {
+  if (!authState.isValid || authState.isExpired) {
     return redirectToStart(request, pathname);
   }
 
-  const payload = await verifyJwt(raw.trim());
-
-  if (!payload) {
+  if (authState.isGuest) {
     return redirectToStart(request, pathname);
   }
 
-  // Block guests (guest: 1) or accounts with no nid
-  if (payload.guest === 1 || !payload.nid) {
-    return redirectToStart(request, pathname);
-  }
+  requestHeaders.set('x-auth-token', raw!.trim());
 
   return NextResponse.next({ request: { headers: requestHeaders } });
 }

@@ -178,7 +178,7 @@ export default function DemographicsPage({ inline = false }: { inline?: boolean 
     return (
          <div className={inline ? 'contents' : 'space-y-8'}>
             {!inline && <BackButton backsTo={profileBackHref} />}
-            <CardGroupItem id="demographics" children={({ expanded, toggle }) => (
+            <CardGroupItem key={targetAccountId} id="demographics" children={({ expanded, toggle }) => (
               <div className="w-full">
                 {inline ? (
                     <button type="button" aria-expanded={expanded} onClick={toggle} className="flex w-full items-center justify-between text-left text-card-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">

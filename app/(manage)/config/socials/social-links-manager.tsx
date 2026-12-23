@@ -31,7 +31,7 @@ const socialIcons = {
     other: Link,
 };
 
-export function SocialLinksManager({ initialLinks }: { initialLinks: SocialLink[] }) {
+export function SocialLinksManager({ initialLinks, workingProfile }: { initialLinks: SocialLink[]; workingProfile: string }) {
     const [links, setLinks] = useState<SocialLink[]>(initialLinks);
     const [isPending, startTransition] = useTransition();
     const { toast } = useToast();
@@ -47,7 +47,7 @@ export function SocialLinksManager({ initialLinks }: { initialLinks: SocialLink[
         formData.append('url', data.url);
 
         startTransition(async () => {
-            const result = await addSocialLink(formData);
+            const result = await addSocialLink(formData, workingProfile);
             if (result.success && result.newLink) {
                 setLinks(prev => [...prev, result.newLink!]);
                 form.reset();
@@ -60,7 +60,7 @@ export function SocialLinksManager({ initialLinks }: { initialLinks: SocialLink[
     
     const handleToggle = (id: string, currentVisibility: boolean) => {
         startTransition(async () => {
-            const result = await toggleSocialLinkVisibility(id, !currentVisibility);
+            const result = await toggleSocialLinkVisibility(id, !currentVisibility, workingProfile);
             if(result.success) {
                 setLinks(prev => prev.map(link => link.id === id ? { ...link, isVisible: !currentVisibility } : link));
                 toast({ title: `Link ${!currentVisibility ? 'shown' : 'hidden'}.` });
@@ -72,7 +72,7 @@ export function SocialLinksManager({ initialLinks }: { initialLinks: SocialLink[
 
     const handleDelete = (id: string) => {
         startTransition(async () => {
-            const result = await deleteSocialLink(id);
+            const result = await deleteSocialLink(id, workingProfile);
             if (result.success) {
                 setLinks(prev => prev.filter(link => link.id !== id));
                 toast({ title: 'Link deleted.' });

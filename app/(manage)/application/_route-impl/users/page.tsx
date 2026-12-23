@@ -18,7 +18,7 @@ import { formMetadata } from '@neup/core/metadata';
 import { FlowLink } from '@/components/flow-link';
 
 type Props = {
-  searchParams: Promise<{ application?: string | string[]; mode?: string; role?: string | string[] }>;
+  searchParams: Promise<{ application?: string | string[]; mode?: string; role?: string | string[]; workingProfile?: string }>;
 };
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
@@ -50,11 +50,14 @@ export async function ApplicationUsersPage({
   applicationId,
   mode,
   role,
+  workingProfile,
 }: {
   applicationId: string;
   mode?: string;
   role?: string;
+  workingProfile?: string;
 }) {
+  const routeContext = { ...(mode ? { mode } : {}), ...(workingProfile ? { workingProfile } : {}) };
   if (
     mode === 'root' &&
     !(await canCurrentAccountUseRootApplicationMode([
@@ -78,7 +81,7 @@ export async function ApplicationUsersPage({
 
   return (
     <div className="grid gap-6">
-      <BackButton backsTo={applicationHref('/application', applicationId, mode ? { mode } : undefined)} />
+      <BackButton backsTo={applicationHref('/application', applicationId, routeContext)} />
 
       <div>
         <h1 className="font-bold tracking-tight text-2xl leading-8">
@@ -86,7 +89,7 @@ export async function ApplicationUsersPage({
           <span className="text-muted-foreground">
             of{' '}
             <FlowLink
-              href={applicationHref('/application', applicationId, mode ? { mode } : undefined)}
+              href={applicationHref('/application', applicationId, routeContext)}
               className="underline-offset-4 hover:text-foreground hover:underline"
             >
               {details.name}
@@ -100,7 +103,7 @@ export async function ApplicationUsersPage({
         </p>
       </div>
 
-      <UsersList appId={applicationId} roleId={role} />
+      <UsersList appId={applicationId} roleId={role} workingProfile={workingProfile} />
     </div>
   );
 }

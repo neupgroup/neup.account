@@ -4,10 +4,12 @@ import { getNotifications } from '@/services/notifications';
 import { Badge } from '@neup/components/ui/badge';
 import { UserCheck } from '@/components/icons';
 import { FlowLinkButton } from '@/components/flow-link-button';
+import { withWorkingProfile } from '@/components/nav-data';
 
 
-export async function ApprovalsCard() {
-    const { requests } = await getNotifications();
+/** Shows outstanding requests for the selected account. */
+export async function ApprovalsCard({ accountId, workingProfile }: { accountId?: string; workingProfile?: string }) {
+    const { requests } = await getNotifications(accountId);
 
     if (requests.length === 0) {
         return null;
@@ -46,7 +48,7 @@ export async function ApprovalsCard() {
                                     <p className="text-xs text-muted-foreground">{getActionText(req.action, req.senderName || '')}</p>
                                 </div>
                             </div>
-                            <FlowLinkButton type="tinted" variant="primary" size="sm" href={'/manage/notifications'}>
+                                <FlowLinkButton type="tinted" variant="primary" size="sm" href={withWorkingProfile('/manage/notifications', workingProfile ?? null)}>
                                 Review
                             </FlowLinkButton>
                         </li>

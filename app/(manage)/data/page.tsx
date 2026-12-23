@@ -1,5 +1,8 @@
 import { permission } from '@neup/logica/permission';
+import { checkPermissions } from '@/services/user';
 import { requirePersonalAccount404 } from '@/services/account/permission-guards';
+import { getWorkingProfile } from '@/services/account/access-profile-context';
+import { notFound } from 'next/navigation';
 import DataAndPrivacyPage from './page.client';
 
 const pagePermissions = [
@@ -32,7 +35,17 @@ const pagePermissions = [
  *
  * ::end
  */
-export default async function DataPage() {
+export default async function DataPage({ searchParams }: { searchParams: Promise<{ workingProfile?: string }> }) {
+  const { workingProfile } = await searchParams;
+  const accountId = await getWorkingProfile(workingProfile);
+  if (!accountId) notFound();
   await requirePersonalAccount404();
-  return <DataAndPrivacyPage />;
+  const [canViewAppConnections, canViewActivity, canRequestDeletion, canDeactivate, canManageMaterialization] = await Promise.all([
+    checkPermissions(['access.connection.view.self']),
+    checkPermissions(['neup_account.security.recent_activities.view']),
+    checkPermissions(['neup_account.data.delete_account.start']),
+    checkPermissions(['neup_account.data.deactivate_account.start']),
+    checkPermissions(['neup_account.data.materialization.modify']),
+  ]);
+  return <DataAndPrivacyPage permissions={{ canViewAppConnections, canViewActivity, canRequestDeletion, canDeactivate, canManageMaterialization }} workingProfile={workingProfile || accountId} />;
 }

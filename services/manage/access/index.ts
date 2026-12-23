@@ -108,6 +108,7 @@ export type AccessDetails = {
  * Function getMasterPermissions.
  */
 export async function getMasterPermissions(): Promise<Permission[]> {
+    await requireAnyPermission404(ACCESS_VIEW_PERMISSIONS);
     /**
      * ::neup.documentation::manage-access-get-master-permissions
      * ::function getMasterPermissions()
@@ -169,6 +170,8 @@ const statusOrder: Record<UserAccess['status'], number> = {
  * Multiple grants for the same account are merged into a single entry with all permissions combined.
  */
 export async function getAccessList(accountId: string): Promise<UserAccess[]> {
+  const activeAccountId = await getActiveAccountId();
+  if (!activeAccountId || activeAccountId !== accountId || !(await checkPermissions([...ACCESS_TEAM_VIEW_PERMISSIONS]))) return [];
   try {
     const grants = await prisma.member.findMany({
       where: {
@@ -231,6 +234,8 @@ export async function getAccessList(accountId: string): Promise<UserAccess[]> {
  * Used to render one card per role on the access list page.
  */
 export async function getAccessListByGrant(accountId: string): Promise<UserAccessGrant[]> {
+  const activeAccountId = await getActiveAccountId();
+  if (!activeAccountId || activeAccountId !== accountId || !(await checkPermissions([...ACCESS_TEAM_VIEW_PERMISSIONS]))) return [];
   try {
     const grants = await prisma.member.findMany({
       where: {
@@ -300,12 +305,10 @@ export type DirectAccessGroup = {
  */
 export async function getDirectAccessGroup(
   accountId: string,
-  options: { skipPermissionCheck?: boolean } = {},
+  _options: { skipPermissionCheck?: boolean } = {},
 ): Promise<DirectAccessGroup | null> {
-  if (!options.skipPermissionCheck) {
-    const canView = await checkPermissions([...ACCESS_TEAM_VIEW_PERMISSIONS]);
-    if (!canView) return null;
-  }
+  const activeAccountId = await getActiveAccountId();
+  if (!activeAccountId || activeAccountId !== accountId || !(await checkPermissions([...ACCESS_TEAM_VIEW_PERMISSIONS]))) return null;
 
   try {
     const [accountProfile, grants] = await Promise.all([
@@ -377,7 +380,7 @@ export type DirectMember = {
  */
 export async function getDirectMembers(
   accountId: string,
-  options: { skipPermissionCheck?: boolean } = {},
+  _options: { skipPermissionCheck?: boolean } = {},
 ): Promise<{ accountName: string; members: DirectMember[] }> {
   /**
    * ::neup.documentation::manage-access-get-direct-members
@@ -399,10 +402,8 @@ export async function getDirectMembers(
    *
    * ::end
    */
-  if (!options.skipPermissionCheck) {
-    const canView = await checkPermissions([...ACCESS_TEAM_VIEW_PERMISSIONS]);
-    if (!canView) return { accountName: accountId, members: [] };
-  }
+  const activeAccountId = await getActiveAccountId();
+  if (!activeAccountId || activeAccountId !== accountId || !(await checkPermissions([...ACCESS_TEAM_VIEW_PERMISSIONS]))) return { accountName: accountId, members: [] };
 
   try {
     const [accountProfile, grants, activeMemberships, pendingInvitations] = await Promise.all([
@@ -536,6 +537,8 @@ export async function getAccessDetails(permitId: string): Promise<AccessDetails 
         if (!grant) {
             return null;
         }
+        const activeAccountId = await getActiveAccountId();
+        if (!activeAccountId || grant.accessTo !== activeAccountId || !(await checkPermissions([...ACCESS_TEAM_VIEW_PERMISSIONS]))) return null;
 
         // In member: accessTo = the account being managed,
         // memberId = the accessor who was granted access (grantedTo).
@@ -643,8 +646,8 @@ export async function updatePermissions(permitId: string, newPermissionIds: stri
     if (!currentAccountId) {
         return { success: false, error: "Not authenticated." };
     }
-
     await requireAnyPermission404([...ACCESS_TEAM_ADD_PERMISSIONS]);
+    if (!(await checkPermissions([...ACCESS_TEAM_ADD_PERMISSIONS]))) return { success: false, error: 'Permission denied.' };
     const canAdd = await checkPermissions([...ACCESS_TEAM_ADD_PERMISSIONS]);
     if (!canAdd) {
         return { success: false, error: 'Permission denied.' };
@@ -839,6 +842,8 @@ export async function getDirectMemberDetail(
   accessTo: string,
   memberAccountId: string,
 ): Promise<DirectMemberDetail | null> {
+  const activeAccountId = await getActiveAccountId();
+  if (!activeAccountId || activeAccountId !== accessTo) return null;
   const canView = await checkPermissions([...ACCESS_TEAM_VIEW_PERMISSIONS]);
   if (!canView) return null;
 

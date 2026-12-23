@@ -142,6 +142,16 @@ export async function processDisplayNameRequest(requestId: string, accountId: st
     }
 
     try {
+        const request = await prisma.request.findUnique({ where: { id: requestId } });
+        if (!request || request.action !== 'display_name_request' || request.senderId !== accountId || request.status !== 'pending') {
+            return { success: false, error: 'Request not found or already processed.' };
+        }
+        const requestData = request.data as Record<string, unknown> | null;
+        const requestedName = typeof requestData?.requestedDisplayName === 'string' ? requestData.requestedDisplayName : null;
+        if (approve && (!requestedName || requestedName !== displayName)) {
+            return { success: false, error: 'Display name does not match the pending request.' };
+        }
+
         await prisma.$transaction(async (tx) => {
             // Update request status
             await tx.request.update({

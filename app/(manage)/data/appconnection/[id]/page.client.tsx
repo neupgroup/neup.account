@@ -1,4 +1,5 @@
 import { BackButton } from '@neup/components/elements/backButton';
+import { withWorkingProfile } from '@/app/(manage)/manage/working-profile-href';
 import { FlowLink } from '@/components/flow-link';
 import { notFound } from 'next/navigation';
 import { Button } from '@neup/components/ui/button';
@@ -12,6 +13,7 @@ import { AppWindow, Building, BarChart, Share2, ExternalLink, ChevronRight, type
 import { LinkButton } from '@neup/components/ui/link-button';
 type ApplicationDetailPageProps = {
   params: Promise<{ id: string }>;
+  workingProfile: string;
 };
 
 function iconFor(appIcon?: string): LucideIcon {
@@ -59,7 +61,7 @@ const statusVariant: Record<string, 'default' | 'secondary' | 'destructive' | 'o
   blocked: 'destructive',
 };
 
-export default async function ApplicationDetailPage({ params }: ApplicationDetailPageProps) {
+export default async function ApplicationDetailPage({ params, workingProfile }: ApplicationDetailPageProps) {
   const { id } = await params;
   const details = await getApplicationDetailsForViewerV2(id);
 
@@ -117,7 +119,7 @@ export default async function ApplicationDetailPage({ params }: ApplicationDetai
           </div>
         </div>
         <BackButton
-          backsTo="/data/appconnection"
+          backsTo={withWorkingProfile("/data/appconnection", workingProfile)}
           className={buttonVariants({ type: 'outlined', variant: 'primary', className: 'shrink-0' })}
         />
       </div>
@@ -249,7 +251,7 @@ export default async function ApplicationDetailPage({ params }: ApplicationDetai
             <h2 className="font-semibold tracking-tight text-lg leading-7">Manage Application</h2>
             <div className="overflow-hidden rounded-2xl border bg-card">
               <FlowLink
-                href={`/data/appconnection/${id}/meta`}
+                href={withWorkingProfile(`/data/appconnection/${id}/meta`, workingProfile)}
                 className="group flex items-center justify-between gap-4 border-b px-4 py-4 transition-colors hover:bg-muted/40 last:border-b-0 sm:px-5"
               >
                 <div className="min-w-0">
@@ -260,7 +262,7 @@ export default async function ApplicationDetailPage({ params }: ApplicationDetai
               </FlowLink>
 
               <FlowLink
-                href={`/data/appconnection/${id}/status`}
+                href={withWorkingProfile(`/data/appconnection/${id}/status`, workingProfile)}
                 className="group flex items-center justify-between gap-4 border-b px-4 py-4 transition-colors hover:bg-muted/40 last:border-b-0 sm:px-5"
               >
                 <div className="min-w-0">
@@ -271,7 +273,7 @@ export default async function ApplicationDetailPage({ params }: ApplicationDetai
               </FlowLink>
 
               <FlowLink
-                href={`/data/appconnection/${id}/permission`}
+                href={withWorkingProfile(`/data/appconnection/${id}/permission`, workingProfile)}
                 className="group flex items-center justify-between gap-4 border-b px-4 py-4 transition-colors hover:bg-muted/40 last:border-b-0 sm:px-5"
               >
                 <div className="min-w-0">
@@ -282,7 +284,7 @@ export default async function ApplicationDetailPage({ params }: ApplicationDetai
               </FlowLink>
 
               <FlowLink
-                href={`/data/appconnection/${id}/roles`}
+                href={withWorkingProfile(`/data/appconnection/${id}/roles`, workingProfile)}
                 className="group flex items-center justify-between gap-4 border-b px-4 py-4 transition-colors hover:bg-muted/40 last:border-b-0 sm:px-5"
               >
                 <div className="min-w-0">
@@ -293,7 +295,7 @@ export default async function ApplicationDetailPage({ params }: ApplicationDetai
               </FlowLink>
 
               <FlowLink
-                href={`/data/appconnection/${id}/access`}
+                href={withWorkingProfile(`/data/appconnection/${id}/access`, workingProfile)}
                 className="group flex items-center justify-between gap-4 border-b px-4 py-4 transition-colors hover:bg-muted/40 last:border-b-0 sm:px-5"
               >
                 <div className="min-w-0">
@@ -304,7 +306,7 @@ export default async function ApplicationDetailPage({ params }: ApplicationDetai
               </FlowLink>
 
               <FlowLink
-                href={`/data/appconnection/${id}/ownership`}
+                href={withWorkingProfile(`/data/appconnection/${id}/ownership`, workingProfile)}
                 className="group flex items-center justify-between gap-4 border-b px-4 py-4 transition-colors hover:bg-muted/40 last:border-b-0 sm:px-5"
               >
                 <div className="min-w-0">
@@ -315,7 +317,7 @@ export default async function ApplicationDetailPage({ params }: ApplicationDetai
               </FlowLink>
 
               <FlowLink
-                href={`/data/appconnection/${id}/silent-sso-origins`}
+                href={withWorkingProfile(`/data/appconnection/${id}/silent-sso-origins`, workingProfile)}
                 className="group flex items-center justify-between gap-4 px-4 py-4 transition-colors hover:bg-muted/40 sm:px-5"
               >
                 <div className="min-w-0">
@@ -351,7 +353,7 @@ export default async function ApplicationDetailPage({ params }: ApplicationDetai
       {!details.canDelete && (
         <div className="overflow-hidden rounded-2xl border bg-card">
           <FlowLink
-            href={`/data/appconnection/${id}/access`}
+            href={withWorkingProfile(`/data/appconnection/${id}/access`, workingProfile)}
             className="group flex items-center justify-between gap-4 px-4 py-4 transition-colors hover:bg-muted/40 sm:px-5"
           >
             <div className="min-w-0">

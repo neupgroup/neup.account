@@ -15,7 +15,7 @@ import { ShieldAlert } from 'lucide-react';
 import { AppConfigForm } from '@/app/(manage)/application/_components/app-config-form';
 import { PermissionSourceForm } from '@/app/(manage)/application/_components/permission-source-form';
 import { getAppPermissionSourceSettings } from '@/services/applications/authz-manage';
-import { applicationHref, getQueryParam } from '@/app/(manage)/application/_lib/query-param';
+import { getQueryParam } from '@/app/(manage)/application/_lib/query-param';
 
 type Props = {
   searchParams: Promise<{ application?: string | string[]; mode?: string }>;
@@ -29,8 +29,13 @@ export default async function ApplicationConfigQueryPage({ searchParams }: Props
   notFound();
 }
 
-export async function ApplicationConfigPage({ applicationId, mode }: { applicationId: string; mode?: string }) {
+export async function ApplicationConfigPage({ applicationId, mode, workingProfile }: { applicationId: string; mode?: string; workingProfile?: string }) {
   const rootMode = mode === 'root';
+  const returnParams = new URLSearchParams();
+  if (mode) returnParams.set('mode', mode);
+  if (workingProfile) returnParams.set('workingProfile', workingProfile);
+  const applicationHrefQuery = returnParams.toString();
+  const applicationListHref = applicationHrefQuery ? `/application?${applicationHrefQuery}` : '/application';
 
   if (rootMode) {
     const canUseRootMode = await canCurrentAccountUseRootApplicationMode();
@@ -50,7 +55,7 @@ export async function ApplicationConfigPage({ applicationId, mode }: { applicati
     return (
       <div className="grid gap-8">
         <div className="space-y-4">
-          <BackButton backsTo={applicationHref('/application', applicationId, mode ? { mode } : undefined)} />
+          <BackButton backsTo={applicationListHref} />
           <TitleSet level={1} title="Configuration" subtitle="API and access configuration." titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" />
         </div>
         <Alert variant="destructive">
@@ -72,7 +77,7 @@ export async function ApplicationConfigPage({ applicationId, mode }: { applicati
   return (
     <div className="grid gap-8">
       <div className="space-y-4">
-        <BackButton backsTo={applicationHref('/application', applicationId, mode ? { mode } : undefined)} />
+        <BackButton backsTo={applicationListHref} />
         <TitleSet level={1}
           title="Configuration"
           subtitle={`Permission source, API secret, response fields, token fields, SSO origins, and server IPs for ${details.name}.`}

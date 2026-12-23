@@ -4,6 +4,9 @@ import { checkPermissions } from '@/services/user';
 import { getSocialLinks } from '@/services/manage/site/socials';
 import { SocialLinksManager } from '../../../config/socials/social-links-manager';
 import { permission } from '@neup/logica/permission';
+import { getWorkingProfile } from '@/services/account/access-profile-context';
+import { requireAnyPermission404 } from '@/services/account/permission-guards';
+import { withWorkingProfile } from '@/app/(manage)/manage/working-profile-href';
 
 const pagePermissions = [
   permission('site.socials.read', 'for_individual', 'page'),
@@ -30,7 +33,11 @@ const pagePermissions = [
  *
  * ::end
  */
-export default async function SiteConfigSocialsPage() {
+export default async function SiteConfigSocialsPage({ searchParams }: { searchParams: Promise<{ workingProfile?: string }> }) {
+  const { workingProfile } = await searchParams;
+  const accountId = await getWorkingProfile(workingProfile);
+  if (!accountId) notFound();
+  await requireAnyPermission404(['site.socials.read', 'site.socials.update'], accountId);
   const canView =
     (await checkPermissions(['site.socials.read'])) ||
     (await checkPermissions(['site.socials.update']));
@@ -38,18 +45,18 @@ export default async function SiteConfigSocialsPage() {
     notFound();
   }
 
-  const initialLinks = await getSocialLinks();
+  const initialLinks = await getSocialLinks(workingProfile || accountId);
 
   return (
     <div className="grid gap-8">
-      <BackButton backsTo="/site/config" />
+      <BackButton backsTo={withWorkingProfile("/site/config", workingProfile || accountId)} />
       <div>
         <h1 className="font-bold tracking-tight text-2xl leading-8">Footer Social Accounts</h1>
         <p className="text-muted-foreground text-sm leading-6">
           Add and manage social media links shown in the website footer.
         </p>
       </div>
-      <SocialLinksManager initialLinks={initialLinks} />
+      <SocialLinksManager initialLinks={initialLinks} workingProfile={workingProfile || accountId} />
     </div>
   );
 }

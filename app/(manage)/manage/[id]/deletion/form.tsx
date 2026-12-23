@@ -17,6 +17,7 @@ import { approveAccountDeletion, cancelAccountDeletion, getDeletionStatus, reque
 import { useRouter } from 'next/navigation';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@neup/components/ui/form';
 import { redirectInApp } from '@neup/core/helpers/link/navigation';
+import { withWorkingProfile } from '@/app/(manage)/manage/working-profile-href';
 
 type DeletionStatus = {
     status: 'none' | 'pending' | 'deleted' | 'is_root';
@@ -30,7 +31,7 @@ const requestByAdminSchema = z.object({
 type RequestByAdminFormValues = z.infer<typeof requestByAdminSchema>;
 
 
-export function DeletionManager({ accountId }: { accountId: string }) {
+export function DeletionManager({ accountId, workingProfile }: { accountId: string; workingProfile?: string }) {
     const [status, setStatus] = useState<DeletionStatus | null>(null);
     const [loading, setLoading] = useState(true);
     const [isPending, startTransition] = useTransition();
@@ -57,7 +58,7 @@ export function DeletionManager({ accountId }: { accountId: string }) {
             const result = await approveAccountDeletion(accountId);
             if(result.success) {
                 toast({ title: 'Success', description: 'Account has been permanently deleted.', className: 'bg-accent text-accent-foreground' });
-                redirectInApp(router, '/manage');
+                redirectInApp(router, withWorkingProfile('/manage', workingProfile));
             } else {
                 toast({ variant: 'destructive', title: 'Error', description: result.error });
             }

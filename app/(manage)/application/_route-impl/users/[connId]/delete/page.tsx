@@ -6,26 +6,27 @@ import { canCurrentAccountRemoveApplicationUser, logRootApplicationActivity } fr
 
 type Props = {
   params: Promise<{ connId: string }>;
-  searchParams: Promise<{ application?: string | string[] }>;
+  searchParams: Promise<{ application?: string | string[]; mode?: string; workingProfile?: string }>;
 };
 
 export default async function ApplicationUserDeleteQueryPage({ params, searchParams }: Props) {
   const { connId } = await params;
-  const { application } = await searchParams;
+  const { application, mode, workingProfile } = await searchParams;
   const applicationId = getQueryParam(application);
 
   if (applicationId) notFound();
+  if (mode || workingProfile) notFound();
   notFound();
 }
 
-export async function ApplicationUserDeletePage({ applicationId, connId, mode }: { applicationId: string; connId: string; mode?: string }) {
+export async function ApplicationUserDeletePage({ applicationId, connId, mode, workingProfile }: { applicationId: string; connId: string; mode?: string; workingProfile?: string }) {
   const canRemoveUser = await canCurrentAccountRemoveApplicationUser(applicationId, { rootMode: mode === 'root' });
   if (!canRemoveUser) forbidden();
   if (mode === 'root') await logRootApplicationActivity(applicationId, `users/${connId}/delete`);
 
   return (
     <div className="grid gap-6">
-      <BackButton backsTo={applicationHref(`/application/users/${connId}`, applicationId, mode ? { mode } : undefined)} />
+      <BackButton backsTo={applicationHref(`/application/users/${connId}`, applicationId, { ...(mode ? { mode } : {}), ...(workingProfile ? { workingProfile } : {}) })} />
 
       <Card>
         <CardHeader>

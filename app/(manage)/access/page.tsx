@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { TitleSet } from '@neup/components/elements/titleset';
+import prisma from '@neup/core/database/prisma';
 import { getDirectAccessGroup } from '@/services/manage/access';
 import { AccessGroupView } from './_components/access-group-view';
 import { AccessibleAccountsList } from './_components/accessible-accounts-list';
@@ -33,7 +34,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
     return formMetadata({ title: `Access, ${accountName}'s Account` });
   }
 
-  return formMetadata({ title: 'Access & Control' });
+  return formMetadata({ title: 'Access and Controls' });
 }
 
 function buildAccessHref(
@@ -111,9 +112,15 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
   const directGroup = await getDirectAccessGroup(selectedAccountId, { skipPermissionCheck: true });
   if (!directGroup) notFound();
 
-  const [activeProfile] = await Promise.all([
+  const [activeProfile, portfolios] = await Promise.all([
     getUserProfile(selectedAccountId),
+    prisma.portfolio.findMany({
+      where: { accountId: selectedAccountId },
+      select: { id: true, name: true },
+      orderBy: { createdOn: 'asc' },
+    }),
   ]);
+  const profileName = activeProfile?.nameDisplay || [activeProfile?.nameFirst, activeProfile?.nameLast].filter(Boolean).join(' ').trim() || 'Your';
   const canViewTeam = true;
   const canViewConnections = true;
   const showLinkedAccounts = true;
@@ -134,9 +141,19 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
   };
 
   return (
-    <AccessGroupView
-      pageTitle="Access & Control"
-      pageDescription="Manage who can access this account and what they can do."
+    <main className="grid gap-8">
+      <TitleSet level={1} title="Access and Controls" subtitle="Manage your account or brand accounts using the portfolio." titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" />
+      <CardGroup>
+        {portfolios.length > 0 ? portfolios.map((portfolio) => (
+          <CardGroupItem key={portfolio.id} iconKey="building" title={portfolio.name} />
+        )) : (
+          <CardGroupItem iconKey="building" title={`${profileName}'s Portfolio`} />
+        )}
+      </CardGroup>
+      <AccessGroupView
+      showPageTitle={false}
+      pageTitle="Access and Controls"
+      pageDescription="Manage your account or brand accounts using the portfolio."
       name={directGroup.name}
       description="Direct access grants on this account."
       membersHref={buildAccessHref('/access/team', childHrefContext)}
@@ -235,6 +252,7 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
           </CardGroup>
         </div>
       )}
-    </AccessGroupView>
+      </AccessGroupView>
+    </main>
   );
 }

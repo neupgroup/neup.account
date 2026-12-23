@@ -166,6 +166,16 @@ exports.Prisma.PortfolioAsset_TempAssetScalarFieldEnum = {
   accountId: 'accountId'
 };
 
+exports.Prisma.PortfolioMemberScalarFieldEnum = {
+  id: 'id',
+  portfolioId: 'portfolioId',
+  accountId: 'accountId',
+  status: 'status',
+  details: 'details',
+  role: 'role',
+  addedOn: 'addedOn'
+};
+
 exports.Prisma.ResourceScalarFieldEnum = {
   id: 'id',
   type: 'type',
@@ -558,6 +568,19 @@ exports.PortfolioTempAssetType = exports.$Enums.PortfolioTempAssetType = {
   account: 'account'
 };
 
+exports.PortfolioMemberStatus = exports.$Enums.PortfolioMemberStatus = {
+  invited: 'invited',
+  active: 'active',
+  inactive: 'inactive',
+  paused: 'paused'
+};
+
+exports.PortfolioMemberRole = exports.$Enums.PortfolioMemberRole = {
+  member: 'member',
+  owner: 'owner',
+  manager: 'manager'
+};
+
 exports.AssetType = exports.$Enums.AssetType = {
   acc_in_acc: 'acc_in_acc',
   app_in_acc: 'app_in_acc',
@@ -579,6 +602,7 @@ exports.Prisma.ModelName = {
   PortfolioAsset_Account: 'PortfolioAsset_Account',
   PortfolioAsset_Application: 'PortfolioAsset_Application',
   PortfolioAsset_TempAsset: 'PortfolioAsset_TempAsset',
+  PortfolioMember: 'PortfolioMember',
   Resource: 'Resource',
   AccountTypeIndividual: 'AccountTypeIndividual',
   AccountTypeBrand: 'AccountTypeBrand',

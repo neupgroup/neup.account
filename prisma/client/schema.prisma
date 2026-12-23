@@ -8,18 +8,20 @@ datasource db {
 }
 
 model Account {
-  id                    String                     @id(map: "accounts_pkey") @default(uuid())
-  displayName           String?
-  accountType           String                     @default("individual")
-  displayImage          String?
-  status                String?
-  isVerified            Boolean                    @default(false)
-  details               Json?
-  createdAt             DateTime                   @default(now())
-  linkedAccountId       String?
-  portfolio             Portfolio?
-  portfolioAssetAccount PortfolioAsset_Account?
-  tempPortfolioAssets   PortfolioAsset_TempAsset[]
+  id                        String                     @id(map: "accounts_pkey") @default(uuid())
+  displayName               String?
+  accountType               String                     @default("individual")
+  displayImage              String?
+  status                    String?
+  isVerified                Boolean                    @default(false)
+  details                   Json?
+  createdAt                 DateTime                   @default(now())
+  linkedAccountId           String?
+  portfolio                 Portfolio?
+  portfolioAssetAccount     PortfolioAsset_Account?
+  tempPortfolioAssets       PortfolioAsset_TempAsset[]
+  portfolioMemberPortfolios PortfolioMember[]          @relation("PortfolioMemberPortfolioAccount")
+  portfolioMemberAccounts   PortfolioMember[]          @relation("PortfolioMemberAccount")
 
   developedApplications   Application[]            @relation("ApplicationDeveloper")
   brandProfile            AccountTypeBrand?
@@ -114,6 +116,21 @@ model PortfolioAsset_TempAsset {
   account       Account?               @relation(fields: [accountId], references: [id], onDelete: Cascade, map: "portfolio_assets_tempassets_account_id_fkey")
 
   @@map("portfolio_assets_tempassets")
+}
+
+model PortfolioMember {
+  id          String                @id @default(uuid())
+  portfolioId String                @map("portfolio_id")
+  accountId   String                @map("account_id")
+  status      PortfolioMemberStatus
+  details     Json
+  role        PortfolioMemberRole
+  addedOn     DateTime              @map("added_on")
+
+  portfolioAccount Account @relation("PortfolioMemberPortfolioAccount", fields: [portfolioId], references: [id], onDelete: Cascade, map: "portfolio_members_portfolio_id_fkey")
+  account          Account @relation("PortfolioMemberAccount", fields: [accountId], references: [id], onDelete: Cascade, map: "portfolio_members_account_id_fkey")
+
+  @@map("portfolio_members")
 }
 
 model Resource {
@@ -567,6 +584,23 @@ enum PortfolioTempAssetType {
   account
 
   @@map("portfolio_temp_asset_type")
+}
+
+enum PortfolioMemberStatus {
+  invited
+  active
+  inactive
+  paused
+
+  @@map("portfolio_member_status")
+}
+
+enum PortfolioMemberRole {
+  member
+  owner
+  manager
+
+  @@map("portfolio_member_role")
 }
 
 enum AssetType {

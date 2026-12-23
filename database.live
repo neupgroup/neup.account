@@ -466,3 +466,15 @@ Fields:
 .. application_id references application.id;
 .. account_id references account.id;
 .. check application_id or account_id must be present;
+
+Table: portfolio_members, Model: PortfolioMember
+Fields:
+> id: String, primary key, default: gen_random_uuid();
+> portfolio_id: String;
+> account_id: String;
+> status: enum(invited, active, inactive, paused);
+> details: Json;
+> role: enum(member, owner, manager);
+> added_on: DateTime;
+.. portfolio_id references account.id;
+.. account_id references account.id;

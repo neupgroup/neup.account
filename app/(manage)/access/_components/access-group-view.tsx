@@ -22,6 +22,7 @@ export type AccessGroupViewProps = {
   pageTitle: string;
   /** Main page description */
   pageDescription: string;
+  showPageTitle?: boolean;
   /** Sub-heading — individual's name or portfolio name */
   name: string;
   /** Sub-heading description */
@@ -39,6 +40,7 @@ export type AccessGroupViewProps = {
 export function AccessGroupView({
   pageTitle,
   pageDescription,
+  showPageTitle = true,
   name,
   description,
   membersHref,
@@ -53,7 +55,7 @@ export function AccessGroupView({
       {backHref && <BackButton backsTo={backHref} />}
 
       {/* Main title */}
-      <TitleSet level={1} title={pageTitle} subtitle={pageDescription} titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" />
+      {showPageTitle && <TitleSet level={1} title={pageTitle} subtitle={pageDescription} titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" />}
 
       {/* Section 1 */}
       <div className="space-y-2">

@@ -25,6 +25,15 @@ export default async function PortfoliosPage() {
         subtitleClassName="text-sm leading-6"
       />
 
+      <CardGroup>
+        <CardGroupItem
+          href="/portfolios/new"
+          iconKey="access"
+          title="Create a portfolio"
+          description="Start a portfolio and become its owner."
+        />
+      </CardGroup>
+
       {portfolios.length === 0 ? (
         <CardGroup>
           <CardGroupItem
@@ -33,19 +42,46 @@ export default async function PortfoliosPage() {
             description="Portfolios you own or have been added to will appear here."
           />
         </CardGroup>
-      ) : (
-        <CardGroup>
-          {portfolios.map((portfolio) => (
-            <CardGroupItem
-              key={portfolio.id}
-              href={`/portfolios/${encodeURIComponent(portfolio.id)}`}
-              iconKey="building"
+      ) : portfolios.map((portfolio) => {
+        const selectedPortfolio = encodeURIComponent(portfolio.id);
+        return (
+          <section key={portfolio.id} className="grid gap-2">
+            <TitleSet
+              level={2}
               title={portfolio.name}
-              description={`${portfolio._count.assets} ${portfolio._count.assets === 1 ? 'asset' : 'assets'} · ${portfolio._count.members} ${portfolio._count.members === 1 ? 'member' : 'members'}`}
+              subtitle={`${portfolio._count.assets} ${portfolio._count.assets === 1 ? 'asset' : 'assets'} · ${portfolio._count.members} ${portfolio._count.members === 1 ? 'member' : 'members'}`}
+              titleClassName="text-lg leading-7"
+              subtitleClassName="text-sm leading-6"
             />
-          ))}
-        </CardGroup>
-      )}
+            <CardGroup>
+              <CardGroupItem
+                href={`/portfolios/accounts?portfolio=${selectedPortfolio}`}
+                iconKey="building"
+                title="Accounts"
+                description="View accounts included in this portfolio."
+              />
+              <CardGroupItem
+                href={`/portfolios/applications?portfolio=${selectedPortfolio}`}
+                iconKey="application"
+                title="Applications"
+                description="View applications included in this portfolio."
+              />
+              <CardGroupItem
+                href={`/portfolios/connections?portfolio=${selectedPortfolio}`}
+                iconKey="access"
+                title="Connections"
+                description="View connections included in this portfolio."
+              />
+              <CardGroupItem
+                href={`/portfolios/team?portfolio=${selectedPortfolio}`}
+                iconKey="access"
+                title="Team"
+                description="View members of this portfolio."
+              />
+            </CardGroup>
+          </section>
+        );
+      })}
     </main>
   );
 }

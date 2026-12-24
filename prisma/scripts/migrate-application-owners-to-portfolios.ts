@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import prisma from '@neup/core/database/prisma';
+import { ensureAutomaticPortfolio } from '../../services/manage/portfolios/automatic';
 
 /** Stops before modifying ownership data if the portfolio foreign key is outdated. */
 async function assertPortfolioMemberForeignKey() {
@@ -31,47 +32,14 @@ async function migrateApplicationOwnersToPortfolios() {
     const accountId = owner.developer;
     if (!accountId) continue;
 
-    await prisma.$transaction(async (transaction) => {
-      const account = await transaction.account.findUnique({
-        where: { id: accountId },
-        select: { displayName: true },
-      });
-      const portfolio = await transaction.portfolio.upsert({
-        where: { accountId },
-        update: {},
-        create: {
-          name: account?.displayName ? `${account.displayName}'s Portfolio` : 'Portfolio',
-          accountId,
-        },
-        select: { id: true },
-      });
-
-      const existingMembership = await transaction.portfolioMember.findFirst({
-        where: {
-          portfolioId: portfolio.id,
-          accountId,
-        },
-        select: { id: true },
-      });
-
-      if (existingMembership) {
-        await transaction.portfolioMember.update({
-          where: { id: existingMembership.id },
-          data: { status: 'active', role: 'owner' },
-        });
-      } else {
-        await transaction.portfolioMember.create({
-          data: {
-            portfolioId: portfolio.id,
-            accountId,
-            status: 'active',
-            role: 'owner',
-            details: {},
-            addedOn: new Date(),
-          },
-        });
-      }
+    const account = await prisma.account.findUnique({
+      where: { id: accountId },
+      select: { displayName: true },
     });
+    await ensureAutomaticPortfolio(
+      accountId,
+      account?.displayName ? `${account.displayName}'s Portfolio` : 'Portfolio',
+    );
     migratedCount += 1;
   }
 

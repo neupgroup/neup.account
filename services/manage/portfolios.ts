@@ -74,3 +74,14 @@ export async function getAccountPortfolio(accountId: string, portfolioId: string
     },
   });
 }
+
+/** Resolves an explicitly selected portfolio or the account's primary portfolio. */
+export async function getSelectedAccountPortfolio(accountId: string, requestedPortfolioId?: string) {
+  const portfolios = await getAccountPortfolios(accountId);
+  const selected = requestedPortfolioId
+    ? portfolios.find((portfolio) => portfolio.id === requestedPortfolioId)
+    : portfolios.find((portfolio) => portfolio.accountId === accountId) ?? portfolios[0];
+
+  if (!selected) return null;
+  return getAccountPortfolio(accountId, selected.id);
+}

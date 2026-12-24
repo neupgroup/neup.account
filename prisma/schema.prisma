@@ -33,8 +33,6 @@ model Account {
   familyMembers           FamilyMember[]
   verificationActions     Verification[]           @relation("VerificationDoneBy")
   authzAssetsAccessGrants AuthzAssetsAccessGrant[]
-  parentAssets            Asset[]                  @relation("AssetParentAccount")
-  childAssets             Asset[]                  @relation("AssetChildAccount")
   denormRoles             Role[]                   @relation("RoleAccount")
   permits                 Permit[]
   permitTargets           Permit[]                 @relation("PermitTarget")
@@ -101,6 +99,9 @@ model PortfolioAsset {
   childAccount     Account?      @relation(fields: [childAccountId], references: [id], onDelete: Cascade, map: "portfolio_assets_child_account_id_fkey")
   childApplication Application?  @relation(fields: [childApplicationId], references: [id], onDelete: Cascade, map: "portfolio_assets_child_application_id_fkey")
   childConnection  Connection?   @relation(fields: [childConnectionId], references: [id], onDelete: Cascade, map: "portfolio_assets_child_connection_id_fkey")
+  accessRows       Access[]
+  roles            Role[]
+  authzAssetsAccessGrants AuthzAssetsAccessGrant[]
 
   @@index([portfolioId], map: "portfolio_assets_portfolio_id_idx")
   @@index([childAccountId], map: "portfolio_assets_child_account_id_idx")
@@ -384,7 +385,6 @@ model Application {
   authzRoles       AuthzRole[]
   identities       Identity[]
   notifications    Notification[]
-  childAssets      Asset[]              @relation("AssetChildApplication")
   devLogs          ApplicationDevLog[]
 
   @@index([developer])
@@ -415,32 +415,6 @@ model ApplicationDevLog {
   @@map("application_dev_log")
 }
 
-model Asset {
-  id                      String                   @id(map: "portfolio_assets_pkey") @default(uuid())
-  access_type             AssetType                @map("type")
-  member_account_id       String?                  @map("child_account_id")
-  member_connection_id    String?                  @map("child_connection_id")
-  access_application_id   String?                  @map("child_application_id")
-  parent_account_id       String?                  @map("parent_account_id")
-  isTemporary             DateTime?                @map("is_temporary")
-  status                  String                   @default("active")
-  details                 Json?
-  parentAccount           Account?                 @relation("AssetParentAccount", fields: [parent_account_id], references: [id], onDelete: Cascade, map: "assets_parent_account_id_fkey")
-  childAccount            Account?                 @relation("AssetChildAccount", fields: [member_account_id], references: [id], onDelete: Cascade, map: "assets_child_account_id_fkey")
-  childConnection         Connection?              @relation("AssetChildConnection", fields: [member_connection_id], references: [id], onDelete: Cascade, map: "assets_child_connection_id_fkey")
-  childApplication        Application?             @relation("AssetChildApplication", fields: [access_application_id], references: [id], onDelete: Cascade, map: "assets_child_application_id_fkey")
-  roles                   Role[]
-  accessRows              Access[]
-  authzAssetsAccessGrants AuthzAssetsAccessGrant[]
-
-  @@index([access_type, member_account_id], map: "assets_type_child_account_id_idx")
-  @@index([access_type, access_application_id], map: "assets_type_child_application_id_idx")
-  @@index([access_type, member_connection_id], map: "assets_type_child_connection_id_idx")
-  @@index([parent_account_id], map: "assets_parent_account_id_idx")
-  @@index([isTemporary], map: "assets_is_temporary_idx")
-  @@map("assets")
-}
-
 model Access {
   id          String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   assetId     String       @map("asset_id")
@@ -450,7 +424,7 @@ model Access {
   status      AccessStatus @default(active)
   assignedOn  DateTime     @default(now()) @map("assigned_on")
 
-  asset     Asset           @relation(fields: [assetId], references: [id], onDelete: Cascade, map: "access_asset_id_fkey")
+  asset     PortfolioAsset  @relation(fields: [assetId], references: [id], onDelete: Cascade, map: "access_asset_id_fkey")
   member    Member          @relation(fields: [memberId], references: [id], onDelete: Cascade, map: "access_member_id_fkey")
   portfolio Portfolio       @relation(fields: [portfolioId], references: [id], onDelete: Cascade, map: "access_portfolio_id_fkey")
   role      Role            @relation(fields: [roleId], references: [id], onDelete: Cascade, map: "access_role_id_fkey")
@@ -487,7 +461,6 @@ model Connection {
   details         Json?
   account         Account     @relation(fields: [accountId], references: [id], onDelete: Cascade, map: "user_app_connections_accountId_fkey")
   application     Application @relation(fields: [appId], references: [id], map: "user_app_connections_appId_fkey")
-  childAssets     Asset[]     @relation("AssetChildConnection")
   portfolioAssets PortfolioAsset[]
   denormRoles     Role[]      @relation("RoleConnection")
 
@@ -553,14 +526,6 @@ enum PortfolioMemberRole {
   @@map("portfolio_member_role")
 }
 
-enum AssetType {
-  acc_in_acc
-  app_in_acc
-  conn_in_acc
-
-  @@map("asset_type")
-}
-
 enum AccessStatus {
   active
   hold
@@ -596,7 +561,7 @@ model Role {
 
   account    Account?    @relation("RoleAccount", fields: [accountId], references: [id], map: "role_account_id_fkey")
   connection Connection? @relation("RoleConnection", fields: [connectionId], references: [id], map: "role_connection_id_fkey")
-  asset      Asset?      @relation(fields: [assetId], references: [id], map: "role_asset_id_fkey")
+  asset      PortfolioAsset? @relation(fields: [assetId], references: [id], map: "role_asset_id_fkey")
   authzRole  AuthzRole   @relation(fields: [roleId], references: [id], map: "role_role_id_fkey")
   accessRows Access[]
 
@@ -685,7 +650,7 @@ model AuthzAssetsAccessGrant {
   app_id     String  @map("app_id")
   asset_type String? @map("asset_type")
 
-  asset   Asset     @relation(fields: [asset_id], references: [id], map: "authz_assets_access_grant_asset_id_fkey")
+  asset   PortfolioAsset @relation(fields: [asset_id], references: [id], map: "authz_assets_access_grant_asset_id_fkey")
   account Account   @relation(fields: [account_id], references: [id], map: "authz_assets_access_grant_account_id_fkey")
   role    AuthzRole @relation(fields: [role_id], references: [id], map: "authz_assets_access_grant_role_id_fkey")
 

@@ -1,121 +1,63 @@
-/**
- * Backfill script: create Asset entries for all existing accounts
- * (individual, brand, subbrand, dependent) and applications that don't
- * already have one in the assets table.
- *
- * Run with:
- *   npx tsx prisma/scripts/backfill-assets.ts
- *
- * Safe to run multiple times — skips rows that already exist.
- */
-
+import 'dotenv/config';
 import prisma from '@neup/core/database/prisma';
+import { ensureAutomaticPortfolio } from '../../services/manage/portfolios/automatic';
 
-const ACCOUNT_ASSET_TYPE = 'acc_in_acc' as const;
-const APPLICATION_ASSET_TYPE = 'app_in_acc' as const;
-
-async function backfillAccounts() {
-  const accountTypes = ['individual', 'brand', 'subbrand', 'dependent'];
-
+/** Adds missing account and application records to their owning portfolios. */
+async function backfillPortfolioAssets() {
   const accounts = await prisma.account.findMany({
-    where: { accountType: { in: accountTypes } },
-    select: { id: true, accountType: true },
+    where: { accountType: { in: ['individual', 'brand', 'subbrand', 'dependent'] } },
+    select: { id: true, displayName: true },
   });
 
-  console.log(`Found ${accounts.length} non-guest accounts to process.`);
-
   let created = 0;
-  let skipped = 0;
-
   for (const account of accounts) {
-    const existingAsset = await prisma.asset.findFirst({
-      where: {
-        member_account_id: account.id,
-        parent_account_id: account.id,
-        access_type: ACCOUNT_ASSET_TYPE,
-      },
+    const portfolio = await ensureAutomaticPortfolio(account.id, account.displayName ? `${account.displayName}'s Portfolio` : 'Portfolio');
+    const existing = await prisma.portfolioAsset.findFirst({
+      where: { portfolioId: portfolio.id, type: 'account', childAccountId: account.id },
+      select: { id: true },
     });
-
-    if (existingAsset) { skipped++; continue; }
-
-    await prisma.asset.create({
-      data: {
-        parent_account_id: account.id,
-        member_account_id: account.id,
-        access_type: ACCOUNT_ASSET_TYPE,
-      },
+    if (existing) continue;
+    await prisma.portfolioAsset.create({
+      data: { portfolioId: portfolio.id, type: 'account', childAccountId: account.id },
     });
-
-    created++;
-    if (created % 50 === 0) {
-      console.log(`  ... ${created} account assets created so far`);
-    }
+    created += 1;
   }
 
-  console.log(`Accounts: ${created} created, ${skipped} skipped.`);
-}
-
-async function backfillApplications() {
   const applications = await prisma.application.findMany({
-    select: { id: true },
+    where: { developer: { not: null } },
+    select: { id: true, developer: true },
   });
-
-  console.log(`Found ${applications.length} applications to process.`);
-
-  let created = 0;
-  let skipped = 0;
-
-  for (const app of applications) {
-    // Check if an asset entry already exists for this app
-    const existingAsset = await prisma.asset.findFirst({
-      where: { access_application_id: app.id, access_type: APPLICATION_ASSET_TYPE },
+  for (const application of applications) {
+    if (!application.developer) continue;
+    const account = await prisma.account.findUnique({ where: { id: application.developer }, select: { displayName: true } });
+    const portfolio = await ensureAutomaticPortfolio(
+      application.developer,
+      account?.displayName ? `${account.displayName}'s Portfolio` : 'Portfolio',
+    );
+    const existing = await prisma.portfolioAsset.findFirst({
+      where: { portfolioId: portfolio.id, type: 'application', childApplicationId: application.id },
+      select: { id: true },
     });
-
-    if (existingAsset) { skipped++; continue; }
-
-    // Find the owner of this application via access grants.
-    const ownerGrant = await prisma.access.findFirst({
-      where: {
-        roleId: 'application.owner',
-        accessApplicationId: app.id,
-        status: 'active',
-      },
-      select: { parentAccountId: true, memberAccountId: true },
+    if (existing) continue;
+    await prisma.portfolioAsset.create({
+      data: { portfolioId: portfolio.id, type: 'application', childApplicationId: application.id },
     });
-
-    const ownerAccountId = ownerGrant?.parentAccountId ?? ownerGrant?.memberAccountId ?? null;
-    if (!ownerAccountId) {
-      console.warn(`  Skipping app ${app.id}: no owner grant found.`);
-      skipped++;
-      continue;
-    }
-
-    await prisma.asset.create({
-      data: {
-        parent_account_id: ownerAccountId,
-        access_application_id: app.id,
-        access_type: APPLICATION_ASSET_TYPE,
-      },
-    });
-
-    created++;
+    created += 1;
   }
 
-  console.log(`Applications: ${created} created, ${skipped} skipped.`);
+  console.info(`Created ${created} portfolio asset row(s).`);
 }
 
+/** Runs the portfolio asset backfill and closes Prisma. */
 async function main() {
-  console.log('Starting asset backfill...\n');
-
-  await backfillAccounts();
-  await backfillApplications();
-
-  console.log('\nBackfill complete.');
+  try {
+    await backfillPortfolioAssets();
+  } finally {
+    await prisma.$disconnect();
+  }
 }
 
-main()
-  .catch((e) => {
-    console.error('Backfill failed:', e);
-    process.exit(1);
-  })
-  .finally(() => prisma.$disconnect());
+void main().catch((error: unknown) => {
+  console.error('Portfolio asset backfill failed.', error);
+  process.exitCode = 1;
+});

@@ -14,7 +14,6 @@ import { logActivity } from '@/services/log-actions';
 import { activityAction } from '@/services/activity-action';
 import { requireAnyPermission404 } from '@/services/account/permission-guards';
 import { BRAND_OWNER_PERMISSION_NAMES, BRAND_OWNER_ROLE_ID, BRAND_OWNER_ROLE_NAME } from '@/inapp/permissions/brand-roles';
-import { assetTypeForRefs } from '@/services/access-model';
 import {
   ACCESS_LINKED_ACCOUNT_VIEW_PERMISSIONS,
 } from '@/inapp/permissions/access-view-permissions';
@@ -209,16 +208,9 @@ export async function createBrandAccount(
 
             await tx.access.create({
                 data: {
-                    accessType: assetTypeForRefs(
-                        { parentAccountId: account.id },
-                        { childAccountId: account.id },
-                    ),
                     memberId: member.id,
-                    memberAccountId: ownerAccountId,
-                    parentAccountId: account.id,
+                    portfolioId: member.portfolioId,
                     assetId: asset.id,
-                    assetAccountId: account.id,
-                    accessApplicationId: 'neup.account',
                     roleId: BRAND_OWNER_ROLE_ID,
                     status: 'active',
                 },

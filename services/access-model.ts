@@ -1,7 +1,5 @@
 import prisma from '@neup/core/database/prisma';
 import { Prisma } from '@neup/core/database/prisma';
-import type { AccessType, AssetType } from '@neup/core/database/prisma';
-import { normalizeSingleAuthzScopeLevel } from '@/services/applications/authz-scope-policy';
 
 /**
  * ::neup.documentation::access-model-module
@@ -41,34 +39,13 @@ export type AccessGrantInput = ParentRef & AssetChildRef & {
 };
 
 function activeWhere() {
-  const now = new Date();
-  return {
-    status: 'active',
-    OR: [{ isTemporary: null }, { isTemporary: { gt: now } }],
-  };
+  return { status: 'active' as const };
 }
 
-function isSelfAccountMember(input: ParentRef & { childAccountId: string }) {
-  return 'parentAccountId' in input && input.parentAccountId === input.childAccountId;
-}
-
-function memberTypeForParent(parent: ParentRef & { childAccountId: string }): 'acc_self' | 'acc_in_acc' {
-  return isSelfAccountMember(parent) ? 'acc_self' : 'acc_in_acc';
-}
-
-export function assetTypeForRefs(parent: ParentRef, child: AssetChildRef): AssetType {
-  if ('childAccountId' in child) return 'acc_in_acc';
-  if ('childConnectionId' in child) return 'conn_in_acc';
-  return 'app_in_acc';
-}
-
-function accessTypeForGrant(input: AccessGrantInput, roleScopeLevel: unknown): AccessType {
-  const isSelfGrant = 'parentAccountId' in input && input.parentAccountId === input.memberAccountId;
-  if (!isSelfGrant) return assetTypeForRefs(input, input);
-
-  return normalizeSingleAuthzScopeLevel(roleScopeLevel) === 'assignable.byRoot'
-    ? 'acc_self_root'
-    : 'acc_self';
+export function assetTypeForRefs(_parent: ParentRef, child: AssetChildRef): 'account' | 'connection' | 'application' {
+  if ('childAccountId' in child) return 'account';
+  if ('childConnectionId' in child) return 'connection';
+  return 'application';
 }
 
 export function getLogicalAssetId(asset: {
@@ -101,78 +78,43 @@ export async function cleanupExpiredAccessModel(tx: Tx = prisma) {
    *
    * ::end
    */
-  const now = new Date();
-
-  await tx.asset.deleteMany({
-    where: {
-      isTemporary: { not: null, lte: now },
-    },
-  });
-
-  await tx.member.deleteMany({
-    where: {
-      isTemporary: { not: null, lte: now },
-    },
-  });
+  // The portfolio-based access model has no temporary member or asset rows to clean up.
+  void tx;
 }
 
 export async function ensureAccessMember(tx: Tx, input: ParentRef & {
   childAccountId: string;
-  isTemporary?: Date | null;
-  status?: string;
-  details?: Prisma.InputJsonValue;
 }) {
-  const memberType = memberTypeForParent(input);
-  const selfMember = isSelfAccountMember(input);
-  const existing = await tx.member.findFirst({
-    where: {
-      memberType,
-      memberAccountId: selfMember ? null : input.childAccountId,
-      parentAccountId: input.parentAccountId,
-      ...activeWhere(),
+  const account = await tx.account.findUnique({ where: { id: input.parentAccountId }, select: { displayName: true } });
+  const portfolio = await tx.portfolio.upsert({
+    where: { accountId: input.parentAccountId },
+    update: {},
+    create: {
+      accountId: input.parentAccountId,
+      name: account?.displayName ? `${account.displayName}'s Portfolio` : 'Portfolio',
     },
     select: { id: true },
+  });
+  const existing = await tx.member.findFirst({
+    where: {
+      portfolioId: portfolio.id,
+      accountId: input.childAccountId,
+    },
+    select: { id: true, portfolioId: true },
   });
 
   if (existing) return existing;
 
-  if (selfMember) {
-    const legacySelfMember = await tx.member.findFirst({
-      where: {
-        memberType: 'acc_in_acc',
-        memberAccountId: input.childAccountId,
-        parentAccountId: input.parentAccountId,
-        ...activeWhere(),
-      },
-      select: { id: true },
-    });
-
-    if (legacySelfMember) {
-      return tx.member.update({
-        where: { id: legacySelfMember.id },
-        data: {
-          memberType: 'acc_self',
-          memberAccountId: null,
-          parentAccountId: input.parentAccountId,
-          status: input.status ?? 'active',
-          isTemporary: input.isTemporary ?? null,
-          details: input.details,
-        },
-        select: { id: true },
-      });
-    }
-  }
-
   return tx.member.create({
     data: {
-      memberType,
-      memberAccountId: selfMember ? null : input.childAccountId,
-      parentAccountId: input.parentAccountId,
-      status: input.status ?? 'active',
-      isTemporary: input.isTemporary ?? null,
-      details: input.details,
+      portfolioId: portfolio.id,
+      accountId: input.childAccountId,
+      status: 'active',
+      role: input.childAccountId === input.parentAccountId ? 'owner' : 'member',
+      details: {},
+      addedOn: new Date(),
     },
-    select: { id: true },
+    select: { id: true, portfolioId: true },
   });
 }
 
@@ -181,31 +123,48 @@ export async function ensureAccessAsset(tx: Tx, input: ParentRef & AssetChildRef
   status?: string;
   details?: Prisma.InputJsonValue;
 }) {
-  const type = assetTypeForRefs(input, input);
-  const existing = await tx.asset.findFirst({
+  const account = await tx.account.findUnique({
+    where: { id: input.parentAccountId },
+    select: { displayName: true },
+  });
+  const portfolio = await tx.portfolio.upsert({
+    where: { accountId: input.parentAccountId },
+    update: {},
+    create: {
+      accountId: input.parentAccountId,
+      name: account?.displayName ? `${account.displayName}'s Portfolio` : 'Portfolio',
+    },
+    select: { id: true },
+  });
+  const type = 'childAccountId' in input
+    ? 'account'
+    : 'childApplicationId' in input
+      ? 'application'
+      : 'connection';
+  const childAccountId = 'childAccountId' in input ? input.childAccountId : null;
+  const childApplicationId = 'childApplicationId' in input ? input.childApplicationId : null;
+  const childConnectionId = 'childConnectionId' in input ? input.childConnectionId : null;
+  const existing = await tx.portfolioAsset.findFirst({
     where: {
-      access_type: type,
-      member_account_id: 'childAccountId' in input ? input.childAccountId : null,
-      member_connection_id: 'childConnectionId' in input ? input.childConnectionId : null,
-      access_application_id: 'childApplicationId' in input ? input.childApplicationId : null,
-      parent_account_id: input.parentAccountId,
-      ...activeWhere(),
+      portfolioId: portfolio.id,
+      type,
+      childAccountId,
+      childConnectionId,
+      childApplicationId,
     },
     select: { id: true },
   });
 
   if (existing) return existing;
 
-  return tx.asset.create({
+  return tx.portfolioAsset.create({
     data: {
-      access_type: type,
-      member_account_id: 'childAccountId' in input ? input.childAccountId : null,
-      member_connection_id: 'childConnectionId' in input ? input.childConnectionId : null,
-      access_application_id: 'childApplicationId' in input ? input.childApplicationId : null,
-      parent_account_id: input.parentAccountId,
+      portfolioId: portfolio.id,
+      type,
+      childAccountId,
+      childConnectionId,
+      childApplicationId,
       status: input.status ?? 'active',
-      isTemporary: input.isTemporary ?? null,
-      details: input.details,
     },
     select: { id: true },
   });
@@ -232,29 +191,15 @@ export async function ensureAccessGrant(tx: Tx, input: AccessGrantInput) {
    *
    * ::end
    */
-  const roleRows = await tx.$queryRaw<Array<{ scopeLevel: string | null }>>(Prisma.sql`
-    SELECT r."scope_level" AS "scopeLevel"
-    FROM "authz_role" r
-    WHERE r."id" = ${input.roleId}
-    LIMIT 1
-  `);
-  const roleScopeLevel = roleRows[0]?.scopeLevel ?? null;
-  if (!roleScopeLevel) {
-    throw new Error(`Access role "${input.roleId}" was not found.`);
-  }
-
   const member = await ensureAccessMember(tx, {
     childAccountId: input.memberAccountId,
     parentAccountId: input.parentAccountId,
-    isTemporary: input.isTemporary ?? null,
-  } as ParentRef & { childAccountId: string; isTemporary?: Date | null });
+  });
 
   const asset = await ensureAccessAsset(tx, input);
-  const accessType = accessTypeForGrant(input, roleScopeLevel);
 
   const existing = await tx.access.findFirst({
     where: {
-      accessType,
       memberId: member.id,
       assetId: asset.id,
       roleId: input.roleId,
@@ -267,19 +212,11 @@ export async function ensureAccessGrant(tx: Tx, input: AccessGrantInput) {
 
   return tx.access.create({
     data: {
-      accessType,
       memberId: member.id,
-      memberAccountId: input.memberAccountId,
-      parentAccountId: input.parentAccountId,
+      portfolioId: member.portfolioId,
       assetId: asset.id,
-      assetAccountId: 'childAccountId' in input ? input.childAccountId : null,
-      assetConnectionId: 'childConnectionId' in input ? input.childConnectionId : null,
-      assetApplicationId: 'childApplicationId' in input ? input.childApplicationId : null,
-      accessApplicationId: input.accessApplicationId ?? ('childApplicationId' in input ? input.childApplicationId : null),
       roleId: input.roleId,
       status: 'active',
-      isTemporary: input.isTemporary ?? null,
-      details: input.details,
     },
     select: { id: true },
   });

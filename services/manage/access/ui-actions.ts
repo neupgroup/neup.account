@@ -1023,43 +1023,43 @@ async function resolvePortfolioAssetRow(assetRef: string): Promise<{
 } | null> {
   const toLogicalAssetId = (row: {
     id: string;
-    member_account_id: string | null;
-    access_application_id: string | null;
-    member_connection_id: string | null;
-  }): string => row.member_account_id ?? row.access_application_id ?? row.member_connection_id ?? row.id;
+    childAccountId: string | null;
+    childApplicationId: string | null;
+    childConnectionId: string | null;
+  }): string => row.childAccountId ?? row.childApplicationId ?? row.childConnectionId ?? row.id;
 
-  const byRow = await prisma.asset.findUnique({
+  const byRow = await prisma.portfolioAsset.findUnique({
     where: { id: assetRef },
     select: {
       id: true,
-      access_type: true,
-      member_account_id: true,
-      access_application_id: true,
-      member_connection_id: true,
+      type: true,
+      childAccountId: true,
+      childApplicationId: true,
+      childConnectionId: true,
     },
   });
   if (byRow) {
     return {
       rowId: byRow.id,
       assetId: toLogicalAssetId(byRow),
-      assetType: byRow.access_type,
+      assetType: byRow.type === 'account' ? 'acc_in_acc' : byRow.type === 'application' ? 'app_in_acc' : 'conn_in_acc',
     };
   }
 
-  const byLogical = await prisma.asset.findFirst({
+  const byLogical = await prisma.portfolioAsset.findFirst({
     where: {
       OR: [
-        { member_account_id: assetRef },
-        { access_application_id: assetRef },
-        { member_connection_id: assetRef },
+        { childAccountId: assetRef },
+        { childApplicationId: assetRef },
+        { childConnectionId: assetRef },
       ],
     },
     select: {
       id: true,
-      access_type: true,
-      member_account_id: true,
-      access_application_id: true,
-      member_connection_id: true,
+      type: true,
+      childAccountId: true,
+      childApplicationId: true,
+      childConnectionId: true,
     },
     orderBy: { id: 'asc' },
   });
@@ -1067,7 +1067,7 @@ async function resolvePortfolioAssetRow(assetRef: string): Promise<{
   return {
     rowId: byLogical.id,
     assetId: toLogicalAssetId(byLogical),
-    assetType: byLogical.access_type,
+    assetType: byLogical.type === 'account' ? 'acc_in_acc' : byLogical.type === 'application' ? 'app_in_acc' : 'conn_in_acc',
   };
 }
 

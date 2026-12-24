@@ -14,31 +14,34 @@ export async function hasPendingDirectAccessInvitation(senderAccountId: string, 
 
 /** Resolve the shared asset rows and access visibility for an asset members page. */
 export async function getTeamAssetPageData(input: { assetRef: string; accountId: string; rootMode: boolean }) {
-  const resolved = await prisma.asset.findFirst({
+  const resolved = await prisma.portfolioAsset.findFirst({
     where: { OR: [
       { id: input.assetRef },
-      { member_account_id: input.assetRef },
-      { access_application_id: input.assetRef },
-      { member_connection_id: input.assetRef },
+      { childAccountId: input.assetRef },
+      { childApplicationId: input.assetRef },
+      { childConnectionId: input.assetRef },
     ] },
-    select: { id: true, member_account_id: true, access_application_id: true, member_connection_id: true, access_type: true },
+    select: { id: true, childAccountId: true, childApplicationId: true, childConnectionId: true, type: true },
   });
   if (!resolved) return null;
-  const logicalId = resolved.member_account_id ?? resolved.access_application_id ?? resolved.member_connection_id ?? resolved.id;
-  const rows = await prisma.asset.findMany({
-    where: {
-      OR: [{ member_account_id: logicalId }, { access_application_id: logicalId }, { member_connection_id: logicalId }],
-      access_type: resolved.access_type,
-    },
+  const logicalId = resolved.childAccountId ?? resolved.childApplicationId ?? resolved.childConnectionId ?? resolved.id;
+  const childWhere = resolved.type === 'account'
+    ? { childAccountId: logicalId }
+    : resolved.type === 'application'
+      ? { childApplicationId: logicalId }
+      : { childConnectionId: logicalId };
+  const rows = await prisma.portfolioAsset.findMany({
+    where: { type: resolved.type, ...childWhere },
     select: { id: true },
   });
   if (!rows.length) return null;
   if (!input.rootMode) {
-    const membership = await prisma.member.findFirst({ where: { memberAccountId: input.accountId }, select: { id: true } });
+    const membership = await prisma.member.findFirst({ where: { accountId: input.accountId }, select: { id: true } });
     if (!membership) return null;
   }
-  const asset = await resolveAssetName(logicalId, resolved.access_type);
-  return { assetId: logicalId, rowIds: rows.map((row) => row.id), accessType: resolved.access_type, assetName: asset.name };
+  const accessType = resolved.type === 'account' ? 'acc_in_acc' : resolved.type === 'application' ? 'app_in_acc' : 'conn_in_acc';
+  const asset = await resolveAssetName(logicalId, accessType);
+  return { assetId: logicalId, rowIds: rows.map((row) => row.id), accessType, assetName: asset.name };
 }
 
 /** Read the source application's name for the shared-permission notice. */

@@ -246,22 +246,6 @@ Fields:
 > created_at: DateTime, default: now();
 .. app_id references application.id;
 
-Table: assets, Model: Asset
-Fields:
-> id: String, primary key, default: uuid();
-> type: enum(acc_in_acc, app_in_acc, conn_in_acc);
-> child_account_id: String, nullable;
-> child_connection_id: String, nullable;
-> child_application_id: String, nullable;
-> parent_account_id: String, nullable;
-> is_temporary: DateTime, nullable;
-> status: String, default: active;
-> details: Json, nullable;
-.. child_account_id references account.id;
-.. child_connection_id references connection.id;
-.. child_application_id references application.id;
-.. parent_account_id references account.id;
-
 Table: access, Model: Access
 Fields:
 > id: uuid, primary key, default: gen_random_uuid();
@@ -271,7 +255,7 @@ Fields:
 > role_id: String;
 > status: enum(active, hold), default: active;
 > assigned_on: timestamp, default: now();
-.. asset_id references assets.id;
+.. asset_id references portfolio_assets.id;
 .. member_id references members.id;
 .. portfolio_id references portfolios.id;
 .. role_id references role.id;
@@ -331,7 +315,7 @@ Fields:
 > details: Json, nullable;
 .. account_id references account.id;
 .. connection_id references connection.id;
-.. asset_id references assets.id;
+.. asset_id references portfolio_assets.id;
 .. role_id references authz_role.id;
 
 Table: authz_permission, Model: AuthzPermission
@@ -382,7 +366,7 @@ Fields:
 > role_id: String;
 > app_id: String;
 > asset_type: String, nullable;
-.. asset_id references assets.id;
+.. asset_id references portfolio_assets.id;
 .. account_id references account.id;
 .. role_id references authz_role.id;
 

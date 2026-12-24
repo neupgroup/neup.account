@@ -43,13 +43,13 @@ type WebhookBody = {
 };
 
 function assetChildRef(asset: {
-  member_account_id?: string | null;
-  access_application_id?: string | null;
-  member_connection_id?: string | null;
+  childAccountId?: string | null;
+  childApplicationId?: string | null;
+  childConnectionId?: string | null;
 }) {
-  if (asset.member_account_id) return { childAccountId: asset.member_account_id };
-  if (asset.access_application_id) return { childApplicationId: asset.access_application_id };
-  if (asset.member_connection_id) return { childConnectionId: asset.member_connection_id };
+  if (asset.childAccountId) return { childAccountId: asset.childAccountId };
+  if (asset.childApplicationId) return { childApplicationId: asset.childApplicationId };
+  if (asset.childConnectionId) return { childConnectionId: asset.childConnectionId };
   return null;
 }
 
@@ -434,13 +434,13 @@ async function handleAssetsAccessGrant(operation: Operation, body: WebhookBody):
       const d = body.data;
       if (!d.assetId || !d.accountId || !d.roleId || !d.appId)
         return err('Missing required fields: `assetId`, `accountId`, `roleId`, `appId`.', 400);
-      const asset = await prisma.asset.findUnique({
+      const asset = await prisma.portfolioAsset.findUnique({
         where: { id: d.assetId as string },
         select: {
           id: true,
-          member_account_id: true,
-          access_application_id: true,
-          member_connection_id: true,
+          childAccountId: true,
+          childApplicationId: true,
+          childConnectionId: true,
         },
       });
       if (!asset) return err('Asset not found.', 404);

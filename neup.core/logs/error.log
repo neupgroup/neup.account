@@ -11921,3 +11921,554 @@ Unknown argument `type`. Available options are marked with ?.
     at async getAccessibleAccounts (file:///Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_0xgmgy6._.js?id=%5Bproject%5D/services/manage/accounts.ts+%5Bapp-rsc%5D+(ecmascript):78:24)
     at async AccessControlPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1fbtyi_._.js:530:113)
 --------------------------------------------------------------------------------
+[2026-12-24T19:41:45.403Z] [database] [auto] [getManagedApplications] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.findMany()` invocation:
+
+{
+  where: {
+    memberAccountId: "f18af8c5-5099-4234-8f78-10cf52f08038",
+    ~~~~~~~~~~~~~~~
+    assetApplicationId: {
+      not: null
+    },
+    status: "active",
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: UuidFilter | String,
+?   assetId?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   portfolioId?: StringFilter | String,
+?   roleId?: StringFilter | String,
+?   assignedOn?: DateTimeFilter | DateTime,
+?   asset?: AssetScalarRelationFilter | AssetWhereInput,
+?   member?: MemberScalarRelationFilter | MemberWhereInput,
+?   portfolio?: PortfolioScalarRelationFilter | PortfolioWhereInput,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  },
+  orderBy: {
+    id: "desc"
+  },
+  select: {
+    roleId: true,
+    assetApplicationId: true,
+    role: {
+      select: {
+        name: true,
+        permissions: true
+      }
+    }
+  }
+}
+
+Unknown argument `memberAccountId`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async getManagedApplications (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:3272:28)
+    at async Promise.allSettled (index 0)
+    at async Promise.all (index 0)
+    at async getApplicationsManagePageData (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1907:59)
+    at async ApplicationsManagePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__20a3cv8._.js:316:22)
+--------------------------------------------------------------------------------
+[2026-12-24T19:42:03.031Z] [database] [auto] [getManagedApplications] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.findMany()` invocation:
+
+{
+  where: {
+    memberAccountId: "f18af8c5-5099-4234-8f78-10cf52f08038",
+    ~~~~~~~~~~~~~~~
+    assetApplicationId: {
+      not: null
+    },
+    status: "active",
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: UuidFilter | String,
+?   assetId?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   portfolioId?: StringFilter | String,
+?   roleId?: StringFilter | String,
+?   assignedOn?: DateTimeFilter | DateTime,
+?   asset?: AssetScalarRelationFilter | AssetWhereInput,
+?   member?: MemberScalarRelationFilter | MemberWhereInput,
+?   portfolio?: PortfolioScalarRelationFilter | PortfolioWhereInput,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  },
+  orderBy: {
+    id: "desc"
+  },
+  select: {
+    roleId: true,
+    assetApplicationId: true,
+    role: {
+      select: {
+        name: true,
+        permissions: true
+      }
+    }
+  }
+}
+
+Unknown argument `memberAccountId`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async getManagedApplications (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:3272:28)
+    at async Promise.allSettled (index 0)
+    at async Promise.all (index 0)
+    at async getApplicationsManagePageData (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1907:59)
+    at async ApplicationsManagePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__20a3cv8._.js:316:22)
+--------------------------------------------------------------------------------
+[2026-12-24T19:42:04.598Z] [database] [auto] [getManagedApplications] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.findMany()` invocation:
+
+{
+  where: {
+    memberAccountId: "f18af8c5-5099-4234-8f78-10cf52f08038",
+    ~~~~~~~~~~~~~~~
+    assetApplicationId: {
+      not: null
+    },
+    status: "active",
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: UuidFilter | String,
+?   assetId?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   portfolioId?: StringFilter | String,
+?   roleId?: StringFilter | String,
+?   assignedOn?: DateTimeFilter | DateTime,
+?   asset?: AssetScalarRelationFilter | AssetWhereInput,
+?   member?: MemberScalarRelationFilter | MemberWhereInput,
+?   portfolio?: PortfolioScalarRelationFilter | PortfolioWhereInput,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  },
+  orderBy: {
+    id: "desc"
+  },
+  select: {
+    roleId: true,
+    assetApplicationId: true,
+    role: {
+      select: {
+        name: true,
+        permissions: true
+      }
+    }
+  }
+}
+
+Unknown argument `memberAccountId`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async getManagedApplications (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:3272:28)
+    at async Promise.allSettled (index 0)
+    at async Promise.all (index 0)
+    at async getApplicationsManagePageData (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1907:59)
+    at async ApplicationsManagePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__20a3cv8._.js:316:22)
+--------------------------------------------------------------------------------
+[2026-12-24T19:42:23.745Z] [database] [auto] [getManagedApplications] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.findMany()` invocation:
+
+{
+  where: {
+    memberAccountId: "f18af8c5-5099-4234-8f78-10cf52f08038",
+    ~~~~~~~~~~~~~~~
+    assetApplicationId: {
+      not: null
+    },
+    status: "active",
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: UuidFilter | String,
+?   assetId?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   portfolioId?: StringFilter | String,
+?   roleId?: StringFilter | String,
+?   assignedOn?: DateTimeFilter | DateTime,
+?   asset?: AssetScalarRelationFilter | AssetWhereInput,
+?   member?: MemberScalarRelationFilter | MemberWhereInput,
+?   portfolio?: PortfolioScalarRelationFilter | PortfolioWhereInput,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  },
+  orderBy: {
+    id: "desc"
+  },
+  select: {
+    roleId: true,
+    assetApplicationId: true,
+    role: {
+      select: {
+        name: true,
+        permissions: true
+      }
+    }
+  }
+}
+
+Unknown argument `memberAccountId`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async getManagedApplications (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:3272:28)
+    at async Promise.allSettled (index 0)
+    at async Promise.all (index 0)
+    at async getApplicationsManagePageData (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1907:59)
+    at async ApplicationsManagePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__20a3cv8._.js:316:22)
+--------------------------------------------------------------------------------
+[2026-12-24T19:43:17.543Z] [database] [auto] [getManagedApplications] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.findMany()` invocation:
+
+{
+  where: {
+    member: {
+      accountId: "f18af8c5-5099-4234-8f78-10cf52f08038"
+    },
+    asset: {
+      childApplicationId: {
+        not: null
+      }
+    },
+    status: "active"
+  },
+  orderBy: {
+    assignedOn: "desc"
+  },
+  select: {
+    roleId: true,
+    asset: {
+      select: {
+        childApplicationId: true
+      }
+    },
+    role: {
+      select: {
+        name: true,
+        ~~~~
+        permissions: true,
+?       id?: true,
+?       memberId?: true,
+?       accountId?: true,
+?       connectionId?: true,
+?       assetId?: true,
+?       assetType?: true,
+?       assetIdDenorm?: true,
+?       roleId?: true,
+?       roleName?: true,
+?       status?: true,
+?       details?: true,
+?       account?: true,
+?       connection?: true,
+?       asset?: true,
+?       authzRole?: true,
+?       accessRows?: true,
+?       _count?: true
+      }
+    }
+  }
+}
+
+Unknown field `name` for select statement on model `Role`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async getManagedApplications (file:///Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__0r7oy59._.js?id=%5Bproject%5D/services/applications/manage-core.ts+%5Bapp-rsc%5D+(ecmascript):320:28)
+    at async Promise.allSettled (index 0)
+    at async Promise.all (index 0)
+    at async getApplicationsManagePageData (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1907:59)
+    at async ApplicationsManagePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__20a3cv8._.js:316:22)
+--------------------------------------------------------------------------------
+[2026-12-24T19:43:43.032Z] [database] [auto] [getManagedApplications] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.findMany()` invocation:
+
+{
+  where: {
+    member: {
+      accountId: "f18af8c5-5099-4234-8f78-10cf52f08038"
+    },
+    asset: {
+      childApplicationId: {
+        not: null
+      }
+    },
+    status: "active"
+  },
+  orderBy: {
+    assignedOn: "desc"
+  },
+  select: {
+    roleId: true,
+    asset: {
+      select: {
+        childApplicationId: true
+      }
+    },
+    role: {
+      select: {
+        name: true,
+        ~~~~
+        permissions: true,
+?       id?: true,
+?       memberId?: true,
+?       accountId?: true,
+?       connectionId?: true,
+?       assetId?: true,
+?       assetType?: true,
+?       assetIdDenorm?: true,
+?       roleId?: true,
+?       roleName?: true,
+?       status?: true,
+?       details?: true,
+?       account?: true,
+?       connection?: true,
+?       asset?: true,
+?       authzRole?: true,
+?       accessRows?: true,
+?       _count?: true
+      }
+    }
+  }
+}
+
+Unknown field `name` for select statement on model `Role`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async getManagedApplications (file:///Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__0r7oy59._.js?id=%5Bproject%5D/services/applications/manage-core.ts+%5Bapp-rsc%5D+(ecmascript):320:28)
+    at async Promise.allSettled (index 0)
+    at async Promise.all (index 0)
+    at async getApplicationsManagePageData (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1907:59)
+    at async ApplicationsManagePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__20a3cv8._.js:316:22)
+--------------------------------------------------------------------------------
+[2026-12-24T19:43:49.244Z] [database] [auto] [getManagedApplications] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.findMany()` invocation:
+
+{
+  where: {
+    member: {
+      accountId: "f18af8c5-5099-4234-8f78-10cf52f08038"
+    },
+    asset: {
+      childApplicationId: {
+        not: null
+      }
+    },
+    status: "active"
+  },
+  orderBy: {
+    assignedOn: "desc"
+  },
+  select: {
+    roleId: true,
+    asset: {
+      select: {
+        childApplicationId: true
+      }
+    },
+    role: {
+      select: {
+        name: true,
+        ~~~~
+        permissions: true,
+?       id?: true,
+?       memberId?: true,
+?       accountId?: true,
+?       connectionId?: true,
+?       assetId?: true,
+?       assetType?: true,
+?       assetIdDenorm?: true,
+?       roleId?: true,
+?       roleName?: true,
+?       status?: true,
+?       details?: true,
+?       account?: true,
+?       connection?: true,
+?       asset?: true,
+?       authzRole?: true,
+?       accessRows?: true,
+?       _count?: true
+      }
+    }
+  }
+}
+
+Unknown field `name` for select statement on model `Role`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async getManagedApplications (file:///Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/%5Broot-of-the-server%5D__0r7oy59._.js?id=%5Bproject%5D/services/applications/manage-core.ts+%5Bapp-rsc%5D+(ecmascript):320:28)
+    at async Promise.allSettled (index 0)
+    at async Promise.all (index 0)
+    at async getApplicationsManagePageData (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1907:59)
+    at async ApplicationsManagePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__20a3cv8._.js:316:22)
+--------------------------------------------------------------------------------
+[2026-12-24T20:03:57.650Z] [database] [auto] [getDirectMembers for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.findMany()` invocation:
+
+{
+  where: {
+    parentAccountId: "f18af8c5-5099-4234-8f78-10cf52f08038",
+    ~~~~~~~~~~~~~~~
+    status: "active",
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: UuidFilter | String,
+?   assetId?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   portfolioId?: StringFilter | String,
+?   roleId?: StringFilter | String,
+?   assignedOn?: DateTimeFilter | DateTime,
+?   asset?: AssetScalarRelationFilter | AssetWhereInput,
+?   member?: MemberScalarRelationFilter | MemberWhereInput,
+?   portfolio?: PortfolioScalarRelationFilter | PortfolioWhereInput,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  },
+  select: {
+    memberAccountId: true,
+    status: true,
+    isTemporary: true
+  }
+}
+
+Unknown argument `parentAccountId`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async Promise.all (index 1)
+    at async getDirectMembers (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_0tpuyr4._.js:1863:81)
+    at async DirectAccountPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0hzumk7._.js:674:38)
+--------------------------------------------------------------------------------
+[2026-12-24T20:04:01.899Z] [database] [auto] [getConnectionPageData] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.connection.findMany()` invocation:
+
+{
+  where: {
+    accountId: "f18af8c5-5099-4234-8f78-10cf52f08038",
+    appId: {
+      not: "neup.account"
+    }
+  },
+  select: {
+    id: true,
+    connectedAt: true,
+    status: true,
+    role: {
+    ~~~~
+      select: {
+        id: true,
+        name: true,
+        description: true
+      }
+    },
+    application: {
+      select: {
+        id: true,
+        name: true,
+        description: true,
+        icon: true,
+        status: true
+      }
+    },
+?   accountId?: true,
+?   appId?: true,
+?   details?: true,
+?   account?: true,
+?   assets?: true,
+?   denormRoles?: true,
+?   _count?: true
+  },
+  orderBy: {
+    connectedAt: "desc"
+  }
+}
+
+Unknown field `role` for select statement on model `Connection`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async getConnectionPageData (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_01zkrov._.js:1388:29)
+    at async ConnectionPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1oqb414._.js:256:28)
+--------------------------------------------------------------------------------
+[2026-12-24T20:04:04.064Z] [database] [auto] [getDirectMembers for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.findMany()` invocation:
+
+{
+  where: {
+    parentAccountId: "f18af8c5-5099-4234-8f78-10cf52f08038",
+    ~~~~~~~~~~~~~~~
+    status: "active",
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: UuidFilter | String,
+?   assetId?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   portfolioId?: StringFilter | String,
+?   roleId?: StringFilter | String,
+?   assignedOn?: DateTimeFilter | DateTime,
+?   asset?: AssetScalarRelationFilter | AssetWhereInput,
+?   member?: MemberScalarRelationFilter | MemberWhereInput,
+?   portfolio?: PortfolioScalarRelationFilter | PortfolioWhereInput,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  },
+  select: {
+    memberAccountId: true,
+    status: true,
+    isTemporary: true
+  }
+}
+
+Unknown argument `parentAccountId`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async Promise.all (index 1)
+    at async getDirectMembers (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_0tpuyr4._.js:1863:81)
+    at async DirectAccountPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0hzumk7._.js:674:38)
+--------------------------------------------------------------------------------

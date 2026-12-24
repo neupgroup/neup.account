@@ -1,10 +1,10 @@
 import Link from 'next/link';
 
 const sections = [
-  { href: '/portfolios/accounts', label: 'Accounts' },
-  { href: '/portfolios/applications', label: 'Applications' },
-  { href: '/portfolios/connections', label: 'Connections' },
-  { href: '/portfolios/team', label: 'Team' },
+  { href: 'accounts', label: 'Accounts' },
+  { href: 'application', label: 'Applications' },
+  { href: 'connections', label: 'Connections' },
+  { href: 'team', label: 'Team' },
 ] as const;
 
 /** Shows portfolio sections while preserving the selected portfolio. */
@@ -16,7 +16,7 @@ export function PortfolioSectionNav({ portfolioId, activePath }: { portfolioId: 
         return (
           <Link
             key={section.href}
-            href={`${section.href}?portfolio=${encodeURIComponent(portfolioId)}`}
+            href={`/portfolios/${encodeURIComponent(portfolioId)}/${section.href}`}
             aria-current={active ? 'page' : undefined}
             className={`rounded-full border px-4 py-2 text-sm transition-colors ${active ? 'border-primary bg-primary/10 font-semibold text-primary' : 'border-border text-muted-foreground hover:bg-muted'}`}
           >

@@ -13,7 +13,7 @@ import { logError } from '@neup/logica/logger/files';
 import { dispatchAccountUpdatedEvent } from '@/services/applications/account-update-events';
 import { logActivity } from '@/services/log-actions';
 import { activityAction } from '@/services/activity-action';
-import { activeAccessWhere, cleanupExpiredAccessModel, ensureAccessGrant } from '@/services/access-model';
+import { cleanupExpiredAccessModel, ensureAccessGrant } from '@/services/access-model';
 import {
   APPLICATION_PUBLIC_MANAGED_AND_ROOT_PERMISSION_DEFINITIONS,
   APPLICATION_SYSTEM_OWNER_PERMISSION_DEFINITIONS,
@@ -379,79 +379,77 @@ export async function getManagedApplications(): Promise<Array<{ id: string; name
   const permissionNames = await getCurrentScopedApplicationPermissionNames(accountId, APPLICATION_VIEW_BASES);
 
   try {
-    const accessRows = await prisma.access.findMany({
-      where: {
-        memberAccountId: accountId,
-        assetApplicationId: { not: null },
-        ...activeAccessWhere(),
-      },
-      orderBy: { id: 'desc' },
-      select: {
-        roleId: true,
-        assetApplicationId: true,
-        role: { select: { name: true, permissions: true } },
-      },
-    });
+    const accessRows = await prisma.$queryRaw<Array<{
+      id: string;
+      name: string;
+      icon: string | null;
+      createdAt: Date;
+      appSecret: string | null;
+      status: string | null;
+      roleId: string;
+      roleName: string | null;
+      rolePermissions: Prisma.JsonValue | null;
+    }>>(Prisma.sql`
+      SELECT
+        application.id,
+        application.name,
+        application.icon,
+        application.created_at AS "createdAt",
+        application.app_secret AS "appSecret",
+        application.status,
+        access_row.role_id AS "roleId",
+        member_role.role_name AS "roleName",
+        member_role.permissions AS "rolePermissions"
+      FROM access AS access_row
+      JOIN members AS portfolio_member
+        ON portfolio_member.id = access_row.member_id
+        AND portfolio_member.status = 'active'
+      JOIN assets AS asset
+        ON asset.id = access_row.asset_id
+        AND asset.type = 'application'
+      JOIN application
+        ON application.id = asset.child_application_id
+      JOIN role AS member_role
+        ON member_role.id = access_row.role_id
+        AND member_role.status = 'active'
+      WHERE portfolio_member.account_id = ${accountId}
+        AND access_row.status = 'active'
+      ORDER BY application.created_at DESC, access_row.assigned_on DESC
+    `);
 
-    const ownedIds = new Set<string>();
-    const permittedViewAppIds = new Set<string>();
+    const applicationsById = new Map<string, {
+      id: string;
+      name: string;
+      icon: string | null;
+      createdAt: Date;
+      appSecret: string | null;
+      status: string | null;
+      isOwner: boolean;
+      canView: boolean;
+    }>();
 
     for (const row of accessRows) {
-      const appId = row.assetApplicationId;
-      if (!appId) continue;
-
-      const normalizedCandidates = [row.roleId, row.role.name]
-        .filter((v): v is string => typeof v === 'string')
-        .map((v) => v.trim().toLowerCase());
-      const grantedPermissions = new Set(extractPermissionNames(row.role.permissions));
-
+      const normalizedCandidates = [row.roleId, row.roleName]
+        .filter((value): value is string => typeof value === 'string')
+        .map((value) => value.trim().toLowerCase());
       const isOwner = normalizedCandidates.some((role) => ownerRoleKeys.has(role));
-      const canView = isOwner || hasAnyPermissionName(grantedPermissions, permissionNames);
+      const canView = isOwner || hasAnyPermissionName(
+        new Set(extractPermissionNames(row.rolePermissions)),
+        permissionNames,
+      );
+      if (!canView) continue;
 
-      if (canView) permittedViewAppIds.add(appId);
-      if (isOwner) ownedIds.add(appId);
+      const existing = applicationsById.get(row.id);
+      if (existing) {
+        existing.isOwner ||= isOwner;
+        existing.canView ||= canView;
+        continue;
+      }
+
+      applicationsById.set(row.id, { ...row, isOwner, canView });
     }
 
-    const ownedApplications = ownedIds.size
-      ? await prisma.application.findMany({
-          where: {
-            id: { in: Array.from(ownedIds) },
-          },
-          orderBy: { createdAt: 'desc' },
-          select: {
-            id: true,
-            name: true,
-            icon: true,
-            createdAt: true,
-            appSecret: true,
-            status: true,
-          },
-        })
-      : [];
-
-    const permittedApplications = permittedViewAppIds.size
-      ? await prisma.application.findMany({
-          where: {
-            id: { in: Array.from(permittedViewAppIds) },
-          },
-          orderBy: { createdAt: 'desc' },
-          select: {
-            id: true,
-            name: true,
-            icon: true,
-            createdAt: true,
-            appSecret: true,
-            status: true,
-          },
-        })
-      : [];
-
-    const applications = [
-      ...ownedApplications,
-      ...permittedApplications.filter((app) => !ownedIds.has(app.id)),
-    ];
-
-    return applications.map((application) => ({
+    return Array.from(applicationsById.values()).map((application) => ({
       id: application.id,
       name: application.name,
       icon: application.icon || undefined,

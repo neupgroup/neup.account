@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { TitleSet } from '@neup/components/elements/titleset';
-import prisma from '@neup/core/database/prisma';
 import { AccessGroupView } from './_components/access-group-view';
 import { AccessibleAccountsList } from './_components/accessible-accounts-list';
 import { getUserProfile } from '@/services/user';
@@ -108,17 +107,9 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
     undefined,
     [{ workingProfile: accessContext.workingProfile }],
   );
-  const [activeProfile, portfolios] = await Promise.all([
-    getUserProfile(selectedAccountId),
-    prisma.portfolio.findMany({
-      where: { accountId: selectedAccountId },
-      select: { id: true, name: true },
-      orderBy: { createdOn: 'asc' },
-    }),
-  ]);
+  const activeProfile = await getUserProfile(selectedAccountId);
   if (!activeProfile) notFound();
   const accountName = activeProfile.nameDisplay || [activeProfile.nameFirst, activeProfile.nameLast].filter(Boolean).join(' ').trim() || selectedAccountId;
-  const profileName = activeProfile?.nameDisplay || [activeProfile?.nameFirst, activeProfile?.nameLast].filter(Boolean).join(' ').trim() || 'Your';
   const canViewTeam = true;
   const canViewConnections = true;
   const showLinkedAccounts = true;
@@ -141,13 +132,6 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
   return (
     <main className="grid gap-8">
       <TitleSet level={1} title="Access and Controls" subtitle="Manage your account or brand accounts using the portfolio." titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" />
-      <CardGroup>
-        {portfolios.length > 0 ? portfolios.map((portfolio) => (
-          <CardGroupItem key={portfolio.id} iconKey="building" title={portfolio.name} />
-        )) : (
-          <CardGroupItem iconKey="building" title={`${profileName}'s Portfolio`} />
-        )}
-      </CardGroup>
       <AccessGroupView
       showPageTitle={false}
       pageTitle="Access and Controls"

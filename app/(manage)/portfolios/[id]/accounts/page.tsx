@@ -3,13 +3,13 @@ import { notFound } from 'next/navigation';
 import { formMetadata } from '@neup/core/metadata';
 import { getPersonalAccountId } from '@/services/account/verify';
 import { getSelectedAccountPortfolio } from '@/services/manage/portfolios';
-import { PortfolioSectionPage } from '../_components/portfolio-section-page';
+import { PortfolioSectionPage } from '../../_components/portfolio-section-page';
 
 export const metadata: Metadata = formMetadata({ title: 'Portfolio Accounts' });
 
-/** Lists account assets from the selected or primary portfolio. */
-export default async function PortfolioAccountsPage({ searchParams }: { searchParams: Promise<{ portfolio?: string }> }) {
-  const [{ portfolio: requestedId }, accountId] = await Promise.all([searchParams, getPersonalAccountId()]);
+/** Lists account assets from the requested portfolio. */
+export default async function PortfolioAccountsPage({ params }: { params: Promise<{ id: string }> }) {
+  const [{ id: requestedId }, accountId] = await Promise.all([params, getPersonalAccountId()]);
   if (!accountId) notFound();
   const portfolio = await getSelectedAccountPortfolio(accountId, requestedId);
   if (!portfolio) notFound();
@@ -21,6 +21,7 @@ export default async function PortfolioAccountsPage({ searchParams }: { searchPa
       portfolioName={portfolio.name}
       title="Accounts"
       activePath="/portfolios/accounts"
+      showSectionNav={false}
       items={accounts.map((asset) => {
         const account = asset.childAccount!;
         const name = account.brandProfile?.brandName || account.displayName || [account.individualProfile?.firstName, account.individualProfile?.lastName].filter(Boolean).join(' ') || 'Account';

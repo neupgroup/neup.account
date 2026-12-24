@@ -9,74 +9,19 @@ import { getAccountPortfolio } from '@/services/manage/portfolios';
 
 type PageProps = { params: Promise<{ id: string }> };
 
-type PortfolioAccountLabel = {
-  id: string;
-  displayName: string | null;
-  accountType: string;
-  brandProfile: { brandName: string | null } | null;
-  individualProfile: { firstName: string | null; lastName: string | null } | null;
-};
-
-/** Returns the best available display name for a portfolio member or account asset. */
-function getAccountLabel(account: PortfolioAccountLabel) {
-  const individualName = [account.individualProfile?.firstName, account.individualProfile?.lastName]
-    .filter(Boolean)
-    .join(' ')
-    .trim();
-  return account.brandProfile?.brandName || account.displayName || individualName || 'Account';
-}
-
-/** Returns the display label and icon for an asset in the portfolio. */
-function getAssetPresentation(asset: {
-  type: string;
-  status: string;
-  childAccount: PortfolioAccountLabel | null;
-  childApplication: { id: string; name: string; description: string | null } | null;
-  childConnection: {
-    account: { id: string; displayName: string | null };
-    application: { id: string; name: string };
-  } | null;
-}) {
-  if (asset.childAccount) {
-    return {
-      title: getAccountLabel(asset.childAccount),
-      description: `${asset.childAccount.accountType} account · ${asset.status}`,
-      iconKey: 'building' as const,
-    };
-  }
-  if (asset.childApplication) {
-    return {
-      title: asset.childApplication.name,
-      description: asset.childApplication.description || `Application · ${asset.status}`,
-      iconKey: 'application' as const,
-    };
-  }
-  if (asset.childConnection) {
-    return {
-      title: asset.childConnection.application.name,
-      description: `Connection for ${asset.childConnection.account.displayName || 'account'} · ${asset.status}`,
-      iconKey: 'access' as const,
-    };
-  }
-  return {
-    title: 'Portfolio asset',
-    description: `${asset.type} · ${asset.status}`,
-    iconKey: 'access' as const,
-  };
-}
-
 /** Defines metadata for a portfolio detail page. */
 export async function generateMetadata(): Promise<Metadata> {
   return formMetadata({ title: 'Portfolio Details' });
 }
 
-/** Shows portfolio assets and members to an active portfolio member. */
+/** Shows portfolio management sections to an active portfolio member. */
 export default async function PortfolioDetailPage({ params }: PageProps) {
   const [{ id }, accountId] = await Promise.all([params, getPersonalAccountId()]);
   if (!accountId) notFound();
 
   const portfolio = await getAccountPortfolio(accountId, id);
   if (!portfolio) notFound();
+  const portfolioPath = `/portfolios/${encodeURIComponent(portfolio.id)}`;
 
   return (
     <main className="grid gap-8">
@@ -84,10 +29,40 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
       <TitleSet
         level={1}
         title={portfolio.name}
-        subtitle="Portfolio assets and members."
+        subtitle="Manage portfolio details, assets, and team access."
         titleClassName="text-2xl leading-8"
         subtitleClassName="text-sm leading-6"
       />
+
+      <section className="grid gap-2">
+        <TitleSet
+          level={2}
+          title="Basics"
+          subtitle="Portfolio details and settings."
+          titleClassName="text-lg leading-7"
+          subtitleClassName="text-sm leading-6"
+        />
+        <CardGroup>
+          <CardGroupItem
+            iconKey="access"
+            title="Edit details"
+            description="Change the portfolio name and basic details."
+            href={`${portfolioPath}/edit`}
+          />
+          <CardGroupItem
+            href={`${portfolioPath}/security`}
+            iconKey="verification"
+            title="Security"
+            description="Review security settings for this portfolio."
+          />
+          <CardGroupItem
+            href={`${portfolioPath}/payments`}
+            iconKey="payment"
+            title="Payments"
+            description="Review payment settings for this portfolio."
+          />
+        </CardGroup>
+      </section>
 
       <section className="grid gap-2">
         <TitleSet
@@ -97,51 +72,44 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
           titleClassName="text-lg leading-7"
           subtitleClassName="text-sm leading-6"
         />
-        {portfolio.assets.length === 0 ? (
-          <CardGroup>
-            <CardGroupItem title="No assets yet" description="Accounts, applications, and connections added to this portfolio will appear here." />
-          </CardGroup>
-        ) : (
-          <CardGroup>
-            {portfolio.assets.map((asset) => {
-              const presentation = getAssetPresentation(asset);
-              return (
-                <CardGroupItem
-                  key={asset.id}
-                  iconKey={presentation.iconKey}
-                  title={presentation.title}
-                  description={presentation.description}
-                />
-              );
-            })}
-          </CardGroup>
-        )}
+        <CardGroup>
+          <CardGroupItem
+            href={`${portfolioPath}/accounts`}
+            iconKey="building"
+            title="Accounts"
+            description={`${portfolio.assets.filter((asset) => asset.type === 'account').length} accounts in this portfolio.`}
+          />
+          <CardGroupItem
+            href={`${portfolioPath}/connections`}
+            iconKey="access"
+            title="Connections"
+            description={`${portfolio.assets.filter((asset) => asset.type === 'connection').length} connections in this portfolio.`}
+          />
+          <CardGroupItem
+            href={`${portfolioPath}/application`}
+            iconKey="application"
+            title="Application"
+            description={`${portfolio.assets.filter((asset) => asset.type === 'application').length} applications in this portfolio.`}
+          />
+        </CardGroup>
       </section>
 
       <section className="grid gap-2">
         <TitleSet
           level={2}
-          title="Members"
+          title="Team Access"
           subtitle={`${portfolio.members.length} ${portfolio.members.length === 1 ? 'member' : 'members'} in this portfolio.`}
           titleClassName="text-lg leading-7"
           subtitleClassName="text-sm leading-6"
         />
-        {portfolio.members.length === 0 ? (
-          <CardGroup>
-            <CardGroupItem title="No members yet" description="People added to this portfolio will appear here." />
-          </CardGroup>
-        ) : (
-          <CardGroup>
-            {portfolio.members.map((member) => (
-              <CardGroupItem
-                key={member.id}
-                iconKey="access"
-                title={getAccountLabel(member.account)}
-                description={`${member.role} · ${member.status}`}
-              />
-            ))}
-          </CardGroup>
-        )}
+        <CardGroup>
+          <CardGroupItem
+            href={`${portfolioPath}/team`}
+            iconKey="access"
+            title="Members"
+            description="View and manage portfolio members."
+          />
+        </CardGroup>
       </section>
     </main>
   );

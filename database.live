@@ -274,6 +274,20 @@ Fields:
 .. child_account_id references account.id;
 .. parent_account_id references account.id;
 
+Table: access, Model: Access
+Fields:
+> id: uuid, primary key, default: gen_random_uuid();
+> asset_id: String;
+> member_id: String;
+> portfolio_id: String;
+> role_id: String;
+> status: enum(active, hold), default: active;
+> assigned_on: timestamp, default: now();
+.. asset_id references assets.id;
+.. member_id references portfolio_members.id;
+.. portfolio_id references portfolios.id;
+.. role_id references role.id;
+
 Table: account_ownership, Model: AccountOwnership
 Fields:
 > id: String, primary key, default: uuid();

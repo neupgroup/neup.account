@@ -8,7 +8,7 @@ export type PortfolioApplicationsGroup = {
 
 /** Returns applications granted to active portfolio memberships for an account. */
 export async function getPortfolioApplications(accountId: string): Promise<PortfolioApplicationsGroup[]> {
-  const members = await prisma.portfolioMember.findMany({
+  const members = await prisma.member.findMany({
     where: {
       accountId,
       status: 'active',

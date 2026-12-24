@@ -19,7 +19,7 @@ model Account {
   linkedAccountId String?
   portfolio       Portfolio?
   portfolioAssets PortfolioAsset[]
-  portfolioMemberAccounts PortfolioMember[] @relation("PortfolioMemberAccount")
+  memberAccounts          Member[]          @relation("PortfolioMemberAccount")
 
   developedApplications Application[] @relation("ApplicationDeveloper")
   brandProfile            AccountTypeBrand?
@@ -80,7 +80,7 @@ model Portfolio {
   accountId String?  @unique(map: "portfolios_account_id_key") @map("account_id")
 
   account Account? @relation(fields: [accountId], references: [id], onDelete: SetNull, map: "portfolios_account_id_fkey")
-  members PortfolioMember[]
+  members Member[]
   assets  PortfolioAsset[]
   accessRows Access[]
 
@@ -109,7 +109,7 @@ model PortfolioAsset {
   @@map("portfolio_assets")
 }
 
-model PortfolioMember {
+model Member {
   id          String                  @id @default(uuid())
   portfolioId String                  @map("portfolio_id")
   accountId   String                  @map("account_id")
@@ -118,11 +118,11 @@ model PortfolioMember {
   role        PortfolioMemberRole
   addedOn     DateTime                @map("added_on")
 
-  portfolio Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade, map: "portfolio_members_portfolio_id_fkey")
-  account   Account   @relation("PortfolioMemberAccount", fields: [accountId], references: [id], onDelete: Cascade, map: "portfolio_members_account_id_fkey")
+  portfolio Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade, map: "members_portfolio_id_fkey")
+  account   Account   @relation("PortfolioMemberAccount", fields: [accountId], references: [id], onDelete: Cascade, map: "members_account_id_fkey")
   accessRows Access[]
 
-  @@map("portfolio_members")
+  @@map("members")
 }
 
 model Resource {
@@ -451,7 +451,7 @@ model Access {
   assignedOn  DateTime     @default(now()) @map("assigned_on")
 
   asset     Asset           @relation(fields: [assetId], references: [id], onDelete: Cascade, map: "access_asset_id_fkey")
-  member    PortfolioMember @relation(fields: [memberId], references: [id], onDelete: Cascade, map: "access_member_id_fkey")
+  member    Member          @relation(fields: [memberId], references: [id], onDelete: Cascade, map: "access_member_id_fkey")
   portfolio Portfolio       @relation(fields: [portfolioId], references: [id], onDelete: Cascade, map: "access_portfolio_id_fkey")
   role      Role            @relation(fields: [roleId], references: [id], onDelete: Cascade, map: "access_role_id_fkey")
 

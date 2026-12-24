@@ -9,12 +9,12 @@ async function assertPortfolioMemberForeignKey() {
     FROM pg_constraint constraint_row
     JOIN pg_class source_table ON source_table.oid = constraint_row.conrelid
     JOIN pg_class target_table ON target_table.oid = constraint_row.confrelid
-    WHERE source_table.relname = 'portfolio_members'
-      AND constraint_row.conname = 'portfolio_members_portfolio_id_fkey'
+    WHERE source_table.relname = 'members'
+      AND constraint_row.conname = 'members_portfolio_id_fkey'
   `;
 
   if (references[0]?.targetTable !== 'portfolios') {
-    throw new Error('Apply pending Prisma migrations first; portfolio_members.portfolio_id must reference portfolios.id.');
+    throw new Error('Apply pending Prisma migrations first; members.portfolio_id must reference portfolios.id.');
   }
 }
 

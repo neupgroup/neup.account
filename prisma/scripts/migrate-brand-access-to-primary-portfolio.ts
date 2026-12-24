@@ -113,7 +113,7 @@ async function migrateBrandAccessToPortfolio() {
     const memberIds = new Map<string, string>();
     let portfolioMembersCreated = 0;
     for (const accountId of memberAccountIds) {
-      const existing = await transaction.portfolioMember.findFirst({
+      const existing = await transaction.member.findFirst({
         where: { portfolioId: portfolio.id, accountId },
         select: { id: true },
       });
@@ -122,7 +122,7 @@ async function migrateBrandAccessToPortfolio() {
         continue;
       }
 
-      const created = await transaction.portfolioMember.create({
+      const created = await transaction.member.create({
         data: {
           portfolioId: portfolio.id,
           accountId,

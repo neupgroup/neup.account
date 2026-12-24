@@ -199,7 +199,7 @@ async function queryAccessRoleRows(input: {
       authz_role.scope_level AS "roleScopeLevel",
       COALESCE(member_role.permissions, authz_role.permissions) AS "rolePermissions"
     FROM access AS access_row
-    JOIN portfolio_members AS portfolio_member
+    JOIN members AS portfolio_member
       ON portfolio_member.id = access_row.member_id
       AND portfolio_member.status = 'active'
     JOIN portfolios AS portfolio

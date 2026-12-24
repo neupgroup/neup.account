@@ -10,18 +10,18 @@ export async function ensureAutomaticPortfolio(accountId: string, name: string) 
       select: { id: true },
     });
 
-    const membership = await transaction.portfolioMember.findFirst({
+    const membership = await transaction.member.findFirst({
       where: { portfolioId: portfolio.id, accountId },
       select: { id: true },
     });
 
     if (membership) {
-      await transaction.portfolioMember.update({
+      await transaction.member.update({
         where: { id: membership.id },
         data: { status: 'active', role: 'owner' },
       });
     } else {
-      await transaction.portfolioMember.create({
+      await transaction.member.create({
         data: {
           portfolioId: portfolio.id,
           accountId,

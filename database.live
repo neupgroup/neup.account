@@ -274,24 +274,6 @@ Fields:
 .. child_account_id references account.id;
 .. parent_account_id references account.id;
 
-Table: access, Model: Access
-Fields:
-> id: String, primary key, default: uuid();
-> member_id: String;
-> access_for: enum(account, application, tempasset);
-> account_id: String, nullable;
-> application_id: String, nullable;
-> tempasset_account_id: String, nullable;
-> tempasset_application_id: String, nullable;
-> role_id: String;
-> status: enum(active, hold);
-.. member_id references portfolio_members.id;
-.. account_id references account.id;
-.. application_id references application.id;
-.. tempasset_account_id references account.id;
-.. tempasset_application_id references account.id;
-.. role_id references role.id;
-
 Table: account_ownership, Model: AccountOwnership
 Fields:
 > id: String, primary key, default: uuid();

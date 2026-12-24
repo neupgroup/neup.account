@@ -20,9 +20,6 @@ model Account {
   portfolio       Portfolio?
   portfolioAssets PortfolioAsset[]
   portfolioMemberAccounts PortfolioMember[] @relation("PortfolioMemberAccount")
-  targetAccessRows Access[] @relation("AccessAccount")
-  tempAssetAccountAccessRows Access[] @relation("AccessTempAssetAccount")
-  tempAssetApplicationAccessRows Access[] @relation("AccessTempAssetApplication")
 
   developedApplications Application[] @relation("ApplicationDeveloper")
   brandProfile            AccountTypeBrand?
@@ -124,7 +121,6 @@ model PortfolioMember {
 
   portfolio Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade, map: "portfolio_members_portfolio_id_fkey")
   account   Account   @relation("PortfolioMemberAccount", fields: [accountId], references: [id], onDelete: Cascade, map: "portfolio_members_account_id_fkey")
-  accessRows Access[]
 
   @@map("portfolio_members")
 }
@@ -382,7 +378,6 @@ model Application {
   defaultRole      AuthzRole?           @relation("ApplicationDefaultRole", fields: [defaultRoleId], references: [id], map: "application_def_role_id_fkey")
   connections      Connection[]
   portfolioAssets PortfolioAsset[]
-  targetAccessRows Access[] @relation("AccessApplication")
   bridge           ApplicationBridge[]
   policies         ApplicationPolicy[]
   authzPermissions AuthzPermission[]
@@ -463,26 +458,6 @@ model Member {
   @@index([parentAccountId], map: "member_parent_account_id_idx")
   @@index([isTemporary], map: "member_is_temporary_idx")
   @@map("member")
-}
-
-model Access {
-  id                     String      @id @default(uuid())
-  memberId               String      @map("member_id")
-  accessFor              AccessFor   @map("access_for")
-  accountId              String?     @map("account_id")
-  applicationId          String?     @map("application_id")
-  tempAssetAccountId     String?     @map("tempasset_account_id")
-  tempAssetApplicationId String?     @map("tempasset_application_id")
-  roleId                 String      @map("role_id")
-  status                 AccessStatus
-
-  member               PortfolioMember @relation(fields: [memberId], references: [id], onDelete: Cascade, map: "access_member_id_fkey")
-  account              Account?        @relation("AccessAccount", fields: [accountId], references: [id], onDelete: Cascade, map: "access_account_id_fkey")
-  application          Application?    @relation("AccessApplication", fields: [applicationId], references: [id], onDelete: Cascade, map: "access_application_id_fkey")
-  tempAssetAccount     Account?        @relation("AccessTempAssetAccount", fields: [tempAssetAccountId], references: [id], onDelete: Cascade, map: "access_tempasset_account_id_fkey")
-  tempAssetApplication Account?        @relation("AccessTempAssetApplication", fields: [tempAssetApplicationId], references: [id], onDelete: Cascade, map: "access_tempasset_application_id_fkey")
-  role                 Role            @relation(fields: [roleId], references: [id], onDelete: Cascade, map: "access_role_id_fkey")
-  @@map("access")
 }
 
 model AccountOwnership {
@@ -583,21 +558,6 @@ enum AssetType {
   @@map("asset_type")
 }
 
-enum AccessFor {
-  account
-  application
-  tempasset
-
-  @@map("access_for")
-}
-
-enum AccessStatus {
-  active
-  hold
-
-  @@map("access_status")
-}
-
 enum MemberAccessFor {
   account
   application
@@ -629,7 +589,6 @@ model Role {
   connection Connection? @relation("RoleConnection", fields: [connectionId], references: [id], map: "role_connection_id_fkey")
   asset      Asset?      @relation(fields: [assetId], references: [id], map: "role_asset_id_fkey")
   authzRole  AuthzRole   @relation(fields: [roleId], references: [id], map: "role_role_id_fkey")
-  accessRows Access[]
 
   @@index([memberId], map: "role_member_id_idx")
   @@index([accountId], map: "role_account_id_idx")

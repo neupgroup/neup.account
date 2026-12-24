@@ -1,0 +1,1562 @@
+[2026-12-24T16:51:35.481Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:448:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-24T16:52:52.178Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:448:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-24T16:52:53.455Z] [database] [auto] [getAccountPermissionEntries — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermissionEntries (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2375:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2578:37)
+    at async /Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1913:32
+    at async Promise.allSettled (index 0)
+    at async Promise.all (index 1)
+    at async getApplicationsManagePageData (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1907:59)
+    at async ApplicationsManagePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__20a3cv8._.js:316:22)
+--------------------------------------------------------------------------------
+[2026-12-24T16:52:53.460Z] [database] [auto] [getManagedApplications] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.findMany()` invocation:
+
+{
+  where: {
+    memberAccountId: "f18af8c5-5099-4234-8f78-10cf52f08038",
+    ~~~~~~~~~~~~~~~
+    assetApplicationId: {
+      not: null
+    },
+    status: "active",
+    OR: [
+      {
+        isTemporary: null
+      },
+      {
+        isTemporary: {
+          gt: new Date("2026-12-24T16:52:53.458Z")
+        }
+      }
+    ],
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   accessFor?: EnumAccessForFilter | AccessFor,
+?   accountId?: StringNullableFilter | String | Null,
+?   applicationId?: StringNullableFilter | String | Null,
+?   tempAssetAccountId?: StringNullableFilter | String | Null,
+?   tempAssetApplicationId?: StringNullableFilter | String | Null,
+?   roleId?: StringFilter | String,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   account?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   application?: ApplicationNullableScalarRelationFilter | ApplicationWhereInput | Null,
+?   tempAssetAccount?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   tempAssetApplication?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  },
+  orderBy: {
+    id: "desc"
+  },
+  select: {
+    roleId: true,
+    assetApplicationId: true,
+    role: {
+      select: {
+        name: true,
+        permissions: true
+      }
+    }
+  }
+}
+
+Unknown argument `memberAccountId`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async getManagedApplications (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:3272:28)
+    at async Promise.allSettled (index 0)
+    at async Promise.all (index 0)
+    at async getApplicationsManagePageData (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1907:59)
+    at async ApplicationsManagePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__20a3cv8._.js:316:22)
+--------------------------------------------------------------------------------
+[2026-12-24T16:52:53.531Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:81)
+    at async Promise.all (index 2)
+    at async getApplicationsManagePageData (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1907:59)
+    at async ApplicationsManagePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__20a3cv8._.js:316:22)
+--------------------------------------------------------------------------------
+[2026-12-24T16:52:53.593Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:448:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-24T16:52:54.644Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:81)
+    at async Promise.all (index 2)
+    at async getApplicationsManagePageData (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1907:59)
+    at async ApplicationsManagePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__20a3cv8._.js:316:22)
+--------------------------------------------------------------------------------
+[2026-12-24T16:52:54.662Z] [database] [auto] [getManagedApplications] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.findMany()` invocation:
+
+{
+  where: {
+    memberAccountId: "f18af8c5-5099-4234-8f78-10cf52f08038",
+    ~~~~~~~~~~~~~~~
+    assetApplicationId: {
+      not: null
+    },
+    status: "active",
+    OR: [
+      {
+        isTemporary: null
+      },
+      {
+        isTemporary: {
+          gt: new Date("2026-12-24T16:52:54.657Z")
+        }
+      }
+    ],
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   accessFor?: EnumAccessForFilter | AccessFor,
+?   accountId?: StringNullableFilter | String | Null,
+?   applicationId?: StringNullableFilter | String | Null,
+?   tempAssetAccountId?: StringNullableFilter | String | Null,
+?   tempAssetApplicationId?: StringNullableFilter | String | Null,
+?   roleId?: StringFilter | String,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   account?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   application?: ApplicationNullableScalarRelationFilter | ApplicationWhereInput | Null,
+?   tempAssetAccount?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   tempAssetApplication?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  },
+  orderBy: {
+    id: "desc"
+  },
+  select: {
+    roleId: true,
+    assetApplicationId: true,
+    role: {
+      select: {
+        name: true,
+        permissions: true
+      }
+    }
+  }
+}
+
+Unknown argument `memberAccountId`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async getManagedApplications (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:3272:28)
+    at async Promise.allSettled (index 0)
+    at async Promise.all (index 0)
+    at async getApplicationsManagePageData (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1907:59)
+    at async ApplicationsManagePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__20a3cv8._.js:316:22)
+--------------------------------------------------------------------------------
+[2026-12-24T16:52:54.678Z] [database] [auto] [getAccountPermissionEntries — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermissionEntries (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2375:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2578:37)
+    at async /Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1913:32
+    at async Promise.allSettled (index 0)
+    at async Promise.all (index 1)
+    at async getApplicationsManagePageData (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1907:59)
+    at async ApplicationsManagePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__20a3cv8._.js:316:22)
+--------------------------------------------------------------------------------
+[2026-12-24T16:53:00.863Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:81)
+    at async Promise.all (index 2)
+    at async getApplicationsManagePageData (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1907:59)
+    at async ApplicationsManagePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__20a3cv8._.js:316:22)
+--------------------------------------------------------------------------------
+[2026-12-24T16:53:00.872Z] [database] [auto] [getManagedApplications] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.findMany()` invocation:
+
+{
+  where: {
+    memberAccountId: "f18af8c5-5099-4234-8f78-10cf52f08038",
+    ~~~~~~~~~~~~~~~
+    assetApplicationId: {
+      not: null
+    },
+    status: "active",
+    OR: [
+      {
+        isTemporary: null
+      },
+      {
+        isTemporary: {
+          gt: new Date("2026-12-24T16:53:00.868Z")
+        }
+      }
+    ],
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   accessFor?: EnumAccessForFilter | AccessFor,
+?   accountId?: StringNullableFilter | String | Null,
+?   applicationId?: StringNullableFilter | String | Null,
+?   tempAssetAccountId?: StringNullableFilter | String | Null,
+?   tempAssetApplicationId?: StringNullableFilter | String | Null,
+?   roleId?: StringFilter | String,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   account?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   application?: ApplicationNullableScalarRelationFilter | ApplicationWhereInput | Null,
+?   tempAssetAccount?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   tempAssetApplication?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  },
+  orderBy: {
+    id: "desc"
+  },
+  select: {
+    roleId: true,
+    assetApplicationId: true,
+    role: {
+      select: {
+        name: true,
+        permissions: true
+      }
+    }
+  }
+}
+
+Unknown argument `memberAccountId`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async getManagedApplications (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:3272:28)
+    at async Promise.allSettled (index 0)
+    at async Promise.all (index 0)
+    at async getApplicationsManagePageData (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1907:59)
+    at async ApplicationsManagePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__20a3cv8._.js:316:22)
+--------------------------------------------------------------------------------
+[2026-12-24T16:53:00.952Z] [database] [auto] [getAccountPermissionEntries — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermissionEntries (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2375:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2578:37)
+    at async /Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1913:32
+    at async Promise.allSettled (index 0)
+    at async Promise.all (index 1)
+    at async getApplicationsManagePageData (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1907:59)
+    at async ApplicationsManagePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__20a3cv8._.js:316:22)
+--------------------------------------------------------------------------------
+[2026-12-24T16:53:04.270Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:81)
+    at async Promise.all (index 2)
+    at async getApplicationsManagePageData (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1907:59)
+    at async ApplicationsManagePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__20a3cv8._.js:316:22)
+--------------------------------------------------------------------------------
+[2026-12-24T16:53:04.277Z] [database] [auto] [getAccountPermissionEntries — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermissionEntries (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2375:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2578:37)
+    at async /Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1913:32
+    at async Promise.allSettled (index 0)
+    at async Promise.all (index 1)
+    at async getApplicationsManagePageData (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1907:59)
+    at async ApplicationsManagePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__20a3cv8._.js:316:22)
+--------------------------------------------------------------------------------
+[2026-12-24T16:53:04.284Z] [database] [auto] [getManagedApplications] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.findMany()` invocation:
+
+{
+  where: {
+    memberAccountId: "f18af8c5-5099-4234-8f78-10cf52f08038",
+    ~~~~~~~~~~~~~~~
+    assetApplicationId: {
+      not: null
+    },
+    status: "active",
+    OR: [
+      {
+        isTemporary: null
+      },
+      {
+        isTemporary: {
+          gt: new Date("2026-12-24T16:53:04.280Z")
+        }
+      }
+    ],
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   accessFor?: EnumAccessForFilter | AccessFor,
+?   accountId?: StringNullableFilter | String | Null,
+?   applicationId?: StringNullableFilter | String | Null,
+?   tempAssetAccountId?: StringNullableFilter | String | Null,
+?   tempAssetApplicationId?: StringNullableFilter | String | Null,
+?   roleId?: StringFilter | String,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   account?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   application?: ApplicationNullableScalarRelationFilter | ApplicationWhereInput | Null,
+?   tempAssetAccount?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   tempAssetApplication?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  },
+  orderBy: {
+    id: "desc"
+  },
+  select: {
+    roleId: true,
+    assetApplicationId: true,
+    role: {
+      select: {
+        name: true,
+        permissions: true
+      }
+    }
+  }
+}
+
+Unknown argument `memberAccountId`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async getManagedApplications (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:3272:28)
+    at async Promise.allSettled (index 0)
+    at async Promise.all (index 0)
+    at async getApplicationsManagePageData (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1907:59)
+    at async ApplicationsManagePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__20a3cv8._.js:316:22)
+--------------------------------------------------------------------------------
+[2026-12-24T16:53:30.437Z] [database] [auto] [getManagedApplications] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.findMany()` invocation:
+
+{
+  where: {
+    memberAccountId: "f18af8c5-5099-4234-8f78-10cf52f08038",
+    ~~~~~~~~~~~~~~~
+    assetApplicationId: {
+      not: null
+    },
+    status: "active",
+    OR: [
+      {
+        isTemporary: null
+      },
+      {
+        isTemporary: {
+          gt: new Date("2026-12-24T16:53:30.434Z")
+        }
+      }
+    ],
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: StringFilter | String,
+?   memberId?: StringFilter | String,
+?   accessFor?: EnumAccessForFilter | AccessFor,
+?   accountId?: StringNullableFilter | String | Null,
+?   applicationId?: StringNullableFilter | String | Null,
+?   tempAssetAccountId?: StringNullableFilter | String | Null,
+?   tempAssetApplicationId?: StringNullableFilter | String | Null,
+?   roleId?: StringFilter | String,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   account?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   application?: ApplicationNullableScalarRelationFilter | ApplicationWhereInput | Null,
+?   tempAssetAccount?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   tempAssetApplication?: AccountNullableScalarRelationFilter | AccountWhereInput | Null,
+?   role?: RoleScalarRelationFilter | RoleWhereInput
+  },
+  orderBy: {
+    id: "desc"
+  },
+  select: {
+    roleId: true,
+    assetApplicationId: true,
+    role: {
+      select: {
+        name: true,
+        permissions: true
+      }
+    }
+  }
+}
+
+Unknown argument `memberAccountId`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async getManagedApplications (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:3272:28)
+    at async Promise.allSettled (index 0)
+    at async Promise.all (index 0)
+    at async getApplicationsManagePageData (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1907:59)
+    at async ApplicationsManagePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__20a3cv8._.js:316:22)
+--------------------------------------------------------------------------------
+[2026-12-24T16:53:30.446Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:81)
+    at async Promise.all (index 2)
+    at async getApplicationsManagePageData (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1907:59)
+    at async ApplicationsManagePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__20a3cv8._.js:316:22)
+--------------------------------------------------------------------------------
+[2026-12-24T16:53:30.464Z] [database] [auto] [getAccountPermissionEntries — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermissionEntries (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2375:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2578:37)
+    at async /Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1913:32
+    at async Promise.allSettled (index 0)
+    at async Promise.all (index 1)
+    at async getApplicationsManagePageData (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0r7oy59._.js:1907:59)
+    at async ApplicationsManagePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__20a3cv8._.js:316:22)
+--------------------------------------------------------------------------------
+[2026-12-24T16:53:31.732Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:81)
+    at async Promise.all (index 0)
+    at async DataPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__17va26d._.js:463:115)
+--------------------------------------------------------------------------------
+[2026-12-24T16:53:32.004Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:81)
+    at async Promise.all (index 4)
+    at async DataPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__17va26d._.js:463:115)
+--------------------------------------------------------------------------------
+[2026-12-24T16:53:32.009Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:81)
+    at async Promise.all (index 1)
+    at async DataPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__17va26d._.js:463:115)
+--------------------------------------------------------------------------------
+[2026-12-24T16:53:32.013Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:81)
+    at async Promise.all (index 2)
+    at async DataPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__17va26d._.js:463:115)
+--------------------------------------------------------------------------------
+[2026-12-24T16:53:32.187Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:81)
+    at async Promise.all (index 3)
+    at async DataPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__17va26d._.js:463:115)
+--------------------------------------------------------------------------------
+[2026-12-24T16:53:33.068Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async SecurityPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__14-p2o1._.js:299:25)
+--------------------------------------------------------------------------------
+[2026-12-24T16:53:36.525Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 2)
+    at async ProfilePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0ncv7rh._.js:279:49)
+--------------------------------------------------------------------------------
+[2026-12-24T16:53:40.781Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:41)
+    at async Promise.all (index 0)
+    at async PaymentSubscriptionPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1ywskgq._.js:245:84)
+--------------------------------------------------------------------------------
+[2026-12-24T16:53:40.783Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:41)
+    at async Promise.all (index 3)
+    at async PaymentSubscriptionPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1ywskgq._.js:245:84)
+--------------------------------------------------------------------------------
+[2026-12-24T16:53:40.784Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:41)
+    at async Promise.all (index 2)
+    at async PaymentSubscriptionPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1ywskgq._.js:245:84)
+--------------------------------------------------------------------------------
+[2026-12-24T16:53:40.787Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:41)
+    at async Promise.all (index 1)
+    at async PaymentSubscriptionPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1ywskgq._.js:245:84)
+--------------------------------------------------------------------------------
+[2026-12-24T16:53:43.195Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 0)
+    at async HomePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__19u_97p._.js:433:46)
+--------------------------------------------------------------------------------
+[2026-12-24T16:53:49.925Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:41)
+    at async Promise.all (index 3)
+    at async PaymentSubscriptionPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1ywskgq._.js:245:84)
+--------------------------------------------------------------------------------
+[2026-12-24T16:53:50.010Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:41)
+    at async Promise.all (index 2)
+    at async PaymentSubscriptionPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1ywskgq._.js:245:84)
+--------------------------------------------------------------------------------
+[2026-12-24T16:53:50.015Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:41)
+    at async Promise.all (index 0)
+    at async PaymentSubscriptionPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1ywskgq._.js:245:84)
+--------------------------------------------------------------------------------
+[2026-12-24T16:53:50.020Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:41)
+    at async Promise.all (index 1)
+    at async PaymentSubscriptionPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1ywskgq._.js:245:84)
+--------------------------------------------------------------------------------
+[2026-12-24T16:53:54.815Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 0)
+    at async HomePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__19u_97p._.js:433:46)
+--------------------------------------------------------------------------------
+[2026-12-24T16:54:05.646Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:41)
+    at async Promise.all (index 0)
+    at async PaymentSubscriptionPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1ywskgq._.js:245:84)
+--------------------------------------------------------------------------------
+[2026-12-24T16:54:05.945Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:41)
+    at async Promise.all (index 3)
+    at async PaymentSubscriptionPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1ywskgq._.js:245:84)
+--------------------------------------------------------------------------------
+[2026-12-24T16:54:05.954Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:41)
+    at async Promise.all (index 2)
+    at async PaymentSubscriptionPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1ywskgq._.js:245:84)
+--------------------------------------------------------------------------------
+[2026-12-24T16:54:06.014Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:41)
+    at async Promise.all (index 1)
+    at async PaymentSubscriptionPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1ywskgq._.js:245:84)
+--------------------------------------------------------------------------------
+[2026-12-24T16:54:11.506Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 0)
+    at async HomePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__19u_97p._.js:433:46)
+--------------------------------------------------------------------------------
+[2026-12-24T16:55:11.683Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 0)
+    at async HomePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__19u_97p._.js:433:46)
+--------------------------------------------------------------------------------
+[2026-12-24T16:55:12.084Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:448:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-24T16:55:13.717Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 0)
+    at async HomePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__19u_97p._.js:433:46)
+--------------------------------------------------------------------------------
+[2026-12-24T16:55:14.832Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 0)
+    at async HomePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__19u_97p._.js:433:46)
+--------------------------------------------------------------------------------
+[2026-12-24T16:55:22.406Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:448:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-24T16:55:22.445Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:448:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-24T16:55:22.465Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:448:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-24T16:55:22.499Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:448:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-24T16:55:22.660Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 0)
+    at async HomePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__19u_97p._.js:433:46)
+--------------------------------------------------------------------------------
+[2026-12-24T16:55:22.699Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:448:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-24T16:55:22.935Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 0)
+    at async HomePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__19u_97p._.js:433:46)
+--------------------------------------------------------------------------------
+[2026-12-24T16:55:22.976Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:448:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-24T16:55:22.991Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 0)
+    at async HomePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__19u_97p._.js:433:46)
+--------------------------------------------------------------------------------
+[2026-12-24T16:55:23.006Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 0)
+    at async HomePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__19u_97p._.js:433:46)
+--------------------------------------------------------------------------------
+[2026-12-24T16:55:23.022Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 0)
+    at async HomePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__19u_97p._.js:433:46)
+--------------------------------------------------------------------------------
+[2026-12-24T16:55:23.042Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 0)
+    at async HomePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__19u_97p._.js:433:46)
+--------------------------------------------------------------------------------
+[2026-12-24T16:55:23.940Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:448:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-24T16:55:24.145Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 0)
+    at async HomePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__19u_97p._.js:433:46)
+--------------------------------------------------------------------------------
+[2026-12-24T16:55:42.809Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:448:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-24T16:55:43.553Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 2)
+    at async ProfilePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0ncv7rh._.js:279:49)
+--------------------------------------------------------------------------------
+[2026-12-24T16:55:45.479Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:448:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-24T16:55:51.191Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:448:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-24T16:56:39.710Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:448:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-24T16:56:44.209Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:41)
+    at async Promise.all (index 3)
+    at async PaymentSubscriptionPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1ywskgq._.js:245:84)
+--------------------------------------------------------------------------------
+[2026-12-24T16:56:44.212Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:41)
+    at async Promise.all (index 2)
+    at async PaymentSubscriptionPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1ywskgq._.js:245:84)
+--------------------------------------------------------------------------------
+[2026-12-24T16:56:44.218Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:41)
+    at async Promise.all (index 1)
+    at async PaymentSubscriptionPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1ywskgq._.js:245:84)
+--------------------------------------------------------------------------------
+[2026-12-24T16:56:44.288Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:41)
+    at async Promise.all (index 0)
+    at async PaymentSubscriptionPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1ywskgq._.js:245:84)
+--------------------------------------------------------------------------------
+[2026-12-24T16:56:49.100Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:41)
+    at async Promise.all (index 3)
+    at async PaymentSubscriptionPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1ywskgq._.js:245:84)
+--------------------------------------------------------------------------------
+[2026-12-24T16:56:49.102Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:41)
+    at async Promise.all (index 2)
+    at async PaymentSubscriptionPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1ywskgq._.js:245:84)
+--------------------------------------------------------------------------------
+[2026-12-24T16:56:49.107Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:41)
+    at async Promise.all (index 1)
+    at async PaymentSubscriptionPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1ywskgq._.js:245:84)
+--------------------------------------------------------------------------------
+[2026-12-24T16:56:49.123Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:41)
+    at async Promise.all (index 0)
+    at async PaymentSubscriptionPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1ywskgq._.js:245:84)
+--------------------------------------------------------------------------------
+[2026-12-24T16:56:54.395Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:41)
+    at async Promise.all (index 0)
+    at async PaymentSubscriptionPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1ywskgq._.js:245:84)
+--------------------------------------------------------------------------------
+[2026-12-24T16:56:54.682Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:41)
+    at async Promise.all (index 1)
+    at async PaymentSubscriptionPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1ywskgq._.js:245:84)
+--------------------------------------------------------------------------------
+[2026-12-24T16:56:54.698Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:41)
+    at async Promise.all (index 3)
+    at async PaymentSubscriptionPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1ywskgq._.js:245:84)
+--------------------------------------------------------------------------------
+[2026-12-24T16:56:54.759Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async checkPermissions (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2582:41)
+    at async Promise.all (index 2)
+    at async PaymentSubscriptionPage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__1ywskgq._.js:245:84)
+--------------------------------------------------------------------------------
+[2026-12-24T16:56:58.126Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:448:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-24T16:57:04.000Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:448:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------

@@ -26,14 +26,21 @@ export async function getPortfolioApplications(accountId: string): Promise<Portf
   const accessRows = await prisma.access.findMany({
     where: {
       memberId: { in: memberIds },
-      accessFor: 'application',
-      applicationId: { not: null },
       status: 'active',
+      asset: {
+        type: 'application',
+        childApplicationId: { not: null },
+      },
     },
-    select: { memberId: true, applicationId: true },
+    select: {
+      memberId: true,
+      asset: { select: { childApplicationId: true } },
+    },
   });
 
-  const applicationIds = [...new Set(accessRows.flatMap((row) => row.applicationId ? [row.applicationId] : []))];
+  const applicationIds = [...new Set(accessRows.flatMap((row) =>
+    row.asset.childApplicationId ? [row.asset.childApplicationId] : []
+  ))];
   if (applicationIds.length === 0) return [];
 
   const applications = await prisma.application.findMany({
@@ -59,7 +66,7 @@ export async function getPortfolioApplications(accountId: string): Promise<Portf
     applications: [...new Set(
       accessRows
         .filter((row) => portfolio.memberIds.includes(row.memberId))
-        .flatMap((row) => row.applicationId ? [row.applicationId] : []),
+        .flatMap((row) => row.asset.childApplicationId ? [row.asset.childApplicationId] : []),
     )]
       .map((applicationId) => applicationsById.get(applicationId))
       .filter((application): application is NonNullable<typeof application> => Boolean(application))

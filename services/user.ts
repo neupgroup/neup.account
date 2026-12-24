@@ -215,11 +215,12 @@ async function queryAccessRoleRows(input: {
       AND access_row.status = 'active'
       AND authz_role.app_id = ${input.appId}
       AND (
-        (${isAccountPermission} AND asset.access_type = 'acc_in_acc'
-          AND asset.member_account_id = ${targetAccountId}
-          AND asset.parent_account_id = ${targetAccountId})
+        (${isAccountPermission} AND asset.type = 'account'
+          AND asset.child_account_id = ${targetAccountId}
+          AND portfolio.account_id = ${targetAccountId})
         OR
-        (NOT ${isAccountPermission} AND asset.access_application_id = ${input.appId}
+        (NOT ${isAccountPermission} AND asset.type = 'application'
+          AND asset.child_application_id = ${input.appId}
           AND (${input.parentAccountId ?? null}::text IS NULL OR portfolio.account_id = ${input.parentAccountId ?? null}))
       )
     ORDER BY access_row.role_id ASC, access_row.id ASC

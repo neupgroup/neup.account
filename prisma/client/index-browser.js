@@ -149,21 +149,15 @@ exports.Prisma.PortfolioScalarFieldEnum = {
   accountId: 'accountId'
 };
 
-exports.Prisma.PortfolioAsset_AccountScalarFieldEnum = {
+exports.Prisma.PortfolioAssetScalarFieldEnum = {
   id: 'id',
-  accountId: 'accountId'
-};
-
-exports.Prisma.PortfolioAsset_ApplicationScalarFieldEnum = {
-  id: 'id',
-  applicationId: 'applicationId'
-};
-
-exports.Prisma.PortfolioAsset_TempAssetScalarFieldEnum = {
-  id: 'id',
-  assetType: 'assetType',
-  applicationId: 'applicationId',
-  accountId: 'accountId'
+  portfolioId: 'portfolioId',
+  type: 'type',
+  childAccountId: 'childAccountId',
+  childApplicationId: 'childApplicationId',
+  childConnectionId: 'childConnectionId',
+  status: 'status',
+  addedOn: 'addedOn'
 };
 
 exports.Prisma.PortfolioMemberScalarFieldEnum = {
@@ -558,9 +552,10 @@ exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
 };
-exports.PortfolioTempAssetType = exports.$Enums.PortfolioTempAssetType = {
+exports.PortfolioAssetType = exports.$Enums.PortfolioAssetType = {
+  account: 'account',
   application: 'application',
-  account: 'account'
+  connection: 'connection'
 };
 
 exports.PortfolioMemberStatus = exports.$Enums.PortfolioMemberStatus = {
@@ -597,9 +592,7 @@ exports.Prisma.ModelName = {
   Account: 'Account',
   LinkedAccount: 'LinkedAccount',
   Portfolio: 'Portfolio',
-  PortfolioAsset_Account: 'PortfolioAsset_Account',
-  PortfolioAsset_Application: 'PortfolioAsset_Application',
-  PortfolioAsset_TempAsset: 'PortfolioAsset_TempAsset',
+  PortfolioAsset: 'PortfolioAsset',
   PortfolioMember: 'PortfolioMember',
   Resource: 'Resource',
   AccountTypeIndividual: 'AccountTypeIndividual',

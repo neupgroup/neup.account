@@ -437,27 +437,21 @@ Fields:
 > account_id: String, nullable, unique;
 .. account_id references account.id;
 
-Table: portfolio_assets_accounts, Model: PortfolioAsset_Account
+Table: portfolio_assets, Model: PortfolioAsset
 Fields:
 > id: String, primary key, default: gen_random_uuid();
-> account_id: String, unique;
-.. account_id references account.id;
-
-Table: portfolio_assets_applications, Model: PortfolioAsset_Application
-Fields:
-> id: String, primary key, default: gen_random_uuid();
-> application_id: String, unique;
-.. application_id references application.id;
-
-Table: portfolio_assets_tempassets, Model: PortfolioAsset_TempAsset
-Fields:
-> id: String, primary key, default: gen_random_uuid();
-> asset_type: enum(application, account);
-> application_id: String, nullable;
-> account_id: String, nullable;
-.. application_id references application.id;
-.. account_id references account.id;
-.. check application_id or account_id must be present;
+> portfolio_id: String;
+> type: enum(account, application, connection);
+> child_account_id: String, nullable;
+> child_application_id: String, nullable;
+> child_connection_id: String, nullable;
+> status: String, default: active;
+> added_on: DateTime, default: now();
+.. portfolio_id references portfolios.id;
+.. child_account_id references account.id;
+.. child_application_id references application.id;
+.. child_connection_id references connection.id;
+.. check child field matches type and exactly one child is set;
 
 Table: portfolio_members, Model: PortfolioMember
 Fields:

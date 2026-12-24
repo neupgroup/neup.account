@@ -101,8 +101,8 @@ export type AccessibleAccount = StoredAccount & {
 /**
  * Function getAccessibleAccounts.
  *
- * Returns accounts that the current personal account has been granted access to.
- * Deduplicates by accessTo to prevent duplicate entries.
+ * Returns active account assets from portfolios owned by or joined by the current personal account.
+ * Deduplicates accounts that appear in more than one portfolio.
  */
 export async function getAccessibleAccounts(): Promise<AccessibleAccount[]> {
     /**
@@ -119,7 +119,7 @@ export async function getAccessibleAccounts(): Promise<AccessibleAccount[]> {
      *
      * ::private
      *
-     * Duplicate access grants for the same parent account are collapsed to one result row.
+     * Duplicate account assets across the user's portfolios are collapsed to one result row.
      *
      * ::private end
      *
@@ -129,20 +129,20 @@ export async function getAccessibleAccounts(): Promise<AccessibleAccount[]> {
     if (!personalAccountId) return [];
 
     try {
-        await cleanupExpiredAccessModel();
-
-        const grants = await prisma.access.findMany({
+        const portfolioAssets = await prisma.portfolioAsset.findMany({
             where: {
-                accessFor: 'account',
-                accountId: { not: null },
+                type: 'account',
                 status: 'active',
-                member: {
-                    accountId: personalAccountId,
-                    status: 'active',
+                childAccountId: { not: null },
+                portfolio: {
+                    OR: [
+                        { accountId: personalAccountId },
+                        { members: { some: { accountId: personalAccountId, status: 'active' } } },
+                    ],
                 },
             },
-            include: {
-                account: {
+            select: {
+                childAccount: {
                     include: {
                         individualProfile: {
                             select: {
@@ -158,33 +158,34 @@ export async function getAccessibleAccounts(): Promise<AccessibleAccount[]> {
         });
 
         const seen = new Set<string>();
-        const accounts = grants.map((grant) => {
-            const ownerAccount = grant.account;
-            if (!ownerAccount) return null;
-            // Skip duplicate grants for the same owner account
-            if (seen.has(ownerAccount.id)) return null;
-            seen.add(ownerAccount.id);
+        const accounts = portfolioAssets.map((portfolioAsset) => {
+            const assetAccount = portfolioAsset.childAccount;
+            if (!assetAccount) return null;
+            if (assetAccount.id === personalAccountId) return null;
+            // Skip duplicate portfolio asset references for the same account.
+            if (seen.has(assetAccount.id)) return null;
+            seen.add(assetAccount.id);
 
-            const neupId = ownerAccount.neupIds[0]?.id || 'unknown';
-            const displayName = ownerAccount.displayName || 'Unnamed Account';
+            const neupId = assetAccount.neupIds[0]?.id || 'unknown';
+            const displayName = assetAccount.displayName || 'Unnamed Account';
 
             const accessibleAccount: AccessibleAccount = {
-                aid: ownerAccount.id,
+                aid: assetAccount.id,
                 def: 0,
                 sid: '',
                 skey: '',
                 neupId,
                 active: false,
-                isBrand: ownerAccount.accountType === 'brand',
-                isDependent: ownerAccount.accountType === 'dependent',
-                accountType: ownerAccount.accountType,
+                isBrand: assetAccount.accountType === 'brand',
+                isDependent: assetAccount.accountType === 'dependent',
+                accountType: assetAccount.accountType,
                 displayName,
                 displayPhoto: resolveDisplayImage({
-                    displayImage: ownerAccount.displayImage,
-                    accountType: ownerAccount.accountType,
+                    displayImage: assetAccount.displayImage,
+                    accountType: assetAccount.accountType,
                     gender: extractGenderFromDetails({
-                        accountDetails: ownerAccount.details,
-                        individualDetails: ownerAccount.individualProfile?.details,
+                        accountDetails: assetAccount.details,
+                        individualDetails: assetAccount.individualProfile?.details,
                     }),
                 }),
             };

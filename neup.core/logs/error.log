@@ -9985,3 +9985,702 @@ The column `access.access_for` does not exist in the current database.
     at async Promise.all (index 2)
     at async ProfilePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__0ncv7rh._.js:279:49)
 --------------------------------------------------------------------------------
+[2026-12-24T18:43:08.600Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:448:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-24T18:43:38.497Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:448:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-24T18:43:40.805Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:448:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-24T18:43:47.925Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.access.findMany()` invocation:
+
+
+The column `access.access_for` does not exist in the current database.
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:448:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-24T18:44:06.151Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.findMany()` invocation:
+
+{
+  where: {
+    memberId: {
+      in: [
+        "44ba5e10-fda2-4140-995b-8dcbfb575b42"
+      ]
+    },
+    status: "active",
+    accessFor: "account",
+    ~~~~~~~~~
+    accountId: "f18af8c5-5099-4234-8f78-10cf52f08038",
+    role: {
+      authzRole: {
+        appId: "neup.account"
+      }
+    },
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: UuidFilter | String,
+?   assetId?: StringFilter | String,
+?   portfolioId?: StringFilter | String,
+?   roleId?: StringFilter | String,
+?   assignedOn?: DateTimeFilter | DateTime,
+?   asset?: AssetScalarRelationFilter | AssetWhereInput,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   portfolio?: PortfolioScalarRelationFilter | PortfolioWhereInput
+  },
+  select: {
+    id: true,
+    status: true,
+    roleId: true,
+    role: {
+      select: {
+        permissions: true,
+        authzRole: {
+          select: {
+            name: true,
+            appId: true,
+            scopeFor: true,
+            scopeLevel: true,
+            permissions: true
+          }
+        }
+      }
+    }
+  },
+  orderBy: [
+    {
+      roleId: "asc"
+    },
+    {
+      id: "asc"
+    }
+  ]
+}
+
+Unknown argument `accessFor`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:448:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-24T18:44:06.326Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.findMany()` invocation:
+
+{
+  where: {
+    memberId: {
+      in: [
+        "44ba5e10-fda2-4140-995b-8dcbfb575b42"
+      ]
+    },
+    status: "active",
+    accessFor: "account",
+    ~~~~~~~~~
+    accountId: "f18af8c5-5099-4234-8f78-10cf52f08038",
+    role: {
+      authzRole: {
+        appId: "neup.account"
+      }
+    },
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: UuidFilter | String,
+?   assetId?: StringFilter | String,
+?   portfolioId?: StringFilter | String,
+?   roleId?: StringFilter | String,
+?   assignedOn?: DateTimeFilter | DateTime,
+?   asset?: AssetScalarRelationFilter | AssetWhereInput,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   portfolio?: PortfolioScalarRelationFilter | PortfolioWhereInput
+  },
+  select: {
+    id: true,
+    status: true,
+    roleId: true,
+    role: {
+      select: {
+        permissions: true,
+        authzRole: {
+          select: {
+            name: true,
+            appId: true,
+            scopeFor: true,
+            scopeLevel: true,
+            permissions: true
+          }
+        }
+      }
+    }
+  },
+  orderBy: [
+    {
+      roleId: "asc"
+    },
+    {
+      id: "asc"
+    }
+  ]
+}
+
+Unknown argument `accessFor`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:448:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-24T18:44:31.043Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.findMany()` invocation:
+
+{
+  where: {
+    memberId: {
+      in: [
+        "44ba5e10-fda2-4140-995b-8dcbfb575b42"
+      ]
+    },
+    status: "active",
+    accessFor: "account",
+    ~~~~~~~~~
+    accountId: "f18af8c5-5099-4234-8f78-10cf52f08038",
+    role: {
+      authzRole: {
+        appId: "neup.account"
+      }
+    },
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: UuidFilter | String,
+?   assetId?: StringFilter | String,
+?   portfolioId?: StringFilter | String,
+?   roleId?: StringFilter | String,
+?   assignedOn?: DateTimeFilter | DateTime,
+?   asset?: AssetScalarRelationFilter | AssetWhereInput,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   portfolio?: PortfolioScalarRelationFilter | PortfolioWhereInput
+  },
+  select: {
+    id: true,
+    status: true,
+    roleId: true,
+    role: {
+      select: {
+        permissions: true,
+        authzRole: {
+          select: {
+            name: true,
+            appId: true,
+            scopeFor: true,
+            scopeLevel: true,
+            permissions: true
+          }
+        }
+      }
+    }
+  },
+  orderBy: [
+    {
+      roleId: "asc"
+    },
+    {
+      id: "asc"
+    }
+  ]
+}
+
+Unknown argument `accessFor`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:448:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-24T18:44:52.736Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.findMany()` invocation:
+
+{
+  where: {
+    memberId: {
+      in: [
+        "44ba5e10-fda2-4140-995b-8dcbfb575b42"
+      ]
+    },
+    status: "active",
+    accessFor: "account",
+    ~~~~~~~~~
+    accountId: "f18af8c5-5099-4234-8f78-10cf52f08038",
+    role: {
+      authzRole: {
+        appId: "neup.account"
+      }
+    },
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: UuidFilter | String,
+?   assetId?: StringFilter | String,
+?   portfolioId?: StringFilter | String,
+?   roleId?: StringFilter | String,
+?   assignedOn?: DateTimeFilter | DateTime,
+?   asset?: AssetScalarRelationFilter | AssetWhereInput,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   portfolio?: PortfolioScalarRelationFilter | PortfolioWhereInput
+  },
+  select: {
+    id: true,
+    status: true,
+    roleId: true,
+    role: {
+      select: {
+        permissions: true,
+        authzRole: {
+          select: {
+            name: true,
+            appId: true,
+            scopeFor: true,
+            scopeLevel: true,
+            permissions: true
+          }
+        }
+      }
+    }
+  },
+  orderBy: [
+    {
+      roleId: "asc"
+    },
+    {
+      id: "asc"
+    }
+  ]
+}
+
+Unknown argument `accessFor`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:448:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-24T18:45:05.130Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.findMany()` invocation:
+
+{
+  where: {
+    memberId: {
+      in: [
+        "44ba5e10-fda2-4140-995b-8dcbfb575b42"
+      ]
+    },
+    status: "active",
+    accessFor: "account",
+    ~~~~~~~~~
+    accountId: "f18af8c5-5099-4234-8f78-10cf52f08038",
+    role: {
+      authzRole: {
+        appId: "neup.account"
+      }
+    },
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: UuidFilter | String,
+?   assetId?: StringFilter | String,
+?   portfolioId?: StringFilter | String,
+?   roleId?: StringFilter | String,
+?   assignedOn?: DateTimeFilter | DateTime,
+?   asset?: AssetScalarRelationFilter | AssetWhereInput,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   portfolio?: PortfolioScalarRelationFilter | PortfolioWhereInput
+  },
+  select: {
+    id: true,
+    status: true,
+    roleId: true,
+    role: {
+      select: {
+        permissions: true,
+        authzRole: {
+          select: {
+            name: true,
+            appId: true,
+            scopeFor: true,
+            scopeLevel: true,
+            permissions: true
+          }
+        }
+      }
+    }
+  },
+  orderBy: [
+    {
+      roleId: "asc"
+    },
+    {
+      id: "asc"
+    }
+  ]
+}
+
+Unknown argument `accessFor`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 0)
+    at async HomePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__19u_97p._.js:433:46)
+--------------------------------------------------------------------------------
+[2026-12-24T18:45:22.162Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.findMany()` invocation:
+
+{
+  where: {
+    memberId: {
+      in: [
+        "44ba5e10-fda2-4140-995b-8dcbfb575b42"
+      ]
+    },
+    status: "active",
+    accessFor: "account",
+    ~~~~~~~~~
+    accountId: "f18af8c5-5099-4234-8f78-10cf52f08038",
+    role: {
+      authzRole: {
+        appId: "neup.account"
+      }
+    },
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: UuidFilter | String,
+?   assetId?: StringFilter | String,
+?   portfolioId?: StringFilter | String,
+?   roleId?: StringFilter | String,
+?   assignedOn?: DateTimeFilter | DateTime,
+?   asset?: AssetScalarRelationFilter | AssetWhereInput,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   portfolio?: PortfolioScalarRelationFilter | PortfolioWhereInput
+  },
+  select: {
+    id: true,
+    status: true,
+    roleId: true,
+    role: {
+      select: {
+        permissions: true,
+        authzRole: {
+          select: {
+            name: true,
+            appId: true,
+            scopeFor: true,
+            scopeLevel: true,
+            permissions: true
+          }
+        }
+      }
+    }
+  },
+  orderBy: [
+    {
+      roleId: "asc"
+    },
+    {
+      id: "asc"
+    }
+  ]
+}
+
+Unknown argument `accessFor`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:448:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-24T18:45:22.890Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: cb0eef9d8233da7e00624b7bf151ee53]
+Message: PrismaClientValidationError: 
+Invalid `prisma.access.findMany()` invocation:
+
+{
+  where: {
+    memberId: {
+      in: [
+        "44ba5e10-fda2-4140-995b-8dcbfb575b42"
+      ]
+    },
+    status: "active",
+    accessFor: "account",
+    ~~~~~~~~~
+    accountId: "f18af8c5-5099-4234-8f78-10cf52f08038",
+    role: {
+      authzRole: {
+        appId: "neup.account"
+      }
+    },
+?   AND?: AccessWhereInput | AccessWhereInput[],
+?   OR?: AccessWhereInput[],
+?   NOT?: AccessWhereInput | AccessWhereInput[],
+?   id?: UuidFilter | String,
+?   assetId?: StringFilter | String,
+?   portfolioId?: StringFilter | String,
+?   roleId?: StringFilter | String,
+?   assignedOn?: DateTimeFilter | DateTime,
+?   asset?: AssetScalarRelationFilter | AssetWhereInput,
+?   member?: PortfolioMemberScalarRelationFilter | PortfolioMemberWhereInput,
+?   portfolio?: PortfolioScalarRelationFilter | PortfolioWhereInput
+  },
+  select: {
+    id: true,
+    status: true,
+    roleId: true,
+    role: {
+      select: {
+        permissions: true,
+        authzRole: {
+          select: {
+            name: true,
+            appId: true,
+            scopeFor: true,
+            scopeLevel: true,
+            permissions: true
+          }
+        }
+      }
+    }
+  },
+  orderBy: [
+    {
+      roleId: "asc"
+    },
+    {
+      id: "asc"
+    }
+  ]
+}
+
+Unknown argument `accessFor`. Available options are marked with ?.
+    at ar (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:2116:11)
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7536:13)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2055:24)
+    at async getAccountPermission (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:2361:28)
+    at async Promise.all (index 0)
+    at async HomePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__19u_97p._.js:433:46)
+--------------------------------------------------------------------------------
+[2026-12-24T18:45:45.881Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.$queryRaw()` invocation:
+
+
+Raw query failed. Code: `42703`. Message: `column asset.access_type does not exist`
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (file:///Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js?id=%5Bproject%5D/services/user.ts+%5Bapp-rsc%5D+(ecmascript):116:24)
+    at async getAccountPermission (file:///Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js?id=%5Bproject%5D/services/user.ts+%5Bapp-rsc%5D+(ecmascript):408:28)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:448:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-24T18:45:46.737Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.$queryRaw()` invocation:
+
+
+Raw query failed. Code: `42703`. Message: `column asset.access_type does not exist`
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (file:///Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js?id=%5Bproject%5D/services/user.ts+%5Bapp-rsc%5D+(ecmascript):116:24)
+    at async getAccountPermission (file:///Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js?id=%5Bproject%5D/services/user.ts+%5Bapp-rsc%5D+(ecmascript):408:28)
+    at async Promise.all (index 0)
+    at async HomePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__19u_97p._.js:433:46)
+--------------------------------------------------------------------------------
+[2026-12-24T18:46:10.175Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.$queryRaw()` invocation:
+
+
+Raw query failed. Code: `42703`. Message: `column asset.access_type does not exist`
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (file:///Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js?id=%5Bproject%5D/services/user.ts+%5Bapp-rsc%5D+(ecmascript):116:24)
+    at async getAccountPermission (file:///Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js?id=%5Bproject%5D/services/user.ts+%5Bapp-rsc%5D+(ecmascript):408:28)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:448:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-24T18:46:10.583Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.$queryRaw()` invocation:
+
+
+Raw query failed. Code: `42703`. Message: `column asset.access_type does not exist`
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (file:///Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js?id=%5Bproject%5D/services/user.ts+%5Bapp-rsc%5D+(ecmascript):116:24)
+    at async getAccountPermission (file:///Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js?id=%5Bproject%5D/services/user.ts+%5Bapp-rsc%5D+(ecmascript):408:28)
+    at async Promise.all (index 0)
+    at async HomePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__19u_97p._.js:433:46)
+--------------------------------------------------------------------------------
+[2026-12-24T18:46:23.701Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.$queryRaw()` invocation:
+
+
+Raw query failed. Code: `42703`. Message: `column asset.access_type does not exist`
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (file:///Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js?id=%5Bproject%5D/services/user.ts+%5Bapp-rsc%5D+(ecmascript):116:24)
+    at async getAccountPermission (file:///Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js?id=%5Bproject%5D/services/user.ts+%5Bapp-rsc%5D+(ecmascript):408:28)
+    at async Promise.all (index 0)
+    at async HomePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__19u_97p._.js:433:46)
+--------------------------------------------------------------------------------
+[2026-12-24T18:46:24.855Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.$queryRaw()` invocation:
+
+
+Raw query failed. Code: `42703`. Message: `column asset.access_type does not exist`
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (file:///Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js?id=%5Bproject%5D/services/user.ts+%5Bapp-rsc%5D+(ecmascript):116:24)
+    at async getAccountPermission (file:///Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js?id=%5Bproject%5D/services/user.ts+%5Bapp-rsc%5D+(ecmascript):408:28)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:448:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-24T18:46:25.276Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.$queryRaw()` invocation:
+
+
+Raw query failed. Code: `42703`. Message: `column asset.access_type does not exist`
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (file:///Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js?id=%5Bproject%5D/services/user.ts+%5Bapp-rsc%5D+(ecmascript):116:24)
+    at async getAccountPermission (file:///Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js?id=%5Bproject%5D/services/user.ts+%5Bapp-rsc%5D+(ecmascript):408:28)
+    at async Promise.all (index 0)
+    at async HomePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__19u_97p._.js:433:46)
+--------------------------------------------------------------------------------

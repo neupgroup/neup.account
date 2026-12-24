@@ -179,64 +179,67 @@ async function queryAccessRoleRows(input: {
   accessType?: 'acc_self' | 'acc_self_root';
   parentAccountId?: string;
 }): Promise<RawAccessRoleRow[]> {
-  const members = await prisma.portfolioMember.findMany({
-    where: { accountId: input.memberAccountId, status: 'active' },
-    select: { id: true },
-  });
-  if (members.length === 0) return [];
-
   const isAccountPermission = input.appId === 'neup.account';
-  const accessRows = await prisma.access.findMany({
-    where: {
-      memberId: { in: members.map((member) => member.id) },
-      status: 'active',
-      ...(isAccountPermission
-        ? {
-            accessFor: 'account',
-            accountId: input.parentAccountId ?? input.memberAccountId,
-          }
-        : { accessFor: 'application', applicationId: input.appId }),
-      role: { authzRole: { appId: input.appId } },
-    },
-    select: {
-      id: true,
-      status: true,
-      roleId: true,
-      role: {
-        select: {
-          permissions: true,
-          authzRole: {
-            select: {
-              name: true,
-              appId: true,
-              scopeFor: true,
-              scopeLevel: true,
-              permissions: true,
-            },
-          },
-        },
-      },
-    },
-    orderBy: [{ roleId: 'asc' }, { id: 'asc' }],
-  });
+  const targetAccountId = input.parentAccountId ?? input.memberAccountId;
+  const accessRows = await prisma.$queryRaw<Array<{
+    accessId: string;
+    status: string;
+    roleId: string;
+    roleName: string | null;
+    roleScopeForText: string | null;
+    roleScopeLevel: string | null;
+    rolePermissions: Prisma.JsonValue | null;
+  }>>`
+    SELECT
+      access_row.id::text AS "accessId",
+      access_row.status::text AS "status",
+      access_row.role_id::text AS "roleId",
+      authz_role.name AS "roleName",
+      authz_role.scope_for::text AS "roleScopeForText",
+      authz_role.scope_level AS "roleScopeLevel",
+      COALESCE(member_role.permissions, authz_role.permissions) AS "rolePermissions"
+    FROM access AS access_row
+    JOIN portfolio_members AS portfolio_member
+      ON portfolio_member.id = access_row.member_id
+      AND portfolio_member.status = 'active'
+    JOIN portfolios AS portfolio
+      ON portfolio.id = access_row.portfolio_id
+    JOIN assets AS asset
+      ON asset.id = access_row.asset_id
+    JOIN role AS member_role
+      ON member_role.id = access_row.role_id
+      AND member_role.status = 'active'
+    JOIN authz_role
+      ON authz_role.id = member_role.role_id
+    WHERE portfolio_member.account_id = ${input.memberAccountId}
+      AND access_row.status = 'active'
+      AND authz_role.app_id = ${input.appId}
+      AND (
+        (${isAccountPermission} AND asset.access_type = 'acc_in_acc'
+          AND asset.member_account_id = ${targetAccountId}
+          AND asset.parent_account_id = ${targetAccountId})
+        OR
+        (NOT ${isAccountPermission} AND asset.access_application_id = ${input.appId}
+          AND (${input.parentAccountId ?? null}::text IS NULL OR portfolio.account_id = ${input.parentAccountId ?? null}))
+      )
+    ORDER BY access_row.role_id ASC, access_row.id ASC
+  `;
 
   return accessRows.flatMap((access) => {
-    const authzRole = access.role.authzRole;
-    if (!authzRole) return [];
-    const scopeLevel = normalizeSingleAuthzScopeLevel(authzRole.scopeLevel);
+    const scopeLevel = normalizeSingleAuthzScopeLevel(access.roleScopeLevel);
     const accessType = scopeLevel === 'assignable.byRoot' ? 'acc_self.root' : 'acc_self';
     if (input.accessType === 'acc_self_root' && accessType !== 'acc_self.root') return [];
     if (input.accessType === 'acc_self' && accessType === 'acc_self.root') return [];
 
     return [{
-      accessId: access.id,
+      accessId: access.accessId,
       accessType,
       status: access.status,
       roleId: access.roleId,
-      roleName: authzRole.name,
-      roleScopeForText: authzRole.scopeFor == null ? null : JSON.stringify(authzRole.scopeFor),
+      roleName: access.roleName,
+      roleScopeForText: access.roleScopeForText,
       roleScopeLevel: scopeLevel ?? null,
-      rolePermissions: access.role.permissions ?? authzRole.permissions,
+      rolePermissions: access.rolePermissions,
       expiresAt: null,
     }];
   });

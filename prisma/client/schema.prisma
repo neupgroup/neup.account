@@ -8,21 +8,18 @@ datasource db {
 }
 
 model Account {
-  id                             String            @id(map: "accounts_pkey") @default(uuid())
-  displayName                    String?
-  accountType                    String            @default("individual")
-  displayImage                   String?
-  status                         String?
-  isVerified                     Boolean           @default(false)
-  details                        Json?
-  createdAt                      DateTime          @default(now())
-  linkedAccountId                String?
-  portfolio                      Portfolio?
-  portfolioAssets                PortfolioAsset[]
-  portfolioMemberAccounts        PortfolioMember[] @relation("PortfolioMemberAccount")
-  targetAccessRows               Access[]          @relation("AccessAccount")
-  tempAssetAccountAccessRows     Access[]          @relation("AccessTempAssetAccount")
-  tempAssetApplicationAccessRows Access[]          @relation("AccessTempAssetApplication")
+  id              String     @id(map: "accounts_pkey") @default(uuid())
+  displayName     String?
+  accountType     String     @default("individual")
+  displayImage    String?
+  status          String?
+  isVerified      Boolean    @default(false)
+  details         Json?
+  createdAt       DateTime   @default(now())
+  linkedAccountId String?
+  portfolio       Portfolio?
+  assets          Asset[]
+  memberAccounts  Member[]   @relation("PortfolioMemberAccount")
 
   developedApplications   Application[]            @relation("ApplicationDeveloper")
   brandProfile            AccountTypeBrand?
@@ -36,10 +33,6 @@ model Account {
   familyMembers           FamilyMember[]
   verificationActions     Verification[]           @relation("VerificationDoneBy")
   authzAssetsAccessGrants AuthzAssetsAccessGrant[]
-  parentAssets            Asset[]                  @relation("AssetParentAccount")
-  childAssets             Asset[]                  @relation("AssetChildAccount")
-  accessMembers           Member[]                 @relation("MemberChildAccount")
-  parentAccountMembers    Member[]                 @relation("MemberParentAccount")
   denormRoles             Role[]                   @relation("RoleAccount")
   permits                 Permit[]
   permitTargets           Permit[]                 @relation("PermitTarget")
@@ -84,36 +77,40 @@ model Portfolio {
   createdOn DateTime @default(now()) @map("created_on")
   accountId String?  @unique(map: "portfolios_account_id_key") @map("account_id")
 
-  account Account?          @relation(fields: [accountId], references: [id], onDelete: SetNull, map: "portfolios_account_id_fkey")
-  members PortfolioMember[]
-  assets  PortfolioAsset[]
+  account    Account? @relation(fields: [accountId], references: [id], onDelete: SetNull, map: "portfolios_account_id_fkey")
+  members    Member[]
+  assets     Asset[]
+  accessRows Access[]
 
   @@map("portfolios")
 }
 
-model PortfolioAsset {
-  id                 String             @id(map: "portfolio_assets_unified_pkey") @default(uuid())
-  portfolioId        String             @map("portfolio_id")
-  type               PortfolioAssetType
-  childAccountId     String?            @map("child_account_id")
-  childApplicationId String?            @map("child_application_id")
-  childConnectionId  String?            @map("child_connection_id")
-  status             String             @default("active")
-  addedOn            DateTime           @default(now()) @map("added_on")
+model Asset {
+  id                 String    @id(map: "assets_unified_pkey") @default(uuid())
+  portfolioId        String    @map("portfolio_id")
+  type               AssetType
+  childAccountId     String?   @map("child_account_id")
+  childApplicationId String?   @map("child_application_id")
+  childConnectionId  String?   @map("child_connection_id")
+  status             String    @default("active")
+  addedOn            DateTime  @default(now()) @map("added_on")
 
-  portfolio        Portfolio    @relation(fields: [portfolioId], references: [id], onDelete: Cascade, map: "portfolio_assets_portfolio_id_fkey")
-  childAccount     Account?     @relation(fields: [childAccountId], references: [id], onDelete: Cascade, map: "portfolio_assets_child_account_id_fkey")
-  childApplication Application? @relation(fields: [childApplicationId], references: [id], onDelete: Cascade, map: "portfolio_assets_child_application_id_fkey")
-  childConnection  Connection?  @relation(fields: [childConnectionId], references: [id], onDelete: Cascade, map: "portfolio_assets_child_connection_id_fkey")
+  portfolio               Portfolio                @relation(fields: [portfolioId], references: [id], onDelete: Cascade, map: "assets_portfolio_id_fkey")
+  childAccount            Account?                 @relation(fields: [childAccountId], references: [id], onDelete: Cascade, map: "assets_child_account_id_fkey")
+  childApplication        Application?             @relation(fields: [childApplicationId], references: [id], onDelete: Cascade, map: "assets_child_application_id_fkey")
+  childConnection         Connection?              @relation(fields: [childConnectionId], references: [id], onDelete: Cascade, map: "assets_child_connection_id_fkey")
+  accessRows              Access[]
+  roles                   Role[]
+  authzAssetsAccessGrants AuthzAssetsAccessGrant[]
 
-  @@index([portfolioId], map: "portfolio_assets_portfolio_id_idx")
-  @@index([childAccountId], map: "portfolio_assets_child_account_id_idx")
-  @@index([childApplicationId], map: "portfolio_assets_child_application_id_idx")
-  @@index([childConnectionId], map: "portfolio_assets_child_connection_id_idx")
-  @@map("portfolio_assets")
+  @@index([portfolioId], map: "assets_portfolio_id_idx")
+  @@index([childAccountId], map: "assets_child_account_id_idx")
+  @@index([childApplicationId], map: "assets_child_application_id_idx")
+  @@index([childConnectionId], map: "assets_child_connection_id_idx")
+  @@map("assets")
 }
 
-model PortfolioMember {
+model Member {
   id          String                @id @default(uuid())
   portfolioId String                @map("portfolio_id")
   accountId   String                @map("account_id")
@@ -122,11 +119,11 @@ model PortfolioMember {
   role        PortfolioMemberRole
   addedOn     DateTime              @map("added_on")
 
-  portfolio  Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade, map: "portfolio_members_portfolio_id_fkey")
-  account    Account   @relation("PortfolioMemberAccount", fields: [accountId], references: [id], onDelete: Cascade, map: "portfolio_members_account_id_fkey")
+  portfolio  Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade, map: "members_portfolio_id_fkey")
+  account    Account   @relation("PortfolioMemberAccount", fields: [accountId], references: [id], onDelete: Cascade, map: "members_account_id_fkey")
   accessRows Access[]
 
-  @@map("portfolio_members")
+  @@map("members")
 }
 
 model Resource {
@@ -381,15 +378,13 @@ model Application {
   provider            ApplicationProvider? @relation(fields: [providerId], references: [id], map: "application_provider_id_fkey")
   defaultRole         AuthzRole?           @relation("ApplicationDefaultRole", fields: [defaultRoleId], references: [id], map: "application_def_role_id_fkey")
   connections         Connection[]
-  portfolioAssets     PortfolioAsset[]
-  targetAccessRows    Access[]             @relation("AccessApplication")
+  assets              Asset[]
   bridge              ApplicationBridge[]
   policies            ApplicationPolicy[]
   authzPermissions    AuthzPermission[]
   authzRoles          AuthzRole[]
   identities          Identity[]
   notifications       Notification[]
-  childAssets         Asset[]              @relation("AssetChildApplication")
   devLogs             ApplicationDevLog[]
 
   @@index([developer])
@@ -420,69 +415,25 @@ model ApplicationDevLog {
   @@map("application_dev_log")
 }
 
-model Asset {
-  id                      String                   @id(map: "portfolio_assets_pkey") @default(uuid())
-  access_type             AssetType                @map("type")
-  member_account_id       String?                  @map("child_account_id")
-  member_connection_id    String?                  @map("child_connection_id")
-  access_application_id   String?                  @map("child_application_id")
-  parent_account_id       String?                  @map("parent_account_id")
-  isTemporary             DateTime?                @map("is_temporary")
-  status                  String                   @default("active")
-  details                 Json?
-  parentAccount           Account?                 @relation("AssetParentAccount", fields: [parent_account_id], references: [id], onDelete: Cascade, map: "assets_parent_account_id_fkey")
-  childAccount            Account?                 @relation("AssetChildAccount", fields: [member_account_id], references: [id], onDelete: Cascade, map: "assets_child_account_id_fkey")
-  childConnection         Connection?              @relation("AssetChildConnection", fields: [member_connection_id], references: [id], onDelete: Cascade, map: "assets_child_connection_id_fkey")
-  childApplication        Application?             @relation("AssetChildApplication", fields: [access_application_id], references: [id], onDelete: Cascade, map: "assets_child_application_id_fkey")
-  roles                   Role[]
-  authzAssetsAccessGrants AuthzAssetsAccessGrant[]
-
-  @@index([access_type, member_account_id], map: "assets_type_child_account_id_idx")
-  @@index([access_type, access_application_id], map: "assets_type_child_application_id_idx")
-  @@index([access_type, member_connection_id], map: "assets_type_child_connection_id_idx")
-  @@index([parent_account_id], map: "assets_parent_account_id_idx")
-  @@index([isTemporary], map: "assets_is_temporary_idx")
-  @@map("assets")
-}
-
-model Member {
-  id              String    @id @default(uuid())
-  memberType      String    @map("member_type")
-  memberAccountId String?   @map("child_account_id")
-  parentAccountId String?   @map("parent_account_id")
-  status          String    @default("active")
-  isTemporary     DateTime? @map("is_temporary")
-  details         Json?
-
-  memberAccount Account? @relation("MemberChildAccount", fields: [memberAccountId], references: [id], onDelete: Cascade, map: "member_child_account_id_fkey")
-  parentAccount Account? @relation("MemberParentAccount", fields: [parentAccountId], references: [id], onDelete: Cascade, map: "member_parent_account_id_fkey")
-  roles         Role[]
-
-  @@index([memberType], map: "member_member_type_idx")
-  @@index([memberAccountId], map: "member_child_account_id_idx")
-  @@index([parentAccountId], map: "member_parent_account_id_idx")
-  @@index([isTemporary], map: "member_is_temporary_idx")
-  @@map("member")
-}
-
 model Access {
-  id                     String       @id @default(uuid())
-  memberId               String       @map("member_id")
-  accessFor              AccessFor    @map("access_for")
-  accountId              String?      @map("account_id")
-  applicationId          String?      @map("application_id")
-  tempAssetAccountId     String?      @map("tempasset_account_id")
-  tempAssetApplicationId String?      @map("tempasset_application_id")
-  roleId                 String       @map("role_id")
-  status                 AccessStatus
+  id          String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  assetId     String       @map("asset_id")
+  memberId    String       @map("member_id")
+  portfolioId String       @map("portfolio_id")
+  roleId      String       @map("role_id")
+  status      AccessStatus @default(active)
+  assignedOn  DateTime     @default(now()) @map("assigned_on")
 
-  member               PortfolioMember @relation(fields: [memberId], references: [id], onDelete: Cascade, map: "access_member_id_fkey")
-  account              Account?        @relation("AccessAccount", fields: [accountId], references: [id], onDelete: Cascade, map: "access_account_id_fkey")
-  application          Application?    @relation("AccessApplication", fields: [applicationId], references: [id], onDelete: Cascade, map: "access_application_id_fkey")
-  tempAssetAccount     Account?        @relation("AccessTempAssetAccount", fields: [tempAssetAccountId], references: [id], onDelete: Cascade, map: "access_tempasset_account_id_fkey")
-  tempAssetApplication Account?        @relation("AccessTempAssetApplication", fields: [tempAssetApplicationId], references: [id], onDelete: Cascade, map: "access_tempasset_application_id_fkey")
-  role                 Role            @relation(fields: [roleId], references: [id], onDelete: Cascade, map: "access_role_id_fkey")
+  asset     Asset     @relation(fields: [assetId], references: [id], onDelete: Cascade, map: "access_asset_id_fkey")
+  member    Member    @relation(fields: [memberId], references: [id], onDelete: Cascade, map: "access_member_id_fkey")
+  portfolio Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade, map: "access_portfolio_id_fkey")
+  role      Role      @relation(fields: [roleId], references: [id], onDelete: Cascade, map: "access_role_id_fkey")
 
+  @@index([assetId], map: "access_asset_id_idx")
+  @@index([memberId], map: "access_member_id_idx")
+  @@index([portfolioId], map: "access_portfolio_id_idx")
+  @@index([roleId], map: "access_role_id_idx")
+  @@index([status], map: "access_status_idx")
   @@map("access")
 }
 
@@ -502,17 +453,16 @@ model AccountOwnership {
 }
 
 model Connection {
-  id              String           @id(map: "user_app_connections_pkey") @default(uuid())
-  accountId       String           @map("account_id")
-  appId           String           @map("app_id")
-  status          String           @default("active")
-  connectedAt     DateTime         @default(now()) @map("connected_at")
-  details         Json?
-  account         Account          @relation(fields: [accountId], references: [id], onDelete: Cascade, map: "user_app_connections_accountId_fkey")
-  application     Application      @relation(fields: [appId], references: [id], map: "user_app_connections_appId_fkey")
-  childAssets     Asset[]          @relation("AssetChildConnection")
-  portfolioAssets PortfolioAsset[]
-  denormRoles     Role[]           @relation("RoleConnection")
+  id          String      @id(map: "user_app_connections_pkey") @default(uuid())
+  accountId   String      @map("account_id")
+  appId       String      @map("app_id")
+  status      String      @default("active")
+  connectedAt DateTime    @default(now()) @map("connected_at")
+  details     Json?
+  account     Account     @relation(fields: [accountId], references: [id], onDelete: Cascade, map: "user_app_connections_accountId_fkey")
+  application Application @relation(fields: [appId], references: [id], map: "user_app_connections_appId_fkey")
+  assets      Asset[]
+  denormRoles Role[]      @relation("RoleConnection")
 
   @@unique([accountId, appId], map: "user_app_connections_accountId_appId_key")
   @@map("connection")
@@ -551,7 +501,7 @@ enum AuthzGrantStatus {
   expired
 }
 
-enum PortfolioAssetType {
+enum AssetType {
   account
   application
   connection
@@ -574,22 +524,6 @@ enum PortfolioMemberRole {
   manager
 
   @@map("portfolio_member_role")
-}
-
-enum AssetType {
-  acc_in_acc
-  app_in_acc
-  conn_in_acc
-
-  @@map("asset_type")
-}
-
-enum AccessFor {
-  account
-  application
-  tempasset
-
-  @@map("access_for")
 }
 
 enum AccessStatus {
@@ -625,7 +559,6 @@ model Role {
   status        String  @default("active")
   details       Json?
 
-  member     Member      @relation(fields: [memberId], references: [id], onDelete: Cascade, map: "role_member_id_fkey")
   account    Account?    @relation("RoleAccount", fields: [accountId], references: [id], map: "role_account_id_fkey")
   connection Connection? @relation("RoleConnection", fields: [connectionId], references: [id], map: "role_connection_id_fkey")
   asset      Asset?      @relation(fields: [assetId], references: [id], map: "role_asset_id_fkey")

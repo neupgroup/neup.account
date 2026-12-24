@@ -68,7 +68,7 @@ export async function removeAssetFromGroupFromForm(groupId: string, formData: Fo
   const mode = String(formData.get('mode') || '');
   await removeAssetFromGroupWithMode({
     groupId,
-    portfolioAssetId: String(formData.get('portfolioAssetId') || ''),
+    assetId: String(formData.get('assetId') || ''),
   }, { rootMode: mode === 'root' });
 
   const suffix = mode === 'root' ? '&mode=root' : '';

@@ -133,7 +133,7 @@ export function AssignPermissionsWizard({
   // Available roles for the chosen asset type
   const [availableRoles, setAvailableRoles] = useState<AssetRole[]>([]);
 
-  // Selected asset IDs (assetId, not portfolioAssetId)
+  // Selected asset IDs (assetId, not assetId)
   const [selectedAssetIds, setSelectedAssetIds] = useState<Set<string>>(new Set());
   // Selected role IDs
   const [selectedRoleIds, setSelectedRoleIds] = useState<Set<string>>(new Set());

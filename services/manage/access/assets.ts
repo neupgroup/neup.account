@@ -117,13 +117,13 @@ export async function addAssetToGroupWithMode(
 
 export async function removeAssetFromGroup(_input: {
   groupId: string;
-  portfolioAssetId: string;
+  assetId: string;
 }): Promise<RemovedResult> {
   return removed();
 }
 
 export async function removeAssetFromGroupWithMode(
-  input: { groupId: string; portfolioAssetId: string },
+  input: { groupId: string; assetId: string },
   _options?: { rootMode?: boolean },
 ): Promise<RemovedResult> {
   return removeAssetFromGroup(input);
@@ -148,7 +148,7 @@ export async function assignAssetMemberRole(
   return removed();
 }
 
-export async function getRolesForAsset(_portfolioAssetId: string): Promise<AssetRole[]> {
+export async function getRolesForAsset(_assetId: string): Promise<AssetRole[]> {
   return [];
 }
 

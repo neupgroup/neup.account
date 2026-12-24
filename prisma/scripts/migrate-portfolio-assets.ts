@@ -16,8 +16,8 @@ const sourceTables = [
   'portfolio_assets_tempassets',
 ] as const;
 
-/** Moves legacy portfolio asset rows into the unified portfolio_assets table and drops the source tables atomically. */
-async function migratePortfolioAssets() {
+/** Moves legacy portfolio asset rows into the unified assets table and drops the source tables atomically. */
+async function migrateAssets() {
   await prisma.$transaction(async (transaction) => {
     const existingTables = await transaction.$queryRaw<Array<{ table_name: string | null }>>(Prisma.sql`
       SELECT unnest(ARRAY[
@@ -89,13 +89,13 @@ async function migratePortfolioAssets() {
     }
 
     await transaction.$executeRaw(Prisma.sql`
-      INSERT INTO "portfolio_assets" ("id", "portfolio_id", "type", "child_account_id", "status", "added_on")
+      INSERT INTO "assets" ("id", "portfolio_id", "type", "child_account_id", "status", "added_on")
       SELECT gen_random_uuid()::text, portfolio.id, 'account'::"portfolio_asset_type", source.account_id, 'active', CURRENT_TIMESTAMP
       FROM "portfolio_assets_accounts" source
       JOIN "portfolios" portfolio ON portfolio.account_id = source.account_id
     `);
     await transaction.$executeRaw(Prisma.sql`
-      INSERT INTO "portfolio_assets" ("id", "portfolio_id", "type", "child_application_id", "status", "added_on")
+      INSERT INTO "assets" ("id", "portfolio_id", "type", "child_application_id", "status", "added_on")
       SELECT gen_random_uuid()::text, portfolio.id, 'application'::"portfolio_asset_type", source.application_id, 'active', CURRENT_TIMESTAMP
       FROM "portfolio_assets_applications" source
       JOIN "application" application ON application.id = source.application_id
@@ -105,7 +105,7 @@ async function migratePortfolioAssets() {
     for (const asset of tempAssets) {
       if (asset.account_id) {
         await transaction.$executeRaw(Prisma.sql`
-          INSERT INTO "portfolio_assets" ("id", "portfolio_id", "type", "child_account_id", "status", "added_on")
+          INSERT INTO "assets" ("id", "portfolio_id", "type", "child_account_id", "status", "added_on")
           SELECT gen_random_uuid()::text, portfolio.id, 'account'::"portfolio_asset_type", ${asset.account_id}, 'active', CURRENT_TIMESTAMP
           FROM "portfolios" portfolio
           WHERE portfolio.account_id = ${asset.account_id}
@@ -113,7 +113,7 @@ async function migratePortfolioAssets() {
       }
       if (asset.application_id) {
         await transaction.$executeRaw(Prisma.sql`
-          INSERT INTO "portfolio_assets" ("id", "portfolio_id", "type", "child_application_id", "status", "added_on")
+          INSERT INTO "assets" ("id", "portfolio_id", "type", "child_application_id", "status", "added_on")
           SELECT gen_random_uuid()::text, portfolio.id, 'application'::"portfolio_asset_type", ${asset.application_id}, 'active', CURRENT_TIMESTAMP
           FROM "application" application
           JOIN "portfolios" portfolio ON portfolio.account_id = application.developer
@@ -133,7 +133,7 @@ async function migratePortfolioAssets() {
 /** Runs the migration and closes the Prisma connection. */
 async function main() {
   try {
-    await migratePortfolioAssets();
+    await migrateAssets();
   } finally {
     await prisma.$disconnect();
   }

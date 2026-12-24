@@ -3,7 +3,7 @@ import prisma from '@neup/core/database/prisma';
 import { ensureAutomaticPortfolio } from '../../services/manage/portfolios/automatic';
 
 /** Adds missing account and application records to their owning portfolios. */
-async function backfillPortfolioAssets() {
+async function backfillAssets() {
   const accounts = await prisma.account.findMany({
     where: { accountType: { in: ['individual', 'brand', 'subbrand', 'dependent'] } },
     select: { id: true, displayName: true },
@@ -12,12 +12,12 @@ async function backfillPortfolioAssets() {
   let created = 0;
   for (const account of accounts) {
     const portfolio = await ensureAutomaticPortfolio(account.id, account.displayName ? `${account.displayName}'s Portfolio` : 'Portfolio');
-    const existing = await prisma.portfolioAsset.findFirst({
+    const existing = await prisma.asset.findFirst({
       where: { portfolioId: portfolio.id, type: 'account', childAccountId: account.id },
       select: { id: true },
     });
     if (existing) continue;
-    await prisma.portfolioAsset.create({
+    await prisma.asset.create({
       data: { portfolioId: portfolio.id, type: 'account', childAccountId: account.id },
     });
     created += 1;
@@ -34,12 +34,12 @@ async function backfillPortfolioAssets() {
       application.developer,
       account?.displayName ? `${account.displayName}'s Portfolio` : 'Portfolio',
     );
-    const existing = await prisma.portfolioAsset.findFirst({
+    const existing = await prisma.asset.findFirst({
       where: { portfolioId: portfolio.id, type: 'application', childApplicationId: application.id },
       select: { id: true },
     });
     if (existing) continue;
-    await prisma.portfolioAsset.create({
+    await prisma.asset.create({
       data: { portfolioId: portfolio.id, type: 'application', childApplicationId: application.id },
     });
     created += 1;
@@ -51,7 +51,7 @@ async function backfillPortfolioAssets() {
 /** Runs the portfolio asset backfill and closes Prisma. */
 async function main() {
   try {
-    await backfillPortfolioAssets();
+    await backfillAssets();
   } finally {
     await prisma.$disconnect();
   }

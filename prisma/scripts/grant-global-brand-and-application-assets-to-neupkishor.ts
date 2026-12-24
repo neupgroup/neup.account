@@ -7,10 +7,10 @@ const TARGET_NEUP_ID = 'neupkishor';
 async function grantGlobalAssetsToPrimaryPortfolio() {
   await prisma.$transaction(async (transaction) => {
     const assetTable = await transaction.$queryRaw<Array<{ table_name: string | null }>>`
-      SELECT to_regclass('public.portfolio_assets')::text AS table_name
+      SELECT to_regclass('public.assets')::text AS table_name
     `;
     if (!assetTable[0]?.table_name) {
-      throw new Error('The portfolio_assets table is not present. Apply the portfolio assets migration first.');
+      throw new Error('The assets table is not present. Apply the portfolio assets migration first.');
     }
 
     const neupId = await transaction.neupId.findFirst({
@@ -31,7 +31,7 @@ async function grantGlobalAssetsToPrimaryPortfolio() {
     const [brandAccounts, applications, existingAssets] = await Promise.all([
       transaction.account.findMany({ where: { accountType: 'brand' }, select: { id: true } }),
       transaction.application.findMany({ select: { id: true } }),
-      transaction.portfolioAsset.findMany({
+      transaction.asset.findMany({
         where: { portfolioId: portfolio.id },
         select: { type: true, childAccountId: true, childApplicationId: true },
       }),
@@ -53,7 +53,7 @@ async function grantGlobalAssetsToPrimaryPortfolio() {
     ];
 
     if (assetRows.length > 0) {
-      await transaction.portfolioAsset.createMany({ data: assetRows });
+      await transaction.asset.createMany({ data: assetRows });
     }
 
     console.info(JSON.stringify({

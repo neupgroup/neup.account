@@ -434,7 +434,7 @@ async function handleAssetsAccessGrant(operation: Operation, body: WebhookBody):
       const d = body.data;
       if (!d.assetId || !d.accountId || !d.roleId || !d.appId)
         return err('Missing required fields: `assetId`, `accountId`, `roleId`, `appId`.', 400);
-      const asset = await prisma.portfolioAsset.findUnique({
+      const asset = await prisma.asset.findUnique({
         where: { id: d.assetId as string },
         select: {
           id: true,

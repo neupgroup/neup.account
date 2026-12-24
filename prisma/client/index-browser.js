@@ -149,7 +149,7 @@ exports.Prisma.PortfolioScalarFieldEnum = {
   accountId: 'accountId'
 };
 
-exports.Prisma.PortfolioAssetScalarFieldEnum = {
+exports.Prisma.AssetScalarFieldEnum = {
   id: 'id',
   portfolioId: 'portfolioId',
   type: 'type',
@@ -160,7 +160,7 @@ exports.Prisma.PortfolioAssetScalarFieldEnum = {
   addedOn: 'addedOn'
 };
 
-exports.Prisma.PortfolioMemberScalarFieldEnum = {
+exports.Prisma.MemberScalarFieldEnum = {
   id: 'id',
   portfolioId: 'portfolioId',
   accountId: 'accountId',
@@ -373,38 +373,14 @@ exports.Prisma.ApplicationDevLogScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
-exports.Prisma.AssetScalarFieldEnum = {
-  id: 'id',
-  access_type: 'access_type',
-  member_account_id: 'member_account_id',
-  member_connection_id: 'member_connection_id',
-  access_application_id: 'access_application_id',
-  parent_account_id: 'parent_account_id',
-  isTemporary: 'isTemporary',
-  status: 'status',
-  details: 'details'
-};
-
-exports.Prisma.MemberScalarFieldEnum = {
-  id: 'id',
-  memberType: 'memberType',
-  memberAccountId: 'memberAccountId',
-  parentAccountId: 'parentAccountId',
-  status: 'status',
-  isTemporary: 'isTemporary',
-  details: 'details'
-};
-
 exports.Prisma.AccessScalarFieldEnum = {
   id: 'id',
+  assetId: 'assetId',
   memberId: 'memberId',
-  accessFor: 'accessFor',
-  accountId: 'accountId',
-  applicationId: 'applicationId',
-  tempAssetAccountId: 'tempAssetAccountId',
-  tempAssetApplicationId: 'tempAssetApplicationId',
+  portfolioId: 'portfolioId',
   roleId: 'roleId',
-  status: 'status'
+  status: 'status',
+  assignedOn: 'assignedOn'
 };
 
 exports.Prisma.AccountOwnershipScalarFieldEnum = {
@@ -552,7 +528,7 @@ exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
 };
-exports.PortfolioAssetType = exports.$Enums.PortfolioAssetType = {
+exports.AssetType = exports.$Enums.AssetType = {
   account: 'account',
   application: 'application',
   connection: 'connection'
@@ -571,18 +547,6 @@ exports.PortfolioMemberRole = exports.$Enums.PortfolioMemberRole = {
   manager: 'manager'
 };
 
-exports.AssetType = exports.$Enums.AssetType = {
-  acc_in_acc: 'acc_in_acc',
-  app_in_acc: 'app_in_acc',
-  conn_in_acc: 'conn_in_acc'
-};
-
-exports.AccessFor = exports.$Enums.AccessFor = {
-  account: 'account',
-  application: 'application',
-  tempasset: 'tempasset'
-};
-
 exports.AccessStatus = exports.$Enums.AccessStatus = {
   active: 'active',
   hold: 'hold'
@@ -592,8 +556,8 @@ exports.Prisma.ModelName = {
   Account: 'Account',
   LinkedAccount: 'LinkedAccount',
   Portfolio: 'Portfolio',
-  PortfolioAsset: 'PortfolioAsset',
-  PortfolioMember: 'PortfolioMember',
+  Asset: 'Asset',
+  Member: 'Member',
   Resource: 'Resource',
   AccountTypeIndividual: 'AccountTypeIndividual',
   AccountTypeBrand: 'AccountTypeBrand',
@@ -613,8 +577,6 @@ exports.Prisma.ModelName = {
   ApplicationProvider: 'ApplicationProvider',
   Application: 'Application',
   ApplicationDevLog: 'ApplicationDevLog',
-  Asset: 'Asset',
-  Member: 'Member',
   Access: 'Access',
   AccountOwnership: 'AccountOwnership',
   Connection: 'Connection',

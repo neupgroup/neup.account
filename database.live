@@ -255,7 +255,7 @@ Fields:
 > role_id: String;
 > status: enum(active, hold), default: active;
 > assigned_on: timestamp, default: now();
-.. asset_id references portfolio_assets.id;
+.. asset_id references assets.id;
 .. member_id references members.id;
 .. portfolio_id references portfolios.id;
 .. role_id references role.id;
@@ -315,7 +315,7 @@ Fields:
 > details: Json, nullable;
 .. account_id references account.id;
 .. connection_id references connection.id;
-.. asset_id references portfolio_assets.id;
+.. asset_id references assets.id;
 .. role_id references authz_role.id;
 
 Table: authz_permission, Model: AuthzPermission
@@ -366,7 +366,7 @@ Fields:
 > role_id: String;
 > app_id: String;
 > asset_type: String, nullable;
-.. asset_id references portfolio_assets.id;
+.. asset_id references assets.id;
 .. account_id references account.id;
 .. role_id references authz_role.id;
 
@@ -403,7 +403,7 @@ Fields:
 > account_id: String, nullable, unique;
 .. account_id references account.id;
 
-Table: portfolio_assets, Model: PortfolioAsset
+Table: assets, Model: Asset
 Fields:
 > id: String, primary key, default: gen_random_uuid();
 > portfolio_id: String;

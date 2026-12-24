@@ -274,12 +274,12 @@ action: rename child_account_id to targetAccountId and parentAccountId to actorA
 
 
 =======>
-table: `portfolio_assets`
+table: `assets`
 purpose: Portfolio-owned account, application, and connection asset rows.
 
 id: `String`, not nullable, primary key, default `uuid()`.
 portfolio_id: `String`, not nullable, references `portfolios.id` with cascade delete.
-type: `PortfolioAssetType`, not nullable.
+type: `AssetType`, not nullable.
 child_account_id: `String`, nullable, references `account.id` with cascade delete.
 child_application_id: `String`, nullable, references `application.id` with cascade delete.
 child_connection_id: `String`, nullable, references `connection.id` with cascade delete.
@@ -296,7 +296,7 @@ access_type: `AccessType`, not nullable.
 member_id: `String`, not nullable, references `member.id` with cascade delete.
 member_account_id: `String`, nullable, references `account.id` with cascade delete.
 parent_account_id: `String`, nullable, references `account.id` with cascade delete.
-asset_id: `String`, not nullable, references `portfolio_assets.id` with cascade delete.
+asset_id: `String`, not nullable, references `assets.id` with cascade delete.
 asset_account_id: `String`, nullable, references `account.id` with cascade delete.
 asset_connection_id: `String`, nullable, references `connection.id` with cascade delete.
 asset_application_id: `String`, nullable, references `application.id` with cascade delete.
@@ -313,7 +313,7 @@ id: `String`, not nullable, primary key, default `uuid()`.
 member_id: `String`, not nullable, references `member.id` with cascade delete.
 account_id: `String`, nullable, references `account.id`.
 connection_id: `String`, nullable, references `connection.id`.
-asset_id: `String`, nullable, references `portfolio_assets.id`.
+asset_id: `String`, nullable, references `assets.id`.
 asset_type: `String`, nullable.
 asset_id_denorm: `String`, nullable.
 role_id: `String`, not nullable, references `authz_role.id`.
@@ -335,7 +335,7 @@ table: `authz_assets_access_grant`
 purpose: Compact app-scoped grant index for account-to-asset authorization sync and fast lookup.
 
 id: `String`, not nullable, primary key, default `uuid()`.
-asset_id: `String`, not nullable, references `portfolio_assets.id`.
+asset_id: `String`, not nullable, references `assets.id`.
 account_id: `String`, not nullable, references `account.id`.
 role_id: `String`, not nullable, references `authz_role.id`.
 app_id: `String`, not nullable.

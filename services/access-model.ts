@@ -144,7 +144,7 @@ export async function ensureAccessAsset(tx: Tx, input: ParentRef & AssetChildRef
   const childAccountId = 'childAccountId' in input ? input.childAccountId : null;
   const childApplicationId = 'childApplicationId' in input ? input.childApplicationId : null;
   const childConnectionId = 'childConnectionId' in input ? input.childConnectionId : null;
-  const existing = await tx.portfolioAsset.findFirst({
+  const existing = await tx.asset.findFirst({
     where: {
       portfolioId: portfolio.id,
       type,
@@ -157,7 +157,7 @@ export async function ensureAccessAsset(tx: Tx, input: ParentRef & AssetChildRef
 
   if (existing) return existing;
 
-  return tx.portfolioAsset.create({
+  return tx.asset.create({
     data: {
       portfolioId: portfolio.id,
       type,

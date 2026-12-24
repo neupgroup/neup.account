@@ -129,7 +129,7 @@ export async function getAccessibleAccounts(): Promise<AccessibleAccount[]> {
     if (!personalAccountId) return [];
 
     try {
-        const portfolioAssets = await prisma.portfolioAsset.findMany({
+        const assets = await prisma.asset.findMany({
             where: {
                 type: 'account',
                 status: 'active',
@@ -158,8 +158,8 @@ export async function getAccessibleAccounts(): Promise<AccessibleAccount[]> {
         });
 
         const seen = new Set<string>();
-        const accounts = portfolioAssets.map((portfolioAsset) => {
-            const assetAccount = portfolioAsset.childAccount;
+        const accounts = assets.map((asset) => {
+            const assetAccount = asset.childAccount;
             if (!assetAccount) return null;
             if (assetAccount.id === personalAccountId) return null;
             // Skip duplicate portfolio asset references for the same account.

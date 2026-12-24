@@ -14,7 +14,7 @@ export async function hasPendingDirectAccessInvitation(senderAccountId: string, 
 
 /** Resolve the shared asset rows and access visibility for an asset members page. */
 export async function getTeamAssetPageData(input: { assetRef: string; accountId: string; rootMode: boolean }) {
-  const resolved = await prisma.portfolioAsset.findFirst({
+  const resolved = await prisma.asset.findFirst({
     where: { OR: [
       { id: input.assetRef },
       { childAccountId: input.assetRef },
@@ -30,7 +30,7 @@ export async function getTeamAssetPageData(input: { assetRef: string; accountId:
     : resolved.type === 'application'
       ? { childApplicationId: logicalId }
       : { childConnectionId: logicalId };
-  const rows = await prisma.portfolioAsset.findMany({
+  const rows = await prisma.asset.findMany({
     where: { type: resolved.type, ...childWhere },
     select: { id: true },
   });

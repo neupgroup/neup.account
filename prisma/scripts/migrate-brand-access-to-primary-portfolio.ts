@@ -47,7 +47,7 @@ async function migrateBrandAccessToPortfolio() {
         legacy_access.asset_id AS legacy_asset_id,
         role_record.id AS role_record_id
       FROM "access_legacy" AS legacy_access
-      JOIN "portfolio_assets" AS portfolio_asset
+      JOIN "assets" AS portfolio_asset
         ON portfolio_asset.portfolio_id = ${portfolio.id}
        AND portfolio_asset.type = 'account'::"portfolio_asset_type"
        AND portfolio_asset.child_account_id = legacy_access.parent_account_id

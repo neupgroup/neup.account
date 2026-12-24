@@ -122,11 +122,11 @@ export async function resolveNeupId(
 // ── Selectable asset types ────────────────────────────────────────────────────
 
 export type SelectableAsset = {
-  /** The ID that goes into portfolioAsset.assetId */
+  /** The ID that goes into asset.assetId */
   assetId: string;
   /** Human-readable name */
   name: string;
-  /** The assetType string stored in portfolioAsset.access_type */
+  /** The assetType string stored in asset.access_type */
   assetType: string;
   /** Optional secondary label */
   subtitle?: string;
@@ -1016,7 +1016,7 @@ export async function inviteDirectMember(
   }
 }
 
-async function resolvePortfolioAssetRow(assetRef: string): Promise<{
+async function resolveAssetRow(assetRef: string): Promise<{
   rowId: string;
   assetId: string;
   assetType: string;
@@ -1028,7 +1028,7 @@ async function resolvePortfolioAssetRow(assetRef: string): Promise<{
     childConnectionId: string | null;
   }): string => row.childAccountId ?? row.childApplicationId ?? row.childConnectionId ?? row.id;
 
-  const byRow = await prisma.portfolioAsset.findUnique({
+  const byRow = await prisma.asset.findUnique({
     where: { id: assetRef },
     select: {
       id: true,
@@ -1046,7 +1046,7 @@ async function resolvePortfolioAssetRow(assetRef: string): Promise<{
     };
   }
 
-  const byLogical = await prisma.portfolioAsset.findFirst({
+  const byLogical = await prisma.asset.findFirst({
     where: {
       OR: [
         { childAccountId: assetRef },
@@ -1089,7 +1089,7 @@ export async function assignOrInviteAssetMember(input: {
   }
 
   try {
-    const asset = await resolvePortfolioAssetRow(input.assetRef);
+    const asset = await resolveAssetRow(input.assetRef);
     if (!asset) return { success: false, error: 'Asset not found.' };
 
     if (input.rootMode) {
@@ -1177,7 +1177,7 @@ export async function getAssignableRolesForAsset(assetRef: string): Promise<{
   if (!accountId) return { success: false, error: 'Not authenticated.' };
 
   try {
-    const asset = await resolvePortfolioAssetRow(assetRef);
+    const asset = await resolveAssetRow(assetRef);
     if (!asset) return { success: false, error: 'Asset not found.' };
 
     const roles = await getRolesForAsset(asset.rowId);

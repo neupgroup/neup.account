@@ -31,12 +31,12 @@ async function grantAppAccess() {
     });
   }
 
-  let asset = await prisma.portfolioAsset.findFirst({
+  let asset = await prisma.asset.findFirst({
     where: { portfolioId: portfolio.id, type: 'application', childApplicationId: appId },
     select: { id: true },
   });
   if (!asset) {
-    asset = await prisma.portfolioAsset.create({
+    asset = await prisma.asset.create({
       data: { portfolioId: portfolio.id, type: 'application', childApplicationId: appId },
       select: { id: true },
     });

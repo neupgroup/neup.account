@@ -18,7 +18,7 @@ model Account {
   createdAt       DateTime @default(now())
   linkedAccountId String?
   portfolio       Portfolio?
-  portfolioAssets PortfolioAsset[]
+  assets Asset[]
   memberAccounts          Member[]          @relation("PortfolioMemberAccount")
 
   developedApplications Application[] @relation("ApplicationDeveloper")
@@ -79,35 +79,35 @@ model Portfolio {
 
   account Account? @relation(fields: [accountId], references: [id], onDelete: SetNull, map: "portfolios_account_id_fkey")
   members Member[]
-  assets  PortfolioAsset[]
+  assets  Asset[]
   accessRows Access[]
 
   @@map("portfolios")
 }
 
-model PortfolioAsset {
-  id                 String             @id(map: "portfolio_assets_unified_pkey") @default(uuid())
+model Asset {
+  id                 String             @id(map: "assets_unified_pkey") @default(uuid())
   portfolioId        String             @map("portfolio_id")
-  type               PortfolioAssetType
+  type               AssetType
   childAccountId     String?            @map("child_account_id")
   childApplicationId String?            @map("child_application_id")
   childConnectionId  String?            @map("child_connection_id")
   status             String             @default("active")
   addedOn            DateTime           @default(now()) @map("added_on")
 
-  portfolio        Portfolio     @relation(fields: [portfolioId], references: [id], onDelete: Cascade, map: "portfolio_assets_portfolio_id_fkey")
-  childAccount     Account?      @relation(fields: [childAccountId], references: [id], onDelete: Cascade, map: "portfolio_assets_child_account_id_fkey")
-  childApplication Application?  @relation(fields: [childApplicationId], references: [id], onDelete: Cascade, map: "portfolio_assets_child_application_id_fkey")
-  childConnection  Connection?   @relation(fields: [childConnectionId], references: [id], onDelete: Cascade, map: "portfolio_assets_child_connection_id_fkey")
+  portfolio        Portfolio     @relation(fields: [portfolioId], references: [id], onDelete: Cascade, map: "assets_portfolio_id_fkey")
+  childAccount     Account?      @relation(fields: [childAccountId], references: [id], onDelete: Cascade, map: "assets_child_account_id_fkey")
+  childApplication Application?  @relation(fields: [childApplicationId], references: [id], onDelete: Cascade, map: "assets_child_application_id_fkey")
+  childConnection  Connection?   @relation(fields: [childConnectionId], references: [id], onDelete: Cascade, map: "assets_child_connection_id_fkey")
   accessRows       Access[]
   roles            Role[]
   authzAssetsAccessGrants AuthzAssetsAccessGrant[]
 
-  @@index([portfolioId], map: "portfolio_assets_portfolio_id_idx")
-  @@index([childAccountId], map: "portfolio_assets_child_account_id_idx")
-  @@index([childApplicationId], map: "portfolio_assets_child_application_id_idx")
-  @@index([childConnectionId], map: "portfolio_assets_child_connection_id_idx")
-  @@map("portfolio_assets")
+  @@index([portfolioId], map: "assets_portfolio_id_idx")
+  @@index([childAccountId], map: "assets_child_account_id_idx")
+  @@index([childApplicationId], map: "assets_child_application_id_idx")
+  @@index([childConnectionId], map: "assets_child_connection_id_idx")
+  @@map("assets")
 }
 
 model Member {
@@ -378,7 +378,7 @@ model Application {
   provider         ApplicationProvider? @relation(fields: [providerId], references: [id], map: "application_provider_id_fkey")
   defaultRole      AuthzRole?           @relation("ApplicationDefaultRole", fields: [defaultRoleId], references: [id], map: "application_def_role_id_fkey")
   connections      Connection[]
-  portfolioAssets PortfolioAsset[]
+  assets Asset[]
   bridge           ApplicationBridge[]
   policies         ApplicationPolicy[]
   authzPermissions AuthzPermission[]
@@ -424,7 +424,7 @@ model Access {
   status      AccessStatus @default(active)
   assignedOn  DateTime     @default(now()) @map("assigned_on")
 
-  asset     PortfolioAsset  @relation(fields: [assetId], references: [id], onDelete: Cascade, map: "access_asset_id_fkey")
+  asset     Asset  @relation(fields: [assetId], references: [id], onDelete: Cascade, map: "access_asset_id_fkey")
   member    Member          @relation(fields: [memberId], references: [id], onDelete: Cascade, map: "access_member_id_fkey")
   portfolio Portfolio       @relation(fields: [portfolioId], references: [id], onDelete: Cascade, map: "access_portfolio_id_fkey")
   role      Role            @relation(fields: [roleId], references: [id], onDelete: Cascade, map: "access_role_id_fkey")
@@ -461,7 +461,7 @@ model Connection {
   details         Json?
   account         Account     @relation(fields: [accountId], references: [id], onDelete: Cascade, map: "user_app_connections_accountId_fkey")
   application     Application @relation(fields: [appId], references: [id], map: "user_app_connections_appId_fkey")
-  portfolioAssets PortfolioAsset[]
+  assets Asset[]
   denormRoles     Role[]      @relation("RoleConnection")
 
   @@unique([accountId, appId], map: "user_app_connections_accountId_appId_key")
@@ -501,7 +501,7 @@ enum AuthzGrantStatus {
   expired
 }
 
-enum PortfolioAssetType {
+enum AssetType {
   account
   application
   connection
@@ -561,7 +561,7 @@ model Role {
 
   account    Account?    @relation("RoleAccount", fields: [accountId], references: [id], map: "role_account_id_fkey")
   connection Connection? @relation("RoleConnection", fields: [connectionId], references: [id], map: "role_connection_id_fkey")
-  asset      PortfolioAsset? @relation(fields: [assetId], references: [id], map: "role_asset_id_fkey")
+  asset      Asset? @relation(fields: [assetId], references: [id], map: "role_asset_id_fkey")
   authzRole  AuthzRole   @relation(fields: [roleId], references: [id], map: "role_role_id_fkey")
   accessRows Access[]
 
@@ -650,7 +650,7 @@ model AuthzAssetsAccessGrant {
   app_id     String  @map("app_id")
   asset_type String? @map("asset_type")
 
-  asset   PortfolioAsset @relation(fields: [asset_id], references: [id], map: "authz_assets_access_grant_asset_id_fkey")
+  asset   Asset @relation(fields: [asset_id], references: [id], map: "authz_assets_access_grant_asset_id_fkey")
   account Account   @relation(fields: [account_id], references: [id], map: "authz_assets_access_grant_account_id_fkey")
   role    AuthzRole @relation(fields: [role_id], references: [id], map: "authz_assets_access_grant_role_id_fkey")
 

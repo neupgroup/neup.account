@@ -35,8 +35,6 @@ model Account {
   authzAssetsAccessGrants AuthzAssetsAccessGrant[]
   parentAssets            Asset[]                  @relation("AssetParentAccount")
   childAssets             Asset[]                  @relation("AssetChildAccount")
-  accessMembers           Member[]                 @relation("MemberChildAccount")
-  parentAccountMembers    Member[]                 @relation("MemberParentAccount")
   denormRoles             Role[]                   @relation("RoleAccount")
   permits                 Permit[]
   permitTargets           Permit[]                 @relation("PermitTarget")
@@ -443,26 +441,6 @@ model Asset {
   @@map("assets")
 }
 
-model Member {
-  id              String    @id @default(uuid())
-  memberType      String    @map("member_type")
-  memberAccountId String?   @map("child_account_id")
-  parentAccountId String?   @map("parent_account_id")
-  status          String    @default("active")
-  isTemporary     DateTime? @map("is_temporary")
-  details         Json?
-
-  memberAccount Account? @relation("MemberChildAccount", fields: [memberAccountId], references: [id], onDelete: Cascade, map: "member_child_account_id_fkey")
-  parentAccount Account? @relation("MemberParentAccount", fields: [parentAccountId], references: [id], onDelete: Cascade, map: "member_parent_account_id_fkey")
-  roles         Role[]
-
-  @@index([memberType], map: "member_member_type_idx")
-  @@index([memberAccountId], map: "member_child_account_id_idx")
-  @@index([parentAccountId], map: "member_parent_account_id_idx")
-  @@index([isTemporary], map: "member_is_temporary_idx")
-  @@map("member")
-}
-
 model Access {
   id          String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   assetId     String       @map("asset_id")
@@ -616,7 +594,6 @@ model Role {
   status        String  @default("active")
   details       Json?
 
-  member     Member      @relation(fields: [memberId], references: [id], onDelete: Cascade, map: "role_member_id_fkey")
   account    Account?    @relation("RoleAccount", fields: [accountId], references: [id], map: "role_account_id_fkey")
   connection Connection? @relation("RoleConnection", fields: [connectionId], references: [id], map: "role_connection_id_fkey")
   asset      Asset?      @relation(fields: [assetId], references: [id], map: "role_asset_id_fkey")

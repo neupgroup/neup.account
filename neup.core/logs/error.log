@@ -10684,3 +10684,36 @@ Raw query failed. Code: `42703`. Message: `column asset.access_type does not exi
     at async Promise.all (index 0)
     at async HomePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__19u_97p._.js:433:46)
 --------------------------------------------------------------------------------
+[2026-12-24T18:47:57.421Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.$queryRaw()` invocation:
+
+
+Raw query failed. Code: `42703`. Message: `column asset.access_type does not exist`
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (file:///Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js?id=%5Bproject%5D/services/user.ts+%5Bapp-rsc%5D+(ecmascript):116:24)
+    at async getAccountPermission (file:///Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js?id=%5Bproject%5D/services/user.ts+%5Bapp-rsc%5D+(ecmascript):408:28)
+    at async Promise.all (index 1)
+    at async checkSession (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js:448:36)
+    at async Layout (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/_1uke77b._.js:1022:21)
+--------------------------------------------------------------------------------
+[2026-12-24T18:47:57.874Z] [database] [auto] [getAccountPermission — grant/permission query failed for f18af8c5-5099-4234-8f78-10cf52f08038] [IP: 127.0.0.1] [Account: f18af8c5-5099-4234-8f78-10cf52f08038] [Signature: dd3627f713f1e0a24105e2d262bb282d]
+Message: PrismaClientKnownRequestError: 
+Invalid `prisma.$queryRaw()` invocation:
+
+
+Raw query failed. Code: `42703`. Message: `column asset.access_type does not exist`
+    at Jr.handleRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7560:19)
+    at Jr.handleAndLogRequestError (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7523:18)
+    at Jr.request (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:7504:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async a (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/prisma_client_runtime_client_1oew9p5.js:8227:25)
+    at async queryAccessRoleRows (file:///Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js?id=%5Bproject%5D/services/user.ts+%5Bapp-rsc%5D+(ecmascript):116:24)
+    at async getAccountPermission (file:///Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/services_0dot0sm._.js?id=%5Bproject%5D/services/user.ts+%5Bapp-rsc%5D+(ecmascript):408:28)
+    at async Promise.all (index 0)
+    at async HomePage (/Users/neupkishor/Code/neup.account/.next/dev/server/chunks/ssr/[root-of-the-server]__19u_97p._.js:433:46)
+--------------------------------------------------------------------------------

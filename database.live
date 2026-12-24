@@ -262,18 +262,6 @@ Fields:
 .. child_application_id references application.id;
 .. parent_account_id references account.id;
 
-Table: member, Model: Member
-Fields:
-> id: String, primary key, default: uuid();
-> member_type: String;
-> child_account_id: String, nullable;
-> parent_account_id: String, nullable;
-> status: String, default: active;
-> is_temporary: DateTime, nullable;
-> details: Json, nullable;
-.. child_account_id references account.id;
-.. parent_account_id references account.id;
-
 Table: access, Model: Access
 Fields:
 > id: uuid, primary key, default: gen_random_uuid();
@@ -331,7 +319,6 @@ Fields:
 Table: role, Model: Role
 Fields:
 > id: String, primary key, default: uuid();
-> member_id: String;
 > account_id: String, nullable;
 > connection_id: String, nullable;
 > asset_id: String, nullable;
@@ -342,7 +329,6 @@ Fields:
 > permissions: Json, nullable;
 > status: String, default: active;
 > details: Json, nullable;
-.. member_id references member.id;
 .. account_id references account.id;
 .. connection_id references connection.id;
 .. asset_id references assets.id;

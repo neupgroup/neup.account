@@ -133,16 +133,16 @@ export async function getAccessibleAccounts(): Promise<AccessibleAccount[]> {
 
         const grants = await prisma.access.findMany({
             where: {
-                memberAccountId: personalAccountId,
-                parentAccountId: { not: null },
+                accessFor: 'account',
+                accountId: { not: null },
                 status: 'active',
-                OR: [{ isTemporary: null }, { isTemporary: { gt: new Date() } }],
-                role: {
-                    appId: 'neup.account',
+                member: {
+                    accountId: personalAccountId,
+                    status: 'active',
                 },
             },
             include: {
-                parentAccount: {
+                account: {
                     include: {
                         individualProfile: {
                             select: {
@@ -159,7 +159,7 @@ export async function getAccessibleAccounts(): Promise<AccessibleAccount[]> {
 
         const seen = new Set<string>();
         const accounts = grants.map((grant) => {
-            const ownerAccount = grant.parentAccount;
+            const ownerAccount = grant.account;
             if (!ownerAccount) return null;
             // Skip duplicate grants for the same owner account
             if (seen.has(ownerAccount.id)) return null;

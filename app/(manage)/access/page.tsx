@@ -156,6 +156,7 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
       description="Direct access grants on this account."
       membersHref={buildAccessHref('/access/team', childHrefContext)}
       connectionsHref={buildAccessHref('/access/connections', childHrefContext)}
+      applicationsHref={buildAccessHref('/access/applications', childHrefContext)}
       showMembers={canViewTeam}
       showConnections={canViewConnections}
     >

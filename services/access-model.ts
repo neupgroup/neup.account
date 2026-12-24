@@ -103,12 +103,6 @@ export async function cleanupExpiredAccessModel(tx: Tx = prisma) {
    */
   const now = new Date();
 
-  await tx.access.deleteMany({
-    where: {
-      isTemporary: { not: null, lte: now },
-    },
-  });
-
   await tx.asset.deleteMany({
     where: {
       isTemporary: { not: null, lte: now },

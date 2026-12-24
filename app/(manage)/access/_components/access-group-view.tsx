@@ -29,6 +29,7 @@ export type AccessGroupViewProps = {
   description?: string;
   membersHref: string;
   connectionsHref: string;
+  applicationsHref?: string;
   showMembers?: boolean;
   showConnections?: boolean;
   /** href for the back button — omit to hide (root /access page) */
@@ -45,6 +46,7 @@ export function AccessGroupView({
   description,
   membersHref,
   connectionsHref,
+  applicationsHref,
   showMembers = true,
   showConnections = true,
   backHref,
@@ -80,6 +82,14 @@ export function AccessGroupView({
               iconKey="appWindow"
               title="Applications Connected"
               description="See applications connected to this account."
+            />
+          )}
+          {applicationsHref && (
+            <CardGroupItem
+              href={applicationsHref}
+              iconKey="application"
+              title="Portfolio Applications"
+              description="See applications available through your portfolios."
             />
           )}
         </CardGroup>

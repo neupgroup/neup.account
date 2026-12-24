@@ -179,31 +179,67 @@ async function queryAccessRoleRows(input: {
   accessType?: 'acc_self' | 'acc_self_root';
   parentAccountId?: string;
 }): Promise<RawAccessRoleRow[]> {
-  const dbAccessType = input.accessType === 'acc_self_root' ? 'acc_self.root' : input.accessType;
-  const rows = await prisma.$queryRaw<RawAccessRoleRow[]>(Prisma.sql`
-    SELECT
-      a."id" AS "accessId",
-      a."access_type" AS "accessType",
-      a."status" AS "status",
-      a."role_id" AS "roleId",
-      r."name" AS "roleName",
-      r."scope_for"::text AS "roleScopeForText",
-      r."scope_level" AS "roleScopeLevel",
-      r."permissions" AS "rolePermissions",
-      a."is_temporary" AS "expiresAt"
-    FROM "access" a
-    INNER JOIN "authz_role" r ON r."id" = a."role_id"
-    WHERE a."member_account_id" = ${input.memberAccountId}
-      AND a."access_application_id" = ${input.appId}
-      AND a."status" = 'active'
-      AND (a."is_temporary" IS NULL OR a."is_temporary" > NOW())
-      AND r."app_id" = ${input.appId}
-      ${dbAccessType ? Prisma.sql`AND a."access_type" = ${dbAccessType}` : Prisma.empty}
-      ${input.parentAccountId ? Prisma.sql`AND a."parent_account_id" = ${input.parentAccountId}` : Prisma.empty}
-    ORDER BY a."role_id" ASC, a."id" ASC
-  `);
+  const members = await prisma.portfolioMember.findMany({
+    where: { accountId: input.memberAccountId, status: 'active' },
+    select: { id: true },
+  });
+  if (members.length === 0) return [];
 
-  return rows;
+  const isAccountPermission = input.appId === 'neup.account';
+  const accessRows = await prisma.access.findMany({
+    where: {
+      memberId: { in: members.map((member) => member.id) },
+      status: 'active',
+      ...(isAccountPermission
+        ? {
+            accessFor: 'account',
+            accountId: input.parentAccountId ?? input.memberAccountId,
+          }
+        : { accessFor: 'application', applicationId: input.appId }),
+      role: { authzRole: { appId: input.appId } },
+    },
+    select: {
+      id: true,
+      status: true,
+      roleId: true,
+      role: {
+        select: {
+          permissions: true,
+          authzRole: {
+            select: {
+              name: true,
+              appId: true,
+              scopeFor: true,
+              scopeLevel: true,
+              permissions: true,
+            },
+          },
+        },
+      },
+    },
+    orderBy: [{ roleId: 'asc' }, { id: 'asc' }],
+  });
+
+  return accessRows.flatMap((access) => {
+    const authzRole = access.role.authzRole;
+    if (!authzRole) return [];
+    const scopeLevel = normalizeSingleAuthzScopeLevel(authzRole.scopeLevel);
+    const accessType = scopeLevel === 'assignable.byRoot' ? 'acc_self.root' : 'acc_self';
+    if (input.accessType === 'acc_self_root' && accessType !== 'acc_self.root') return [];
+    if (input.accessType === 'acc_self' && accessType === 'acc_self.root') return [];
+
+    return [{
+      accessId: access.id,
+      accessType,
+      status: access.status,
+      roleId: access.roleId,
+      roleName: authzRole.name,
+      roleScopeForText: authzRole.scopeFor == null ? null : JSON.stringify(authzRole.scopeFor),
+      roleScopeLevel: scopeLevel ?? null,
+      rolePermissions: access.role.permissions ?? authzRole.permissions,
+      expiresAt: null,
+    }];
+  });
 }
 
 function getRoleScopeFromAccessRow(row: RawAccessRoleRow): string[] {
@@ -488,7 +524,7 @@ export async function getAccountPermission(
    *
    * ::public
    *
-   * The permission set is assembled from active, non-expired access rows whose roles belong to the `neup.account` app.
+   * The permission set is assembled from active portfolio memberships and their active account access rows whose authz roles belong to `neup.account`.
    *
    * ::public end
    *
@@ -506,25 +542,12 @@ export async function getAccountPermission(
   try {
     await cleanupExpiredAccessModel();
 
-    const accessRows = await prisma.access.findMany({
-      where: {
-        memberAccountId: activeId,
-        status: 'active',
-        OR: [{ isTemporary: null }, { isTemporary: { gt: new Date() } }],
-        role: {
-          appId: 'neup.account',
-        },
-      },
-      select: {
-        role: {
-          select: {
-            permissions: true,
-          },
-        },
-      },
+    const accessRows = await queryAccessRoleRows({
+      memberAccountId: activeId,
+      appId: 'neup.account',
     });
 
-    const permissions = accessRows.flatMap((row) => extractRolePermissionNames(row.role.permissions));
+    const permissions = accessRows.flatMap((row) => extractRolePermissionNames(row.rolePermissions));
 
     return Array.from(new Set(permissions));
   } catch (error) {
@@ -1009,19 +1032,12 @@ export async function isRootUser(accountId: string): Promise<boolean> {
   if (!accountId) return false;
   try {
     await cleanupExpiredAccessModel();
-
-    const count = await prisma.access.count({
-      where: {
-        memberAccountId: accountId,
-        accessType: 'acc_self_root',
-        status: 'active',
-        OR: [{ isTemporary: null }, { isTemporary: { gt: new Date() } }],
-        role: {
-          appId: 'neup.account',
-        },
-      },
+    const rootGrants = await queryAccessRoleRows({
+      memberAccountId: accountId,
+      appId: 'neup.account',
+      accessType: 'acc_self_root',
     });
-    return count > 0;
+    return rootGrants.length > 0;
   } catch (error) {
     await logError("database", error, `isRootUser check for ${accountId}`);
     return false;

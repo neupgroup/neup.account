@@ -306,13 +306,6 @@ export async function getConnectionPageData(
         id: true,
         connectedAt: true,
         status: true,
-        role: {
-          select: {
-            id: true,
-            name: true,
-            description: true,
-          },
-        },
         application: {
           select: {
             id: true,
@@ -324,26 +317,35 @@ export async function getConnectionPageData(
         },
       },
       orderBy: { connectedAt: 'desc' },
-    }) as any[];
+    });
 
-    return Promise.all(connections.map(async (connection) => {
-      const accessRows = await prisma.access.findMany({
-        where: {
-          parentAccountId: accountId,
-          accessApplicationId: connection.application.id,
-          memberAccountId: { not: null },
-          status: 'active',
-          OR: [{ isTemporary: null }, { isTemporary: { gt: new Date() } }],
-        },
-        select: {
-          memberAccountId: true,
-        },
-      });
-      const memberIds = new Set(
-        accessRows
-          .map((row) => row.memberAccountId)
-          .filter((memberAccountId): memberAccountId is string => Boolean(memberAccountId)),
-      );
+    const applicationIds = connections.map((connection) => connection.application.id);
+    const accessRows = applicationIds.length
+      ? await prisma.access.findMany({
+          where: {
+            portfolio: { accountId },
+            status: 'active',
+            asset: { childApplicationId: { in: applicationIds } },
+            member: { accountId: { not: accountId } },
+          },
+          select: {
+            member: { select: { accountId: true } },
+            asset: { select: { childApplicationId: true } },
+          },
+        })
+      : [];
+
+    const memberIdsByApplication = new Map<string, Set<string>>();
+    for (const row of accessRows) {
+      const appId = row.asset.childApplicationId;
+      if (!appId) continue;
+      const memberIds = memberIdsByApplication.get(appId) ?? new Set<string>();
+      memberIds.add(row.member.accountId);
+      memberIdsByApplication.set(appId, memberIds);
+    }
+
+    return connections.map((connection) => {
+      const memberIds = new Set(memberIdsByApplication.get(connection.application.id) ?? []);
       memberIds.add(accountId);
 
       return {
@@ -355,12 +357,12 @@ export async function getConnectionPageData(
         appStatus: connection.application.status,
         connectedAt: connection.connectedAt,
         connectionStatus: connection.status,
-        roleId: connection.role?.id ?? null,
-        roleName: connection.role?.name ?? null,
-        roleDescription: connection.role?.description ?? null,
+        roleId: null,
+        roleName: null,
+        roleDescription: null,
         accessCount: memberIds.size,
       };
-    }));
+    });
   } catch (error) {
     await logError('database', error, 'getConnectionPageData');
     return [];

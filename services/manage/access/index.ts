@@ -409,23 +409,24 @@ export async function getDirectMembers(
   ) return { accountName: accountId, members: [] };
 
   try {
-    const [accountProfile, grants, activeMemberships, pendingInvitations] = await Promise.all([
+    const [accountProfile, activeMemberships, pendingInvitations] = await Promise.all([
       getUserProfile(accountId),
-      prisma.access.findMany({
-        where: {
-          parentAccountId: accountId,
-          ...activeAccessWhere(),
-        },
-        select: { memberAccountId: true, status: true, isTemporary: true },
-      }),
       prisma.member.findMany({
         where: {
-          memberType: 'acc_in_acc',
-          parentAccountId: accountId,
-          memberAccountId: { not: null },
+          portfolio: { accountId },
+          accountId: { not: accountId },
           status: 'active',
         },
-        select: { memberAccountId: true, isTemporary: true },
+        select: {
+          accountId: true,
+          accessRows: {
+            where: {
+              status: 'active',
+              asset: { childAccountId: accountId },
+            },
+            select: { id: true },
+          },
+        },
       }),
       prisma.request.findMany({
         where: {
@@ -442,30 +443,13 @@ export async function getDirectMembers(
       `${accountProfile?.nameFirst ?? ''} ${accountProfile?.nameLast ?? ''}`.trim() ||
       accountId;
 
-    // Build a map of confirmed grant members: accountId → { roleCount, status }
+    // Build a map of active portfolio members and their grants on this account asset.
     const grantMap = new Map<string, { roleCount: number; status: 'active' | 'invited' | 'on_hold' | 'expired'; isPermanent: boolean }>();
-    for (const grant of grants) {
-      if (!grant.memberAccountId) continue;
-      const existing = grantMap.get(grant.memberAccountId);
-      const validStatuses = ['active', 'invited', 'on_hold', 'expired'] as const;
-      const grantStatus: 'active' | 'invited' | 'on_hold' | 'expired' =
-        validStatuses.includes(grant.status as typeof validStatuses[number])
-          ? (grant.status as 'active' | 'invited' | 'on_hold' | 'expired')
-          : 'active';
-      if (existing) {
-        existing.roleCount += 1;
-        existing.isPermanent = existing.isPermanent || grant.isTemporary == null;
-      } else {
-        grantMap.set(grant.memberAccountId, { roleCount: 1, status: grantStatus, isPermanent: grant.isTemporary == null });
-      }
-    }
-
     for (const membership of activeMemberships) {
-      if (!membership.memberAccountId || grantMap.has(membership.memberAccountId)) continue;
-      grantMap.set(membership.memberAccountId, {
-        roleCount: 0,
+      grantMap.set(membership.accountId, {
+        roleCount: membership.accessRows.length,
         status: 'active',
-        isPermanent: membership.isTemporary == null,
+        isPermanent: true,
       });
     }
 

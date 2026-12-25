@@ -104,7 +104,7 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
         />
         <CardGroup>
           <CardGroupItem
-            href={`${portfolioPath}/team`}
+            href={`${portfolioPath}/members`}
             iconKey="access"
             title="Members"
             description="View and manage portfolio members."

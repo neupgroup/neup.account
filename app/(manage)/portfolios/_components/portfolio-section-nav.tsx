@@ -4,7 +4,7 @@ const sections = [
   { href: 'accounts', label: 'Accounts' },
   { href: 'application', label: 'Applications' },
   { href: 'connections', label: 'Connections' },
-  { href: 'team', label: 'Team' },
+  { href: 'members', label: 'Team' },
 ] as const;
 
 /** Shows portfolio sections while preserving the selected portfolio. */

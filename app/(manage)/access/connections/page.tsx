@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { BackButton } from '@neup/components/elements/backButton';
-import { Card, CardContent, CardHeader, CardTitle } from '@neup/components/ui/card';
-import { AppWindow, ChevronRight, Users } from '@/components/icons';
-import { FlowLink } from '@/components/flow-link';
+import { Card, CardContent } from '@neup/components/ui/card';
+import { AppWindow, Users } from '@/components/icons';
+import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { getConnectionPageData } from '@/services/manage/access/connection-actions';
 import { formMetadata } from '@neup/core/metadata';
 import { ACCESS_CONNECTION_VIEW_PERMISSIONS } from '@/inapp/permissions/access-view-permissions';
@@ -105,39 +105,26 @@ export default async function ConnectionPage({ searchParams }: PageProps) {
       </div>
 
       {connections.length > 0 ? (
-        <div className="grid gap-4">
+        <CardGroup>
           {connections.map((connection) => (
-            <FlowLink
+            <CardGroupItem
               key={connection.id}
               href={buildAccessHref(`/access/connections/${connection.id}`, hrefContext)}
-              className="block"
-            >
-              <Card className="transition-colors hover:border-muted-foreground/40 hover:bg-muted/20">
-                <CardHeader className="p-4">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border bg-muted/40">
-                        <AppWindow className="h-5 w-5 text-muted-foreground" />
-                      </span>
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2 min-w-0">
-                          <CardTitle className="font-semibold truncate text-lg leading-7">
-                            {connection.appName}
-                          </CardTitle>
-                          <StatusDot status={connection.connectionStatus} />
-                        </div>
-                        <div className="mt-0">
-                          <AccessSummary accessCount={connection.accessCount} />
-                        </div>
-                      </div>
-                    </div>
-                    <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-muted-foreground/70" />
-                  </div>
-                </CardHeader>
-              </Card>
-            </FlowLink>
+              iconKey="appWindow"
+              title={connection.appName}
+              description={connection.appDescription || `Connected application · ${connection.appId}`}
+              trailing={(
+                <div className="flex flex-wrap items-center justify-end gap-3">
+                  <span className="inline-flex items-center gap-2 text-xs capitalize text-muted-foreground">
+                    <StatusDot status={connection.connectionStatus} />
+                    {connection.connectionStatus}
+                  </span>
+                  <AccessSummary accessCount={connection.accessCount} />
+                </div>
+              )}
+            />
           ))}
-        </div>
+        </CardGroup>
       ) : (
         <Card>
           <CardContent className="flex flex-col items-center gap-3 px-4 py-14 text-center">

@@ -19,7 +19,7 @@ export default async function PortfolioTeamPage({ params }: { params: Promise<{ 
       portfolioId={portfolio.id}
       portfolioName={portfolio.name}
       title="Team"
-      activePath="/portfolios/team"
+      activePath="members"
       showSectionNav={false}
       items={portfolio.members.map((member) => {
         const account = member.account;

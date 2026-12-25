@@ -2,19 +2,20 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { BackButton } from '@neup/components/elements/backButton';
 import { Card, CardContent } from '@neup/components/ui/card';
+import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { Shield, ChevronRight } from '@/components/icons';
 import { getDirectMembers } from '@/services/manage/access';
 import { getTeamAssetPageData } from '@/services/manage/access/page-data';
 import { getUserProfile } from '@/services/user';
 import { getActiveAccountId, getPersonalAccountId } from '@/services/account/verify';
 import { AssetMemberLookupForm } from '../_components/asset-member-lookup-form';
-import { AddUserForm } from '../add-user-form';
 import { FlowLink } from '@/components/flow-link';
 import { TitleSet } from '@neup/components/elements/titleset';
 import { formMetadata } from '@neup/core/metadata';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
 import { logActivity } from '@/services/log-actions';
 import { activityAction } from '@/services/activity-action';
+import { getAccountPortfolios } from '@/services/manage/portfolios';
 
 type PageProps = {
   searchParams: Promise<{ portfolio?: string; asset?: string; mode?: string; workingProfile?: string; selectedProfile?: string }>;
@@ -155,11 +156,13 @@ function EmptyMembers({ message }: { message: string }) {
  */
 async function DirectAccountPage({
   accountId,
+  portfolioId,
   mode,
   workingProfile,
   skipPermissionCheck,
 }: {
   accountId: string;
+  portfolioId?: string;
   mode?: string;
   workingProfile?: string;
   skipPermissionCheck: boolean;
@@ -171,28 +174,40 @@ async function DirectAccountPage({
     <MembersLayout
       backHref={appendAccessContext('/access', hrefContext)}
       description={`Members with access to profile "${accountName}"`}
-      addForm={<AddUserForm />}
-      content={
-        members.length > 0 ? (
-          <MembersCards
-            rows={members.map((member) => ({
-              id: `account:${accountId}:${member.accountId}`,
-              name: member.displayName,
-              description:
-                member.accountId === accountId
-                  ? 'You have the full access to your account and no one can remove you from your profile.'
-                  : member.status === 'invited'
-                    ? 'Invitation pending'
-                    : `${member.roleCount} role${member.roleCount !== 1 ? 's' : ''}, ${member.isPermanent ? 'permanent' : 'temporary'} account`,
-              status: member.status,
-              isSelf: member.accountId === accountId,
-              actionHref: appendAccessContext(`/access/assign?account=${member.accountId}`, hrefContext),
-            }))}
+      addForm={portfolioId ? (
+        <CardGroup>
+          <CardGroupItem
+            href={`/portfolios/${encodeURIComponent(portfolioId)}/members/add`}
+            iconKey="access"
+            title="Add another member"
+            description="Invite someone to join this portfolio."
           />
-        ) : (
-          <EmptyMembers message="Use the form above to invite someone by NeupID." />
-        )
-      }
+        </CardGroup>
+      ) : null}
+        content={
+          <MembersCards
+            rows={[
+              {
+                id: `account-owner:${accountId}`,
+                name: accountName,
+                description: 'Account Owner',
+                status: 'active',
+                isSelf: true,
+                actionHref: appendAccessContext(`/access/assign?account=${accountId}`, hrefContext),
+              },
+              ...members.map((member) => ({
+                id: `account:${accountId}:${member.accountId}`,
+                name: member.displayName,
+                description: member.status === 'invited'
+                  ? 'Invitation pending'
+                  : `${member.roleCount} role${member.roleCount !== 1 ? 's' : ''}, ${member.isPermanent ? 'permanent' : 'temporary'} account`,
+                status: member.status,
+                isSelf: false,
+                actionHref: appendAccessContext(`/access/assign?account=${member.accountId}`, hrefContext),
+              })),
+            ]}
+          />
+        }
     >
     </MembersLayout>
   );
@@ -293,9 +308,13 @@ export default async function TeamPage({ searchParams }: PageProps) {
     notFound();
   }
 
+  const portfolios = await getAccountPortfolios(accessContext.selectedProfile);
+  const selectedPortfolio = portfolios.find((item) => item.accountId === accessContext.selectedProfile) ?? portfolios[0];
+
   return (
     <DirectAccountPage
       accountId={accessContext.selectedProfile}
+      portfolioId={selectedPortfolio?.id}
       mode={mode}
       workingProfile={workingProfile}
       skipPermissionCheck

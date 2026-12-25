@@ -3,7 +3,12 @@ import prisma from '@neup/core/database/prisma';
 /** Returns portfolios where the account has an active portfolio membership. */
 export async function getAccountPortfolios(accountId: string) {
   return prisma.portfolio.findMany({
-    where: { members: { some: { childAccountId: accountId, status: 'active' } } },
+    where: {
+      OR: [
+        { accountId },
+        { members: { some: { childAccountId: accountId, status: 'active' } } },
+      ],
+    },
     select: {
       id: true,
       name: true,
@@ -20,7 +25,10 @@ export async function getAccountPortfolio(accountId: string, portfolioId: string
   return prisma.portfolio.findFirst({
     where: {
       id: portfolioId,
-      members: { some: { childAccountId: accountId, status: 'active' } },
+      OR: [
+        { accountId },
+        { members: { some: { childAccountId: accountId, status: 'active' } } },
+      ],
     },
     select: {
       id: true,

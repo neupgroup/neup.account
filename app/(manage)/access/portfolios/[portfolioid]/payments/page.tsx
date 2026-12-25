@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { BackButton } from '@neup/components/elements/backButton';
 import { TitleSet } from '@neup/components/elements/titleset';
 import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { formMetadata } from '@neup/core/metadata';
 import { getPersonalAccountId } from '@/services/account/verify';
 import { getAccountPortfolio } from '@/services/manage/portfolios';
+import { PortfolioBackLink } from '../../_components/portfolio-back-link';
 
 export const metadata: Metadata = formMetadata({ title: 'Portfolio Payments' });
 
@@ -18,7 +18,7 @@ export default async function PortfolioPaymentsPage({ params }: { params: Promis
 
   return (
     <main className="grid gap-6">
-      <BackButton backsTo={`/access/portfolios/${encodeURIComponent(portfolio.id)}`} />
+      <PortfolioBackLink href={`/access/portfolios/${encodeURIComponent(portfolio.id)}`} />
       <TitleSet level={1} title={`${portfolio.name} · Payments`} subtitle="Payment settings for this portfolio." titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" />
       <CardGroup>
         <CardGroupItem iconKey="payment" title="Portfolio payments" description="There are no portfolio-specific payment settings available yet." />

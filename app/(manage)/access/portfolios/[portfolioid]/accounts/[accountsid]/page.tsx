@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { BackButton } from '@neup/components/elements/backButton';
 import { TitleSet } from '@neup/components/elements/titleset';
 import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { LetterDisplayImage } from '@/components/elements/letterDisplayImage';
@@ -8,6 +7,7 @@ import { formMetadata } from '@neup/core/metadata';
 import { getPersonalAccountId } from '@/services/account/verify';
 import { getAccountPortfolio } from '@/services/manage/portfolios';
 import { extractGenderFromDetails, resolveDisplayImage } from '@/inapp/display-image';
+import { PortfolioBackLink } from '../../../_components/portfolio-back-link';
 
 export const metadata: Metadata = formMetadata({ title: 'Portfolio Account' });
 
@@ -36,7 +36,7 @@ export default async function PortfolioAccountDetailPage({ params }: PageProps) 
 
   return (
     <main className="grid gap-6">
-      <BackButton backsTo={`/access/portfolios/${encodeURIComponent(portfolio.id)}/accounts`} />
+      <PortfolioBackLink href={`/access/portfolios/${encodeURIComponent(portfolio.id)}/accounts`} />
       <header className="flex items-center gap-4">
         <LetterDisplayImage
           src={profileImage.includes('/_plain_') ? null : profileImage}

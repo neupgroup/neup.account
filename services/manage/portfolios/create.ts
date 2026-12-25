@@ -20,7 +20,7 @@ export async function createPortfolio(input: { name: string }) {
         accountId: null,
         members: {
           create: {
-            accountId,
+            childAccountId: accountId,
             status: 'active',
             details: {},
             role: 'owner',

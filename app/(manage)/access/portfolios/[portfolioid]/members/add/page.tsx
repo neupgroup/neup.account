@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { BackButton } from '@neup/components/elements/backButton';
 import { TitleSet } from '@neup/components/elements/titleset';
 import { formMetadata } from '@neup/core/metadata';
 import { getPersonalAccountId } from '@/services/account/verify';
 import { getAccountPortfolio } from '@/services/manage/portfolios';
-import { AddMemberForm } from '../../../../access/_components/add-member-form';
+import { AddMemberForm } from '../../../../_components/add-member-form';
+import { PortfolioBackLink } from '../../../_components/portfolio-back-link';
 
 export const metadata: Metadata = formMetadata({ title: 'Add Portfolio Member' });
 
@@ -18,7 +18,7 @@ export default async function AddPortfolioMemberPage({ params }: { params: Promi
 
   return (
     <main className="grid gap-6">
-      <BackButton backsTo={`/access/portfolios/${encodeURIComponent(portfolio.id)}/members`} />
+      <PortfolioBackLink href={`/access/portfolios/${encodeURIComponent(portfolio.id)}/members`} />
       <TitleSet level={1} title="Add another member" subtitle={`Find someone to add to ${portfolio.name}.`} titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" />
       <AddMemberForm parentPortfolioId={portfolio.id} />
     </main>

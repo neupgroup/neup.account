@@ -271,16 +271,6 @@ Fields:
 .. role_connection_id references connection.id;
 .. role_asset_id references assets.id;
 
-Table: account_ownership, Model: AccountOwnership
-Fields:
-> id: String, primary key, default: uuid();
-> parent_id: String;
-> children_id: String;
-> type: String;
-> created_at: DateTime, default: now();
-.. parent_id references accounts.id;
-.. children_id references accounts.id;
-
 Table: connection, Model: Connection
 Fields:
 > id: String, primary key, default: uuid();

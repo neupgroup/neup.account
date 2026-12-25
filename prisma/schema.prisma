@@ -41,8 +41,6 @@ model Account {
   verificationActions     Verification[]           @relation("VerificationDoneBy")
   permits                 Permit[]
   permitTargets           Permit[]                 @relation("PermitTarget")
-  parentOwnerships        AccountOwnership[]       @relation("ChildAccount")
-  childOwnerships         AccountOwnership[]       @relation("ParentAccount")
   linkedAccount           Account?                 @relation("LinkedAccount", fields: [linkedAccountId], references: [id])
   linkedFrom              Account[]                @relation("LinkedAccount")
   connectedLinkedAccounts Integration[]             @relation("LinkedAccountConnectedBy")
@@ -462,21 +460,6 @@ model Access {
   @@index([roleAssetType], map: "access_role_asset_type_idx")
   @@index([roleAssetIdDenorm], map: "access_role_asset_id_denorm_idx")
   @@map("access")
-}
-
-model AccountOwnership {
-  id         String   @id @default(uuid())
-  parentId   String   @map("parent_id")
-  childrenId String   @map("children_id")
-  type       String
-  createdAt  DateTime @default(now()) @map("created_at")
-
-  parent   Account @relation("ParentAccount", fields: [parentId], references: [id], onDelete: Cascade, map: "account_ownership_parent_id_fkey")
-  children Account @relation("ChildAccount", fields: [childrenId], references: [id], onDelete: Cascade, map: "account_ownership_children_id_fkey")
-
-  @@index([parentId], map: "account_ownership_parent_id_idx")
-  @@index([childrenId], map: "account_ownership_children_id_idx")
-  @@map("account_ownership")
 }
 
 model Connection {

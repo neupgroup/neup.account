@@ -23,20 +23,10 @@ const servicePermissions = [
     permission('root.account.delete', 'for_individual', 'service'),
 ];
 
-async function tableExists(tx: Tx, qualifiedTableName: string): Promise<boolean> {
-    const rows = await tx.$queryRaw<Array<{ exists: string | null }>>`
-        SELECT to_regclass(${qualifiedTableName})::text AS "exists"
-    `;
-
-    return Boolean(rows[0]?.exists);
-}
-
 async function deleteGuestAccountsByIds(accountIds: string[]): Promise<number> {
     if (accountIds.length === 0) return 0;
 
     const deleteResult = await prisma.$transaction(async (tx) => {
-        const hasAuthzAssetsAccessGrant = await tableExists(tx, 'public.authz_assets_access_grant');
-
         await tx.account.updateMany({
             where: { linkedAccountId: { in: accountIds } },
             data: { linkedAccountId: null },
@@ -52,9 +42,6 @@ async function deleteGuestAccountsByIds(accountIds: string[]): Promise<number> {
             { memberAccountId: { in: accountIds } },
             { parentAccountId: { in: accountIds } },
           ] } });
-        if (hasAuthzAssetsAccessGrant) {
-            await tx.authzAssetsAccessGrant.deleteMany({ where: { account_id: { in: accountIds } } });
-        }
         await tx.request.deleteMany({
             where: {
                 OR: [{ senderId: { in: accountIds } }, { recipientId: { in: accountIds } }],

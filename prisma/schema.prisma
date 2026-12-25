@@ -39,7 +39,6 @@ model Account {
   notifications           Notification[]
   familyMembers           FamilyMember[]
   verificationActions     Verification[]           @relation("VerificationDoneBy")
-  authzAssetsAccessGrants AuthzAssetsAccessGrant[]
   permits                 Permit[]
   permitTargets           Permit[]                 @relation("PermitTarget")
   parentOwnerships        AccountOwnership[]       @relation("ChildAccount")
@@ -107,7 +106,6 @@ model Asset {
   childApplication Application?  @relation(fields: [childApplicationId], references: [id], onDelete: Cascade, map: "assets_child_application_id_fkey")
   childConnection  Connection?   @relation(fields: [childConnectionId], references: [id], onDelete: Cascade, map: "assets_child_connection_id_fkey")
   accessRows       Access[]
-  authzAssetsAccessGrants AuthzAssetsAccessGrant[]
 
   @@index([parentPortfolioId], map: "assets_parent_portfolio_id_idx", where: raw("parent_portfolio_id IS NOT NULL"))
   @@index([parentAccountId], map: "assets_parent_account_id_idx", where: raw("parent_account_id IS NOT NULL"))
@@ -609,7 +607,6 @@ model Role {
   applicableFor          Json                     @default("[]") @map("applicable_for")
   permissions            Json                     @default("[]")
   application            Application?             @relation(fields: [appId], references: [id])
-  assetsGrants           AuthzAssetsAccessGrant[]
   permissionMappings     AuthzRolePermissionMap[]
   accessRows             Access[]
   defaultForApplications Application[]            @relation("ApplicationDefaultRole")
@@ -632,26 +629,6 @@ model AuthzRolePermissionMap {
   @@index([roleId], map: "authz_role_permission_map_role_id_idx")
   @@index([permissionId], map: "authz_role_permission_map_permission_id_idx")
   @@map("authz_role_permission_map")
-}
-
-model AuthzAssetsAccessGrant {
-  id         String  @id @default(uuid())
-  asset_id   String  @map("asset_id")
-  account_id String  @map("account_id")
-  role_id    String  @map("role_id")
-  app_id     String  @map("app_id")
-  asset_type String? @map("asset_type")
-
-  asset   Asset @relation(fields: [asset_id], references: [id], map: "authz_assets_access_grant_asset_id_fkey")
-  account Account   @relation(fields: [account_id], references: [id], map: "authz_assets_access_grant_account_id_fkey")
-  role    Role      @relation(fields: [role_id], references: [id], map: "authz_assets_access_grant_role_id_fkey")
-
-  @@index([asset_id], map: "authz_assets_access_grant_asset_id_idx")
-  @@index([account_id], map: "authz_assets_access_grant_account_id_idx")
-  @@index([role_id], map: "authz_assets_access_grant_role_id_idx")
-  @@index([app_id], map: "authz_assets_access_grant_app_id_idx")
-  @@index([asset_type], map: "authz_assets_access_grant_asset_type_idx")
-  @@map("authz_assets_access_grant")
 }
 
 model Permit {

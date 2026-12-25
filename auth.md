@@ -321,16 +321,6 @@ children_id: `String`, not nullable, references `account.id` with cascade delete
 type: `String`, not nullable.
 created_at: `DateTime`, not nullable, default `now()`.
 
-table: `authz_assets_access_grant`
-purpose: Compact app-scoped grant index for account-to-asset authorization sync and fast lookup.
-
-id: `String`, not nullable, primary key, default `uuid()`.
-asset_id: `String`, not nullable, references `assets.id`.
-account_id: `String`, not nullable, references `account.id`.
-role_id: `String`, not nullable, references `authz_role.id`.
-app_id: `String`, not nullable.
-asset_type: `String`, nullable.
-
 table: `permit`
 purpose: Legacy direct account-to-account permission grant table.
 
@@ -735,39 +725,6 @@ Important fields:
 
 This table should be treated as assignment/read optimization data. Canonical role definitions remain in `authz_role`, and canonical role-permission mappings remain in `authz_role_permission_map`.
 
-### `authz_assets_access_grant`
-
-The `authz_assets_access_grant` table is a compact grant index for account-to-asset app authorization.
-
-Important fields:
-
-| Field | Purpose |
-| --- | --- |
-| `asset_id` | Protected asset id. |
-| `account_id` | Account receiving access. |
-| `role_id` | Assigned `authz_role.id`. |
-| `app_id` | Application context. |
-| `asset_type` | Denormalized asset type. |
-
-This table can support external app authorization sync and fast app-scoped lookups, but it should not conflict with `access`.
-
-### `permit`
-
-The `permit` table is an older direct account-to-account permission grant table.
-
-Important fields:
-
-| Field | Purpose |
-| --- | --- |
-| `accountId` | Account granting or owning the permit. |
-| `memberId` | Target account. |
-| `forSelf` | Whether the permit applies to self access. |
-| `isRoot` | Whether the permit is root-level. |
-| `permissions` | Direct permission string list. |
-| `restrictions` | Direct restriction string list. |
-
-For the unified architecture, new flows should prefer `member + assets + access + authz_role + authz_role_permission_map`. Existing permit flows should be migrated or bridged into that model.
-
 ## Application Authz Data
 
 ### `application`
@@ -864,7 +821,6 @@ When revoking access:
 | Protected resources | `assets` |
 | Runtime grants | `access` |
 | Denormalized assignments | `role` |
-| App grant index | `authz_assets_access_grant` |
 | Audit events | `activity` |
 
 ## Migration Direction
@@ -874,7 +830,7 @@ The target architecture should move toward these conventions:
 1. Use `authn_*` tables only for authentication and login/session flows.
 2. Use `authz_*` tables only for authorization definitions and role-permission relationships.
 3. Use `member`, `assets`, and `access` for every runtime grant.
-4. Use `role`, `authz_assets_access_grant`, and JSON permission snapshots as read models or sync artifacts only.
+4. Use the `access` table for every runtime grant.
 5. Migrate direct `permit.permissions` flows into role-based `access` grants.
 6. Keep status and expiry checks consistent across member, asset, access, role, session, and account records.
 7. Keep HTTP responses consistent: `401` for failed authentication, `403` for denied authorization, and `404` when a resource should not be revealed.

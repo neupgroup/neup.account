@@ -28,7 +28,7 @@ model Account {
   accessAsParentAccount Access[]   @relation("AccessParentAccount")
   accessAsConnection    Access[]   @relation("AccessAssetConnection")
 
-  developedApplications   Application[]            @relation("ApplicationDeveloper")
+  developedApplications   Application[]          @relation("ApplicationDeveloper")
   brandProfile            AccountTypeBrand?
   individualProfile       AccountTypeIndividual?
   connections             Connection[]
@@ -38,18 +38,17 @@ model Account {
   neupIds                 NeupId[]
   notifications           Notification[]
   familyMembers           FamilyMember[]
-  verificationActions     Verification[]           @relation("VerificationDoneBy")
-  authzAssetsAccessGrants AuthzAssetsAccessGrant[]
+  verificationActions     Verification[]         @relation("VerificationDoneBy")
   permits                 Permit[]
-  permitTargets           Permit[]                 @relation("PermitTarget")
-  parentOwnerships        AccountOwnership[]       @relation("ChildAccount")
-  childOwnerships         AccountOwnership[]       @relation("ParentAccount")
-  linkedAccount           Account?                 @relation("LinkedAccount", fields: [linkedAccountId], references: [id])
-  linkedFrom              Account[]                @relation("LinkedAccount")
-  connectedLinkedAccounts LinkedAccount[]          @relation("LinkedAccountConnectedBy")
-  ownedLinkedAccounts     LinkedAccount[]          @relation("LinkedAccountOwner")
-  resources               Resource[]               @relation("ResourceAccount")
-  uploadedResources       Resource[]               @relation("ResourceUploader")
+  permitTargets           Permit[]               @relation("PermitTarget")
+  parentOwnerships        AccountOwnership[]     @relation("ChildAccount")
+  childOwnerships         AccountOwnership[]     @relation("ParentAccount")
+  linkedAccount           Account?               @relation("LinkedAccount", fields: [linkedAccountId], references: [id])
+  linkedFrom              Account[]              @relation("LinkedAccount")
+  connectedLinkedAccounts LinkedAccount[]        @relation("LinkedAccountConnectedBy")
+  ownedLinkedAccounts     LinkedAccount[]        @relation("LinkedAccountOwner")
+  resources               Resource[]             @relation("ResourceAccount")
+  uploadedResources       Resource[]             @relation("ResourceUploader")
 
   receivedRequests Request[]      @relation("ReceivedRequests")
   sentRequests     Request[]      @relation("SentRequests")
@@ -101,13 +100,12 @@ model Asset {
   status             String    @default("active")
   addedOn            DateTime  @default(now()) @map("added_on")
 
-  portfolio               Portfolio?               @relation(fields: [parentPortfolioId], references: [id], onDelete: Cascade, map: "assets_parent_portfolio_id_fkey")
-  parentAccount           Account?                 @relation("AssetParentAccount", fields: [parentAccountId], references: [id], onDelete: Cascade, map: "assets_parent_account_id_fkey")
-  childAccount            Account?                 @relation("AssetChildAccount", fields: [childAccountId], references: [id], onDelete: Cascade, map: "assets_child_account_id_fkey")
-  childApplication        Application?             @relation(fields: [childApplicationId], references: [id], onDelete: Cascade, map: "assets_child_application_id_fkey")
-  childConnection         Connection?              @relation(fields: [childConnectionId], references: [id], onDelete: Cascade, map: "assets_child_connection_id_fkey")
-  accessRows              Access[]
-  authzAssetsAccessGrants AuthzAssetsAccessGrant[]
+  portfolio        Portfolio?   @relation(fields: [parentPortfolioId], references: [id], onDelete: Cascade, map: "assets_parent_portfolio_id_fkey")
+  parentAccount    Account?     @relation("AssetParentAccount", fields: [parentAccountId], references: [id], onDelete: Cascade, map: "assets_parent_account_id_fkey")
+  childAccount     Account?     @relation("AssetChildAccount", fields: [childAccountId], references: [id], onDelete: Cascade, map: "assets_child_account_id_fkey")
+  childApplication Application? @relation(fields: [childApplicationId], references: [id], onDelete: Cascade, map: "assets_child_application_id_fkey")
+  childConnection  Connection?  @relation(fields: [childConnectionId], references: [id], onDelete: Cascade, map: "assets_child_connection_id_fkey")
+  accessRows       Access[]
 
   @@index([parentPortfolioId], map: "assets_parent_portfolio_id_idx", where: raw("parent_portfolio_id IS NOT NULL"))
   @@index([parentAccountId], map: "assets_parent_account_id_idx", where: raw("parent_account_id IS NOT NULL"))
@@ -609,7 +607,6 @@ model Role {
   applicableFor          Json                     @default("[]") @map("applicable_for")
   permissions            Json                     @default("[]")
   application            Application?             @relation(fields: [appId], references: [id])
-  assetsGrants           AuthzAssetsAccessGrant[]
   permissionMappings     AuthzRolePermissionMap[]
   accessRows             Access[]
   defaultForApplications Application[]            @relation("ApplicationDefaultRole")
@@ -632,26 +629,6 @@ model AuthzRolePermissionMap {
   @@index([roleId], map: "authz_role_permission_map_role_id_idx")
   @@index([permissionId], map: "authz_role_permission_map_permission_id_idx")
   @@map("authz_role_permission_map")
-}
-
-model AuthzAssetsAccessGrant {
-  id         String  @id @default(uuid())
-  asset_id   String  @map("asset_id")
-  account_id String  @map("account_id")
-  role_id    String  @map("role_id")
-  app_id     String  @map("app_id")
-  asset_type String? @map("asset_type")
-
-  asset   Asset   @relation(fields: [asset_id], references: [id], map: "authz_assets_access_grant_asset_id_fkey")
-  account Account @relation(fields: [account_id], references: [id], map: "authz_assets_access_grant_account_id_fkey")
-  role    Role    @relation(fields: [role_id], references: [id], map: "authz_assets_access_grant_role_id_fkey")
-
-  @@index([asset_id], map: "authz_assets_access_grant_asset_id_idx")
-  @@index([account_id], map: "authz_assets_access_grant_account_id_idx")
-  @@index([role_id], map: "authz_assets_access_grant_role_id_idx")
-  @@index([app_id], map: "authz_assets_access_grant_app_id_idx")
-  @@index([asset_type], map: "authz_assets_access_grant_asset_type_idx")
-  @@map("authz_assets_access_grant")
 }
 
 model Permit {

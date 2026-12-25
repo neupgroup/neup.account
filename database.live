@@ -351,18 +351,6 @@ Fields:
 .. role_id references roles.id;
 .. permission_id references permissions.id;
 
-Table: authz_assets_access_grant, Model: AuthzAssetsAccessGrant
-Fields:
-> id: String, primary key, default: uuid();
-> asset_id: String;
-> account_id: String;
-> role_id: String;
-> app_id: String;
-> asset_type: String, nullable;
-.. asset_id references assets.id;
-.. account_id references account.id;
-.. role_id references roles.id;
-
 Table: permit, Model: Permit
 Fields:
 > id: String, primary key, default: uuid();

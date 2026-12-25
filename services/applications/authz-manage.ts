@@ -857,29 +857,8 @@ async function areApplicationManagementRolesCurrent(
   return actualMappingKeys.size === expectedMappingKeys.size && Array.from(expectedMappingKeys).every((key) => actualMappingKeys.has(key));
 }
 
-function isMissingTableError(error: unknown, tableName: string): boolean {
-  if (!(error instanceof Prisma.PrismaClientKnownRequestError)) return false;
-
-  const target = error.meta?.table;
-  if (typeof target === 'string' && target === tableName) return true;
-
-  return typeof error.message === 'string' && error.message.includes(`The table \`${tableName}\` does not exist`);
-}
-
 function isUniqueConstraintError(error: unknown): boolean {
   return error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002';
-}
-
-async function countLegacyAssetGrantRowsForRole(roleId: string): Promise<number> {
-  try {
-    return await prisma.authzAssetsAccessGrant.count({ where: { role_id: roleId } });
-  } catch (error) {
-    if (isMissingTableError(error, 'public.authz_assets_access_grant')) {
-      return 0;
-    }
-
-    throw error;
-  }
 }
 
 async function validateRolePermissionSelection(
@@ -1751,7 +1730,6 @@ export async function deleteAppRole(input: {
     }
 
     const rolePayload = await getRolePayload(input.appId, input.roleId);
-    const assetGrantCount = await countLegacyAssetGrantRowsForRole(input.roleId);
     const deletionCheck = await prisma.$transaction(async (tx) => {
       const role = await tx.role.findFirst({
         where: { id: input.roleId, appId: input.appId },
@@ -1761,10 +1739,9 @@ export async function deleteAppRole(input: {
         return { canDelete: false as const, error: 'Role not found.' };
       }
 
-      const [defaultRoleCount, connectionCount, accessCount, memberRoleCount] = await Promise.all([
+      const [defaultRoleCount, connectionCount, accessCount] = await Promise.all([
         tx.application.count({ where: { defaultRoleId: input.roleId } }),
         tx.connection.count({ where: { roleId: input.roleId } }),
-        tx.access.count({ where: { roleId: input.roleId } }),
         tx.access.count({ where: { roleId: input.roleId } }),
       ]);
 
@@ -1775,7 +1752,7 @@ export async function deleteAppRole(input: {
         };
       }
 
-      const totalAssignments = connectionCount + accessCount + memberRoleCount + assetGrantCount;
+      const totalAssignments = connectionCount + accessCount;
       if (totalAssignments > 0) {
         const blockers = [
           connectionCount > 0
@@ -1783,12 +1760,6 @@ export async function deleteAppRole(input: {
             : null,
           accessCount > 0
             ? `${accessCount} access row${accessCount === 1 ? '' : 's'}`
-            : null,
-          memberRoleCount > 0
-            ? `${memberRoleCount} member-role row${memberRoleCount === 1 ? '' : 's'}`
-            : null,
-          assetGrantCount > 0
-            ? `${assetGrantCount} asset access grant${assetGrantCount === 1 ? '' : 's'}`
             : null,
         ].filter((value): value is string => Boolean(value));
 

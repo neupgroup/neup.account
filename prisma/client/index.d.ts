@@ -179,11 +179,6 @@ export type Role = $Result.DefaultSelection<Prisma.$RolePayload>
  */
 export type AuthzRolePermissionMap = $Result.DefaultSelection<Prisma.$AuthzRolePermissionMapPayload>
 /**
- * Model AuthzAssetsAccessGrant
- *
- */
-export type AuthzAssetsAccessGrant = $Result.DefaultSelection<Prisma.$AuthzAssetsAccessGrantPayload>
-/**
  * Model Permit
  *
  */
@@ -713,16 +708,6 @@ export class PrismaClient<
   get authzRolePermissionMap(): Prisma.AuthzRolePermissionMapDelegate<ExtArgs, ClientOptions>;
 
   /**
-   * `prisma.authzAssetsAccessGrant`: Exposes CRUD operations for the **AuthzAssetsAccessGrant** model.
-    * Example usage:
-    * ```ts
-    * // Fetch zero or more AuthzAssetsAccessGrants
-    * const authzAssetsAccessGrants = await prisma.authzAssetsAccessGrant.findMany()
-    * ```
-    */
-  get authzAssetsAccessGrant(): Prisma.AuthzAssetsAccessGrantDelegate<ExtArgs, ClientOptions>;
-
-  /**
    * `prisma.permit`: Exposes CRUD operations for the **Permit** model.
     * Example usage:
     * ```ts
@@ -1219,7 +1204,6 @@ export namespace Prisma {
     Permission: 'Permission',
     Role: 'Role',
     AuthzRolePermissionMap: 'AuthzRolePermissionMap',
-    AuthzAssetsAccessGrant: 'AuthzAssetsAccessGrant',
     Permit: 'Permit',
     Identity: 'Identity'
   };
@@ -1237,7 +1221,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "account" | "linkedAccount" | "portfolio" | "asset" | "member" | "resource" | "accountTypeIndividual" | "accountTypeBrand" | "systemConfig" | "authnRequest" | "activity" | "notification" | "request" | "family" | "familyMember" | "verification" | "contact" | "neupId" | "authnMethod" | "authnSession" | "applicationProvider" | "application" | "applicationDevLog" | "access" | "accountOwnership" | "connection" | "applicationBridge" | "applicationPolicy" | "permission" | "role" | "authzRolePermissionMap" | "authzAssetsAccessGrant" | "permit" | "identity"
+      modelProps: "account" | "linkedAccount" | "portfolio" | "asset" | "member" | "resource" | "accountTypeIndividual" | "accountTypeBrand" | "systemConfig" | "authnRequest" | "activity" | "notification" | "request" | "family" | "familyMember" | "verification" | "contact" | "neupId" | "authnMethod" | "authnSession" | "applicationProvider" | "application" | "applicationDevLog" | "access" | "accountOwnership" | "connection" | "applicationBridge" | "applicationPolicy" | "permission" | "role" | "authzRolePermissionMap" | "permit" | "identity"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3535,80 +3519,6 @@ export namespace Prisma {
           }
         }
       }
-      AuthzAssetsAccessGrant: {
-        payload: Prisma.$AuthzAssetsAccessGrantPayload<ExtArgs>
-        fields: Prisma.AuthzAssetsAccessGrantFieldRefs
-        operations: {
-          findUnique: {
-            args: Prisma.AuthzAssetsAccessGrantFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AuthzAssetsAccessGrantPayload> | null
-          }
-          findUniqueOrThrow: {
-            args: Prisma.AuthzAssetsAccessGrantFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AuthzAssetsAccessGrantPayload>
-          }
-          findFirst: {
-            args: Prisma.AuthzAssetsAccessGrantFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AuthzAssetsAccessGrantPayload> | null
-          }
-          findFirstOrThrow: {
-            args: Prisma.AuthzAssetsAccessGrantFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AuthzAssetsAccessGrantPayload>
-          }
-          findMany: {
-            args: Prisma.AuthzAssetsAccessGrantFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AuthzAssetsAccessGrantPayload>[]
-          }
-          create: {
-            args: Prisma.AuthzAssetsAccessGrantCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AuthzAssetsAccessGrantPayload>
-          }
-          createMany: {
-            args: Prisma.AuthzAssetsAccessGrantCreateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          createManyAndReturn: {
-            args: Prisma.AuthzAssetsAccessGrantCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AuthzAssetsAccessGrantPayload>[]
-          }
-          delete: {
-            args: Prisma.AuthzAssetsAccessGrantDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AuthzAssetsAccessGrantPayload>
-          }
-          update: {
-            args: Prisma.AuthzAssetsAccessGrantUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AuthzAssetsAccessGrantPayload>
-          }
-          deleteMany: {
-            args: Prisma.AuthzAssetsAccessGrantDeleteManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateMany: {
-            args: Prisma.AuthzAssetsAccessGrantUpdateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateManyAndReturn: {
-            args: Prisma.AuthzAssetsAccessGrantUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AuthzAssetsAccessGrantPayload>[]
-          }
-          upsert: {
-            args: Prisma.AuthzAssetsAccessGrantUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AuthzAssetsAccessGrantPayload>
-          }
-          aggregate: {
-            args: Prisma.AuthzAssetsAccessGrantAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateAuthzAssetsAccessGrant>
-          }
-          groupBy: {
-            args: Prisma.AuthzAssetsAccessGrantGroupByArgs<ExtArgs>
-            result: $Utils.Optional<AuthzAssetsAccessGrantGroupByOutputType>[]
-          }
-          count: {
-            args: Prisma.AuthzAssetsAccessGrantCountArgs<ExtArgs>
-            result: $Utils.Optional<AuthzAssetsAccessGrantCountAggregateOutputType> | number
-          }
-        }
-      }
       Permit: {
         payload: Prisma.$PermitPayload<ExtArgs>
         fields: Prisma.PermitFieldRefs
@@ -3911,7 +3821,6 @@ export namespace Prisma {
     permission?: PermissionOmit
     role?: RoleOmit
     authzRolePermissionMap?: AuthzRolePermissionMapOmit
-    authzAssetsAccessGrant?: AuthzAssetsAccessGrantOmit
     permit?: PermitOmit
     identity?: IdentityOmit
   }
@@ -4011,7 +3920,6 @@ export namespace Prisma {
     notifications: number
     familyMembers: number
     verificationActions: number
-    authzAssetsAccessGrants: number
     permits: number
     permitTargets: number
     parentOwnerships: number
@@ -4044,7 +3952,6 @@ export namespace Prisma {
     notifications?: boolean | AccountCountOutputTypeCountNotificationsArgs
     familyMembers?: boolean | AccountCountOutputTypeCountFamilyMembersArgs
     verificationActions?: boolean | AccountCountOutputTypeCountVerificationActionsArgs
-    authzAssetsAccessGrants?: boolean | AccountCountOutputTypeCountAuthzAssetsAccessGrantsArgs
     permits?: boolean | AccountCountOutputTypeCountPermitsArgs
     permitTargets?: boolean | AccountCountOutputTypeCountPermitTargetsArgs
     parentOwnerships?: boolean | AccountCountOutputTypeCountParentOwnershipsArgs
@@ -4192,13 +4099,6 @@ export namespace Prisma {
   /**
    * AccountCountOutputType without action
    */
-  export type AccountCountOutputTypeCountAuthzAssetsAccessGrantsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: AuthzAssetsAccessGrantWhereInput
-  }
-
-  /**
-   * AccountCountOutputType without action
-   */
   export type AccountCountOutputTypeCountPermitsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PermitWhereInput
   }
@@ -4336,12 +4236,10 @@ export namespace Prisma {
 
   export type AssetCountOutputType = {
     accessRows: number
-    authzAssetsAccessGrants: number
   }
 
   export type AssetCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     accessRows?: boolean | AssetCountOutputTypeCountAccessRowsArgs
-    authzAssetsAccessGrants?: boolean | AssetCountOutputTypeCountAuthzAssetsAccessGrantsArgs
   }
 
   // Custom InputTypes
@@ -4360,13 +4258,6 @@ export namespace Prisma {
    */
   export type AssetCountOutputTypeCountAccessRowsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: AccessWhereInput
-  }
-
-  /**
-   * AssetCountOutputType without action
-   */
-  export type AssetCountOutputTypeCountAuthzAssetsAccessGrantsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: AuthzAssetsAccessGrantWhereInput
   }
 
 
@@ -4651,14 +4542,12 @@ export namespace Prisma {
    */
 
   export type RoleCountOutputType = {
-    assetsGrants: number
     permissionMappings: number
     accessRows: number
     defaultForApplications: number
   }
 
   export type RoleCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    assetsGrants?: boolean | RoleCountOutputTypeCountAssetsGrantsArgs
     permissionMappings?: boolean | RoleCountOutputTypeCountPermissionMappingsArgs
     accessRows?: boolean | RoleCountOutputTypeCountAccessRowsArgs
     defaultForApplications?: boolean | RoleCountOutputTypeCountDefaultForApplicationsArgs
@@ -4673,13 +4562,6 @@ export namespace Prisma {
      * Select specific fields to fetch from the RoleCountOutputType
      */
     select?: RoleCountOutputTypeSelect<ExtArgs> | null
-  }
-
-  /**
-   * RoleCountOutputType without action
-   */
-  export type RoleCountOutputTypeCountAssetsGrantsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: AuthzAssetsAccessGrantWhereInput
   }
 
   /**
@@ -4920,7 +4802,6 @@ export namespace Prisma {
     notifications?: boolean | Account$notificationsArgs<ExtArgs>
     familyMembers?: boolean | Account$familyMembersArgs<ExtArgs>
     verificationActions?: boolean | Account$verificationActionsArgs<ExtArgs>
-    authzAssetsAccessGrants?: boolean | Account$authzAssetsAccessGrantsArgs<ExtArgs>
     permits?: boolean | Account$permitsArgs<ExtArgs>
     permitTargets?: boolean | Account$permitTargetsArgs<ExtArgs>
     parentOwnerships?: boolean | Account$parentOwnershipsArgs<ExtArgs>
@@ -4997,7 +4878,6 @@ export namespace Prisma {
     notifications?: boolean | Account$notificationsArgs<ExtArgs>
     familyMembers?: boolean | Account$familyMembersArgs<ExtArgs>
     verificationActions?: boolean | Account$verificationActionsArgs<ExtArgs>
-    authzAssetsAccessGrants?: boolean | Account$authzAssetsAccessGrantsArgs<ExtArgs>
     permits?: boolean | Account$permitsArgs<ExtArgs>
     permitTargets?: boolean | Account$permitTargetsArgs<ExtArgs>
     parentOwnerships?: boolean | Account$parentOwnershipsArgs<ExtArgs>
@@ -5043,7 +4923,6 @@ export namespace Prisma {
       notifications: Prisma.$NotificationPayload<ExtArgs>[]
       familyMembers: Prisma.$FamilyMemberPayload<ExtArgs>[]
       verificationActions: Prisma.$VerificationPayload<ExtArgs>[]
-      authzAssetsAccessGrants: Prisma.$AuthzAssetsAccessGrantPayload<ExtArgs>[]
       permits: Prisma.$PermitPayload<ExtArgs>[]
       permitTargets: Prisma.$PermitPayload<ExtArgs>[]
       parentOwnerships: Prisma.$AccountOwnershipPayload<ExtArgs>[]
@@ -5482,7 +5361,6 @@ export namespace Prisma {
     notifications<T extends Account$notificationsArgs<ExtArgs> = {}>(args?: Subset<T, Account$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     familyMembers<T extends Account$familyMembersArgs<ExtArgs> = {}>(args?: Subset<T, Account$familyMembersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FamilyMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     verificationActions<T extends Account$verificationActionsArgs<ExtArgs> = {}>(args?: Subset<T, Account$verificationActionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VerificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    authzAssetsAccessGrants<T extends Account$authzAssetsAccessGrantsArgs<ExtArgs> = {}>(args?: Subset<T, Account$authzAssetsAccessGrantsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthzAssetsAccessGrantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     permits<T extends Account$permitsArgs<ExtArgs> = {}>(args?: Subset<T, Account$permitsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PermitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     permitTargets<T extends Account$permitTargetsArgs<ExtArgs> = {}>(args?: Subset<T, Account$permitTargetsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PermitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     parentOwnerships<T extends Account$parentOwnershipsArgs<ExtArgs> = {}>(args?: Subset<T, Account$parentOwnershipsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountOwnershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -6397,30 +6275,6 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: VerificationScalarFieldEnum | VerificationScalarFieldEnum[]
-  }
-
-  /**
-   * Account.authzAssetsAccessGrants
-   */
-  export type Account$authzAssetsAccessGrantsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AuthzAssetsAccessGrant
-     */
-    select?: AuthzAssetsAccessGrantSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AuthzAssetsAccessGrant
-     */
-    omit?: AuthzAssetsAccessGrantOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AuthzAssetsAccessGrantInclude<ExtArgs> | null
-    where?: AuthzAssetsAccessGrantWhereInput
-    orderBy?: AuthzAssetsAccessGrantOrderByWithRelationInput | AuthzAssetsAccessGrantOrderByWithRelationInput[]
-    cursor?: AuthzAssetsAccessGrantWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: AuthzAssetsAccessGrantScalarFieldEnum | AuthzAssetsAccessGrantScalarFieldEnum[]
   }
 
   /**
@@ -9195,7 +9049,6 @@ export namespace Prisma {
     childApplication?: boolean | Asset$childApplicationArgs<ExtArgs>
     childConnection?: boolean | Asset$childConnectionArgs<ExtArgs>
     accessRows?: boolean | Asset$accessRowsArgs<ExtArgs>
-    authzAssetsAccessGrants?: boolean | Asset$authzAssetsAccessGrantsArgs<ExtArgs>
     _count?: boolean | AssetCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["asset"]>
 
@@ -9253,7 +9106,6 @@ export namespace Prisma {
     childApplication?: boolean | Asset$childApplicationArgs<ExtArgs>
     childConnection?: boolean | Asset$childConnectionArgs<ExtArgs>
     accessRows?: boolean | Asset$accessRowsArgs<ExtArgs>
-    authzAssetsAccessGrants?: boolean | Asset$authzAssetsAccessGrantsArgs<ExtArgs>
     _count?: boolean | AssetCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type AssetIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -9280,7 +9132,6 @@ export namespace Prisma {
       childApplication: Prisma.$ApplicationPayload<ExtArgs> | null
       childConnection: Prisma.$ConnectionPayload<ExtArgs> | null
       accessRows: Prisma.$AccessPayload<ExtArgs>[]
-      authzAssetsAccessGrants: Prisma.$AuthzAssetsAccessGrantPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -9692,7 +9543,6 @@ export namespace Prisma {
     childApplication<T extends Asset$childApplicationArgs<ExtArgs> = {}>(args?: Subset<T, Asset$childApplicationArgs<ExtArgs>>): Prisma__ApplicationClient<$Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     childConnection<T extends Asset$childConnectionArgs<ExtArgs> = {}>(args?: Subset<T, Asset$childConnectionArgs<ExtArgs>>): Prisma__ConnectionClient<$Result.GetResult<Prisma.$ConnectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     accessRows<T extends Asset$accessRowsArgs<ExtArgs> = {}>(args?: Subset<T, Asset$accessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    authzAssetsAccessGrants<T extends Asset$authzAssetsAccessGrantsArgs<ExtArgs> = {}>(args?: Subset<T, Asset$authzAssetsAccessGrantsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthzAssetsAccessGrantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -10248,30 +10098,6 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: AccessScalarFieldEnum | AccessScalarFieldEnum[]
-  }
-
-  /**
-   * Asset.authzAssetsAccessGrants
-   */
-  export type Asset$authzAssetsAccessGrantsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AuthzAssetsAccessGrant
-     */
-    select?: AuthzAssetsAccessGrantSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AuthzAssetsAccessGrant
-     */
-    omit?: AuthzAssetsAccessGrantOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AuthzAssetsAccessGrantInclude<ExtArgs> | null
-    where?: AuthzAssetsAccessGrantWhereInput
-    orderBy?: AuthzAssetsAccessGrantOrderByWithRelationInput | AuthzAssetsAccessGrantOrderByWithRelationInput[]
-    cursor?: AuthzAssetsAccessGrantWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: AuthzAssetsAccessGrantScalarFieldEnum | AuthzAssetsAccessGrantScalarFieldEnum[]
   }
 
   /**
@@ -38688,7 +38514,6 @@ export namespace Prisma {
     applicableFor?: boolean
     permissions?: boolean
     application?: boolean | Role$applicationArgs<ExtArgs>
-    assetsGrants?: boolean | Role$assetsGrantsArgs<ExtArgs>
     permissionMappings?: boolean | Role$permissionMappingsArgs<ExtArgs>
     accessRows?: boolean | Role$accessRowsArgs<ExtArgs>
     defaultForApplications?: boolean | Role$defaultForApplicationsArgs<ExtArgs>
@@ -38742,7 +38567,6 @@ export namespace Prisma {
   export type RoleOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "appId" | "scopeFor" | "scopeLevel" | "acquisitionType" | "approvalPolicy" | "pushed" | "applicableFor" | "permissions", ExtArgs["result"]["role"]>
   export type RoleInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     application?: boolean | Role$applicationArgs<ExtArgs>
-    assetsGrants?: boolean | Role$assetsGrantsArgs<ExtArgs>
     permissionMappings?: boolean | Role$permissionMappingsArgs<ExtArgs>
     accessRows?: boolean | Role$accessRowsArgs<ExtArgs>
     defaultForApplications?: boolean | Role$defaultForApplicationsArgs<ExtArgs>
@@ -38759,7 +38583,6 @@ export namespace Prisma {
     name: "Role"
     objects: {
       application: Prisma.$ApplicationPayload<ExtArgs> | null
-      assetsGrants: Prisma.$AuthzAssetsAccessGrantPayload<ExtArgs>[]
       permissionMappings: Prisma.$AuthzRolePermissionMapPayload<ExtArgs>[]
       accessRows: Prisma.$AccessPayload<ExtArgs>[]
       defaultForApplications: Prisma.$ApplicationPayload<ExtArgs>[]
@@ -39171,7 +38994,6 @@ export namespace Prisma {
   export interface Prisma__RoleClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     application<T extends Role$applicationArgs<ExtArgs> = {}>(args?: Subset<T, Role$applicationArgs<ExtArgs>>): Prisma__ApplicationClient<$Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    assetsGrants<T extends Role$assetsGrantsArgs<ExtArgs> = {}>(args?: Subset<T, Role$assetsGrantsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthzAssetsAccessGrantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     permissionMappings<T extends Role$permissionMappingsArgs<ExtArgs> = {}>(args?: Subset<T, Role$permissionMappingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthzRolePermissionMapPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     accessRows<T extends Role$accessRowsArgs<ExtArgs> = {}>(args?: Subset<T, Role$accessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     defaultForApplications<T extends Role$defaultForApplicationsArgs<ExtArgs> = {}>(args?: Subset<T, Role$defaultForApplicationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -39632,30 +39454,6 @@ export namespace Prisma {
      */
     include?: ApplicationInclude<ExtArgs> | null
     where?: ApplicationWhereInput
-  }
-
-  /**
-   * Role.assetsGrants
-   */
-  export type Role$assetsGrantsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AuthzAssetsAccessGrant
-     */
-    select?: AuthzAssetsAccessGrantSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AuthzAssetsAccessGrant
-     */
-    omit?: AuthzAssetsAccessGrantOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AuthzAssetsAccessGrantInclude<ExtArgs> | null
-    where?: AuthzAssetsAccessGrantWhereInput
-    orderBy?: AuthzAssetsAccessGrantOrderByWithRelationInput | AuthzAssetsAccessGrantOrderByWithRelationInput[]
-    cursor?: AuthzAssetsAccessGrantWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: AuthzAssetsAccessGrantScalarFieldEnum | AuthzAssetsAccessGrantScalarFieldEnum[]
   }
 
   /**
@@ -40830,1098 +40628,6 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: AuthzRolePermissionMapInclude<ExtArgs> | null
-  }
-
-
-  /**
-   * Model AuthzAssetsAccessGrant
-   */
-
-  export type AggregateAuthzAssetsAccessGrant = {
-    _count: AuthzAssetsAccessGrantCountAggregateOutputType | null
-    _min: AuthzAssetsAccessGrantMinAggregateOutputType | null
-    _max: AuthzAssetsAccessGrantMaxAggregateOutputType | null
-  }
-
-  export type AuthzAssetsAccessGrantMinAggregateOutputType = {
-    id: string | null
-    asset_id: string | null
-    account_id: string | null
-    role_id: string | null
-    app_id: string | null
-    asset_type: string | null
-  }
-
-  export type AuthzAssetsAccessGrantMaxAggregateOutputType = {
-    id: string | null
-    asset_id: string | null
-    account_id: string | null
-    role_id: string | null
-    app_id: string | null
-    asset_type: string | null
-  }
-
-  export type AuthzAssetsAccessGrantCountAggregateOutputType = {
-    id: number
-    asset_id: number
-    account_id: number
-    role_id: number
-    app_id: number
-    asset_type: number
-    _all: number
-  }
-
-
-  export type AuthzAssetsAccessGrantMinAggregateInputType = {
-    id?: true
-    asset_id?: true
-    account_id?: true
-    role_id?: true
-    app_id?: true
-    asset_type?: true
-  }
-
-  export type AuthzAssetsAccessGrantMaxAggregateInputType = {
-    id?: true
-    asset_id?: true
-    account_id?: true
-    role_id?: true
-    app_id?: true
-    asset_type?: true
-  }
-
-  export type AuthzAssetsAccessGrantCountAggregateInputType = {
-    id?: true
-    asset_id?: true
-    account_id?: true
-    role_id?: true
-    app_id?: true
-    asset_type?: true
-    _all?: true
-  }
-
-  export type AuthzAssetsAccessGrantAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which AuthzAssetsAccessGrant to aggregate.
-     */
-    where?: AuthzAssetsAccessGrantWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
-     * Determine the order of AuthzAssetsAccessGrants to fetch.
-     */
-    orderBy?: AuthzAssetsAccessGrantOrderByWithRelationInput | AuthzAssetsAccessGrantOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
-     * Sets the start position
-     */
-    cursor?: AuthzAssetsAccessGrantWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
-     * Take `±n` AuthzAssetsAccessGrants from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
-     * Skip the first `n` AuthzAssetsAccessGrants.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
-     * Count returned AuthzAssetsAccessGrants
-    **/
-    _count?: true | AuthzAssetsAccessGrantCountAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
-     * Select which fields to find the minimum value
-    **/
-    _min?: AuthzAssetsAccessGrantMinAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     *
-     * Select which fields to find the maximum value
-    **/
-    _max?: AuthzAssetsAccessGrantMaxAggregateInputType
-  }
-
-  export type GetAuthzAssetsAccessGrantAggregateType<T extends AuthzAssetsAccessGrantAggregateArgs> = {
-        [P in keyof T & keyof AggregateAuthzAssetsAccessGrant]: P extends '_count' | 'count'
-      ? T[P] extends true
-        ? number
-        : GetScalarType<T[P], AggregateAuthzAssetsAccessGrant[P]>
-      : GetScalarType<T[P], AggregateAuthzAssetsAccessGrant[P]>
-  }
-
-
-
-
-  export type AuthzAssetsAccessGrantGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: AuthzAssetsAccessGrantWhereInput
-    orderBy?: AuthzAssetsAccessGrantOrderByWithAggregationInput | AuthzAssetsAccessGrantOrderByWithAggregationInput[]
-    by: AuthzAssetsAccessGrantScalarFieldEnum[] | AuthzAssetsAccessGrantScalarFieldEnum
-    having?: AuthzAssetsAccessGrantScalarWhereWithAggregatesInput
-    take?: number
-    skip?: number
-    _count?: AuthzAssetsAccessGrantCountAggregateInputType | true
-    _min?: AuthzAssetsAccessGrantMinAggregateInputType
-    _max?: AuthzAssetsAccessGrantMaxAggregateInputType
-  }
-
-  export type AuthzAssetsAccessGrantGroupByOutputType = {
-    id: string
-    asset_id: string
-    account_id: string
-    role_id: string
-    app_id: string
-    asset_type: string | null
-    _count: AuthzAssetsAccessGrantCountAggregateOutputType | null
-    _min: AuthzAssetsAccessGrantMinAggregateOutputType | null
-    _max: AuthzAssetsAccessGrantMaxAggregateOutputType | null
-  }
-
-  type GetAuthzAssetsAccessGrantGroupByPayload<T extends AuthzAssetsAccessGrantGroupByArgs> = Prisma.PrismaPromise<
-    Array<
-      PickEnumerable<AuthzAssetsAccessGrantGroupByOutputType, T['by']> &
-        {
-          [P in ((keyof T) & (keyof AuthzAssetsAccessGrantGroupByOutputType))]: P extends '_count'
-            ? T[P] extends boolean
-              ? number
-              : GetScalarType<T[P], AuthzAssetsAccessGrantGroupByOutputType[P]>
-            : GetScalarType<T[P], AuthzAssetsAccessGrantGroupByOutputType[P]>
-        }
-      >
-    >
-
-
-  export type AuthzAssetsAccessGrantSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    asset_id?: boolean
-    account_id?: boolean
-    role_id?: boolean
-    app_id?: boolean
-    asset_type?: boolean
-    asset?: boolean | AssetDefaultArgs<ExtArgs>
-    account?: boolean | AccountDefaultArgs<ExtArgs>
-    role?: boolean | RoleDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["authzAssetsAccessGrant"]>
-
-  export type AuthzAssetsAccessGrantSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    asset_id?: boolean
-    account_id?: boolean
-    role_id?: boolean
-    app_id?: boolean
-    asset_type?: boolean
-    asset?: boolean | AssetDefaultArgs<ExtArgs>
-    account?: boolean | AccountDefaultArgs<ExtArgs>
-    role?: boolean | RoleDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["authzAssetsAccessGrant"]>
-
-  export type AuthzAssetsAccessGrantSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    asset_id?: boolean
-    account_id?: boolean
-    role_id?: boolean
-    app_id?: boolean
-    asset_type?: boolean
-    asset?: boolean | AssetDefaultArgs<ExtArgs>
-    account?: boolean | AccountDefaultArgs<ExtArgs>
-    role?: boolean | RoleDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["authzAssetsAccessGrant"]>
-
-  export type AuthzAssetsAccessGrantSelectScalar = {
-    id?: boolean
-    asset_id?: boolean
-    account_id?: boolean
-    role_id?: boolean
-    app_id?: boolean
-    asset_type?: boolean
-  }
-
-  export type AuthzAssetsAccessGrantOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "asset_id" | "account_id" | "role_id" | "app_id" | "asset_type", ExtArgs["result"]["authzAssetsAccessGrant"]>
-  export type AuthzAssetsAccessGrantInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    asset?: boolean | AssetDefaultArgs<ExtArgs>
-    account?: boolean | AccountDefaultArgs<ExtArgs>
-    role?: boolean | RoleDefaultArgs<ExtArgs>
-  }
-  export type AuthzAssetsAccessGrantIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    asset?: boolean | AssetDefaultArgs<ExtArgs>
-    account?: boolean | AccountDefaultArgs<ExtArgs>
-    role?: boolean | RoleDefaultArgs<ExtArgs>
-  }
-  export type AuthzAssetsAccessGrantIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    asset?: boolean | AssetDefaultArgs<ExtArgs>
-    account?: boolean | AccountDefaultArgs<ExtArgs>
-    role?: boolean | RoleDefaultArgs<ExtArgs>
-  }
-
-  export type $AuthzAssetsAccessGrantPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "AuthzAssetsAccessGrant"
-    objects: {
-      asset: Prisma.$AssetPayload<ExtArgs>
-      account: Prisma.$AccountPayload<ExtArgs>
-      role: Prisma.$RolePayload<ExtArgs>
-    }
-    scalars: $Extensions.GetPayloadResult<{
-      id: string
-      asset_id: string
-      account_id: string
-      role_id: string
-      app_id: string
-      asset_type: string | null
-    }, ExtArgs["result"]["authzAssetsAccessGrant"]>
-    composites: {}
-  }
-
-  type AuthzAssetsAccessGrantGetPayload<S extends boolean | null | undefined | AuthzAssetsAccessGrantDefaultArgs> = $Result.GetResult<Prisma.$AuthzAssetsAccessGrantPayload, S>
-
-  type AuthzAssetsAccessGrantCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<AuthzAssetsAccessGrantFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: AuthzAssetsAccessGrantCountAggregateInputType | true
-    }
-
-  export interface AuthzAssetsAccessGrantDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AuthzAssetsAccessGrant'], meta: { name: 'AuthzAssetsAccessGrant' } }
-    /**
-     * Find zero or one AuthzAssetsAccessGrant that matches the filter.
-     * @param {AuthzAssetsAccessGrantFindUniqueArgs} args - Arguments to find a AuthzAssetsAccessGrant
-     * @example
-     * // Get one AuthzAssetsAccessGrant
-     * const authzAssetsAccessGrant = await prisma.authzAssetsAccessGrant.findUnique({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUnique<T extends AuthzAssetsAccessGrantFindUniqueArgs>(args: SelectSubset<T, AuthzAssetsAccessGrantFindUniqueArgs<ExtArgs>>): Prisma__AuthzAssetsAccessGrantClient<$Result.GetResult<Prisma.$AuthzAssetsAccessGrantPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find one AuthzAssetsAccessGrant that matches the filter or throw an error with `error.code='P2025'`
-     * if no matches were found.
-     * @param {AuthzAssetsAccessGrantFindUniqueOrThrowArgs} args - Arguments to find a AuthzAssetsAccessGrant
-     * @example
-     * // Get one AuthzAssetsAccessGrant
-     * const authzAssetsAccessGrant = await prisma.authzAssetsAccessGrant.findUniqueOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUniqueOrThrow<T extends AuthzAssetsAccessGrantFindUniqueOrThrowArgs>(args: SelectSubset<T, AuthzAssetsAccessGrantFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AuthzAssetsAccessGrantClient<$Result.GetResult<Prisma.$AuthzAssetsAccessGrantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first AuthzAssetsAccessGrant that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {AuthzAssetsAccessGrantFindFirstArgs} args - Arguments to find a AuthzAssetsAccessGrant
-     * @example
-     * // Get one AuthzAssetsAccessGrant
-     * const authzAssetsAccessGrant = await prisma.authzAssetsAccessGrant.findFirst({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirst<T extends AuthzAssetsAccessGrantFindFirstArgs>(args?: SelectSubset<T, AuthzAssetsAccessGrantFindFirstArgs<ExtArgs>>): Prisma__AuthzAssetsAccessGrantClient<$Result.GetResult<Prisma.$AuthzAssetsAccessGrantPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first AuthzAssetsAccessGrant that matches the filter or
-     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {AuthzAssetsAccessGrantFindFirstOrThrowArgs} args - Arguments to find a AuthzAssetsAccessGrant
-     * @example
-     * // Get one AuthzAssetsAccessGrant
-     * const authzAssetsAccessGrant = await prisma.authzAssetsAccessGrant.findFirstOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirstOrThrow<T extends AuthzAssetsAccessGrantFindFirstOrThrowArgs>(args?: SelectSubset<T, AuthzAssetsAccessGrantFindFirstOrThrowArgs<ExtArgs>>): Prisma__AuthzAssetsAccessGrantClient<$Result.GetResult<Prisma.$AuthzAssetsAccessGrantPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find zero or more AuthzAssetsAccessGrants that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {AuthzAssetsAccessGrantFindManyArgs} args - Arguments to filter and select certain fields only.
-     * @example
-     * // Get all AuthzAssetsAccessGrants
-     * const authzAssetsAccessGrants = await prisma.authzAssetsAccessGrant.findMany()
-     *
-     * // Get first 10 AuthzAssetsAccessGrants
-     * const authzAssetsAccessGrants = await prisma.authzAssetsAccessGrant.findMany({ take: 10 })
-     *
-     * // Only select the `id`
-     * const authzAssetsAccessGrantWithIdOnly = await prisma.authzAssetsAccessGrant.findMany({ select: { id: true } })
-     *
-     */
-    findMany<T extends AuthzAssetsAccessGrantFindManyArgs>(args?: SelectSubset<T, AuthzAssetsAccessGrantFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthzAssetsAccessGrantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
-
-    /**
-     * Create a AuthzAssetsAccessGrant.
-     * @param {AuthzAssetsAccessGrantCreateArgs} args - Arguments to create a AuthzAssetsAccessGrant.
-     * @example
-     * // Create one AuthzAssetsAccessGrant
-     * const AuthzAssetsAccessGrant = await prisma.authzAssetsAccessGrant.create({
-     *   data: {
-     *     // ... data to create a AuthzAssetsAccessGrant
-     *   }
-     * })
-     *
-     */
-    create<T extends AuthzAssetsAccessGrantCreateArgs>(args: SelectSubset<T, AuthzAssetsAccessGrantCreateArgs<ExtArgs>>): Prisma__AuthzAssetsAccessGrantClient<$Result.GetResult<Prisma.$AuthzAssetsAccessGrantPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Create many AuthzAssetsAccessGrants.
-     * @param {AuthzAssetsAccessGrantCreateManyArgs} args - Arguments to create many AuthzAssetsAccessGrants.
-     * @example
-     * // Create many AuthzAssetsAccessGrants
-     * const authzAssetsAccessGrant = await prisma.authzAssetsAccessGrant.createMany({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     *
-     */
-    createMany<T extends AuthzAssetsAccessGrantCreateManyArgs>(args?: SelectSubset<T, AuthzAssetsAccessGrantCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create many AuthzAssetsAccessGrants and returns the data saved in the database.
-     * @param {AuthzAssetsAccessGrantCreateManyAndReturnArgs} args - Arguments to create many AuthzAssetsAccessGrants.
-     * @example
-     * // Create many AuthzAssetsAccessGrants
-     * const authzAssetsAccessGrant = await prisma.authzAssetsAccessGrant.createManyAndReturn({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     *
-     * // Create many AuthzAssetsAccessGrants and only return the `id`
-     * const authzAssetsAccessGrantWithIdOnly = await prisma.authzAssetsAccessGrant.createManyAndReturn({
-     *   select: { id: true },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     *
-     */
-    createManyAndReturn<T extends AuthzAssetsAccessGrantCreateManyAndReturnArgs>(args?: SelectSubset<T, AuthzAssetsAccessGrantCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthzAssetsAccessGrantPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Delete a AuthzAssetsAccessGrant.
-     * @param {AuthzAssetsAccessGrantDeleteArgs} args - Arguments to delete one AuthzAssetsAccessGrant.
-     * @example
-     * // Delete one AuthzAssetsAccessGrant
-     * const AuthzAssetsAccessGrant = await prisma.authzAssetsAccessGrant.delete({
-     *   where: {
-     *     // ... filter to delete one AuthzAssetsAccessGrant
-     *   }
-     * })
-     *
-     */
-    delete<T extends AuthzAssetsAccessGrantDeleteArgs>(args: SelectSubset<T, AuthzAssetsAccessGrantDeleteArgs<ExtArgs>>): Prisma__AuthzAssetsAccessGrantClient<$Result.GetResult<Prisma.$AuthzAssetsAccessGrantPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Update one AuthzAssetsAccessGrant.
-     * @param {AuthzAssetsAccessGrantUpdateArgs} args - Arguments to update one AuthzAssetsAccessGrant.
-     * @example
-     * // Update one AuthzAssetsAccessGrant
-     * const authzAssetsAccessGrant = await prisma.authzAssetsAccessGrant.update({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     *
-     */
-    update<T extends AuthzAssetsAccessGrantUpdateArgs>(args: SelectSubset<T, AuthzAssetsAccessGrantUpdateArgs<ExtArgs>>): Prisma__AuthzAssetsAccessGrantClient<$Result.GetResult<Prisma.$AuthzAssetsAccessGrantPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Delete zero or more AuthzAssetsAccessGrants.
-     * @param {AuthzAssetsAccessGrantDeleteManyArgs} args - Arguments to filter AuthzAssetsAccessGrants to delete.
-     * @example
-     * // Delete a few AuthzAssetsAccessGrants
-     * const { count } = await prisma.authzAssetsAccessGrant.deleteMany({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     *
-     */
-    deleteMany<T extends AuthzAssetsAccessGrantDeleteManyArgs>(args?: SelectSubset<T, AuthzAssetsAccessGrantDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more AuthzAssetsAccessGrants.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {AuthzAssetsAccessGrantUpdateManyArgs} args - Arguments to update one or more rows.
-     * @example
-     * // Update many AuthzAssetsAccessGrants
-     * const authzAssetsAccessGrant = await prisma.authzAssetsAccessGrant.updateMany({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     *
-     */
-    updateMany<T extends AuthzAssetsAccessGrantUpdateManyArgs>(args: SelectSubset<T, AuthzAssetsAccessGrantUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more AuthzAssetsAccessGrants and returns the data updated in the database.
-     * @param {AuthzAssetsAccessGrantUpdateManyAndReturnArgs} args - Arguments to update many AuthzAssetsAccessGrants.
-     * @example
-     * // Update many AuthzAssetsAccessGrants
-     * const authzAssetsAccessGrant = await prisma.authzAssetsAccessGrant.updateManyAndReturn({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     *
-     * // Update zero or more AuthzAssetsAccessGrants and only return the `id`
-     * const authzAssetsAccessGrantWithIdOnly = await prisma.authzAssetsAccessGrant.updateManyAndReturn({
-     *   select: { id: true },
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     *
-     */
-    updateManyAndReturn<T extends AuthzAssetsAccessGrantUpdateManyAndReturnArgs>(args: SelectSubset<T, AuthzAssetsAccessGrantUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthzAssetsAccessGrantPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Create or update one AuthzAssetsAccessGrant.
-     * @param {AuthzAssetsAccessGrantUpsertArgs} args - Arguments to update or create a AuthzAssetsAccessGrant.
-     * @example
-     * // Update or create a AuthzAssetsAccessGrant
-     * const authzAssetsAccessGrant = await prisma.authzAssetsAccessGrant.upsert({
-     *   create: {
-     *     // ... data to create a AuthzAssetsAccessGrant
-     *   },
-     *   update: {
-     *     // ... in case it already exists, update
-     *   },
-     *   where: {
-     *     // ... the filter for the AuthzAssetsAccessGrant we want to update
-     *   }
-     * })
-     */
-    upsert<T extends AuthzAssetsAccessGrantUpsertArgs>(args: SelectSubset<T, AuthzAssetsAccessGrantUpsertArgs<ExtArgs>>): Prisma__AuthzAssetsAccessGrantClient<$Result.GetResult<Prisma.$AuthzAssetsAccessGrantPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-
-    /**
-     * Count the number of AuthzAssetsAccessGrants.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {AuthzAssetsAccessGrantCountArgs} args - Arguments to filter AuthzAssetsAccessGrants to count.
-     * @example
-     * // Count the number of AuthzAssetsAccessGrants
-     * const count = await prisma.authzAssetsAccessGrant.count({
-     *   where: {
-     *     // ... the filter for the AuthzAssetsAccessGrants we want to count
-     *   }
-     * })
-    **/
-    count<T extends AuthzAssetsAccessGrantCountArgs>(
-      args?: Subset<T, AuthzAssetsAccessGrantCountArgs>,
-    ): Prisma.PrismaPromise<
-      T extends $Utils.Record<'select', any>
-        ? T['select'] extends true
-          ? number
-          : GetScalarType<T['select'], AuthzAssetsAccessGrantCountAggregateOutputType>
-        : number
-    >
-
-    /**
-     * Allows you to perform aggregations operations on a AuthzAssetsAccessGrant.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {AuthzAssetsAccessGrantAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
-     * @example
-     * // Ordered by age ascending
-     * // Where email contains prisma.io
-     * // Limited to the 10 users
-     * const aggregations = await prisma.user.aggregate({
-     *   _avg: {
-     *     age: true,
-     *   },
-     *   where: {
-     *     email: {
-     *       contains: "prisma.io",
-     *     },
-     *   },
-     *   orderBy: {
-     *     age: "asc",
-     *   },
-     *   take: 10,
-     * })
-    **/
-    aggregate<T extends AuthzAssetsAccessGrantAggregateArgs>(args: Subset<T, AuthzAssetsAccessGrantAggregateArgs>): Prisma.PrismaPromise<GetAuthzAssetsAccessGrantAggregateType<T>>
-
-    /**
-     * Group by AuthzAssetsAccessGrant.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {AuthzAssetsAccessGrantGroupByArgs} args - Group by arguments.
-     * @example
-     * // Group by city, order by createdAt, get count
-     * const result = await prisma.user.groupBy({
-     *   by: ['city', 'createdAt'],
-     *   orderBy: {
-     *     createdAt: true
-     *   },
-     *   _count: {
-     *     _all: true
-     *   },
-     * })
-     *
-    **/
-    groupBy<
-      T extends AuthzAssetsAccessGrantGroupByArgs,
-      HasSelectOrTake extends Or<
-        Extends<'skip', Keys<T>>,
-        Extends<'take', Keys<T>>
-      >,
-      OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: AuthzAssetsAccessGrantGroupByArgs['orderBy'] }
-        : { orderBy?: AuthzAssetsAccessGrantGroupByArgs['orderBy'] },
-      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
-      ByFields extends MaybeTupleToUnion<T['by']>,
-      ByValid extends Has<ByFields, OrderFields>,
-      HavingFields extends GetHavingFields<T['having']>,
-      HavingValid extends Has<ByFields, HavingFields>,
-      ByEmpty extends T['by'] extends never[] ? True : False,
-      InputErrors extends ByEmpty extends True
-      ? `Error: "by" must not be empty.`
-      : HavingValid extends False
-      ? {
-          [P in HavingFields]: P extends ByFields
-            ? never
-            : P extends string
-            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
-            : [
-                Error,
-                'Field ',
-                P,
-                ` in "having" needs to be provided in "by"`,
-              ]
-        }[HavingFields]
-      : 'take' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "take", you also need to provide "orderBy"'
-      : 'skip' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "skip", you also need to provide "orderBy"'
-      : ByValid extends True
-      ? {}
-      : {
-          [P in OrderFields]: P extends ByFields
-            ? never
-            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-        }[OrderFields]
-    >(args: SubsetIntersection<T, AuthzAssetsAccessGrantGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAuthzAssetsAccessGrantGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
-  /**
-   * Fields of the AuthzAssetsAccessGrant model
-   */
-  readonly fields: AuthzAssetsAccessGrantFieldRefs;
-  }
-
-  /**
-   * The delegate class that acts as a "Promise-like" for AuthzAssetsAccessGrant.
-   * Why is this prefixed with `Prisma__`?
-   * Because we want to prevent naming conflicts as mentioned in
-   * https://github.com/prisma/prisma-client-js/issues/707
-   */
-  export interface Prisma__AuthzAssetsAccessGrantClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
-    readonly [Symbol.toStringTag]: "PrismaPromise"
-    asset<T extends AssetDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AssetDefaultArgs<ExtArgs>>): Prisma__AssetClient<$Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    account<T extends AccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AccountDefaultArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    role<T extends RoleDefaultArgs<ExtArgs> = {}>(args?: Subset<T, RoleDefaultArgs<ExtArgs>>): Prisma__RoleClient<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    /**
-     * Attaches callbacks for the resolution and/or rejection of the Promise.
-     * @param onfulfilled The callback to execute when the Promise is resolved.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of which ever callback is executed.
-     */
-    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
-    /**
-     * Attaches a callback for only the rejection of the Promise.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of the callback.
-     */
-    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
-    /**
-     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
-     * resolved value cannot be modified from the callback.
-     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
-     * @returns A Promise for the completion of the callback.
-     */
-    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
-  }
-
-
-
-
-  /**
-   * Fields of the AuthzAssetsAccessGrant model
-   */
-  interface AuthzAssetsAccessGrantFieldRefs {
-    readonly id: FieldRef<"AuthzAssetsAccessGrant", 'String'>
-    readonly asset_id: FieldRef<"AuthzAssetsAccessGrant", 'String'>
-    readonly account_id: FieldRef<"AuthzAssetsAccessGrant", 'String'>
-    readonly role_id: FieldRef<"AuthzAssetsAccessGrant", 'String'>
-    readonly app_id: FieldRef<"AuthzAssetsAccessGrant", 'String'>
-    readonly asset_type: FieldRef<"AuthzAssetsAccessGrant", 'String'>
-  }
-
-
-  // Custom InputTypes
-  /**
-   * AuthzAssetsAccessGrant findUnique
-   */
-  export type AuthzAssetsAccessGrantFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AuthzAssetsAccessGrant
-     */
-    select?: AuthzAssetsAccessGrantSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AuthzAssetsAccessGrant
-     */
-    omit?: AuthzAssetsAccessGrantOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AuthzAssetsAccessGrantInclude<ExtArgs> | null
-    /**
-     * Filter, which AuthzAssetsAccessGrant to fetch.
-     */
-    where: AuthzAssetsAccessGrantWhereUniqueInput
-  }
-
-  /**
-   * AuthzAssetsAccessGrant findUniqueOrThrow
-   */
-  export type AuthzAssetsAccessGrantFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AuthzAssetsAccessGrant
-     */
-    select?: AuthzAssetsAccessGrantSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AuthzAssetsAccessGrant
-     */
-    omit?: AuthzAssetsAccessGrantOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AuthzAssetsAccessGrantInclude<ExtArgs> | null
-    /**
-     * Filter, which AuthzAssetsAccessGrant to fetch.
-     */
-    where: AuthzAssetsAccessGrantWhereUniqueInput
-  }
-
-  /**
-   * AuthzAssetsAccessGrant findFirst
-   */
-  export type AuthzAssetsAccessGrantFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AuthzAssetsAccessGrant
-     */
-    select?: AuthzAssetsAccessGrantSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AuthzAssetsAccessGrant
-     */
-    omit?: AuthzAssetsAccessGrantOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AuthzAssetsAccessGrantInclude<ExtArgs> | null
-    /**
-     * Filter, which AuthzAssetsAccessGrant to fetch.
-     */
-    where?: AuthzAssetsAccessGrantWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
-     * Determine the order of AuthzAssetsAccessGrants to fetch.
-     */
-    orderBy?: AuthzAssetsAccessGrantOrderByWithRelationInput | AuthzAssetsAccessGrantOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
-     * Sets the position for searching for AuthzAssetsAccessGrants.
-     */
-    cursor?: AuthzAssetsAccessGrantWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
-     * Take `±n` AuthzAssetsAccessGrants from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
-     * Skip the first `n` AuthzAssetsAccessGrants.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
-     * Filter by unique combinations of AuthzAssetsAccessGrants.
-     */
-    distinct?: AuthzAssetsAccessGrantScalarFieldEnum | AuthzAssetsAccessGrantScalarFieldEnum[]
-  }
-
-  /**
-   * AuthzAssetsAccessGrant findFirstOrThrow
-   */
-  export type AuthzAssetsAccessGrantFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AuthzAssetsAccessGrant
-     */
-    select?: AuthzAssetsAccessGrantSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AuthzAssetsAccessGrant
-     */
-    omit?: AuthzAssetsAccessGrantOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AuthzAssetsAccessGrantInclude<ExtArgs> | null
-    /**
-     * Filter, which AuthzAssetsAccessGrant to fetch.
-     */
-    where?: AuthzAssetsAccessGrantWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
-     * Determine the order of AuthzAssetsAccessGrants to fetch.
-     */
-    orderBy?: AuthzAssetsAccessGrantOrderByWithRelationInput | AuthzAssetsAccessGrantOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
-     * Sets the position for searching for AuthzAssetsAccessGrants.
-     */
-    cursor?: AuthzAssetsAccessGrantWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
-     * Take `±n` AuthzAssetsAccessGrants from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
-     * Skip the first `n` AuthzAssetsAccessGrants.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
-     * Filter by unique combinations of AuthzAssetsAccessGrants.
-     */
-    distinct?: AuthzAssetsAccessGrantScalarFieldEnum | AuthzAssetsAccessGrantScalarFieldEnum[]
-  }
-
-  /**
-   * AuthzAssetsAccessGrant findMany
-   */
-  export type AuthzAssetsAccessGrantFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AuthzAssetsAccessGrant
-     */
-    select?: AuthzAssetsAccessGrantSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AuthzAssetsAccessGrant
-     */
-    omit?: AuthzAssetsAccessGrantOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AuthzAssetsAccessGrantInclude<ExtArgs> | null
-    /**
-     * Filter, which AuthzAssetsAccessGrants to fetch.
-     */
-    where?: AuthzAssetsAccessGrantWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     *
-     * Determine the order of AuthzAssetsAccessGrants to fetch.
-     */
-    orderBy?: AuthzAssetsAccessGrantOrderByWithRelationInput | AuthzAssetsAccessGrantOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     *
-     * Sets the position for listing AuthzAssetsAccessGrants.
-     */
-    cursor?: AuthzAssetsAccessGrantWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
-     * Take `±n` AuthzAssetsAccessGrants from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     *
-     * Skip the first `n` AuthzAssetsAccessGrants.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     *
-     * Filter by unique combinations of AuthzAssetsAccessGrants.
-     */
-    distinct?: AuthzAssetsAccessGrantScalarFieldEnum | AuthzAssetsAccessGrantScalarFieldEnum[]
-  }
-
-  /**
-   * AuthzAssetsAccessGrant create
-   */
-  export type AuthzAssetsAccessGrantCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AuthzAssetsAccessGrant
-     */
-    select?: AuthzAssetsAccessGrantSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AuthzAssetsAccessGrant
-     */
-    omit?: AuthzAssetsAccessGrantOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AuthzAssetsAccessGrantInclude<ExtArgs> | null
-    /**
-     * The data needed to create a AuthzAssetsAccessGrant.
-     */
-    data: XOR<AuthzAssetsAccessGrantCreateInput, AuthzAssetsAccessGrantUncheckedCreateInput>
-  }
-
-  /**
-   * AuthzAssetsAccessGrant createMany
-   */
-  export type AuthzAssetsAccessGrantCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to create many AuthzAssetsAccessGrants.
-     */
-    data: AuthzAssetsAccessGrantCreateManyInput | AuthzAssetsAccessGrantCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * AuthzAssetsAccessGrant createManyAndReturn
-   */
-  export type AuthzAssetsAccessGrantCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AuthzAssetsAccessGrant
-     */
-    select?: AuthzAssetsAccessGrantSelectCreateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the AuthzAssetsAccessGrant
-     */
-    omit?: AuthzAssetsAccessGrantOmit<ExtArgs> | null
-    /**
-     * The data used to create many AuthzAssetsAccessGrants.
-     */
-    data: AuthzAssetsAccessGrantCreateManyInput | AuthzAssetsAccessGrantCreateManyInput[]
-    skipDuplicates?: boolean
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AuthzAssetsAccessGrantIncludeCreateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * AuthzAssetsAccessGrant update
-   */
-  export type AuthzAssetsAccessGrantUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AuthzAssetsAccessGrant
-     */
-    select?: AuthzAssetsAccessGrantSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AuthzAssetsAccessGrant
-     */
-    omit?: AuthzAssetsAccessGrantOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AuthzAssetsAccessGrantInclude<ExtArgs> | null
-    /**
-     * The data needed to update a AuthzAssetsAccessGrant.
-     */
-    data: XOR<AuthzAssetsAccessGrantUpdateInput, AuthzAssetsAccessGrantUncheckedUpdateInput>
-    /**
-     * Choose, which AuthzAssetsAccessGrant to update.
-     */
-    where: AuthzAssetsAccessGrantWhereUniqueInput
-  }
-
-  /**
-   * AuthzAssetsAccessGrant updateMany
-   */
-  export type AuthzAssetsAccessGrantUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to update AuthzAssetsAccessGrants.
-     */
-    data: XOR<AuthzAssetsAccessGrantUpdateManyMutationInput, AuthzAssetsAccessGrantUncheckedUpdateManyInput>
-    /**
-     * Filter which AuthzAssetsAccessGrants to update
-     */
-    where?: AuthzAssetsAccessGrantWhereInput
-    /**
-     * Limit how many AuthzAssetsAccessGrants to update.
-     */
-    limit?: number
-  }
-
-  /**
-   * AuthzAssetsAccessGrant updateManyAndReturn
-   */
-  export type AuthzAssetsAccessGrantUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AuthzAssetsAccessGrant
-     */
-    select?: AuthzAssetsAccessGrantSelectUpdateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the AuthzAssetsAccessGrant
-     */
-    omit?: AuthzAssetsAccessGrantOmit<ExtArgs> | null
-    /**
-     * The data used to update AuthzAssetsAccessGrants.
-     */
-    data: XOR<AuthzAssetsAccessGrantUpdateManyMutationInput, AuthzAssetsAccessGrantUncheckedUpdateManyInput>
-    /**
-     * Filter which AuthzAssetsAccessGrants to update
-     */
-    where?: AuthzAssetsAccessGrantWhereInput
-    /**
-     * Limit how many AuthzAssetsAccessGrants to update.
-     */
-    limit?: number
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AuthzAssetsAccessGrantIncludeUpdateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * AuthzAssetsAccessGrant upsert
-   */
-  export type AuthzAssetsAccessGrantUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AuthzAssetsAccessGrant
-     */
-    select?: AuthzAssetsAccessGrantSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AuthzAssetsAccessGrant
-     */
-    omit?: AuthzAssetsAccessGrantOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AuthzAssetsAccessGrantInclude<ExtArgs> | null
-    /**
-     * The filter to search for the AuthzAssetsAccessGrant to update in case it exists.
-     */
-    where: AuthzAssetsAccessGrantWhereUniqueInput
-    /**
-     * In case the AuthzAssetsAccessGrant found by the `where` argument doesn't exist, create a new AuthzAssetsAccessGrant with this data.
-     */
-    create: XOR<AuthzAssetsAccessGrantCreateInput, AuthzAssetsAccessGrantUncheckedCreateInput>
-    /**
-     * In case the AuthzAssetsAccessGrant was found with the provided `where` argument, update it with this data.
-     */
-    update: XOR<AuthzAssetsAccessGrantUpdateInput, AuthzAssetsAccessGrantUncheckedUpdateInput>
-  }
-
-  /**
-   * AuthzAssetsAccessGrant delete
-   */
-  export type AuthzAssetsAccessGrantDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AuthzAssetsAccessGrant
-     */
-    select?: AuthzAssetsAccessGrantSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AuthzAssetsAccessGrant
-     */
-    omit?: AuthzAssetsAccessGrantOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AuthzAssetsAccessGrantInclude<ExtArgs> | null
-    /**
-     * Filter which AuthzAssetsAccessGrant to delete.
-     */
-    where: AuthzAssetsAccessGrantWhereUniqueInput
-  }
-
-  /**
-   * AuthzAssetsAccessGrant deleteMany
-   */
-  export type AuthzAssetsAccessGrantDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which AuthzAssetsAccessGrants to delete
-     */
-    where?: AuthzAssetsAccessGrantWhereInput
-    /**
-     * Limit how many AuthzAssetsAccessGrants to delete.
-     */
-    limit?: number
-  }
-
-  /**
-   * AuthzAssetsAccessGrant without action
-   */
-  export type AuthzAssetsAccessGrantDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the AuthzAssetsAccessGrant
-     */
-    select?: AuthzAssetsAccessGrantSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the AuthzAssetsAccessGrant
-     */
-    omit?: AuthzAssetsAccessGrantOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AuthzAssetsAccessGrantInclude<ExtArgs> | null
   }
 
 
@@ -44571,18 +43277,6 @@ export namespace Prisma {
   export type AuthzRolePermissionMapScalarFieldEnum = (typeof AuthzRolePermissionMapScalarFieldEnum)[keyof typeof AuthzRolePermissionMapScalarFieldEnum]
 
 
-  export const AuthzAssetsAccessGrantScalarFieldEnum: {
-    id: 'id',
-    asset_id: 'asset_id',
-    account_id: 'account_id',
-    role_id: 'role_id',
-    app_id: 'app_id',
-    asset_type: 'asset_type'
-  };
-
-  export type AuthzAssetsAccessGrantScalarFieldEnum = (typeof AuthzAssetsAccessGrantScalarFieldEnum)[keyof typeof AuthzAssetsAccessGrantScalarFieldEnum]
-
-
   export const PermitScalarFieldEnum: {
     id: 'id',
     accountId: 'accountId',
@@ -44819,7 +43513,6 @@ export namespace Prisma {
     notifications?: NotificationListRelationFilter
     familyMembers?: FamilyMemberListRelationFilter
     verificationActions?: VerificationListRelationFilter
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantListRelationFilter
     permits?: PermitListRelationFilter
     permitTargets?: PermitListRelationFilter
     parentOwnerships?: AccountOwnershipListRelationFilter
@@ -44865,7 +43558,6 @@ export namespace Prisma {
     notifications?: NotificationOrderByRelationAggregateInput
     familyMembers?: FamilyMemberOrderByRelationAggregateInput
     verificationActions?: VerificationOrderByRelationAggregateInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantOrderByRelationAggregateInput
     permits?: PermitOrderByRelationAggregateInput
     permitTargets?: PermitOrderByRelationAggregateInput
     parentOwnerships?: AccountOwnershipOrderByRelationAggregateInput
@@ -44914,7 +43606,6 @@ export namespace Prisma {
     notifications?: NotificationListRelationFilter
     familyMembers?: FamilyMemberListRelationFilter
     verificationActions?: VerificationListRelationFilter
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantListRelationFilter
     permits?: PermitListRelationFilter
     permitTargets?: PermitListRelationFilter
     parentOwnerships?: AccountOwnershipListRelationFilter
@@ -45106,7 +43797,6 @@ export namespace Prisma {
     childApplication?: XOR<ApplicationNullableScalarRelationFilter, ApplicationWhereInput> | null
     childConnection?: XOR<ConnectionNullableScalarRelationFilter, ConnectionWhereInput> | null
     accessRows?: AccessListRelationFilter
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantListRelationFilter
   }
 
   export type AssetOrderByWithRelationInput = {
@@ -45125,7 +43815,6 @@ export namespace Prisma {
     childApplication?: ApplicationOrderByWithRelationInput
     childConnection?: ConnectionOrderByWithRelationInput
     accessRows?: AccessOrderByRelationAggregateInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantOrderByRelationAggregateInput
   }
 
   export type AssetWhereUniqueInput = Prisma.AtLeast<{
@@ -45147,7 +43836,6 @@ export namespace Prisma {
     childApplication?: XOR<ApplicationNullableScalarRelationFilter, ApplicationWhereInput> | null
     childConnection?: XOR<ConnectionNullableScalarRelationFilter, ConnectionWhereInput> | null
     accessRows?: AccessListRelationFilter
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantListRelationFilter
   }, "id">
 
   export type AssetOrderByWithAggregationInput = {
@@ -47047,7 +45735,6 @@ export namespace Prisma {
     applicableFor?: JsonFilter<"Role">
     permissions?: JsonFilter<"Role">
     application?: XOR<ApplicationNullableScalarRelationFilter, ApplicationWhereInput> | null
-    assetsGrants?: AuthzAssetsAccessGrantListRelationFilter
     permissionMappings?: AuthzRolePermissionMapListRelationFilter
     accessRows?: AccessListRelationFilter
     defaultForApplications?: ApplicationListRelationFilter
@@ -47066,7 +45753,6 @@ export namespace Prisma {
     applicableFor?: SortOrder
     permissions?: SortOrder
     application?: ApplicationOrderByWithRelationInput
-    assetsGrants?: AuthzAssetsAccessGrantOrderByRelationAggregateInput
     permissionMappings?: AuthzRolePermissionMapOrderByRelationAggregateInput
     accessRows?: AccessOrderByRelationAggregateInput
     defaultForApplications?: ApplicationOrderByRelationAggregateInput
@@ -47089,7 +45775,6 @@ export namespace Prisma {
     applicableFor?: JsonFilter<"Role">
     permissions?: JsonFilter<"Role">
     application?: XOR<ApplicationNullableScalarRelationFilter, ApplicationWhereInput> | null
-    assetsGrants?: AuthzAssetsAccessGrantListRelationFilter
     permissionMappings?: AuthzRolePermissionMapListRelationFilter
     accessRows?: AccessListRelationFilter
     defaultForApplications?: ApplicationListRelationFilter
@@ -47191,72 +45876,6 @@ export namespace Prisma {
     scopeFor?: StringWithAggregatesFilter<"AuthzRolePermissionMap"> | string
     scopeLevel?: StringWithAggregatesFilter<"AuthzRolePermissionMap"> | string
     createdAt?: DateTimeWithAggregatesFilter<"AuthzRolePermissionMap"> | Date | string
-  }
-
-  export type AuthzAssetsAccessGrantWhereInput = {
-    AND?: AuthzAssetsAccessGrantWhereInput | AuthzAssetsAccessGrantWhereInput[]
-    OR?: AuthzAssetsAccessGrantWhereInput[]
-    NOT?: AuthzAssetsAccessGrantWhereInput | AuthzAssetsAccessGrantWhereInput[]
-    id?: StringFilter<"AuthzAssetsAccessGrant"> | string
-    asset_id?: StringFilter<"AuthzAssetsAccessGrant"> | string
-    account_id?: StringFilter<"AuthzAssetsAccessGrant"> | string
-    role_id?: StringFilter<"AuthzAssetsAccessGrant"> | string
-    app_id?: StringFilter<"AuthzAssetsAccessGrant"> | string
-    asset_type?: StringNullableFilter<"AuthzAssetsAccessGrant"> | string | null
-    asset?: XOR<AssetScalarRelationFilter, AssetWhereInput>
-    account?: XOR<AccountScalarRelationFilter, AccountWhereInput>
-    role?: XOR<RoleScalarRelationFilter, RoleWhereInput>
-  }
-
-  export type AuthzAssetsAccessGrantOrderByWithRelationInput = {
-    id?: SortOrder
-    asset_id?: SortOrder
-    account_id?: SortOrder
-    role_id?: SortOrder
-    app_id?: SortOrder
-    asset_type?: SortOrderInput | SortOrder
-    asset?: AssetOrderByWithRelationInput
-    account?: AccountOrderByWithRelationInput
-    role?: RoleOrderByWithRelationInput
-  }
-
-  export type AuthzAssetsAccessGrantWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
-    AND?: AuthzAssetsAccessGrantWhereInput | AuthzAssetsAccessGrantWhereInput[]
-    OR?: AuthzAssetsAccessGrantWhereInput[]
-    NOT?: AuthzAssetsAccessGrantWhereInput | AuthzAssetsAccessGrantWhereInput[]
-    asset_id?: StringFilter<"AuthzAssetsAccessGrant"> | string
-    account_id?: StringFilter<"AuthzAssetsAccessGrant"> | string
-    role_id?: StringFilter<"AuthzAssetsAccessGrant"> | string
-    app_id?: StringFilter<"AuthzAssetsAccessGrant"> | string
-    asset_type?: StringNullableFilter<"AuthzAssetsAccessGrant"> | string | null
-    asset?: XOR<AssetScalarRelationFilter, AssetWhereInput>
-    account?: XOR<AccountScalarRelationFilter, AccountWhereInput>
-    role?: XOR<RoleScalarRelationFilter, RoleWhereInput>
-  }, "id">
-
-  export type AuthzAssetsAccessGrantOrderByWithAggregationInput = {
-    id?: SortOrder
-    asset_id?: SortOrder
-    account_id?: SortOrder
-    role_id?: SortOrder
-    app_id?: SortOrder
-    asset_type?: SortOrderInput | SortOrder
-    _count?: AuthzAssetsAccessGrantCountOrderByAggregateInput
-    _max?: AuthzAssetsAccessGrantMaxOrderByAggregateInput
-    _min?: AuthzAssetsAccessGrantMinOrderByAggregateInput
-  }
-
-  export type AuthzAssetsAccessGrantScalarWhereWithAggregatesInput = {
-    AND?: AuthzAssetsAccessGrantScalarWhereWithAggregatesInput | AuthzAssetsAccessGrantScalarWhereWithAggregatesInput[]
-    OR?: AuthzAssetsAccessGrantScalarWhereWithAggregatesInput[]
-    NOT?: AuthzAssetsAccessGrantScalarWhereWithAggregatesInput | AuthzAssetsAccessGrantScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"AuthzAssetsAccessGrant"> | string
-    asset_id?: StringWithAggregatesFilter<"AuthzAssetsAccessGrant"> | string
-    account_id?: StringWithAggregatesFilter<"AuthzAssetsAccessGrant"> | string
-    role_id?: StringWithAggregatesFilter<"AuthzAssetsAccessGrant"> | string
-    app_id?: StringWithAggregatesFilter<"AuthzAssetsAccessGrant"> | string
-    asset_type?: StringNullableWithAggregatesFilter<"AuthzAssetsAccessGrant"> | string | null
   }
 
   export type PermitWhereInput = {
@@ -47432,7 +46051,6 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permits?: PermitCreateNestedManyWithoutAccountInput
     permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
@@ -47478,7 +46096,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
@@ -47522,7 +46139,6 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permits?: PermitUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
@@ -47568,7 +46184,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
@@ -47757,7 +46372,6 @@ export namespace Prisma {
     childApplication?: ApplicationCreateNestedOneWithoutAssetsInput
     childConnection?: ConnectionCreateNestedOneWithoutAssetsInput
     accessRows?: AccessCreateNestedManyWithoutAssetInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAssetInput
   }
 
   export type AssetUncheckedCreateInput = {
@@ -47771,7 +46385,6 @@ export namespace Prisma {
     status?: string
     addedOn?: Date | string
     accessRows?: AccessUncheckedCreateNestedManyWithoutAssetInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAssetInput
   }
 
   export type AssetUpdateInput = {
@@ -47785,7 +46398,6 @@ export namespace Prisma {
     childApplication?: ApplicationUpdateOneWithoutAssetsNestedInput
     childConnection?: ConnectionUpdateOneWithoutAssetsNestedInput
     accessRows?: AccessUpdateManyWithoutAssetNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAssetNestedInput
   }
 
   export type AssetUncheckedUpdateInput = {
@@ -47799,7 +46411,6 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     accessRows?: AccessUncheckedUpdateManyWithoutAssetNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAssetNestedInput
   }
 
   export type AssetCreateManyInput = {
@@ -49794,7 +48405,6 @@ export namespace Prisma {
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
     application?: ApplicationCreateNestedOneWithoutRolesInput
-    assetsGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutRoleInput
     permissionMappings?: AuthzRolePermissionMapCreateNestedManyWithoutRoleInput
     accessRows?: AccessCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationCreateNestedManyWithoutDefaultRoleInput
@@ -49812,7 +48422,6 @@ export namespace Prisma {
     pushed?: boolean
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
-    assetsGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutRoleInput
     permissionMappings?: AuthzRolePermissionMapUncheckedCreateNestedManyWithoutRoleInput
     accessRows?: AccessUncheckedCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationUncheckedCreateNestedManyWithoutDefaultRoleInput
@@ -49830,7 +48439,6 @@ export namespace Prisma {
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
     application?: ApplicationUpdateOneWithoutRolesNestedInput
-    assetsGrants?: AuthzAssetsAccessGrantUpdateManyWithoutRoleNestedInput
     permissionMappings?: AuthzRolePermissionMapUpdateManyWithoutRoleNestedInput
     accessRows?: AccessUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUpdateManyWithoutDefaultRoleNestedInput
@@ -49848,7 +48456,6 @@ export namespace Prisma {
     pushed?: BoolFieldUpdateOperationsInput | boolean
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
-    assetsGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutRoleNestedInput
     permissionMappings?: AuthzRolePermissionMapUncheckedUpdateManyWithoutRoleNestedInput
     accessRows?: AccessUncheckedUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUncheckedUpdateManyWithoutDefaultRoleNestedInput
@@ -49954,66 +48561,6 @@ export namespace Prisma {
     scopeFor?: StringFieldUpdateOperationsInput | string
     scopeLevel?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type AuthzAssetsAccessGrantCreateInput = {
-    id?: string
-    app_id: string
-    asset_type?: string | null
-    asset: AssetCreateNestedOneWithoutAuthzAssetsAccessGrantsInput
-    account: AccountCreateNestedOneWithoutAuthzAssetsAccessGrantsInput
-    role: RoleCreateNestedOneWithoutAssetsGrantsInput
-  }
-
-  export type AuthzAssetsAccessGrantUncheckedCreateInput = {
-    id?: string
-    asset_id: string
-    account_id: string
-    role_id: string
-    app_id: string
-    asset_type?: string | null
-  }
-
-  export type AuthzAssetsAccessGrantUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    app_id?: StringFieldUpdateOperationsInput | string
-    asset_type?: NullableStringFieldUpdateOperationsInput | string | null
-    asset?: AssetUpdateOneRequiredWithoutAuthzAssetsAccessGrantsNestedInput
-    account?: AccountUpdateOneRequiredWithoutAuthzAssetsAccessGrantsNestedInput
-    role?: RoleUpdateOneRequiredWithoutAssetsGrantsNestedInput
-  }
-
-  export type AuthzAssetsAccessGrantUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    asset_id?: StringFieldUpdateOperationsInput | string
-    account_id?: StringFieldUpdateOperationsInput | string
-    role_id?: StringFieldUpdateOperationsInput | string
-    app_id?: StringFieldUpdateOperationsInput | string
-    asset_type?: NullableStringFieldUpdateOperationsInput | string | null
-  }
-
-  export type AuthzAssetsAccessGrantCreateManyInput = {
-    id?: string
-    asset_id: string
-    account_id: string
-    role_id: string
-    app_id: string
-    asset_type?: string | null
-  }
-
-  export type AuthzAssetsAccessGrantUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    app_id?: StringFieldUpdateOperationsInput | string
-    asset_type?: NullableStringFieldUpdateOperationsInput | string | null
-  }
-
-  export type AuthzAssetsAccessGrantUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    asset_id?: StringFieldUpdateOperationsInput | string
-    account_id?: StringFieldUpdateOperationsInput | string
-    role_id?: StringFieldUpdateOperationsInput | string
-    app_id?: StringFieldUpdateOperationsInput | string
-    asset_type?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type PermitCreateInput = {
@@ -50323,12 +48870,6 @@ export namespace Prisma {
     none?: VerificationWhereInput
   }
 
-  export type AuthzAssetsAccessGrantListRelationFilter = {
-    every?: AuthzAssetsAccessGrantWhereInput
-    some?: AuthzAssetsAccessGrantWhereInput
-    none?: AuthzAssetsAccessGrantWhereInput
-  }
-
   export type PermitListRelationFilter = {
     every?: PermitWhereInput
     some?: PermitWhereInput
@@ -50420,10 +48961,6 @@ export namespace Prisma {
   }
 
   export type VerificationOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
-  export type AuthzAssetsAccessGrantOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -51849,33 +50386,6 @@ export namespace Prisma {
     createdAt?: SortOrder
   }
 
-  export type AuthzAssetsAccessGrantCountOrderByAggregateInput = {
-    id?: SortOrder
-    asset_id?: SortOrder
-    account_id?: SortOrder
-    role_id?: SortOrder
-    app_id?: SortOrder
-    asset_type?: SortOrder
-  }
-
-  export type AuthzAssetsAccessGrantMaxOrderByAggregateInput = {
-    id?: SortOrder
-    asset_id?: SortOrder
-    account_id?: SortOrder
-    role_id?: SortOrder
-    app_id?: SortOrder
-    asset_type?: SortOrder
-  }
-
-  export type AuthzAssetsAccessGrantMinOrderByAggregateInput = {
-    id?: SortOrder
-    asset_id?: SortOrder
-    account_id?: SortOrder
-    role_id?: SortOrder
-    app_id?: SortOrder
-    asset_type?: SortOrder
-  }
-
   export type PermitCountOrderByAggregateInput = {
     id?: SortOrder
     accountId?: SortOrder
@@ -52076,13 +50586,6 @@ export namespace Prisma {
     connectOrCreate?: VerificationCreateOrConnectWithoutDoneByAccountInput | VerificationCreateOrConnectWithoutDoneByAccountInput[]
     createMany?: VerificationCreateManyDoneByAccountInputEnvelope
     connect?: VerificationWhereUniqueInput | VerificationWhereUniqueInput[]
-  }
-
-  export type AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput = {
-    create?: XOR<AuthzAssetsAccessGrantCreateWithoutAccountInput, AuthzAssetsAccessGrantUncheckedCreateWithoutAccountInput> | AuthzAssetsAccessGrantCreateWithoutAccountInput[] | AuthzAssetsAccessGrantUncheckedCreateWithoutAccountInput[]
-    connectOrCreate?: AuthzAssetsAccessGrantCreateOrConnectWithoutAccountInput | AuthzAssetsAccessGrantCreateOrConnectWithoutAccountInput[]
-    createMany?: AuthzAssetsAccessGrantCreateManyAccountInputEnvelope
-    connect?: AuthzAssetsAccessGrantWhereUniqueInput | AuthzAssetsAccessGrantWhereUniqueInput[]
   }
 
   export type PermitCreateNestedManyWithoutAccountInput = {
@@ -52310,13 +50813,6 @@ export namespace Prisma {
     connectOrCreate?: VerificationCreateOrConnectWithoutDoneByAccountInput | VerificationCreateOrConnectWithoutDoneByAccountInput[]
     createMany?: VerificationCreateManyDoneByAccountInputEnvelope
     connect?: VerificationWhereUniqueInput | VerificationWhereUniqueInput[]
-  }
-
-  export type AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput = {
-    create?: XOR<AuthzAssetsAccessGrantCreateWithoutAccountInput, AuthzAssetsAccessGrantUncheckedCreateWithoutAccountInput> | AuthzAssetsAccessGrantCreateWithoutAccountInput[] | AuthzAssetsAccessGrantUncheckedCreateWithoutAccountInput[]
-    connectOrCreate?: AuthzAssetsAccessGrantCreateOrConnectWithoutAccountInput | AuthzAssetsAccessGrantCreateOrConnectWithoutAccountInput[]
-    createMany?: AuthzAssetsAccessGrantCreateManyAccountInputEnvelope
-    connect?: AuthzAssetsAccessGrantWhereUniqueInput | AuthzAssetsAccessGrantWhereUniqueInput[]
   }
 
   export type PermitUncheckedCreateNestedManyWithoutAccountInput = {
@@ -52685,20 +51181,6 @@ export namespace Prisma {
     update?: VerificationUpdateWithWhereUniqueWithoutDoneByAccountInput | VerificationUpdateWithWhereUniqueWithoutDoneByAccountInput[]
     updateMany?: VerificationUpdateManyWithWhereWithoutDoneByAccountInput | VerificationUpdateManyWithWhereWithoutDoneByAccountInput[]
     deleteMany?: VerificationScalarWhereInput | VerificationScalarWhereInput[]
-  }
-
-  export type AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput = {
-    create?: XOR<AuthzAssetsAccessGrantCreateWithoutAccountInput, AuthzAssetsAccessGrantUncheckedCreateWithoutAccountInput> | AuthzAssetsAccessGrantCreateWithoutAccountInput[] | AuthzAssetsAccessGrantUncheckedCreateWithoutAccountInput[]
-    connectOrCreate?: AuthzAssetsAccessGrantCreateOrConnectWithoutAccountInput | AuthzAssetsAccessGrantCreateOrConnectWithoutAccountInput[]
-    upsert?: AuthzAssetsAccessGrantUpsertWithWhereUniqueWithoutAccountInput | AuthzAssetsAccessGrantUpsertWithWhereUniqueWithoutAccountInput[]
-    createMany?: AuthzAssetsAccessGrantCreateManyAccountInputEnvelope
-    set?: AuthzAssetsAccessGrantWhereUniqueInput | AuthzAssetsAccessGrantWhereUniqueInput[]
-    disconnect?: AuthzAssetsAccessGrantWhereUniqueInput | AuthzAssetsAccessGrantWhereUniqueInput[]
-    delete?: AuthzAssetsAccessGrantWhereUniqueInput | AuthzAssetsAccessGrantWhereUniqueInput[]
-    connect?: AuthzAssetsAccessGrantWhereUniqueInput | AuthzAssetsAccessGrantWhereUniqueInput[]
-    update?: AuthzAssetsAccessGrantUpdateWithWhereUniqueWithoutAccountInput | AuthzAssetsAccessGrantUpdateWithWhereUniqueWithoutAccountInput[]
-    updateMany?: AuthzAssetsAccessGrantUpdateManyWithWhereWithoutAccountInput | AuthzAssetsAccessGrantUpdateManyWithWhereWithoutAccountInput[]
-    deleteMany?: AuthzAssetsAccessGrantScalarWhereInput | AuthzAssetsAccessGrantScalarWhereInput[]
   }
 
   export type PermitUpdateManyWithoutAccountNestedInput = {
@@ -53147,20 +51629,6 @@ export namespace Prisma {
     deleteMany?: VerificationScalarWhereInput | VerificationScalarWhereInput[]
   }
 
-  export type AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput = {
-    create?: XOR<AuthzAssetsAccessGrantCreateWithoutAccountInput, AuthzAssetsAccessGrantUncheckedCreateWithoutAccountInput> | AuthzAssetsAccessGrantCreateWithoutAccountInput[] | AuthzAssetsAccessGrantUncheckedCreateWithoutAccountInput[]
-    connectOrCreate?: AuthzAssetsAccessGrantCreateOrConnectWithoutAccountInput | AuthzAssetsAccessGrantCreateOrConnectWithoutAccountInput[]
-    upsert?: AuthzAssetsAccessGrantUpsertWithWhereUniqueWithoutAccountInput | AuthzAssetsAccessGrantUpsertWithWhereUniqueWithoutAccountInput[]
-    createMany?: AuthzAssetsAccessGrantCreateManyAccountInputEnvelope
-    set?: AuthzAssetsAccessGrantWhereUniqueInput | AuthzAssetsAccessGrantWhereUniqueInput[]
-    disconnect?: AuthzAssetsAccessGrantWhereUniqueInput | AuthzAssetsAccessGrantWhereUniqueInput[]
-    delete?: AuthzAssetsAccessGrantWhereUniqueInput | AuthzAssetsAccessGrantWhereUniqueInput[]
-    connect?: AuthzAssetsAccessGrantWhereUniqueInput | AuthzAssetsAccessGrantWhereUniqueInput[]
-    update?: AuthzAssetsAccessGrantUpdateWithWhereUniqueWithoutAccountInput | AuthzAssetsAccessGrantUpdateWithWhereUniqueWithoutAccountInput[]
-    updateMany?: AuthzAssetsAccessGrantUpdateManyWithWhereWithoutAccountInput | AuthzAssetsAccessGrantUpdateManyWithWhereWithoutAccountInput[]
-    deleteMany?: AuthzAssetsAccessGrantScalarWhereInput | AuthzAssetsAccessGrantScalarWhereInput[]
-  }
-
   export type PermitUncheckedUpdateManyWithoutAccountNestedInput = {
     create?: XOR<PermitCreateWithoutAccountInput, PermitUncheckedCreateWithoutAccountInput> | PermitCreateWithoutAccountInput[] | PermitUncheckedCreateWithoutAccountInput[]
     connectOrCreate?: PermitCreateOrConnectWithoutAccountInput | PermitCreateOrConnectWithoutAccountInput[]
@@ -53536,25 +52004,11 @@ export namespace Prisma {
     connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
   }
 
-  export type AuthzAssetsAccessGrantCreateNestedManyWithoutAssetInput = {
-    create?: XOR<AuthzAssetsAccessGrantCreateWithoutAssetInput, AuthzAssetsAccessGrantUncheckedCreateWithoutAssetInput> | AuthzAssetsAccessGrantCreateWithoutAssetInput[] | AuthzAssetsAccessGrantUncheckedCreateWithoutAssetInput[]
-    connectOrCreate?: AuthzAssetsAccessGrantCreateOrConnectWithoutAssetInput | AuthzAssetsAccessGrantCreateOrConnectWithoutAssetInput[]
-    createMany?: AuthzAssetsAccessGrantCreateManyAssetInputEnvelope
-    connect?: AuthzAssetsAccessGrantWhereUniqueInput | AuthzAssetsAccessGrantWhereUniqueInput[]
-  }
-
   export type AccessUncheckedCreateNestedManyWithoutAssetInput = {
     create?: XOR<AccessCreateWithoutAssetInput, AccessUncheckedCreateWithoutAssetInput> | AccessCreateWithoutAssetInput[] | AccessUncheckedCreateWithoutAssetInput[]
     connectOrCreate?: AccessCreateOrConnectWithoutAssetInput | AccessCreateOrConnectWithoutAssetInput[]
     createMany?: AccessCreateManyAssetInputEnvelope
     connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-  }
-
-  export type AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAssetInput = {
-    create?: XOR<AuthzAssetsAccessGrantCreateWithoutAssetInput, AuthzAssetsAccessGrantUncheckedCreateWithoutAssetInput> | AuthzAssetsAccessGrantCreateWithoutAssetInput[] | AuthzAssetsAccessGrantUncheckedCreateWithoutAssetInput[]
-    connectOrCreate?: AuthzAssetsAccessGrantCreateOrConnectWithoutAssetInput | AuthzAssetsAccessGrantCreateOrConnectWithoutAssetInput[]
-    createMany?: AuthzAssetsAccessGrantCreateManyAssetInputEnvelope
-    connect?: AuthzAssetsAccessGrantWhereUniqueInput | AuthzAssetsAccessGrantWhereUniqueInput[]
   }
 
   export type EnumAssetTypeFieldUpdateOperationsInput = {
@@ -53625,20 +52079,6 @@ export namespace Prisma {
     deleteMany?: AccessScalarWhereInput | AccessScalarWhereInput[]
   }
 
-  export type AuthzAssetsAccessGrantUpdateManyWithoutAssetNestedInput = {
-    create?: XOR<AuthzAssetsAccessGrantCreateWithoutAssetInput, AuthzAssetsAccessGrantUncheckedCreateWithoutAssetInput> | AuthzAssetsAccessGrantCreateWithoutAssetInput[] | AuthzAssetsAccessGrantUncheckedCreateWithoutAssetInput[]
-    connectOrCreate?: AuthzAssetsAccessGrantCreateOrConnectWithoutAssetInput | AuthzAssetsAccessGrantCreateOrConnectWithoutAssetInput[]
-    upsert?: AuthzAssetsAccessGrantUpsertWithWhereUniqueWithoutAssetInput | AuthzAssetsAccessGrantUpsertWithWhereUniqueWithoutAssetInput[]
-    createMany?: AuthzAssetsAccessGrantCreateManyAssetInputEnvelope
-    set?: AuthzAssetsAccessGrantWhereUniqueInput | AuthzAssetsAccessGrantWhereUniqueInput[]
-    disconnect?: AuthzAssetsAccessGrantWhereUniqueInput | AuthzAssetsAccessGrantWhereUniqueInput[]
-    delete?: AuthzAssetsAccessGrantWhereUniqueInput | AuthzAssetsAccessGrantWhereUniqueInput[]
-    connect?: AuthzAssetsAccessGrantWhereUniqueInput | AuthzAssetsAccessGrantWhereUniqueInput[]
-    update?: AuthzAssetsAccessGrantUpdateWithWhereUniqueWithoutAssetInput | AuthzAssetsAccessGrantUpdateWithWhereUniqueWithoutAssetInput[]
-    updateMany?: AuthzAssetsAccessGrantUpdateManyWithWhereWithoutAssetInput | AuthzAssetsAccessGrantUpdateManyWithWhereWithoutAssetInput[]
-    deleteMany?: AuthzAssetsAccessGrantScalarWhereInput | AuthzAssetsAccessGrantScalarWhereInput[]
-  }
-
   export type AccessUncheckedUpdateManyWithoutAssetNestedInput = {
     create?: XOR<AccessCreateWithoutAssetInput, AccessUncheckedCreateWithoutAssetInput> | AccessCreateWithoutAssetInput[] | AccessUncheckedCreateWithoutAssetInput[]
     connectOrCreate?: AccessCreateOrConnectWithoutAssetInput | AccessCreateOrConnectWithoutAssetInput[]
@@ -53651,20 +52091,6 @@ export namespace Prisma {
     update?: AccessUpdateWithWhereUniqueWithoutAssetInput | AccessUpdateWithWhereUniqueWithoutAssetInput[]
     updateMany?: AccessUpdateManyWithWhereWithoutAssetInput | AccessUpdateManyWithWhereWithoutAssetInput[]
     deleteMany?: AccessScalarWhereInput | AccessScalarWhereInput[]
-  }
-
-  export type AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAssetNestedInput = {
-    create?: XOR<AuthzAssetsAccessGrantCreateWithoutAssetInput, AuthzAssetsAccessGrantUncheckedCreateWithoutAssetInput> | AuthzAssetsAccessGrantCreateWithoutAssetInput[] | AuthzAssetsAccessGrantUncheckedCreateWithoutAssetInput[]
-    connectOrCreate?: AuthzAssetsAccessGrantCreateOrConnectWithoutAssetInput | AuthzAssetsAccessGrantCreateOrConnectWithoutAssetInput[]
-    upsert?: AuthzAssetsAccessGrantUpsertWithWhereUniqueWithoutAssetInput | AuthzAssetsAccessGrantUpsertWithWhereUniqueWithoutAssetInput[]
-    createMany?: AuthzAssetsAccessGrantCreateManyAssetInputEnvelope
-    set?: AuthzAssetsAccessGrantWhereUniqueInput | AuthzAssetsAccessGrantWhereUniqueInput[]
-    disconnect?: AuthzAssetsAccessGrantWhereUniqueInput | AuthzAssetsAccessGrantWhereUniqueInput[]
-    delete?: AuthzAssetsAccessGrantWhereUniqueInput | AuthzAssetsAccessGrantWhereUniqueInput[]
-    connect?: AuthzAssetsAccessGrantWhereUniqueInput | AuthzAssetsAccessGrantWhereUniqueInput[]
-    update?: AuthzAssetsAccessGrantUpdateWithWhereUniqueWithoutAssetInput | AuthzAssetsAccessGrantUpdateWithWhereUniqueWithoutAssetInput[]
-    updateMany?: AuthzAssetsAccessGrantUpdateManyWithWhereWithoutAssetInput | AuthzAssetsAccessGrantUpdateManyWithWhereWithoutAssetInput[]
-    deleteMany?: AuthzAssetsAccessGrantScalarWhereInput | AuthzAssetsAccessGrantScalarWhereInput[]
   }
 
   export type PortfolioCreateNestedOneWithoutMembersInput = {
@@ -54973,13 +53399,6 @@ export namespace Prisma {
     connect?: ApplicationWhereUniqueInput
   }
 
-  export type AuthzAssetsAccessGrantCreateNestedManyWithoutRoleInput = {
-    create?: XOR<AuthzAssetsAccessGrantCreateWithoutRoleInput, AuthzAssetsAccessGrantUncheckedCreateWithoutRoleInput> | AuthzAssetsAccessGrantCreateWithoutRoleInput[] | AuthzAssetsAccessGrantUncheckedCreateWithoutRoleInput[]
-    connectOrCreate?: AuthzAssetsAccessGrantCreateOrConnectWithoutRoleInput | AuthzAssetsAccessGrantCreateOrConnectWithoutRoleInput[]
-    createMany?: AuthzAssetsAccessGrantCreateManyRoleInputEnvelope
-    connect?: AuthzAssetsAccessGrantWhereUniqueInput | AuthzAssetsAccessGrantWhereUniqueInput[]
-  }
-
   export type AuthzRolePermissionMapCreateNestedManyWithoutRoleInput = {
     create?: XOR<AuthzRolePermissionMapCreateWithoutRoleInput, AuthzRolePermissionMapUncheckedCreateWithoutRoleInput> | AuthzRolePermissionMapCreateWithoutRoleInput[] | AuthzRolePermissionMapUncheckedCreateWithoutRoleInput[]
     connectOrCreate?: AuthzRolePermissionMapCreateOrConnectWithoutRoleInput | AuthzRolePermissionMapCreateOrConnectWithoutRoleInput[]
@@ -54999,13 +53418,6 @@ export namespace Prisma {
     connectOrCreate?: ApplicationCreateOrConnectWithoutDefaultRoleInput | ApplicationCreateOrConnectWithoutDefaultRoleInput[]
     createMany?: ApplicationCreateManyDefaultRoleInputEnvelope
     connect?: ApplicationWhereUniqueInput | ApplicationWhereUniqueInput[]
-  }
-
-  export type AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutRoleInput = {
-    create?: XOR<AuthzAssetsAccessGrantCreateWithoutRoleInput, AuthzAssetsAccessGrantUncheckedCreateWithoutRoleInput> | AuthzAssetsAccessGrantCreateWithoutRoleInput[] | AuthzAssetsAccessGrantUncheckedCreateWithoutRoleInput[]
-    connectOrCreate?: AuthzAssetsAccessGrantCreateOrConnectWithoutRoleInput | AuthzAssetsAccessGrantCreateOrConnectWithoutRoleInput[]
-    createMany?: AuthzAssetsAccessGrantCreateManyRoleInputEnvelope
-    connect?: AuthzAssetsAccessGrantWhereUniqueInput | AuthzAssetsAccessGrantWhereUniqueInput[]
   }
 
   export type AuthzRolePermissionMapUncheckedCreateNestedManyWithoutRoleInput = {
@@ -55037,20 +53449,6 @@ export namespace Prisma {
     delete?: ApplicationWhereInput | boolean
     connect?: ApplicationWhereUniqueInput
     update?: XOR<XOR<ApplicationUpdateToOneWithWhereWithoutRolesInput, ApplicationUpdateWithoutRolesInput>, ApplicationUncheckedUpdateWithoutRolesInput>
-  }
-
-  export type AuthzAssetsAccessGrantUpdateManyWithoutRoleNestedInput = {
-    create?: XOR<AuthzAssetsAccessGrantCreateWithoutRoleInput, AuthzAssetsAccessGrantUncheckedCreateWithoutRoleInput> | AuthzAssetsAccessGrantCreateWithoutRoleInput[] | AuthzAssetsAccessGrantUncheckedCreateWithoutRoleInput[]
-    connectOrCreate?: AuthzAssetsAccessGrantCreateOrConnectWithoutRoleInput | AuthzAssetsAccessGrantCreateOrConnectWithoutRoleInput[]
-    upsert?: AuthzAssetsAccessGrantUpsertWithWhereUniqueWithoutRoleInput | AuthzAssetsAccessGrantUpsertWithWhereUniqueWithoutRoleInput[]
-    createMany?: AuthzAssetsAccessGrantCreateManyRoleInputEnvelope
-    set?: AuthzAssetsAccessGrantWhereUniqueInput | AuthzAssetsAccessGrantWhereUniqueInput[]
-    disconnect?: AuthzAssetsAccessGrantWhereUniqueInput | AuthzAssetsAccessGrantWhereUniqueInput[]
-    delete?: AuthzAssetsAccessGrantWhereUniqueInput | AuthzAssetsAccessGrantWhereUniqueInput[]
-    connect?: AuthzAssetsAccessGrantWhereUniqueInput | AuthzAssetsAccessGrantWhereUniqueInput[]
-    update?: AuthzAssetsAccessGrantUpdateWithWhereUniqueWithoutRoleInput | AuthzAssetsAccessGrantUpdateWithWhereUniqueWithoutRoleInput[]
-    updateMany?: AuthzAssetsAccessGrantUpdateManyWithWhereWithoutRoleInput | AuthzAssetsAccessGrantUpdateManyWithWhereWithoutRoleInput[]
-    deleteMany?: AuthzAssetsAccessGrantScalarWhereInput | AuthzAssetsAccessGrantScalarWhereInput[]
   }
 
   export type AuthzRolePermissionMapUpdateManyWithoutRoleNestedInput = {
@@ -55093,20 +53491,6 @@ export namespace Prisma {
     update?: ApplicationUpdateWithWhereUniqueWithoutDefaultRoleInput | ApplicationUpdateWithWhereUniqueWithoutDefaultRoleInput[]
     updateMany?: ApplicationUpdateManyWithWhereWithoutDefaultRoleInput | ApplicationUpdateManyWithWhereWithoutDefaultRoleInput[]
     deleteMany?: ApplicationScalarWhereInput | ApplicationScalarWhereInput[]
-  }
-
-  export type AuthzAssetsAccessGrantUncheckedUpdateManyWithoutRoleNestedInput = {
-    create?: XOR<AuthzAssetsAccessGrantCreateWithoutRoleInput, AuthzAssetsAccessGrantUncheckedCreateWithoutRoleInput> | AuthzAssetsAccessGrantCreateWithoutRoleInput[] | AuthzAssetsAccessGrantUncheckedCreateWithoutRoleInput[]
-    connectOrCreate?: AuthzAssetsAccessGrantCreateOrConnectWithoutRoleInput | AuthzAssetsAccessGrantCreateOrConnectWithoutRoleInput[]
-    upsert?: AuthzAssetsAccessGrantUpsertWithWhereUniqueWithoutRoleInput | AuthzAssetsAccessGrantUpsertWithWhereUniqueWithoutRoleInput[]
-    createMany?: AuthzAssetsAccessGrantCreateManyRoleInputEnvelope
-    set?: AuthzAssetsAccessGrantWhereUniqueInput | AuthzAssetsAccessGrantWhereUniqueInput[]
-    disconnect?: AuthzAssetsAccessGrantWhereUniqueInput | AuthzAssetsAccessGrantWhereUniqueInput[]
-    delete?: AuthzAssetsAccessGrantWhereUniqueInput | AuthzAssetsAccessGrantWhereUniqueInput[]
-    connect?: AuthzAssetsAccessGrantWhereUniqueInput | AuthzAssetsAccessGrantWhereUniqueInput[]
-    update?: AuthzAssetsAccessGrantUpdateWithWhereUniqueWithoutRoleInput | AuthzAssetsAccessGrantUpdateWithWhereUniqueWithoutRoleInput[]
-    updateMany?: AuthzAssetsAccessGrantUpdateManyWithWhereWithoutRoleInput | AuthzAssetsAccessGrantUpdateManyWithWhereWithoutRoleInput[]
-    deleteMany?: AuthzAssetsAccessGrantScalarWhereInput | AuthzAssetsAccessGrantScalarWhereInput[]
   }
 
   export type AuthzRolePermissionMapUncheckedUpdateManyWithoutRoleNestedInput = {
@@ -55177,48 +53561,6 @@ export namespace Prisma {
     upsert?: PermissionUpsertWithoutRoleMappingsInput
     connect?: PermissionWhereUniqueInput
     update?: XOR<XOR<PermissionUpdateToOneWithWhereWithoutRoleMappingsInput, PermissionUpdateWithoutRoleMappingsInput>, PermissionUncheckedUpdateWithoutRoleMappingsInput>
-  }
-
-  export type AssetCreateNestedOneWithoutAuthzAssetsAccessGrantsInput = {
-    create?: XOR<AssetCreateWithoutAuthzAssetsAccessGrantsInput, AssetUncheckedCreateWithoutAuthzAssetsAccessGrantsInput>
-    connectOrCreate?: AssetCreateOrConnectWithoutAuthzAssetsAccessGrantsInput
-    connect?: AssetWhereUniqueInput
-  }
-
-  export type AccountCreateNestedOneWithoutAuthzAssetsAccessGrantsInput = {
-    create?: XOR<AccountCreateWithoutAuthzAssetsAccessGrantsInput, AccountUncheckedCreateWithoutAuthzAssetsAccessGrantsInput>
-    connectOrCreate?: AccountCreateOrConnectWithoutAuthzAssetsAccessGrantsInput
-    connect?: AccountWhereUniqueInput
-  }
-
-  export type RoleCreateNestedOneWithoutAssetsGrantsInput = {
-    create?: XOR<RoleCreateWithoutAssetsGrantsInput, RoleUncheckedCreateWithoutAssetsGrantsInput>
-    connectOrCreate?: RoleCreateOrConnectWithoutAssetsGrantsInput
-    connect?: RoleWhereUniqueInput
-  }
-
-  export type AssetUpdateOneRequiredWithoutAuthzAssetsAccessGrantsNestedInput = {
-    create?: XOR<AssetCreateWithoutAuthzAssetsAccessGrantsInput, AssetUncheckedCreateWithoutAuthzAssetsAccessGrantsInput>
-    connectOrCreate?: AssetCreateOrConnectWithoutAuthzAssetsAccessGrantsInput
-    upsert?: AssetUpsertWithoutAuthzAssetsAccessGrantsInput
-    connect?: AssetWhereUniqueInput
-    update?: XOR<XOR<AssetUpdateToOneWithWhereWithoutAuthzAssetsAccessGrantsInput, AssetUpdateWithoutAuthzAssetsAccessGrantsInput>, AssetUncheckedUpdateWithoutAuthzAssetsAccessGrantsInput>
-  }
-
-  export type AccountUpdateOneRequiredWithoutAuthzAssetsAccessGrantsNestedInput = {
-    create?: XOR<AccountCreateWithoutAuthzAssetsAccessGrantsInput, AccountUncheckedCreateWithoutAuthzAssetsAccessGrantsInput>
-    connectOrCreate?: AccountCreateOrConnectWithoutAuthzAssetsAccessGrantsInput
-    upsert?: AccountUpsertWithoutAuthzAssetsAccessGrantsInput
-    connect?: AccountWhereUniqueInput
-    update?: XOR<XOR<AccountUpdateToOneWithWhereWithoutAuthzAssetsAccessGrantsInput, AccountUpdateWithoutAuthzAssetsAccessGrantsInput>, AccountUncheckedUpdateWithoutAuthzAssetsAccessGrantsInput>
-  }
-
-  export type RoleUpdateOneRequiredWithoutAssetsGrantsNestedInput = {
-    create?: XOR<RoleCreateWithoutAssetsGrantsInput, RoleUncheckedCreateWithoutAssetsGrantsInput>
-    connectOrCreate?: RoleCreateOrConnectWithoutAssetsGrantsInput
-    upsert?: RoleUpsertWithoutAssetsGrantsInput
-    connect?: RoleWhereUniqueInput
-    update?: XOR<XOR<RoleUpdateToOneWithWhereWithoutAssetsGrantsInput, RoleUpdateWithoutAssetsGrantsInput>, RoleUncheckedUpdateWithoutAssetsGrantsInput>
   }
 
   export type PermitCreatepermissionsInput = {
@@ -55610,7 +53952,6 @@ export namespace Prisma {
     childApplication?: ApplicationCreateNestedOneWithoutAssetsInput
     childConnection?: ConnectionCreateNestedOneWithoutAssetsInput
     accessRows?: AccessCreateNestedManyWithoutAssetInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAssetInput
   }
 
   export type AssetUncheckedCreateWithoutChildAccountInput = {
@@ -55623,7 +53964,6 @@ export namespace Prisma {
     status?: string
     addedOn?: Date | string
     accessRows?: AccessUncheckedCreateNestedManyWithoutAssetInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAssetInput
   }
 
   export type AssetCreateOrConnectWithoutChildAccountInput = {
@@ -55646,7 +53986,6 @@ export namespace Prisma {
     childApplication?: ApplicationCreateNestedOneWithoutAssetsInput
     childConnection?: ConnectionCreateNestedOneWithoutAssetsInput
     accessRows?: AccessCreateNestedManyWithoutAssetInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAssetInput
   }
 
   export type AssetUncheckedCreateWithoutParentAccountInput = {
@@ -55659,7 +53998,6 @@ export namespace Prisma {
     status?: string
     addedOn?: Date | string
     accessRows?: AccessUncheckedCreateNestedManyWithoutAssetInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAssetInput
   }
 
   export type AssetCreateOrConnectWithoutParentAccountInput = {
@@ -56304,32 +54642,6 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type AuthzAssetsAccessGrantCreateWithoutAccountInput = {
-    id?: string
-    app_id: string
-    asset_type?: string | null
-    asset: AssetCreateNestedOneWithoutAuthzAssetsAccessGrantsInput
-    role: RoleCreateNestedOneWithoutAssetsGrantsInput
-  }
-
-  export type AuthzAssetsAccessGrantUncheckedCreateWithoutAccountInput = {
-    id?: string
-    asset_id: string
-    role_id: string
-    app_id: string
-    asset_type?: string | null
-  }
-
-  export type AuthzAssetsAccessGrantCreateOrConnectWithoutAccountInput = {
-    where: AuthzAssetsAccessGrantWhereUniqueInput
-    create: XOR<AuthzAssetsAccessGrantCreateWithoutAccountInput, AuthzAssetsAccessGrantUncheckedCreateWithoutAccountInput>
-  }
-
-  export type AuthzAssetsAccessGrantCreateManyAccountInputEnvelope = {
-    data: AuthzAssetsAccessGrantCreateManyAccountInput | AuthzAssetsAccessGrantCreateManyAccountInput[]
-    skipDuplicates?: boolean
-  }
-
   export type PermitCreateWithoutAccountInput = {
     id?: string
     forSelf?: boolean
@@ -56471,7 +54783,6 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permits?: PermitCreateNestedManyWithoutAccountInput
     permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
@@ -56516,7 +54827,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
@@ -56564,7 +54874,6 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permits?: PermitCreateNestedManyWithoutAccountInput
     permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
@@ -56608,7 +54917,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
@@ -57383,34 +55691,6 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Verification"> | Date | string
   }
 
-  export type AuthzAssetsAccessGrantUpsertWithWhereUniqueWithoutAccountInput = {
-    where: AuthzAssetsAccessGrantWhereUniqueInput
-    update: XOR<AuthzAssetsAccessGrantUpdateWithoutAccountInput, AuthzAssetsAccessGrantUncheckedUpdateWithoutAccountInput>
-    create: XOR<AuthzAssetsAccessGrantCreateWithoutAccountInput, AuthzAssetsAccessGrantUncheckedCreateWithoutAccountInput>
-  }
-
-  export type AuthzAssetsAccessGrantUpdateWithWhereUniqueWithoutAccountInput = {
-    where: AuthzAssetsAccessGrantWhereUniqueInput
-    data: XOR<AuthzAssetsAccessGrantUpdateWithoutAccountInput, AuthzAssetsAccessGrantUncheckedUpdateWithoutAccountInput>
-  }
-
-  export type AuthzAssetsAccessGrantUpdateManyWithWhereWithoutAccountInput = {
-    where: AuthzAssetsAccessGrantScalarWhereInput
-    data: XOR<AuthzAssetsAccessGrantUpdateManyMutationInput, AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountInput>
-  }
-
-  export type AuthzAssetsAccessGrantScalarWhereInput = {
-    AND?: AuthzAssetsAccessGrantScalarWhereInput | AuthzAssetsAccessGrantScalarWhereInput[]
-    OR?: AuthzAssetsAccessGrantScalarWhereInput[]
-    NOT?: AuthzAssetsAccessGrantScalarWhereInput | AuthzAssetsAccessGrantScalarWhereInput[]
-    id?: StringFilter<"AuthzAssetsAccessGrant"> | string
-    asset_id?: StringFilter<"AuthzAssetsAccessGrant"> | string
-    account_id?: StringFilter<"AuthzAssetsAccessGrant"> | string
-    role_id?: StringFilter<"AuthzAssetsAccessGrant"> | string
-    app_id?: StringFilter<"AuthzAssetsAccessGrant"> | string
-    asset_type?: StringNullableFilter<"AuthzAssetsAccessGrant"> | string | null
-  }
-
   export type PermitUpsertWithWhereUniqueWithoutAccountInput = {
     where: PermitWhereUniqueInput
     update: XOR<PermitUpdateWithoutAccountInput, PermitUncheckedUpdateWithoutAccountInput>
@@ -57541,7 +55821,6 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permits?: PermitUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
@@ -57586,7 +55865,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
@@ -57813,7 +56091,6 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permits?: PermitCreateNestedManyWithoutAccountInput
     permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
@@ -57858,7 +56135,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
@@ -57906,7 +56182,6 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permits?: PermitCreateNestedManyWithoutAccountInput
     permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
@@ -57951,7 +56226,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
@@ -58010,7 +56284,6 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permits?: PermitUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
@@ -58055,7 +56328,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
@@ -58109,7 +56381,6 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permits?: PermitUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
@@ -58154,7 +56425,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
@@ -58196,7 +56466,6 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permits?: PermitCreateNestedManyWithoutAccountInput
     permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
@@ -58241,7 +56510,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
@@ -58303,7 +56571,6 @@ export namespace Prisma {
     childApplication?: ApplicationCreateNestedOneWithoutAssetsInput
     childConnection?: ConnectionCreateNestedOneWithoutAssetsInput
     accessRows?: AccessCreateNestedManyWithoutAssetInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAssetInput
   }
 
   export type AssetUncheckedCreateWithoutPortfolioInput = {
@@ -58316,7 +56583,6 @@ export namespace Prisma {
     status?: string
     addedOn?: Date | string
     accessRows?: AccessUncheckedCreateNestedManyWithoutAssetInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAssetInput
   }
 
   export type AssetCreateOrConnectWithoutPortfolioInput = {
@@ -58424,7 +56690,6 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permits?: PermitUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
@@ -58469,7 +56734,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
@@ -58583,7 +56847,6 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permits?: PermitCreateNestedManyWithoutAccountInput
     permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
@@ -58628,7 +56891,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
@@ -58676,7 +56938,6 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permits?: PermitCreateNestedManyWithoutAccountInput
     permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
@@ -58721,7 +56982,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
@@ -58887,32 +57147,6 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type AuthzAssetsAccessGrantCreateWithoutAssetInput = {
-    id?: string
-    app_id: string
-    asset_type?: string | null
-    account: AccountCreateNestedOneWithoutAuthzAssetsAccessGrantsInput
-    role: RoleCreateNestedOneWithoutAssetsGrantsInput
-  }
-
-  export type AuthzAssetsAccessGrantUncheckedCreateWithoutAssetInput = {
-    id?: string
-    account_id: string
-    role_id: string
-    app_id: string
-    asset_type?: string | null
-  }
-
-  export type AuthzAssetsAccessGrantCreateOrConnectWithoutAssetInput = {
-    where: AuthzAssetsAccessGrantWhereUniqueInput
-    create: XOR<AuthzAssetsAccessGrantCreateWithoutAssetInput, AuthzAssetsAccessGrantUncheckedCreateWithoutAssetInput>
-  }
-
-  export type AuthzAssetsAccessGrantCreateManyAssetInputEnvelope = {
-    data: AuthzAssetsAccessGrantCreateManyAssetInput | AuthzAssetsAccessGrantCreateManyAssetInput[]
-    skipDuplicates?: boolean
-  }
-
   export type PortfolioUpsertWithoutAssetsInput = {
     update: XOR<PortfolioUpdateWithoutAssetsInput, PortfolioUncheckedUpdateWithoutAssetsInput>
     create: XOR<PortfolioCreateWithoutAssetsInput, PortfolioUncheckedCreateWithoutAssetsInput>
@@ -58981,7 +57215,6 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permits?: PermitUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
@@ -59026,7 +57259,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
@@ -59080,7 +57312,6 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permits?: PermitUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
@@ -59125,7 +57356,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
@@ -59258,22 +57488,6 @@ export namespace Prisma {
     data: XOR<AccessUpdateManyMutationInput, AccessUncheckedUpdateManyWithoutAssetInput>
   }
 
-  export type AuthzAssetsAccessGrantUpsertWithWhereUniqueWithoutAssetInput = {
-    where: AuthzAssetsAccessGrantWhereUniqueInput
-    update: XOR<AuthzAssetsAccessGrantUpdateWithoutAssetInput, AuthzAssetsAccessGrantUncheckedUpdateWithoutAssetInput>
-    create: XOR<AuthzAssetsAccessGrantCreateWithoutAssetInput, AuthzAssetsAccessGrantUncheckedCreateWithoutAssetInput>
-  }
-
-  export type AuthzAssetsAccessGrantUpdateWithWhereUniqueWithoutAssetInput = {
-    where: AuthzAssetsAccessGrantWhereUniqueInput
-    data: XOR<AuthzAssetsAccessGrantUpdateWithoutAssetInput, AuthzAssetsAccessGrantUncheckedUpdateWithoutAssetInput>
-  }
-
-  export type AuthzAssetsAccessGrantUpdateManyWithWhereWithoutAssetInput = {
-    where: AuthzAssetsAccessGrantScalarWhereInput
-    data: XOR<AuthzAssetsAccessGrantUpdateManyMutationInput, AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAssetInput>
-  }
-
   export type PortfolioCreateWithoutMembersInput = {
     id?: string
     name: string
@@ -59325,7 +57539,6 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permits?: PermitCreateNestedManyWithoutAccountInput
     permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
@@ -59370,7 +57583,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
@@ -59418,7 +57630,6 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permits?: PermitCreateNestedManyWithoutAccountInput
     permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
@@ -59463,7 +57674,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
@@ -59607,7 +57817,6 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permits?: PermitUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
@@ -59652,7 +57861,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
@@ -59706,7 +57914,6 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permits?: PermitUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
@@ -59751,7 +57958,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
@@ -59811,7 +58017,6 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permits?: PermitCreateNestedManyWithoutAccountInput
     permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
@@ -59856,7 +58061,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
@@ -59904,7 +58108,6 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permits?: PermitCreateNestedManyWithoutAccountInput
     permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
@@ -59949,7 +58152,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
@@ -60008,7 +58210,6 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permits?: PermitUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
@@ -60053,7 +58254,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
@@ -60107,7 +58307,6 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permits?: PermitUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
@@ -60152,7 +58351,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
@@ -60194,7 +58392,6 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permits?: PermitCreateNestedManyWithoutAccountInput
     permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
@@ -60239,7 +58436,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
@@ -60298,7 +58494,6 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permits?: PermitUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
@@ -60343,7 +58538,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
@@ -60386,7 +58580,6 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permits?: PermitCreateNestedManyWithoutAccountInput
     permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
@@ -60431,7 +58624,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
@@ -60490,7 +58682,6 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permits?: PermitUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
@@ -60535,7 +58726,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
@@ -60578,7 +58768,6 @@ export namespace Prisma {
     neupIds?: NeupIdCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permits?: PermitCreateNestedManyWithoutAccountInput
     permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
@@ -60623,7 +58812,6 @@ export namespace Prisma {
     neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
@@ -60749,7 +58937,6 @@ export namespace Prisma {
     neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permits?: PermitUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
@@ -60794,7 +58981,6 @@ export namespace Prisma {
     neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
@@ -60911,7 +59097,6 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permits?: PermitCreateNestedManyWithoutAccountInput
     permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
@@ -60956,7 +59141,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
@@ -61004,7 +59188,6 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permits?: PermitCreateNestedManyWithoutAccountInput
     permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
@@ -61049,7 +59232,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
@@ -61108,7 +59290,6 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permits?: PermitUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
@@ -61153,7 +59334,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
@@ -61207,7 +59387,6 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permits?: PermitUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
@@ -61252,7 +59431,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
@@ -61349,7 +59527,6 @@ export namespace Prisma {
     neupIds?: NeupIdCreateNestedManyWithoutAccountInput
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permits?: PermitCreateNestedManyWithoutAccountInput
     permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
@@ -61394,7 +59571,6 @@ export namespace Prisma {
     neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
@@ -61476,7 +59652,6 @@ export namespace Prisma {
     neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permits?: PermitUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
@@ -61521,7 +59696,6 @@ export namespace Prisma {
     neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
@@ -61565,7 +59739,6 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permits?: PermitCreateNestedManyWithoutAccountInput
     permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
@@ -61610,7 +59783,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
@@ -61657,7 +59829,6 @@ export namespace Prisma {
     neupIds?: NeupIdCreateNestedManyWithoutAccountInput
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permits?: PermitCreateNestedManyWithoutAccountInput
     permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
@@ -61702,7 +59873,6 @@ export namespace Prisma {
     neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
@@ -61762,7 +59932,6 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permits?: PermitUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
@@ -61807,7 +59976,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
@@ -61860,7 +60028,6 @@ export namespace Prisma {
     neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permits?: PermitUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
@@ -61905,7 +60072,6 @@ export namespace Prisma {
     neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
@@ -61948,7 +60114,6 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permits?: PermitCreateNestedManyWithoutAccountInput
     permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
@@ -61993,7 +60158,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
@@ -62052,7 +60216,6 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permits?: PermitUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
@@ -62097,7 +60260,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
@@ -62140,7 +60302,6 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permits?: PermitCreateNestedManyWithoutAccountInput
     permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
@@ -62185,7 +60346,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
@@ -62244,7 +60404,6 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permits?: PermitUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
@@ -62289,7 +60448,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
@@ -62332,7 +60490,6 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permits?: PermitCreateNestedManyWithoutAccountInput
     permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
@@ -62377,7 +60534,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
@@ -62436,7 +60592,6 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permits?: PermitUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
@@ -62481,7 +60636,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
@@ -62524,7 +60678,6 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permits?: PermitCreateNestedManyWithoutAccountInput
     permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
@@ -62569,7 +60722,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
@@ -62628,7 +60780,6 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permits?: PermitUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
@@ -62673,7 +60824,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
@@ -62804,7 +60954,6 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permits?: PermitCreateNestedManyWithoutAccountInput
     permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
@@ -62849,7 +60998,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
@@ -63039,7 +61187,6 @@ export namespace Prisma {
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
     application?: ApplicationCreateNestedOneWithoutRolesInput
-    assetsGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutRoleInput
     permissionMappings?: AuthzRolePermissionMapCreateNestedManyWithoutRoleInput
     accessRows?: AccessCreateNestedManyWithoutRoleInput
   }
@@ -63056,7 +61203,6 @@ export namespace Prisma {
     pushed?: boolean
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
-    assetsGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutRoleInput
     permissionMappings?: AuthzRolePermissionMapUncheckedCreateNestedManyWithoutRoleInput
     accessRows?: AccessUncheckedCreateNestedManyWithoutRoleInput
   }
@@ -63160,7 +61306,6 @@ export namespace Prisma {
     childAccount?: AccountCreateNestedOneWithoutAssetsInput
     childConnection?: ConnectionCreateNestedOneWithoutAssetsInput
     accessRows?: AccessCreateNestedManyWithoutAssetInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAssetInput
   }
 
   export type AssetUncheckedCreateWithoutChildApplicationInput = {
@@ -63173,7 +61318,6 @@ export namespace Prisma {
     status?: string
     addedOn?: Date | string
     accessRows?: AccessUncheckedCreateNestedManyWithoutAssetInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAssetInput
   }
 
   export type AssetCreateOrConnectWithoutChildApplicationInput = {
@@ -63283,7 +61427,6 @@ export namespace Prisma {
     pushed?: boolean
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
-    assetsGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutRoleInput
     permissionMappings?: AuthzRolePermissionMapCreateNestedManyWithoutRoleInput
     accessRows?: AccessCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationCreateNestedManyWithoutDefaultRoleInput
@@ -63300,7 +61443,6 @@ export namespace Prisma {
     pushed?: boolean
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
-    assetsGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutRoleInput
     permissionMappings?: AuthzRolePermissionMapUncheckedCreateNestedManyWithoutRoleInput
     accessRows?: AccessUncheckedCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationUncheckedCreateNestedManyWithoutDefaultRoleInput
@@ -63465,7 +61607,6 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permits?: PermitUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
@@ -63510,7 +61651,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
@@ -63662,7 +61802,6 @@ export namespace Prisma {
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
     application?: ApplicationUpdateOneWithoutRolesNestedInput
-    assetsGrants?: AuthzAssetsAccessGrantUpdateManyWithoutRoleNestedInput
     permissionMappings?: AuthzRolePermissionMapUpdateManyWithoutRoleNestedInput
     accessRows?: AccessUpdateManyWithoutRoleNestedInput
   }
@@ -63679,7 +61818,6 @@ export namespace Prisma {
     pushed?: BoolFieldUpdateOperationsInput | boolean
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
-    assetsGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutRoleNestedInput
     permissionMappings?: AuthzRolePermissionMapUncheckedUpdateManyWithoutRoleNestedInput
     accessRows?: AccessUncheckedUpdateManyWithoutRoleNestedInput
   }
@@ -64129,7 +62267,6 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permits?: PermitCreateNestedManyWithoutAccountInput
     permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
@@ -64174,7 +62311,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
@@ -64204,7 +62340,6 @@ export namespace Prisma {
     childAccount?: AccountCreateNestedOneWithoutAssetsInput
     childApplication?: ApplicationCreateNestedOneWithoutAssetsInput
     childConnection?: ConnectionCreateNestedOneWithoutAssetsInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAssetInput
   }
 
   export type AssetUncheckedCreateWithoutAccessRowsInput = {
@@ -64217,7 +62352,6 @@ export namespace Prisma {
     childConnectionId?: string | null
     status?: string
     addedOn?: Date | string
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAssetInput
   }
 
   export type AssetCreateOrConnectWithoutAccessRowsInput = {
@@ -64320,7 +62454,6 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permits?: PermitCreateNestedManyWithoutAccountInput
     permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
@@ -64365,7 +62498,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
@@ -64413,7 +62545,6 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permits?: PermitCreateNestedManyWithoutAccountInput
     permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
@@ -64458,7 +62589,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
@@ -64529,7 +62659,6 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permits?: PermitCreateNestedManyWithoutAccountInput
     permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
@@ -64574,7 +62703,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
@@ -64606,7 +62734,6 @@ export namespace Prisma {
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
     application?: ApplicationCreateNestedOneWithoutRolesInput
-    assetsGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutRoleInput
     permissionMappings?: AuthzRolePermissionMapCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationCreateNestedManyWithoutDefaultRoleInput
   }
@@ -64623,7 +62750,6 @@ export namespace Prisma {
     pushed?: boolean
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
-    assetsGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutRoleInput
     permissionMappings?: AuthzRolePermissionMapUncheckedCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationUncheckedCreateNestedManyWithoutDefaultRoleInput
   }
@@ -64705,7 +62831,6 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permits?: PermitUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
@@ -64750,7 +62875,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
@@ -64786,7 +62910,6 @@ export namespace Prisma {
     childAccount?: AccountUpdateOneWithoutAssetsNestedInput
     childApplication?: ApplicationUpdateOneWithoutAssetsNestedInput
     childConnection?: ConnectionUpdateOneWithoutAssetsNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAssetNestedInput
   }
 
   export type AssetUncheckedUpdateWithoutAccessRowsInput = {
@@ -64799,7 +62922,6 @@ export namespace Prisma {
     childConnectionId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAssetNestedInput
   }
 
   export type ApplicationUpsertWithoutAccessRowsInput = {
@@ -64914,7 +63036,6 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permits?: PermitUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
@@ -64959,7 +63080,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
@@ -65013,7 +63133,6 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permits?: PermitUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
@@ -65058,7 +63177,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
@@ -65141,7 +63259,6 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permits?: PermitUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
@@ -65186,7 +63303,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
@@ -65224,7 +63340,6 @@ export namespace Prisma {
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
     application?: ApplicationUpdateOneWithoutRolesNestedInput
-    assetsGrants?: AuthzAssetsAccessGrantUpdateManyWithoutRoleNestedInput
     permissionMappings?: AuthzRolePermissionMapUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUpdateManyWithoutDefaultRoleNestedInput
   }
@@ -65241,7 +63356,6 @@ export namespace Prisma {
     pushed?: BoolFieldUpdateOperationsInput | boolean
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
-    assetsGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutRoleNestedInput
     permissionMappings?: AuthzRolePermissionMapUncheckedUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUncheckedUpdateManyWithoutDefaultRoleNestedInput
   }
@@ -65275,7 +63389,6 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permits?: PermitCreateNestedManyWithoutAccountInput
     permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
@@ -65320,7 +63433,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
@@ -65368,7 +63480,6 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permits?: PermitCreateNestedManyWithoutAccountInput
     permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
@@ -65413,7 +63524,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
@@ -65472,7 +63582,6 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permits?: PermitUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
@@ -65517,7 +63626,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
@@ -65571,7 +63679,6 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permits?: PermitUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
@@ -65616,7 +63723,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
@@ -65658,7 +63764,6 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permits?: PermitCreateNestedManyWithoutAccountInput
     permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
@@ -65703,7 +63808,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
@@ -65800,7 +63904,6 @@ export namespace Prisma {
     childAccount?: AccountCreateNestedOneWithoutAssetsInput
     childApplication?: ApplicationCreateNestedOneWithoutAssetsInput
     accessRows?: AccessCreateNestedManyWithoutAssetInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAssetInput
   }
 
   export type AssetUncheckedCreateWithoutChildConnectionInput = {
@@ -65813,7 +63916,6 @@ export namespace Prisma {
     status?: string
     addedOn?: Date | string
     accessRows?: AccessUncheckedCreateNestedManyWithoutAssetInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAssetInput
   }
 
   export type AssetCreateOrConnectWithoutChildConnectionInput = {
@@ -65865,7 +63967,6 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permits?: PermitUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
@@ -65910,7 +64011,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
@@ -66555,32 +64655,6 @@ export namespace Prisma {
     create: XOR<ApplicationCreateWithoutRolesInput, ApplicationUncheckedCreateWithoutRolesInput>
   }
 
-  export type AuthzAssetsAccessGrantCreateWithoutRoleInput = {
-    id?: string
-    app_id: string
-    asset_type?: string | null
-    asset: AssetCreateNestedOneWithoutAuthzAssetsAccessGrantsInput
-    account: AccountCreateNestedOneWithoutAuthzAssetsAccessGrantsInput
-  }
-
-  export type AuthzAssetsAccessGrantUncheckedCreateWithoutRoleInput = {
-    id?: string
-    asset_id: string
-    account_id: string
-    app_id: string
-    asset_type?: string | null
-  }
-
-  export type AuthzAssetsAccessGrantCreateOrConnectWithoutRoleInput = {
-    where: AuthzAssetsAccessGrantWhereUniqueInput
-    create: XOR<AuthzAssetsAccessGrantCreateWithoutRoleInput, AuthzAssetsAccessGrantUncheckedCreateWithoutRoleInput>
-  }
-
-  export type AuthzAssetsAccessGrantCreateManyRoleInputEnvelope = {
-    data: AuthzAssetsAccessGrantCreateManyRoleInput | AuthzAssetsAccessGrantCreateManyRoleInput[]
-    skipDuplicates?: boolean
-  }
-
   export type AuthzRolePermissionMapCreateWithoutRoleInput = {
     id?: string
     scopeFor: string
@@ -66808,22 +64882,6 @@ export namespace Prisma {
     devLogs?: ApplicationDevLogUncheckedUpdateManyWithoutApplicationNestedInput
   }
 
-  export type AuthzAssetsAccessGrantUpsertWithWhereUniqueWithoutRoleInput = {
-    where: AuthzAssetsAccessGrantWhereUniqueInput
-    update: XOR<AuthzAssetsAccessGrantUpdateWithoutRoleInput, AuthzAssetsAccessGrantUncheckedUpdateWithoutRoleInput>
-    create: XOR<AuthzAssetsAccessGrantCreateWithoutRoleInput, AuthzAssetsAccessGrantUncheckedCreateWithoutRoleInput>
-  }
-
-  export type AuthzAssetsAccessGrantUpdateWithWhereUniqueWithoutRoleInput = {
-    where: AuthzAssetsAccessGrantWhereUniqueInput
-    data: XOR<AuthzAssetsAccessGrantUpdateWithoutRoleInput, AuthzAssetsAccessGrantUncheckedUpdateWithoutRoleInput>
-  }
-
-  export type AuthzAssetsAccessGrantUpdateManyWithWhereWithoutRoleInput = {
-    where: AuthzAssetsAccessGrantScalarWhereInput
-    data: XOR<AuthzAssetsAccessGrantUpdateManyMutationInput, AuthzAssetsAccessGrantUncheckedUpdateManyWithoutRoleInput>
-  }
-
   export type AuthzRolePermissionMapUpsertWithWhereUniqueWithoutRoleInput = {
     where: AuthzRolePermissionMapWhereUniqueInput
     update: XOR<AuthzRolePermissionMapUpdateWithoutRoleInput, AuthzRolePermissionMapUncheckedUpdateWithoutRoleInput>
@@ -66884,7 +64942,6 @@ export namespace Prisma {
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
     application?: ApplicationCreateNestedOneWithoutRolesInput
-    assetsGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutRoleInput
     accessRows?: AccessCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationCreateNestedManyWithoutDefaultRoleInput
   }
@@ -66901,7 +64958,6 @@ export namespace Prisma {
     pushed?: boolean
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
-    assetsGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutRoleInput
     accessRows?: AccessUncheckedCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationUncheckedCreateNestedManyWithoutDefaultRoleInput
   }
@@ -66965,7 +65021,6 @@ export namespace Prisma {
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
     application?: ApplicationUpdateOneWithoutRolesNestedInput
-    assetsGrants?: AuthzAssetsAccessGrantUpdateManyWithoutRoleNestedInput
     accessRows?: AccessUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUpdateManyWithoutDefaultRoleNestedInput
   }
@@ -66982,7 +65037,6 @@ export namespace Prisma {
     pushed?: BoolFieldUpdateOperationsInput | boolean
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
-    assetsGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutRoleNestedInput
     accessRows?: AccessUncheckedUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUncheckedUpdateManyWithoutDefaultRoleNestedInput
   }
@@ -67024,350 +65078,6 @@ export namespace Prisma {
     tag?: NullableJsonNullValueInput | InputJsonValue
   }
 
-  export type AssetCreateWithoutAuthzAssetsAccessGrantsInput = {
-    id?: string
-    type: $Enums.AssetType
-    status?: string
-    addedOn?: Date | string
-    portfolio?: PortfolioCreateNestedOneWithoutAssetsInput
-    parentAccount?: AccountCreateNestedOneWithoutParentAssetsInput
-    childAccount?: AccountCreateNestedOneWithoutAssetsInput
-    childApplication?: ApplicationCreateNestedOneWithoutAssetsInput
-    childConnection?: ConnectionCreateNestedOneWithoutAssetsInput
-    accessRows?: AccessCreateNestedManyWithoutAssetInput
-  }
-
-  export type AssetUncheckedCreateWithoutAuthzAssetsAccessGrantsInput = {
-    id?: string
-    parentPortfolioId?: string | null
-    parentAccountId?: string | null
-    type: $Enums.AssetType
-    childAccountId?: string | null
-    childApplicationId?: string | null
-    childConnectionId?: string | null
-    status?: string
-    addedOn?: Date | string
-    accessRows?: AccessUncheckedCreateNestedManyWithoutAssetInput
-  }
-
-  export type AssetCreateOrConnectWithoutAuthzAssetsAccessGrantsInput = {
-    where: AssetWhereUniqueInput
-    create: XOR<AssetCreateWithoutAuthzAssetsAccessGrantsInput, AssetUncheckedCreateWithoutAuthzAssetsAccessGrantsInput>
-  }
-
-  export type AccountCreateWithoutAuthzAssetsAccessGrantsInput = {
-    id?: string
-    displayName?: string | null
-    accountType?: string
-    displayImage?: string | null
-    status?: string | null
-    isVerified?: boolean
-    details?: NullableJsonNullValueInput | InputJsonValue
-    createdAt?: Date | string
-    portfolio?: PortfolioCreateNestedOneWithoutAccountInput
-    assets?: AssetCreateNestedManyWithoutChildAccountInput
-    parentAssets?: AssetCreateNestedManyWithoutParentAccountInput
-    memberAccounts?: MemberCreateNestedManyWithoutChildAccountInput
-    parentMemberAccounts?: MemberCreateNestedManyWithoutParentAccountInput
-    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
-    accessAsAssetAccount?: AccessCreateNestedManyWithoutAssetAccountInput
-    accessAsParentAccount?: AccessCreateNestedManyWithoutParentAccountInput
-    accessAsConnection?: AccessCreateNestedManyWithoutAssetConnectionInput
-    developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
-    brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
-    individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
-    connections?: ConnectionCreateNestedManyWithoutAccountInput
-    authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
-    sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
-    contacts?: ContactCreateNestedManyWithoutAccountInput
-    neupIds?: NeupIdCreateNestedManyWithoutAccountInput
-    notifications?: NotificationCreateNestedManyWithoutAccountInput
-    familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
-    verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    permits?: PermitCreateNestedManyWithoutAccountInput
-    permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
-    parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
-    childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
-    linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
-    linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
-    resources?: ResourceCreateNestedManyWithoutAccountInput
-    uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
-    receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
-    sentRequests?: RequestCreateNestedManyWithoutSenderInput
-    verifications?: VerificationCreateNestedManyWithoutAccountInput
-  }
-
-  export type AccountUncheckedCreateWithoutAuthzAssetsAccessGrantsInput = {
-    id?: string
-    displayName?: string | null
-    accountType?: string
-    displayImage?: string | null
-    status?: string | null
-    isVerified?: boolean
-    details?: NullableJsonNullValueInput | InputJsonValue
-    createdAt?: Date | string
-    linkedAccountId?: string | null
-    portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
-    assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
-    parentAssets?: AssetUncheckedCreateNestedManyWithoutParentAccountInput
-    memberAccounts?: MemberUncheckedCreateNestedManyWithoutChildAccountInput
-    parentMemberAccounts?: MemberUncheckedCreateNestedManyWithoutParentAccountInput
-    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
-    accessAsAssetAccount?: AccessUncheckedCreateNestedManyWithoutAssetAccountInput
-    accessAsParentAccount?: AccessUncheckedCreateNestedManyWithoutParentAccountInput
-    accessAsConnection?: AccessUncheckedCreateNestedManyWithoutAssetConnectionInput
-    developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
-    brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
-    individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
-    connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
-    authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
-    sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
-    contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
-    neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
-    notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
-    familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
-    verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
-    permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
-    parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
-    childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
-    linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
-    resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
-    uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
-    receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
-    sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
-    verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
-  }
-
-  export type AccountCreateOrConnectWithoutAuthzAssetsAccessGrantsInput = {
-    where: AccountWhereUniqueInput
-    create: XOR<AccountCreateWithoutAuthzAssetsAccessGrantsInput, AccountUncheckedCreateWithoutAuthzAssetsAccessGrantsInput>
-  }
-
-  export type RoleCreateWithoutAssetsGrantsInput = {
-    id?: string
-    name: string
-    description?: string | null
-    scopeFor?: JsonNullValueInput | InputJsonValue
-    scopeLevel?: string
-    acquisitionType?: string
-    approvalPolicy?: string
-    pushed?: boolean
-    applicableFor?: JsonNullValueInput | InputJsonValue
-    permissions?: JsonNullValueInput | InputJsonValue
-    application?: ApplicationCreateNestedOneWithoutRolesInput
-    permissionMappings?: AuthzRolePermissionMapCreateNestedManyWithoutRoleInput
-    accessRows?: AccessCreateNestedManyWithoutRoleInput
-    defaultForApplications?: ApplicationCreateNestedManyWithoutDefaultRoleInput
-  }
-
-  export type RoleUncheckedCreateWithoutAssetsGrantsInput = {
-    id?: string
-    name: string
-    description?: string | null
-    appId?: string | null
-    scopeFor?: JsonNullValueInput | InputJsonValue
-    scopeLevel?: string
-    acquisitionType?: string
-    approvalPolicy?: string
-    pushed?: boolean
-    applicableFor?: JsonNullValueInput | InputJsonValue
-    permissions?: JsonNullValueInput | InputJsonValue
-    permissionMappings?: AuthzRolePermissionMapUncheckedCreateNestedManyWithoutRoleInput
-    accessRows?: AccessUncheckedCreateNestedManyWithoutRoleInput
-    defaultForApplications?: ApplicationUncheckedCreateNestedManyWithoutDefaultRoleInput
-  }
-
-  export type RoleCreateOrConnectWithoutAssetsGrantsInput = {
-    where: RoleWhereUniqueInput
-    create: XOR<RoleCreateWithoutAssetsGrantsInput, RoleUncheckedCreateWithoutAssetsGrantsInput>
-  }
-
-  export type AssetUpsertWithoutAuthzAssetsAccessGrantsInput = {
-    update: XOR<AssetUpdateWithoutAuthzAssetsAccessGrantsInput, AssetUncheckedUpdateWithoutAuthzAssetsAccessGrantsInput>
-    create: XOR<AssetCreateWithoutAuthzAssetsAccessGrantsInput, AssetUncheckedCreateWithoutAuthzAssetsAccessGrantsInput>
-    where?: AssetWhereInput
-  }
-
-  export type AssetUpdateToOneWithWhereWithoutAuthzAssetsAccessGrantsInput = {
-    where?: AssetWhereInput
-    data: XOR<AssetUpdateWithoutAuthzAssetsAccessGrantsInput, AssetUncheckedUpdateWithoutAuthzAssetsAccessGrantsInput>
-  }
-
-  export type AssetUpdateWithoutAuthzAssetsAccessGrantsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    type?: EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-    status?: StringFieldUpdateOperationsInput | string
-    addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    portfolio?: PortfolioUpdateOneWithoutAssetsNestedInput
-    parentAccount?: AccountUpdateOneWithoutParentAssetsNestedInput
-    childAccount?: AccountUpdateOneWithoutAssetsNestedInput
-    childApplication?: ApplicationUpdateOneWithoutAssetsNestedInput
-    childConnection?: ConnectionUpdateOneWithoutAssetsNestedInput
-    accessRows?: AccessUpdateManyWithoutAssetNestedInput
-  }
-
-  export type AssetUncheckedUpdateWithoutAuthzAssetsAccessGrantsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    parentPortfolioId?: NullableStringFieldUpdateOperationsInput | string | null
-    parentAccountId?: NullableStringFieldUpdateOperationsInput | string | null
-    type?: EnumAssetTypeFieldUpdateOperationsInput | $Enums.AssetType
-    childAccountId?: NullableStringFieldUpdateOperationsInput | string | null
-    childApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
-    childConnectionId?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: StringFieldUpdateOperationsInput | string
-    addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    accessRows?: AccessUncheckedUpdateManyWithoutAssetNestedInput
-  }
-
-  export type AccountUpsertWithoutAuthzAssetsAccessGrantsInput = {
-    update: XOR<AccountUpdateWithoutAuthzAssetsAccessGrantsInput, AccountUncheckedUpdateWithoutAuthzAssetsAccessGrantsInput>
-    create: XOR<AccountCreateWithoutAuthzAssetsAccessGrantsInput, AccountUncheckedCreateWithoutAuthzAssetsAccessGrantsInput>
-    where?: AccountWhereInput
-  }
-
-  export type AccountUpdateToOneWithWhereWithoutAuthzAssetsAccessGrantsInput = {
-    where?: AccountWhereInput
-    data: XOR<AccountUpdateWithoutAuthzAssetsAccessGrantsInput, AccountUncheckedUpdateWithoutAuthzAssetsAccessGrantsInput>
-  }
-
-  export type AccountUpdateWithoutAuthzAssetsAccessGrantsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    displayName?: NullableStringFieldUpdateOperationsInput | string | null
-    accountType?: StringFieldUpdateOperationsInput | string
-    displayImage?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: NullableStringFieldUpdateOperationsInput | string | null
-    isVerified?: BoolFieldUpdateOperationsInput | boolean
-    details?: NullableJsonNullValueInput | InputJsonValue
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
-    assets?: AssetUpdateManyWithoutChildAccountNestedInput
-    parentAssets?: AssetUpdateManyWithoutParentAccountNestedInput
-    memberAccounts?: MemberUpdateManyWithoutChildAccountNestedInput
-    parentMemberAccounts?: MemberUpdateManyWithoutParentAccountNestedInput
-    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
-    accessAsAssetAccount?: AccessUpdateManyWithoutAssetAccountNestedInput
-    accessAsParentAccount?: AccessUpdateManyWithoutParentAccountNestedInput
-    accessAsConnection?: AccessUpdateManyWithoutAssetConnectionNestedInput
-    developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
-    brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
-    individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
-    connections?: ConnectionUpdateManyWithoutAccountNestedInput
-    authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
-    sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
-    contacts?: ContactUpdateManyWithoutAccountNestedInput
-    neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
-    notifications?: NotificationUpdateManyWithoutAccountNestedInput
-    familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
-    verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    permits?: PermitUpdateManyWithoutAccountNestedInput
-    permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
-    parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
-    childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
-    linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
-    linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
-    resources?: ResourceUpdateManyWithoutAccountNestedInput
-    uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
-    receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
-    sentRequests?: RequestUpdateManyWithoutSenderNestedInput
-    verifications?: VerificationUpdateManyWithoutAccountNestedInput
-  }
-
-  export type AccountUncheckedUpdateWithoutAuthzAssetsAccessGrantsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    displayName?: NullableStringFieldUpdateOperationsInput | string | null
-    accountType?: StringFieldUpdateOperationsInput | string
-    displayImage?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: NullableStringFieldUpdateOperationsInput | string | null
-    isVerified?: BoolFieldUpdateOperationsInput | boolean
-    details?: NullableJsonNullValueInput | InputJsonValue
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
-    portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
-    assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
-    parentAssets?: AssetUncheckedUpdateManyWithoutParentAccountNestedInput
-    memberAccounts?: MemberUncheckedUpdateManyWithoutChildAccountNestedInput
-    parentMemberAccounts?: MemberUncheckedUpdateManyWithoutParentAccountNestedInput
-    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
-    accessAsAssetAccount?: AccessUncheckedUpdateManyWithoutAssetAccountNestedInput
-    accessAsParentAccount?: AccessUncheckedUpdateManyWithoutParentAccountNestedInput
-    accessAsConnection?: AccessUncheckedUpdateManyWithoutAssetConnectionNestedInput
-    developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
-    brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
-    individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
-    connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
-    authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
-    sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
-    contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
-    neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
-    notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
-    familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
-    verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
-    permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
-    parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
-    childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
-    linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
-    resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
-    uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
-    receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
-    sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
-    verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
-  }
-
-  export type RoleUpsertWithoutAssetsGrantsInput = {
-    update: XOR<RoleUpdateWithoutAssetsGrantsInput, RoleUncheckedUpdateWithoutAssetsGrantsInput>
-    create: XOR<RoleCreateWithoutAssetsGrantsInput, RoleUncheckedCreateWithoutAssetsGrantsInput>
-    where?: RoleWhereInput
-  }
-
-  export type RoleUpdateToOneWithWhereWithoutAssetsGrantsInput = {
-    where?: RoleWhereInput
-    data: XOR<RoleUpdateWithoutAssetsGrantsInput, RoleUncheckedUpdateWithoutAssetsGrantsInput>
-  }
-
-  export type RoleUpdateWithoutAssetsGrantsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
-    scopeFor?: JsonNullValueInput | InputJsonValue
-    scopeLevel?: StringFieldUpdateOperationsInput | string
-    acquisitionType?: StringFieldUpdateOperationsInput | string
-    approvalPolicy?: StringFieldUpdateOperationsInput | string
-    pushed?: BoolFieldUpdateOperationsInput | boolean
-    applicableFor?: JsonNullValueInput | InputJsonValue
-    permissions?: JsonNullValueInput | InputJsonValue
-    application?: ApplicationUpdateOneWithoutRolesNestedInput
-    permissionMappings?: AuthzRolePermissionMapUpdateManyWithoutRoleNestedInput
-    accessRows?: AccessUpdateManyWithoutRoleNestedInput
-    defaultForApplications?: ApplicationUpdateManyWithoutDefaultRoleNestedInput
-  }
-
-  export type RoleUncheckedUpdateWithoutAssetsGrantsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
-    appId?: NullableStringFieldUpdateOperationsInput | string | null
-    scopeFor?: JsonNullValueInput | InputJsonValue
-    scopeLevel?: StringFieldUpdateOperationsInput | string
-    acquisitionType?: StringFieldUpdateOperationsInput | string
-    approvalPolicy?: StringFieldUpdateOperationsInput | string
-    pushed?: BoolFieldUpdateOperationsInput | boolean
-    applicableFor?: JsonNullValueInput | InputJsonValue
-    permissions?: JsonNullValueInput | InputJsonValue
-    permissionMappings?: AuthzRolePermissionMapUncheckedUpdateManyWithoutRoleNestedInput
-    accessRows?: AccessUncheckedUpdateManyWithoutRoleNestedInput
-    defaultForApplications?: ApplicationUncheckedUpdateManyWithoutDefaultRoleNestedInput
-  }
-
   export type AccountCreateWithoutPermitsInput = {
     id?: string
     displayName?: string | null
@@ -67397,7 +65107,6 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
@@ -67442,7 +65151,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
@@ -67490,7 +65198,6 @@ export namespace Prisma {
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
     permits?: PermitCreateNestedManyWithoutAccountInput
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
@@ -67535,7 +65242,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
     verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
     permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
@@ -67594,7 +65300,6 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
@@ -67639,7 +65344,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
@@ -67693,7 +65397,6 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permits?: PermitUpdateManyWithoutAccountNestedInput
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
@@ -67738,7 +65441,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
@@ -68119,14 +65821,6 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
-  export type AuthzAssetsAccessGrantCreateManyAccountInput = {
-    id?: string
-    asset_id: string
-    role_id: string
-    app_id: string
-    asset_type?: string | null
-  }
-
   export type PermitCreateManyAccountInput = {
     id?: string
     memberId: string
@@ -68253,7 +65947,6 @@ export namespace Prisma {
     childApplication?: ApplicationUpdateOneWithoutAssetsNestedInput
     childConnection?: ConnectionUpdateOneWithoutAssetsNestedInput
     accessRows?: AccessUpdateManyWithoutAssetNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAssetNestedInput
   }
 
   export type AssetUncheckedUpdateWithoutChildAccountInput = {
@@ -68266,7 +65959,6 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     accessRows?: AccessUncheckedUpdateManyWithoutAssetNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAssetNestedInput
   }
 
   export type AssetUncheckedUpdateManyWithoutChildAccountInput = {
@@ -68290,7 +65982,6 @@ export namespace Prisma {
     childApplication?: ApplicationUpdateOneWithoutAssetsNestedInput
     childConnection?: ConnectionUpdateOneWithoutAssetsNestedInput
     accessRows?: AccessUpdateManyWithoutAssetNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAssetNestedInput
   }
 
   export type AssetUncheckedUpdateWithoutParentAccountInput = {
@@ -68303,7 +65994,6 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     accessRows?: AccessUncheckedUpdateManyWithoutAssetNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAssetNestedInput
   }
 
   export type AssetUncheckedUpdateManyWithoutParentAccountInput = {
@@ -68960,30 +66650,6 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type AuthzAssetsAccessGrantUpdateWithoutAccountInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    app_id?: StringFieldUpdateOperationsInput | string
-    asset_type?: NullableStringFieldUpdateOperationsInput | string | null
-    asset?: AssetUpdateOneRequiredWithoutAuthzAssetsAccessGrantsNestedInput
-    role?: RoleUpdateOneRequiredWithoutAssetsGrantsNestedInput
-  }
-
-  export type AuthzAssetsAccessGrantUncheckedUpdateWithoutAccountInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    asset_id?: StringFieldUpdateOperationsInput | string
-    role_id?: StringFieldUpdateOperationsInput | string
-    app_id?: StringFieldUpdateOperationsInput | string
-    asset_type?: NullableStringFieldUpdateOperationsInput | string | null
-  }
-
-  export type AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    asset_id?: StringFieldUpdateOperationsInput | string
-    role_id?: StringFieldUpdateOperationsInput | string
-    app_id?: StringFieldUpdateOperationsInput | string
-    asset_type?: NullableStringFieldUpdateOperationsInput | string | null
-  }
-
   export type PermitUpdateWithoutAccountInput = {
     id?: StringFieldUpdateOperationsInput | string
     forSelf?: BoolFieldUpdateOperationsInput | boolean
@@ -69121,7 +66787,6 @@ export namespace Prisma {
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
     permits?: PermitUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
@@ -69165,7 +66830,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
     verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
     permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
@@ -69484,7 +67148,6 @@ export namespace Prisma {
     childApplication?: ApplicationUpdateOneWithoutAssetsNestedInput
     childConnection?: ConnectionUpdateOneWithoutAssetsNestedInput
     accessRows?: AccessUpdateManyWithoutAssetNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAssetNestedInput
   }
 
   export type AssetUncheckedUpdateWithoutPortfolioInput = {
@@ -69497,7 +67160,6 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     accessRows?: AccessUncheckedUpdateManyWithoutAssetNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAssetNestedInput
   }
 
   export type AssetUncheckedUpdateManyWithoutPortfolioInput = {
@@ -69603,14 +67265,6 @@ export namespace Prisma {
     assignedOn?: Date | string
   }
 
-  export type AuthzAssetsAccessGrantCreateManyAssetInput = {
-    id?: string
-    account_id: string
-    role_id: string
-    app_id: string
-    asset_type?: string | null
-  }
-
   export type AccessUpdateWithoutAssetInput = {
     id?: StringFieldUpdateOperationsInput | string
     roleMemberId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -69678,30 +67332,6 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     details?: NullableJsonNullValueInput | InputJsonValue
     assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type AuthzAssetsAccessGrantUpdateWithoutAssetInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    app_id?: StringFieldUpdateOperationsInput | string
-    asset_type?: NullableStringFieldUpdateOperationsInput | string | null
-    account?: AccountUpdateOneRequiredWithoutAuthzAssetsAccessGrantsNestedInput
-    role?: RoleUpdateOneRequiredWithoutAssetsGrantsNestedInput
-  }
-
-  export type AuthzAssetsAccessGrantUncheckedUpdateWithoutAssetInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    account_id?: StringFieldUpdateOperationsInput | string
-    role_id?: StringFieldUpdateOperationsInput | string
-    app_id?: StringFieldUpdateOperationsInput | string
-    asset_type?: NullableStringFieldUpdateOperationsInput | string | null
-  }
-
-  export type AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAssetInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    account_id?: StringFieldUpdateOperationsInput | string
-    role_id?: StringFieldUpdateOperationsInput | string
-    app_id?: StringFieldUpdateOperationsInput | string
-    asset_type?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type AccessCreateManyMemberInput = {
@@ -70251,7 +67881,6 @@ export namespace Prisma {
     childAccount?: AccountUpdateOneWithoutAssetsNestedInput
     childConnection?: ConnectionUpdateOneWithoutAssetsNestedInput
     accessRows?: AccessUpdateManyWithoutAssetNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAssetNestedInput
   }
 
   export type AssetUncheckedUpdateWithoutChildApplicationInput = {
@@ -70264,7 +67893,6 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     accessRows?: AccessUncheckedUpdateManyWithoutAssetNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAssetNestedInput
   }
 
   export type AssetUncheckedUpdateManyWithoutChildApplicationInput = {
@@ -70372,7 +68000,6 @@ export namespace Prisma {
     pushed?: BoolFieldUpdateOperationsInput | boolean
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
-    assetsGrants?: AuthzAssetsAccessGrantUpdateManyWithoutRoleNestedInput
     permissionMappings?: AuthzRolePermissionMapUpdateManyWithoutRoleNestedInput
     accessRows?: AccessUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUpdateManyWithoutDefaultRoleNestedInput
@@ -70389,7 +68016,6 @@ export namespace Prisma {
     pushed?: BoolFieldUpdateOperationsInput | boolean
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
-    assetsGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutRoleNestedInput
     permissionMappings?: AuthzRolePermissionMapUncheckedUpdateManyWithoutRoleNestedInput
     accessRows?: AccessUncheckedUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUncheckedUpdateManyWithoutDefaultRoleNestedInput
@@ -70549,7 +68175,6 @@ export namespace Prisma {
     childAccount?: AccountUpdateOneWithoutAssetsNestedInput
     childApplication?: ApplicationUpdateOneWithoutAssetsNestedInput
     accessRows?: AccessUpdateManyWithoutAssetNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAssetNestedInput
   }
 
   export type AssetUncheckedUpdateWithoutChildConnectionInput = {
@@ -70562,7 +68187,6 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     accessRows?: AccessUncheckedUpdateManyWithoutAssetNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAssetNestedInput
   }
 
   export type AssetUncheckedUpdateManyWithoutChildConnectionInput = {
@@ -70606,14 +68230,6 @@ export namespace Prisma {
     scopeFor?: StringFieldUpdateOperationsInput | string
     scopeLevel?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type AuthzAssetsAccessGrantCreateManyRoleInput = {
-    id?: string
-    asset_id: string
-    account_id: string
-    app_id: string
-    asset_type?: string | null
   }
 
   export type AuthzRolePermissionMapCreateManyRoleInput = {
@@ -70665,30 +68281,6 @@ export namespace Prisma {
     developer?: string | null
     usePermissionFrom?: string | null
     providerId?: string | null
-  }
-
-  export type AuthzAssetsAccessGrantUpdateWithoutRoleInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    app_id?: StringFieldUpdateOperationsInput | string
-    asset_type?: NullableStringFieldUpdateOperationsInput | string | null
-    asset?: AssetUpdateOneRequiredWithoutAuthzAssetsAccessGrantsNestedInput
-    account?: AccountUpdateOneRequiredWithoutAuthzAssetsAccessGrantsNestedInput
-  }
-
-  export type AuthzAssetsAccessGrantUncheckedUpdateWithoutRoleInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    asset_id?: StringFieldUpdateOperationsInput | string
-    account_id?: StringFieldUpdateOperationsInput | string
-    app_id?: StringFieldUpdateOperationsInput | string
-    asset_type?: NullableStringFieldUpdateOperationsInput | string | null
-  }
-
-  export type AuthzAssetsAccessGrantUncheckedUpdateManyWithoutRoleInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    asset_id?: StringFieldUpdateOperationsInput | string
-    account_id?: StringFieldUpdateOperationsInput | string
-    app_id?: StringFieldUpdateOperationsInput | string
-    asset_type?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type AuthzRolePermissionMapUpdateWithoutRoleInput = {

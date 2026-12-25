@@ -459,15 +459,6 @@ exports.Prisma.AuthzRolePermissionMapScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
-exports.Prisma.AuthzAssetsAccessGrantScalarFieldEnum = {
-  id: 'id',
-  asset_id: 'asset_id',
-  account_id: 'account_id',
-  role_id: 'role_id',
-  app_id: 'app_id',
-  asset_type: 'asset_type'
-};
-
 exports.Prisma.PermitScalarFieldEnum = {
   id: 'id',
   accountId: 'accountId',
@@ -570,7 +561,6 @@ exports.Prisma.ModelName = {
   Permission: 'Permission',
   Role: 'Role',
   AuthzRolePermissionMap: 'AuthzRolePermissionMap',
-  AuthzAssetsAccessGrant: 'AuthzAssetsAccessGrant',
   Permit: 'Permit',
   Identity: 'Identity'
 };

@@ -13,12 +13,12 @@ async function backfillAssets() {
   for (const account of accounts) {
     const portfolio = await ensureAutomaticPortfolio(account.id, account.displayName ? `${account.displayName}'s Portfolio` : 'Portfolio');
     const existing = await prisma.asset.findFirst({
-      where: { portfolioId: portfolio.id, type: 'account', childAccountId: account.id },
+      where: { parentPortfolioId: portfolio.id, type: 'account', childAccountId: account.id },
       select: { id: true },
     });
     if (existing) continue;
     await prisma.asset.create({
-      data: { portfolioId: portfolio.id, type: 'account', childAccountId: account.id },
+      data: { parentPortfolioId: portfolio.id, parentAccountId: account.id, type: 'account', childAccountId: account.id },
     });
     created += 1;
   }
@@ -35,12 +35,12 @@ async function backfillAssets() {
       account?.displayName ? `${account.displayName}'s Portfolio` : 'Portfolio',
     );
     const existing = await prisma.asset.findFirst({
-      where: { portfolioId: portfolio.id, type: 'application', childApplicationId: application.id },
+      where: { parentPortfolioId: portfolio.id, type: 'application', childApplicationId: application.id },
       select: { id: true },
     });
     if (existing) continue;
     await prisma.asset.create({
-      data: { portfolioId: portfolio.id, type: 'application', childApplicationId: application.id },
+      data: { parentPortfolioId: portfolio.id, parentAccountId: application.developer, type: 'application', childApplicationId: application.id },
     });
     created += 1;
   }

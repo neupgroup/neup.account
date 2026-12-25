@@ -151,7 +151,8 @@ exports.Prisma.PortfolioScalarFieldEnum = {
 
 exports.Prisma.AssetScalarFieldEnum = {
   id: 'id',
-  portfolioId: 'portfolioId',
+  parentPortfolioId: 'parentPortfolioId',
+  parentAccountId: 'parentAccountId',
   type: 'type',
   childAccountId: 'childAccountId',
   childApplicationId: 'childApplicationId',

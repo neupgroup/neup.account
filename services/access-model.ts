@@ -146,7 +146,7 @@ export async function ensureAccessAsset(tx: Tx, input: ParentRef & AssetChildRef
   const childConnectionId = 'childConnectionId' in input ? input.childConnectionId : null;
   const existing = await tx.asset.findFirst({
     where: {
-      portfolioId: portfolio.id,
+      parentPortfolioId: portfolio.id,
       type,
       childAccountId,
       childConnectionId,
@@ -159,7 +159,8 @@ export async function ensureAccessAsset(tx: Tx, input: ParentRef & AssetChildRef
 
   return tx.asset.create({
     data: {
-      portfolioId: portfolio.id,
+      parentPortfolioId: portfolio.id,
+      parentAccountId: input.parentAccountId,
       type,
       childAccountId,
       childConnectionId,

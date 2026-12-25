@@ -24,7 +24,7 @@ async function grantGlobalAssetsToPrimaryPortfolio() {
 
     const portfolio = await transaction.portfolio.findUnique({
       where: { accountId: neupId.accountId },
-      select: { id: true, name: true },
+      select: { id: true, name: true, accountId: true },
     });
     if (!portfolio) throw new Error(`No primary portfolio exists for NeupID ${TARGET_NEUP_ID}.`);
 
@@ -32,7 +32,7 @@ async function grantGlobalAssetsToPrimaryPortfolio() {
       transaction.account.findMany({ where: { accountType: 'brand' }, select: { id: true } }),
       transaction.application.findMany({ select: { id: true } }),
       transaction.asset.findMany({
-        where: { portfolioId: portfolio.id },
+        where: { parentPortfolioId: portfolio.id },
         select: { type: true, childAccountId: true, childApplicationId: true },
       }),
     ]);
@@ -46,10 +46,10 @@ async function grantGlobalAssetsToPrimaryPortfolio() {
     const assetRows = [
       ...brandAccounts
         .filter((account) => !existingAccountIds.has(account.id))
-        .map((account) => ({ portfolioId: portfolio.id, type: 'account' as const, childAccountId: account.id })),
+        .map((account) => ({ parentPortfolioId: portfolio.id, parentAccountId: portfolio.accountId, type: 'account' as const, childAccountId: account.id })),
       ...applications
         .filter((application) => !existingApplicationIds.has(application.id))
-        .map((application) => ({ portfolioId: portfolio.id, type: 'application' as const, childApplicationId: application.id })),
+        .map((application) => ({ parentPortfolioId: portfolio.id, parentAccountId: portfolio.accountId, type: 'application' as const, childApplicationId: application.id })),
     ];
 
     if (assetRows.length > 0) {

@@ -361,7 +361,7 @@ developerAccountId: `String` not nullable, references account.id;
 parentApplicationId: `String` not nullable, references application.id
 def_role_id: `String`, nullable, references `authz_role.id`. -> rename to defaultRoleId
 
-table: `application_provider`
+table: `application_providers`
 purpose: Provider records for applications and app secret ownership.
 
 id: `String`, not nullable, primary key, default `uuid()`.

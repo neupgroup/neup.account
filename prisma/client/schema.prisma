@@ -347,7 +347,7 @@ model ApplicationProvider {
   secretHash   String        @map("secret_hash")
   applications Application[]
 
-  @@map("application_provider")
+  @@map("application_providers")
 }
 
 model Application {
@@ -372,7 +372,7 @@ model Application {
   permissionConsumers Application[]        @relation("ApplicationPermissionSource")
   providerId          String?              @map("provider_id")
   defaultRoleId       String?              @map("def_role_id")
-  provider            ApplicationProvider? @relation(fields: [providerId], references: [id], map: "application_provider_id_fkey")
+  provider            ApplicationProvider? @relation(fields: [providerId], references: [id], map: "application_providers_id_fkey")
   defaultRole         Role?                @relation("ApplicationDefaultRole", fields: [defaultRoleId], references: [id], map: "application_def_role_id_fkey")
   connections         Connection[]
   accessRows          Access[]             @relation("AccessAssetApplication")

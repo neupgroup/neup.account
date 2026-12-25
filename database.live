@@ -186,7 +186,7 @@ Fields:
 > deviceType: String, nullable;
 .. accountId references account.id;
 
-Table: application_provider, Model: ApplicationProvider
+Table: application_providers, Model: ApplicationProvider
 Fields:
 > id: String, primary key, default: uuid();
 > provider_name: String;
@@ -213,7 +213,7 @@ Fields:
 > def_role_id: String, nullable;
 > usePermissionFrom: String, nullable, references application.id;
 > developer: String, nullable, references account.id;
-.. provider_id references application_provider.id;
+.. provider_id references application_providers.id;
 .. def_role_id references roles.id;
 
 Table: application_devlogs, Model: ApplicationDevlog

@@ -209,10 +209,11 @@ export async function createBrandAccount(
             await tx.access.create({
                 data: {
                     memberId: member.id,
-                    portfolioId: member.portfolioId,
+                    memberAccountId: ownerAccountId,
                     assetId: asset.id,
+                    assetAccountId: account.id,
+                    parentAccountId: account.id,
                     roleId: BRAND_OWNER_ROLE_ID,
-                    status: 'active',
                 },
             });
 

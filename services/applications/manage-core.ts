@@ -413,7 +413,6 @@ export async function getManagedApplications(): Promise<Array<{ id: string; name
         ON member_role.id = access_row.role_id
         AND member_role.status = 'active'
       WHERE portfolio_member.child_account_id = ${accountId}
-        AND access_row.status = 'active'
       ORDER BY application.created_at DESC, access_row.assigned_on DESC
     `);
 

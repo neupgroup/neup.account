@@ -367,11 +367,15 @@ exports.Prisma.ApplicationDevLogScalarFieldEnum = {
 
 exports.Prisma.AccessScalarFieldEnum = {
   id: 'id',
-  assetId: 'assetId',
   memberId: 'memberId',
-  portfolioId: 'portfolioId',
+  memberAccountId: 'memberAccountId',
+  assetId: 'assetId',
+  assetApplicationId: 'assetApplicationId',
+  assetAccountId: 'assetAccountId',
+  assetConnectionId: 'assetConnectionId',
+  parentPortfolioId: 'parentPortfolioId',
+  parentAccountId: 'parentAccountId',
   roleId: 'roleId',
-  status: 'status',
   assignedOn: 'assignedOn'
 };
 
@@ -537,11 +541,6 @@ exports.PortfolioMemberRole = exports.$Enums.PortfolioMemberRole = {
   owner: 'owner',
   manager: 'manager',
   member: 'member'
-};
-
-exports.AccessStatus = exports.$Enums.AccessStatus = {
-  active: 'active',
-  hold: 'hold'
 };
 
 exports.Prisma.ModelName = {

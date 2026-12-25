@@ -39,7 +39,7 @@ export type AccessGrantInput = ParentRef & AssetChildRef & {
 };
 
 function activeWhere() {
-  return { status: 'active' as const };
+  return {};
 }
 
 export function assetTypeForRefs(_parent: ParentRef, child: AssetChildRef): 'account' | 'connection' | 'application' {
@@ -195,8 +195,6 @@ export async function ensureAccessGrant(tx: Tx, input: AccessGrantInput) {
     childAccountId: input.memberAccountId,
     parentAccountId: input.parentAccountId,
   });
-  if (!member.parentPortfolioId) throw new Error('An access member must belong to a portfolio.');
-
   const asset = await ensureAccessAsset(tx, input);
 
   const existing = await tx.access.findFirst({
@@ -214,10 +212,14 @@ export async function ensureAccessGrant(tx: Tx, input: AccessGrantInput) {
   return tx.access.create({
     data: {
       memberId: member.id,
-      portfolioId: member.parentPortfolioId,
+      memberAccountId: input.memberAccountId,
       assetId: asset.id,
+      assetApplicationId: input.childApplicationId ?? null,
+      assetAccountId: input.childAccountId ?? null,
+      assetConnectionId: input.childConnectionId ?? null,
+      parentPortfolioId: member.parentPortfolioId,
+      parentAccountId: input.parentAccountId,
       roleId: input.roleId,
-      status: 'active',
     },
     select: { id: true },
   });

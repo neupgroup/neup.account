@@ -45,10 +45,12 @@ async function grantAppAccess() {
   const grant = await prisma.access.create({
     data: {
       memberId: member.id,
-      portfolioId: portfolio.id,
+      memberAccountId: accountId,
       assetId: asset.id,
+      assetApplicationId: appId,
+      parentPortfolioId: portfolio.id,
+      parentAccountId: accountId,
       roleId,
-      status: 'active',
     },
   });
 

@@ -192,7 +192,7 @@ async function queryAccessRoleRows(input: {
   }>>`
     SELECT
       access_row.id::text AS "accessId",
-      access_row.status::text AS "status",
+      'active'::text AS "status",
       access_row.role_id::text AS "roleId",
       authz_role.name AS "roleName",
       authz_role.scope_for::text AS "roleScopeForText",
@@ -202,8 +202,6 @@ async function queryAccessRoleRows(input: {
     JOIN members AS portfolio_member
       ON portfolio_member.id = access_row.member_id
       AND portfolio_member.status = 'active'
-    JOIN portfolios AS portfolio
-      ON portfolio.id = access_row.portfolio_id
     JOIN assets AS asset
       ON asset.id = access_row.asset_id
     JOIN role AS member_role
@@ -212,16 +210,15 @@ async function queryAccessRoleRows(input: {
     JOIN authz_role
       ON authz_role.id = member_role.role_id
     WHERE portfolio_member.child_account_id = ${input.memberAccountId}
-      AND access_row.status = 'active'
       AND authz_role.app_id = ${input.appId}
       AND (
         (${isAccountPermission} AND asset.type = 'account'
           AND asset.child_account_id = ${targetAccountId}
-          AND portfolio.account_id = ${targetAccountId})
+          AND COALESCE(asset.parent_account_id, asset.parent_portfolio_id) = ${targetAccountId})
         OR
         (NOT ${isAccountPermission} AND asset.type = 'application'
           AND asset.child_application_id = ${input.appId}
-          AND (${input.parentAccountId ?? null}::text IS NULL OR portfolio.account_id = ${input.parentAccountId ?? null}))
+          AND (${input.parentAccountId ?? null}::text IS NULL OR COALESCE(asset.parent_account_id, asset.parent_portfolio_id) = ${input.parentAccountId ?? null}))
       )
     ORDER BY access_row.role_id ASC, access_row.id ASC
   `;

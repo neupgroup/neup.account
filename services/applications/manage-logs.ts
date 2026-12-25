@@ -181,8 +181,8 @@ export async function getApplicationDevLogsPaginated(input: {
     const where = { appId: input.appId };
 
     const [total, rows] = await Promise.all([
-      prisma.applicationDevLog.count({ where }),
-      prisma.applicationDevLog.findMany({
+      prisma.applicationDevlog.count({ where }),
+      prisma.applicationDevlog.findMany({
         where,
         orderBy: { createdAt: 'desc' },
         skip: (page - 1) * pageSize,
@@ -234,7 +234,7 @@ export async function clearApplicationDevLogs(appId: string): Promise<{ success:
   }
 
   try {
-    await prisma.applicationDevLog.deleteMany({
+    await prisma.applicationDevlog.deleteMany({
       where: { appId },
     });
 

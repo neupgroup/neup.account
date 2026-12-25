@@ -203,7 +203,7 @@ export async function dispatchRoleUpdateWebhook(input: {
     }
 
     if (app.status === 'development') {
-      await prisma.applicationDevLog.create({
+      await prisma.applicationDevlog.create({
         data: {
           appId: input.appId,
           endpoint: `/bridge/webhook.v1/role/${input.eventType}`,

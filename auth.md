@@ -176,7 +176,7 @@ detail: `Json`, nullable.
 
 
 =======>
-table: `application_dev_log` -> if possible let's push this to cloud
+table: `application_devlogs` -> if possible let's push this to cloud
 purpose: Application API request and response log for debugging, status tracking, and auth failure visibility.
 
 id: `String`, not nullable, primary key, default `uuid()`.
@@ -563,9 +563,9 @@ Important fields:
 
 Permission changes, login-sensitive events, role assignment changes, and grant revocations should create activity rows.
 
-### `application_dev_log`
+### `application_devlogs`
 
-The `application_dev_log` table stores application API request logs, response statuses, request metadata, response metadata, and errors. It supports app developer debugging and should use correct HTTP status codes for auth failures:
+The `application_devlogs` table stores application API request logs, response statuses, request metadata, response metadata, and errors. It supports app developer debugging and should use correct HTTP status codes for auth failures:
 
 | Case | Status |
 | --- | --- |

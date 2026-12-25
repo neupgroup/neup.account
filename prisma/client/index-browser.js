@@ -347,7 +347,7 @@ exports.Prisma.ApplicationScalarFieldEnum = {
   defaultRoleId: 'defaultRoleId'
 };
 
-exports.Prisma.ApplicationDevLogScalarFieldEnum = {
+exports.Prisma.ApplicationDevlogScalarFieldEnum = {
   id: 'id',
   appId: 'appId',
   endpoint: 'endpoint',
@@ -552,7 +552,7 @@ exports.Prisma.ModelName = {
   AuthnSession: 'AuthnSession',
   ApplicationProvider: 'ApplicationProvider',
   Application: 'Application',
-  ApplicationDevLog: 'ApplicationDevLog',
+  ApplicationDevlog: 'ApplicationDevlog',
   Access: 'Access',
   AccountOwnership: 'AccountOwnership',
   Connection: 'Connection',

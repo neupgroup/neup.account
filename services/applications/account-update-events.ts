@@ -32,7 +32,7 @@ The webhook event includes `success`, `eventId`, `eventType`, `sourceAppId`, `oc
 
 ::private
 
-The payload is encrypted with AES-256-GCM derived from `Application.appSecret`, signed with `x-bridge-signature`, and optionally dev-logged through `applicationDevLog`.
+The payload is encrypted with AES-256-GCM derived from `Application.appSecret`, signed with `x-bridge-signature`, and optionally dev-logged through `applicationDevlog`.
 
 ::private end
 
@@ -84,7 +84,7 @@ async function logAccountUpdateWebhookDispatch(input: {
   error?: string;
 }): Promise<void> {
   try {
-    await prisma.applicationDevLog.create({
+    await prisma.applicationDevlog.create({
       data: {
         appId: input.appId,
         endpoint: '/bridge/webhook.v1/account/updated',

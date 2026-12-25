@@ -68,7 +68,7 @@ Logging occurs only when the target application is in `development` status.
 
 ::private
 
-This helper redacts known secret fields from headers, query data, request bodies, and response bodies before writing to `applicationDevLog`.
+This helper redacts known secret fields from headers, query data, request bodies, and response bodies before writing to `applicationDevlog`.
 
 ::private end
 
@@ -104,7 +104,7 @@ export async function writeApplicationDevLog(input: {
       search: input.requestQuery ?? {},
     };
 
-    await prisma.applicationDevLog.create({
+    await prisma.applicationDevlog.create({
       data: {
         appId: input.appId,
         endpoint: input.endpoint,

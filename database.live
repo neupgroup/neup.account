@@ -216,7 +216,7 @@ Fields:
 .. provider_id references application_provider.id;
 .. def_role_id references roles.id;
 
-Table: application_dev_log, Model: ApplicationDevLog
+Table: application_devlogs, Model: ApplicationDevlog
 Fields:
 > id: String, primary key, default: uuid();
 > app_id: String;

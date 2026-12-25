@@ -383,14 +383,14 @@ model Application {
   roles            Role[]
   identities       Identity[]
   notifications    Notification[]
-  devLogs          ApplicationDevLog[]
+  devLogs          ApplicationDevlog[]
 
   @@index([developer])
   @@index([usePermissionFrom])
   @@map("application")
 }
 
-model ApplicationDevLog {
+model ApplicationDevlog {
   id           String      @id @default(uuid())
   appId        String      @map("app_id")
   endpoint     String
@@ -408,9 +408,9 @@ model ApplicationDevLog {
   createdAt    DateTime    @default(now()) @map("created_at")
   application  Application @relation(fields: [appId], references: [id], onDelete: Cascade)
 
-  @@index([appId, createdAt], map: "application_dev_log_app_id_created_at_idx")
-  @@index([createdAt], map: "application_dev_log_created_at_idx")
-  @@map("application_dev_log")
+  @@index([appId, createdAt], map: "application_devlogs_app_id_created_at_idx")
+  @@index([createdAt], map: "application_devlogs_created_at_idx")
+  @@map("application_devlogs")
 }
 
 model Access {

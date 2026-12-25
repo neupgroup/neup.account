@@ -160,7 +160,6 @@ export async function ensureAccessAsset(tx: Tx, input: ParentRef & AssetChildRef
   return tx.asset.create({
     data: {
       parentPortfolioId: portfolio.id,
-      parentAccountId: input.parentAccountId,
       type,
       childAccountId,
       childConnectionId,

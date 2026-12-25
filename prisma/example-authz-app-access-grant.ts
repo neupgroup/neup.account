@@ -9,7 +9,7 @@ async function grantAppAccess() {
 
   const portfolio = await prisma.portfolio.findUnique({
     where: { accountId: ownerAccountId },
-    select: { id: true, accountId: true },
+    select: { id: true },
   });
   if (!portfolio) throw new Error('The owner portfolio does not exist.');
 
@@ -37,7 +37,7 @@ async function grantAppAccess() {
   });
   if (!asset) {
     asset = await prisma.asset.create({
-      data: { parentPortfolioId: portfolio.id, parentAccountId: portfolio.accountId, type: 'application', childApplicationId: appId },
+      data: { parentPortfolioId: portfolio.id, type: 'application', childApplicationId: appId },
       select: { id: true },
     });
   }

@@ -18,7 +18,7 @@ async function backfillAssets() {
     });
     if (existing) continue;
     await prisma.asset.create({
-      data: { parentPortfolioId: portfolio.id, parentAccountId: account.id, type: 'account', childAccountId: account.id },
+      data: { parentPortfolioId: portfolio.id, type: 'account', childAccountId: account.id },
     });
     created += 1;
   }
@@ -40,7 +40,7 @@ async function backfillAssets() {
     });
     if (existing) continue;
     await prisma.asset.create({
-      data: { parentPortfolioId: portfolio.id, parentAccountId: application.developer, type: 'application', childApplicationId: application.id },
+      data: { parentPortfolioId: portfolio.id, type: 'application', childApplicationId: application.id },
     });
     created += 1;
   }

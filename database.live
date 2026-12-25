@@ -395,7 +395,7 @@ Fields:
 Table: assets, Model: Asset
 Fields:
 > id: String, primary key, default: gen_random_uuid();
-> parent_portfolio_id: String;
+> parent_portfolio_id: String, nullable;
 > parent_account_id: String, nullable;
 > type: enum(account, application, connection);
 > child_account_id: String, nullable;
@@ -408,7 +408,8 @@ Fields:
 .. child_account_id references account.id;
 .. child_application_id references application.id;
 .. child_connection_id references connection.id;
-.. check child field matches type and exactly one child is set;
+.. check exactly one of parent_account_id or parent_portfolio_id is set;
+.. check exactly one child field is set and matches type;
 
 Table: members, Model: Member
 Fields:

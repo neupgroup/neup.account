@@ -87,7 +87,7 @@ model Portfolio {
 
 model Asset {
   id                 String    @id(map: "assets_unified_pkey") @default(uuid())
-  parentPortfolioId  String    @map("parent_portfolio_id")
+  parentPortfolioId  String?   @map("parent_portfolio_id")
   parentAccountId    String?   @map("parent_account_id")
   type               AssetType
   childAccountId     String?   @map("child_account_id")
@@ -96,7 +96,7 @@ model Asset {
   status             String    @default("active")
   addedOn            DateTime  @default(now()) @map("added_on")
 
-  portfolio               Portfolio                @relation(fields: [parentPortfolioId], references: [id], onDelete: Cascade, map: "assets_parent_portfolio_id_fkey")
+  portfolio               Portfolio?               @relation(fields: [parentPortfolioId], references: [id], onDelete: Cascade, map: "assets_parent_portfolio_id_fkey")
   parentAccount           Account?                 @relation("AssetParentAccount", fields: [parentAccountId], references: [id], onDelete: Cascade, map: "assets_parent_account_id_fkey")
   childAccount            Account?                 @relation("AssetChildAccount", fields: [childAccountId], references: [id], onDelete: Cascade, map: "assets_child_account_id_fkey")
   childApplication        Application?             @relation(fields: [childApplicationId], references: [id], onDelete: Cascade, map: "assets_child_application_id_fkey")

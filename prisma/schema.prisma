@@ -54,7 +54,7 @@ model Account {
   sentRequests     Request[]      @relation("SentRequests")
   verifications    Verification[]
 
-  @@map("account")
+  @@map("accounts")
 }
 
 model LinkedAccount {

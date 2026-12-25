@@ -25,7 +25,7 @@ Field names below use the Prisma model property when it is the clearer applicati
 
 This reference lists the database table name associated with each auth-related model and every stored column in that table. Relation-only Prisma properties are not listed because they are not database columns.
 
-table: `account`
+table: `accounts`
 purpose: Root identity table for every account that can authenticate, own resources, receive grants, or act in audit logs.
 
 id: `String`, not nullable, primary key, default `uuid()`.
@@ -36,7 +36,7 @@ status: `String`, nullable.
 isVerified: `Boolean`, not nullable, default `false`.
 details: `Json`, nullable.
 createdAt: `DateTime`, not nullable, default `now()`.
-linkedAccountId: `String`, nullable, references `account.id`.
+linkedAccountId: `String`, nullable, references `accounts.id`.
 
 
 
@@ -46,8 +46,8 @@ purpose: Uploaded or linked resources associated with accounts, including identi
 
 id: `String`, not nullable, primary key, default `uuid()`.
 type: `String`, not nullable.
-accountId: `String`, nullable, references `account.id` with set null on delete.
-uploadedBy: `String`, not nullable, references `account.id` with cascade delete.
+accountId: `String`, nullable, references `accounts.id` with set null on delete.
+uploadedBy: `String`, not nullable, references `accounts.id` with cascade delete.
 value: `String`, not nullable.
 details: `Json`, nullable.
 uploadedOn: `DateTime`, not nullable, default `now()`.
@@ -60,7 +60,7 @@ action: let's drop this table, this will come from the drive application.
 table: `account_individual`
 purpose: Type-specific profile data for individual accounts.
 
-accountId: `String`, not nullable, primary key, unique, references `account.id` with cascade delete.
+accountId: `String`, not nullable, primary key, unique, references `accounts.id` with cascade delete.
 firstName: `String`, nullable.
 middleName: `String`, nullable.
 lastName: `String`, nullable.
@@ -75,7 +75,7 @@ roleId: `String`, nullable.
 table: `account_brand`
 purpose: Type-specific profile data for brand accounts.
 
-accountId: `String`, not nullable, primary key, unique, references `account.id` with cascade delete.
+accountId: `String`, not nullable, primary key, unique, references `accounts.id` with cascade delete.
 brandName: `String`, nullable.
 isLegalEntity: `Boolean`, not nullable, default `false`.
 originCountry: `String`, nullable.
@@ -111,7 +111,7 @@ expiresAt: `DateTime`, not nullable.
 table: `authn_method`
 purpose: Login methods and credential records for an account.
 
-accountId: `String`, not nullable, references `account.id`.
+accountId: `String`, not nullable, references `accounts.id`.
 value: `String`, not nullable.
 id: `String`, not nullable, primary key, default `uuid()`.
 type: `String`, not nullable.
@@ -124,7 +124,7 @@ table: `authn_session`
 purpose: Active and historical login sessions used to authenticate requests.
 
 id: `String`, not nullable, primary key, default `uuid()`.
-accountId: `String`, not nullable, references `account.id`.
+accountId: `String`, not nullable, references `accounts.id`.
 key: `String`, nullable.
 ipAddress: `String`, not nullable.
 userAgent: `String`, not nullable.
@@ -161,7 +161,7 @@ table: `notification`done
 purpose: Account notification table for auth events, requests, verification updates, and access changes.
 
 id: `String`, not nullable, primary key, default `uuid()`.
-accountId: `String`, not nullable, references `account.id` .
+accountId: `String`, not nullable, references `accounts.id` .
 applicationId: `String`, nullable, references `application.id` with cascade delete.
 action: `String`, nullable.
 title: `String`, nullable.
@@ -253,8 +253,8 @@ purpose: Subject relationship table that represents an account as a member under
 
 id: `String`, not nullable, primary key, default `uuid()`.
 member_type: `String`, not nullable.
-child_account_id: `String`, nullable, references `account.id` with cascade delete.
-parent_account_id: `String`, nullable, references `account.id` with cascade delete.
+child_account_id: `String`, nullable, references `accounts.id` with cascade delete.
+parent_account_id: `String`, nullable, references `accounts.id` with cascade delete.
 status: `String`, not nullable, default `active`.
 is_temporary: `DateTime`, nullable.
 details: `Json`, nullable.
@@ -270,7 +270,7 @@ purpose: Portfolio-owned account, application, and connection asset rows.
 id: `String`, not nullable, primary key, default `uuid()`.
 portfolio_id: `String`, not nullable, references `portfolios.id` with cascade delete.
 type: `AssetType`, not nullable.
-child_account_id: `String`, nullable, references `account.id` with cascade delete.
+child_account_id: `String`, nullable, references `accounts.id` with cascade delete.
 child_application_id: `String`, nullable, references `application.id` with cascade delete.
 child_connection_id: `String`, nullable, references `connection.id` with cascade delete.
 status: `String`, not nullable, default `active`.
@@ -284,10 +284,10 @@ purpose: Materialized runtime grant table that connects a member, protected asse
 id: `String`, not nullable, primary key, default `uuid()`.
 access_type: `AccessType`, not nullable.
 member_id: `String`, not nullable, references `member.id` with cascade delete.
-member_account_id: `String`, nullable, references `account.id` with cascade delete.
-parent_account_id: `String`, nullable, references `account.id` with cascade delete.
+member_account_id: `String`, nullable, references `accounts.id` with cascade delete.
+parent_account_id: `String`, nullable, references `accounts.id` with cascade delete.
 asset_id: `String`, not nullable, references `assets.id` with cascade delete.
-asset_account_id: `String`, nullable, references `account.id` with cascade delete.
+asset_account_id: `String`, nullable, references `accounts.id` with cascade delete.
 asset_connection_id: `String`, nullable, references `connection.id` with cascade delete.
 asset_application_id: `String`, nullable, references `application.id` with cascade delete.
 access_application_id: `String`, nullable, references `application.id` with set null on delete.
@@ -301,7 +301,7 @@ purpose: Denormalized member role assignment read model for account, connection,
 
 id: `String`, not nullable, primary key, default `uuid()`.
 member_id: `String`, not nullable, references `member.id` with cascade delete.
-account_id: `String`, nullable, references `account.id`.
+account_id: `String`, nullable, references `accounts.id`.
 connection_id: `String`, nullable, references `connection.id`.
 asset_id: `String`, nullable, references `assets.id`.
 asset_type: `String`, nullable.
@@ -316,8 +316,8 @@ table: `account_ownership`
 purpose: Account hierarchy table that tracks parent-child ownership relationships.
 
 id: `String`, not nullable, primary key, default `uuid()`.
-parent_id: `String`, not nullable, references `account.id` with cascade delete.
-children_id: `String`, not nullable, references `account.id` with cascade delete.
+parent_id: `String`, not nullable, references `accounts.id` with cascade delete.
+children_id: `String`, not nullable, references `accounts.id` with cascade delete.
 type: `String`, not nullable.
 created_at: `DateTime`, not nullable, default `now()`.
 
@@ -325,8 +325,8 @@ table: `permit`
 purpose: Legacy direct account-to-account permission grant table.
 
 id: `String`, not nullable, primary key, default `uuid()`.
-account_id: `String`, not nullable, references `account.id` with cascade delete.
-target_account_id: `String`, not nullable, references `account.id` with cascade delete.
+account_id: `String`, not nullable, references `accounts.id` with cascade delete.
+target_account_id: `String`, not nullable, references `accounts.id` with cascade delete.
 for_self: `Boolean`, not nullable, default `false`.
 is_root: `Boolean`, not nullable, default `false`.
 permissions: `String[]`, not nullable, default `[]`.
@@ -357,7 +357,7 @@ permissionType: `String`, not nullable, either of the following `parent`, `self`
 
 
 action: add these fields:
-developerAccountId: `String` not nullable, references account.id;
+developerAccountId: `String` not nullable, references accounts.id;
 parentApplicationId: `String` not nullable, references application.id
 def_role_id: `String`, nullable, references `authz_role.id`. -> rename to defaultRoleId
 
@@ -373,7 +373,7 @@ table: `connection`
 purpose: Account-to-application connection table.
 
 id: `String`, not nullable, primary key, default `uuid()`.
-account_id: `String`, not nullable, references `account.id` with cascade delete.
+account_id: `String`, not nullable, references `accounts.id` with cascade delete.
 app_id: `String`, not nullable, references `application.id`.
 role_id: `String`, nullable, references `authz_role.id`.
 status: `String`, not nullable, default `active`.
@@ -414,7 +414,7 @@ table: `contact`
 purpose: Contact and login-address records associated with accounts.
 
 id: `String`, not nullable, primary key, default `uuid()`.
-accountId: `String`, not nullable, references `account.id`.
+accountId: `String`, not nullable, references `accounts.id`.
 contactType: `String`, not nullable.
 value: `String`, not nullable.
 
@@ -422,7 +422,7 @@ table: `neupid`
 purpose: Neup ID aliases for accounts.
 
 id: `String`, not nullable, primary key.
-accountId: `String`, not nullable, references `account.id`.
+accountId: `String`, not nullable, references `accounts.id`.
 neupId: `String`, not nullable, unique.
 isPrimary: `Boolean`, not nullable, default `false`.
 dateAdded: `DateTime`, not nullable, default `now()`.
@@ -439,18 +439,18 @@ purpose: Join table between family groups and account members.
 
 id: `String`, not nullable, primary key, default `uuid()`.
 family_id: `String`, not nullable, references `family.id`.
-member_id: `String`, not nullable, references `account.id`.
+member_id: `String`, not nullable, references `accounts.id`.
 role: `String`, not nullable, default `member`.
 
 table: `verification`
 purpose: Account verification workflow records.
 
 id: `String`, not nullable, primary key, default `uuid()`.
-account_id: `String`, not nullable, references `account.id` with cascade delete.
+account_id: `String`, not nullable, references `accounts.id` with cascade delete.
 status: `String`, not nullable, default `pending`.
 reason: `String`, nullable.
 category: `String`, nullable.
-done_by: `String`, nullable, references `account.id`.
+done_by: `String`, nullable, references `accounts.id`.
 done_at: `DateTime`, not nullable, default `now()`.
 previously: `String`, nullable.
 created_at: `DateTime`, not nullable, default `now()`.
@@ -459,8 +459,8 @@ table: `request`
 purpose: Account-to-account request workflow table for invitations, access requests, and related actions.
 
 id: `String`, not nullable, primary key, default `uuid()`.
-senderId: `String`, not nullable, references `account.id`.
-recipient_id: `String`, not nullable, references `account.id`.
+senderId: `String`, not nullable, references `accounts.id`.
+recipient_id: `String`, not nullable, references `accounts.id`.
 status: `String`, not nullable, default `pending`.
 action: `String`, not nullable.
 type: `String`, nullable.
@@ -472,9 +472,9 @@ updated_at: `DateTime`, not nullable, auto-updated.
 
 Authentication data answers "who is this actor and how did they prove it?"
 
-### `account`
+### `accounts`
 
-The `account` table is the identity root for people, brands, linked accounts, and application actors. Every authn and authz record should eventually resolve to an `account.id`.
+The `accounts` table is the identity root for people, brands, linked accounts, and application actors. Every authn and authz record should eventually resolve to an `accounts.id`.
 
 Important fields:
 
@@ -489,7 +489,7 @@ Important fields:
 
 ### `account_individual` and `account_brand`
 
-These tables store type-specific account profile data. They do not make authorization decisions directly. Permission checks should use the root `account.id` and status first, then profile data only when a policy explicitly requires it.
+These tables store type-specific account profile data. They do not make authorization decisions directly. Permission checks should use the root `accounts.id` and status first, then profile data only when a policy explicitly requires it.
 
 ### `authn_method`
 
@@ -777,7 +777,7 @@ The `identity` table stores per-app identity records keyed by guest account or t
 Runtime checks should follow this order:
 
 1. Validate the authn session from `authn_session`.
-2. Load the authenticated `account` and reject inactive or blocked accounts.
+2. Load the authenticated `accounts` and reject inactive or blocked accounts.
 3. Resolve the requested application, endpoint, API, or resource.
 4. Resolve the member row for the actor and parent context.
 5. Resolve the asset row for the protected account, application, or connection.
@@ -810,7 +810,7 @@ When revoking access:
 
 | Concern | Source of truth |
 | --- | --- |
-| Account identity | `account` |
+| Account identity | `accounts` |
 | Login methods and credentials | `authn_method` |
 | Active sessions | `authn_session` |
 | Temporary auth flows | `authn_request` |

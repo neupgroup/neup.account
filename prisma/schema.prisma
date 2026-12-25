@@ -379,7 +379,6 @@ model Application {
   policies         ApplicationPolicy[]
   permissions Permission[]
   roles            Role[]
-  identities       Identity[]
   notifications    Notification[]
   devLogs          ApplicationDevlog[]
 
@@ -633,20 +632,3 @@ model Permit {
   @@map("permit")
 }
 
-/// Stores per-app identity records keyed by guest account ID.
-/// trackId holds the guest account ID (from the guest_acc cookie) as the
-/// stable device identifier. This is the ssid issued to third-party apps.
-model Identity {
-  id           String   @id @default(cuid())
-  trackId      String   @map("track_id")
-  appId        String   @map("app_id")
-  originatedOn DateTime @default(now()) @map("originated_on")
-  refreshesOn  DateTime @map("refreshes_on")
-  validTill    DateTime @map("valid_till")
-  details      Json     @default("[]") @map("details")
-
-  application Application @relation(fields: [appId], references: [id])
-
-  @@unique([trackId, appId])
-  @@map("identity")
-}

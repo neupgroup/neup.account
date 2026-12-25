@@ -355,17 +355,6 @@ Fields:
 .. account_id references accounts.id;
 .. target_account_id references accounts.id;
 
-Table: identity, Model: Identity
-Fields:
-> id: String, primary key, default: cuid();
-> track_id: String;
-> app_id: String;
-> originated_on: DateTime, default: now();
-> refreshes_on: DateTime;
-> valid_till: DateTime;
-> details: Json, default: [];
-.. app_id references application.id;
-
 Table: portfolios, Model: Portfolio
 Fields:
 > id: String, primary key, default: gen_random_uuid();

@@ -47,7 +47,11 @@ async function deleteGuestAccountsByIds(accountIds: string[]): Promise<number> {
             data: { doneBy: null },
         });
 
-        await tx.role.deleteMany({ where: { accountId: { in: accountIds } } });
+        await tx.access.deleteMany({ where: { OR: [
+            { roleAccountId: { in: accountIds } },
+            { memberAccountId: { in: accountIds } },
+            { parentAccountId: { in: accountIds } },
+          ] } });
         if (hasAuthzAssetsAccessGrant) {
             await tx.authzAssetsAccessGrant.deleteMany({ where: { account_id: { in: accountIds } } });
         }

@@ -7,7 +7,7 @@ Rebuilds the Neup Account role and permission catalog from the checked-in authz 
 ::public
 
 Run this script to rewrite the Neup Account authz catalog in the database so `authz_permission`,
-`authz_role`, `authz_role_permission_map`, and legacy role permission snapshots all agree.
+`roles`, `authz_role_permission_map`, and legacy role permission snapshots all agree.
 
 ::public end
 
@@ -439,11 +439,11 @@ async function main() {
       const permissionNames = resolvedRolePermissionsById.get(role.id) ?? [];
       const scopeFor = normalizeStringArray(role.scopeFor);
       const scopeLevel = normalizeRoleScopeLevel(role.scopeLevel);
-      const existingById = await tx.authzRole.findUnique({
+      const existingById = await tx.role.findUnique({
         where: { id: role.id },
         select: { id: true, appId: true },
       });
-      const existingByName = await tx.authzRole.findFirst({
+      const existingByName = await tx.role.findFirst({
         where: { appId: APP_ID, name: roleName },
         select: { id: true },
       });
@@ -461,7 +461,7 @@ async function main() {
         });
       }
 
-      await tx.authzRole.upsert({
+      await tx.role.upsert({
         where: { id: targetRoleId },
         update: {
           name: roleName,
@@ -507,7 +507,7 @@ async function main() {
         });
       }
 
-      await tx.role.updateMany({
+      await tx.access.updateMany({
         where: { roleId: targetRoleId },
         data: {
           roleName,
@@ -517,7 +517,7 @@ async function main() {
     }
 
     const [dbRoles, dbPermissions] = await Promise.all([
-      tx.authzRole.findMany({
+      tx.role.findMany({
         where: { appId: APP_ID },
         select: { id: true, name: true, permissions: true },
         orderBy: { name: 'asc' },

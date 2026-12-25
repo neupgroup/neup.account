@@ -88,7 +88,7 @@ async function main() {
   }
 
   // 2. Upsert role
-  await prisma.authzRole.upsert({
+  await prisma.role.upsert({
     where: { id: ROLE.id },
     update: {
       name: ROLE.name,

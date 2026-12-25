@@ -196,6 +196,10 @@ export async function ensureAccessGrant(tx: Tx, input: AccessGrantInput) {
     parentAccountId: input.parentAccountId,
   });
   const asset = await ensureAccessAsset(tx, input);
+  const roleDefinition = await tx.role.findUnique({
+    where: { id: input.roleId },
+    select: { name: true, permissions: true },
+  });
 
   const existing = await tx.access.findFirst({
     where: {
@@ -220,6 +224,9 @@ export async function ensureAccessGrant(tx: Tx, input: AccessGrantInput) {
       parentPortfolioId: member.parentPortfolioId,
       parentAccountId: input.parentAccountId,
       roleId: input.roleId,
+      roleName: roleDefinition?.name ?? null,
+      permissions: roleDefinition?.permissions ?? [],
+      details: input.details,
     },
     select: { id: true },
   });

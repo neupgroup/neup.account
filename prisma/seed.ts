@@ -164,7 +164,7 @@ async function main() {
     });
 
 
-    await prisma.authzRole.upsert({
+    await prisma.role.upsert({
       where: { id: ROLE_DEFAULT_ID },
       update: {
         name: 'individual.default',
@@ -183,7 +183,7 @@ async function main() {
       },
     });
 
-    await prisma.authzRole.upsert({
+    await prisma.role.upsert({
       where: { id: ROLE_ROOT_ID },
       update: {
         name: 'individual.root',

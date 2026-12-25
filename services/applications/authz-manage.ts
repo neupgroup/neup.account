@@ -198,7 +198,7 @@ async function loadManagedRoleRecord(
   approvalPolicy: string | null;
 } | null> {
   const columnSupport = await getAuthzScopePolicyColumnSupport();
-  const role = await tx.authzRole.findFirst({
+  const role = await tx.role.findFirst({
     where: {
       id: input.roleId,
       ...(input.appId ? { appId: input.appId } : {}),
@@ -359,7 +359,7 @@ async function loadAppRolesWithMalformedJsonFallback(
       r."acquisition_type" AS "acquisitionType",
       r."approval_policy" AS "approvalPolicy",
       r."applicable_for"::text AS "applicableForText"
-    FROM "authz_role" r
+    FROM "roles" r
     WHERE r."app_id" = ${appId}
     ORDER BY r."name" ASC
   `);
@@ -699,19 +699,19 @@ async function syncRolePermissionsDenormalized(tx: any, roleId: string): Promise
     ),
   );
 
-  await tx.authzRole.update({
+  await tx.role.update({
     where: { id: roleId },
     data: { permissions },
   });
 
-  await tx.role.updateMany({
+  await tx.access.updateMany({
     where: { roleId },
     data: { permissions },
   });
 }
 
 async function syncAllRolePermissionsDenormalized(tx: any, appId: string): Promise<void> {
-  const roles = await tx.authzRole.findMany({
+  const roles = await tx.role.findMany({
     where: { appId },
     select: { id: true },
   });
@@ -764,7 +764,7 @@ async function areApplicationManagementRolesCurrent(
   }
 
   const roleIds = Array.from(GLOBAL_AUTHZ_SYSTEM_ROLE_IDS);
-  const roles = await prisma.authzRole.findMany({
+  const roles = await prisma.role.findMany({
     where: {
       id: { in: roleIds },
       appId: GLOBAL_AUTHZ_APP_ID,
@@ -957,7 +957,7 @@ async function syncApplicationManagementRoles(): Promise<void> {
       });
 
       try {
-        await tx.authzRole.upsert({
+        await tx.role.upsert({
           where: { id: roleId },
           update: buildData(columnSupport.role) as any,
           create: {
@@ -971,7 +971,7 @@ async function syncApplicationManagementRoles(): Promise<void> {
         }
 
         columnSupport = { ...columnSupport, role: false };
-        await tx.authzRole.upsert({
+        await tx.role.upsert({
           where: { id: roleId },
           update: buildData(false) as any,
           create: {
@@ -1282,7 +1282,7 @@ export async function updateAppPermission(input: {
         const mappings = await tx.authzRolePermissionMap.findMany({ where: { roleId }, select: { permissionId: true } });
         await syncRolePermissionMappings(tx, roleId, Array.from(new Set(mappings.map((row) => row.permissionId))));
         await syncRolePermissionsDenormalized(tx, roleId);
-        await tx.authzRole.update({ where: { id: roleId }, data: { pushed: false } });
+        await tx.role.update({ where: { id: roleId }, data: { pushed: false } });
       }
       return updated;
     });
@@ -1321,7 +1321,7 @@ export async function deleteAppPermission(input: {
       await tx.authzPermission.delete({ where: { id: input.permissionId, appId: input.appId } });
       for (const roleId of affectedRoleIds) {
         await syncRolePermissionsDenormalized(tx, roleId);
-        await tx.authzRole.update({ where: { id: roleId }, data: { pushed: false } });
+        await tx.role.update({ where: { id: roleId }, data: { pushed: false } });
       }
     });
 
@@ -1385,7 +1385,7 @@ export async function getAppRoles(appId: string): Promise<AppRole[]> {
 
   try {
     const columnSupport = await getAuthzScopePolicyColumnSupport();
-    const roles = await prisma.authzRole.findMany({
+    const roles = await prisma.role.findMany({
       where: { appId },
       orderBy: { name: 'asc' },
       select: columnSupport.role ? {
@@ -1468,7 +1468,7 @@ export async function createAppRole(input: {
     return { success: false, error: 'Role title must include letters or numbers.' };
   }
 
-  const existing = await prisma.authzRole.findUnique({
+  const existing = await prisma.role.findUnique({
     where: { id: roleId },
     select: { id: true },
   });
@@ -1491,7 +1491,7 @@ export async function createAppRole(input: {
     }
 
     const createdRoleRecord: any = await prisma.$transaction(async (tx) => {
-      const created: any = await tx.authzRole.create({
+      const created: any = await tx.role.create({
         data: {
           id: roleId,
           name,
@@ -1694,7 +1694,7 @@ export async function updateAppRole(input: {
 
       const storedPolicy = getStoredPolicyForScopeLevel(nextScopeLevel);
 
-      await tx.authzRole.update({
+      await tx.role.update({
         where: { id: input.roleId },
         data: {
           description: input.description?.trim() || null,
@@ -1753,7 +1753,7 @@ export async function deleteAppRole(input: {
     const rolePayload = await getRolePayload(input.appId, input.roleId);
     const assetGrantCount = await countLegacyAssetGrantRowsForRole(input.roleId);
     const deletionCheck = await prisma.$transaction(async (tx) => {
-      const role = await tx.authzRole.findFirst({
+      const role = await tx.role.findFirst({
         where: { id: input.roleId, appId: input.appId },
         select: { id: true, name: true },
       });
@@ -1765,7 +1765,7 @@ export async function deleteAppRole(input: {
         tx.application.count({ where: { defaultRoleId: input.roleId } }),
         tx.connection.count({ where: { roleId: input.roleId } }),
         tx.access.count({ where: { roleId: input.roleId } }),
-        tx.role.count({ where: { roleId: input.roleId } }),
+        tx.access.count({ where: { roleId: input.roleId } }),
       ]);
 
       if (defaultRoleCount > 0) {
@@ -1798,7 +1798,7 @@ export async function deleteAppRole(input: {
         };
       }
 
-      await tx.authzRole.delete({ where: { id: input.roleId } });
+      await tx.role.delete({ where: { id: input.roleId } });
       return { canDelete: true as const };
     });
 
@@ -1831,7 +1831,7 @@ export async function setAppDefaultRole(input: {
 
   try {
     if (input.roleId) {
-      const role = await prisma.authzRole.findFirst({
+      const role = await prisma.role.findFirst({
         where: { id: input.roleId, appId: input.appId },
         select: { id: true },
       });
@@ -1865,7 +1865,7 @@ export async function pushAuthzToWebhook(appId: string): Promise<{
   if ('error' in auth) return { success: false, pushed: 0, error: auth.error };
 
   try {
-    const roles = await prisma.authzRole.findMany({
+    const roles = await prisma.role.findMany({
       where: { appId, pushed: false },
       select: {
         id: true,
@@ -1910,7 +1910,7 @@ export async function pushAuthzToWebhook(appId: string): Promise<{
       });
     }
 
-    await prisma.authzRole.updateMany({
+    await prisma.role.updateMany({
       where: { id: { in: roleIds } },
       data: { pushed: true },
     });
@@ -1936,7 +1936,7 @@ export async function clearAuthzPushStatus(appId: string): Promise<{
 
   try {
     const [rolesResult] = await prisma.$transaction([
-      prisma.authzRole.updateMany({ where: { appId }, data: { pushed: false } }),
+      prisma.role.updateMany({ where: { appId }, data: { pushed: false } }),
     ]);
 
     revalidateApplicationRoleRoutes(appId);
@@ -2019,7 +2019,7 @@ export async function updateAppPermissionSource(appId: string, sourceId: string 
       }
       const definitions = await tx.authzPermission.findMany({ where: { appId: sourceId ?? appId }, select: { id: true, name: true } });
       const byName = new Map(definitions.map((item) => [item.name, item.id]));
-      const roles = await tx.authzRole.findMany({ where: { appId }, select: { id: true, permissions: true, permissionMappings: { select: { permission: { select: { name: true } } } } } });
+      const roles = await tx.role.findMany({ where: { appId }, select: { id: true, permissions: true, permissionMappings: { select: { permission: { select: { name: true } } } } } });
       await tx.application.update({ where: { id: appId }, data: { usePermissionFrom: sourceId } });
       for (const role of roles) {
         const names = Array.from(new Set([
@@ -2038,7 +2038,7 @@ export async function updateAppPermissionSource(appId: string, sourceId: string 
         if (selectionError) throw new Error(selectionError);
         await syncRolePermissionMappings(tx, role.id, ids);
         await syncRolePermissionsDenormalized(tx, role.id);
-        await tx.authzRole.update({ where: { id: role.id }, data: { pushed: false } });
+        await tx.role.update({ where: { id: role.id }, data: { pushed: false } });
       }
     }, { isolationLevel: 'Serializable' });
     revalidatePath(`/application/${appId}`, 'layout');

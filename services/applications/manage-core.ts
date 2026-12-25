@@ -287,7 +287,7 @@ export async function createManagedApplication(input: { name: string; appId: str
         });
         permissions.push(permission);
       }
-      await tx.authzRole.upsert({
+      await tx.role.upsert({
         where: { id: 'application.owner' },
         update: {
           name: 'application.owner',
@@ -317,7 +317,7 @@ export async function createManagedApplication(input: { name: string; appId: str
         })),
         skipDuplicates: true,
       });
-      await tx.authzRole.update({
+      await tx.role.update({
         where: { id: 'application.owner' },
         data: {
           permissions: permissions.map((permission) => permission.name),
@@ -398,8 +398,8 @@ export async function getManagedApplications(): Promise<Array<{ id: string; name
         application.app_secret AS "appSecret",
         application.status,
         access_row.role_id AS "roleId",
-        member_role.role_name AS "roleName",
-        member_role.permissions AS "rolePermissions"
+        COALESCE(access_row.role_name, roles.name) AS "roleName",
+        COALESCE(access_row.permissions, roles.permissions) AS "rolePermissions"
       FROM access AS access_row
       JOIN members AS portfolio_member
         ON portfolio_member.id = access_row.member_id
@@ -409,10 +409,10 @@ export async function getManagedApplications(): Promise<Array<{ id: string; name
         AND asset.type = 'application'
       JOIN application
         ON application.id = asset.child_application_id
-      JOIN role AS member_role
-        ON member_role.id = access_row.role_id
-        AND member_role.status = 'active'
+      JOIN roles
+        ON roles.id = access_row.role_id
       WHERE portfolio_member.child_account_id = ${accountId}
+        AND access_row.status = 'active'
       ORDER BY application.created_at DESC, access_row.assigned_on DESC
     `);
 

@@ -214,7 +214,7 @@ export async function getAccountRoles(accountId: string): Promise<{ id: string; 
 export async function getAvailableRoles(): Promise<{ id: string; name: string; description: string | null }[]> {
     if (!(await checkPermissions(['root.permission.view']))) return [];
     try {
-        const roles = await prisma.authzRole.findMany({
+        const roles = await prisma.role.findMany({
             where: {
                 appId: 'neup.account',
                 NOT: { id: { startsWith: 'account.custom.' } },
@@ -269,7 +269,7 @@ function managedAccessRoleId(accountId: string, memberId: string) {
 export async function getManagedAccountAccessAssignableRoles(): Promise<ManagedAccountAccessAssignableRole[]> {
   if (!(await checkPermissions(ACCOUNT_ACCESS_PERMISSION_GROUPS.edit))) return [];
   try {
-    const roles = await prisma.authzRole.findMany({
+    const roles = await prisma.role.findMany({
       where: {
         appId: 'neup.account',
         NOT: { id: { startsWith: MANAGED_ACCESS_ROLE_PREFIX } },
@@ -425,7 +425,7 @@ export async function updateManagedAccountAccess(input: {
       select: { id: true },
     }),
     fetchUserProfile(input.memberId),
-    prisma.authzRole.findMany({
+    prisma.role.findMany({
       where: {
         appId: 'neup.account',
         id: { in: roleIds },
@@ -536,7 +536,7 @@ export async function revokeManagedAccountAccess(input: {
           where: { roleId: { in: customRoleIds } },
         });
 
-        await tx.authzRole.deleteMany({
+        await tx.role.deleteMany({
           where: {
             id: { in: customRoleIds },
             accessRows: { none: {} },
@@ -617,7 +617,7 @@ export async function updateUserPermissions(accountId: string, newPermissionIds:
         const roleId = `account.custom.${accountId}`;
 
         // Upsert the custom role
-        await prisma.authzRole.upsert({
+        await prisma.role.upsert({
             where: { id: roleId },
             update: { name: roleId, scope: 'account', appId: 'neup.account' },
             create: { id: roleId, name: roleId, scope: 'account', appId: 'neup.account' },
@@ -625,7 +625,7 @@ export async function updateUserPermissions(accountId: string, newPermissionIds:
 
         // Effective permissions = assigned minus restricted
         const effectivePermissions = newPermissionIds.filter(p => !newRestrictionIds.includes(p));
-        await prisma.authzRole.update({
+        await prisma.role.update({
             where: { id: roleId },
             data: { permissions: effectivePermissions },
         });

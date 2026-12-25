@@ -40,7 +40,6 @@ model Account {
   familyMembers           FamilyMember[]
   verificationActions     Verification[]           @relation("VerificationDoneBy")
   authzAssetsAccessGrants AuthzAssetsAccessGrant[]
-  denormRoles             Role[]                   @relation("RoleAccount")
   permits                 Permit[]
   permitTargets           Permit[]                 @relation("PermitTarget")
   parentOwnerships        AccountOwnership[]       @relation("ChildAccount")
@@ -108,7 +107,6 @@ model Asset {
   childApplication Application?  @relation(fields: [childApplicationId], references: [id], onDelete: Cascade, map: "assets_child_application_id_fkey")
   childConnection  Connection?   @relation(fields: [childConnectionId], references: [id], onDelete: Cascade, map: "assets_child_connection_id_fkey")
   accessRows       Access[]
-  roles            Role[]
   authzAssetsAccessGrants AuthzAssetsAccessGrant[]
 
   @@index([parentPortfolioId], map: "assets_parent_portfolio_id_idx", where: raw("parent_portfolio_id IS NOT NULL"))
@@ -377,14 +375,14 @@ model Application {
   providerId       String?              @map("provider_id")
   defaultRoleId    String?              @map("def_role_id")
   provider         ApplicationProvider? @relation(fields: [providerId], references: [id], map: "application_provider_id_fkey")
-  defaultRole      AuthzRole?           @relation("ApplicationDefaultRole", fields: [defaultRoleId], references: [id], map: "application_def_role_id_fkey")
+  defaultRole      Role?                @relation("ApplicationDefaultRole", fields: [defaultRoleId], references: [id], map: "application_def_role_id_fkey")
   connections      Connection[]
   accessRows       Access[]             @relation("AccessAssetApplication")
   assets Asset[]
   bridge           ApplicationBridge[]
   policies         ApplicationPolicy[]
   authzPermissions AuthzPermission[]
-  authzRoles       AuthzRole[]
+  roles            Role[]
   identities       Identity[]
   notifications    Notification[]
   devLogs          ApplicationDevLog[]
@@ -428,6 +426,16 @@ model Access {
   parentPortfolioId  String?  @map("parent_portfolio_id")
   parentAccountId    String?  @map("parent_account_id")
   roleId             String   @map("role_id")
+  roleMemberId       String?  @map("role_member_id")
+  roleAccountId      String?  @map("role_account_id")
+  roleConnectionId   String?  @map("role_connection_id")
+  roleAssetId        String?  @map("role_asset_id")
+  roleAssetType      String?  @map("role_asset_type")
+  roleAssetIdDenorm  String?  @map("role_asset_id_denorm")
+  roleName           String?  @map("role_name")
+  permissions        Json     @default("[]")
+  status             String   @default("active")
+  details            Json?
   assignedOn         DateTime @default(now()) @map("assigned_on")
 
   member           Member       @relation(fields: [memberId], references: [id], onDelete: Cascade, map: "access_member_id_fkey")
@@ -449,6 +457,12 @@ model Access {
   @@index([parentPortfolioId], map: "access_parent_portfolio_id_idx", where: raw("parent_portfolio_id IS NOT NULL"))
   @@index([parentAccountId], map: "access_parent_account_id_idx", where: raw("parent_account_id IS NOT NULL"))
   @@index([roleId], map: "access_role_id_idx")
+  @@index([roleMemberId], map: "access_role_member_id_idx")
+  @@index([roleAccountId], map: "access_role_account_id_idx")
+  @@index([roleConnectionId], map: "access_role_connection_id_idx")
+  @@index([roleAssetId], map: "access_role_asset_id_idx")
+  @@index([roleAssetType], map: "access_role_asset_type_idx")
+  @@index([roleAssetIdDenorm], map: "access_role_asset_id_denorm_idx")
   @@map("access")
 }
 
@@ -477,7 +491,6 @@ model Connection {
   account         Account     @relation(fields: [accountId], references: [id], onDelete: Cascade, map: "user_app_connections_accountId_fkey")
   application     Application @relation(fields: [appId], references: [id], map: "user_app_connections_appId_fkey")
   assets Asset[]
-  denormRoles     Role[]      @relation("RoleConnection")
 
   @@unique([accountId, appId], map: "user_app_connections_accountId_appId_key")
   @@map("connection")
@@ -553,35 +566,6 @@ enum MemberStatus {
   removed
 }
 
-model Role {
-  id            String  @id @default(uuid())
-  memberId      String  @map("member_id")
-  accountId     String? @map("account_id")
-  connectionId  String? @map("connection_id")
-  assetId       String? @map("asset_id")
-  assetType     String? @map("asset_type")
-  assetIdDenorm String? @map("asset_id_denorm")
-  roleId        String  @map("role_id")
-  roleName      String? @map("role_name")
-  permissions   Json?
-  status        String  @default("active")
-  details       Json?
-
-  account    Account?    @relation("RoleAccount", fields: [accountId], references: [id], map: "role_account_id_fkey")
-  connection Connection? @relation("RoleConnection", fields: [connectionId], references: [id], map: "role_connection_id_fkey")
-  asset      Asset? @relation(fields: [assetId], references: [id], map: "role_asset_id_fkey")
-  authzRole  AuthzRole   @relation(fields: [roleId], references: [id], map: "role_role_id_fkey")
-  accessRows Access[]
-
-  @@index([memberId], map: "role_member_id_idx")
-  @@index([accountId], map: "role_account_id_idx")
-  @@index([connectionId], map: "role_connection_id_idx")
-  @@index([assetId], map: "role_asset_id_idx")
-  @@index([assetType], map: "role_asset_type_idx")
-  @@index([roleId], map: "role_role_id_idx")
-  @@map("role")
-}
-
 /**
  * ::neup.documentation::authz-permission-model
  * ::title Authz Permission Model
@@ -612,7 +596,7 @@ model AuthzPermission {
   @@map("authz_permission")
 }
 
-model AuthzRole {
+model Role {
   id                     String                   @id @default(uuid())
   name                   String
   description            String?
@@ -623,15 +607,15 @@ model AuthzRole {
   approvalPolicy         String                   @default("none") @map("approval_policy")
   pushed                 Boolean                  @default(false)
   applicableFor          Json                     @default("[]") @map("applicable_for")
-  permissions            Json?
+  permissions            Json                     @default("[]")
   application            Application?             @relation(fields: [appId], references: [id])
   assetsGrants           AuthzAssetsAccessGrant[]
   permissionMappings     AuthzRolePermissionMap[]
-  memberRoles            Role[]
+  accessRows             Access[]
   defaultForApplications Application[]            @relation("ApplicationDefaultRole")
 
-  @@unique([name, appId], map: "authz_role_name_app_id_key")
-  @@map("authz_role")
+  @@unique([name, appId], map: "roles_name_app_id_key")
+  @@map("roles")
 }
 
 model AuthzRolePermissionMap {
@@ -641,7 +625,7 @@ model AuthzRolePermissionMap {
   scopeFor     String          @map("scope_for")
   scopeLevel   String          @map("scope_level")
   createdAt    DateTime        @default(now()) @map("created_at")
-  role         AuthzRole       @relation(fields: [roleId], references: [id], onDelete: Cascade, map: "authz_role_permission_map_role_id_fkey")
+  role         Role            @relation(fields: [roleId], references: [id], onDelete: Cascade, map: "authz_role_permission_map_role_id_fkey")
   permission   AuthzPermission @relation(fields: [permissionId], references: [id], onDelete: Cascade, map: "authz_role_permission_map_permission_id_fkey")
 
   @@unique([roleId, permissionId, scopeFor, scopeLevel], map: "authz_role_permission_map_role_permission_scope_key")
@@ -660,7 +644,7 @@ model AuthzAssetsAccessGrant {
 
   asset   Asset @relation(fields: [asset_id], references: [id], map: "authz_assets_access_grant_asset_id_fkey")
   account Account   @relation(fields: [account_id], references: [id], map: "authz_assets_access_grant_account_id_fkey")
-  role    AuthzRole @relation(fields: [role_id], references: [id], map: "authz_assets_access_grant_role_id_fkey")
+  role    Role      @relation(fields: [role_id], references: [id], map: "authz_assets_access_grant_role_id_fkey")
 
   @@index([asset_id], map: "authz_assets_access_grant_asset_id_idx")
   @@index([account_id], map: "authz_assets_access_grant_account_id_idx")

@@ -39,7 +39,7 @@ function extractPermissionNames(value: unknown): string[] {
 }
 
 async function main() {
-  const roles = await prisma.authzRole.findMany({
+  const roles = await prisma.role.findMany({
     select: { id: true, name: true, appId: true, scopeFor: true, scopeLevel: true, permissions: true },
     orderBy: { name: 'asc' },
   });
@@ -56,7 +56,7 @@ async function main() {
           },
         },
       }),
-      prisma.role.findMany({
+      prisma.access.findMany({
         where: { roleId: role.id },
         select: { id: true, permissions: true },
       }),
@@ -101,12 +101,12 @@ async function main() {
         }
       }
 
-      await tx.authzRole.update({
+      await tx.role.update({
         where: { id: role.id },
         data: { permissions: permissionNames },
       });
 
-      await tx.role.updateMany({
+      await tx.access.updateMany({
         where: { roleId: role.id },
         data: { permissions: permissionNames },
       });

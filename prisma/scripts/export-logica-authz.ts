@@ -75,7 +75,7 @@ async function exportRoles() {
   await mkdir(resolve(process.cwd(), 'local/accounts'), { recursive: true });
   await mkdir(resolve(process.cwd(), 'local/basics'), { recursive: true });
 
-  const roles = await prisma.authzRole.findMany({
+  const roles = await prisma.role.findMany({
     where: { appId: CURRENT_APP_ID },
     orderBy: [
       { name: 'asc' },

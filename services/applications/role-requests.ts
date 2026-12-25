@@ -61,7 +61,7 @@ export async function approveApplicationRoleRequest(requestId: string): Promise<
 
     const [account, roles] = await Promise.all([
       prisma.account.findUnique({ where: { id: accountId }, select: { accountType: true } }),
-      prisma.authzRole.findMany({
+      prisma.role.findMany({
         where: { id: { in: roleIds }, appId },
         select: { id: true, scopeFor: true, scopeLevel: true, approvalPolicy: true },
       }),

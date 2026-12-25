@@ -13,11 +13,11 @@ async function main() {
   }
 
   const [defaultRole, rootRole, excludedNeupId] = await Promise.all([
-    prisma.authzRole.findFirst({
+    prisma.role.findFirst({
       where: { name: DEFAULT_ROLE_NAME, appId: APP_ID },
       select: { id: true },
     }),
-    prisma.authzRole.findFirst({
+    prisma.role.findFirst({
       where: { name: ROOT_ROLE_NAME, appId: APP_ID },
       select: { id: true },
     }),

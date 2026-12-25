@@ -198,7 +198,7 @@ export async function createDependentAccount(
             const accountId = account.id;
 
             // Ensure delegation roles exist
-            await tx.authzRole.upsert({
+            await tx.role.upsert({
                 where: { id: 'account.guardian' },
                 update: {
                     name: 'account.guardian',
@@ -214,7 +214,7 @@ export async function createDependentAccount(
                     permissions: DEPENDENT_GUARDIAN_PERMISSIONS,
                 },
             });
-            await tx.authzRole.upsert({
+            await tx.role.upsert({
                 where: { id: 'account.dependent' },
                 update: {
                     name: 'account.dependent',

@@ -2,8 +2,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const db = vi.hoisted(() => ({
   application: { findUnique: vi.fn() },
   authzPermission: { findMany: vi.fn(), findUnique: vi.fn(), findFirst: vi.fn(), upsert: vi.fn() },
-  authzRole: { findUnique: vi.fn(), findFirst: vi.fn(), upsert: vi.fn(), update: vi.fn() },
-  role: { updateMany: vi.fn() },
+  role: { findUnique: vi.fn(), findFirst: vi.fn(), upsert: vi.fn(), update: vi.fn(), updateMany: vi.fn() },
+  access: { updateMany: vi.fn() },
   authzRolePermissionMap: { deleteMany: vi.fn(), createMany: vi.fn(), findMany: vi.fn() },
   $transaction: vi.fn(),
 }));
@@ -37,7 +37,7 @@ describe('permission sharing bridge sync', () => {
     const result = await postSyncedAppRoles(credentials, [{ id: 'consumer.reader', title: 'reader', permissions: ['read'] }]);
     expect(result.status).toBe(200);
     expect(db.authzPermission.findMany).toHaveBeenCalledWith(expect.objectContaining({ where: { appId: 'source', name: { in: ['read'] } } }));
-    expect(db.authzRole.upsert).toHaveBeenCalledWith(expect.objectContaining({ create: expect.objectContaining({ appId: 'consumer' }) }));
+    expect(db.role.upsert).toHaveBeenCalledWith(expect.objectContaining({ create: expect.objectContaining({ appId: 'consumer' }) }));
     expect(db.authzRolePermissionMap.createMany).toHaveBeenCalledWith(expect.objectContaining({ data: [expect.objectContaining({ permissionId: 'source.read', roleId: 'consumer.reader' })] }));
   });
   it('updates permission snapshots in consuming roles when a source renames a permission', async () => {
@@ -49,8 +49,8 @@ describe('permission sharing bridge sync', () => {
       .mockResolvedValueOnce([{ permission: { name: 'renamed.read' } }]);
     const result = await postSyncedAppPermissions({ neupAppId: 'source', neupAppSecret: 'secret' }, [{ id: 'source.read', title: 'renamed.read' }]);
     expect(result.status).toBe(200);
-    expect(db.authzRole.update).toHaveBeenCalledWith({ where: { id: 'consumer.reader' }, data: { permissions: ['renamed.read'], pushed: false } });
-    expect(db.role.updateMany).toHaveBeenCalledWith({ where: { roleId: 'consumer.reader' }, data: { permissions: ['renamed.read'] } });
+    expect(db.role.update).toHaveBeenCalledWith({ where: { id: 'consumer.reader' }, data: { permissions: ['renamed.read'], pushed: false } });
+    expect(db.access.updateMany).toHaveBeenCalledWith({ where: { roleId: 'consumer.reader' }, data: { permissions: ['renamed.read'] } });
   });
   it('rejects invalid consumer credentials before reading source permissions', async () => {
     const result = await getSyncedAppPermissions({ ...credentials, neupAppSecret: 'wrong' });

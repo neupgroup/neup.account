@@ -420,7 +420,7 @@ This loader reads assignable role options from `scope_for` and `scope_level`.
 
 async function loadApplicationRoleOptionRows(appId: string) {
   try {
-    return await prisma.authzRole.findMany({
+    return await prisma.role.findMany({
       where: { appId },
       orderBy: { name: 'asc' },
       select: {
@@ -445,7 +445,7 @@ async function loadApplicationRoleOptionRows(appId: string) {
         r."scope_level" AS "scopeLevel",
         r."acquisition_type" AS "acquisitionType",
         r."approval_policy" AS "approvalPolicy"
-      FROM "authz_role" r
+      FROM "roles" r
       WHERE r."app_id" = ${appId}
       ORDER BY r."name" ASC
     `);
@@ -984,7 +984,7 @@ export async function assignApplicationConnectionRole(input: {
           account: { select: { accountType: true } },
         },
       }),
-      prisma.authzRole.findMany({
+      prisma.role.findMany({
         where: { id: { in: uniqueRoleIds }, appId: input.appId },
         select: { id: true, name: true, scopeFor: true, scopeLevel: true, acquisitionType: true, approvalPolicy: true },
       }),

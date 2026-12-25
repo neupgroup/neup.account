@@ -249,7 +249,7 @@ export async function getApplicationAccessPageData(
         );
 
         // Roles available on this app
-        const availableRoles = await prisma.authzRole.findMany({
+        const availableRoles = await prisma.role.findMany({
           where: { appId: app.id },
           select: { id: true, name: true, description: true },
           orderBy: { name: 'asc' },
@@ -444,7 +444,7 @@ export async function getConnectionDetail(
       },
       orderBy: { memberAccountId: 'asc' },
       }),
-      prisma.authzRole.findMany({
+      prisma.role.findMany({
         where: { appId: connection.application.id },
         select: { id: true, name: true, description: true },
         orderBy: { name: 'asc' },
@@ -662,7 +662,7 @@ export async function assignAppAccessToAccount(input: {
         where: { accountId_appId: { accountId: memberId, appId } },
         select: { id: true, status: true },
       }),
-      prisma.authzRole.findMany({
+      prisma.role.findMany({
         where: { appId, id: { in: roleIds } },
         select: { id: true },
       }),

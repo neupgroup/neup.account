@@ -4,9 +4,8 @@ const mocks = vi.hoisted(() => ({
   db: {
     application: { findUnique: vi.fn(), findMany: vi.fn(), findUniqueOrThrow: vi.fn(), update: vi.fn() },
     authzPermission: { findMany: vi.fn(), upsert: vi.fn() },
-    authzRole: { findMany: vi.fn(), findFirst: vi.fn(), upsert: vi.fn(), update: vi.fn() },
+    role: { findMany: vi.fn(), findFirst: vi.fn(), upsert: vi.fn(), update: vi.fn(), updateMany: vi.fn() },
     authzRolePermissionMap: { findMany: vi.fn(), deleteMany: vi.fn(), createMany: vi.fn() },
-    role: { updateMany: vi.fn() },
     access: { findMany: vi.fn() },
     $queryRaw: vi.fn(), $transaction: vi.fn(),
   },
@@ -49,13 +48,13 @@ beforeEach(() => {
     return permissions.map(({ id, name }) => ({ id, name }));
   });
   db.authzPermission.findMany.mockImplementation(async ({ where }) => where.id ? permissions.filter((p) => where.id.in.includes(p.id)) : permissions);
-  db.authzRole.findMany.mockImplementation(async () => roles);
-  db.authzRole.findFirst.mockImplementation(async ({ where }) => roles.find((role) => role.id === where.id));
-  db.authzRole.upsert.mockImplementation(async ({ where, create, update }) => {
+  db.role.findMany.mockImplementation(async () => roles);
+  db.role.findFirst.mockImplementation(async ({ where }) => roles.find((role) => role.id === where.id));
+  db.role.upsert.mockImplementation(async ({ where, create, update }) => {
     const existing = roles.find((role) => role.id === where.id);
     if (existing) Object.assign(existing, update); else roles.push({ ...create });
   });
-  db.authzRole.update.mockImplementation(async ({ where, data }) => Object.assign(roles.find((role) => role.id === where.id), data));
+  db.role.update.mockImplementation(async ({ where, data }) => Object.assign(roles.find((role) => role.id === where.id), data));
   db.authzRolePermissionMap.findMany.mockImplementation(async ({ where, select }) => {
     const rows = mappings.filter((row) => typeof where.roleId === 'string' ? row.roleId === where.roleId : where.roleId.in.includes(row.roleId));
     return select.permission ? rows.map((row) => ({ ...row, permission: permissions.find((p) => p.id === row.permissionId) })) : rows;

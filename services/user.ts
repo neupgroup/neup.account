@@ -192,25 +192,23 @@ async function queryAccessRoleRows(input: {
   }>>`
     SELECT
       access_row.id::text AS "accessId",
-      'active'::text AS "status",
+      access_row.status::text AS "status",
       access_row.role_id::text AS "roleId",
-      authz_role.name AS "roleName",
-      authz_role.scope_for::text AS "roleScopeForText",
-      authz_role.scope_level AS "roleScopeLevel",
-      COALESCE(member_role.permissions, authz_role.permissions) AS "rolePermissions"
+      roles.name AS "roleName",
+      roles.scope_for::text AS "roleScopeForText",
+      roles.scope_level AS "roleScopeLevel",
+      COALESCE(access_row.permissions, roles.permissions) AS "rolePermissions"
     FROM access AS access_row
     JOIN members AS portfolio_member
       ON portfolio_member.id = access_row.member_id
       AND portfolio_member.status = 'active'
     JOIN assets AS asset
       ON asset.id = access_row.asset_id
-    JOIN role AS member_role
-      ON member_role.id = access_row.role_id
-      AND member_role.status = 'active'
-    JOIN authz_role
-      ON authz_role.id = member_role.role_id
+    JOIN roles
+      ON roles.id = access_row.role_id
     WHERE portfolio_member.child_account_id = ${input.memberAccountId}
-      AND authz_role.app_id = ${input.appId}
+      AND access_row.status = 'active'
+      AND roles.app_id = ${input.appId}
       AND (
         (${isAccountPermission} AND asset.type = 'account'
           AND asset.child_account_id = ${targetAccountId}

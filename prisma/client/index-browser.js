@@ -376,6 +376,16 @@ exports.Prisma.AccessScalarFieldEnum = {
   parentPortfolioId: 'parentPortfolioId',
   parentAccountId: 'parentAccountId',
   roleId: 'roleId',
+  roleMemberId: 'roleMemberId',
+  roleAccountId: 'roleAccountId',
+  roleConnectionId: 'roleConnectionId',
+  roleAssetId: 'roleAssetId',
+  roleAssetType: 'roleAssetType',
+  roleAssetIdDenorm: 'roleAssetIdDenorm',
+  roleName: 'roleName',
+  permissions: 'permissions',
+  status: 'status',
+  details: 'details',
   assignedOn: 'assignedOn'
 };
 
@@ -413,21 +423,6 @@ exports.Prisma.ApplicationPolicyScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
-exports.Prisma.RoleScalarFieldEnum = {
-  id: 'id',
-  memberId: 'memberId',
-  accountId: 'accountId',
-  connectionId: 'connectionId',
-  assetId: 'assetId',
-  assetType: 'assetType',
-  assetIdDenorm: 'assetIdDenorm',
-  roleId: 'roleId',
-  roleName: 'roleName',
-  permissions: 'permissions',
-  status: 'status',
-  details: 'details'
-};
-
 exports.Prisma.AuthzPermissionScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -441,7 +436,7 @@ exports.Prisma.AuthzPermissionScalarFieldEnum = {
   tag: 'tag'
 };
 
-exports.Prisma.AuthzRoleScalarFieldEnum = {
+exports.Prisma.RoleScalarFieldEnum = {
   id: 'id',
   name: 'name',
   description: 'description',
@@ -572,9 +567,8 @@ exports.Prisma.ModelName = {
   Connection: 'Connection',
   ApplicationBridge: 'ApplicationBridge',
   ApplicationPolicy: 'ApplicationPolicy',
-  Role: 'Role',
   AuthzPermission: 'AuthzPermission',
-  AuthzRole: 'AuthzRole',
+  Role: 'Role',
   AuthzRolePermissionMap: 'AuthzRolePermissionMap',
   AuthzAssetsAccessGrant: 'AuthzAssetsAccessGrant',
   Permit: 'Permit',

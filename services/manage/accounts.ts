@@ -235,7 +235,7 @@ export async function getUserStats(): Promise<UserStats> {
             prisma.account.count({
                 where: { createdAt: { gte: twentyFourHoursAgo } },
             }),
-            prisma.authzRole.count({
+            prisma.role.count({
                 where: {
                     appId: 'neup.account',
                     NOT: { id: { startsWith: 'account.custom.' } },
@@ -487,7 +487,7 @@ export async function getAllAccountsPaginated(params: {
                             },
                         },
                         {
-                            authzRole: {
+                            role: {
                                 id: {
                                     equals: parsedSearch.roleName,
                                     mode: 'insensitive',
@@ -495,7 +495,7 @@ export async function getAllAccountsPaginated(params: {
                             },
                         },
                         {
-                            authzRole: {
+                            role: {
                                 name: {
                                     equals: parsedSearch.roleName,
                                     mode: 'insensitive',

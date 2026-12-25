@@ -175,7 +175,7 @@ export async function createBrandAccount(
             }
 
             // 5. Ensure the brand owner role exists and seed its permissions
-            await tx.authzRole.upsert({
+            await tx.role.upsert({
                 where: { id: BRAND_OWNER_ROLE_ID },
                 update: {
                     name: BRAND_OWNER_ROLE_NAME,
@@ -214,6 +214,8 @@ export async function createBrandAccount(
                     assetAccountId: account.id,
                     parentAccountId: account.id,
                     roleId: BRAND_OWNER_ROLE_ID,
+                    roleName: BRAND_OWNER_ROLE_NAME,
+                    permissions: BRAND_OWNER_PERMISSION_NAMES,
                 },
             });
 

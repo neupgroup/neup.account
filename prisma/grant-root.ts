@@ -62,7 +62,7 @@ async function main() {
     create: { id: APP_ID, name: 'Neup Account' },
   });
 
-  await prisma.authzRole.upsert({
+  await prisma.role.upsert({
     where: { id: ROOT_ROLE_ID },
     update: {
       name: 'individual.root',
@@ -93,7 +93,7 @@ async function main() {
     roleId: ROOT_ROLE_ID,
   });
   const [verifiedRole, verifiedGrant] = await Promise.all([
-    prisma.authzRole.findUnique({
+    prisma.role.findUnique({
       where: { id: ROOT_ROLE_ID },
       select: { id: true, name: true, appId: true, scopeLevel: true, permissions: true },
     }),

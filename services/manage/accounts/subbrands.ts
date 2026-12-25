@@ -138,7 +138,7 @@ export async function createSubbrandAccount(
             });
 
             // Grant the canonical managed brand owner role on the subbrand.
-            await tx.authzRole.upsert({
+            await tx.role.upsert({
                 where: { id: BRAND_OWNER_ROLE_ID },
                 update: {
                     name: BRAND_OWNER_ROLE_NAME,

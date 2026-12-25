@@ -232,7 +232,7 @@ export async function dispatchRoleUpdateWebhook(input: {
 export async function getRolePayload(appId: string, roleId: string): Promise<RolePayload | null> {
   try {
     const columnSupport = await getAuthzScopePolicyColumnSupport();
-    const role = await prisma.authzRole.findFirst({
+    const role = await prisma.role.findFirst({
       where: { id: roleId, appId },
       select: columnSupport.role ? {
         id: true,

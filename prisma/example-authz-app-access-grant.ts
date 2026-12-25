@@ -6,6 +6,8 @@ async function grantAppAccess() {
   const ownerAccountId = 'owner-account-xxx';
   const targetAccountId = 'target-user-yyy';
   const roleId = 'application-role-record-id';
+  const role = await prisma.role.findUnique({ where: { id: roleId }, select: { name: true, permissions: true } });
+  if (!role) throw new Error('The application role does not exist.');
 
   const portfolio = await prisma.portfolio.findUnique({
     where: { accountId: ownerAccountId },
@@ -45,12 +47,14 @@ async function grantAppAccess() {
   const grant = await prisma.access.create({
     data: {
       memberId: member.id,
-      memberAccountId: accountId,
+      memberAccountId: targetAccountId,
       assetId: asset.id,
       assetApplicationId: appId,
       parentPortfolioId: portfolio.id,
-      parentAccountId: accountId,
+      parentAccountId: ownerAccountId,
       roleId,
+      roleName: role.name,
+      permissions: role.permissions,
     },
   });
 

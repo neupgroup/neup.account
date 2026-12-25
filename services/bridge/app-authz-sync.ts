@@ -286,7 +286,7 @@ export async function getSyncedAppRoles(credentials: AppCredentials): Promise<
   if (auth.status !== 200) return auth;
 
   try {
-    const roles = await prisma.authzRole.findMany({
+    const roles = await prisma.role.findMany({
       where: { appId: auth.app.id },
       orderBy: { name: 'asc' },
     });
@@ -410,8 +410,8 @@ export async function postSyncedAppPermissions(credentials: AppCredentials, inpu
           where: { roleId }, select: { permission: { select: { name: true } } },
         });
         const names = Array.from(new Set(mappings.map((mapping) => mapping.permission.name)));
-        await tx.authzRole.update({ where: { id: roleId }, data: { permissions: names, pushed: false } });
-        await tx.role.updateMany({ where: { roleId }, data: { permissions: names } });
+        await tx.role.update({ where: { id: roleId }, data: { permissions: names, pushed: false } });
+        await tx.access.updateMany({ where: { roleId }, data: { permissions: names } });
       }
     });
 
@@ -494,7 +494,7 @@ export async function postSyncedAppRoles(credentials: AppCredentials, input: unk
       for (const role of roles) {
         const id = role.id.trim();
         const name = readRoleName(role) as string;
-        const existingById = await tx.authzRole.findUnique({
+        const existingById = await tx.role.findUnique({
           where: { id },
           select: { appId: true },
         });
@@ -502,7 +502,7 @@ export async function postSyncedAppRoles(credentials: AppCredentials, input: unk
           throw new Error(`role_id_conflict:${id}`);
         }
 
-        const existingByName = await tx.authzRole.findFirst({
+        const existingByName = await tx.role.findFirst({
           where: { appId: auth.app.id, name },
           select: { id: true },
         });
@@ -525,7 +525,7 @@ export async function postSyncedAppRoles(credentials: AppCredentials, input: unk
 
         const scopeFor = normalizeStringArray(role.scopeFor);
         const scopeLevel = normalizeRoleScopeLevel(role.scopeLevel);
-        await tx.authzRole.upsert({
+        await tx.role.upsert({
           where: { id },
           update: {
             name,

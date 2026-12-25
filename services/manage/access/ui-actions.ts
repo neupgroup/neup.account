@@ -439,7 +439,7 @@ async function loadAuthzRolesWithMalformedJsonFallback(input: {
       r."scope_for"::text AS "scopeForText",
       r."scope_level"::text AS "scopeLevelText",
       r."permissions"::text AS "permissionsText"
-    FROM "authz_role" r
+    FROM "roles" r
     WHERE ${Prisma.join(filters, ' AND ')}
     ORDER BY r."name" ASC
   `);
@@ -494,7 +494,7 @@ export async function getDirectAccessAssignmentOptions(selectedAccountId?: strin
 
     const roles = await (async () => {
       try {
-        return await prisma.authzRole.findMany({
+        return await prisma.role.findMany({
           where: {
             appId: 'neup.account',
             name: { not: { startsWith: DIRECT_CUSTOM_ROLE_PREFIX } },
@@ -705,7 +705,7 @@ export async function updateDirectMemberAccess(input: {
         await tx.authzRolePermissionMap.deleteMany({
           where: { roleId: { in: customRoleIds } },
         });
-        await tx.authzRole.deleteMany({
+        await tx.role.deleteMany({
           where: {
             id: { in: customRoleIds },
             accessRows: { none: {} },

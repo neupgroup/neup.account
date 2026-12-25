@@ -29,7 +29,7 @@ async function findRoleIdsForScopes(
   appId: string,
   scopes: string[],
 ): Promise<string[]> {
-  const roles = await tx.authzRole.findMany({
+  const roles = await tx.role.findMany({
     where: { appId },
     select: { id: true, scopeFor: true, scopeLevel: true },
   });
@@ -94,7 +94,7 @@ export async function assignOwnApplicationRole(input: {
         where: { id: appId },
         select: { id: true, name: true },
       }),
-      prisma.authzRole.findFirst({
+      prisma.role.findFirst({
         where: {
           appId,
           OR: [{ id: roleReference }, { name: roleReference }],
@@ -317,7 +317,7 @@ export async function addUserApplicationAccess(input: { appId: string; permissio
     if (!account) return { success: false, error: 'Account not found.' };
 
     const selectedRoles = permissions.length
-      ? await prisma.authzRole.findMany({
+      ? await prisma.role.findMany({
           where: { id: { in: permissions }, appId },
           select: { id: true, name: true, scopeFor: true, scopeLevel: true, acquisitionType: true, approvalPolicy: true },
         })
@@ -493,7 +493,7 @@ export async function updateUserApplicationPermissions(input: { appId: string; p
     if (!account) return { success: false, error: 'Account not found.' };
 
     const selectedRoles = permissions.length
-      ? await prisma.authzRole.findMany({
+      ? await prisma.role.findMany({
           where: { id: { in: permissions }, appId },
           select: { id: true, name: true, scopeFor: true, scopeLevel: true, acquisitionType: true, approvalPolicy: true },
         })

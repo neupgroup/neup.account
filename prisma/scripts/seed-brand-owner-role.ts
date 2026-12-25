@@ -41,18 +41,18 @@ async function main() {
 
   await prisma.$transaction(async (tx) => {
     const [existingBrandOwnerRole, legacyBrandOwnerRole] = await Promise.all([
-      tx.authzRole.findUnique({
+      tx.role.findUnique({
         where: { id: BRAND_OWNER_ROLE_ID },
         select: { id: true },
       }),
-      tx.authzRole.findUnique({
+      tx.role.findUnique({
         where: { id: LEGACY_ROLE_ID },
         select: { id: true },
       }),
     ]);
 
     if (!existingBrandOwnerRole && legacyBrandOwnerRole) {
-      await tx.authzRole.update({
+      await tx.role.update({
         where: { id: LEGACY_ROLE_ID },
         data: {
           id: BRAND_OWNER_ROLE_ID,
@@ -65,7 +65,7 @@ async function main() {
         },
       });
     } else {
-      await tx.authzRole.upsert({
+      await tx.role.upsert({
         where: { id: BRAND_OWNER_ROLE_ID },
         update: {
           name: BRAND_OWNER_ROLE_NAME,

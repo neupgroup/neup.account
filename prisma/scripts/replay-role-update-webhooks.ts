@@ -23,7 +23,7 @@ async function main() {
   }
 
   for (const application of applications) {
-    const roles = await prisma.authzRole.findMany({
+    const roles = await prisma.role.findMany({
       where: { appId: application.id },
       select: { id: true },
       orderBy: { name: 'asc' },

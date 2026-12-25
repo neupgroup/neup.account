@@ -53,11 +53,11 @@ async function migrateBrandAccessToPortfolio() {
        AND portfolio_asset.child_account_id = legacy_access.parent_account_id
        AND portfolio_asset.status = 'active'
       LEFT JOIN LATERAL (
-        SELECT candidate.id
-        FROM "role" AS candidate
-        WHERE candidate.member_id = legacy_access.member_id
+        SELECT candidate.role_id AS id
+        FROM "access" AS candidate
+        WHERE candidate.role_member_id = legacy_access.member_id
           AND candidate.role_id = legacy_access.role_id
-          AND candidate.asset_id = legacy_access.asset_id
+          AND candidate.role_asset_id = legacy_access.asset_id
         ORDER BY candidate.id
         LIMIT 1
       ) AS role_record ON TRUE
@@ -70,43 +70,14 @@ async function migrateBrandAccessToPortfolio() {
 
     let roleRecordsCreated = 0;
     for (const grant of grants) {
-      if (grant.role_record_id) continue;
-
-      const existingRole = await transaction.role.findFirst({
-        where: {
-          memberId: grant.legacy_member_id,
-          roleId: grant.legacy_role_id,
-          assetId: grant.legacy_asset_id,
-        },
-        select: { id: true },
-      });
-      if (existingRole) {
-        grant.role_record_id = existingRole.id;
-        continue;
-      }
-
-      const authorizationRole = await transaction.authzRole.findUnique({
+      const authorizationRole = await transaction.role.findUnique({
         where: { id: grant.legacy_role_id },
-        select: { name: true, permissions: true },
+        select: { id: true },
       });
       if (!authorizationRole) {
         throw new Error(`Authorization role ${grant.legacy_role_id} is missing for a legacy grant. No data was changed.`);
       }
-
-      const createdRole = await transaction.role.create({
-        data: {
-          memberId: grant.legacy_member_id,
-          assetId: grant.legacy_asset_id,
-          roleId: grant.legacy_role_id,
-          roleName: authorizationRole.name,
-          permissions: authorizationRole.permissions ?? Prisma.JsonNull,
-          status: 'active',
-          details: { migratedFrom: 'access_legacy' },
-        },
-        select: { id: true },
-      });
-      grant.role_record_id = createdRole.id;
-      roleRecordsCreated += 1;
+      grant.role_record_id = authorizationRole.id;
     }
 
     const memberAccountIds = [...new Set(grants.map((grant) => grant.member_account_id))];
@@ -140,24 +111,38 @@ async function migrateBrandAccessToPortfolio() {
     const existingAccessRows = await transaction.access.findMany({
       where: {
         memberId: { in: [...memberIds.values()] },
-        accessFor: 'account',
-        accountId: { in: [...new Set(grants.map((grant) => grant.brand_account_id))] },
+        assetAccountId: { in: [...new Set(grants.map((grant) => grant.brand_account_id))] },
       },
-      select: { memberId: true, accountId: true, roleId: true },
+      select: { memberId: true, assetAccountId: true, roleId: true },
     });
-    const existingGrantKeys = new Set(existingAccessRows.map((row) => `${row.memberId}:${row.accountId}:${row.roleId}`));
+    const existingGrantKeys = new Set(existingAccessRows.map((row) => `${row.memberId}:${row.assetAccountId}:${row.roleId}`));
+    const roleDefinitions = await transaction.role.findMany({
+      where: { id: { in: [...new Set(grants.map((grant) => grant.legacy_role_id))] } },
+      select: { id: true, name: true, permissions: true },
+    });
+    const roleById = new Map(roleDefinitions.map((role) => [role.id, role]));
     const newGrantRows = grants.flatMap((grant) => {
       const memberId = memberIds.get(grant.member_account_id);
       if (!memberId) throw new Error(`Missing portfolio member for account ${grant.member_account_id}.`);
       if (!grant.role_record_id) throw new Error(`Missing role record for legacy grant ${grant.access_id}.`);
+      const role = roleById.get(grant.role_record_id);
+      if (!role) throw new Error(`Missing role definition ${grant.role_record_id}.`);
       const key = `${memberId}:${grant.brand_account_id}:${grant.role_record_id}`;
       if (existingGrantKeys.has(key)) return [];
       existingGrantKeys.add(key);
       return [{
         memberId,
-        accessFor: 'account' as const,
-        accountId: grant.brand_account_id,
+        memberAccountId: grant.member_account_id,
+        assetId: grant.legacy_asset_id,
+        assetAccountId: grant.brand_account_id,
+        parentPortfolioId: portfolio.id,
+        parentAccountId: portfolio.accountId,
         roleId: grant.role_record_id,
+        roleAccountId: grant.brand_account_id,
+        roleAssetId: grant.legacy_asset_id,
+        roleMemberId: grant.legacy_member_id,
+        roleName: role.name,
+        permissions: role.permissions as Prisma.InputJsonValue,
         status: 'active' as const,
       }];
     });

@@ -135,7 +135,7 @@ async function main() {
       });
     }
 
-    const roles = await tx.authzRole.findMany({
+    const roles = await tx.role.findMany({
       where: { appId: APP_ID },
       select: { id: true, permissions: true },
     });
@@ -144,14 +144,14 @@ async function main() {
       const nextPermissions = renameJsonPermissions(role.permissions);
       if (nextPermissions === role.permissions) continue;
 
-      await tx.authzRole.update({
+      await tx.role.update({
         where: { id: role.id },
         data: { permissions: nextPermissions as Prisma.InputJsonValue },
       });
     }
 
-    const legacyRoles = await tx.role.findMany({
-      where: { authzRole: { appId: APP_ID } },
+    const legacyRoles = await tx.access.findMany({
+      where: { role: { appId: APP_ID } },
       select: { id: true, permissions: true },
     });
 
@@ -159,7 +159,7 @@ async function main() {
       const nextPermissions = renameJsonPermissions(role.permissions);
       if (nextPermissions === role.permissions) continue;
 
-      await tx.role.update({
+      await tx.access.update({
         where: { id: role.id },
         data: { permissions: nextPermissions as Prisma.InputJsonValue },
       });

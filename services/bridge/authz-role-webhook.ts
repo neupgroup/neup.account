@@ -100,12 +100,12 @@ async function syncRolePermissionSnapshots(tx: any, roleId: string): Promise<voi
     ),
   );
 
-  await tx.authzRole.update({
+  await tx.role.update({
     where: { id: roleId },
     data: { permissions },
   });
 
-  await tx.role.updateMany({
+  await tx.access.updateMany({
     where: { roleId },
     data: { permissions },
   });
@@ -124,7 +124,7 @@ async function resolveRolePermissionPolicy(
   permissionId: string,
 ): Promise<Array<{ scopeFor: string; scopeLevel: string }>> {
   const [role, permission] = await Promise.all([
-    tx.authzRole.findUnique({
+    tx.role.findUnique({
       where: { id: roleId },
       select: { scopeFor: true, scopeLevel: true, acquisitionType: true, approvalPolicy: true },
     }),
@@ -154,7 +154,7 @@ async function handleRolePermission(operation: Operation, body: WebhookBody): Pr
       if (!body.data || Array.isArray(body.data)) return err('Missing required field: `data` (object).', 400);
       const d = body.data as Record<string, any>;
       if (!d.roleId || !d.permissionId) return err('Missing required fields: `roleId`, `permissionId`.', 400);
-      const role = await prisma.authzRole.findUnique({
+      const role = await prisma.role.findUnique({
         where: { id: d.roleId as string },
         select: { id: true },
       });
@@ -360,7 +360,7 @@ async function handleAccountAccessGrant(operation: Operation, body: WebhookBody)
       const d = body.data;
       if (!d.accessTo || !d.memberId || !d.roleId || !d.appId)
         return err('Missing required fields: `accessTo`, `memberId`, `roleId`, `appId`.', 400);
-      const role = await prisma.authzRole.findFirst({
+      const role = await prisma.role.findFirst({
         where: { id: d.roleId as string, appId: d.appId as string },
         select: { id: true, name: true, permissions: true },
       });

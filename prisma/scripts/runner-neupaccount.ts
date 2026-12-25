@@ -83,7 +83,7 @@ INSERT INTO "application" (
 ) ON CONFLICT ("id") DO NOTHING;
 
 -- 2. Roles
-INSERT INTO "authz_role" ("id", "name", "description", "app_id", "scope") VALUES
+INSERT INTO "roles" ("id", "name", "description", "app_id", "scope") VALUES
   ('${ROLE_INDIV_DEFAULT}', 'individual.default', 'Default permission set for individual accounts.',  '${APP_ID}', 'default'),
   ('${ROLE_INDIV_ROOT}',    'individual.root',    'Admin-only permission set for root accounts.',     '${APP_ID}', 'individual.root'),
   ('${ROLE_APP_OWNER}',     'application.owner',  'Full ownership role for applications.',            '${APP_ID}', 'application')
@@ -383,7 +383,7 @@ WHERE c."app_id" = '${APP_ID}'
 ON CONFLICT ("id") DO NOTHING;
 
 -- 3d. Role — neup_account.brand_owner
-INSERT INTO "authz_role" ("id", "name", "description", "app_id", "scope") VALUES
+INSERT INTO "roles" ("id", "name", "description", "app_id", "scope") VALUES
   ('${ROLE_BRAND_OWNER}', '${BRAND_OWNER_ROLE_NAME}', 'Full ownership role for brand accounts.', '${APP_ID}', 'brand')
 ON CONFLICT ("id") DO NOTHING;
 
@@ -442,7 +442,7 @@ WHERE c."app_id" = '${APP_ID}'
 ON CONFLICT ("id") DO NOTHING;
 
 -- 3e. Role — subbrand.owner (same scope as brand so the role picker shows it for subbrand_account assets)
-INSERT INTO "authz_role" ("id", "name", "description", "app_id", "scope") VALUES
+INSERT INTO "roles" ("id", "name", "description", "app_id", "scope") VALUES
   ('subbrand-owner-neup-account', 'subbrand.owner', 'Full ownership role for subbrand accounts.', '${APP_ID}', 'brand')
 ON CONFLICT ("id") DO NOTHING;
 

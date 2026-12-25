@@ -22,7 +22,7 @@ export async function assignDefaultRole(accountId: string): Promise<void> {
                 where: { id: accountId },
                 select: { accountType: true },
             }),
-            prisma.authzRole.findFirst({
+            prisma.role.findFirst({
                 where: { name: DEFAULT_ROLE_NAME, appId: APP_ID },
                 select: { id: true, scopeFor: true, scopeLevel: true },
             }),

@@ -185,10 +185,10 @@ export async function getApplicationRoles(params: {
       };
 
       // 4. Count total (unpushed only)
-      const total = await tx.authzRole.count({ where });
+      const total = await tx.role.count({ where });
 
       // 5. Fetch roles with their permission maps (unpushed only)
-      const roles = await tx.authzRole.findMany({
+      const roles = await tx.role.findMany({
         where,
         ...(cursorId
           ? { cursor: { id: cursorId }, skip: 1 }
@@ -210,7 +210,7 @@ export async function getApplicationRoles(params: {
 
       // Mark returned roles as pushed (best-effort within txn)
       if (roles.length > 0) {
-        await tx.authzRole.updateMany({
+        await tx.role.updateMany({
           where: { appId, id: { in: roles.map((r) => r.id) } },
           data: { pushed: true },
         });

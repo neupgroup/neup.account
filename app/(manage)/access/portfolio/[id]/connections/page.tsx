@@ -20,7 +20,7 @@ export default async function PortfolioConnectionsPage({ params }: { params: Pro
       portfolioId={portfolio.id}
       portfolioName={portfolio.name}
       title="Connections"
-      activePath="/portfolios/connections"
+      activePath="/access/portfolio/connections"
       showSectionNav={false}
       items={connections.map((asset) => ({
         id: asset.id,

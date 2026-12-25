@@ -20,7 +20,7 @@ export default async function PortfolioApplicationsPage({ params }: { params: Pr
       portfolioId={portfolio.id}
       portfolioName={portfolio.name}
       title="Applications"
-      activePath="/portfolios/application"
+      activePath="/access/portfolio/application"
       showSectionNav={false}
       items={applications.map((asset) => ({
         id: asset.id,

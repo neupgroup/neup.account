@@ -21,11 +21,11 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
 
   const portfolio = await getAccountPortfolio(accountId, id);
   if (!portfolio) notFound();
-  const portfolioPath = `/portfolios/${encodeURIComponent(portfolio.id)}`;
+  const portfolioPath = `/access/portfolio/${encodeURIComponent(portfolio.id)}`;
 
   return (
     <main className="grid gap-8">
-      <BackButton backsTo="/portfolios" />
+      <BackButton backsTo="/access/portfolio" />
       <TitleSet
         level={1}
         title={portfolio.name}

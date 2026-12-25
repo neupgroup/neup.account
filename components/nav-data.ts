@@ -110,7 +110,7 @@ export const navItems = {
             icon: Link2,
         },
         {
-            href: "/portfolios",
+            href: "/access/portfolio",
             label: "Portfolios",
             description: "View your portfolios and their assets and members.",
             icon: Wallet,

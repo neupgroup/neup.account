@@ -27,7 +27,7 @@ export default async function PortfoliosPage() {
 
       <CardGroup>
         <CardGroupItem
-          href="/portfolios/new"
+          href="/access/portfolio/new"
           iconKey="access"
           title="Create a portfolio"
           description="Start a portfolio and become its owner."
@@ -42,7 +42,7 @@ export default async function PortfoliosPage() {
           portfolios.map((portfolio) => (
             <CardGroupItem
               key={portfolio.id}
-              href={`/portfolios/${encodeURIComponent(portfolio.id)}`}
+              href={`/access/portfolio/${encodeURIComponent(portfolio.id)}`}
               iconKey="building"
               title={portfolio.name}
               description={`${portfolio._count.assets} ${portfolio._count.assets === 1 ? 'asset' : 'assets'} · ${portfolio._count.members} ${portfolio._count.members === 1 ? 'member' : 'members'}`}

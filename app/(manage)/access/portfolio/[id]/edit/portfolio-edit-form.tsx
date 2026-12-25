@@ -25,7 +25,7 @@ export function PortfolioEditForm({ portfolioId, initialName }: { portfolioId: s
         return;
       }
       toast({ title: 'Portfolio updated' });
-      router.push(`/portfolios/${encodeURIComponent(portfolioId)}`);
+      router.push(`/access/portfolio/${encodeURIComponent(portfolioId)}`);
       router.refresh();
     });
   }

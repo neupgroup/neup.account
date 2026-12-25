@@ -18,10 +18,10 @@ export default async function PortfolioSecurityPage({ params }: { params: Promis
 
   return (
     <main className="grid gap-6">
-      <BackButton backsTo={`/portfolios/${encodeURIComponent(portfolio.id)}`} />
+      <BackButton backsTo={`/access/portfolio/${encodeURIComponent(portfolio.id)}`} />
       <TitleSet level={1} title={`${portfolio.name} · Security`} subtitle="Security settings for this portfolio." titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" />
       <CardGroup>
-        <CardGroupItem iconKey="verification" title="Portfolio access" description="Manage who can access this portfolio from the Team section." href={`/portfolios/${encodeURIComponent(portfolio.id)}/members`} />
+        <CardGroupItem iconKey="verification" title="Portfolio access" description="Manage who can access this portfolio from the Team section." href={`/access/portfolio/${encodeURIComponent(portfolio.id)}/members`} />
       </CardGroup>
     </main>
   );

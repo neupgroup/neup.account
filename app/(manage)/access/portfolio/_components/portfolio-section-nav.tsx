@@ -16,7 +16,7 @@ export function PortfolioSectionNav({ portfolioId, activePath }: { portfolioId: 
         return (
           <Link
             key={section.href}
-            href={`/portfolios/${encodeURIComponent(portfolioId)}/${section.href}`}
+            href={`/access/portfolio/${encodeURIComponent(portfolioId)}/${section.href}`}
             aria-current={active ? 'page' : undefined}
             className={`rounded-full border px-4 py-2 text-sm transition-colors ${active ? 'border-primary bg-primary/10 font-semibold text-primary' : 'border-border text-muted-foreground hover:bg-muted'}`}
           >

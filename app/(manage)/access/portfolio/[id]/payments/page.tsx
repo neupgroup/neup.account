@@ -18,7 +18,7 @@ export default async function PortfolioPaymentsPage({ params }: { params: Promis
 
   return (
     <main className="grid gap-6">
-      <BackButton backsTo={`/portfolios/${encodeURIComponent(portfolio.id)}`} />
+      <BackButton backsTo={`/access/portfolio/${encodeURIComponent(portfolio.id)}`} />
       <TitleSet level={1} title={`${portfolio.name} · Payments`} subtitle="Payment settings for this portfolio." titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" />
       <CardGroup>
         <CardGroupItem iconKey="payment" title="Portfolio payments" description="There are no portfolio-specific payment settings available yet." />

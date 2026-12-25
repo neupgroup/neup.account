@@ -18,7 +18,7 @@ export default async function AddPortfolioMemberPage({ params }: { params: Promi
 
   return (
     <main className="grid gap-6">
-      <BackButton backsTo={`/portfolios/${encodeURIComponent(portfolio.id)}/members`} />
+      <BackButton backsTo={`/access/portfolio/${encodeURIComponent(portfolio.id)}/members`} />
       <TitleSet level={1} title="Add another member" subtitle={`Find someone to add to ${portfolio.name}.`} titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" />
       <AddMemberForm parentPortfolioId={portfolio.id} />
     </main>

@@ -20,7 +20,7 @@ export default async function PortfolioAccountsPage({ params }: { params: Promis
       portfolioId={portfolio.id}
       portfolioName={portfolio.name}
       title="Accounts"
-      activePath="/portfolios/accounts"
+      activePath="/access/portfolio/accounts"
       showSectionNav={false}
       items={accounts.map((asset) => {
         const account = asset.childAccount!;

@@ -20,8 +20,8 @@ export async function updatePortfolio(input: { portfolioId: string; name: string
   if (!membership) return { success: false as const, error: 'Only an active portfolio owner can edit its details.' };
 
   await prisma.portfolio.update({ where: { id: input.portfolioId }, data: { name } });
-  revalidatePath('/portfolios');
-  revalidatePath(`/portfolios/${encodeURIComponent(input.portfolioId)}`);
-  revalidatePath(`/portfolios/${encodeURIComponent(input.portfolioId)}/edit`);
+  revalidatePath('/access/portfolio');
+  revalidatePath(`/access/portfolio/${encodeURIComponent(input.portfolioId)}`);
+  revalidatePath(`/access/portfolio/${encodeURIComponent(input.portfolioId)}/edit`);
   return { success: true as const };
 }

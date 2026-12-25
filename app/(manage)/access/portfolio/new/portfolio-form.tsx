@@ -24,7 +24,7 @@ export function PortfolioForm() {
         toast({ variant: 'destructive', title: 'Could not create portfolio', description: result.error });
         return;
       }
-      router.push(`/portfolios/${encodeURIComponent(result.id)}`);
+      router.push(`/access/portfolio/${encodeURIComponent(result.id)}`);
       router.refresh();
     });
   }

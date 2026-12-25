@@ -14,7 +14,7 @@ export async function updatePortfolio(input: { portfolioId: string; name: string
   if (name.length > 120) return { success: false as const, error: 'Portfolio names must be 120 characters or fewer.' };
 
   const membership = await prisma.member.findFirst({
-    where: { portfolioId: input.portfolioId, accountId, status: 'active', role: 'owner' },
+    where: { parentPortfolioId: input.portfolioId, childAccountId: accountId, status: 'active', role: 'owner' },
     select: { id: true },
   });
   if (!membership) return { success: false as const, error: 'Only an active portfolio owner can edit its details.' };

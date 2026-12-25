@@ -163,8 +163,9 @@ exports.Prisma.AssetScalarFieldEnum = {
 
 exports.Prisma.MemberScalarFieldEnum = {
   id: 'id',
-  portfolioId: 'portfolioId',
-  accountId: 'accountId',
+  parentPortfolioId: 'parentPortfolioId',
+  parentAccountId: 'parentAccountId',
+  childAccountId: 'childAccountId',
   status: 'status',
   details: 'details',
   role: 'role',
@@ -533,9 +534,9 @@ exports.PortfolioMemberStatus = exports.$Enums.PortfolioMemberStatus = {
 };
 
 exports.PortfolioMemberRole = exports.$Enums.PortfolioMemberRole = {
-  member: 'member',
   owner: 'owner',
-  manager: 'manager'
+  manager: 'manager',
+  member: 'member'
 };
 
 exports.AccessStatus = exports.$Enums.AccessStatus = {

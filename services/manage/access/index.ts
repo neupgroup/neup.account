@@ -413,12 +413,12 @@ export async function getDirectMembers(
       getUserProfile(accountId),
       prisma.member.findMany({
         where: {
-          portfolio: { accountId },
-          accountId: { not: accountId },
+          parentPortfolio: { accountId },
+          childAccountId: { not: accountId },
           status: 'active',
         },
         select: {
-          accountId: true,
+          childAccountId: true,
           accessRows: {
             where: {
               status: 'active',
@@ -446,7 +446,7 @@ export async function getDirectMembers(
     // Build a map of active portfolio members and their grants on this account asset.
     const grantMap = new Map<string, { roleCount: number; status: 'active' | 'invited' | 'on_hold' | 'expired'; isPermanent: boolean }>();
     for (const membership of activeMemberships) {
-      grantMap.set(membership.accountId, {
+      grantMap.set(membership.childAccountId, {
         roleCount: membership.accessRows.length,
         status: 'active',
         isPermanent: true,

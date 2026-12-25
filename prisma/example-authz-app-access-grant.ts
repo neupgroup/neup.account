@@ -14,14 +14,14 @@ async function grantAppAccess() {
   if (!portfolio) throw new Error('The owner portfolio does not exist.');
 
   let member = await prisma.member.findFirst({
-    where: { portfolioId: portfolio.id, accountId: targetAccountId },
+    where: { parentPortfolioId: portfolio.id, childAccountId: targetAccountId },
     select: { id: true },
   });
   if (!member) {
     member = await prisma.member.create({
       data: {
-        portfolioId: portfolio.id,
-        accountId: targetAccountId,
+        parentPortfolioId: portfolio.id,
+        childAccountId: targetAccountId,
         status: 'active',
         role: 'member',
         details: {},

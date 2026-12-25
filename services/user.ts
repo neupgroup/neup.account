@@ -211,7 +211,7 @@ async function queryAccessRoleRows(input: {
       AND member_role.status = 'active'
     JOIN authz_role
       ON authz_role.id = member_role.role_id
-    WHERE portfolio_member.account_id = ${input.memberAccountId}
+    WHERE portfolio_member.child_account_id = ${input.memberAccountId}
       AND access_row.status = 'active'
       AND authz_role.app_id = ${input.appId}
       AND (

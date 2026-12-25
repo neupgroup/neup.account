@@ -14,7 +14,7 @@ export default async function EditPortfolioPage({ params }: { params: Promise<{ 
   const [{ id }, accountId] = await Promise.all([params, getPersonalAccountId()]);
   if (!accountId) notFound();
   const portfolio = await getAccountPortfolio(accountId, id);
-  if (!portfolio || !portfolio.members.some((member) => member.account.id === accountId && member.role === 'owner' && member.status === 'active')) notFound();
+  if (!portfolio || !portfolio.members.some((member) => member.childAccount.id === accountId && member.role === 'owner' && member.status === 'active')) notFound();
 
   return (
     <main className="grid gap-6">

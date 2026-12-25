@@ -97,24 +97,24 @@ export async function ensureAccessMember(tx: Tx, input: ParentRef & {
   });
   const existing = await tx.member.findFirst({
     where: {
-      portfolioId: portfolio.id,
-      accountId: input.childAccountId,
+      parentPortfolioId: portfolio.id,
+      childAccountId: input.childAccountId,
     },
-    select: { id: true, portfolioId: true },
+    select: { id: true, parentPortfolioId: true },
   });
 
   if (existing) return existing;
 
   return tx.member.create({
     data: {
-      portfolioId: portfolio.id,
-      accountId: input.childAccountId,
+      parentPortfolioId: portfolio.id,
+      childAccountId: input.childAccountId,
       status: 'active',
       role: input.childAccountId === input.parentAccountId ? 'owner' : 'member',
       details: {},
       addedOn: new Date(),
     },
-    select: { id: true, portfolioId: true },
+    select: { id: true, parentPortfolioId: true },
   });
 }
 
@@ -195,6 +195,7 @@ export async function ensureAccessGrant(tx: Tx, input: AccessGrantInput) {
     childAccountId: input.memberAccountId,
     parentAccountId: input.parentAccountId,
   });
+  if (!member.parentPortfolioId) throw new Error('An access member must belong to a portfolio.');
 
   const asset = await ensureAccessAsset(tx, input);
 
@@ -213,7 +214,7 @@ export async function ensureAccessGrant(tx: Tx, input: AccessGrantInput) {
   return tx.access.create({
     data: {
       memberId: member.id,
-      portfolioId: member.portfolioId,
+      portfolioId: member.parentPortfolioId,
       assetId: asset.id,
       roleId: input.roleId,
       status: 'active',

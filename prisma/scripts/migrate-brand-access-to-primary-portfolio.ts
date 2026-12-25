@@ -114,7 +114,7 @@ async function migrateBrandAccessToPortfolio() {
     let portfolioMembersCreated = 0;
     for (const accountId of memberAccountIds) {
       const existing = await transaction.member.findFirst({
-        where: { portfolioId: portfolio.id, accountId },
+        where: { parentPortfolioId: portfolio.id, childAccountId: accountId },
         select: { id: true },
       });
       if (existing) {
@@ -124,8 +124,8 @@ async function migrateBrandAccessToPortfolio() {
 
       const created = await transaction.member.create({
         data: {
-          portfolioId: portfolio.id,
-          accountId,
+          parentPortfolioId: portfolio.id,
+          childAccountId: accountId,
           status: 'active',
           details: { migratedFrom: 'access_legacy' },
           role: accountId === portfolio.accountId ? 'owner' : 'member',

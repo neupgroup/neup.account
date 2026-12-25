@@ -14,7 +14,7 @@ async function assertPortfolioMemberForeignKey() {
   `;
 
   if (references[0]?.targetTable !== 'portfolios') {
-    throw new Error('Apply pending Prisma migrations first; members.portfolio_id must reference portfolios.id.');
+    throw new Error('Apply pending Prisma migrations first; members.parent_portfolio_id must reference portfolios.id.');
   }
 }
 

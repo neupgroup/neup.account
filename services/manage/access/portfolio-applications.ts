@@ -10,12 +10,13 @@ export type PortfolioApplicationsGroup = {
 export async function getPortfolioApplications(accountId: string): Promise<PortfolioApplicationsGroup[]> {
   const members = await prisma.member.findMany({
     where: {
-      accountId,
+      childAccountId: accountId,
+      parentPortfolioId: { not: null },
       status: 'active',
     },
     select: {
       id: true,
-      portfolio: { select: { id: true, name: true, createdOn: true } },
+      parentPortfolio: { select: { id: true, name: true, createdOn: true } },
     },
     orderBy: { addedOn: 'asc' },
   });
@@ -52,12 +53,14 @@ export async function getPortfolioApplications(accountId: string): Promise<Portf
 
   const memberIdsByPortfolio = new Map<string, { name: string; memberIds: string[] }>();
   for (const member of members) {
-    const portfolio = memberIdsByPortfolio.get(member.portfolio.id) ?? {
-      name: member.portfolio.name,
+    const parentPortfolio = member.parentPortfolio;
+    if (!parentPortfolio) continue;
+    const portfolio = memberIdsByPortfolio.get(parentPortfolio.id) ?? {
+      name: parentPortfolio.name,
       memberIds: [],
     };
     portfolio.memberIds.push(member.id);
-    memberIdsByPortfolio.set(member.portfolio.id, portfolio);
+    memberIdsByPortfolio.set(parentPortfolio.id, portfolio);
   }
 
   return [...memberIdsByPortfolio.entries()].map(([portfolioId, portfolio]) => ({

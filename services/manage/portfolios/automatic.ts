@@ -11,7 +11,7 @@ export async function ensureAutomaticPortfolio(accountId: string, name: string) 
     });
 
     const membership = await transaction.member.findFirst({
-      where: { portfolioId: portfolio.id, accountId },
+      where: { parentPortfolioId: portfolio.id, childAccountId: accountId },
       select: { id: true },
     });
 
@@ -23,8 +23,8 @@ export async function ensureAutomaticPortfolio(accountId: string, name: string) 
     } else {
       await transaction.member.create({
         data: {
-          portfolioId: portfolio.id,
-          accountId,
+          parentPortfolioId: portfolio.id,
+          childAccountId: accountId,
           status: 'active',
           role: 'owner',
           details: {},

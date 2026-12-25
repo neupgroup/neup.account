@@ -420,11 +420,18 @@ Fields:
 Table: members, Model: Member
 Fields:
 > id: String, primary key, default: gen_random_uuid();
-> portfolio_id: String;
-> account_id: String;
+> parent_portfolio_id: String, nullable;
+> parent_account_id: String, nullable;
+> child_account_id: String;
 > status: enum(invited, active, inactive, paused);
 > details: Json;
-> role: enum(member, owner, manager);
+> role: enum(owner, manager, member);
 > added_on: DateTime;
-.. portfolio_id references portfolios.id;
-.. account_id references account.id;
+.. parent_portfolio_id references portfolios.id;
+.. parent_account_id references account.id;
+.. child_account_id references account.id;
+.. check exactly one of parent_account_id or parent_portfolio_id is set;
+.. id has a full unique index as the primary key;
+.. partial index on parent_portfolio_id where parent_portfolio_id is not null;
+.. partial index on parent_account_id where parent_account_id is not null;
+.. full index on child_account_id;

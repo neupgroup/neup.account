@@ -36,7 +36,7 @@ export async function getTeamAssetPageData(input: { assetRef: string; accountId:
   });
   if (!rows.length) return null;
   if (!input.rootMode) {
-    const membership = await prisma.member.findFirst({ where: { accountId: input.accountId }, select: { id: true } });
+    const membership = await prisma.member.findFirst({ where: { childAccountId: input.accountId }, select: { id: true } });
     if (!membership) return null;
   }
   const accessType = resolved.type === 'account' ? 'acc_in_acc' : resolved.type === 'application' ? 'app_in_acc' : 'conn_in_acc';

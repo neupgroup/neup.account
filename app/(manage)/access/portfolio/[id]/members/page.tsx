@@ -22,7 +22,7 @@ export default async function PortfolioTeamPage({ params }: { params: Promise<{ 
       activePath="members"
       showSectionNav={false}
       items={portfolio.members.map((member) => {
-        const account = member.account;
+        const account = member.childAccount;
         const name = account.brandProfile?.brandName || account.displayName || [account.individualProfile?.firstName, account.individualProfile?.lastName].filter(Boolean).join(' ') || 'Account';
         return { id: member.id, title: name, description: `${member.role} · ${member.status}`, iconKey: 'access' as const };
       })}

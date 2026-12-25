@@ -22,6 +22,7 @@ model Account {
   assets Asset[] @relation("AssetChildAccount")
   parentAssets Asset[] @relation("AssetParentAccount")
   memberAccounts          Member[]          @relation("PortfolioMemberAccount")
+  parentMemberAccounts    Member[]          @relation("MemberParentAccount")
 
   developedApplications Application[] @relation("ApplicationDeveloper")
   brandProfile            AccountTypeBrand?
@@ -115,18 +116,23 @@ model Asset {
 }
 
 model Member {
-  id          String                  @id @default(uuid())
-  portfolioId String                  @map("portfolio_id")
-  accountId   String                  @map("account_id")
-  status      PortfolioMemberStatus
-  details     Json
-  role        PortfolioMemberRole
-  addedOn     DateTime                @map("added_on")
+  id                String                  @id @default(dbgenerated("gen_random_uuid()"))
+  parentPortfolioId String?                 @map("parent_portfolio_id")
+  parentAccountId   String?                 @map("parent_account_id")
+  childAccountId    String                  @map("child_account_id")
+  status            PortfolioMemberStatus
+  details           Json
+  role              PortfolioMemberRole
+  addedOn           DateTime                @map("added_on")
 
-  portfolio Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade, map: "members_portfolio_id_fkey")
-  account   Account   @relation("PortfolioMemberAccount", fields: [accountId], references: [id], onDelete: Cascade, map: "members_account_id_fkey")
-  accessRows Access[]
+  parentPortfolio Portfolio? @relation(fields: [parentPortfolioId], references: [id], onDelete: Cascade, map: "members_parent_portfolio_id_fkey")
+  parentAccount   Account?   @relation("MemberParentAccount", fields: [parentAccountId], references: [id], onDelete: Cascade, map: "members_parent_account_id_fkey")
+  childAccount    Account    @relation("PortfolioMemberAccount", fields: [childAccountId], references: [id], onDelete: Cascade, map: "members_child_account_id_fkey")
+  accessRows      Access[]
 
+  @@index([parentPortfolioId], map: "members_parent_portfolio_id_idx", where: raw("parent_portfolio_id IS NOT NULL"))
+  @@index([parentAccountId], map: "members_parent_account_id_idx", where: raw("parent_account_id IS NOT NULL"))
+  @@index([childAccountId], map: "members_child_account_id_idx")
   @@map("members")
 }
 
@@ -510,9 +516,9 @@ enum PortfolioMemberStatus {
 }
 
 enum PortfolioMemberRole {
-  member
   owner
   manager
+  member
 
   @@map("portfolio_member_role")
 }

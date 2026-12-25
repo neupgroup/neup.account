@@ -401,12 +401,12 @@ export async function postSyncedAppPermissions(credentials: AppCredentials, inpu
         });
       }
       // Shared definitions may be used by roles belonging to other applications.
-      const affected = await tx.authzRolePermissionMap.findMany({
+      const affected = await tx.rolePermission.findMany({
         where: { permissionId: { in: permissions.map((permission) => permission.id.trim()) } },
         select: { roleId: true }, distinct: ['roleId'],
       });
       for (const { roleId } of affected) {
-        const mappings = await tx.authzRolePermissionMap.findMany({
+        const mappings = await tx.rolePermission.findMany({
           where: { roleId }, select: { permission: { select: { name: true } } },
         });
         const names = Array.from(new Set(mappings.map((mapping) => mapping.permission.name)));
@@ -554,10 +554,10 @@ export async function postSyncedAppRoles(credentials: AppCredentials, input: unk
           },
         });
 
-        await tx.authzRolePermissionMap.deleteMany({ where: { roleId: id } });
+        await tx.rolePermission.deleteMany({ where: { roleId: id } });
         const mappingScopeFor = scopeFor.length > 0 ? scopeFor : ['for_individual'];
         if (matchedPermissions.length > 0) {
-          await tx.authzRolePermissionMap.createMany({
+          await tx.rolePermission.createMany({
             data: matchedPermissions.flatMap((permission) =>
               mappingScopeFor.map((scopeForValue) => ({
                 roleId: id,

@@ -305,10 +305,10 @@ export async function createManagedApplication(input: { name: string; appId: str
           scopeLevel: 'assignable.byTeam',
         },
       });
-      await tx.authzRolePermissionMap.deleteMany({
+      await tx.rolePermission.deleteMany({
         where: { roleId: 'application.owner' },
       });
-      await tx.authzRolePermissionMap.createMany({
+      await tx.rolePermission.createMany({
         data: permissions.map((cap) => ({
           roleId: 'application.owner',
           permissionId: cap.id,

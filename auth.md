@@ -14,7 +14,7 @@ The unified permission system should make one authorization path responsible for
 3. Resolve the protected resource through `assets`.
 4. Resolve the grant through `access`.
 5. Resolve the assigned role through `authz_role`.
-6. Resolve role permissions through `authz_role_permission_map` and `permissions`.
+6. Resolve role permissions through `role_permissions` and `permissions`.
 7. Evaluate active status, temporary expiry, scope rules, and approval rules before allowing the action.
 
 The system should avoid duplicated business logic. Permission definitions and role definitions live in authz tables. Access rows and role assignment rows materialize who has what role over which asset.
@@ -235,7 +235,7 @@ permissions: `Json`, nullable.
 
 
 =======>done
-table: `authz_role_permission_map`
+table: `role_permissions`
 purpose: Canonical many-to-many mapping from roles to permissions with scope metadata.
 
 id: `String`, not nullable, primary key, default `uuid()`.
@@ -619,11 +619,11 @@ Important fields:
 | `permissions` | Optional denormalized permission snapshot for fast reads. |
 | `pushed` | Whether this role has been pushed/synced to downstream systems. |
 
-The normalized source of role permissions is `authz_role_permission_map`. The `permissions` JSON is a cache or display snapshot and must not become a competing source of truth.
+The normalized source of role permissions is `role_permissions`. The `permissions` JSON is a cache or display snapshot and must not become a competing source of truth.
 
-### `authz_role_permission_map`
+### `role_permissions`
 
-The `authz_role_permission_map` table is the canonical many-to-many mapping from roles to permissions.
+The `role_permissions` table is the canonical many-to-many mapping from roles to permissions.
 
 Important fields:
 
@@ -723,7 +723,7 @@ Important fields:
 | `status` | Assignment status. |
 | `details` | Assignment metadata. |
 
-This table should be treated as assignment/read optimization data. Canonical role definitions remain in `authz_role`, and canonical role-permission mappings remain in `authz_role_permission_map`.
+This table should be treated as assignment/read optimization data. Canonical role definitions remain in `authz_role`, and canonical role-permission mappings remain in `role_permissions`.
 
 ## Application Authz Data
 
@@ -784,7 +784,7 @@ Runtime checks should follow this order:
 6. Resolve active `access` rows for `memberId + assetId + accessApplicationId` or the closest indexed denormalized fields.
 7. Reject inactive or expired `member`, `assets`, `access`, and role assignment rows.
 8. Load the assigned `authz_role`.
-9. Load permissions from `authz_role_permission_map` joined to `permissions`.
+9. Load permissions from `role_permissions` joined to `permissions`.
 10. Apply scope, approval, status, and rule checks.
 11. Return allow or deny with the correct HTTP status code.
 
@@ -816,7 +816,7 @@ When revoking access:
 | Temporary auth flows | `authn_request` |
 | Permission definitions | `permissions` |
 | Role definitions | `authz_role` |
-| Role-to-permission mappings | `authz_role_permission_map` |
+| Role-to-permission mappings | `role_permissions` |
 | Subject membership | `member` |
 | Protected resources | `assets` |
 | Runtime grants | `access` |

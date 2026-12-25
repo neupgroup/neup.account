@@ -225,7 +225,7 @@ async function main() {
         select: { id: true },
       });
 
-      await prisma.authzRolePermissionMap.upsert({
+      await prisma.rolePermission.upsert({
         where: {
           roleId_permissionId_scopeFor_scopeLevel: {
             roleId: ROLE_DEFAULT_ID,
@@ -268,7 +268,7 @@ async function main() {
         select: { id: true },
       });
 
-      await prisma.authzRolePermissionMap.upsert({
+      await prisma.rolePermission.upsert({
         where: {
           roleId_permissionId_scopeFor_scopeLevel: {
             roleId: ROLE_ROOT_ID,

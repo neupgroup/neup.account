@@ -48,7 +48,7 @@ async function main() {
 
   for (const role of roles) {
     const [mapRows, legacyRows] = await Promise.all([
-      prisma.authzRolePermissionMap.findMany({
+      prisma.rolePermission.findMany({
         where: { roleId: role.id },
         select: {
           permission: {
@@ -87,9 +87,9 @@ async function main() {
 
     await prisma.$transaction(async (tx) => {
       if (appId) {
-        await tx.authzRolePermissionMap.deleteMany({ where: { roleId: role.id } });
+        await tx.rolePermission.deleteMany({ where: { roleId: role.id } });
         if (permissionIds.length > 0) {
-          await tx.authzRolePermissionMap.createMany({
+          await tx.rolePermission.createMany({
             data: permissionIds.map((permissionId) => ({
               roleId: role.id,
               permissionId,

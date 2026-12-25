@@ -377,7 +377,7 @@ async function loadAppRolesWithMalformedJsonFallback(
           p."approval_policy" AS "approvalPolicy",
           p."rules",
           p."status"
-        FROM "authz_role_permission_map" rpm
+        FROM "role_permissions" rpm
         INNER JOIN "permissions" p ON p."id" = rpm."permission_id"
         WHERE rpm."role_id" IN (${Prisma.join(roleIds)})
         ORDER BY rpm."created_at" ASC
@@ -629,7 +629,7 @@ async function syncRolePermissionMappings(tx: any, roleId: string, permissionIds
   const role = await loadManagedRoleRecord(tx, { roleId });
 
   if (!role || permissionIds.length === 0) {
-    await tx.authzRolePermissionMap.deleteMany({ where: { roleId } });
+    await tx.rolePermission.deleteMany({ where: { roleId } });
     return;
   }
 
@@ -656,7 +656,7 @@ async function syncRolePermissionMappings(tx: any, roleId: string, permissionIds
     })),
   );
 
-  const existingRows = await tx.authzRolePermissionMap.findMany({
+  const existingRows = await tx.rolePermission.findMany({
     where: { roleId },
     select: {
       roleId: true,
@@ -671,17 +671,17 @@ async function syncRolePermissionMappings(tx: any, roleId: string, permissionIds
 
   if (mappingsCurrent) return;
 
-  await tx.authzRolePermissionMap.deleteMany({ where: { roleId } });
+  await tx.rolePermission.deleteMany({ where: { roleId } });
   if (rows.length === 0) return;
 
-  await tx.authzRolePermissionMap.createMany({
+  await tx.rolePermission.createMany({
     data: rows,
     skipDuplicates: true,
   });
 }
 
 async function syncRolePermissionsDenormalized(tx: any, roleId: string): Promise<void> {
-  const mappedPermissions = await tx.authzRolePermissionMap.findMany({
+  const mappedPermissions = await tx.rolePermission.findMany({
     where: { roleId },
     select: {
       permission: {
@@ -722,7 +722,7 @@ async function syncAllRolePermissionsDenormalized(tx: any, appId: string): Promi
 }
 
 async function getMappedRoleIdsForPermission(permissionId: string): Promise<string[]> {
-  const mappings = await prisma.authzRolePermissionMap.findMany({
+  const mappings = await prisma.rolePermission.findMany({
     where: { permissionId },
     select: { roleId: true },
   });
@@ -844,7 +844,7 @@ async function areApplicationManagementRolesCurrent(
     }
   }
 
-  const mappings = await prisma.authzRolePermissionMap.findMany({
+  const mappings = await prisma.rolePermission.findMany({
     where: { roleId: { in: roleIds } },
     select: {
       roleId: true,
@@ -1254,11 +1254,11 @@ export async function updateAppPermission(input: {
         } as any,
       }) as any;
 
-      const affectedRoles = await tx.authzRolePermissionMap.findMany({
+      const affectedRoles = await tx.rolePermission.findMany({
         where: { permissionId: input.permissionId }, select: { roleId: true }, distinct: ['roleId'],
       });
       for (const { roleId } of affectedRoles) {
-        const mappings = await tx.authzRolePermissionMap.findMany({ where: { roleId }, select: { permissionId: true } });
+        const mappings = await tx.rolePermission.findMany({ where: { roleId }, select: { permissionId: true } });
         await syncRolePermissionMappings(tx, roleId, Array.from(new Set(mappings.map((row) => row.permissionId))));
         await syncRolePermissionsDenormalized(tx, roleId);
         await tx.role.update({ where: { id: roleId }, data: { pushed: false } });
@@ -1849,7 +1849,7 @@ export async function pushAuthzToWebhook(appId: string): Promise<{
     }
 
     const roleIds = roles.map((role) => role.id);
-    const roleMaps = await prisma.authzRolePermissionMap.findMany({
+    const roleMaps = await prisma.rolePermission.findMany({
       where: {
         roleId: { in: roleIds },
       },
@@ -1870,7 +1870,7 @@ export async function pushAuthzToWebhook(appId: string): Promise<{
       if (!role) continue;
 
       await dispatchAuthzWebhook(appId, {
-        table: 'authz_role_permission_map',
+        table: 'role_permissions',
         operation: 'insert',
         data: {
           roleId: map.roleId,

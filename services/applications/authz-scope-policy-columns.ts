@@ -48,14 +48,14 @@ async function loadAuthzScopePolicyColumnSupport(): Promise<AuthzScopePolicyColu
       AND (
         (table_name = 'permissions' AND column_name IN ('scope_for', 'scope_level'))
         OR (table_name = 'roles' AND column_name IN ('scope_for', 'scope_level'))
-        OR (table_name = 'authz_role_permission_map' AND column_name IN ('scope_for', 'scope_level'))
+        OR (table_name = 'role_permissions' AND column_name IN ('scope_for', 'scope_level'))
       )
   `);
 
   return {
     permission: hasColumns(rows, 'permissions', ['scope_for', 'scope_level']),
     role: hasColumns(rows, 'roles', ['scope_for', 'scope_level']),
-    rolePermissionMap: hasColumns(rows, 'authz_role_permission_map', ['scope_for', 'scope_level']),
+    rolePermissionMap: hasColumns(rows, 'role_permissions', ['scope_for', 'scope_level']),
   };
 }
 

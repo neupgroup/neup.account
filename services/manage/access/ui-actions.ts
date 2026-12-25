@@ -352,7 +352,7 @@ async function getSelfManagedDirectRoleIds(): Promise<Set<string> | null> {
 async function rolePermissionNames(roleIds: string[]): Promise<Map<string, string[]>> {
   if (roleIds.length === 0) return new Map();
 
-  const mappings = await prisma.authzRolePermissionMap.findMany({
+  const mappings = await prisma.rolePermission.findMany({
     where: { roleId: { in: roleIds } },
     select: {
       roleId: true,
@@ -702,7 +702,7 @@ export async function updateDirectMemberAccess(input: {
       });
 
       if (customRoleIds.length > 0) {
-        await tx.authzRolePermissionMap.deleteMany({
+        await tx.rolePermission.deleteMany({
           where: { roleId: { in: customRoleIds } },
         });
         await tx.role.deleteMany({

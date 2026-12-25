@@ -22,7 +22,7 @@ function verifySecret(request: NextRequest): boolean {
 // ---------------------------------------------------------------------------
 
 type Table =
-  | 'authz_role_permission_map'
+  | 'role_permissions'
   | 'authz_role_capability'
   | 'authz_account_access_grant'
   | 'authz_assets_access_grant';
@@ -54,7 +54,7 @@ function assetChildRef(asset: {
 }
 
 const VALID_TABLES: Table[] = [
-  'authz_role_permission_map',
+  'role_permissions',
   'authz_role_capability',
   'authz_account_access_grant',
   'authz_assets_access_grant',
@@ -82,7 +82,7 @@ function ok(data: Record<string, unknown>, status = 200) {
 }
 
 async function syncRolePermissionSnapshots(tx: any, roleId: string): Promise<void> {
-  const mappedPermissions = await tx.authzRolePermissionMap.findMany({
+  const mappedPermissions = await tx.rolePermission.findMany({
     where: { roleId },
     select: {
       permission: {
@@ -173,14 +173,14 @@ async function handleRolePermission(operation: Operation, body: WebhookBody): Pr
           throw new Error('Role and permission scope_for/scope_level are incompatible.');
         }
 
-        await tx.authzRolePermissionMap.deleteMany({
+        await tx.rolePermission.deleteMany({
           where: {
             roleId: d.roleId as string,
             permissionId: d.permissionId as string,
           },
         });
 
-        await tx.authzRolePermissionMap.createMany({
+        await tx.rolePermission.createMany({
           data: scopePairs.map((pair, index) => ({
             id: index === 0 ? id : crypto.randomUUID(),
             roleId: d.roleId as string,
@@ -203,7 +203,7 @@ async function handleRolePermission(operation: Operation, body: WebhookBody): Pr
       const d = body.data as Record<string, any>;
 
       await prisma.$transaction(async (tx) => {
-        const existing = await tx.authzRolePermissionMap.findUnique({
+        const existing = await tx.rolePermission.findUnique({
           where: { id: body.id as string },
           select: { roleId: true, permissionId: true, scopeFor: true, scopeLevel: true } as any,
         });
@@ -219,10 +219,10 @@ async function handleRolePermission(operation: Operation, body: WebhookBody): Pr
             throw new Error('Role and permission scope_for/scope_level are incompatible.');
           }
 
-          await tx.authzRolePermissionMap.deleteMany({
+          await tx.rolePermission.deleteMany({
             where: { roleId: existing.roleId, permissionId: existing.permissionId },
           });
-          await tx.authzRolePermissionMap.createMany({
+          await tx.rolePermission.createMany({
             data: scopePairs.map((pair) => ({
               id: crypto.randomUUID(),
               roleId: nextRoleId,
@@ -252,7 +252,7 @@ async function handleRolePermission(operation: Operation, body: WebhookBody): Pr
           const permissionId = typeof record.permissionId === 'string' ? record.permissionId.trim() : '';
 
           if (id) {
-            const existing = await tx.authzRolePermissionMap.findUnique({
+            const existing = await tx.rolePermission.findUnique({
               where: { id },
               select: { roleId: true, permissionId: true, scopeFor: true, scopeLevel: true } as any,
             });
@@ -263,10 +263,10 @@ async function handleRolePermission(operation: Operation, body: WebhookBody): Pr
             if (nextRoleId !== existing.roleId || nextPermissionId !== existing.permissionId) {
               const scopePairs = await resolveRolePermissionPolicy(tx, nextRoleId, nextPermissionId);
               if (scopePairs.length === 0) continue;
-              await tx.authzRolePermissionMap.deleteMany({
+              await tx.rolePermission.deleteMany({
                 where: { roleId: existing.roleId, permissionId: existing.permissionId },
               });
-              await tx.authzRolePermissionMap.createMany({
+              await tx.rolePermission.createMany({
                 data: scopePairs.map((pair) => ({
                   id: crypto.randomUUID(),
                   roleId: nextRoleId,
@@ -284,10 +284,10 @@ async function handleRolePermission(operation: Operation, body: WebhookBody): Pr
           if (!roleId || !permissionId) continue;
           const scopePairs = await resolveRolePermissionPolicy(tx, roleId, permissionId);
           if (scopePairs.length === 0) continue;
-          await tx.authzRolePermissionMap.deleteMany({
+          await tx.rolePermission.deleteMany({
             where: { roleId, permissionId },
           });
-          await tx.authzRolePermissionMap.createMany({
+          await tx.rolePermission.createMany({
             data: scopePairs.map((pair) => ({
               id: crypto.randomUUID(),
               roleId,
@@ -309,12 +309,12 @@ async function handleRolePermission(operation: Operation, body: WebhookBody): Pr
     case 'deleteOne': {
       if (typeof body.id !== 'string') return err('Missing required field: `id` (string).', 400);
       await prisma.$transaction(async (tx) => {
-        const existing = await tx.authzRolePermissionMap.findUnique({
+        const existing = await tx.rolePermission.findUnique({
           where: { id: body.id as string },
           select: { roleId: true },
         });
         if (!existing) return;
-        await tx.authzRolePermissionMap.delete({ where: { id: body.id as string } });
+        await tx.rolePermission.delete({ where: { id: body.id as string } });
         await syncRolePermissionSnapshots(tx, existing.roleId);
       });
       return ok({ ok: true });
@@ -323,12 +323,12 @@ async function handleRolePermission(operation: Operation, body: WebhookBody): Pr
     case 'delete': {
       if (!Array.isArray(body.id)) return err('Missing required field: `id` (array of strings).', 400);
       await prisma.$transaction(async (tx) => {
-        const rows = await tx.authzRolePermissionMap.findMany({
+        const rows = await tx.rolePermission.findMany({
           where: { id: { in: body.id as string[] } },
           select: { roleId: true },
         });
         if (rows.length === 0) return;
-        await tx.authzRolePermissionMap.deleteMany({
+        await tx.rolePermission.deleteMany({
           where: { id: { in: body.id as string[] } },
         });
         await syncAffectedRoleSnapshots(tx, rows.map((row) => row.roleId));
@@ -338,14 +338,14 @@ async function handleRolePermission(operation: Operation, body: WebhookBody): Pr
 
     case 'deleteAll': {
       await prisma.$transaction(async (tx) => {
-        const rows = await tx.authzRolePermissionMap.findMany({
+        const rows = await tx.rolePermission.findMany({
           select: { roleId: true },
         });
         if (rows.length === 0) {
-          await tx.authzRolePermissionMap.deleteMany();
+          await tx.rolePermission.deleteMany();
           return;
         }
-        await tx.authzRolePermissionMap.deleteMany();
+        await tx.rolePermission.deleteMany();
         await syncAffectedRoleSnapshots(tx, rows.map((row) => row.roleId));
       });
       return ok({ ok: true, skipped: false });

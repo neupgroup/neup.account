@@ -4,7 +4,7 @@ const db = vi.hoisted(() => ({
   permission: { findMany: vi.fn(), findUnique: vi.fn(), findFirst: vi.fn(), upsert: vi.fn() },
   role: { findUnique: vi.fn(), findFirst: vi.fn(), upsert: vi.fn(), update: vi.fn(), updateMany: vi.fn() },
   access: { updateMany: vi.fn() },
-  authzRolePermissionMap: { deleteMany: vi.fn(), createMany: vi.fn(), findMany: vi.fn() },
+  rolePermission: { deleteMany: vi.fn(), createMany: vi.fn(), findMany: vi.fn() },
   $transaction: vi.fn(),
 }));
 vi.mock('@neup/core/database/prisma', () => ({ default: db, Prisma: { JsonNull: null } }));
@@ -38,13 +38,13 @@ describe('permission sharing bridge sync', () => {
     expect(result.status).toBe(200);
     expect(db.permission.findMany).toHaveBeenCalledWith(expect.objectContaining({ where: { appId: 'source', name: { in: ['read'] } } }));
     expect(db.role.upsert).toHaveBeenCalledWith(expect.objectContaining({ create: expect.objectContaining({ appId: 'consumer' }) }));
-    expect(db.authzRolePermissionMap.createMany).toHaveBeenCalledWith(expect.objectContaining({ data: [expect.objectContaining({ permissionId: 'source.read', roleId: 'consumer.reader' })] }));
+    expect(db.rolePermission.createMany).toHaveBeenCalledWith(expect.objectContaining({ data: [expect.objectContaining({ permissionId: 'source.read', roleId: 'consumer.reader' })] }));
   });
   it('updates permission snapshots in consuming roles when a source renames a permission', async () => {
     db.application.findUnique.mockImplementation(async ({ select }) => select.appSecret
       ? { id: 'source', name: 'Source', description: null, appSecret: 'secret' }
       : { usePermissionFrom: null });
-    db.authzRolePermissionMap.findMany
+    db.rolePermission.findMany
       .mockResolvedValueOnce([{ roleId: 'consumer.reader' }])
       .mockResolvedValueOnce([{ permission: { name: 'renamed.read' } }]);
     const result = await postSyncedAppPermissions({ neupAppId: 'source', neupAppSecret: 'secret' }, [{ id: 'source.read', title: 'renamed.read' }]);

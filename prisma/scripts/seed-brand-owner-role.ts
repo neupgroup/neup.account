@@ -106,14 +106,14 @@ async function main() {
         select: { id: true },
       });
 
-      await tx.authzRolePermissionMap.deleteMany({
+      await tx.rolePermission.deleteMany({
         where: {
           roleId: BRAND_OWNER_ROLE_ID,
           permissionId: permission.id,
         },
       });
 
-      await tx.authzRolePermissionMap.create({
+      await tx.rolePermission.create({
         data: {
           roleId: BRAND_OWNER_ROLE_ID,
           permissionId: permission.id,
@@ -131,7 +131,7 @@ async function main() {
       select: { id: true },
     });
 
-    await tx.authzRolePermissionMap.deleteMany({
+    await tx.rolePermission.deleteMany({
       where: {
         roleId: BRAND_OWNER_ROLE_ID,
         permissionId: {

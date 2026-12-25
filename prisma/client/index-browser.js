@@ -450,7 +450,7 @@ exports.Prisma.RoleScalarFieldEnum = {
   permissions: 'permissions'
 };
 
-exports.Prisma.AuthzRolePermissionMapScalarFieldEnum = {
+exports.Prisma.RolePermissionScalarFieldEnum = {
   id: 'id',
   roleId: 'roleId',
   permissionId: 'permissionId',
@@ -560,7 +560,7 @@ exports.Prisma.ModelName = {
   ApplicationPolicy: 'ApplicationPolicy',
   Permission: 'Permission',
   Role: 'Role',
-  AuthzRolePermissionMap: 'AuthzRolePermissionMap',
+  RolePermission: 'RolePermission',
   Permit: 'Permit',
   Identity: 'Identity'
 };

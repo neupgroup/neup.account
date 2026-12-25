@@ -5,7 +5,7 @@ const mocks = vi.hoisted(() => ({
     application: { findUnique: vi.fn(), findMany: vi.fn(), findUniqueOrThrow: vi.fn(), update: vi.fn() },
     permission: { findMany: vi.fn(), upsert: vi.fn() },
     role: { findMany: vi.fn(), findFirst: vi.fn(), upsert: vi.fn(), update: vi.fn(), updateMany: vi.fn() },
-    authzRolePermissionMap: { findMany: vi.fn(), deleteMany: vi.fn(), createMany: vi.fn() },
+    rolePermission: { findMany: vi.fn(), deleteMany: vi.fn(), createMany: vi.fn() },
     access: { findMany: vi.fn() },
     $queryRaw: vi.fn(), $transaction: vi.fn(),
   },
@@ -55,12 +55,12 @@ beforeEach(() => {
     if (existing) Object.assign(existing, update); else roles.push({ ...create });
   });
   db.role.update.mockImplementation(async ({ where, data }) => Object.assign(roles.find((role) => role.id === where.id), data));
-  db.authzRolePermissionMap.findMany.mockImplementation(async ({ where, select }) => {
+  db.rolePermission.findMany.mockImplementation(async ({ where, select }) => {
     const rows = mappings.filter((row) => typeof where.roleId === 'string' ? row.roleId === where.roleId : where.roleId.in.includes(row.roleId));
     return select.permission ? rows.map((row) => ({ ...row, permission: permissions.find((p) => p.id === row.permissionId) })) : rows;
   });
-  db.authzRolePermissionMap.deleteMany.mockImplementation(async ({ where }) => { mappings = mappings.filter((row) => row.roleId !== where.roleId); });
-  db.authzRolePermissionMap.createMany.mockImplementation(async ({ data }) => { mappings.push(...data); });
+  db.rolePermission.deleteMany.mockImplementation(async ({ where }) => { mappings = mappings.filter((row) => row.roleId !== where.roleId); });
+  db.rolePermission.createMany.mockImplementation(async ({ data }) => { mappings.push(...data); });
 });
 
 describe('permission source settings database work', () => {

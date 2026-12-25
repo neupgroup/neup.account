@@ -340,7 +340,7 @@ Fields:
 > permissions: Json, default: [];
 .. app_id references application.id;
 
-Table: authz_role_permission_map, Model: AuthzRolePermissionMap
+Table: role_permissions, Model: RolePermission
 Fields:
 > id: String, primary key, default: uuid();
 > role_id: String;

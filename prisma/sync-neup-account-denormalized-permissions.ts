@@ -7,7 +7,7 @@ Rebuilds the Neup Account role and permission catalog from the checked-in authz 
 ::public
 
 Run this script to rewrite the Neup Account authz catalog in the database so `permissions`,
-`roles`, `authz_role_permission_map`, and legacy role permission snapshots all agree.
+`roles`, `role_permissions`, and legacy role permission snapshots all agree.
 
 ::public end
 
@@ -490,11 +490,11 @@ async function main() {
         },
       });
 
-      await tx.authzRolePermissionMap.deleteMany({ where: { roleId: targetRoleId } });
+      await tx.rolePermission.deleteMany({ where: { roleId: targetRoleId } });
 
       const mappingScopeFor = scopeFor.length > 0 ? scopeFor : ['for_individual'];
       if (permissionNames.length > 0) {
-        await tx.authzRolePermissionMap.createMany({
+        await tx.rolePermission.createMany({
           data: permissionNames.flatMap((permissionName) =>
             mappingScopeFor.map((scopeForValue) => ({
               roleId: targetRoleId,

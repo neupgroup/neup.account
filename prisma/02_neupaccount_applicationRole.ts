@@ -110,13 +110,13 @@ async function main() {
 
   // 3. Upsert permission-to-role maps
   for (const cap of persistedCapabilities) {
-    await prisma.authzRolePermissionMap.deleteMany({
+    await prisma.rolePermission.deleteMany({
       where: {
         roleId: ROLE.id,
         permissionId: cap.id,
       },
     });
-    await prisma.authzRolePermissionMap.create({
+    await prisma.rolePermission.create({
       data: {
         roleId: ROLE.id,
         permissionId: cap.id,

@@ -174,10 +174,10 @@ export type Permission = $Result.DefaultSelection<Prisma.$PermissionPayload>
  */
 export type Role = $Result.DefaultSelection<Prisma.$RolePayload>
 /**
- * Model AuthzRolePermissionMap
+ * Model RolePermission
  *
  */
-export type AuthzRolePermissionMap = $Result.DefaultSelection<Prisma.$AuthzRolePermissionMapPayload>
+export type RolePermission = $Result.DefaultSelection<Prisma.$RolePermissionPayload>
 /**
  * Model Permit
  *
@@ -698,14 +698,14 @@ export class PrismaClient<
   get role(): Prisma.RoleDelegate<ExtArgs, ClientOptions>;
 
   /**
-   * `prisma.authzRolePermissionMap`: Exposes CRUD operations for the **AuthzRolePermissionMap** model.
+   * `prisma.rolePermission`: Exposes CRUD operations for the **RolePermission** model.
     * Example usage:
     * ```ts
-    * // Fetch zero or more AuthzRolePermissionMaps
-    * const authzRolePermissionMaps = await prisma.authzRolePermissionMap.findMany()
+    * // Fetch zero or more RolePermissions
+    * const rolePermissions = await prisma.rolePermission.findMany()
     * ```
     */
-  get authzRolePermissionMap(): Prisma.AuthzRolePermissionMapDelegate<ExtArgs, ClientOptions>;
+  get rolePermission(): Prisma.RolePermissionDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.permit`: Exposes CRUD operations for the **Permit** model.
@@ -1203,7 +1203,7 @@ export namespace Prisma {
     ApplicationPolicy: 'ApplicationPolicy',
     Permission: 'Permission',
     Role: 'Role',
-    AuthzRolePermissionMap: 'AuthzRolePermissionMap',
+    RolePermission: 'RolePermission',
     Permit: 'Permit',
     Identity: 'Identity'
   };
@@ -1221,7 +1221,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "account" | "linkedAccount" | "portfolio" | "asset" | "member" | "resource" | "accountTypeIndividual" | "accountTypeBrand" | "systemConfig" | "authnRequest" | "activity" | "notification" | "request" | "family" | "familyMember" | "verification" | "contact" | "neupId" | "authnMethod" | "authnSession" | "applicationProvider" | "application" | "applicationDevLog" | "access" | "accountOwnership" | "connection" | "applicationBridge" | "applicationPolicy" | "permission" | "role" | "authzRolePermissionMap" | "permit" | "identity"
+      modelProps: "account" | "linkedAccount" | "portfolio" | "asset" | "member" | "resource" | "accountTypeIndividual" | "accountTypeBrand" | "systemConfig" | "authnRequest" | "activity" | "notification" | "request" | "family" | "familyMember" | "verification" | "contact" | "neupId" | "authnMethod" | "authnSession" | "applicationProvider" | "application" | "applicationDevLog" | "access" | "accountOwnership" | "connection" | "applicationBridge" | "applicationPolicy" | "permission" | "role" | "rolePermission" | "permit" | "identity"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3445,77 +3445,77 @@ export namespace Prisma {
           }
         }
       }
-      AuthzRolePermissionMap: {
-        payload: Prisma.$AuthzRolePermissionMapPayload<ExtArgs>
-        fields: Prisma.AuthzRolePermissionMapFieldRefs
+      RolePermission: {
+        payload: Prisma.$RolePermissionPayload<ExtArgs>
+        fields: Prisma.RolePermissionFieldRefs
         operations: {
           findUnique: {
-            args: Prisma.AuthzRolePermissionMapFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AuthzRolePermissionMapPayload> | null
+            args: Prisma.RolePermissionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RolePermissionPayload> | null
           }
           findUniqueOrThrow: {
-            args: Prisma.AuthzRolePermissionMapFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AuthzRolePermissionMapPayload>
+            args: Prisma.RolePermissionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RolePermissionPayload>
           }
           findFirst: {
-            args: Prisma.AuthzRolePermissionMapFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AuthzRolePermissionMapPayload> | null
+            args: Prisma.RolePermissionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RolePermissionPayload> | null
           }
           findFirstOrThrow: {
-            args: Prisma.AuthzRolePermissionMapFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AuthzRolePermissionMapPayload>
+            args: Prisma.RolePermissionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RolePermissionPayload>
           }
           findMany: {
-            args: Prisma.AuthzRolePermissionMapFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AuthzRolePermissionMapPayload>[]
+            args: Prisma.RolePermissionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RolePermissionPayload>[]
           }
           create: {
-            args: Prisma.AuthzRolePermissionMapCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AuthzRolePermissionMapPayload>
+            args: Prisma.RolePermissionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RolePermissionPayload>
           }
           createMany: {
-            args: Prisma.AuthzRolePermissionMapCreateManyArgs<ExtArgs>
+            args: Prisma.RolePermissionCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
           createManyAndReturn: {
-            args: Prisma.AuthzRolePermissionMapCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AuthzRolePermissionMapPayload>[]
+            args: Prisma.RolePermissionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RolePermissionPayload>[]
           }
           delete: {
-            args: Prisma.AuthzRolePermissionMapDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AuthzRolePermissionMapPayload>
+            args: Prisma.RolePermissionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RolePermissionPayload>
           }
           update: {
-            args: Prisma.AuthzRolePermissionMapUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AuthzRolePermissionMapPayload>
+            args: Prisma.RolePermissionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RolePermissionPayload>
           }
           deleteMany: {
-            args: Prisma.AuthzRolePermissionMapDeleteManyArgs<ExtArgs>
+            args: Prisma.RolePermissionDeleteManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateMany: {
-            args: Prisma.AuthzRolePermissionMapUpdateManyArgs<ExtArgs>
+            args: Prisma.RolePermissionUpdateManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateManyAndReturn: {
-            args: Prisma.AuthzRolePermissionMapUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AuthzRolePermissionMapPayload>[]
+            args: Prisma.RolePermissionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RolePermissionPayload>[]
           }
           upsert: {
-            args: Prisma.AuthzRolePermissionMapUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AuthzRolePermissionMapPayload>
+            args: Prisma.RolePermissionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RolePermissionPayload>
           }
           aggregate: {
-            args: Prisma.AuthzRolePermissionMapAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateAuthzRolePermissionMap>
+            args: Prisma.RolePermissionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRolePermission>
           }
           groupBy: {
-            args: Prisma.AuthzRolePermissionMapGroupByArgs<ExtArgs>
-            result: $Utils.Optional<AuthzRolePermissionMapGroupByOutputType>[]
+            args: Prisma.RolePermissionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RolePermissionGroupByOutputType>[]
           }
           count: {
-            args: Prisma.AuthzRolePermissionMapCountArgs<ExtArgs>
-            result: $Utils.Optional<AuthzRolePermissionMapCountAggregateOutputType> | number
+            args: Prisma.RolePermissionCountArgs<ExtArgs>
+            result: $Utils.Optional<RolePermissionCountAggregateOutputType> | number
           }
         }
       }
@@ -3820,7 +3820,7 @@ export namespace Prisma {
     applicationPolicy?: ApplicationPolicyOmit
     permission?: PermissionOmit
     role?: RoleOmit
-    authzRolePermissionMap?: AuthzRolePermissionMapOmit
+    rolePermission?: RolePermissionOmit
     permit?: PermitOmit
     identity?: IdentityOmit
   }
@@ -4533,7 +4533,7 @@ export namespace Prisma {
    * PermissionCountOutputType without action
    */
   export type PermissionCountOutputTypeCountRoleMappingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: AuthzRolePermissionMapWhereInput
+    where?: RolePermissionWhereInput
   }
 
 
@@ -4568,7 +4568,7 @@ export namespace Prisma {
    * RoleCountOutputType without action
    */
   export type RoleCountOutputTypeCountPermissionMappingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: AuthzRolePermissionMapWhereInput
+    where?: RolePermissionWhereInput
   }
 
   /**
@@ -37403,7 +37403,7 @@ export namespace Prisma {
     name: "Permission"
     objects: {
       application: Prisma.$ApplicationPayload<ExtArgs> | null
-      roleMappings: Prisma.$AuthzRolePermissionMapPayload<ExtArgs>[]
+      roleMappings: Prisma.$RolePermissionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -37811,7 +37811,7 @@ export namespace Prisma {
   export interface Prisma__PermissionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     application<T extends Permission$applicationArgs<ExtArgs> = {}>(args?: Subset<T, Permission$applicationArgs<ExtArgs>>): Prisma__ApplicationClient<$Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    roleMappings<T extends Permission$roleMappingsArgs<ExtArgs> = {}>(args?: Subset<T, Permission$roleMappingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthzRolePermissionMapPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    roleMappings<T extends Permission$roleMappingsArgs<ExtArgs> = {}>(args?: Subset<T, Permission$roleMappingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RolePermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -38275,23 +38275,23 @@ export namespace Prisma {
    */
   export type Permission$roleMappingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the AuthzRolePermissionMap
+     * Select specific fields to fetch from the RolePermission
      */
-    select?: AuthzRolePermissionMapSelect<ExtArgs> | null
+    select?: RolePermissionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the AuthzRolePermissionMap
+     * Omit specific fields from the RolePermission
      */
-    omit?: AuthzRolePermissionMapOmit<ExtArgs> | null
+    omit?: RolePermissionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: AuthzRolePermissionMapInclude<ExtArgs> | null
-    where?: AuthzRolePermissionMapWhereInput
-    orderBy?: AuthzRolePermissionMapOrderByWithRelationInput | AuthzRolePermissionMapOrderByWithRelationInput[]
-    cursor?: AuthzRolePermissionMapWhereUniqueInput
+    include?: RolePermissionInclude<ExtArgs> | null
+    where?: RolePermissionWhereInput
+    orderBy?: RolePermissionOrderByWithRelationInput | RolePermissionOrderByWithRelationInput[]
+    cursor?: RolePermissionWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: AuthzRolePermissionMapScalarFieldEnum | AuthzRolePermissionMapScalarFieldEnum[]
+    distinct?: RolePermissionScalarFieldEnum | RolePermissionScalarFieldEnum[]
   }
 
   /**
@@ -38583,7 +38583,7 @@ export namespace Prisma {
     name: "Role"
     objects: {
       application: Prisma.$ApplicationPayload<ExtArgs> | null
-      permissionMappings: Prisma.$AuthzRolePermissionMapPayload<ExtArgs>[]
+      permissionMappings: Prisma.$RolePermissionPayload<ExtArgs>[]
       accessRows: Prisma.$AccessPayload<ExtArgs>[]
       defaultForApplications: Prisma.$ApplicationPayload<ExtArgs>[]
     }
@@ -38994,7 +38994,7 @@ export namespace Prisma {
   export interface Prisma__RoleClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     application<T extends Role$applicationArgs<ExtArgs> = {}>(args?: Subset<T, Role$applicationArgs<ExtArgs>>): Prisma__ApplicationClient<$Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    permissionMappings<T extends Role$permissionMappingsArgs<ExtArgs> = {}>(args?: Subset<T, Role$permissionMappingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthzRolePermissionMapPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    permissionMappings<T extends Role$permissionMappingsArgs<ExtArgs> = {}>(args?: Subset<T, Role$permissionMappingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RolePermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     accessRows<T extends Role$accessRowsArgs<ExtArgs> = {}>(args?: Subset<T, Role$accessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     defaultForApplications<T extends Role$defaultForApplicationsArgs<ExtArgs> = {}>(args?: Subset<T, Role$defaultForApplicationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
@@ -39461,23 +39461,23 @@ export namespace Prisma {
    */
   export type Role$permissionMappingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the AuthzRolePermissionMap
+     * Select specific fields to fetch from the RolePermission
      */
-    select?: AuthzRolePermissionMapSelect<ExtArgs> | null
+    select?: RolePermissionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the AuthzRolePermissionMap
+     * Omit specific fields from the RolePermission
      */
-    omit?: AuthzRolePermissionMapOmit<ExtArgs> | null
+    omit?: RolePermissionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: AuthzRolePermissionMapInclude<ExtArgs> | null
-    where?: AuthzRolePermissionMapWhereInput
-    orderBy?: AuthzRolePermissionMapOrderByWithRelationInput | AuthzRolePermissionMapOrderByWithRelationInput[]
-    cursor?: AuthzRolePermissionMapWhereUniqueInput
+    include?: RolePermissionInclude<ExtArgs> | null
+    where?: RolePermissionWhereInput
+    orderBy?: RolePermissionOrderByWithRelationInput | RolePermissionOrderByWithRelationInput[]
+    cursor?: RolePermissionWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: AuthzRolePermissionMapScalarFieldEnum | AuthzRolePermissionMapScalarFieldEnum[]
+    distinct?: RolePermissionScalarFieldEnum | RolePermissionScalarFieldEnum[]
   }
 
   /**
@@ -39548,16 +39548,16 @@ export namespace Prisma {
 
 
   /**
-   * Model AuthzRolePermissionMap
+   * Model RolePermission
    */
 
-  export type AggregateAuthzRolePermissionMap = {
-    _count: AuthzRolePermissionMapCountAggregateOutputType | null
-    _min: AuthzRolePermissionMapMinAggregateOutputType | null
-    _max: AuthzRolePermissionMapMaxAggregateOutputType | null
+  export type AggregateRolePermission = {
+    _count: RolePermissionCountAggregateOutputType | null
+    _min: RolePermissionMinAggregateOutputType | null
+    _max: RolePermissionMaxAggregateOutputType | null
   }
 
-  export type AuthzRolePermissionMapMinAggregateOutputType = {
+  export type RolePermissionMinAggregateOutputType = {
     id: string | null
     roleId: string | null
     permissionId: string | null
@@ -39566,7 +39566,7 @@ export namespace Prisma {
     createdAt: Date | null
   }
 
-  export type AuthzRolePermissionMapMaxAggregateOutputType = {
+  export type RolePermissionMaxAggregateOutputType = {
     id: string | null
     roleId: string | null
     permissionId: string | null
@@ -39575,7 +39575,7 @@ export namespace Prisma {
     createdAt: Date | null
   }
 
-  export type AuthzRolePermissionMapCountAggregateOutputType = {
+  export type RolePermissionCountAggregateOutputType = {
     id: number
     roleId: number
     permissionId: number
@@ -39586,7 +39586,7 @@ export namespace Prisma {
   }
 
 
-  export type AuthzRolePermissionMapMinAggregateInputType = {
+  export type RolePermissionMinAggregateInputType = {
     id?: true
     roleId?: true
     permissionId?: true
@@ -39595,7 +39595,7 @@ export namespace Prisma {
     createdAt?: true
   }
 
-  export type AuthzRolePermissionMapMaxAggregateInputType = {
+  export type RolePermissionMaxAggregateInputType = {
     id?: true
     roleId?: true
     permissionId?: true
@@ -39604,7 +39604,7 @@ export namespace Prisma {
     createdAt?: true
   }
 
-  export type AuthzRolePermissionMapCountAggregateInputType = {
+  export type RolePermissionCountAggregateInputType = {
     id?: true
     roleId?: true
     permissionId?: true
@@ -39614,105 +39614,105 @@ export namespace Prisma {
     _all?: true
   }
 
-  export type AuthzRolePermissionMapAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type RolePermissionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which AuthzRolePermissionMap to aggregate.
+     * Filter which RolePermission to aggregate.
      */
-    where?: AuthzRolePermissionMapWhereInput
+    where?: RolePermissionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      *
-     * Determine the order of AuthzRolePermissionMaps to fetch.
+     * Determine the order of RolePermissions to fetch.
      */
-    orderBy?: AuthzRolePermissionMapOrderByWithRelationInput | AuthzRolePermissionMapOrderByWithRelationInput[]
+    orderBy?: RolePermissionOrderByWithRelationInput | RolePermissionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      *
      * Sets the start position
      */
-    cursor?: AuthzRolePermissionMapWhereUniqueInput
+    cursor?: RolePermissionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      *
-     * Take `±n` AuthzRolePermissionMaps from the position of the cursor.
+     * Take `±n` RolePermissions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      *
-     * Skip the first `n` AuthzRolePermissionMaps.
+     * Skip the first `n` RolePermissions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      *
-     * Count returned AuthzRolePermissionMaps
+     * Count returned RolePermissions
     **/
-    _count?: true | AuthzRolePermissionMapCountAggregateInputType
+    _count?: true | RolePermissionCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      *
      * Select which fields to find the minimum value
     **/
-    _min?: AuthzRolePermissionMapMinAggregateInputType
+    _min?: RolePermissionMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      *
      * Select which fields to find the maximum value
     **/
-    _max?: AuthzRolePermissionMapMaxAggregateInputType
+    _max?: RolePermissionMaxAggregateInputType
   }
 
-  export type GetAuthzRolePermissionMapAggregateType<T extends AuthzRolePermissionMapAggregateArgs> = {
-        [P in keyof T & keyof AggregateAuthzRolePermissionMap]: P extends '_count' | 'count'
+  export type GetRolePermissionAggregateType<T extends RolePermissionAggregateArgs> = {
+        [P in keyof T & keyof AggregateRolePermission]: P extends '_count' | 'count'
       ? T[P] extends true
         ? number
-        : GetScalarType<T[P], AggregateAuthzRolePermissionMap[P]>
-      : GetScalarType<T[P], AggregateAuthzRolePermissionMap[P]>
+        : GetScalarType<T[P], AggregateRolePermission[P]>
+      : GetScalarType<T[P], AggregateRolePermission[P]>
   }
 
 
 
 
-  export type AuthzRolePermissionMapGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: AuthzRolePermissionMapWhereInput
-    orderBy?: AuthzRolePermissionMapOrderByWithAggregationInput | AuthzRolePermissionMapOrderByWithAggregationInput[]
-    by: AuthzRolePermissionMapScalarFieldEnum[] | AuthzRolePermissionMapScalarFieldEnum
-    having?: AuthzRolePermissionMapScalarWhereWithAggregatesInput
+  export type RolePermissionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RolePermissionWhereInput
+    orderBy?: RolePermissionOrderByWithAggregationInput | RolePermissionOrderByWithAggregationInput[]
+    by: RolePermissionScalarFieldEnum[] | RolePermissionScalarFieldEnum
+    having?: RolePermissionScalarWhereWithAggregatesInput
     take?: number
     skip?: number
-    _count?: AuthzRolePermissionMapCountAggregateInputType | true
-    _min?: AuthzRolePermissionMapMinAggregateInputType
-    _max?: AuthzRolePermissionMapMaxAggregateInputType
+    _count?: RolePermissionCountAggregateInputType | true
+    _min?: RolePermissionMinAggregateInputType
+    _max?: RolePermissionMaxAggregateInputType
   }
 
-  export type AuthzRolePermissionMapGroupByOutputType = {
+  export type RolePermissionGroupByOutputType = {
     id: string
     roleId: string
     permissionId: string
     scopeFor: string
     scopeLevel: string
     createdAt: Date
-    _count: AuthzRolePermissionMapCountAggregateOutputType | null
-    _min: AuthzRolePermissionMapMinAggregateOutputType | null
-    _max: AuthzRolePermissionMapMaxAggregateOutputType | null
+    _count: RolePermissionCountAggregateOutputType | null
+    _min: RolePermissionMinAggregateOutputType | null
+    _max: RolePermissionMaxAggregateOutputType | null
   }
 
-  type GetAuthzRolePermissionMapGroupByPayload<T extends AuthzRolePermissionMapGroupByArgs> = Prisma.PrismaPromise<
+  type GetRolePermissionGroupByPayload<T extends RolePermissionGroupByArgs> = Prisma.PrismaPromise<
     Array<
-      PickEnumerable<AuthzRolePermissionMapGroupByOutputType, T['by']> &
+      PickEnumerable<RolePermissionGroupByOutputType, T['by']> &
         {
-          [P in ((keyof T) & (keyof AuthzRolePermissionMapGroupByOutputType))]: P extends '_count'
+          [P in ((keyof T) & (keyof RolePermissionGroupByOutputType))]: P extends '_count'
             ? T[P] extends boolean
               ? number
-              : GetScalarType<T[P], AuthzRolePermissionMapGroupByOutputType[P]>
-            : GetScalarType<T[P], AuthzRolePermissionMapGroupByOutputType[P]>
+              : GetScalarType<T[P], RolePermissionGroupByOutputType[P]>
+            : GetScalarType<T[P], RolePermissionGroupByOutputType[P]>
         }
       >
     >
 
 
-  export type AuthzRolePermissionMapSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type RolePermissionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     roleId?: boolean
     permissionId?: boolean
@@ -39721,9 +39721,9 @@ export namespace Prisma {
     createdAt?: boolean
     role?: boolean | RoleDefaultArgs<ExtArgs>
     permission?: boolean | PermissionDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["authzRolePermissionMap"]>
+  }, ExtArgs["result"]["rolePermission"]>
 
-  export type AuthzRolePermissionMapSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type RolePermissionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     roleId?: boolean
     permissionId?: boolean
@@ -39732,9 +39732,9 @@ export namespace Prisma {
     createdAt?: boolean
     role?: boolean | RoleDefaultArgs<ExtArgs>
     permission?: boolean | PermissionDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["authzRolePermissionMap"]>
+  }, ExtArgs["result"]["rolePermission"]>
 
-  export type AuthzRolePermissionMapSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type RolePermissionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     roleId?: boolean
     permissionId?: boolean
@@ -39743,9 +39743,9 @@ export namespace Prisma {
     createdAt?: boolean
     role?: boolean | RoleDefaultArgs<ExtArgs>
     permission?: boolean | PermissionDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["authzRolePermissionMap"]>
+  }, ExtArgs["result"]["rolePermission"]>
 
-  export type AuthzRolePermissionMapSelectScalar = {
+  export type RolePermissionSelectScalar = {
     id?: boolean
     roleId?: boolean
     permissionId?: boolean
@@ -39754,22 +39754,22 @@ export namespace Prisma {
     createdAt?: boolean
   }
 
-  export type AuthzRolePermissionMapOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "roleId" | "permissionId" | "scopeFor" | "scopeLevel" | "createdAt", ExtArgs["result"]["authzRolePermissionMap"]>
-  export type AuthzRolePermissionMapInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type RolePermissionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "roleId" | "permissionId" | "scopeFor" | "scopeLevel" | "createdAt", ExtArgs["result"]["rolePermission"]>
+  export type RolePermissionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     role?: boolean | RoleDefaultArgs<ExtArgs>
     permission?: boolean | PermissionDefaultArgs<ExtArgs>
   }
-  export type AuthzRolePermissionMapIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type RolePermissionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     role?: boolean | RoleDefaultArgs<ExtArgs>
     permission?: boolean | PermissionDefaultArgs<ExtArgs>
   }
-  export type AuthzRolePermissionMapIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type RolePermissionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     role?: boolean | RoleDefaultArgs<ExtArgs>
     permission?: boolean | PermissionDefaultArgs<ExtArgs>
   }
 
-  export type $AuthzRolePermissionMapPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "AuthzRolePermissionMap"
+  export type $RolePermissionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "RolePermission"
     objects: {
       role: Prisma.$RolePayload<ExtArgs>
       permission: Prisma.$PermissionPayload<ExtArgs>
@@ -39781,136 +39781,136 @@ export namespace Prisma {
       scopeFor: string
       scopeLevel: string
       createdAt: Date
-    }, ExtArgs["result"]["authzRolePermissionMap"]>
+    }, ExtArgs["result"]["rolePermission"]>
     composites: {}
   }
 
-  type AuthzRolePermissionMapGetPayload<S extends boolean | null | undefined | AuthzRolePermissionMapDefaultArgs> = $Result.GetResult<Prisma.$AuthzRolePermissionMapPayload, S>
+  type RolePermissionGetPayload<S extends boolean | null | undefined | RolePermissionDefaultArgs> = $Result.GetResult<Prisma.$RolePermissionPayload, S>
 
-  type AuthzRolePermissionMapCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<AuthzRolePermissionMapFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: AuthzRolePermissionMapCountAggregateInputType | true
+  type RolePermissionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<RolePermissionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: RolePermissionCountAggregateInputType | true
     }
 
-  export interface AuthzRolePermissionMapDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AuthzRolePermissionMap'], meta: { name: 'AuthzRolePermissionMap' } }
+  export interface RolePermissionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['RolePermission'], meta: { name: 'RolePermission' } }
     /**
-     * Find zero or one AuthzRolePermissionMap that matches the filter.
-     * @param {AuthzRolePermissionMapFindUniqueArgs} args - Arguments to find a AuthzRolePermissionMap
+     * Find zero or one RolePermission that matches the filter.
+     * @param {RolePermissionFindUniqueArgs} args - Arguments to find a RolePermission
      * @example
-     * // Get one AuthzRolePermissionMap
-     * const authzRolePermissionMap = await prisma.authzRolePermissionMap.findUnique({
+     * // Get one RolePermission
+     * const rolePermission = await prisma.rolePermission.findUnique({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUnique<T extends AuthzRolePermissionMapFindUniqueArgs>(args: SelectSubset<T, AuthzRolePermissionMapFindUniqueArgs<ExtArgs>>): Prisma__AuthzRolePermissionMapClient<$Result.GetResult<Prisma.$AuthzRolePermissionMapPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findUnique<T extends RolePermissionFindUniqueArgs>(args: SelectSubset<T, RolePermissionFindUniqueArgs<ExtArgs>>): Prisma__RolePermissionClient<$Result.GetResult<Prisma.$RolePermissionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one AuthzRolePermissionMap that matches the filter or throw an error with `error.code='P2025'`
+     * Find one RolePermission that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
-     * @param {AuthzRolePermissionMapFindUniqueOrThrowArgs} args - Arguments to find a AuthzRolePermissionMap
+     * @param {RolePermissionFindUniqueOrThrowArgs} args - Arguments to find a RolePermission
      * @example
-     * // Get one AuthzRolePermissionMap
-     * const authzRolePermissionMap = await prisma.authzRolePermissionMap.findUniqueOrThrow({
+     * // Get one RolePermission
+     * const rolePermission = await prisma.rolePermission.findUniqueOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUniqueOrThrow<T extends AuthzRolePermissionMapFindUniqueOrThrowArgs>(args: SelectSubset<T, AuthzRolePermissionMapFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AuthzRolePermissionMapClient<$Result.GetResult<Prisma.$AuthzRolePermissionMapPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findUniqueOrThrow<T extends RolePermissionFindUniqueOrThrowArgs>(args: SelectSubset<T, RolePermissionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RolePermissionClient<$Result.GetResult<Prisma.$RolePermissionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first AuthzRolePermissionMap that matches the filter.
+     * Find the first RolePermission that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {AuthzRolePermissionMapFindFirstArgs} args - Arguments to find a AuthzRolePermissionMap
+     * @param {RolePermissionFindFirstArgs} args - Arguments to find a RolePermission
      * @example
-     * // Get one AuthzRolePermissionMap
-     * const authzRolePermissionMap = await prisma.authzRolePermissionMap.findFirst({
+     * // Get one RolePermission
+     * const rolePermission = await prisma.rolePermission.findFirst({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirst<T extends AuthzRolePermissionMapFindFirstArgs>(args?: SelectSubset<T, AuthzRolePermissionMapFindFirstArgs<ExtArgs>>): Prisma__AuthzRolePermissionMapClient<$Result.GetResult<Prisma.$AuthzRolePermissionMapPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findFirst<T extends RolePermissionFindFirstArgs>(args?: SelectSubset<T, RolePermissionFindFirstArgs<ExtArgs>>): Prisma__RolePermissionClient<$Result.GetResult<Prisma.$RolePermissionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first AuthzRolePermissionMap that matches the filter or
+     * Find the first RolePermission that matches the filter or
      * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {AuthzRolePermissionMapFindFirstOrThrowArgs} args - Arguments to find a AuthzRolePermissionMap
+     * @param {RolePermissionFindFirstOrThrowArgs} args - Arguments to find a RolePermission
      * @example
-     * // Get one AuthzRolePermissionMap
-     * const authzRolePermissionMap = await prisma.authzRolePermissionMap.findFirstOrThrow({
+     * // Get one RolePermission
+     * const rolePermission = await prisma.rolePermission.findFirstOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirstOrThrow<T extends AuthzRolePermissionMapFindFirstOrThrowArgs>(args?: SelectSubset<T, AuthzRolePermissionMapFindFirstOrThrowArgs<ExtArgs>>): Prisma__AuthzRolePermissionMapClient<$Result.GetResult<Prisma.$AuthzRolePermissionMapPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findFirstOrThrow<T extends RolePermissionFindFirstOrThrowArgs>(args?: SelectSubset<T, RolePermissionFindFirstOrThrowArgs<ExtArgs>>): Prisma__RolePermissionClient<$Result.GetResult<Prisma.$RolePermissionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find zero or more AuthzRolePermissionMaps that matches the filter.
+     * Find zero or more RolePermissions that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {AuthzRolePermissionMapFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @param {RolePermissionFindManyArgs} args - Arguments to filter and select certain fields only.
      * @example
-     * // Get all AuthzRolePermissionMaps
-     * const authzRolePermissionMaps = await prisma.authzRolePermissionMap.findMany()
+     * // Get all RolePermissions
+     * const rolePermissions = await prisma.rolePermission.findMany()
      *
-     * // Get first 10 AuthzRolePermissionMaps
-     * const authzRolePermissionMaps = await prisma.authzRolePermissionMap.findMany({ take: 10 })
+     * // Get first 10 RolePermissions
+     * const rolePermissions = await prisma.rolePermission.findMany({ take: 10 })
      *
      * // Only select the `id`
-     * const authzRolePermissionMapWithIdOnly = await prisma.authzRolePermissionMap.findMany({ select: { id: true } })
+     * const rolePermissionWithIdOnly = await prisma.rolePermission.findMany({ select: { id: true } })
      *
      */
-    findMany<T extends AuthzRolePermissionMapFindManyArgs>(args?: SelectSubset<T, AuthzRolePermissionMapFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthzRolePermissionMapPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+    findMany<T extends RolePermissionFindManyArgs>(args?: SelectSubset<T, RolePermissionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RolePermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
-     * Create a AuthzRolePermissionMap.
-     * @param {AuthzRolePermissionMapCreateArgs} args - Arguments to create a AuthzRolePermissionMap.
+     * Create a RolePermission.
+     * @param {RolePermissionCreateArgs} args - Arguments to create a RolePermission.
      * @example
-     * // Create one AuthzRolePermissionMap
-     * const AuthzRolePermissionMap = await prisma.authzRolePermissionMap.create({
+     * // Create one RolePermission
+     * const RolePermission = await prisma.rolePermission.create({
      *   data: {
-     *     // ... data to create a AuthzRolePermissionMap
+     *     // ... data to create a RolePermission
      *   }
      * })
      *
      */
-    create<T extends AuthzRolePermissionMapCreateArgs>(args: SelectSubset<T, AuthzRolePermissionMapCreateArgs<ExtArgs>>): Prisma__AuthzRolePermissionMapClient<$Result.GetResult<Prisma.$AuthzRolePermissionMapPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    create<T extends RolePermissionCreateArgs>(args: SelectSubset<T, RolePermissionCreateArgs<ExtArgs>>): Prisma__RolePermissionClient<$Result.GetResult<Prisma.$RolePermissionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Create many AuthzRolePermissionMaps.
-     * @param {AuthzRolePermissionMapCreateManyArgs} args - Arguments to create many AuthzRolePermissionMaps.
+     * Create many RolePermissions.
+     * @param {RolePermissionCreateManyArgs} args - Arguments to create many RolePermissions.
      * @example
-     * // Create many AuthzRolePermissionMaps
-     * const authzRolePermissionMap = await prisma.authzRolePermissionMap.createMany({
+     * // Create many RolePermissions
+     * const rolePermission = await prisma.rolePermission.createMany({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      *
      */
-    createMany<T extends AuthzRolePermissionMapCreateManyArgs>(args?: SelectSubset<T, AuthzRolePermissionMapCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    createMany<T extends RolePermissionCreateManyArgs>(args?: SelectSubset<T, RolePermissionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create many AuthzRolePermissionMaps and returns the data saved in the database.
-     * @param {AuthzRolePermissionMapCreateManyAndReturnArgs} args - Arguments to create many AuthzRolePermissionMaps.
+     * Create many RolePermissions and returns the data saved in the database.
+     * @param {RolePermissionCreateManyAndReturnArgs} args - Arguments to create many RolePermissions.
      * @example
-     * // Create many AuthzRolePermissionMaps
-     * const authzRolePermissionMap = await prisma.authzRolePermissionMap.createManyAndReturn({
+     * // Create many RolePermissions
+     * const rolePermission = await prisma.rolePermission.createManyAndReturn({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      *
-     * // Create many AuthzRolePermissionMaps and only return the `id`
-     * const authzRolePermissionMapWithIdOnly = await prisma.authzRolePermissionMap.createManyAndReturn({
+     * // Create many RolePermissions and only return the `id`
+     * const rolePermissionWithIdOnly = await prisma.rolePermission.createManyAndReturn({
      *   select: { id: true },
      *   data: [
      *     // ... provide data here
@@ -39920,28 +39920,28 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      *
      */
-    createManyAndReturn<T extends AuthzRolePermissionMapCreateManyAndReturnArgs>(args?: SelectSubset<T, AuthzRolePermissionMapCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthzRolePermissionMapPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+    createManyAndReturn<T extends RolePermissionCreateManyAndReturnArgs>(args?: SelectSubset<T, RolePermissionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RolePermissionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Delete a AuthzRolePermissionMap.
-     * @param {AuthzRolePermissionMapDeleteArgs} args - Arguments to delete one AuthzRolePermissionMap.
+     * Delete a RolePermission.
+     * @param {RolePermissionDeleteArgs} args - Arguments to delete one RolePermission.
      * @example
-     * // Delete one AuthzRolePermissionMap
-     * const AuthzRolePermissionMap = await prisma.authzRolePermissionMap.delete({
+     * // Delete one RolePermission
+     * const RolePermission = await prisma.rolePermission.delete({
      *   where: {
-     *     // ... filter to delete one AuthzRolePermissionMap
+     *     // ... filter to delete one RolePermission
      *   }
      * })
      *
      */
-    delete<T extends AuthzRolePermissionMapDeleteArgs>(args: SelectSubset<T, AuthzRolePermissionMapDeleteArgs<ExtArgs>>): Prisma__AuthzRolePermissionMapClient<$Result.GetResult<Prisma.$AuthzRolePermissionMapPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    delete<T extends RolePermissionDeleteArgs>(args: SelectSubset<T, RolePermissionDeleteArgs<ExtArgs>>): Prisma__RolePermissionClient<$Result.GetResult<Prisma.$RolePermissionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Update one AuthzRolePermissionMap.
-     * @param {AuthzRolePermissionMapUpdateArgs} args - Arguments to update one AuthzRolePermissionMap.
+     * Update one RolePermission.
+     * @param {RolePermissionUpdateArgs} args - Arguments to update one RolePermission.
      * @example
-     * // Update one AuthzRolePermissionMap
-     * const authzRolePermissionMap = await prisma.authzRolePermissionMap.update({
+     * // Update one RolePermission
+     * const rolePermission = await prisma.rolePermission.update({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -39951,30 +39951,30 @@ export namespace Prisma {
      * })
      *
      */
-    update<T extends AuthzRolePermissionMapUpdateArgs>(args: SelectSubset<T, AuthzRolePermissionMapUpdateArgs<ExtArgs>>): Prisma__AuthzRolePermissionMapClient<$Result.GetResult<Prisma.$AuthzRolePermissionMapPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    update<T extends RolePermissionUpdateArgs>(args: SelectSubset<T, RolePermissionUpdateArgs<ExtArgs>>): Prisma__RolePermissionClient<$Result.GetResult<Prisma.$RolePermissionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Delete zero or more AuthzRolePermissionMaps.
-     * @param {AuthzRolePermissionMapDeleteManyArgs} args - Arguments to filter AuthzRolePermissionMaps to delete.
+     * Delete zero or more RolePermissions.
+     * @param {RolePermissionDeleteManyArgs} args - Arguments to filter RolePermissions to delete.
      * @example
-     * // Delete a few AuthzRolePermissionMaps
-     * const { count } = await prisma.authzRolePermissionMap.deleteMany({
+     * // Delete a few RolePermissions
+     * const { count } = await prisma.rolePermission.deleteMany({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      *
      */
-    deleteMany<T extends AuthzRolePermissionMapDeleteManyArgs>(args?: SelectSubset<T, AuthzRolePermissionMapDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    deleteMany<T extends RolePermissionDeleteManyArgs>(args?: SelectSubset<T, RolePermissionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more AuthzRolePermissionMaps.
+     * Update zero or more RolePermissions.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {AuthzRolePermissionMapUpdateManyArgs} args - Arguments to update one or more rows.
+     * @param {RolePermissionUpdateManyArgs} args - Arguments to update one or more rows.
      * @example
-     * // Update many AuthzRolePermissionMaps
-     * const authzRolePermissionMap = await prisma.authzRolePermissionMap.updateMany({
+     * // Update many RolePermissions
+     * const rolePermission = await prisma.rolePermission.updateMany({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -39984,14 +39984,14 @@ export namespace Prisma {
      * })
      *
      */
-    updateMany<T extends AuthzRolePermissionMapUpdateManyArgs>(args: SelectSubset<T, AuthzRolePermissionMapUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    updateMany<T extends RolePermissionUpdateManyArgs>(args: SelectSubset<T, RolePermissionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more AuthzRolePermissionMaps and returns the data updated in the database.
-     * @param {AuthzRolePermissionMapUpdateManyAndReturnArgs} args - Arguments to update many AuthzRolePermissionMaps.
+     * Update zero or more RolePermissions and returns the data updated in the database.
+     * @param {RolePermissionUpdateManyAndReturnArgs} args - Arguments to update many RolePermissions.
      * @example
-     * // Update many AuthzRolePermissionMaps
-     * const authzRolePermissionMap = await prisma.authzRolePermissionMap.updateManyAndReturn({
+     * // Update many RolePermissions
+     * const rolePermission = await prisma.rolePermission.updateManyAndReturn({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -40000,8 +40000,8 @@ export namespace Prisma {
      *   ]
      * })
      *
-     * // Update zero or more AuthzRolePermissionMaps and only return the `id`
-     * const authzRolePermissionMapWithIdOnly = await prisma.authzRolePermissionMap.updateManyAndReturn({
+     * // Update zero or more RolePermissions and only return the `id`
+     * const rolePermissionWithIdOnly = await prisma.rolePermission.updateManyAndReturn({
      *   select: { id: true },
      *   where: {
      *     // ... provide filter here
@@ -40014,56 +40014,56 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      *
      */
-    updateManyAndReturn<T extends AuthzRolePermissionMapUpdateManyAndReturnArgs>(args: SelectSubset<T, AuthzRolePermissionMapUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthzRolePermissionMapPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+    updateManyAndReturn<T extends RolePermissionUpdateManyAndReturnArgs>(args: SelectSubset<T, RolePermissionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RolePermissionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Create or update one AuthzRolePermissionMap.
-     * @param {AuthzRolePermissionMapUpsertArgs} args - Arguments to update or create a AuthzRolePermissionMap.
+     * Create or update one RolePermission.
+     * @param {RolePermissionUpsertArgs} args - Arguments to update or create a RolePermission.
      * @example
-     * // Update or create a AuthzRolePermissionMap
-     * const authzRolePermissionMap = await prisma.authzRolePermissionMap.upsert({
+     * // Update or create a RolePermission
+     * const rolePermission = await prisma.rolePermission.upsert({
      *   create: {
-     *     // ... data to create a AuthzRolePermissionMap
+     *     // ... data to create a RolePermission
      *   },
      *   update: {
      *     // ... in case it already exists, update
      *   },
      *   where: {
-     *     // ... the filter for the AuthzRolePermissionMap we want to update
+     *     // ... the filter for the RolePermission we want to update
      *   }
      * })
      */
-    upsert<T extends AuthzRolePermissionMapUpsertArgs>(args: SelectSubset<T, AuthzRolePermissionMapUpsertArgs<ExtArgs>>): Prisma__AuthzRolePermissionMapClient<$Result.GetResult<Prisma.$AuthzRolePermissionMapPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    upsert<T extends RolePermissionUpsertArgs>(args: SelectSubset<T, RolePermissionUpsertArgs<ExtArgs>>): Prisma__RolePermissionClient<$Result.GetResult<Prisma.$RolePermissionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
-     * Count the number of AuthzRolePermissionMaps.
+     * Count the number of RolePermissions.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {AuthzRolePermissionMapCountArgs} args - Arguments to filter AuthzRolePermissionMaps to count.
+     * @param {RolePermissionCountArgs} args - Arguments to filter RolePermissions to count.
      * @example
-     * // Count the number of AuthzRolePermissionMaps
-     * const count = await prisma.authzRolePermissionMap.count({
+     * // Count the number of RolePermissions
+     * const count = await prisma.rolePermission.count({
      *   where: {
-     *     // ... the filter for the AuthzRolePermissionMaps we want to count
+     *     // ... the filter for the RolePermissions we want to count
      *   }
      * })
     **/
-    count<T extends AuthzRolePermissionMapCountArgs>(
-      args?: Subset<T, AuthzRolePermissionMapCountArgs>,
+    count<T extends RolePermissionCountArgs>(
+      args?: Subset<T, RolePermissionCountArgs>,
     ): Prisma.PrismaPromise<
       T extends $Utils.Record<'select', any>
         ? T['select'] extends true
           ? number
-          : GetScalarType<T['select'], AuthzRolePermissionMapCountAggregateOutputType>
+          : GetScalarType<T['select'], RolePermissionCountAggregateOutputType>
         : number
     >
 
     /**
-     * Allows you to perform aggregations operations on a AuthzRolePermissionMap.
+     * Allows you to perform aggregations operations on a RolePermission.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {AuthzRolePermissionMapAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @param {RolePermissionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
      * @example
      * // Ordered by age ascending
      * // Where email contains prisma.io
@@ -40083,13 +40083,13 @@ export namespace Prisma {
      *   take: 10,
      * })
     **/
-    aggregate<T extends AuthzRolePermissionMapAggregateArgs>(args: Subset<T, AuthzRolePermissionMapAggregateArgs>): Prisma.PrismaPromise<GetAuthzRolePermissionMapAggregateType<T>>
+    aggregate<T extends RolePermissionAggregateArgs>(args: Subset<T, RolePermissionAggregateArgs>): Prisma.PrismaPromise<GetRolePermissionAggregateType<T>>
 
     /**
-     * Group by AuthzRolePermissionMap.
+     * Group by RolePermission.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {AuthzRolePermissionMapGroupByArgs} args - Group by arguments.
+     * @param {RolePermissionGroupByArgs} args - Group by arguments.
      * @example
      * // Group by city, order by createdAt, get count
      * const result = await prisma.user.groupBy({
@@ -40104,14 +40104,14 @@ export namespace Prisma {
      *
     **/
     groupBy<
-      T extends AuthzRolePermissionMapGroupByArgs,
+      T extends RolePermissionGroupByArgs,
       HasSelectOrTake extends Or<
         Extends<'skip', Keys<T>>,
         Extends<'take', Keys<T>>
       >,
       OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: AuthzRolePermissionMapGroupByArgs['orderBy'] }
-        : { orderBy?: AuthzRolePermissionMapGroupByArgs['orderBy'] },
+        ? { orderBy: RolePermissionGroupByArgs['orderBy'] }
+        : { orderBy?: RolePermissionGroupByArgs['orderBy'] },
       OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
       ByFields extends MaybeTupleToUnion<T['by']>,
       ByValid extends Has<ByFields, OrderFields>,
@@ -40160,20 +40160,20 @@ export namespace Prisma {
             ? never
             : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
         }[OrderFields]
-    >(args: SubsetIntersection<T, AuthzRolePermissionMapGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAuthzRolePermissionMapGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+    >(args: SubsetIntersection<T, RolePermissionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRolePermissionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
   /**
-   * Fields of the AuthzRolePermissionMap model
+   * Fields of the RolePermission model
    */
-  readonly fields: AuthzRolePermissionMapFieldRefs;
+  readonly fields: RolePermissionFieldRefs;
   }
 
   /**
-   * The delegate class that acts as a "Promise-like" for AuthzRolePermissionMap.
+   * The delegate class that acts as a "Promise-like" for RolePermission.
    * Why is this prefixed with `Prisma__`?
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__AuthzRolePermissionMapClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__RolePermissionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     role<T extends RoleDefaultArgs<ExtArgs> = {}>(args?: Subset<T, RoleDefaultArgs<ExtArgs>>): Prisma__RoleClient<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     permission<T extends PermissionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PermissionDefaultArgs<ExtArgs>>): Prisma__PermissionClient<$Result.GetResult<Prisma.$PermissionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
@@ -40203,431 +40203,431 @@ export namespace Prisma {
 
 
   /**
-   * Fields of the AuthzRolePermissionMap model
+   * Fields of the RolePermission model
    */
-  interface AuthzRolePermissionMapFieldRefs {
-    readonly id: FieldRef<"AuthzRolePermissionMap", 'String'>
-    readonly roleId: FieldRef<"AuthzRolePermissionMap", 'String'>
-    readonly permissionId: FieldRef<"AuthzRolePermissionMap", 'String'>
-    readonly scopeFor: FieldRef<"AuthzRolePermissionMap", 'String'>
-    readonly scopeLevel: FieldRef<"AuthzRolePermissionMap", 'String'>
-    readonly createdAt: FieldRef<"AuthzRolePermissionMap", 'DateTime'>
+  interface RolePermissionFieldRefs {
+    readonly id: FieldRef<"RolePermission", 'String'>
+    readonly roleId: FieldRef<"RolePermission", 'String'>
+    readonly permissionId: FieldRef<"RolePermission", 'String'>
+    readonly scopeFor: FieldRef<"RolePermission", 'String'>
+    readonly scopeLevel: FieldRef<"RolePermission", 'String'>
+    readonly createdAt: FieldRef<"RolePermission", 'DateTime'>
   }
 
 
   // Custom InputTypes
   /**
-   * AuthzRolePermissionMap findUnique
+   * RolePermission findUnique
    */
-  export type AuthzRolePermissionMapFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type RolePermissionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the AuthzRolePermissionMap
+     * Select specific fields to fetch from the RolePermission
      */
-    select?: AuthzRolePermissionMapSelect<ExtArgs> | null
+    select?: RolePermissionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the AuthzRolePermissionMap
+     * Omit specific fields from the RolePermission
      */
-    omit?: AuthzRolePermissionMapOmit<ExtArgs> | null
+    omit?: RolePermissionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: AuthzRolePermissionMapInclude<ExtArgs> | null
+    include?: RolePermissionInclude<ExtArgs> | null
     /**
-     * Filter, which AuthzRolePermissionMap to fetch.
+     * Filter, which RolePermission to fetch.
      */
-    where: AuthzRolePermissionMapWhereUniqueInput
+    where: RolePermissionWhereUniqueInput
   }
 
   /**
-   * AuthzRolePermissionMap findUniqueOrThrow
+   * RolePermission findUniqueOrThrow
    */
-  export type AuthzRolePermissionMapFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type RolePermissionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the AuthzRolePermissionMap
+     * Select specific fields to fetch from the RolePermission
      */
-    select?: AuthzRolePermissionMapSelect<ExtArgs> | null
+    select?: RolePermissionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the AuthzRolePermissionMap
+     * Omit specific fields from the RolePermission
      */
-    omit?: AuthzRolePermissionMapOmit<ExtArgs> | null
+    omit?: RolePermissionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: AuthzRolePermissionMapInclude<ExtArgs> | null
+    include?: RolePermissionInclude<ExtArgs> | null
     /**
-     * Filter, which AuthzRolePermissionMap to fetch.
+     * Filter, which RolePermission to fetch.
      */
-    where: AuthzRolePermissionMapWhereUniqueInput
+    where: RolePermissionWhereUniqueInput
   }
 
   /**
-   * AuthzRolePermissionMap findFirst
+   * RolePermission findFirst
    */
-  export type AuthzRolePermissionMapFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type RolePermissionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the AuthzRolePermissionMap
+     * Select specific fields to fetch from the RolePermission
      */
-    select?: AuthzRolePermissionMapSelect<ExtArgs> | null
+    select?: RolePermissionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the AuthzRolePermissionMap
+     * Omit specific fields from the RolePermission
      */
-    omit?: AuthzRolePermissionMapOmit<ExtArgs> | null
+    omit?: RolePermissionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: AuthzRolePermissionMapInclude<ExtArgs> | null
+    include?: RolePermissionInclude<ExtArgs> | null
     /**
-     * Filter, which AuthzRolePermissionMap to fetch.
+     * Filter, which RolePermission to fetch.
      */
-    where?: AuthzRolePermissionMapWhereInput
+    where?: RolePermissionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      *
-     * Determine the order of AuthzRolePermissionMaps to fetch.
+     * Determine the order of RolePermissions to fetch.
      */
-    orderBy?: AuthzRolePermissionMapOrderByWithRelationInput | AuthzRolePermissionMapOrderByWithRelationInput[]
+    orderBy?: RolePermissionOrderByWithRelationInput | RolePermissionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      *
-     * Sets the position for searching for AuthzRolePermissionMaps.
+     * Sets the position for searching for RolePermissions.
      */
-    cursor?: AuthzRolePermissionMapWhereUniqueInput
+    cursor?: RolePermissionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      *
-     * Take `±n` AuthzRolePermissionMaps from the position of the cursor.
+     * Take `±n` RolePermissions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      *
-     * Skip the first `n` AuthzRolePermissionMaps.
+     * Skip the first `n` RolePermissions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      *
-     * Filter by unique combinations of AuthzRolePermissionMaps.
+     * Filter by unique combinations of RolePermissions.
      */
-    distinct?: AuthzRolePermissionMapScalarFieldEnum | AuthzRolePermissionMapScalarFieldEnum[]
+    distinct?: RolePermissionScalarFieldEnum | RolePermissionScalarFieldEnum[]
   }
 
   /**
-   * AuthzRolePermissionMap findFirstOrThrow
+   * RolePermission findFirstOrThrow
    */
-  export type AuthzRolePermissionMapFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type RolePermissionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the AuthzRolePermissionMap
+     * Select specific fields to fetch from the RolePermission
      */
-    select?: AuthzRolePermissionMapSelect<ExtArgs> | null
+    select?: RolePermissionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the AuthzRolePermissionMap
+     * Omit specific fields from the RolePermission
      */
-    omit?: AuthzRolePermissionMapOmit<ExtArgs> | null
+    omit?: RolePermissionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: AuthzRolePermissionMapInclude<ExtArgs> | null
+    include?: RolePermissionInclude<ExtArgs> | null
     /**
-     * Filter, which AuthzRolePermissionMap to fetch.
+     * Filter, which RolePermission to fetch.
      */
-    where?: AuthzRolePermissionMapWhereInput
+    where?: RolePermissionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      *
-     * Determine the order of AuthzRolePermissionMaps to fetch.
+     * Determine the order of RolePermissions to fetch.
      */
-    orderBy?: AuthzRolePermissionMapOrderByWithRelationInput | AuthzRolePermissionMapOrderByWithRelationInput[]
+    orderBy?: RolePermissionOrderByWithRelationInput | RolePermissionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      *
-     * Sets the position for searching for AuthzRolePermissionMaps.
+     * Sets the position for searching for RolePermissions.
      */
-    cursor?: AuthzRolePermissionMapWhereUniqueInput
+    cursor?: RolePermissionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      *
-     * Take `±n` AuthzRolePermissionMaps from the position of the cursor.
+     * Take `±n` RolePermissions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      *
-     * Skip the first `n` AuthzRolePermissionMaps.
+     * Skip the first `n` RolePermissions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      *
-     * Filter by unique combinations of AuthzRolePermissionMaps.
+     * Filter by unique combinations of RolePermissions.
      */
-    distinct?: AuthzRolePermissionMapScalarFieldEnum | AuthzRolePermissionMapScalarFieldEnum[]
+    distinct?: RolePermissionScalarFieldEnum | RolePermissionScalarFieldEnum[]
   }
 
   /**
-   * AuthzRolePermissionMap findMany
+   * RolePermission findMany
    */
-  export type AuthzRolePermissionMapFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type RolePermissionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the AuthzRolePermissionMap
+     * Select specific fields to fetch from the RolePermission
      */
-    select?: AuthzRolePermissionMapSelect<ExtArgs> | null
+    select?: RolePermissionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the AuthzRolePermissionMap
+     * Omit specific fields from the RolePermission
      */
-    omit?: AuthzRolePermissionMapOmit<ExtArgs> | null
+    omit?: RolePermissionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: AuthzRolePermissionMapInclude<ExtArgs> | null
+    include?: RolePermissionInclude<ExtArgs> | null
     /**
-     * Filter, which AuthzRolePermissionMaps to fetch.
+     * Filter, which RolePermissions to fetch.
      */
-    where?: AuthzRolePermissionMapWhereInput
+    where?: RolePermissionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      *
-     * Determine the order of AuthzRolePermissionMaps to fetch.
+     * Determine the order of RolePermissions to fetch.
      */
-    orderBy?: AuthzRolePermissionMapOrderByWithRelationInput | AuthzRolePermissionMapOrderByWithRelationInput[]
+    orderBy?: RolePermissionOrderByWithRelationInput | RolePermissionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      *
-     * Sets the position for listing AuthzRolePermissionMaps.
+     * Sets the position for listing RolePermissions.
      */
-    cursor?: AuthzRolePermissionMapWhereUniqueInput
+    cursor?: RolePermissionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      *
-     * Take `±n` AuthzRolePermissionMaps from the position of the cursor.
+     * Take `±n` RolePermissions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      *
-     * Skip the first `n` AuthzRolePermissionMaps.
+     * Skip the first `n` RolePermissions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      *
-     * Filter by unique combinations of AuthzRolePermissionMaps.
+     * Filter by unique combinations of RolePermissions.
      */
-    distinct?: AuthzRolePermissionMapScalarFieldEnum | AuthzRolePermissionMapScalarFieldEnum[]
+    distinct?: RolePermissionScalarFieldEnum | RolePermissionScalarFieldEnum[]
   }
 
   /**
-   * AuthzRolePermissionMap create
+   * RolePermission create
    */
-  export type AuthzRolePermissionMapCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type RolePermissionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the AuthzRolePermissionMap
+     * Select specific fields to fetch from the RolePermission
      */
-    select?: AuthzRolePermissionMapSelect<ExtArgs> | null
+    select?: RolePermissionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the AuthzRolePermissionMap
+     * Omit specific fields from the RolePermission
      */
-    omit?: AuthzRolePermissionMapOmit<ExtArgs> | null
+    omit?: RolePermissionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: AuthzRolePermissionMapInclude<ExtArgs> | null
+    include?: RolePermissionInclude<ExtArgs> | null
     /**
-     * The data needed to create a AuthzRolePermissionMap.
+     * The data needed to create a RolePermission.
      */
-    data: XOR<AuthzRolePermissionMapCreateInput, AuthzRolePermissionMapUncheckedCreateInput>
+    data: XOR<RolePermissionCreateInput, RolePermissionUncheckedCreateInput>
   }
 
   /**
-   * AuthzRolePermissionMap createMany
+   * RolePermission createMany
    */
-  export type AuthzRolePermissionMapCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type RolePermissionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to create many AuthzRolePermissionMaps.
+     * The data used to create many RolePermissions.
      */
-    data: AuthzRolePermissionMapCreateManyInput | AuthzRolePermissionMapCreateManyInput[]
+    data: RolePermissionCreateManyInput | RolePermissionCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * AuthzRolePermissionMap createManyAndReturn
+   * RolePermission createManyAndReturn
    */
-  export type AuthzRolePermissionMapCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type RolePermissionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the AuthzRolePermissionMap
+     * Select specific fields to fetch from the RolePermission
      */
-    select?: AuthzRolePermissionMapSelectCreateManyAndReturn<ExtArgs> | null
+    select?: RolePermissionSelectCreateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the AuthzRolePermissionMap
+     * Omit specific fields from the RolePermission
      */
-    omit?: AuthzRolePermissionMapOmit<ExtArgs> | null
+    omit?: RolePermissionOmit<ExtArgs> | null
     /**
-     * The data used to create many AuthzRolePermissionMaps.
+     * The data used to create many RolePermissions.
      */
-    data: AuthzRolePermissionMapCreateManyInput | AuthzRolePermissionMapCreateManyInput[]
+    data: RolePermissionCreateManyInput | RolePermissionCreateManyInput[]
     skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: AuthzRolePermissionMapIncludeCreateManyAndReturn<ExtArgs> | null
+    include?: RolePermissionIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
-   * AuthzRolePermissionMap update
+   * RolePermission update
    */
-  export type AuthzRolePermissionMapUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type RolePermissionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the AuthzRolePermissionMap
+     * Select specific fields to fetch from the RolePermission
      */
-    select?: AuthzRolePermissionMapSelect<ExtArgs> | null
+    select?: RolePermissionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the AuthzRolePermissionMap
+     * Omit specific fields from the RolePermission
      */
-    omit?: AuthzRolePermissionMapOmit<ExtArgs> | null
+    omit?: RolePermissionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: AuthzRolePermissionMapInclude<ExtArgs> | null
+    include?: RolePermissionInclude<ExtArgs> | null
     /**
-     * The data needed to update a AuthzRolePermissionMap.
+     * The data needed to update a RolePermission.
      */
-    data: XOR<AuthzRolePermissionMapUpdateInput, AuthzRolePermissionMapUncheckedUpdateInput>
+    data: XOR<RolePermissionUpdateInput, RolePermissionUncheckedUpdateInput>
     /**
-     * Choose, which AuthzRolePermissionMap to update.
+     * Choose, which RolePermission to update.
      */
-    where: AuthzRolePermissionMapWhereUniqueInput
+    where: RolePermissionWhereUniqueInput
   }
 
   /**
-   * AuthzRolePermissionMap updateMany
+   * RolePermission updateMany
    */
-  export type AuthzRolePermissionMapUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type RolePermissionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to update AuthzRolePermissionMaps.
+     * The data used to update RolePermissions.
      */
-    data: XOR<AuthzRolePermissionMapUpdateManyMutationInput, AuthzRolePermissionMapUncheckedUpdateManyInput>
+    data: XOR<RolePermissionUpdateManyMutationInput, RolePermissionUncheckedUpdateManyInput>
     /**
-     * Filter which AuthzRolePermissionMaps to update
+     * Filter which RolePermissions to update
      */
-    where?: AuthzRolePermissionMapWhereInput
+    where?: RolePermissionWhereInput
     /**
-     * Limit how many AuthzRolePermissionMaps to update.
+     * Limit how many RolePermissions to update.
      */
     limit?: number
   }
 
   /**
-   * AuthzRolePermissionMap updateManyAndReturn
+   * RolePermission updateManyAndReturn
    */
-  export type AuthzRolePermissionMapUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type RolePermissionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the AuthzRolePermissionMap
+     * Select specific fields to fetch from the RolePermission
      */
-    select?: AuthzRolePermissionMapSelectUpdateManyAndReturn<ExtArgs> | null
+    select?: RolePermissionSelectUpdateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the AuthzRolePermissionMap
+     * Omit specific fields from the RolePermission
      */
-    omit?: AuthzRolePermissionMapOmit<ExtArgs> | null
+    omit?: RolePermissionOmit<ExtArgs> | null
     /**
-     * The data used to update AuthzRolePermissionMaps.
+     * The data used to update RolePermissions.
      */
-    data: XOR<AuthzRolePermissionMapUpdateManyMutationInput, AuthzRolePermissionMapUncheckedUpdateManyInput>
+    data: XOR<RolePermissionUpdateManyMutationInput, RolePermissionUncheckedUpdateManyInput>
     /**
-     * Filter which AuthzRolePermissionMaps to update
+     * Filter which RolePermissions to update
      */
-    where?: AuthzRolePermissionMapWhereInput
+    where?: RolePermissionWhereInput
     /**
-     * Limit how many AuthzRolePermissionMaps to update.
+     * Limit how many RolePermissions to update.
      */
     limit?: number
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: AuthzRolePermissionMapIncludeUpdateManyAndReturn<ExtArgs> | null
+    include?: RolePermissionIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
-   * AuthzRolePermissionMap upsert
+   * RolePermission upsert
    */
-  export type AuthzRolePermissionMapUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type RolePermissionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the AuthzRolePermissionMap
+     * Select specific fields to fetch from the RolePermission
      */
-    select?: AuthzRolePermissionMapSelect<ExtArgs> | null
+    select?: RolePermissionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the AuthzRolePermissionMap
+     * Omit specific fields from the RolePermission
      */
-    omit?: AuthzRolePermissionMapOmit<ExtArgs> | null
+    omit?: RolePermissionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: AuthzRolePermissionMapInclude<ExtArgs> | null
+    include?: RolePermissionInclude<ExtArgs> | null
     /**
-     * The filter to search for the AuthzRolePermissionMap to update in case it exists.
+     * The filter to search for the RolePermission to update in case it exists.
      */
-    where: AuthzRolePermissionMapWhereUniqueInput
+    where: RolePermissionWhereUniqueInput
     /**
-     * In case the AuthzRolePermissionMap found by the `where` argument doesn't exist, create a new AuthzRolePermissionMap with this data.
+     * In case the RolePermission found by the `where` argument doesn't exist, create a new RolePermission with this data.
      */
-    create: XOR<AuthzRolePermissionMapCreateInput, AuthzRolePermissionMapUncheckedCreateInput>
+    create: XOR<RolePermissionCreateInput, RolePermissionUncheckedCreateInput>
     /**
-     * In case the AuthzRolePermissionMap was found with the provided `where` argument, update it with this data.
+     * In case the RolePermission was found with the provided `where` argument, update it with this data.
      */
-    update: XOR<AuthzRolePermissionMapUpdateInput, AuthzRolePermissionMapUncheckedUpdateInput>
+    update: XOR<RolePermissionUpdateInput, RolePermissionUncheckedUpdateInput>
   }
 
   /**
-   * AuthzRolePermissionMap delete
+   * RolePermission delete
    */
-  export type AuthzRolePermissionMapDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type RolePermissionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the AuthzRolePermissionMap
+     * Select specific fields to fetch from the RolePermission
      */
-    select?: AuthzRolePermissionMapSelect<ExtArgs> | null
+    select?: RolePermissionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the AuthzRolePermissionMap
+     * Omit specific fields from the RolePermission
      */
-    omit?: AuthzRolePermissionMapOmit<ExtArgs> | null
+    omit?: RolePermissionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: AuthzRolePermissionMapInclude<ExtArgs> | null
+    include?: RolePermissionInclude<ExtArgs> | null
     /**
-     * Filter which AuthzRolePermissionMap to delete.
+     * Filter which RolePermission to delete.
      */
-    where: AuthzRolePermissionMapWhereUniqueInput
+    where: RolePermissionWhereUniqueInput
   }
 
   /**
-   * AuthzRolePermissionMap deleteMany
+   * RolePermission deleteMany
    */
-  export type AuthzRolePermissionMapDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type RolePermissionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which AuthzRolePermissionMaps to delete
+     * Filter which RolePermissions to delete
      */
-    where?: AuthzRolePermissionMapWhereInput
+    where?: RolePermissionWhereInput
     /**
-     * Limit how many AuthzRolePermissionMaps to delete.
+     * Limit how many RolePermissions to delete.
      */
     limit?: number
   }
 
   /**
-   * AuthzRolePermissionMap without action
+   * RolePermission without action
    */
-  export type AuthzRolePermissionMapDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type RolePermissionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the AuthzRolePermissionMap
+     * Select specific fields to fetch from the RolePermission
      */
-    select?: AuthzRolePermissionMapSelect<ExtArgs> | null
+    select?: RolePermissionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the AuthzRolePermissionMap
+     * Omit specific fields from the RolePermission
      */
-    omit?: AuthzRolePermissionMapOmit<ExtArgs> | null
+    omit?: RolePermissionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: AuthzRolePermissionMapInclude<ExtArgs> | null
+    include?: RolePermissionInclude<ExtArgs> | null
   }
 
 
@@ -43265,7 +43265,7 @@ export namespace Prisma {
   export type RoleScalarFieldEnum = (typeof RoleScalarFieldEnum)[keyof typeof RoleScalarFieldEnum]
 
 
-  export const AuthzRolePermissionMapScalarFieldEnum: {
+  export const RolePermissionScalarFieldEnum: {
     id: 'id',
     roleId: 'roleId',
     permissionId: 'permissionId',
@@ -43274,7 +43274,7 @@ export namespace Prisma {
     createdAt: 'createdAt'
   };
 
-  export type AuthzRolePermissionMapScalarFieldEnum = (typeof AuthzRolePermissionMapScalarFieldEnum)[keyof typeof AuthzRolePermissionMapScalarFieldEnum]
+  export type RolePermissionScalarFieldEnum = (typeof RolePermissionScalarFieldEnum)[keyof typeof RolePermissionScalarFieldEnum]
 
 
   export const PermitScalarFieldEnum: {
@@ -45650,7 +45650,7 @@ export namespace Prisma {
     status?: StringNullableFilter<"Permission"> | string | null
     tag?: JsonNullableFilter<"Permission">
     application?: XOR<ApplicationNullableScalarRelationFilter, ApplicationWhereInput> | null
-    roleMappings?: AuthzRolePermissionMapListRelationFilter
+    roleMappings?: RolePermissionListRelationFilter
   }
 
   export type PermissionOrderByWithRelationInput = {
@@ -45665,7 +45665,7 @@ export namespace Prisma {
     status?: SortOrderInput | SortOrder
     tag?: SortOrderInput | SortOrder
     application?: ApplicationOrderByWithRelationInput
-    roleMappings?: AuthzRolePermissionMapOrderByRelationAggregateInput
+    roleMappings?: RolePermissionOrderByRelationAggregateInput
   }
 
   export type PermissionWhereUniqueInput = Prisma.AtLeast<{
@@ -45684,7 +45684,7 @@ export namespace Prisma {
     status?: StringNullableFilter<"Permission"> | string | null
     tag?: JsonNullableFilter<"Permission">
     application?: XOR<ApplicationNullableScalarRelationFilter, ApplicationWhereInput> | null
-    roleMappings?: AuthzRolePermissionMapListRelationFilter
+    roleMappings?: RolePermissionListRelationFilter
   }, "id" | "name_appId">
 
   export type PermissionOrderByWithAggregationInput = {
@@ -45735,7 +45735,7 @@ export namespace Prisma {
     applicableFor?: JsonFilter<"Role">
     permissions?: JsonFilter<"Role">
     application?: XOR<ApplicationNullableScalarRelationFilter, ApplicationWhereInput> | null
-    permissionMappings?: AuthzRolePermissionMapListRelationFilter
+    permissionMappings?: RolePermissionListRelationFilter
     accessRows?: AccessListRelationFilter
     defaultForApplications?: ApplicationListRelationFilter
   }
@@ -45753,7 +45753,7 @@ export namespace Prisma {
     applicableFor?: SortOrder
     permissions?: SortOrder
     application?: ApplicationOrderByWithRelationInput
-    permissionMappings?: AuthzRolePermissionMapOrderByRelationAggregateInput
+    permissionMappings?: RolePermissionOrderByRelationAggregateInput
     accessRows?: AccessOrderByRelationAggregateInput
     defaultForApplications?: ApplicationOrderByRelationAggregateInput
   }
@@ -45775,7 +45775,7 @@ export namespace Prisma {
     applicableFor?: JsonFilter<"Role">
     permissions?: JsonFilter<"Role">
     application?: XOR<ApplicationNullableScalarRelationFilter, ApplicationWhereInput> | null
-    permissionMappings?: AuthzRolePermissionMapListRelationFilter
+    permissionMappings?: RolePermissionListRelationFilter
     accessRows?: AccessListRelationFilter
     defaultForApplications?: ApplicationListRelationFilter
   }, "id" | "name_appId">
@@ -45814,21 +45814,21 @@ export namespace Prisma {
     permissions?: JsonWithAggregatesFilter<"Role">
   }
 
-  export type AuthzRolePermissionMapWhereInput = {
-    AND?: AuthzRolePermissionMapWhereInput | AuthzRolePermissionMapWhereInput[]
-    OR?: AuthzRolePermissionMapWhereInput[]
-    NOT?: AuthzRolePermissionMapWhereInput | AuthzRolePermissionMapWhereInput[]
-    id?: StringFilter<"AuthzRolePermissionMap"> | string
-    roleId?: StringFilter<"AuthzRolePermissionMap"> | string
-    permissionId?: StringFilter<"AuthzRolePermissionMap"> | string
-    scopeFor?: StringFilter<"AuthzRolePermissionMap"> | string
-    scopeLevel?: StringFilter<"AuthzRolePermissionMap"> | string
-    createdAt?: DateTimeFilter<"AuthzRolePermissionMap"> | Date | string
+  export type RolePermissionWhereInput = {
+    AND?: RolePermissionWhereInput | RolePermissionWhereInput[]
+    OR?: RolePermissionWhereInput[]
+    NOT?: RolePermissionWhereInput | RolePermissionWhereInput[]
+    id?: StringFilter<"RolePermission"> | string
+    roleId?: StringFilter<"RolePermission"> | string
+    permissionId?: StringFilter<"RolePermission"> | string
+    scopeFor?: StringFilter<"RolePermission"> | string
+    scopeLevel?: StringFilter<"RolePermission"> | string
+    createdAt?: DateTimeFilter<"RolePermission"> | Date | string
     role?: XOR<RoleScalarRelationFilter, RoleWhereInput>
     permission?: XOR<PermissionScalarRelationFilter, PermissionWhereInput>
   }
 
-  export type AuthzRolePermissionMapOrderByWithRelationInput = {
+  export type RolePermissionOrderByWithRelationInput = {
     id?: SortOrder
     roleId?: SortOrder
     permissionId?: SortOrder
@@ -45839,43 +45839,43 @@ export namespace Prisma {
     permission?: PermissionOrderByWithRelationInput
   }
 
-  export type AuthzRolePermissionMapWhereUniqueInput = Prisma.AtLeast<{
+  export type RolePermissionWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    roleId_permissionId_scopeFor_scopeLevel?: AuthzRolePermissionMapRoleIdPermissionIdScopeForScopeLevelCompoundUniqueInput
-    AND?: AuthzRolePermissionMapWhereInput | AuthzRolePermissionMapWhereInput[]
-    OR?: AuthzRolePermissionMapWhereInput[]
-    NOT?: AuthzRolePermissionMapWhereInput | AuthzRolePermissionMapWhereInput[]
-    roleId?: StringFilter<"AuthzRolePermissionMap"> | string
-    permissionId?: StringFilter<"AuthzRolePermissionMap"> | string
-    scopeFor?: StringFilter<"AuthzRolePermissionMap"> | string
-    scopeLevel?: StringFilter<"AuthzRolePermissionMap"> | string
-    createdAt?: DateTimeFilter<"AuthzRolePermissionMap"> | Date | string
+    roleId_permissionId_scopeFor_scopeLevel?: RolePermissionRoleIdPermissionIdScopeForScopeLevelCompoundUniqueInput
+    AND?: RolePermissionWhereInput | RolePermissionWhereInput[]
+    OR?: RolePermissionWhereInput[]
+    NOT?: RolePermissionWhereInput | RolePermissionWhereInput[]
+    roleId?: StringFilter<"RolePermission"> | string
+    permissionId?: StringFilter<"RolePermission"> | string
+    scopeFor?: StringFilter<"RolePermission"> | string
+    scopeLevel?: StringFilter<"RolePermission"> | string
+    createdAt?: DateTimeFilter<"RolePermission"> | Date | string
     role?: XOR<RoleScalarRelationFilter, RoleWhereInput>
     permission?: XOR<PermissionScalarRelationFilter, PermissionWhereInput>
   }, "id" | "roleId_permissionId_scopeFor_scopeLevel">
 
-  export type AuthzRolePermissionMapOrderByWithAggregationInput = {
+  export type RolePermissionOrderByWithAggregationInput = {
     id?: SortOrder
     roleId?: SortOrder
     permissionId?: SortOrder
     scopeFor?: SortOrder
     scopeLevel?: SortOrder
     createdAt?: SortOrder
-    _count?: AuthzRolePermissionMapCountOrderByAggregateInput
-    _max?: AuthzRolePermissionMapMaxOrderByAggregateInput
-    _min?: AuthzRolePermissionMapMinOrderByAggregateInput
+    _count?: RolePermissionCountOrderByAggregateInput
+    _max?: RolePermissionMaxOrderByAggregateInput
+    _min?: RolePermissionMinOrderByAggregateInput
   }
 
-  export type AuthzRolePermissionMapScalarWhereWithAggregatesInput = {
-    AND?: AuthzRolePermissionMapScalarWhereWithAggregatesInput | AuthzRolePermissionMapScalarWhereWithAggregatesInput[]
-    OR?: AuthzRolePermissionMapScalarWhereWithAggregatesInput[]
-    NOT?: AuthzRolePermissionMapScalarWhereWithAggregatesInput | AuthzRolePermissionMapScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"AuthzRolePermissionMap"> | string
-    roleId?: StringWithAggregatesFilter<"AuthzRolePermissionMap"> | string
-    permissionId?: StringWithAggregatesFilter<"AuthzRolePermissionMap"> | string
-    scopeFor?: StringWithAggregatesFilter<"AuthzRolePermissionMap"> | string
-    scopeLevel?: StringWithAggregatesFilter<"AuthzRolePermissionMap"> | string
-    createdAt?: DateTimeWithAggregatesFilter<"AuthzRolePermissionMap"> | Date | string
+  export type RolePermissionScalarWhereWithAggregatesInput = {
+    AND?: RolePermissionScalarWhereWithAggregatesInput | RolePermissionScalarWhereWithAggregatesInput[]
+    OR?: RolePermissionScalarWhereWithAggregatesInput[]
+    NOT?: RolePermissionScalarWhereWithAggregatesInput | RolePermissionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"RolePermission"> | string
+    roleId?: StringWithAggregatesFilter<"RolePermission"> | string
+    permissionId?: StringWithAggregatesFilter<"RolePermission"> | string
+    scopeFor?: StringWithAggregatesFilter<"RolePermission"> | string
+    scopeLevel?: StringWithAggregatesFilter<"RolePermission"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"RolePermission"> | Date | string
   }
 
   export type PermitWhereInput = {
@@ -48310,7 +48310,7 @@ export namespace Prisma {
     status?: string | null
     tag?: NullableJsonNullValueInput | InputJsonValue
     application?: ApplicationCreateNestedOneWithoutPermissionsInput
-    roleMappings?: AuthzRolePermissionMapCreateNestedManyWithoutPermissionInput
+    roleMappings?: RolePermissionCreateNestedManyWithoutPermissionInput
   }
 
   export type PermissionUncheckedCreateInput = {
@@ -48324,7 +48324,7 @@ export namespace Prisma {
     rules?: string | null
     status?: string | null
     tag?: NullableJsonNullValueInput | InputJsonValue
-    roleMappings?: AuthzRolePermissionMapUncheckedCreateNestedManyWithoutPermissionInput
+    roleMappings?: RolePermissionUncheckedCreateNestedManyWithoutPermissionInput
   }
 
   export type PermissionUpdateInput = {
@@ -48338,7 +48338,7 @@ export namespace Prisma {
     status?: NullableStringFieldUpdateOperationsInput | string | null
     tag?: NullableJsonNullValueInput | InputJsonValue
     application?: ApplicationUpdateOneWithoutPermissionsNestedInput
-    roleMappings?: AuthzRolePermissionMapUpdateManyWithoutPermissionNestedInput
+    roleMappings?: RolePermissionUpdateManyWithoutPermissionNestedInput
   }
 
   export type PermissionUncheckedUpdateInput = {
@@ -48352,7 +48352,7 @@ export namespace Prisma {
     rules?: NullableStringFieldUpdateOperationsInput | string | null
     status?: NullableStringFieldUpdateOperationsInput | string | null
     tag?: NullableJsonNullValueInput | InputJsonValue
-    roleMappings?: AuthzRolePermissionMapUncheckedUpdateManyWithoutPermissionNestedInput
+    roleMappings?: RolePermissionUncheckedUpdateManyWithoutPermissionNestedInput
   }
 
   export type PermissionCreateManyInput = {
@@ -48405,7 +48405,7 @@ export namespace Prisma {
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
     application?: ApplicationCreateNestedOneWithoutRolesInput
-    permissionMappings?: AuthzRolePermissionMapCreateNestedManyWithoutRoleInput
+    permissionMappings?: RolePermissionCreateNestedManyWithoutRoleInput
     accessRows?: AccessCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationCreateNestedManyWithoutDefaultRoleInput
   }
@@ -48422,7 +48422,7 @@ export namespace Prisma {
     pushed?: boolean
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
-    permissionMappings?: AuthzRolePermissionMapUncheckedCreateNestedManyWithoutRoleInput
+    permissionMappings?: RolePermissionUncheckedCreateNestedManyWithoutRoleInput
     accessRows?: AccessUncheckedCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationUncheckedCreateNestedManyWithoutDefaultRoleInput
   }
@@ -48439,7 +48439,7 @@ export namespace Prisma {
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
     application?: ApplicationUpdateOneWithoutRolesNestedInput
-    permissionMappings?: AuthzRolePermissionMapUpdateManyWithoutRoleNestedInput
+    permissionMappings?: RolePermissionUpdateManyWithoutRoleNestedInput
     accessRows?: AccessUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUpdateManyWithoutDefaultRoleNestedInput
   }
@@ -48456,7 +48456,7 @@ export namespace Prisma {
     pushed?: BoolFieldUpdateOperationsInput | boolean
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
-    permissionMappings?: AuthzRolePermissionMapUncheckedUpdateManyWithoutRoleNestedInput
+    permissionMappings?: RolePermissionUncheckedUpdateManyWithoutRoleNestedInput
     accessRows?: AccessUncheckedUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUncheckedUpdateManyWithoutDefaultRoleNestedInput
   }
@@ -48502,7 +48502,7 @@ export namespace Prisma {
     permissions?: JsonNullValueInput | InputJsonValue
   }
 
-  export type AuthzRolePermissionMapCreateInput = {
+  export type RolePermissionCreateInput = {
     id?: string
     scopeFor: string
     scopeLevel: string
@@ -48511,7 +48511,7 @@ export namespace Prisma {
     permission: PermissionCreateNestedOneWithoutRoleMappingsInput
   }
 
-  export type AuthzRolePermissionMapUncheckedCreateInput = {
+  export type RolePermissionUncheckedCreateInput = {
     id?: string
     roleId: string
     permissionId: string
@@ -48520,7 +48520,7 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
-  export type AuthzRolePermissionMapUpdateInput = {
+  export type RolePermissionUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     scopeFor?: StringFieldUpdateOperationsInput | string
     scopeLevel?: StringFieldUpdateOperationsInput | string
@@ -48529,7 +48529,7 @@ export namespace Prisma {
     permission?: PermissionUpdateOneRequiredWithoutRoleMappingsNestedInput
   }
 
-  export type AuthzRolePermissionMapUncheckedUpdateInput = {
+  export type RolePermissionUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     roleId?: StringFieldUpdateOperationsInput | string
     permissionId?: StringFieldUpdateOperationsInput | string
@@ -48538,7 +48538,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type AuthzRolePermissionMapCreateManyInput = {
+  export type RolePermissionCreateManyInput = {
     id?: string
     roleId: string
     permissionId: string
@@ -48547,14 +48547,14 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
-  export type AuthzRolePermissionMapUpdateManyMutationInput = {
+  export type RolePermissionUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     scopeFor?: StringFieldUpdateOperationsInput | string
     scopeLevel?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type AuthzRolePermissionMapUncheckedUpdateManyInput = {
+  export type RolePermissionUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     roleId?: StringFieldUpdateOperationsInput | string
     permissionId?: StringFieldUpdateOperationsInput | string
@@ -50258,13 +50258,13 @@ export namespace Prisma {
     createdAt?: SortOrder
   }
 
-  export type AuthzRolePermissionMapListRelationFilter = {
-    every?: AuthzRolePermissionMapWhereInput
-    some?: AuthzRolePermissionMapWhereInput
-    none?: AuthzRolePermissionMapWhereInput
+  export type RolePermissionListRelationFilter = {
+    every?: RolePermissionWhereInput
+    some?: RolePermissionWhereInput
+    none?: RolePermissionWhereInput
   }
 
-  export type AuthzRolePermissionMapOrderByRelationAggregateInput = {
+  export type RolePermissionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -50352,14 +50352,14 @@ export namespace Prisma {
     isNot?: PermissionWhereInput
   }
 
-  export type AuthzRolePermissionMapRoleIdPermissionIdScopeForScopeLevelCompoundUniqueInput = {
+  export type RolePermissionRoleIdPermissionIdScopeForScopeLevelCompoundUniqueInput = {
     roleId: string
     permissionId: string
     scopeFor: string
     scopeLevel: string
   }
 
-  export type AuthzRolePermissionMapCountOrderByAggregateInput = {
+  export type RolePermissionCountOrderByAggregateInput = {
     id?: SortOrder
     roleId?: SortOrder
     permissionId?: SortOrder
@@ -50368,7 +50368,7 @@ export namespace Prisma {
     createdAt?: SortOrder
   }
 
-  export type AuthzRolePermissionMapMaxOrderByAggregateInput = {
+  export type RolePermissionMaxOrderByAggregateInput = {
     id?: SortOrder
     roleId?: SortOrder
     permissionId?: SortOrder
@@ -50377,7 +50377,7 @@ export namespace Prisma {
     createdAt?: SortOrder
   }
 
-  export type AuthzRolePermissionMapMinOrderByAggregateInput = {
+  export type RolePermissionMinOrderByAggregateInput = {
     id?: SortOrder
     roleId?: SortOrder
     permissionId?: SortOrder
@@ -53341,18 +53341,18 @@ export namespace Prisma {
     connect?: ApplicationWhereUniqueInput
   }
 
-  export type AuthzRolePermissionMapCreateNestedManyWithoutPermissionInput = {
-    create?: XOR<AuthzRolePermissionMapCreateWithoutPermissionInput, AuthzRolePermissionMapUncheckedCreateWithoutPermissionInput> | AuthzRolePermissionMapCreateWithoutPermissionInput[] | AuthzRolePermissionMapUncheckedCreateWithoutPermissionInput[]
-    connectOrCreate?: AuthzRolePermissionMapCreateOrConnectWithoutPermissionInput | AuthzRolePermissionMapCreateOrConnectWithoutPermissionInput[]
-    createMany?: AuthzRolePermissionMapCreateManyPermissionInputEnvelope
-    connect?: AuthzRolePermissionMapWhereUniqueInput | AuthzRolePermissionMapWhereUniqueInput[]
+  export type RolePermissionCreateNestedManyWithoutPermissionInput = {
+    create?: XOR<RolePermissionCreateWithoutPermissionInput, RolePermissionUncheckedCreateWithoutPermissionInput> | RolePermissionCreateWithoutPermissionInput[] | RolePermissionUncheckedCreateWithoutPermissionInput[]
+    connectOrCreate?: RolePermissionCreateOrConnectWithoutPermissionInput | RolePermissionCreateOrConnectWithoutPermissionInput[]
+    createMany?: RolePermissionCreateManyPermissionInputEnvelope
+    connect?: RolePermissionWhereUniqueInput | RolePermissionWhereUniqueInput[]
   }
 
-  export type AuthzRolePermissionMapUncheckedCreateNestedManyWithoutPermissionInput = {
-    create?: XOR<AuthzRolePermissionMapCreateWithoutPermissionInput, AuthzRolePermissionMapUncheckedCreateWithoutPermissionInput> | AuthzRolePermissionMapCreateWithoutPermissionInput[] | AuthzRolePermissionMapUncheckedCreateWithoutPermissionInput[]
-    connectOrCreate?: AuthzRolePermissionMapCreateOrConnectWithoutPermissionInput | AuthzRolePermissionMapCreateOrConnectWithoutPermissionInput[]
-    createMany?: AuthzRolePermissionMapCreateManyPermissionInputEnvelope
-    connect?: AuthzRolePermissionMapWhereUniqueInput | AuthzRolePermissionMapWhereUniqueInput[]
+  export type RolePermissionUncheckedCreateNestedManyWithoutPermissionInput = {
+    create?: XOR<RolePermissionCreateWithoutPermissionInput, RolePermissionUncheckedCreateWithoutPermissionInput> | RolePermissionCreateWithoutPermissionInput[] | RolePermissionUncheckedCreateWithoutPermissionInput[]
+    connectOrCreate?: RolePermissionCreateOrConnectWithoutPermissionInput | RolePermissionCreateOrConnectWithoutPermissionInput[]
+    createMany?: RolePermissionCreateManyPermissionInputEnvelope
+    connect?: RolePermissionWhereUniqueInput | RolePermissionWhereUniqueInput[]
   }
 
   export type ApplicationUpdateOneWithoutPermissionsNestedInput = {
@@ -53365,32 +53365,32 @@ export namespace Prisma {
     update?: XOR<XOR<ApplicationUpdateToOneWithWhereWithoutPermissionsInput, ApplicationUpdateWithoutPermissionsInput>, ApplicationUncheckedUpdateWithoutPermissionsInput>
   }
 
-  export type AuthzRolePermissionMapUpdateManyWithoutPermissionNestedInput = {
-    create?: XOR<AuthzRolePermissionMapCreateWithoutPermissionInput, AuthzRolePermissionMapUncheckedCreateWithoutPermissionInput> | AuthzRolePermissionMapCreateWithoutPermissionInput[] | AuthzRolePermissionMapUncheckedCreateWithoutPermissionInput[]
-    connectOrCreate?: AuthzRolePermissionMapCreateOrConnectWithoutPermissionInput | AuthzRolePermissionMapCreateOrConnectWithoutPermissionInput[]
-    upsert?: AuthzRolePermissionMapUpsertWithWhereUniqueWithoutPermissionInput | AuthzRolePermissionMapUpsertWithWhereUniqueWithoutPermissionInput[]
-    createMany?: AuthzRolePermissionMapCreateManyPermissionInputEnvelope
-    set?: AuthzRolePermissionMapWhereUniqueInput | AuthzRolePermissionMapWhereUniqueInput[]
-    disconnect?: AuthzRolePermissionMapWhereUniqueInput | AuthzRolePermissionMapWhereUniqueInput[]
-    delete?: AuthzRolePermissionMapWhereUniqueInput | AuthzRolePermissionMapWhereUniqueInput[]
-    connect?: AuthzRolePermissionMapWhereUniqueInput | AuthzRolePermissionMapWhereUniqueInput[]
-    update?: AuthzRolePermissionMapUpdateWithWhereUniqueWithoutPermissionInput | AuthzRolePermissionMapUpdateWithWhereUniqueWithoutPermissionInput[]
-    updateMany?: AuthzRolePermissionMapUpdateManyWithWhereWithoutPermissionInput | AuthzRolePermissionMapUpdateManyWithWhereWithoutPermissionInput[]
-    deleteMany?: AuthzRolePermissionMapScalarWhereInput | AuthzRolePermissionMapScalarWhereInput[]
+  export type RolePermissionUpdateManyWithoutPermissionNestedInput = {
+    create?: XOR<RolePermissionCreateWithoutPermissionInput, RolePermissionUncheckedCreateWithoutPermissionInput> | RolePermissionCreateWithoutPermissionInput[] | RolePermissionUncheckedCreateWithoutPermissionInput[]
+    connectOrCreate?: RolePermissionCreateOrConnectWithoutPermissionInput | RolePermissionCreateOrConnectWithoutPermissionInput[]
+    upsert?: RolePermissionUpsertWithWhereUniqueWithoutPermissionInput | RolePermissionUpsertWithWhereUniqueWithoutPermissionInput[]
+    createMany?: RolePermissionCreateManyPermissionInputEnvelope
+    set?: RolePermissionWhereUniqueInput | RolePermissionWhereUniqueInput[]
+    disconnect?: RolePermissionWhereUniqueInput | RolePermissionWhereUniqueInput[]
+    delete?: RolePermissionWhereUniqueInput | RolePermissionWhereUniqueInput[]
+    connect?: RolePermissionWhereUniqueInput | RolePermissionWhereUniqueInput[]
+    update?: RolePermissionUpdateWithWhereUniqueWithoutPermissionInput | RolePermissionUpdateWithWhereUniqueWithoutPermissionInput[]
+    updateMany?: RolePermissionUpdateManyWithWhereWithoutPermissionInput | RolePermissionUpdateManyWithWhereWithoutPermissionInput[]
+    deleteMany?: RolePermissionScalarWhereInput | RolePermissionScalarWhereInput[]
   }
 
-  export type AuthzRolePermissionMapUncheckedUpdateManyWithoutPermissionNestedInput = {
-    create?: XOR<AuthzRolePermissionMapCreateWithoutPermissionInput, AuthzRolePermissionMapUncheckedCreateWithoutPermissionInput> | AuthzRolePermissionMapCreateWithoutPermissionInput[] | AuthzRolePermissionMapUncheckedCreateWithoutPermissionInput[]
-    connectOrCreate?: AuthzRolePermissionMapCreateOrConnectWithoutPermissionInput | AuthzRolePermissionMapCreateOrConnectWithoutPermissionInput[]
-    upsert?: AuthzRolePermissionMapUpsertWithWhereUniqueWithoutPermissionInput | AuthzRolePermissionMapUpsertWithWhereUniqueWithoutPermissionInput[]
-    createMany?: AuthzRolePermissionMapCreateManyPermissionInputEnvelope
-    set?: AuthzRolePermissionMapWhereUniqueInput | AuthzRolePermissionMapWhereUniqueInput[]
-    disconnect?: AuthzRolePermissionMapWhereUniqueInput | AuthzRolePermissionMapWhereUniqueInput[]
-    delete?: AuthzRolePermissionMapWhereUniqueInput | AuthzRolePermissionMapWhereUniqueInput[]
-    connect?: AuthzRolePermissionMapWhereUniqueInput | AuthzRolePermissionMapWhereUniqueInput[]
-    update?: AuthzRolePermissionMapUpdateWithWhereUniqueWithoutPermissionInput | AuthzRolePermissionMapUpdateWithWhereUniqueWithoutPermissionInput[]
-    updateMany?: AuthzRolePermissionMapUpdateManyWithWhereWithoutPermissionInput | AuthzRolePermissionMapUpdateManyWithWhereWithoutPermissionInput[]
-    deleteMany?: AuthzRolePermissionMapScalarWhereInput | AuthzRolePermissionMapScalarWhereInput[]
+  export type RolePermissionUncheckedUpdateManyWithoutPermissionNestedInput = {
+    create?: XOR<RolePermissionCreateWithoutPermissionInput, RolePermissionUncheckedCreateWithoutPermissionInput> | RolePermissionCreateWithoutPermissionInput[] | RolePermissionUncheckedCreateWithoutPermissionInput[]
+    connectOrCreate?: RolePermissionCreateOrConnectWithoutPermissionInput | RolePermissionCreateOrConnectWithoutPermissionInput[]
+    upsert?: RolePermissionUpsertWithWhereUniqueWithoutPermissionInput | RolePermissionUpsertWithWhereUniqueWithoutPermissionInput[]
+    createMany?: RolePermissionCreateManyPermissionInputEnvelope
+    set?: RolePermissionWhereUniqueInput | RolePermissionWhereUniqueInput[]
+    disconnect?: RolePermissionWhereUniqueInput | RolePermissionWhereUniqueInput[]
+    delete?: RolePermissionWhereUniqueInput | RolePermissionWhereUniqueInput[]
+    connect?: RolePermissionWhereUniqueInput | RolePermissionWhereUniqueInput[]
+    update?: RolePermissionUpdateWithWhereUniqueWithoutPermissionInput | RolePermissionUpdateWithWhereUniqueWithoutPermissionInput[]
+    updateMany?: RolePermissionUpdateManyWithWhereWithoutPermissionInput | RolePermissionUpdateManyWithWhereWithoutPermissionInput[]
+    deleteMany?: RolePermissionScalarWhereInput | RolePermissionScalarWhereInput[]
   }
 
   export type ApplicationCreateNestedOneWithoutRolesInput = {
@@ -53399,11 +53399,11 @@ export namespace Prisma {
     connect?: ApplicationWhereUniqueInput
   }
 
-  export type AuthzRolePermissionMapCreateNestedManyWithoutRoleInput = {
-    create?: XOR<AuthzRolePermissionMapCreateWithoutRoleInput, AuthzRolePermissionMapUncheckedCreateWithoutRoleInput> | AuthzRolePermissionMapCreateWithoutRoleInput[] | AuthzRolePermissionMapUncheckedCreateWithoutRoleInput[]
-    connectOrCreate?: AuthzRolePermissionMapCreateOrConnectWithoutRoleInput | AuthzRolePermissionMapCreateOrConnectWithoutRoleInput[]
-    createMany?: AuthzRolePermissionMapCreateManyRoleInputEnvelope
-    connect?: AuthzRolePermissionMapWhereUniqueInput | AuthzRolePermissionMapWhereUniqueInput[]
+  export type RolePermissionCreateNestedManyWithoutRoleInput = {
+    create?: XOR<RolePermissionCreateWithoutRoleInput, RolePermissionUncheckedCreateWithoutRoleInput> | RolePermissionCreateWithoutRoleInput[] | RolePermissionUncheckedCreateWithoutRoleInput[]
+    connectOrCreate?: RolePermissionCreateOrConnectWithoutRoleInput | RolePermissionCreateOrConnectWithoutRoleInput[]
+    createMany?: RolePermissionCreateManyRoleInputEnvelope
+    connect?: RolePermissionWhereUniqueInput | RolePermissionWhereUniqueInput[]
   }
 
   export type AccessCreateNestedManyWithoutRoleInput = {
@@ -53420,11 +53420,11 @@ export namespace Prisma {
     connect?: ApplicationWhereUniqueInput | ApplicationWhereUniqueInput[]
   }
 
-  export type AuthzRolePermissionMapUncheckedCreateNestedManyWithoutRoleInput = {
-    create?: XOR<AuthzRolePermissionMapCreateWithoutRoleInput, AuthzRolePermissionMapUncheckedCreateWithoutRoleInput> | AuthzRolePermissionMapCreateWithoutRoleInput[] | AuthzRolePermissionMapUncheckedCreateWithoutRoleInput[]
-    connectOrCreate?: AuthzRolePermissionMapCreateOrConnectWithoutRoleInput | AuthzRolePermissionMapCreateOrConnectWithoutRoleInput[]
-    createMany?: AuthzRolePermissionMapCreateManyRoleInputEnvelope
-    connect?: AuthzRolePermissionMapWhereUniqueInput | AuthzRolePermissionMapWhereUniqueInput[]
+  export type RolePermissionUncheckedCreateNestedManyWithoutRoleInput = {
+    create?: XOR<RolePermissionCreateWithoutRoleInput, RolePermissionUncheckedCreateWithoutRoleInput> | RolePermissionCreateWithoutRoleInput[] | RolePermissionUncheckedCreateWithoutRoleInput[]
+    connectOrCreate?: RolePermissionCreateOrConnectWithoutRoleInput | RolePermissionCreateOrConnectWithoutRoleInput[]
+    createMany?: RolePermissionCreateManyRoleInputEnvelope
+    connect?: RolePermissionWhereUniqueInput | RolePermissionWhereUniqueInput[]
   }
 
   export type AccessUncheckedCreateNestedManyWithoutRoleInput = {
@@ -53451,18 +53451,18 @@ export namespace Prisma {
     update?: XOR<XOR<ApplicationUpdateToOneWithWhereWithoutRolesInput, ApplicationUpdateWithoutRolesInput>, ApplicationUncheckedUpdateWithoutRolesInput>
   }
 
-  export type AuthzRolePermissionMapUpdateManyWithoutRoleNestedInput = {
-    create?: XOR<AuthzRolePermissionMapCreateWithoutRoleInput, AuthzRolePermissionMapUncheckedCreateWithoutRoleInput> | AuthzRolePermissionMapCreateWithoutRoleInput[] | AuthzRolePermissionMapUncheckedCreateWithoutRoleInput[]
-    connectOrCreate?: AuthzRolePermissionMapCreateOrConnectWithoutRoleInput | AuthzRolePermissionMapCreateOrConnectWithoutRoleInput[]
-    upsert?: AuthzRolePermissionMapUpsertWithWhereUniqueWithoutRoleInput | AuthzRolePermissionMapUpsertWithWhereUniqueWithoutRoleInput[]
-    createMany?: AuthzRolePermissionMapCreateManyRoleInputEnvelope
-    set?: AuthzRolePermissionMapWhereUniqueInput | AuthzRolePermissionMapWhereUniqueInput[]
-    disconnect?: AuthzRolePermissionMapWhereUniqueInput | AuthzRolePermissionMapWhereUniqueInput[]
-    delete?: AuthzRolePermissionMapWhereUniqueInput | AuthzRolePermissionMapWhereUniqueInput[]
-    connect?: AuthzRolePermissionMapWhereUniqueInput | AuthzRolePermissionMapWhereUniqueInput[]
-    update?: AuthzRolePermissionMapUpdateWithWhereUniqueWithoutRoleInput | AuthzRolePermissionMapUpdateWithWhereUniqueWithoutRoleInput[]
-    updateMany?: AuthzRolePermissionMapUpdateManyWithWhereWithoutRoleInput | AuthzRolePermissionMapUpdateManyWithWhereWithoutRoleInput[]
-    deleteMany?: AuthzRolePermissionMapScalarWhereInput | AuthzRolePermissionMapScalarWhereInput[]
+  export type RolePermissionUpdateManyWithoutRoleNestedInput = {
+    create?: XOR<RolePermissionCreateWithoutRoleInput, RolePermissionUncheckedCreateWithoutRoleInput> | RolePermissionCreateWithoutRoleInput[] | RolePermissionUncheckedCreateWithoutRoleInput[]
+    connectOrCreate?: RolePermissionCreateOrConnectWithoutRoleInput | RolePermissionCreateOrConnectWithoutRoleInput[]
+    upsert?: RolePermissionUpsertWithWhereUniqueWithoutRoleInput | RolePermissionUpsertWithWhereUniqueWithoutRoleInput[]
+    createMany?: RolePermissionCreateManyRoleInputEnvelope
+    set?: RolePermissionWhereUniqueInput | RolePermissionWhereUniqueInput[]
+    disconnect?: RolePermissionWhereUniqueInput | RolePermissionWhereUniqueInput[]
+    delete?: RolePermissionWhereUniqueInput | RolePermissionWhereUniqueInput[]
+    connect?: RolePermissionWhereUniqueInput | RolePermissionWhereUniqueInput[]
+    update?: RolePermissionUpdateWithWhereUniqueWithoutRoleInput | RolePermissionUpdateWithWhereUniqueWithoutRoleInput[]
+    updateMany?: RolePermissionUpdateManyWithWhereWithoutRoleInput | RolePermissionUpdateManyWithWhereWithoutRoleInput[]
+    deleteMany?: RolePermissionScalarWhereInput | RolePermissionScalarWhereInput[]
   }
 
   export type AccessUpdateManyWithoutRoleNestedInput = {
@@ -53493,18 +53493,18 @@ export namespace Prisma {
     deleteMany?: ApplicationScalarWhereInput | ApplicationScalarWhereInput[]
   }
 
-  export type AuthzRolePermissionMapUncheckedUpdateManyWithoutRoleNestedInput = {
-    create?: XOR<AuthzRolePermissionMapCreateWithoutRoleInput, AuthzRolePermissionMapUncheckedCreateWithoutRoleInput> | AuthzRolePermissionMapCreateWithoutRoleInput[] | AuthzRolePermissionMapUncheckedCreateWithoutRoleInput[]
-    connectOrCreate?: AuthzRolePermissionMapCreateOrConnectWithoutRoleInput | AuthzRolePermissionMapCreateOrConnectWithoutRoleInput[]
-    upsert?: AuthzRolePermissionMapUpsertWithWhereUniqueWithoutRoleInput | AuthzRolePermissionMapUpsertWithWhereUniqueWithoutRoleInput[]
-    createMany?: AuthzRolePermissionMapCreateManyRoleInputEnvelope
-    set?: AuthzRolePermissionMapWhereUniqueInput | AuthzRolePermissionMapWhereUniqueInput[]
-    disconnect?: AuthzRolePermissionMapWhereUniqueInput | AuthzRolePermissionMapWhereUniqueInput[]
-    delete?: AuthzRolePermissionMapWhereUniqueInput | AuthzRolePermissionMapWhereUniqueInput[]
-    connect?: AuthzRolePermissionMapWhereUniqueInput | AuthzRolePermissionMapWhereUniqueInput[]
-    update?: AuthzRolePermissionMapUpdateWithWhereUniqueWithoutRoleInput | AuthzRolePermissionMapUpdateWithWhereUniqueWithoutRoleInput[]
-    updateMany?: AuthzRolePermissionMapUpdateManyWithWhereWithoutRoleInput | AuthzRolePermissionMapUpdateManyWithWhereWithoutRoleInput[]
-    deleteMany?: AuthzRolePermissionMapScalarWhereInput | AuthzRolePermissionMapScalarWhereInput[]
+  export type RolePermissionUncheckedUpdateManyWithoutRoleNestedInput = {
+    create?: XOR<RolePermissionCreateWithoutRoleInput, RolePermissionUncheckedCreateWithoutRoleInput> | RolePermissionCreateWithoutRoleInput[] | RolePermissionUncheckedCreateWithoutRoleInput[]
+    connectOrCreate?: RolePermissionCreateOrConnectWithoutRoleInput | RolePermissionCreateOrConnectWithoutRoleInput[]
+    upsert?: RolePermissionUpsertWithWhereUniqueWithoutRoleInput | RolePermissionUpsertWithWhereUniqueWithoutRoleInput[]
+    createMany?: RolePermissionCreateManyRoleInputEnvelope
+    set?: RolePermissionWhereUniqueInput | RolePermissionWhereUniqueInput[]
+    disconnect?: RolePermissionWhereUniqueInput | RolePermissionWhereUniqueInput[]
+    delete?: RolePermissionWhereUniqueInput | RolePermissionWhereUniqueInput[]
+    connect?: RolePermissionWhereUniqueInput | RolePermissionWhereUniqueInput[]
+    update?: RolePermissionUpdateWithWhereUniqueWithoutRoleInput | RolePermissionUpdateWithWhereUniqueWithoutRoleInput[]
+    updateMany?: RolePermissionUpdateManyWithWhereWithoutRoleInput | RolePermissionUpdateManyWithWhereWithoutRoleInput[]
+    deleteMany?: RolePermissionScalarWhereInput | RolePermissionScalarWhereInput[]
   }
 
   export type AccessUncheckedUpdateManyWithoutRoleNestedInput = {
@@ -61187,7 +61187,7 @@ export namespace Prisma {
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
     application?: ApplicationCreateNestedOneWithoutRolesInput
-    permissionMappings?: AuthzRolePermissionMapCreateNestedManyWithoutRoleInput
+    permissionMappings?: RolePermissionCreateNestedManyWithoutRoleInput
     accessRows?: AccessCreateNestedManyWithoutRoleInput
   }
 
@@ -61203,7 +61203,7 @@ export namespace Prisma {
     pushed?: boolean
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
-    permissionMappings?: AuthzRolePermissionMapUncheckedCreateNestedManyWithoutRoleInput
+    permissionMappings?: RolePermissionUncheckedCreateNestedManyWithoutRoleInput
     accessRows?: AccessUncheckedCreateNestedManyWithoutRoleInput
   }
 
@@ -61390,7 +61390,7 @@ export namespace Prisma {
     rules?: string | null
     status?: string | null
     tag?: NullableJsonNullValueInput | InputJsonValue
-    roleMappings?: AuthzRolePermissionMapCreateNestedManyWithoutPermissionInput
+    roleMappings?: RolePermissionCreateNestedManyWithoutPermissionInput
   }
 
   export type PermissionUncheckedCreateWithoutApplicationInput = {
@@ -61403,7 +61403,7 @@ export namespace Prisma {
     rules?: string | null
     status?: string | null
     tag?: NullableJsonNullValueInput | InputJsonValue
-    roleMappings?: AuthzRolePermissionMapUncheckedCreateNestedManyWithoutPermissionInput
+    roleMappings?: RolePermissionUncheckedCreateNestedManyWithoutPermissionInput
   }
 
   export type PermissionCreateOrConnectWithoutApplicationInput = {
@@ -61427,7 +61427,7 @@ export namespace Prisma {
     pushed?: boolean
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
-    permissionMappings?: AuthzRolePermissionMapCreateNestedManyWithoutRoleInput
+    permissionMappings?: RolePermissionCreateNestedManyWithoutRoleInput
     accessRows?: AccessCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationCreateNestedManyWithoutDefaultRoleInput
   }
@@ -61443,7 +61443,7 @@ export namespace Prisma {
     pushed?: boolean
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
-    permissionMappings?: AuthzRolePermissionMapUncheckedCreateNestedManyWithoutRoleInput
+    permissionMappings?: RolePermissionUncheckedCreateNestedManyWithoutRoleInput
     accessRows?: AccessUncheckedCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationUncheckedCreateNestedManyWithoutDefaultRoleInput
   }
@@ -61802,7 +61802,7 @@ export namespace Prisma {
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
     application?: ApplicationUpdateOneWithoutRolesNestedInput
-    permissionMappings?: AuthzRolePermissionMapUpdateManyWithoutRoleNestedInput
+    permissionMappings?: RolePermissionUpdateManyWithoutRoleNestedInput
     accessRows?: AccessUpdateManyWithoutRoleNestedInput
   }
 
@@ -61818,7 +61818,7 @@ export namespace Prisma {
     pushed?: BoolFieldUpdateOperationsInput | boolean
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
-    permissionMappings?: AuthzRolePermissionMapUncheckedUpdateManyWithoutRoleNestedInput
+    permissionMappings?: RolePermissionUncheckedUpdateManyWithoutRoleNestedInput
     accessRows?: AccessUncheckedUpdateManyWithoutRoleNestedInput
   }
 
@@ -62734,7 +62734,7 @@ export namespace Prisma {
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
     application?: ApplicationCreateNestedOneWithoutRolesInput
-    permissionMappings?: AuthzRolePermissionMapCreateNestedManyWithoutRoleInput
+    permissionMappings?: RolePermissionCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationCreateNestedManyWithoutDefaultRoleInput
   }
 
@@ -62750,7 +62750,7 @@ export namespace Prisma {
     pushed?: boolean
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
-    permissionMappings?: AuthzRolePermissionMapUncheckedCreateNestedManyWithoutRoleInput
+    permissionMappings?: RolePermissionUncheckedCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationUncheckedCreateNestedManyWithoutDefaultRoleInput
   }
 
@@ -63340,7 +63340,7 @@ export namespace Prisma {
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
     application?: ApplicationUpdateOneWithoutRolesNestedInput
-    permissionMappings?: AuthzRolePermissionMapUpdateManyWithoutRoleNestedInput
+    permissionMappings?: RolePermissionUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUpdateManyWithoutDefaultRoleNestedInput
   }
 
@@ -63356,7 +63356,7 @@ export namespace Prisma {
     pushed?: BoolFieldUpdateOperationsInput | boolean
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
-    permissionMappings?: AuthzRolePermissionMapUncheckedUpdateManyWithoutRoleNestedInput
+    permissionMappings?: RolePermissionUncheckedUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUncheckedUpdateManyWithoutDefaultRoleNestedInput
   }
 
@@ -64461,7 +64461,7 @@ export namespace Prisma {
     create: XOR<ApplicationCreateWithoutPermissionsInput, ApplicationUncheckedCreateWithoutPermissionsInput>
   }
 
-  export type AuthzRolePermissionMapCreateWithoutPermissionInput = {
+  export type RolePermissionCreateWithoutPermissionInput = {
     id?: string
     scopeFor: string
     scopeLevel: string
@@ -64469,7 +64469,7 @@ export namespace Prisma {
     role: RoleCreateNestedOneWithoutPermissionMappingsInput
   }
 
-  export type AuthzRolePermissionMapUncheckedCreateWithoutPermissionInput = {
+  export type RolePermissionUncheckedCreateWithoutPermissionInput = {
     id?: string
     roleId: string
     scopeFor: string
@@ -64477,13 +64477,13 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
-  export type AuthzRolePermissionMapCreateOrConnectWithoutPermissionInput = {
-    where: AuthzRolePermissionMapWhereUniqueInput
-    create: XOR<AuthzRolePermissionMapCreateWithoutPermissionInput, AuthzRolePermissionMapUncheckedCreateWithoutPermissionInput>
+  export type RolePermissionCreateOrConnectWithoutPermissionInput = {
+    where: RolePermissionWhereUniqueInput
+    create: XOR<RolePermissionCreateWithoutPermissionInput, RolePermissionUncheckedCreateWithoutPermissionInput>
   }
 
-  export type AuthzRolePermissionMapCreateManyPermissionInputEnvelope = {
-    data: AuthzRolePermissionMapCreateManyPermissionInput | AuthzRolePermissionMapCreateManyPermissionInput[]
+  export type RolePermissionCreateManyPermissionInputEnvelope = {
+    data: RolePermissionCreateManyPermissionInput | RolePermissionCreateManyPermissionInput[]
     skipDuplicates?: boolean
   }
 
@@ -64560,32 +64560,32 @@ export namespace Prisma {
     devLogs?: ApplicationDevLogUncheckedUpdateManyWithoutApplicationNestedInput
   }
 
-  export type AuthzRolePermissionMapUpsertWithWhereUniqueWithoutPermissionInput = {
-    where: AuthzRolePermissionMapWhereUniqueInput
-    update: XOR<AuthzRolePermissionMapUpdateWithoutPermissionInput, AuthzRolePermissionMapUncheckedUpdateWithoutPermissionInput>
-    create: XOR<AuthzRolePermissionMapCreateWithoutPermissionInput, AuthzRolePermissionMapUncheckedCreateWithoutPermissionInput>
+  export type RolePermissionUpsertWithWhereUniqueWithoutPermissionInput = {
+    where: RolePermissionWhereUniqueInput
+    update: XOR<RolePermissionUpdateWithoutPermissionInput, RolePermissionUncheckedUpdateWithoutPermissionInput>
+    create: XOR<RolePermissionCreateWithoutPermissionInput, RolePermissionUncheckedCreateWithoutPermissionInput>
   }
 
-  export type AuthzRolePermissionMapUpdateWithWhereUniqueWithoutPermissionInput = {
-    where: AuthzRolePermissionMapWhereUniqueInput
-    data: XOR<AuthzRolePermissionMapUpdateWithoutPermissionInput, AuthzRolePermissionMapUncheckedUpdateWithoutPermissionInput>
+  export type RolePermissionUpdateWithWhereUniqueWithoutPermissionInput = {
+    where: RolePermissionWhereUniqueInput
+    data: XOR<RolePermissionUpdateWithoutPermissionInput, RolePermissionUncheckedUpdateWithoutPermissionInput>
   }
 
-  export type AuthzRolePermissionMapUpdateManyWithWhereWithoutPermissionInput = {
-    where: AuthzRolePermissionMapScalarWhereInput
-    data: XOR<AuthzRolePermissionMapUpdateManyMutationInput, AuthzRolePermissionMapUncheckedUpdateManyWithoutPermissionInput>
+  export type RolePermissionUpdateManyWithWhereWithoutPermissionInput = {
+    where: RolePermissionScalarWhereInput
+    data: XOR<RolePermissionUpdateManyMutationInput, RolePermissionUncheckedUpdateManyWithoutPermissionInput>
   }
 
-  export type AuthzRolePermissionMapScalarWhereInput = {
-    AND?: AuthzRolePermissionMapScalarWhereInput | AuthzRolePermissionMapScalarWhereInput[]
-    OR?: AuthzRolePermissionMapScalarWhereInput[]
-    NOT?: AuthzRolePermissionMapScalarWhereInput | AuthzRolePermissionMapScalarWhereInput[]
-    id?: StringFilter<"AuthzRolePermissionMap"> | string
-    roleId?: StringFilter<"AuthzRolePermissionMap"> | string
-    permissionId?: StringFilter<"AuthzRolePermissionMap"> | string
-    scopeFor?: StringFilter<"AuthzRolePermissionMap"> | string
-    scopeLevel?: StringFilter<"AuthzRolePermissionMap"> | string
-    createdAt?: DateTimeFilter<"AuthzRolePermissionMap"> | Date | string
+  export type RolePermissionScalarWhereInput = {
+    AND?: RolePermissionScalarWhereInput | RolePermissionScalarWhereInput[]
+    OR?: RolePermissionScalarWhereInput[]
+    NOT?: RolePermissionScalarWhereInput | RolePermissionScalarWhereInput[]
+    id?: StringFilter<"RolePermission"> | string
+    roleId?: StringFilter<"RolePermission"> | string
+    permissionId?: StringFilter<"RolePermission"> | string
+    scopeFor?: StringFilter<"RolePermission"> | string
+    scopeLevel?: StringFilter<"RolePermission"> | string
+    createdAt?: DateTimeFilter<"RolePermission"> | Date | string
   }
 
   export type ApplicationCreateWithoutRolesInput = {
@@ -64655,7 +64655,7 @@ export namespace Prisma {
     create: XOR<ApplicationCreateWithoutRolesInput, ApplicationUncheckedCreateWithoutRolesInput>
   }
 
-  export type AuthzRolePermissionMapCreateWithoutRoleInput = {
+  export type RolePermissionCreateWithoutRoleInput = {
     id?: string
     scopeFor: string
     scopeLevel: string
@@ -64663,7 +64663,7 @@ export namespace Prisma {
     permission: PermissionCreateNestedOneWithoutRoleMappingsInput
   }
 
-  export type AuthzRolePermissionMapUncheckedCreateWithoutRoleInput = {
+  export type RolePermissionUncheckedCreateWithoutRoleInput = {
     id?: string
     permissionId: string
     scopeFor: string
@@ -64671,13 +64671,13 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
-  export type AuthzRolePermissionMapCreateOrConnectWithoutRoleInput = {
-    where: AuthzRolePermissionMapWhereUniqueInput
-    create: XOR<AuthzRolePermissionMapCreateWithoutRoleInput, AuthzRolePermissionMapUncheckedCreateWithoutRoleInput>
+  export type RolePermissionCreateOrConnectWithoutRoleInput = {
+    where: RolePermissionWhereUniqueInput
+    create: XOR<RolePermissionCreateWithoutRoleInput, RolePermissionUncheckedCreateWithoutRoleInput>
   }
 
-  export type AuthzRolePermissionMapCreateManyRoleInputEnvelope = {
-    data: AuthzRolePermissionMapCreateManyRoleInput | AuthzRolePermissionMapCreateManyRoleInput[]
+  export type RolePermissionCreateManyRoleInputEnvelope = {
+    data: RolePermissionCreateManyRoleInput | RolePermissionCreateManyRoleInput[]
     skipDuplicates?: boolean
   }
 
@@ -64882,20 +64882,20 @@ export namespace Prisma {
     devLogs?: ApplicationDevLogUncheckedUpdateManyWithoutApplicationNestedInput
   }
 
-  export type AuthzRolePermissionMapUpsertWithWhereUniqueWithoutRoleInput = {
-    where: AuthzRolePermissionMapWhereUniqueInput
-    update: XOR<AuthzRolePermissionMapUpdateWithoutRoleInput, AuthzRolePermissionMapUncheckedUpdateWithoutRoleInput>
-    create: XOR<AuthzRolePermissionMapCreateWithoutRoleInput, AuthzRolePermissionMapUncheckedCreateWithoutRoleInput>
+  export type RolePermissionUpsertWithWhereUniqueWithoutRoleInput = {
+    where: RolePermissionWhereUniqueInput
+    update: XOR<RolePermissionUpdateWithoutRoleInput, RolePermissionUncheckedUpdateWithoutRoleInput>
+    create: XOR<RolePermissionCreateWithoutRoleInput, RolePermissionUncheckedCreateWithoutRoleInput>
   }
 
-  export type AuthzRolePermissionMapUpdateWithWhereUniqueWithoutRoleInput = {
-    where: AuthzRolePermissionMapWhereUniqueInput
-    data: XOR<AuthzRolePermissionMapUpdateWithoutRoleInput, AuthzRolePermissionMapUncheckedUpdateWithoutRoleInput>
+  export type RolePermissionUpdateWithWhereUniqueWithoutRoleInput = {
+    where: RolePermissionWhereUniqueInput
+    data: XOR<RolePermissionUpdateWithoutRoleInput, RolePermissionUncheckedUpdateWithoutRoleInput>
   }
 
-  export type AuthzRolePermissionMapUpdateManyWithWhereWithoutRoleInput = {
-    where: AuthzRolePermissionMapScalarWhereInput
-    data: XOR<AuthzRolePermissionMapUpdateManyMutationInput, AuthzRolePermissionMapUncheckedUpdateManyWithoutRoleInput>
+  export type RolePermissionUpdateManyWithWhereWithoutRoleInput = {
+    where: RolePermissionScalarWhereInput
+    data: XOR<RolePermissionUpdateManyMutationInput, RolePermissionUncheckedUpdateManyWithoutRoleInput>
   }
 
   export type AccessUpsertWithWhereUniqueWithoutRoleInput = {
@@ -67961,7 +67961,7 @@ export namespace Prisma {
     rules?: NullableStringFieldUpdateOperationsInput | string | null
     status?: NullableStringFieldUpdateOperationsInput | string | null
     tag?: NullableJsonNullValueInput | InputJsonValue
-    roleMappings?: AuthzRolePermissionMapUpdateManyWithoutPermissionNestedInput
+    roleMappings?: RolePermissionUpdateManyWithoutPermissionNestedInput
   }
 
   export type PermissionUncheckedUpdateWithoutApplicationInput = {
@@ -67974,7 +67974,7 @@ export namespace Prisma {
     rules?: NullableStringFieldUpdateOperationsInput | string | null
     status?: NullableStringFieldUpdateOperationsInput | string | null
     tag?: NullableJsonNullValueInput | InputJsonValue
-    roleMappings?: AuthzRolePermissionMapUncheckedUpdateManyWithoutPermissionNestedInput
+    roleMappings?: RolePermissionUncheckedUpdateManyWithoutPermissionNestedInput
   }
 
   export type PermissionUncheckedUpdateManyWithoutApplicationInput = {
@@ -68000,7 +68000,7 @@ export namespace Prisma {
     pushed?: BoolFieldUpdateOperationsInput | boolean
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
-    permissionMappings?: AuthzRolePermissionMapUpdateManyWithoutRoleNestedInput
+    permissionMappings?: RolePermissionUpdateManyWithoutRoleNestedInput
     accessRows?: AccessUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUpdateManyWithoutDefaultRoleNestedInput
   }
@@ -68016,7 +68016,7 @@ export namespace Prisma {
     pushed?: BoolFieldUpdateOperationsInput | boolean
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
-    permissionMappings?: AuthzRolePermissionMapUncheckedUpdateManyWithoutRoleNestedInput
+    permissionMappings?: RolePermissionUncheckedUpdateManyWithoutRoleNestedInput
     accessRows?: AccessUncheckedUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUncheckedUpdateManyWithoutDefaultRoleNestedInput
   }
@@ -68200,7 +68200,7 @@ export namespace Prisma {
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type AuthzRolePermissionMapCreateManyPermissionInput = {
+  export type RolePermissionCreateManyPermissionInput = {
     id?: string
     roleId: string
     scopeFor: string
@@ -68208,7 +68208,7 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
-  export type AuthzRolePermissionMapUpdateWithoutPermissionInput = {
+  export type RolePermissionUpdateWithoutPermissionInput = {
     id?: StringFieldUpdateOperationsInput | string
     scopeFor?: StringFieldUpdateOperationsInput | string
     scopeLevel?: StringFieldUpdateOperationsInput | string
@@ -68216,7 +68216,7 @@ export namespace Prisma {
     role?: RoleUpdateOneRequiredWithoutPermissionMappingsNestedInput
   }
 
-  export type AuthzRolePermissionMapUncheckedUpdateWithoutPermissionInput = {
+  export type RolePermissionUncheckedUpdateWithoutPermissionInput = {
     id?: StringFieldUpdateOperationsInput | string
     roleId?: StringFieldUpdateOperationsInput | string
     scopeFor?: StringFieldUpdateOperationsInput | string
@@ -68224,7 +68224,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type AuthzRolePermissionMapUncheckedUpdateManyWithoutPermissionInput = {
+  export type RolePermissionUncheckedUpdateManyWithoutPermissionInput = {
     id?: StringFieldUpdateOperationsInput | string
     roleId?: StringFieldUpdateOperationsInput | string
     scopeFor?: StringFieldUpdateOperationsInput | string
@@ -68232,7 +68232,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type AuthzRolePermissionMapCreateManyRoleInput = {
+  export type RolePermissionCreateManyRoleInput = {
     id?: string
     permissionId: string
     scopeFor: string
@@ -68283,7 +68283,7 @@ export namespace Prisma {
     providerId?: string | null
   }
 
-  export type AuthzRolePermissionMapUpdateWithoutRoleInput = {
+  export type RolePermissionUpdateWithoutRoleInput = {
     id?: StringFieldUpdateOperationsInput | string
     scopeFor?: StringFieldUpdateOperationsInput | string
     scopeLevel?: StringFieldUpdateOperationsInput | string
@@ -68291,7 +68291,7 @@ export namespace Prisma {
     permission?: PermissionUpdateOneRequiredWithoutRoleMappingsNestedInput
   }
 
-  export type AuthzRolePermissionMapUncheckedUpdateWithoutRoleInput = {
+  export type RolePermissionUncheckedUpdateWithoutRoleInput = {
     id?: StringFieldUpdateOperationsInput | string
     permissionId?: StringFieldUpdateOperationsInput | string
     scopeFor?: StringFieldUpdateOperationsInput | string
@@ -68299,7 +68299,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type AuthzRolePermissionMapUncheckedUpdateManyWithoutRoleInput = {
+  export type RolePermissionUncheckedUpdateManyWithoutRoleInput = {
     id?: StringFieldUpdateOperationsInput | string
     permissionId?: StringFieldUpdateOperationsInput | string
     scopeFor?: StringFieldUpdateOperationsInput | string

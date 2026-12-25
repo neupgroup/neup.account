@@ -532,7 +532,7 @@ export async function revokeManagedAccountAccess(input: {
       });
 
       if (customRoleIds.length > 0) {
-        await tx.authzRolePermissionMap.deleteMany({
+        await tx.rolePermission.deleteMany({
           where: { roleId: { in: customRoleIds } },
         });
 

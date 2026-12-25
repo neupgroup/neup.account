@@ -111,7 +111,7 @@ export async function saveAuthzWebhookUrl(input: {
 // ---------------------------------------------------------------------------
 
 type WebhookTable =
-  | 'authz_role_permission_map'
+  | 'role_permissions'
   | 'authz_account_access_grant'
   | 'authz_assets_access_grant';
 

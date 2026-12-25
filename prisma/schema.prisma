@@ -588,7 +588,7 @@ model Permission {
   status         String?
   tag            Json?
   application    Application?             @relation(fields: [appId], references: [id])
-  roleMappings   AuthzRolePermissionMap[]
+  roleMappings   RolePermission[]
 
   @@unique([name, appId], map: "permissions_name_app_id_key")
   @@map("permissions")
@@ -607,7 +607,7 @@ model Role {
   applicableFor          Json                     @default("[]") @map("applicable_for")
   permissions            Json                     @default("[]")
   application            Application?             @relation(fields: [appId], references: [id])
-  permissionMappings     AuthzRolePermissionMap[]
+  permissionMappings     RolePermission[]
   accessRows             Access[]
   defaultForApplications Application[]            @relation("ApplicationDefaultRole")
 
@@ -615,20 +615,20 @@ model Role {
   @@map("roles")
 }
 
-model AuthzRolePermissionMap {
+model RolePermission {
   id           String          @id @default(uuid())
   roleId       String          @map("role_id")
   permissionId String          @map("permission_id")
   scopeFor     String          @map("scope_for")
   scopeLevel   String          @map("scope_level")
   createdAt    DateTime        @default(now()) @map("created_at")
-  role         Role            @relation(fields: [roleId], references: [id], onDelete: Cascade, map: "authz_role_permission_map_role_id_fkey")
-  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade, map: "authz_role_permission_map_permission_id_fkey")
+  role         Role            @relation(fields: [roleId], references: [id], onDelete: Cascade, map: "role_permissions_role_id_fkey")
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade, map: "role_permissions_permission_id_fkey")
 
-  @@unique([roleId, permissionId, scopeFor, scopeLevel], map: "authz_role_permission_map_role_permission_scope_key")
-  @@index([roleId], map: "authz_role_permission_map_role_id_idx")
-  @@index([permissionId], map: "authz_role_permission_map_permission_id_idx")
-  @@map("authz_role_permission_map")
+  @@unique([roleId, permissionId, scopeFor, scopeLevel], map: "role_permissions_role_permission_scope_key")
+  @@index([roleId], map: "role_permissions_role_id_idx")
+  @@index([permissionId], map: "role_permissions_permission_id_idx")
+  @@map("role_permissions")
 }
 
 model Permit {

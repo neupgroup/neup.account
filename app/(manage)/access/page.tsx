@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
+import { CardGroup, CardGroupItem, CardGroupSkeleton } from '@/components/ui/card-group';
 import { TitleSet } from '@neup/components/elements/titleset';
 import { AccessGroupView } from './_components/access-group-view';
 import { AccessibleAccountsList } from './_components/accessible-accounts-list';
 import { getUserProfile } from '@/services/user';
 import { getAccessibleAccounts } from '@/services/manage/accounts';
+import { getAccountPortfolios } from '@/services/manage/portfolios';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
 import { formMetadata } from '@neup/core/metadata';
 import { getPersonalAccountId } from '@/services/account/verify';
@@ -123,6 +124,10 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
     canViewManageAccounts && accessContext.isSelf && accessContext.isWorkingAsSignedIn
       ? await getAccessibleAccounts()
       : [];
+  const portfoliosToShow =
+    accessContext.isSelf && accessContext.isWorkingAsSignedIn
+      ? await getAccountPortfolios(selectedAccountId)
+      : [];
   const childHrefContext = {
     selectedProfile: selectedAccountId,
     mode,
@@ -198,6 +203,42 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
         </div>
       )}
 
+      {accessContext.isSelf && accessContext.isWorkingAsSignedIn && (
+        <section className="space-y-2">
+          <TitleSet level={2}
+            title="Portfolios"
+            subtitle="Group accounts, applications, connections, and people under one portfolio."
+            titleClassName="text-lg leading-7"
+            subtitleClassName="text-sm leading-6"
+          />
+          <CardGroup>
+            <CardGroupItem
+              href="/access/portfolios/new"
+              iconKey="access"
+              title="Create a portfolio"
+              description="Start a portfolio and become its owner."
+            />
+            {portfoliosToShow.length === 0 ? (
+              <CardGroupItem
+                iconKey="building"
+                title="No portfolios yet"
+                description="Portfolios you own or have been added to will appear here."
+              />
+            ) : (
+              portfoliosToShow.map((portfolio) => (
+                <CardGroupItem
+                  key={portfolio.id}
+                  href={`/access/portfolios/${encodeURIComponent(portfolio.id)}`}
+                  iconKey="building"
+                  title={portfolio.name}
+                  description={`${portfolio._count.assets} ${portfolio._count.assets === 1 ? 'asset' : 'assets'} · ${portfolio._count.members} ${portfolio._count.members === 1 ? 'member' : 'members'}`}
+                />
+              ))
+            )}
+          </CardGroup>
+        </section>
+      )}
+
       {(canViewFamily || canViewInvitations || canBlockUsers) && (
         <div className="space-y-2">
           <TitleSet level={2}
@@ -235,6 +276,26 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
         </div>
       )}
       </AccessGroupView>
+    </main>
+  );
+}
+
+/** Shows the access page layout while account and portfolio data is loading. */
+export function AccessControlPageSkeleton() {
+  return (
+    <main className="grid gap-8" aria-busy="true" aria-label="Loading access and controls">
+      <div className="grid gap-2">
+        <div className="h-8 w-56 rounded bg-muted" />
+        <div className="h-5 w-96 max-w-full rounded bg-muted/60" />
+      </div>
+      <section className="grid gap-2">
+        <div className="h-7 w-40 rounded bg-muted" />
+        <CardGroupSkeleton count={3} />
+      </section>
+      <section className="grid gap-2">
+        <div className="h-7 w-32 rounded bg-muted" />
+        <CardGroupSkeleton count={3} />
+      </section>
     </main>
   );
 }

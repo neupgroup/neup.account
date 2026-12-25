@@ -15,7 +15,7 @@ export default async function NewPortfolioPage() {
 
   return (
     <main className="grid gap-6">
-      <BackButton backsTo="/access/portfolio" />
+      <BackButton backsTo="/access/portfolios" />
       <TitleSet
         level={1}
         title="Create a portfolio"

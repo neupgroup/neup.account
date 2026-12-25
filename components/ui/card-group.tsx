@@ -175,6 +175,7 @@ export type CardGroupItemProps = {
   external?: boolean;
   icon?: ElementType<{ className?: string }>;
   iconKey?: keyof typeof CARD_GROUP_ICONS;
+  leading?: ReactNode;
   title?: string;
   description?: ReactNode;
   children?: ReactNode | ((state: { expanded: boolean; toggle: () => void }) => ReactNode);
@@ -196,6 +197,7 @@ export function CardGroupItem({
   external = false,
   icon: Icon,
   iconKey,
+  leading,
   title,
   description,
   trailing,
@@ -277,7 +279,7 @@ export function CardGroupItem({
     ? children({ expanded: isExpanded, toggle: toggleExpanded })
     : children ?? (
     <>
-      {ItemIcon && <ItemIcon className={cn('h-5 w-5 shrink-0 text-muted-foreground', iconClassName)} />}
+      {leading ?? (ItemIcon && <ItemIcon className={cn('h-5 w-5 shrink-0 text-muted-foreground', iconClassName)} />)}
       <span className="min-w-0 flex-1">
         <span className={cn('block font-medium text-foreground', titleClassName)}>{title}</span>
         <span className={cn('block text-sm text-muted-foreground', descriptionClassName)}>{description}</span>

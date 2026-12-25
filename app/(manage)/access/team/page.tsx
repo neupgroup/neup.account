@@ -177,7 +177,7 @@ async function DirectAccountPage({
       addForm={portfolioId ? (
         <CardGroup>
           <CardGroupItem
-            href={`/access/portfolio/${encodeURIComponent(portfolioId)}/members/add`}
+            href={`/access/portfolios/${encodeURIComponent(portfolioId)}/members/add`}
             iconKey="access"
             title="Add another member"
             description="Invite someone to join this portfolio."

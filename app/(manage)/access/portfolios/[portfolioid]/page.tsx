@@ -7,7 +7,7 @@ import { formMetadata } from '@neup/core/metadata';
 import { getPersonalAccountId } from '@/services/account/verify';
 import { getAccountPortfolio } from '@/services/manage/portfolios';
 
-type PageProps = { params: Promise<{ id: string }> };
+type PageProps = { params: Promise<{ portfolioid: string }> };
 
 /** Defines metadata for a portfolio detail page. */
 export async function generateMetadata(): Promise<Metadata> {
@@ -16,16 +16,16 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** Shows portfolio management sections to an active portfolio member. */
 export default async function PortfolioDetailPage({ params }: PageProps) {
-  const [{ id }, accountId] = await Promise.all([params, getPersonalAccountId()]);
+  const [{ portfolioid }, accountId] = await Promise.all([params, getPersonalAccountId()]);
   if (!accountId) notFound();
 
-  const portfolio = await getAccountPortfolio(accountId, id);
+  const portfolio = await getAccountPortfolio(accountId, portfolioid);
   if (!portfolio) notFound();
-  const portfolioPath = `/access/portfolio/${encodeURIComponent(portfolio.id)}`;
+  const portfolioPath = `/access/portfolios/${encodeURIComponent(portfolio.id)}`;
 
   return (
     <main className="grid gap-8">
-      <BackButton backsTo="/access/portfolio" />
+      <BackButton backsTo="/access/portfolios" />
       <TitleSet
         level={1}
         title={portfolio.name}

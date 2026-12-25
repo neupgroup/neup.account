@@ -38,9 +38,11 @@ export async function getAccountPortfolio(accountId: string, portfolioId: string
             select: {
               id: true,
               displayName: true,
+              displayImage: true,
+              details: true,
               accountType: true,
               brandProfile: { select: { brandName: true } },
-              individualProfile: { select: { firstName: true, lastName: true } },
+              individualProfile: { select: { firstName: true, lastName: true, details: true } },
             },
           },
           childApplication: { select: { id: true, name: true, description: true, icon: true } },

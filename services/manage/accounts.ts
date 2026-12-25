@@ -137,7 +137,7 @@ export async function getAccessibleAccounts(): Promise<AccessibleAccount[]> {
                 portfolio: {
                     OR: [
                         { accountId: personalAccountId },
-                        { members: { some: { accountId: personalAccountId, status: 'active' } } },
+                        { members: { some: { childAccountId: personalAccountId, status: 'active' } } },
                     ],
                 },
             },

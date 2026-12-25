@@ -10,18 +10,18 @@ import { getAccountPortfolio } from '@/services/manage/portfolios';
 export const metadata: Metadata = formMetadata({ title: 'Portfolio Security' });
 
 /** Shows the security overview for an active portfolio member. */
-export default async function PortfolioSecurityPage({ params }: { params: Promise<{ id: string }> }) {
-  const [{ id }, accountId] = await Promise.all([params, getPersonalAccountId()]);
+export default async function PortfolioSecurityPage({ params }: { params: Promise<{ portfolioid: string }> }) {
+  const [{ portfolioid }, accountId] = await Promise.all([params, getPersonalAccountId()]);
   if (!accountId) notFound();
-  const portfolio = await getAccountPortfolio(accountId, id);
+  const portfolio = await getAccountPortfolio(accountId, portfolioid);
   if (!portfolio) notFound();
 
   return (
     <main className="grid gap-6">
-      <BackButton backsTo={`/access/portfolio/${encodeURIComponent(portfolio.id)}`} />
+      <BackButton backsTo={`/access/portfolios/${encodeURIComponent(portfolio.id)}`} />
       <TitleSet level={1} title={`${portfolio.name} · Security`} subtitle="Security settings for this portfolio." titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" />
       <CardGroup>
-        <CardGroupItem iconKey="verification" title="Portfolio access" description="Manage who can access this portfolio from the Team section." href={`/access/portfolio/${encodeURIComponent(portfolio.id)}/members`} />
+        <CardGroupItem iconKey="verification" title="Portfolio access" description="Manage who can access this portfolio from the Team section." href={`/access/portfolios/${encodeURIComponent(portfolio.id)}/members`} />
       </CardGroup>
     </main>
   );

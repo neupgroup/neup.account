@@ -10,15 +10,15 @@ import { AddMemberForm } from '../../../../access/_components/add-member-form';
 export const metadata: Metadata = formMetadata({ title: 'Add Portfolio Member' });
 
 /** Shows the member lookup flow for an active portfolio member. */
-export default async function AddPortfolioMemberPage({ params }: { params: Promise<{ id: string }> }) {
-  const [{ id }, accountId] = await Promise.all([params, getPersonalAccountId()]);
+export default async function AddPortfolioMemberPage({ params }: { params: Promise<{ portfolioid: string }> }) {
+  const [{ portfolioid }, accountId] = await Promise.all([params, getPersonalAccountId()]);
   if (!accountId) notFound();
-  const portfolio = await getAccountPortfolio(accountId, id);
+  const portfolio = await getAccountPortfolio(accountId, portfolioid);
   if (!portfolio) notFound();
 
   return (
     <main className="grid gap-6">
-      <BackButton backsTo={`/access/portfolio/${encodeURIComponent(portfolio.id)}/members`} />
+      <BackButton backsTo={`/access/portfolios/${encodeURIComponent(portfolio.id)}/members`} />
       <TitleSet level={1} title="Add another member" subtitle={`Find someone to add to ${portfolio.name}.`} titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" />
       <AddMemberForm parentPortfolioId={portfolio.id} />
     </main>

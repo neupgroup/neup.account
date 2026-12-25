@@ -33,6 +33,6 @@ export async function createPortfolio(input: { name: string }) {
     return created;
   });
 
-  revalidatePath('/access/portfolio');
+  revalidatePath('/access/portfolios');
   return { success: true as const, id: portfolio.id };
 }

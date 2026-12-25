@@ -8,8 +8,8 @@ import { PortfolioSectionPage } from '../../_components/portfolio-section-page';
 export const metadata: Metadata = formMetadata({ title: 'Portfolio Connections' });
 
 /** Lists connection assets from the requested portfolio. */
-export default async function PortfolioConnectionsPage({ params }: { params: Promise<{ id: string }> }) {
-  const [{ id: requestedId }, accountId] = await Promise.all([params, getPersonalAccountId()]);
+export default async function PortfolioConnectionsPage({ params }: { params: Promise<{ portfolioid: string }> }) {
+  const [{ portfolioid: requestedId }, accountId] = await Promise.all([params, getPersonalAccountId()]);
   if (!accountId) notFound();
   const portfolio = await getSelectedAccountPortfolio(accountId, requestedId);
   if (!portfolio) notFound();
@@ -20,7 +20,7 @@ export default async function PortfolioConnectionsPage({ params }: { params: Pro
       portfolioId={portfolio.id}
       portfolioName={portfolio.name}
       title="Connections"
-      activePath="/access/portfolio/connections"
+      activePath="connections"
       showSectionNav={false}
       items={connections.map((asset) => ({
         id: asset.id,

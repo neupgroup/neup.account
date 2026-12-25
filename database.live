@@ -410,6 +410,12 @@ Fields:
 .. child_connection_id references connection.id;
 .. check exactly one of parent_account_id or parent_portfolio_id is set;
 .. check exactly one child field is set and matches type;
+.. id has a full unique index as the primary key;
+.. partial index on parent_portfolio_id where parent_portfolio_id is not null;
+.. partial index on parent_account_id where parent_account_id is not null;
+.. partial index on child_account_id where child_account_id is not null;
+.. partial index on child_application_id where child_application_id is not null;
+.. partial index on child_connection_id where child_connection_id is not null;
 
 Table: members, Model: Member
 Fields:

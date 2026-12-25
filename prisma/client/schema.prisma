@@ -1,6 +1,7 @@
 generator client {
-  provider = "prisma-client-js"
-  output   = "./client"
+  provider        = "prisma-client-js"
+  output          = "./client"
+  previewFeatures = ["partialIndexes"]
 }
 
 datasource db {
@@ -105,11 +106,11 @@ model Asset {
   roles                   Role[]
   authzAssetsAccessGrants AuthzAssetsAccessGrant[]
 
-  @@index([parentPortfolioId], map: "assets_parent_portfolio_id_idx")
-  @@index([parentAccountId], map: "assets_parent_account_id_idx")
-  @@index([childAccountId], map: "assets_child_account_id_idx")
-  @@index([childApplicationId], map: "assets_child_application_id_idx")
-  @@index([childConnectionId], map: "assets_child_connection_id_idx")
+  @@index([parentPortfolioId], map: "assets_parent_portfolio_id_idx", where: raw("parent_portfolio_id IS NOT NULL"))
+  @@index([parentAccountId], map: "assets_parent_account_id_idx", where: raw("parent_account_id IS NOT NULL"))
+  @@index([childAccountId], map: "assets_child_account_id_idx", where: raw("child_account_id IS NOT NULL"))
+  @@index([childApplicationId], map: "assets_child_application_id_idx", where: raw("child_application_id IS NOT NULL"))
+  @@index([childConnectionId], map: "assets_child_connection_id_idx", where: raw("child_connection_id IS NOT NULL"))
   @@map("assets")
 }
 

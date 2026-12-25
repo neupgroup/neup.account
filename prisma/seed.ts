@@ -205,7 +205,7 @@ async function main() {
     for (const permissionDefinition of NEUP_ACCOUNT_PERMISSION_DEFINITIONS.filter((permission) => permission.selfAssigned)) {
       const permissionName = permissionDefinition.name;
       const permissionId = `cap-def-${slugifyPermission(permissionName)}`;
-      const permission = await prisma.authzPermission.upsert({
+      const permission = await prisma.permission.upsert({
         where: { id: permissionId },
         update: {
           name: permissionName,
@@ -248,7 +248,7 @@ async function main() {
     for (const permissionDefinition of NEUP_ACCOUNT_PERMISSION_DEFINITIONS.filter((permission) => permission.rootManaged)) {
       const permissionName = permissionDefinition.name;
       const permissionId = `cap-root-${slugifyPermission(permissionName)}`;
-      const permission = await prisma.authzPermission.upsert({
+      const permission = await prisma.permission.upsert({
         where: { id: permissionId },
         update: {
           name: permissionName,

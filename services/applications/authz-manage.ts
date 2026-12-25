@@ -307,7 +307,7 @@ async function getExistingAppPermission(input: {
   name: string;
 }): Promise<AppPermission | null> {
   const columnSupport = await getAuthzScopePolicyColumnSupport();
-  const record = await prisma.authzPermission.findFirst({
+  const record = await prisma.permission.findFirst({
     where: {
       appId: input.appId,
       OR: [
@@ -378,7 +378,7 @@ async function loadAppRolesWithMalformedJsonFallback(
           p."rules",
           p."status"
         FROM "authz_role_permission_map" rpm
-        INNER JOIN "authz_permission" p ON p."id" = rpm."permission_id"
+        INNER JOIN "permissions" p ON p."id" = rpm."permission_id"
         WHERE rpm."role_id" IN (${Prisma.join(roleIds)})
         ORDER BY rpm."created_at" ASC
       `)
@@ -582,7 +582,7 @@ function isGlobalAuthzSystemRole(roleId: string): boolean {
 async function isSystemManagedPermission(appId: string, permissionId: string): Promise<boolean> {
   if (appId !== GLOBAL_AUTHZ_APP_ID) return false;
 
-  const permission = await prisma.authzPermission.findFirst({
+  const permission = await prisma.permission.findFirst({
     where: { id: permissionId, appId },
     select: { name: true },
   });
@@ -611,7 +611,7 @@ async function upsertPermissionsForApp(
   });
   // Preserve existing IDs because application roles may already reference them.
   return tx.$queryRaw(Prisma.sql`
-    INSERT INTO "authz_permission" (
+    INSERT INTO "permissions" (
       "id", "name", "description", "app_id",
       ${columnSupport.permission ? Prisma.sql`"scope_for", "scope_level",` : Prisma.empty}
       "approval_policy"
@@ -635,7 +635,7 @@ async function syncRolePermissionMappings(tx: any, roleId: string, permissionIds
 
   const roleScopeFor = getRoleScopeFor(role);
   const roleScopeLevel = formatRoleScopeLevel((role as any).scopeLevel, role.acquisitionType, role.approvalPolicy);
-  const permissions = await tx.authzPermission.findMany({
+  const permissions = await tx.permission.findMany({
     where: { id: { in: permissionIds } },
     select: columnSupport.permission
       ? { id: true, scopeFor: true, scopeLevel: true, approvalPolicy: true }
@@ -736,7 +736,7 @@ async function areApplicationManagementRolesCurrent(
   const columnSupport = await getAuthzScopePolicyColumnSupport();
   const expectedPermissionNames = permissionDefinitions.map((permission) => permission.name);
   const expectedPermissionByName = new Map(permissionDefinitions.map((permission) => [permission.name, permission]));
-  const permissions = await prisma.authzPermission.findMany({
+  const permissions = await prisma.permission.findMany({
     where: {
       appId: GLOBAL_AUTHZ_APP_ID,
       name: { in: expectedPermissionNames },
@@ -891,7 +891,7 @@ async function validateRolePermissionSelection(
   if (permissionIds.length === 0) return null;
   const columnSupport = await getAuthzScopePolicyColumnSupport();
 
-  const permissions = await tx.authzPermission.findMany({
+  const permissions = await tx.permission.findMany({
     where: { id: { in: permissionIds }, appId: await resolvePermissionSourceId(appId, tx) },
     select: columnSupport.permission
       ? { id: true, name: true, scopeFor: true, scopeLevel: true, approvalPolicy: true }
@@ -1133,7 +1133,7 @@ export async function getAppPermissions(appId: string): Promise<AppPermission[]>
 
   try {
     const columnSupport = await getAuthzScopePolicyColumnSupport();
-    const records = await prisma.authzPermission.findMany({
+    const records = await prisma.permission.findMany({
       where: { appId: await resolvePermissionSourceId(appId) },
       orderBy: { name: 'asc' },
       select: getAppPermissionSelect(columnSupport),
@@ -1177,7 +1177,7 @@ export async function createAppPermission(input: {
     const storedPolicy = getStoredPolicyForScopeLevel(scopeLevel[0] ?? 'assignable.byTeam');
     const columnSupport = await getAuthzScopePolicyColumnSupport();
 
-    const record = await prisma.authzPermission.create({
+    const record = await prisma.permission.create({
       data: {
         id: permissionId,
         name,
@@ -1240,13 +1240,13 @@ export async function updateAppPermission(input: {
     const columnSupport = await getAuthzScopePolicyColumnSupport();
 
     const record = await prisma.$transaction(async (tx) => {
-      const existing = await tx.authzPermission.findFirst({
+      const existing = await tx.permission.findFirst({
         where: { id: input.permissionId, appId: input.appId },
         select: { id: true },
       });
       if (!existing) throw new Error('Permission not found.');
 
-      const updated = await tx.authzPermission.update({
+      const updated = await tx.permission.update({
         where: { id: input.permissionId },
         data: {
           description: input.description?.trim() || null,
@@ -1318,7 +1318,7 @@ export async function deleteAppPermission(input: {
     const affectedRoleIds = await getMappedRoleIdsForPermission(input.permissionId);
 
     await prisma.$transaction(async (tx) => {
-      await tx.authzPermission.delete({ where: { id: input.permissionId, appId: input.appId } });
+      await tx.permission.delete({ where: { id: input.permissionId, appId: input.appId } });
       for (const roleId of affectedRoleIds) {
         await syncRolePermissionsDenormalized(tx, roleId);
         await tx.role.update({ where: { id: roleId }, data: { pushed: false } });
@@ -1526,7 +1526,7 @@ export async function createAppRole(input: {
         const selectionError = await validateRolePermissionSelection(tx, input.appId, permissionIds, { scopeFor, scopeLevel });
         if (selectionError) throw new Error(selectionError);
 
-        const caps = await tx.authzPermission.findMany({
+        const caps = await tx.permission.findMany({
           where: { id: { in: permissionIds }, appId: await resolvePermissionSourceId(input.appId, tx) },
           select: { id: true, name: true },
         });
@@ -1607,7 +1607,7 @@ export async function updateAppRolePermissions(input: {
         });
         if (selectionError) throw new Error(selectionError);
 
-        const caps = await tx.authzPermission.findMany({
+        const caps = await tx.permission.findMany({
           where: { id: { in: input.permissionIds }, appId: await resolvePermissionSourceId(input.appId, tx) },
           select: { id: true, name: true },
         });
@@ -1707,7 +1707,7 @@ export async function updateAppRole(input: {
 
       if (input.permissionIds.length > 0) {
 
-        const caps = await tx.authzPermission.findMany({
+        const caps = await tx.permission.findMany({
           where: { id: { in: input.permissionIds }, appId: await resolvePermissionSourceId(input.appId, tx) },
           select: { id: true },
         });
@@ -2017,7 +2017,7 @@ export async function updateAppPermissionSource(appId: string, sourceId: string 
       if (await tx.application.count({ where: { usePermissionFrom: appId } })) {
         throw new Error('Other applications use these permissions. Disconnect them before changing this source.');
       }
-      const definitions = await tx.authzPermission.findMany({ where: { appId: sourceId ?? appId }, select: { id: true, name: true } });
+      const definitions = await tx.permission.findMany({ where: { appId: sourceId ?? appId }, select: { id: true, name: true } });
       const byName = new Map(definitions.map((item) => [item.name, item.id]));
       const roles = await tx.role.findMany({ where: { appId }, select: { id: true, permissions: true, permissionMappings: { select: { permission: { select: { name: true } } } } } });
       await tx.application.update({ where: { id: appId }, data: { usePermissionFrom: sourceId } });

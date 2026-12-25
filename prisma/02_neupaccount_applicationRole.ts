@@ -59,7 +59,7 @@ async function main() {
 
   // 1. Upsert permissions
   for (const cap of CAPABILITIES) {
-    const permission = await prisma.authzPermission.upsert({
+    const permission = await prisma.permission.upsert({
       where: { name_appId: { name: cap.name, appId: APP_ID } },
       update: {
         name: cap.name,

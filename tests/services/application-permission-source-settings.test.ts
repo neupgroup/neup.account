@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const mocks = vi.hoisted(() => ({
   db: {
     application: { findUnique: vi.fn(), findMany: vi.fn(), findUniqueOrThrow: vi.fn(), update: vi.fn() },
-    authzPermission: { findMany: vi.fn(), upsert: vi.fn() },
+    permission: { findMany: vi.fn(), upsert: vi.fn() },
     role: { findMany: vi.fn(), findFirst: vi.fn(), upsert: vi.fn(), update: vi.fn(), updateMany: vi.fn() },
     authzRolePermissionMap: { findMany: vi.fn(), deleteMany: vi.fn(), createMany: vi.fn() },
     access: { findMany: vi.fn() },
@@ -47,7 +47,7 @@ beforeEach(() => {
     }));
     return permissions.map(({ id, name }) => ({ id, name }));
   });
-  db.authzPermission.findMany.mockImplementation(async ({ where }) => where.id ? permissions.filter((p) => where.id.in.includes(p.id)) : permissions);
+  db.permission.findMany.mockImplementation(async ({ where }) => where.id ? permissions.filter((p) => where.id.in.includes(p.id)) : permissions);
   db.role.findMany.mockImplementation(async () => roles);
   db.role.findFirst.mockImplementation(async ({ where }) => roles.find((role) => role.id === where.id));
   db.role.upsert.mockImplementation(async ({ where, create, update }) => {
@@ -69,7 +69,7 @@ describe('permission source settings database work', () => {
     expect(result?.applications).toHaveLength(100);
     expect(db.$transaction).toHaveBeenCalledTimes(1);
     expect(db.$queryRaw).toHaveBeenCalledTimes(1);
-    expect(db.authzPermission.upsert).not.toHaveBeenCalled();
+    expect(db.permission.upsert).not.toHaveBeenCalled();
     expect(db.access.findMany).not.toHaveBeenCalled();
   });
 

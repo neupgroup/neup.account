@@ -264,7 +264,7 @@ export async function createManagedApplication(input: { name: string; appId: str
       }));
       const permissions: Array<{ id: string; name: string; description: string | null }> = [];
       for (const cap of permissionDefinitions) {
-        const permission = await tx.authzPermission.upsert({
+        const permission = await tx.permission.upsert({
           where: { name_appId: { name: cap.name, appId: 'neup.account' } },
           update: {
             name: cap.name,

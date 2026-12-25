@@ -90,7 +90,7 @@ async function main() {
     for (const permissionName of BRAND_OWNER_PERMISSION_NAMES) {
       const permissionId = `cap-brand-owner-${slugifyPermission(permissionName)}`;
 
-      const permission = await tx.authzPermission.upsert({
+      const permission = await tx.permission.upsert({
         where: { name_appId: { name: permissionName, appId: APP_ID } },
         update: {
           name: permissionName,
@@ -123,7 +123,7 @@ async function main() {
       });
     }
 
-    const brandOwnerPermissionIds = await tx.authzPermission.findMany({
+    const brandOwnerPermissionIds = await tx.permission.findMany({
       where: {
         appId: APP_ID,
         name: { in: [...BRAND_OWNER_PERMISSION_NAMES] },
@@ -142,7 +142,7 @@ async function main() {
 
     for (const permissionName of BRAND_ROOT_PERMISSION_NAMES) {
       const permissionId = `cap-brand-root-${slugifyPermission(permissionName)}`;
-      await tx.authzPermission.upsert({
+      await tx.permission.upsert({
         where: { name_appId: { name: permissionName, appId: APP_ID } },
         update: {
           name: permissionName,

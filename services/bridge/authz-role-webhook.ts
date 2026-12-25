@@ -128,7 +128,7 @@ async function resolveRolePermissionPolicy(
       where: { id: roleId },
       select: { scopeFor: true, scopeLevel: true, acquisitionType: true, approvalPolicy: true },
     }),
-    tx.authzPermission.findUnique({
+    tx.permission.findUnique({
       where: { id: permissionId },
       select: { scopeFor: true, scopeLevel: true },
     }),
@@ -160,7 +160,7 @@ async function handleRolePermission(operation: Operation, body: WebhookBody): Pr
       });
       if (!role) return err('Role not found.', 404);
 
-      const permission = await prisma.authzPermission.findUnique({
+      const permission = await prisma.permission.findUnique({
         where: { id: d.permissionId as string },
         select: { id: true },
       });

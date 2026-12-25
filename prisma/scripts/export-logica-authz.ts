@@ -38,7 +38,7 @@ async function exportPermissions() {
   await mkdir(resolve(process.cwd(), 'local/accounts'), { recursive: true });
   await mkdir(resolve(process.cwd(), 'local/basics'), { recursive: true });
 
-  const permissions = await prisma.authzPermission.findMany({
+  const permissions = await prisma.permission.findMany({
     where: { appId: CURRENT_APP_ID },
     orderBy: [
       { name: 'asc' },

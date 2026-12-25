@@ -57,7 +57,7 @@ export async function searchAll(query: string): Promise<SearchResult[]> {
      *
      * ::private
      *
-     * User search combines display-name matches and NeupID matches; permission search scans `authzPermission` rows for the `neup.account` app.
+     * User search combines display-name matches and NeupID matches; permission search scans `permission` rows for the `neup.account` app.
      *
      * ::private end
      *
@@ -127,7 +127,7 @@ export async function searchAll(query: string): Promise<SearchResult[]> {
     const canSearchPermissions = await checkPermissions(['root.permission.view']);
     if (canSearchPermissions) {
         try {
-            const permissions = await prisma.authzPermission.findMany({
+            const permissions = await prisma.permission.findMany({
                 where: {
                     appId: 'neup.account',
                     name: { contains: lowercasedQuery, mode: 'insensitive' },

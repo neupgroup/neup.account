@@ -123,13 +123,13 @@ export async function getMasterPermissions(): Promise<Permission[]> {
      *
      * ::private
      *
-     * The current implementation reads directly from `authzPermission` and normalizes the result into `{ id, name }` pairs.
+     * The current implementation reads directly from `permission` and normalizes the result into `{ id, name }` pairs.
      *
      * ::private end
      *
      * ::end
      */
-    const permissions = await prisma.authzPermission.findMany({
+    const permissions = await prisma.permission.findMany({
         where: { appId: 'neup.account' },
         select: { name: true },
         orderBy: { name: 'asc' },

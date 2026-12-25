@@ -6,7 +6,7 @@ Rebuilds the Neup Account role and permission catalog from the checked-in authz 
 
 ::public
 
-Run this script to rewrite the Neup Account authz catalog in the database so `authz_permission`,
+Run this script to rewrite the Neup Account authz catalog in the database so `permissions`,
 `roles`, `authz_role_permission_map`, and legacy role permission snapshots all agree.
 
 ::public end
@@ -376,11 +376,11 @@ async function main() {
 
     for (const permission of permissionSnapshots) {
       const permissionName = readPermissionName(permission);
-      const existingById = await tx.authzPermission.findUnique({
+      const existingById = await tx.permission.findUnique({
         where: { id: permission.id },
         select: { id: true, appId: true },
       });
-      const existingByName = await tx.authzPermission.findFirst({
+      const existingByName = await tx.permission.findFirst({
         where: { appId: APP_ID, name: permissionName },
         select: { id: true },
       });
@@ -400,7 +400,7 @@ async function main() {
         });
       }
 
-      await tx.authzPermission.upsert({
+      await tx.permission.upsert({
         where: { id: targetPermissionId },
         update: {
           name: permissionName,
@@ -522,7 +522,7 @@ async function main() {
         select: { id: true, name: true, permissions: true },
         orderBy: { name: 'asc' },
       }),
-      tx.authzPermission.count({ where: { appId: APP_ID } }),
+      tx.permission.count({ where: { appId: APP_ID } }),
     ]);
 
     const rolesOutsideSnapshot = dbRoles

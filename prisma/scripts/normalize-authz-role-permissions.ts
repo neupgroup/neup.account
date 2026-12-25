@@ -74,7 +74,7 @@ async function main() {
 
     const appId = typeof role.appId === 'string' && role.appId.trim().length > 0 ? role.appId.trim() : null;
     const resolvedPermissions = appId
-      ? await prisma.authzPermission.findMany({
+      ? await prisma.permission.findMany({
           where: {
             appId,
             name: { in: permissionNames },

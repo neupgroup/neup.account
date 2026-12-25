@@ -46,14 +46,14 @@ async function loadAuthzScopePolicyColumnSupport(): Promise<AuthzScopePolicyColu
     FROM information_schema.columns
     WHERE table_schema = 'public'
       AND (
-        (table_name = 'authz_permission' AND column_name IN ('scope_for', 'scope_level'))
+        (table_name = 'permissions' AND column_name IN ('scope_for', 'scope_level'))
         OR (table_name = 'roles' AND column_name IN ('scope_for', 'scope_level'))
         OR (table_name = 'authz_role_permission_map' AND column_name IN ('scope_for', 'scope_level'))
       )
   `);
 
   return {
-    permission: hasColumns(rows, 'authz_permission', ['scope_for', 'scope_level']),
+    permission: hasColumns(rows, 'permissions', ['scope_for', 'scope_level']),
     role: hasColumns(rows, 'roles', ['scope_for', 'scope_level']),
     rolePermissionMap: hasColumns(rows, 'authz_role_permission_map', ['scope_for', 'scope_level']),
   };

@@ -154,7 +154,7 @@ export type ApplicationBridge = $Result.DefaultSelection<Prisma.$ApplicationBrid
  */
 export type ApplicationPolicy = $Result.DefaultSelection<Prisma.$ApplicationPolicyPayload>
 /**
- * Model AuthzPermission
+ * Model Permission
  * *
  *  * ::neup.documentation::authz-permission-model
  *  * ::title Authz Permission Model
@@ -167,7 +167,7 @@ export type ApplicationPolicy = $Result.DefaultSelection<Prisma.$ApplicationPoli
  *  * ::private end
  *  * ::end
  */
-export type AuthzPermission = $Result.DefaultSelection<Prisma.$AuthzPermissionPayload>
+export type Permission = $Result.DefaultSelection<Prisma.$PermissionPayload>
 /**
  * Model Role
  *
@@ -683,14 +683,14 @@ export class PrismaClient<
   get applicationPolicy(): Prisma.ApplicationPolicyDelegate<ExtArgs, ClientOptions>;
 
   /**
-   * `prisma.authzPermission`: Exposes CRUD operations for the **AuthzPermission** model.
+   * `prisma.permission`: Exposes CRUD operations for the **Permission** model.
     * Example usage:
     * ```ts
-    * // Fetch zero or more AuthzPermissions
-    * const authzPermissions = await prisma.authzPermission.findMany()
+    * // Fetch zero or more Permissions
+    * const permissions = await prisma.permission.findMany()
     * ```
     */
-  get authzPermission(): Prisma.AuthzPermissionDelegate<ExtArgs, ClientOptions>;
+  get permission(): Prisma.PermissionDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.role`: Exposes CRUD operations for the **Role** model.
@@ -1216,7 +1216,7 @@ export namespace Prisma {
     Connection: 'Connection',
     ApplicationBridge: 'ApplicationBridge',
     ApplicationPolicy: 'ApplicationPolicy',
-    AuthzPermission: 'AuthzPermission',
+    Permission: 'Permission',
     Role: 'Role',
     AuthzRolePermissionMap: 'AuthzRolePermissionMap',
     AuthzAssetsAccessGrant: 'AuthzAssetsAccessGrant',
@@ -1237,7 +1237,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "account" | "linkedAccount" | "portfolio" | "asset" | "member" | "resource" | "accountTypeIndividual" | "accountTypeBrand" | "systemConfig" | "authnRequest" | "activity" | "notification" | "request" | "family" | "familyMember" | "verification" | "contact" | "neupId" | "authnMethod" | "authnSession" | "applicationProvider" | "application" | "applicationDevLog" | "access" | "accountOwnership" | "connection" | "applicationBridge" | "applicationPolicy" | "authzPermission" | "role" | "authzRolePermissionMap" | "authzAssetsAccessGrant" | "permit" | "identity"
+      modelProps: "account" | "linkedAccount" | "portfolio" | "asset" | "member" | "resource" | "accountTypeIndividual" | "accountTypeBrand" | "systemConfig" | "authnRequest" | "activity" | "notification" | "request" | "family" | "familyMember" | "verification" | "contact" | "neupId" | "authnMethod" | "authnSession" | "applicationProvider" | "application" | "applicationDevLog" | "access" | "accountOwnership" | "connection" | "applicationBridge" | "applicationPolicy" | "permission" | "role" | "authzRolePermissionMap" | "authzAssetsAccessGrant" | "permit" | "identity"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3313,77 +3313,77 @@ export namespace Prisma {
           }
         }
       }
-      AuthzPermission: {
-        payload: Prisma.$AuthzPermissionPayload<ExtArgs>
-        fields: Prisma.AuthzPermissionFieldRefs
+      Permission: {
+        payload: Prisma.$PermissionPayload<ExtArgs>
+        fields: Prisma.PermissionFieldRefs
         operations: {
           findUnique: {
-            args: Prisma.AuthzPermissionFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AuthzPermissionPayload> | null
+            args: Prisma.PermissionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PermissionPayload> | null
           }
           findUniqueOrThrow: {
-            args: Prisma.AuthzPermissionFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AuthzPermissionPayload>
+            args: Prisma.PermissionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PermissionPayload>
           }
           findFirst: {
-            args: Prisma.AuthzPermissionFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AuthzPermissionPayload> | null
+            args: Prisma.PermissionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PermissionPayload> | null
           }
           findFirstOrThrow: {
-            args: Prisma.AuthzPermissionFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AuthzPermissionPayload>
+            args: Prisma.PermissionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PermissionPayload>
           }
           findMany: {
-            args: Prisma.AuthzPermissionFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AuthzPermissionPayload>[]
+            args: Prisma.PermissionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PermissionPayload>[]
           }
           create: {
-            args: Prisma.AuthzPermissionCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AuthzPermissionPayload>
+            args: Prisma.PermissionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PermissionPayload>
           }
           createMany: {
-            args: Prisma.AuthzPermissionCreateManyArgs<ExtArgs>
+            args: Prisma.PermissionCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
           createManyAndReturn: {
-            args: Prisma.AuthzPermissionCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AuthzPermissionPayload>[]
+            args: Prisma.PermissionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PermissionPayload>[]
           }
           delete: {
-            args: Prisma.AuthzPermissionDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AuthzPermissionPayload>
+            args: Prisma.PermissionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PermissionPayload>
           }
           update: {
-            args: Prisma.AuthzPermissionUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AuthzPermissionPayload>
+            args: Prisma.PermissionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PermissionPayload>
           }
           deleteMany: {
-            args: Prisma.AuthzPermissionDeleteManyArgs<ExtArgs>
+            args: Prisma.PermissionDeleteManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateMany: {
-            args: Prisma.AuthzPermissionUpdateManyArgs<ExtArgs>
+            args: Prisma.PermissionUpdateManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateManyAndReturn: {
-            args: Prisma.AuthzPermissionUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AuthzPermissionPayload>[]
+            args: Prisma.PermissionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PermissionPayload>[]
           }
           upsert: {
-            args: Prisma.AuthzPermissionUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AuthzPermissionPayload>
+            args: Prisma.PermissionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PermissionPayload>
           }
           aggregate: {
-            args: Prisma.AuthzPermissionAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateAuthzPermission>
+            args: Prisma.PermissionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePermission>
           }
           groupBy: {
-            args: Prisma.AuthzPermissionGroupByArgs<ExtArgs>
-            result: $Utils.Optional<AuthzPermissionGroupByOutputType>[]
+            args: Prisma.PermissionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PermissionGroupByOutputType>[]
           }
           count: {
-            args: Prisma.AuthzPermissionCountArgs<ExtArgs>
-            result: $Utils.Optional<AuthzPermissionCountAggregateOutputType> | number
+            args: Prisma.PermissionCountArgs<ExtArgs>
+            result: $Utils.Optional<PermissionCountAggregateOutputType> | number
           }
         }
       }
@@ -3908,7 +3908,7 @@ export namespace Prisma {
     connection?: ConnectionOmit
     applicationBridge?: ApplicationBridgeOmit
     applicationPolicy?: ApplicationPolicyOmit
-    authzPermission?: AuthzPermissionOmit
+    permission?: PermissionOmit
     role?: RoleOmit
     authzRolePermissionMap?: AuthzRolePermissionMapOmit
     authzAssetsAccessGrant?: AuthzAssetsAccessGrantOmit
@@ -4474,7 +4474,7 @@ export namespace Prisma {
     assets: number
     bridge: number
     policies: number
-    authzPermissions: number
+    permissions: number
     roles: number
     identities: number
     notifications: number
@@ -4488,7 +4488,7 @@ export namespace Prisma {
     assets?: boolean | ApplicationCountOutputTypeCountAssetsArgs
     bridge?: boolean | ApplicationCountOutputTypeCountBridgeArgs
     policies?: boolean | ApplicationCountOutputTypeCountPoliciesArgs
-    authzPermissions?: boolean | ApplicationCountOutputTypeCountAuthzPermissionsArgs
+    permissions?: boolean | ApplicationCountOutputTypeCountPermissionsArgs
     roles?: boolean | ApplicationCountOutputTypeCountRolesArgs
     identities?: boolean | ApplicationCountOutputTypeCountIdentitiesArgs
     notifications?: boolean | ApplicationCountOutputTypeCountNotificationsArgs
@@ -4551,8 +4551,8 @@ export namespace Prisma {
   /**
    * ApplicationCountOutputType without action
    */
-  export type ApplicationCountOutputTypeCountAuthzPermissionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: AuthzPermissionWhereInput
+  export type ApplicationCountOutputTypeCountPermissionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PermissionWhereInput
   }
 
   /**
@@ -4616,32 +4616,32 @@ export namespace Prisma {
 
 
   /**
-   * Count Type AuthzPermissionCountOutputType
+   * Count Type PermissionCountOutputType
    */
 
-  export type AuthzPermissionCountOutputType = {
+  export type PermissionCountOutputType = {
     roleMappings: number
   }
 
-  export type AuthzPermissionCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    roleMappings?: boolean | AuthzPermissionCountOutputTypeCountRoleMappingsArgs
+  export type PermissionCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    roleMappings?: boolean | PermissionCountOutputTypeCountRoleMappingsArgs
   }
 
   // Custom InputTypes
   /**
-   * AuthzPermissionCountOutputType without action
+   * PermissionCountOutputType without action
    */
-  export type AuthzPermissionCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermissionCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the AuthzPermissionCountOutputType
+     * Select specific fields to fetch from the PermissionCountOutputType
      */
-    select?: AuthzPermissionCountOutputTypeSelect<ExtArgs> | null
+    select?: PermissionCountOutputTypeSelect<ExtArgs> | null
   }
 
   /**
-   * AuthzPermissionCountOutputType without action
+   * PermissionCountOutputType without action
    */
-  export type AuthzPermissionCountOutputTypeCountRoleMappingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermissionCountOutputTypeCountRoleMappingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: AuthzRolePermissionMapWhereInput
   }
 
@@ -29013,7 +29013,7 @@ export namespace Prisma {
     assets?: boolean | Application$assetsArgs<ExtArgs>
     bridge?: boolean | Application$bridgeArgs<ExtArgs>
     policies?: boolean | Application$policiesArgs<ExtArgs>
-    authzPermissions?: boolean | Application$authzPermissionsArgs<ExtArgs>
+    permissions?: boolean | Application$permissionsArgs<ExtArgs>
     roles?: boolean | Application$rolesArgs<ExtArgs>
     identities?: boolean | Application$identitiesArgs<ExtArgs>
     notifications?: boolean | Application$notificationsArgs<ExtArgs>
@@ -29104,7 +29104,7 @@ export namespace Prisma {
     assets?: boolean | Application$assetsArgs<ExtArgs>
     bridge?: boolean | Application$bridgeArgs<ExtArgs>
     policies?: boolean | Application$policiesArgs<ExtArgs>
-    authzPermissions?: boolean | Application$authzPermissionsArgs<ExtArgs>
+    permissions?: boolean | Application$permissionsArgs<ExtArgs>
     roles?: boolean | Application$rolesArgs<ExtArgs>
     identities?: boolean | Application$identitiesArgs<ExtArgs>
     notifications?: boolean | Application$notificationsArgs<ExtArgs>
@@ -29137,7 +29137,7 @@ export namespace Prisma {
       assets: Prisma.$AssetPayload<ExtArgs>[]
       bridge: Prisma.$ApplicationBridgePayload<ExtArgs>[]
       policies: Prisma.$ApplicationPolicyPayload<ExtArgs>[]
-      authzPermissions: Prisma.$AuthzPermissionPayload<ExtArgs>[]
+      permissions: Prisma.$PermissionPayload<ExtArgs>[]
       roles: Prisma.$RolePayload<ExtArgs>[]
       identities: Prisma.$IdentityPayload<ExtArgs>[]
       notifications: Prisma.$NotificationPayload<ExtArgs>[]
@@ -29566,7 +29566,7 @@ export namespace Prisma {
     assets<T extends Application$assetsArgs<ExtArgs> = {}>(args?: Subset<T, Application$assetsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     bridge<T extends Application$bridgeArgs<ExtArgs> = {}>(args?: Subset<T, Application$bridgeArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationBridgePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     policies<T extends Application$policiesArgs<ExtArgs> = {}>(args?: Subset<T, Application$policiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationPolicyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    authzPermissions<T extends Application$authzPermissionsArgs<ExtArgs> = {}>(args?: Subset<T, Application$authzPermissionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthzPermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    permissions<T extends Application$permissionsArgs<ExtArgs> = {}>(args?: Subset<T, Application$permissionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     roles<T extends Application$rolesArgs<ExtArgs> = {}>(args?: Subset<T, Application$rolesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     identities<T extends Application$identitiesArgs<ExtArgs> = {}>(args?: Subset<T, Application$identitiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IdentityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     notifications<T extends Application$notificationsArgs<ExtArgs> = {}>(args?: Subset<T, Application$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -30239,27 +30239,27 @@ export namespace Prisma {
   }
 
   /**
-   * Application.authzPermissions
+   * Application.permissions
    */
-  export type Application$authzPermissionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Application$permissionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the AuthzPermission
+     * Select specific fields to fetch from the Permission
      */
-    select?: AuthzPermissionSelect<ExtArgs> | null
+    select?: PermissionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the AuthzPermission
+     * Omit specific fields from the Permission
      */
-    omit?: AuthzPermissionOmit<ExtArgs> | null
+    omit?: PermissionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: AuthzPermissionInclude<ExtArgs> | null
-    where?: AuthzPermissionWhereInput
-    orderBy?: AuthzPermissionOrderByWithRelationInput | AuthzPermissionOrderByWithRelationInput[]
-    cursor?: AuthzPermissionWhereUniqueInput
+    include?: PermissionInclude<ExtArgs> | null
+    where?: PermissionWhereInput
+    orderBy?: PermissionOrderByWithRelationInput | PermissionOrderByWithRelationInput[]
+    cursor?: PermissionWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: AuthzPermissionScalarFieldEnum | AuthzPermissionScalarFieldEnum[]
+    distinct?: PermissionScalarFieldEnum | PermissionScalarFieldEnum[]
   }
 
   /**
@@ -37323,16 +37323,16 @@ export namespace Prisma {
 
 
   /**
-   * Model AuthzPermission
+   * Model Permission
    */
 
-  export type AggregateAuthzPermission = {
-    _count: AuthzPermissionCountAggregateOutputType | null
-    _min: AuthzPermissionMinAggregateOutputType | null
-    _max: AuthzPermissionMaxAggregateOutputType | null
+  export type AggregatePermission = {
+    _count: PermissionCountAggregateOutputType | null
+    _min: PermissionMinAggregateOutputType | null
+    _max: PermissionMaxAggregateOutputType | null
   }
 
-  export type AuthzPermissionMinAggregateOutputType = {
+  export type PermissionMinAggregateOutputType = {
     id: string | null
     name: string | null
     description: string | null
@@ -37342,7 +37342,7 @@ export namespace Prisma {
     status: string | null
   }
 
-  export type AuthzPermissionMaxAggregateOutputType = {
+  export type PermissionMaxAggregateOutputType = {
     id: string | null
     name: string | null
     description: string | null
@@ -37352,7 +37352,7 @@ export namespace Prisma {
     status: string | null
   }
 
-  export type AuthzPermissionCountAggregateOutputType = {
+  export type PermissionCountAggregateOutputType = {
     id: number
     name: number
     description: number
@@ -37367,7 +37367,7 @@ export namespace Prisma {
   }
 
 
-  export type AuthzPermissionMinAggregateInputType = {
+  export type PermissionMinAggregateInputType = {
     id?: true
     name?: true
     description?: true
@@ -37377,7 +37377,7 @@ export namespace Prisma {
     status?: true
   }
 
-  export type AuthzPermissionMaxAggregateInputType = {
+  export type PermissionMaxAggregateInputType = {
     id?: true
     name?: true
     description?: true
@@ -37387,7 +37387,7 @@ export namespace Prisma {
     status?: true
   }
 
-  export type AuthzPermissionCountAggregateInputType = {
+  export type PermissionCountAggregateInputType = {
     id?: true
     name?: true
     description?: true
@@ -37401,79 +37401,79 @@ export namespace Prisma {
     _all?: true
   }
 
-  export type AuthzPermissionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermissionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which AuthzPermission to aggregate.
+     * Filter which Permission to aggregate.
      */
-    where?: AuthzPermissionWhereInput
+    where?: PermissionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      *
-     * Determine the order of AuthzPermissions to fetch.
+     * Determine the order of Permissions to fetch.
      */
-    orderBy?: AuthzPermissionOrderByWithRelationInput | AuthzPermissionOrderByWithRelationInput[]
+    orderBy?: PermissionOrderByWithRelationInput | PermissionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      *
      * Sets the start position
      */
-    cursor?: AuthzPermissionWhereUniqueInput
+    cursor?: PermissionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      *
-     * Take `±n` AuthzPermissions from the position of the cursor.
+     * Take `±n` Permissions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      *
-     * Skip the first `n` AuthzPermissions.
+     * Skip the first `n` Permissions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      *
-     * Count returned AuthzPermissions
+     * Count returned Permissions
     **/
-    _count?: true | AuthzPermissionCountAggregateInputType
+    _count?: true | PermissionCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      *
      * Select which fields to find the minimum value
     **/
-    _min?: AuthzPermissionMinAggregateInputType
+    _min?: PermissionMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      *
      * Select which fields to find the maximum value
     **/
-    _max?: AuthzPermissionMaxAggregateInputType
+    _max?: PermissionMaxAggregateInputType
   }
 
-  export type GetAuthzPermissionAggregateType<T extends AuthzPermissionAggregateArgs> = {
-        [P in keyof T & keyof AggregateAuthzPermission]: P extends '_count' | 'count'
+  export type GetPermissionAggregateType<T extends PermissionAggregateArgs> = {
+        [P in keyof T & keyof AggregatePermission]: P extends '_count' | 'count'
       ? T[P] extends true
         ? number
-        : GetScalarType<T[P], AggregateAuthzPermission[P]>
-      : GetScalarType<T[P], AggregateAuthzPermission[P]>
+        : GetScalarType<T[P], AggregatePermission[P]>
+      : GetScalarType<T[P], AggregatePermission[P]>
   }
 
 
 
 
-  export type AuthzPermissionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: AuthzPermissionWhereInput
-    orderBy?: AuthzPermissionOrderByWithAggregationInput | AuthzPermissionOrderByWithAggregationInput[]
-    by: AuthzPermissionScalarFieldEnum[] | AuthzPermissionScalarFieldEnum
-    having?: AuthzPermissionScalarWhereWithAggregatesInput
+  export type PermissionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PermissionWhereInput
+    orderBy?: PermissionOrderByWithAggregationInput | PermissionOrderByWithAggregationInput[]
+    by: PermissionScalarFieldEnum[] | PermissionScalarFieldEnum
+    having?: PermissionScalarWhereWithAggregatesInput
     take?: number
     skip?: number
-    _count?: AuthzPermissionCountAggregateInputType | true
-    _min?: AuthzPermissionMinAggregateInputType
-    _max?: AuthzPermissionMaxAggregateInputType
+    _count?: PermissionCountAggregateInputType | true
+    _min?: PermissionMinAggregateInputType
+    _max?: PermissionMaxAggregateInputType
   }
 
-  export type AuthzPermissionGroupByOutputType = {
+  export type PermissionGroupByOutputType = {
     id: string
     name: string
     description: string | null
@@ -37484,26 +37484,26 @@ export namespace Prisma {
     rules: string | null
     status: string | null
     tag: JsonValue | null
-    _count: AuthzPermissionCountAggregateOutputType | null
-    _min: AuthzPermissionMinAggregateOutputType | null
-    _max: AuthzPermissionMaxAggregateOutputType | null
+    _count: PermissionCountAggregateOutputType | null
+    _min: PermissionMinAggregateOutputType | null
+    _max: PermissionMaxAggregateOutputType | null
   }
 
-  type GetAuthzPermissionGroupByPayload<T extends AuthzPermissionGroupByArgs> = Prisma.PrismaPromise<
+  type GetPermissionGroupByPayload<T extends PermissionGroupByArgs> = Prisma.PrismaPromise<
     Array<
-      PickEnumerable<AuthzPermissionGroupByOutputType, T['by']> &
+      PickEnumerable<PermissionGroupByOutputType, T['by']> &
         {
-          [P in ((keyof T) & (keyof AuthzPermissionGroupByOutputType))]: P extends '_count'
+          [P in ((keyof T) & (keyof PermissionGroupByOutputType))]: P extends '_count'
             ? T[P] extends boolean
               ? number
-              : GetScalarType<T[P], AuthzPermissionGroupByOutputType[P]>
-            : GetScalarType<T[P], AuthzPermissionGroupByOutputType[P]>
+              : GetScalarType<T[P], PermissionGroupByOutputType[P]>
+            : GetScalarType<T[P], PermissionGroupByOutputType[P]>
         }
       >
     >
 
 
-  export type AuthzPermissionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type PermissionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     name?: boolean
     description?: boolean
@@ -37514,12 +37514,12 @@ export namespace Prisma {
     rules?: boolean
     status?: boolean
     tag?: boolean
-    application?: boolean | AuthzPermission$applicationArgs<ExtArgs>
-    roleMappings?: boolean | AuthzPermission$roleMappingsArgs<ExtArgs>
-    _count?: boolean | AuthzPermissionCountOutputTypeDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["authzPermission"]>
+    application?: boolean | Permission$applicationArgs<ExtArgs>
+    roleMappings?: boolean | Permission$roleMappingsArgs<ExtArgs>
+    _count?: boolean | PermissionCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["permission"]>
 
-  export type AuthzPermissionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type PermissionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     name?: boolean
     description?: boolean
@@ -37530,10 +37530,10 @@ export namespace Prisma {
     rules?: boolean
     status?: boolean
     tag?: boolean
-    application?: boolean | AuthzPermission$applicationArgs<ExtArgs>
-  }, ExtArgs["result"]["authzPermission"]>
+    application?: boolean | Permission$applicationArgs<ExtArgs>
+  }, ExtArgs["result"]["permission"]>
 
-  export type AuthzPermissionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type PermissionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     name?: boolean
     description?: boolean
@@ -37544,10 +37544,10 @@ export namespace Prisma {
     rules?: boolean
     status?: boolean
     tag?: boolean
-    application?: boolean | AuthzPermission$applicationArgs<ExtArgs>
-  }, ExtArgs["result"]["authzPermission"]>
+    application?: boolean | Permission$applicationArgs<ExtArgs>
+  }, ExtArgs["result"]["permission"]>
 
-  export type AuthzPermissionSelectScalar = {
+  export type PermissionSelectScalar = {
     id?: boolean
     name?: boolean
     description?: boolean
@@ -37560,21 +37560,21 @@ export namespace Prisma {
     tag?: boolean
   }
 
-  export type AuthzPermissionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "appId" | "scopeFor" | "scopeLevel" | "approvalPolicy" | "rules" | "status" | "tag", ExtArgs["result"]["authzPermission"]>
-  export type AuthzPermissionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    application?: boolean | AuthzPermission$applicationArgs<ExtArgs>
-    roleMappings?: boolean | AuthzPermission$roleMappingsArgs<ExtArgs>
-    _count?: boolean | AuthzPermissionCountOutputTypeDefaultArgs<ExtArgs>
+  export type PermissionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "appId" | "scopeFor" | "scopeLevel" | "approvalPolicy" | "rules" | "status" | "tag", ExtArgs["result"]["permission"]>
+  export type PermissionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    application?: boolean | Permission$applicationArgs<ExtArgs>
+    roleMappings?: boolean | Permission$roleMappingsArgs<ExtArgs>
+    _count?: boolean | PermissionCountOutputTypeDefaultArgs<ExtArgs>
   }
-  export type AuthzPermissionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    application?: boolean | AuthzPermission$applicationArgs<ExtArgs>
+  export type PermissionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    application?: boolean | Permission$applicationArgs<ExtArgs>
   }
-  export type AuthzPermissionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    application?: boolean | AuthzPermission$applicationArgs<ExtArgs>
+  export type PermissionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    application?: boolean | Permission$applicationArgs<ExtArgs>
   }
 
-  export type $AuthzPermissionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "AuthzPermission"
+  export type $PermissionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Permission"
     objects: {
       application: Prisma.$ApplicationPayload<ExtArgs> | null
       roleMappings: Prisma.$AuthzRolePermissionMapPayload<ExtArgs>[]
@@ -37590,136 +37590,136 @@ export namespace Prisma {
       rules: string | null
       status: string | null
       tag: Prisma.JsonValue | null
-    }, ExtArgs["result"]["authzPermission"]>
+    }, ExtArgs["result"]["permission"]>
     composites: {}
   }
 
-  type AuthzPermissionGetPayload<S extends boolean | null | undefined | AuthzPermissionDefaultArgs> = $Result.GetResult<Prisma.$AuthzPermissionPayload, S>
+  type PermissionGetPayload<S extends boolean | null | undefined | PermissionDefaultArgs> = $Result.GetResult<Prisma.$PermissionPayload, S>
 
-  type AuthzPermissionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<AuthzPermissionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: AuthzPermissionCountAggregateInputType | true
+  type PermissionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PermissionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PermissionCountAggregateInputType | true
     }
 
-  export interface AuthzPermissionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AuthzPermission'], meta: { name: 'AuthzPermission' } }
+  export interface PermissionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Permission'], meta: { name: 'Permission' } }
     /**
-     * Find zero or one AuthzPermission that matches the filter.
-     * @param {AuthzPermissionFindUniqueArgs} args - Arguments to find a AuthzPermission
+     * Find zero or one Permission that matches the filter.
+     * @param {PermissionFindUniqueArgs} args - Arguments to find a Permission
      * @example
-     * // Get one AuthzPermission
-     * const authzPermission = await prisma.authzPermission.findUnique({
+     * // Get one Permission
+     * const permission = await prisma.permission.findUnique({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUnique<T extends AuthzPermissionFindUniqueArgs>(args: SelectSubset<T, AuthzPermissionFindUniqueArgs<ExtArgs>>): Prisma__AuthzPermissionClient<$Result.GetResult<Prisma.$AuthzPermissionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findUnique<T extends PermissionFindUniqueArgs>(args: SelectSubset<T, PermissionFindUniqueArgs<ExtArgs>>): Prisma__PermissionClient<$Result.GetResult<Prisma.$PermissionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one AuthzPermission that matches the filter or throw an error with `error.code='P2025'`
+     * Find one Permission that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
-     * @param {AuthzPermissionFindUniqueOrThrowArgs} args - Arguments to find a AuthzPermission
+     * @param {PermissionFindUniqueOrThrowArgs} args - Arguments to find a Permission
      * @example
-     * // Get one AuthzPermission
-     * const authzPermission = await prisma.authzPermission.findUniqueOrThrow({
+     * // Get one Permission
+     * const permission = await prisma.permission.findUniqueOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUniqueOrThrow<T extends AuthzPermissionFindUniqueOrThrowArgs>(args: SelectSubset<T, AuthzPermissionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AuthzPermissionClient<$Result.GetResult<Prisma.$AuthzPermissionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findUniqueOrThrow<T extends PermissionFindUniqueOrThrowArgs>(args: SelectSubset<T, PermissionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PermissionClient<$Result.GetResult<Prisma.$PermissionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first AuthzPermission that matches the filter.
+     * Find the first Permission that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {AuthzPermissionFindFirstArgs} args - Arguments to find a AuthzPermission
+     * @param {PermissionFindFirstArgs} args - Arguments to find a Permission
      * @example
-     * // Get one AuthzPermission
-     * const authzPermission = await prisma.authzPermission.findFirst({
+     * // Get one Permission
+     * const permission = await prisma.permission.findFirst({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirst<T extends AuthzPermissionFindFirstArgs>(args?: SelectSubset<T, AuthzPermissionFindFirstArgs<ExtArgs>>): Prisma__AuthzPermissionClient<$Result.GetResult<Prisma.$AuthzPermissionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findFirst<T extends PermissionFindFirstArgs>(args?: SelectSubset<T, PermissionFindFirstArgs<ExtArgs>>): Prisma__PermissionClient<$Result.GetResult<Prisma.$PermissionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first AuthzPermission that matches the filter or
+     * Find the first Permission that matches the filter or
      * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {AuthzPermissionFindFirstOrThrowArgs} args - Arguments to find a AuthzPermission
+     * @param {PermissionFindFirstOrThrowArgs} args - Arguments to find a Permission
      * @example
-     * // Get one AuthzPermission
-     * const authzPermission = await prisma.authzPermission.findFirstOrThrow({
+     * // Get one Permission
+     * const permission = await prisma.permission.findFirstOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirstOrThrow<T extends AuthzPermissionFindFirstOrThrowArgs>(args?: SelectSubset<T, AuthzPermissionFindFirstOrThrowArgs<ExtArgs>>): Prisma__AuthzPermissionClient<$Result.GetResult<Prisma.$AuthzPermissionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findFirstOrThrow<T extends PermissionFindFirstOrThrowArgs>(args?: SelectSubset<T, PermissionFindFirstOrThrowArgs<ExtArgs>>): Prisma__PermissionClient<$Result.GetResult<Prisma.$PermissionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find zero or more AuthzPermissions that matches the filter.
+     * Find zero or more Permissions that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {AuthzPermissionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @param {PermissionFindManyArgs} args - Arguments to filter and select certain fields only.
      * @example
-     * // Get all AuthzPermissions
-     * const authzPermissions = await prisma.authzPermission.findMany()
+     * // Get all Permissions
+     * const permissions = await prisma.permission.findMany()
      *
-     * // Get first 10 AuthzPermissions
-     * const authzPermissions = await prisma.authzPermission.findMany({ take: 10 })
+     * // Get first 10 Permissions
+     * const permissions = await prisma.permission.findMany({ take: 10 })
      *
      * // Only select the `id`
-     * const authzPermissionWithIdOnly = await prisma.authzPermission.findMany({ select: { id: true } })
+     * const permissionWithIdOnly = await prisma.permission.findMany({ select: { id: true } })
      *
      */
-    findMany<T extends AuthzPermissionFindManyArgs>(args?: SelectSubset<T, AuthzPermissionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthzPermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+    findMany<T extends PermissionFindManyArgs>(args?: SelectSubset<T, PermissionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
-     * Create a AuthzPermission.
-     * @param {AuthzPermissionCreateArgs} args - Arguments to create a AuthzPermission.
+     * Create a Permission.
+     * @param {PermissionCreateArgs} args - Arguments to create a Permission.
      * @example
-     * // Create one AuthzPermission
-     * const AuthzPermission = await prisma.authzPermission.create({
+     * // Create one Permission
+     * const Permission = await prisma.permission.create({
      *   data: {
-     *     // ... data to create a AuthzPermission
+     *     // ... data to create a Permission
      *   }
      * })
      *
      */
-    create<T extends AuthzPermissionCreateArgs>(args: SelectSubset<T, AuthzPermissionCreateArgs<ExtArgs>>): Prisma__AuthzPermissionClient<$Result.GetResult<Prisma.$AuthzPermissionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    create<T extends PermissionCreateArgs>(args: SelectSubset<T, PermissionCreateArgs<ExtArgs>>): Prisma__PermissionClient<$Result.GetResult<Prisma.$PermissionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Create many AuthzPermissions.
-     * @param {AuthzPermissionCreateManyArgs} args - Arguments to create many AuthzPermissions.
+     * Create many Permissions.
+     * @param {PermissionCreateManyArgs} args - Arguments to create many Permissions.
      * @example
-     * // Create many AuthzPermissions
-     * const authzPermission = await prisma.authzPermission.createMany({
+     * // Create many Permissions
+     * const permission = await prisma.permission.createMany({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      *
      */
-    createMany<T extends AuthzPermissionCreateManyArgs>(args?: SelectSubset<T, AuthzPermissionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    createMany<T extends PermissionCreateManyArgs>(args?: SelectSubset<T, PermissionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create many AuthzPermissions and returns the data saved in the database.
-     * @param {AuthzPermissionCreateManyAndReturnArgs} args - Arguments to create many AuthzPermissions.
+     * Create many Permissions and returns the data saved in the database.
+     * @param {PermissionCreateManyAndReturnArgs} args - Arguments to create many Permissions.
      * @example
-     * // Create many AuthzPermissions
-     * const authzPermission = await prisma.authzPermission.createManyAndReturn({
+     * // Create many Permissions
+     * const permission = await prisma.permission.createManyAndReturn({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      *
-     * // Create many AuthzPermissions and only return the `id`
-     * const authzPermissionWithIdOnly = await prisma.authzPermission.createManyAndReturn({
+     * // Create many Permissions and only return the `id`
+     * const permissionWithIdOnly = await prisma.permission.createManyAndReturn({
      *   select: { id: true },
      *   data: [
      *     // ... provide data here
@@ -37729,28 +37729,28 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      *
      */
-    createManyAndReturn<T extends AuthzPermissionCreateManyAndReturnArgs>(args?: SelectSubset<T, AuthzPermissionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthzPermissionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+    createManyAndReturn<T extends PermissionCreateManyAndReturnArgs>(args?: SelectSubset<T, PermissionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PermissionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Delete a AuthzPermission.
-     * @param {AuthzPermissionDeleteArgs} args - Arguments to delete one AuthzPermission.
+     * Delete a Permission.
+     * @param {PermissionDeleteArgs} args - Arguments to delete one Permission.
      * @example
-     * // Delete one AuthzPermission
-     * const AuthzPermission = await prisma.authzPermission.delete({
+     * // Delete one Permission
+     * const Permission = await prisma.permission.delete({
      *   where: {
-     *     // ... filter to delete one AuthzPermission
+     *     // ... filter to delete one Permission
      *   }
      * })
      *
      */
-    delete<T extends AuthzPermissionDeleteArgs>(args: SelectSubset<T, AuthzPermissionDeleteArgs<ExtArgs>>): Prisma__AuthzPermissionClient<$Result.GetResult<Prisma.$AuthzPermissionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    delete<T extends PermissionDeleteArgs>(args: SelectSubset<T, PermissionDeleteArgs<ExtArgs>>): Prisma__PermissionClient<$Result.GetResult<Prisma.$PermissionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Update one AuthzPermission.
-     * @param {AuthzPermissionUpdateArgs} args - Arguments to update one AuthzPermission.
+     * Update one Permission.
+     * @param {PermissionUpdateArgs} args - Arguments to update one Permission.
      * @example
-     * // Update one AuthzPermission
-     * const authzPermission = await prisma.authzPermission.update({
+     * // Update one Permission
+     * const permission = await prisma.permission.update({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -37760,30 +37760,30 @@ export namespace Prisma {
      * })
      *
      */
-    update<T extends AuthzPermissionUpdateArgs>(args: SelectSubset<T, AuthzPermissionUpdateArgs<ExtArgs>>): Prisma__AuthzPermissionClient<$Result.GetResult<Prisma.$AuthzPermissionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    update<T extends PermissionUpdateArgs>(args: SelectSubset<T, PermissionUpdateArgs<ExtArgs>>): Prisma__PermissionClient<$Result.GetResult<Prisma.$PermissionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Delete zero or more AuthzPermissions.
-     * @param {AuthzPermissionDeleteManyArgs} args - Arguments to filter AuthzPermissions to delete.
+     * Delete zero or more Permissions.
+     * @param {PermissionDeleteManyArgs} args - Arguments to filter Permissions to delete.
      * @example
-     * // Delete a few AuthzPermissions
-     * const { count } = await prisma.authzPermission.deleteMany({
+     * // Delete a few Permissions
+     * const { count } = await prisma.permission.deleteMany({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      *
      */
-    deleteMany<T extends AuthzPermissionDeleteManyArgs>(args?: SelectSubset<T, AuthzPermissionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    deleteMany<T extends PermissionDeleteManyArgs>(args?: SelectSubset<T, PermissionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more AuthzPermissions.
+     * Update zero or more Permissions.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {AuthzPermissionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @param {PermissionUpdateManyArgs} args - Arguments to update one or more rows.
      * @example
-     * // Update many AuthzPermissions
-     * const authzPermission = await prisma.authzPermission.updateMany({
+     * // Update many Permissions
+     * const permission = await prisma.permission.updateMany({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -37793,14 +37793,14 @@ export namespace Prisma {
      * })
      *
      */
-    updateMany<T extends AuthzPermissionUpdateManyArgs>(args: SelectSubset<T, AuthzPermissionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    updateMany<T extends PermissionUpdateManyArgs>(args: SelectSubset<T, PermissionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more AuthzPermissions and returns the data updated in the database.
-     * @param {AuthzPermissionUpdateManyAndReturnArgs} args - Arguments to update many AuthzPermissions.
+     * Update zero or more Permissions and returns the data updated in the database.
+     * @param {PermissionUpdateManyAndReturnArgs} args - Arguments to update many Permissions.
      * @example
-     * // Update many AuthzPermissions
-     * const authzPermission = await prisma.authzPermission.updateManyAndReturn({
+     * // Update many Permissions
+     * const permission = await prisma.permission.updateManyAndReturn({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -37809,8 +37809,8 @@ export namespace Prisma {
      *   ]
      * })
      *
-     * // Update zero or more AuthzPermissions and only return the `id`
-     * const authzPermissionWithIdOnly = await prisma.authzPermission.updateManyAndReturn({
+     * // Update zero or more Permissions and only return the `id`
+     * const permissionWithIdOnly = await prisma.permission.updateManyAndReturn({
      *   select: { id: true },
      *   where: {
      *     // ... provide filter here
@@ -37823,56 +37823,56 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      *
      */
-    updateManyAndReturn<T extends AuthzPermissionUpdateManyAndReturnArgs>(args: SelectSubset<T, AuthzPermissionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthzPermissionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+    updateManyAndReturn<T extends PermissionUpdateManyAndReturnArgs>(args: SelectSubset<T, PermissionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PermissionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Create or update one AuthzPermission.
-     * @param {AuthzPermissionUpsertArgs} args - Arguments to update or create a AuthzPermission.
+     * Create or update one Permission.
+     * @param {PermissionUpsertArgs} args - Arguments to update or create a Permission.
      * @example
-     * // Update or create a AuthzPermission
-     * const authzPermission = await prisma.authzPermission.upsert({
+     * // Update or create a Permission
+     * const permission = await prisma.permission.upsert({
      *   create: {
-     *     // ... data to create a AuthzPermission
+     *     // ... data to create a Permission
      *   },
      *   update: {
      *     // ... in case it already exists, update
      *   },
      *   where: {
-     *     // ... the filter for the AuthzPermission we want to update
+     *     // ... the filter for the Permission we want to update
      *   }
      * })
      */
-    upsert<T extends AuthzPermissionUpsertArgs>(args: SelectSubset<T, AuthzPermissionUpsertArgs<ExtArgs>>): Prisma__AuthzPermissionClient<$Result.GetResult<Prisma.$AuthzPermissionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    upsert<T extends PermissionUpsertArgs>(args: SelectSubset<T, PermissionUpsertArgs<ExtArgs>>): Prisma__PermissionClient<$Result.GetResult<Prisma.$PermissionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
-     * Count the number of AuthzPermissions.
+     * Count the number of Permissions.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {AuthzPermissionCountArgs} args - Arguments to filter AuthzPermissions to count.
+     * @param {PermissionCountArgs} args - Arguments to filter Permissions to count.
      * @example
-     * // Count the number of AuthzPermissions
-     * const count = await prisma.authzPermission.count({
+     * // Count the number of Permissions
+     * const count = await prisma.permission.count({
      *   where: {
-     *     // ... the filter for the AuthzPermissions we want to count
+     *     // ... the filter for the Permissions we want to count
      *   }
      * })
     **/
-    count<T extends AuthzPermissionCountArgs>(
-      args?: Subset<T, AuthzPermissionCountArgs>,
+    count<T extends PermissionCountArgs>(
+      args?: Subset<T, PermissionCountArgs>,
     ): Prisma.PrismaPromise<
       T extends $Utils.Record<'select', any>
         ? T['select'] extends true
           ? number
-          : GetScalarType<T['select'], AuthzPermissionCountAggregateOutputType>
+          : GetScalarType<T['select'], PermissionCountAggregateOutputType>
         : number
     >
 
     /**
-     * Allows you to perform aggregations operations on a AuthzPermission.
+     * Allows you to perform aggregations operations on a Permission.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {AuthzPermissionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @param {PermissionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
      * @example
      * // Ordered by age ascending
      * // Where email contains prisma.io
@@ -37892,13 +37892,13 @@ export namespace Prisma {
      *   take: 10,
      * })
     **/
-    aggregate<T extends AuthzPermissionAggregateArgs>(args: Subset<T, AuthzPermissionAggregateArgs>): Prisma.PrismaPromise<GetAuthzPermissionAggregateType<T>>
+    aggregate<T extends PermissionAggregateArgs>(args: Subset<T, PermissionAggregateArgs>): Prisma.PrismaPromise<GetPermissionAggregateType<T>>
 
     /**
-     * Group by AuthzPermission.
+     * Group by Permission.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {AuthzPermissionGroupByArgs} args - Group by arguments.
+     * @param {PermissionGroupByArgs} args - Group by arguments.
      * @example
      * // Group by city, order by createdAt, get count
      * const result = await prisma.user.groupBy({
@@ -37913,14 +37913,14 @@ export namespace Prisma {
      *
     **/
     groupBy<
-      T extends AuthzPermissionGroupByArgs,
+      T extends PermissionGroupByArgs,
       HasSelectOrTake extends Or<
         Extends<'skip', Keys<T>>,
         Extends<'take', Keys<T>>
       >,
       OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: AuthzPermissionGroupByArgs['orderBy'] }
-        : { orderBy?: AuthzPermissionGroupByArgs['orderBy'] },
+        ? { orderBy: PermissionGroupByArgs['orderBy'] }
+        : { orderBy?: PermissionGroupByArgs['orderBy'] },
       OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
       ByFields extends MaybeTupleToUnion<T['by']>,
       ByValid extends Has<ByFields, OrderFields>,
@@ -37969,23 +37969,23 @@ export namespace Prisma {
             ? never
             : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
         }[OrderFields]
-    >(args: SubsetIntersection<T, AuthzPermissionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAuthzPermissionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+    >(args: SubsetIntersection<T, PermissionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPermissionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
   /**
-   * Fields of the AuthzPermission model
+   * Fields of the Permission model
    */
-  readonly fields: AuthzPermissionFieldRefs;
+  readonly fields: PermissionFieldRefs;
   }
 
   /**
-   * The delegate class that acts as a "Promise-like" for AuthzPermission.
+   * The delegate class that acts as a "Promise-like" for Permission.
    * Why is this prefixed with `Prisma__`?
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__AuthzPermissionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__PermissionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    application<T extends AuthzPermission$applicationArgs<ExtArgs> = {}>(args?: Subset<T, AuthzPermission$applicationArgs<ExtArgs>>): Prisma__ApplicationClient<$Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    roleMappings<T extends AuthzPermission$roleMappingsArgs<ExtArgs> = {}>(args?: Subset<T, AuthzPermission$roleMappingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthzRolePermissionMapPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    application<T extends Permission$applicationArgs<ExtArgs> = {}>(args?: Subset<T, Permission$applicationArgs<ExtArgs>>): Prisma__ApplicationClient<$Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    roleMappings<T extends Permission$roleMappingsArgs<ExtArgs> = {}>(args?: Subset<T, Permission$roleMappingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthzRolePermissionMapPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -38012,423 +38012,423 @@ export namespace Prisma {
 
 
   /**
-   * Fields of the AuthzPermission model
+   * Fields of the Permission model
    */
-  interface AuthzPermissionFieldRefs {
-    readonly id: FieldRef<"AuthzPermission", 'String'>
-    readonly name: FieldRef<"AuthzPermission", 'String'>
-    readonly description: FieldRef<"AuthzPermission", 'String'>
-    readonly appId: FieldRef<"AuthzPermission", 'String'>
-    readonly scopeFor: FieldRef<"AuthzPermission", 'Json'>
-    readonly scopeLevel: FieldRef<"AuthzPermission", 'Json'>
-    readonly approvalPolicy: FieldRef<"AuthzPermission", 'String'>
-    readonly rules: FieldRef<"AuthzPermission", 'String'>
-    readonly status: FieldRef<"AuthzPermission", 'String'>
-    readonly tag: FieldRef<"AuthzPermission", 'Json'>
+  interface PermissionFieldRefs {
+    readonly id: FieldRef<"Permission", 'String'>
+    readonly name: FieldRef<"Permission", 'String'>
+    readonly description: FieldRef<"Permission", 'String'>
+    readonly appId: FieldRef<"Permission", 'String'>
+    readonly scopeFor: FieldRef<"Permission", 'Json'>
+    readonly scopeLevel: FieldRef<"Permission", 'Json'>
+    readonly approvalPolicy: FieldRef<"Permission", 'String'>
+    readonly rules: FieldRef<"Permission", 'String'>
+    readonly status: FieldRef<"Permission", 'String'>
+    readonly tag: FieldRef<"Permission", 'Json'>
   }
 
 
   // Custom InputTypes
   /**
-   * AuthzPermission findUnique
+   * Permission findUnique
    */
-  export type AuthzPermissionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermissionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the AuthzPermission
+     * Select specific fields to fetch from the Permission
      */
-    select?: AuthzPermissionSelect<ExtArgs> | null
+    select?: PermissionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the AuthzPermission
+     * Omit specific fields from the Permission
      */
-    omit?: AuthzPermissionOmit<ExtArgs> | null
+    omit?: PermissionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: AuthzPermissionInclude<ExtArgs> | null
+    include?: PermissionInclude<ExtArgs> | null
     /**
-     * Filter, which AuthzPermission to fetch.
+     * Filter, which Permission to fetch.
      */
-    where: AuthzPermissionWhereUniqueInput
+    where: PermissionWhereUniqueInput
   }
 
   /**
-   * AuthzPermission findUniqueOrThrow
+   * Permission findUniqueOrThrow
    */
-  export type AuthzPermissionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermissionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the AuthzPermission
+     * Select specific fields to fetch from the Permission
      */
-    select?: AuthzPermissionSelect<ExtArgs> | null
+    select?: PermissionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the AuthzPermission
+     * Omit specific fields from the Permission
      */
-    omit?: AuthzPermissionOmit<ExtArgs> | null
+    omit?: PermissionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: AuthzPermissionInclude<ExtArgs> | null
+    include?: PermissionInclude<ExtArgs> | null
     /**
-     * Filter, which AuthzPermission to fetch.
+     * Filter, which Permission to fetch.
      */
-    where: AuthzPermissionWhereUniqueInput
+    where: PermissionWhereUniqueInput
   }
 
   /**
-   * AuthzPermission findFirst
+   * Permission findFirst
    */
-  export type AuthzPermissionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermissionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the AuthzPermission
+     * Select specific fields to fetch from the Permission
      */
-    select?: AuthzPermissionSelect<ExtArgs> | null
+    select?: PermissionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the AuthzPermission
+     * Omit specific fields from the Permission
      */
-    omit?: AuthzPermissionOmit<ExtArgs> | null
+    omit?: PermissionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: AuthzPermissionInclude<ExtArgs> | null
+    include?: PermissionInclude<ExtArgs> | null
     /**
-     * Filter, which AuthzPermission to fetch.
+     * Filter, which Permission to fetch.
      */
-    where?: AuthzPermissionWhereInput
+    where?: PermissionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      *
-     * Determine the order of AuthzPermissions to fetch.
+     * Determine the order of Permissions to fetch.
      */
-    orderBy?: AuthzPermissionOrderByWithRelationInput | AuthzPermissionOrderByWithRelationInput[]
+    orderBy?: PermissionOrderByWithRelationInput | PermissionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      *
-     * Sets the position for searching for AuthzPermissions.
+     * Sets the position for searching for Permissions.
      */
-    cursor?: AuthzPermissionWhereUniqueInput
+    cursor?: PermissionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      *
-     * Take `±n` AuthzPermissions from the position of the cursor.
+     * Take `±n` Permissions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      *
-     * Skip the first `n` AuthzPermissions.
+     * Skip the first `n` Permissions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      *
-     * Filter by unique combinations of AuthzPermissions.
+     * Filter by unique combinations of Permissions.
      */
-    distinct?: AuthzPermissionScalarFieldEnum | AuthzPermissionScalarFieldEnum[]
+    distinct?: PermissionScalarFieldEnum | PermissionScalarFieldEnum[]
   }
 
   /**
-   * AuthzPermission findFirstOrThrow
+   * Permission findFirstOrThrow
    */
-  export type AuthzPermissionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermissionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the AuthzPermission
+     * Select specific fields to fetch from the Permission
      */
-    select?: AuthzPermissionSelect<ExtArgs> | null
+    select?: PermissionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the AuthzPermission
+     * Omit specific fields from the Permission
      */
-    omit?: AuthzPermissionOmit<ExtArgs> | null
+    omit?: PermissionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: AuthzPermissionInclude<ExtArgs> | null
+    include?: PermissionInclude<ExtArgs> | null
     /**
-     * Filter, which AuthzPermission to fetch.
+     * Filter, which Permission to fetch.
      */
-    where?: AuthzPermissionWhereInput
+    where?: PermissionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      *
-     * Determine the order of AuthzPermissions to fetch.
+     * Determine the order of Permissions to fetch.
      */
-    orderBy?: AuthzPermissionOrderByWithRelationInput | AuthzPermissionOrderByWithRelationInput[]
+    orderBy?: PermissionOrderByWithRelationInput | PermissionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      *
-     * Sets the position for searching for AuthzPermissions.
+     * Sets the position for searching for Permissions.
      */
-    cursor?: AuthzPermissionWhereUniqueInput
+    cursor?: PermissionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      *
-     * Take `±n` AuthzPermissions from the position of the cursor.
+     * Take `±n` Permissions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      *
-     * Skip the first `n` AuthzPermissions.
+     * Skip the first `n` Permissions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      *
-     * Filter by unique combinations of AuthzPermissions.
+     * Filter by unique combinations of Permissions.
      */
-    distinct?: AuthzPermissionScalarFieldEnum | AuthzPermissionScalarFieldEnum[]
+    distinct?: PermissionScalarFieldEnum | PermissionScalarFieldEnum[]
   }
 
   /**
-   * AuthzPermission findMany
+   * Permission findMany
    */
-  export type AuthzPermissionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermissionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the AuthzPermission
+     * Select specific fields to fetch from the Permission
      */
-    select?: AuthzPermissionSelect<ExtArgs> | null
+    select?: PermissionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the AuthzPermission
+     * Omit specific fields from the Permission
      */
-    omit?: AuthzPermissionOmit<ExtArgs> | null
+    omit?: PermissionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: AuthzPermissionInclude<ExtArgs> | null
+    include?: PermissionInclude<ExtArgs> | null
     /**
-     * Filter, which AuthzPermissions to fetch.
+     * Filter, which Permissions to fetch.
      */
-    where?: AuthzPermissionWhereInput
+    where?: PermissionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      *
-     * Determine the order of AuthzPermissions to fetch.
+     * Determine the order of Permissions to fetch.
      */
-    orderBy?: AuthzPermissionOrderByWithRelationInput | AuthzPermissionOrderByWithRelationInput[]
+    orderBy?: PermissionOrderByWithRelationInput | PermissionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      *
-     * Sets the position for listing AuthzPermissions.
+     * Sets the position for listing Permissions.
      */
-    cursor?: AuthzPermissionWhereUniqueInput
+    cursor?: PermissionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      *
-     * Take `±n` AuthzPermissions from the position of the cursor.
+     * Take `±n` Permissions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      *
-     * Skip the first `n` AuthzPermissions.
+     * Skip the first `n` Permissions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      *
-     * Filter by unique combinations of AuthzPermissions.
+     * Filter by unique combinations of Permissions.
      */
-    distinct?: AuthzPermissionScalarFieldEnum | AuthzPermissionScalarFieldEnum[]
+    distinct?: PermissionScalarFieldEnum | PermissionScalarFieldEnum[]
   }
 
   /**
-   * AuthzPermission create
+   * Permission create
    */
-  export type AuthzPermissionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermissionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the AuthzPermission
+     * Select specific fields to fetch from the Permission
      */
-    select?: AuthzPermissionSelect<ExtArgs> | null
+    select?: PermissionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the AuthzPermission
+     * Omit specific fields from the Permission
      */
-    omit?: AuthzPermissionOmit<ExtArgs> | null
+    omit?: PermissionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: AuthzPermissionInclude<ExtArgs> | null
+    include?: PermissionInclude<ExtArgs> | null
     /**
-     * The data needed to create a AuthzPermission.
+     * The data needed to create a Permission.
      */
-    data: XOR<AuthzPermissionCreateInput, AuthzPermissionUncheckedCreateInput>
+    data: XOR<PermissionCreateInput, PermissionUncheckedCreateInput>
   }
 
   /**
-   * AuthzPermission createMany
+   * Permission createMany
    */
-  export type AuthzPermissionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermissionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to create many AuthzPermissions.
+     * The data used to create many Permissions.
      */
-    data: AuthzPermissionCreateManyInput | AuthzPermissionCreateManyInput[]
+    data: PermissionCreateManyInput | PermissionCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * AuthzPermission createManyAndReturn
+   * Permission createManyAndReturn
    */
-  export type AuthzPermissionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermissionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the AuthzPermission
+     * Select specific fields to fetch from the Permission
      */
-    select?: AuthzPermissionSelectCreateManyAndReturn<ExtArgs> | null
+    select?: PermissionSelectCreateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the AuthzPermission
+     * Omit specific fields from the Permission
      */
-    omit?: AuthzPermissionOmit<ExtArgs> | null
+    omit?: PermissionOmit<ExtArgs> | null
     /**
-     * The data used to create many AuthzPermissions.
+     * The data used to create many Permissions.
      */
-    data: AuthzPermissionCreateManyInput | AuthzPermissionCreateManyInput[]
+    data: PermissionCreateManyInput | PermissionCreateManyInput[]
     skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: AuthzPermissionIncludeCreateManyAndReturn<ExtArgs> | null
+    include?: PermissionIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
-   * AuthzPermission update
+   * Permission update
    */
-  export type AuthzPermissionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermissionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the AuthzPermission
+     * Select specific fields to fetch from the Permission
      */
-    select?: AuthzPermissionSelect<ExtArgs> | null
+    select?: PermissionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the AuthzPermission
+     * Omit specific fields from the Permission
      */
-    omit?: AuthzPermissionOmit<ExtArgs> | null
+    omit?: PermissionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: AuthzPermissionInclude<ExtArgs> | null
+    include?: PermissionInclude<ExtArgs> | null
     /**
-     * The data needed to update a AuthzPermission.
+     * The data needed to update a Permission.
      */
-    data: XOR<AuthzPermissionUpdateInput, AuthzPermissionUncheckedUpdateInput>
+    data: XOR<PermissionUpdateInput, PermissionUncheckedUpdateInput>
     /**
-     * Choose, which AuthzPermission to update.
+     * Choose, which Permission to update.
      */
-    where: AuthzPermissionWhereUniqueInput
+    where: PermissionWhereUniqueInput
   }
 
   /**
-   * AuthzPermission updateMany
+   * Permission updateMany
    */
-  export type AuthzPermissionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermissionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to update AuthzPermissions.
+     * The data used to update Permissions.
      */
-    data: XOR<AuthzPermissionUpdateManyMutationInput, AuthzPermissionUncheckedUpdateManyInput>
+    data: XOR<PermissionUpdateManyMutationInput, PermissionUncheckedUpdateManyInput>
     /**
-     * Filter which AuthzPermissions to update
+     * Filter which Permissions to update
      */
-    where?: AuthzPermissionWhereInput
+    where?: PermissionWhereInput
     /**
-     * Limit how many AuthzPermissions to update.
+     * Limit how many Permissions to update.
      */
     limit?: number
   }
 
   /**
-   * AuthzPermission updateManyAndReturn
+   * Permission updateManyAndReturn
    */
-  export type AuthzPermissionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermissionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the AuthzPermission
+     * Select specific fields to fetch from the Permission
      */
-    select?: AuthzPermissionSelectUpdateManyAndReturn<ExtArgs> | null
+    select?: PermissionSelectUpdateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the AuthzPermission
+     * Omit specific fields from the Permission
      */
-    omit?: AuthzPermissionOmit<ExtArgs> | null
+    omit?: PermissionOmit<ExtArgs> | null
     /**
-     * The data used to update AuthzPermissions.
+     * The data used to update Permissions.
      */
-    data: XOR<AuthzPermissionUpdateManyMutationInput, AuthzPermissionUncheckedUpdateManyInput>
+    data: XOR<PermissionUpdateManyMutationInput, PermissionUncheckedUpdateManyInput>
     /**
-     * Filter which AuthzPermissions to update
+     * Filter which Permissions to update
      */
-    where?: AuthzPermissionWhereInput
+    where?: PermissionWhereInput
     /**
-     * Limit how many AuthzPermissions to update.
+     * Limit how many Permissions to update.
      */
     limit?: number
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: AuthzPermissionIncludeUpdateManyAndReturn<ExtArgs> | null
+    include?: PermissionIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
-   * AuthzPermission upsert
+   * Permission upsert
    */
-  export type AuthzPermissionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermissionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the AuthzPermission
+     * Select specific fields to fetch from the Permission
      */
-    select?: AuthzPermissionSelect<ExtArgs> | null
+    select?: PermissionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the AuthzPermission
+     * Omit specific fields from the Permission
      */
-    omit?: AuthzPermissionOmit<ExtArgs> | null
+    omit?: PermissionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: AuthzPermissionInclude<ExtArgs> | null
+    include?: PermissionInclude<ExtArgs> | null
     /**
-     * The filter to search for the AuthzPermission to update in case it exists.
+     * The filter to search for the Permission to update in case it exists.
      */
-    where: AuthzPermissionWhereUniqueInput
+    where: PermissionWhereUniqueInput
     /**
-     * In case the AuthzPermission found by the `where` argument doesn't exist, create a new AuthzPermission with this data.
+     * In case the Permission found by the `where` argument doesn't exist, create a new Permission with this data.
      */
-    create: XOR<AuthzPermissionCreateInput, AuthzPermissionUncheckedCreateInput>
+    create: XOR<PermissionCreateInput, PermissionUncheckedCreateInput>
     /**
-     * In case the AuthzPermission was found with the provided `where` argument, update it with this data.
+     * In case the Permission was found with the provided `where` argument, update it with this data.
      */
-    update: XOR<AuthzPermissionUpdateInput, AuthzPermissionUncheckedUpdateInput>
+    update: XOR<PermissionUpdateInput, PermissionUncheckedUpdateInput>
   }
 
   /**
-   * AuthzPermission delete
+   * Permission delete
    */
-  export type AuthzPermissionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermissionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the AuthzPermission
+     * Select specific fields to fetch from the Permission
      */
-    select?: AuthzPermissionSelect<ExtArgs> | null
+    select?: PermissionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the AuthzPermission
+     * Omit specific fields from the Permission
      */
-    omit?: AuthzPermissionOmit<ExtArgs> | null
+    omit?: PermissionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: AuthzPermissionInclude<ExtArgs> | null
+    include?: PermissionInclude<ExtArgs> | null
     /**
-     * Filter which AuthzPermission to delete.
+     * Filter which Permission to delete.
      */
-    where: AuthzPermissionWhereUniqueInput
+    where: PermissionWhereUniqueInput
   }
 
   /**
-   * AuthzPermission deleteMany
+   * Permission deleteMany
    */
-  export type AuthzPermissionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermissionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which AuthzPermissions to delete
+     * Filter which Permissions to delete
      */
-    where?: AuthzPermissionWhereInput
+    where?: PermissionWhereInput
     /**
-     * Limit how many AuthzPermissions to delete.
+     * Limit how many Permissions to delete.
      */
     limit?: number
   }
 
   /**
-   * AuthzPermission.application
+   * Permission.application
    */
-  export type AuthzPermission$applicationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Permission$applicationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Application
      */
@@ -38445,9 +38445,9 @@ export namespace Prisma {
   }
 
   /**
-   * AuthzPermission.roleMappings
+   * Permission.roleMappings
    */
-  export type AuthzPermission$roleMappingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Permission$roleMappingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the AuthzRolePermissionMap
      */
@@ -38469,21 +38469,21 @@ export namespace Prisma {
   }
 
   /**
-   * AuthzPermission without action
+   * Permission without action
    */
-  export type AuthzPermissionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type PermissionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the AuthzPermission
+     * Select specific fields to fetch from the Permission
      */
-    select?: AuthzPermissionSelect<ExtArgs> | null
+    select?: PermissionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the AuthzPermission
+     * Omit specific fields from the Permission
      */
-    omit?: AuthzPermissionOmit<ExtArgs> | null
+    omit?: PermissionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: AuthzPermissionInclude<ExtArgs> | null
+    include?: PermissionInclude<ExtArgs> | null
   }
 
 
@@ -39922,7 +39922,7 @@ export namespace Prisma {
     scopeLevel?: boolean
     createdAt?: boolean
     role?: boolean | RoleDefaultArgs<ExtArgs>
-    permission?: boolean | AuthzPermissionDefaultArgs<ExtArgs>
+    permission?: boolean | PermissionDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["authzRolePermissionMap"]>
 
   export type AuthzRolePermissionMapSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -39933,7 +39933,7 @@ export namespace Prisma {
     scopeLevel?: boolean
     createdAt?: boolean
     role?: boolean | RoleDefaultArgs<ExtArgs>
-    permission?: boolean | AuthzPermissionDefaultArgs<ExtArgs>
+    permission?: boolean | PermissionDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["authzRolePermissionMap"]>
 
   export type AuthzRolePermissionMapSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -39944,7 +39944,7 @@ export namespace Prisma {
     scopeLevel?: boolean
     createdAt?: boolean
     role?: boolean | RoleDefaultArgs<ExtArgs>
-    permission?: boolean | AuthzPermissionDefaultArgs<ExtArgs>
+    permission?: boolean | PermissionDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["authzRolePermissionMap"]>
 
   export type AuthzRolePermissionMapSelectScalar = {
@@ -39959,22 +39959,22 @@ export namespace Prisma {
   export type AuthzRolePermissionMapOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "roleId" | "permissionId" | "scopeFor" | "scopeLevel" | "createdAt", ExtArgs["result"]["authzRolePermissionMap"]>
   export type AuthzRolePermissionMapInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     role?: boolean | RoleDefaultArgs<ExtArgs>
-    permission?: boolean | AuthzPermissionDefaultArgs<ExtArgs>
+    permission?: boolean | PermissionDefaultArgs<ExtArgs>
   }
   export type AuthzRolePermissionMapIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     role?: boolean | RoleDefaultArgs<ExtArgs>
-    permission?: boolean | AuthzPermissionDefaultArgs<ExtArgs>
+    permission?: boolean | PermissionDefaultArgs<ExtArgs>
   }
   export type AuthzRolePermissionMapIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     role?: boolean | RoleDefaultArgs<ExtArgs>
-    permission?: boolean | AuthzPermissionDefaultArgs<ExtArgs>
+    permission?: boolean | PermissionDefaultArgs<ExtArgs>
   }
 
   export type $AuthzRolePermissionMapPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "AuthzRolePermissionMap"
     objects: {
       role: Prisma.$RolePayload<ExtArgs>
-      permission: Prisma.$AuthzPermissionPayload<ExtArgs>
+      permission: Prisma.$PermissionPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -40378,7 +40378,7 @@ export namespace Prisma {
   export interface Prisma__AuthzRolePermissionMapClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     role<T extends RoleDefaultArgs<ExtArgs> = {}>(args?: Subset<T, RoleDefaultArgs<ExtArgs>>): Prisma__RoleClient<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    permission<T extends AuthzPermissionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AuthzPermissionDefaultArgs<ExtArgs>>): Prisma__AuthzPermissionClient<$Result.GetResult<Prisma.$AuthzPermissionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    permission<T extends PermissionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PermissionDefaultArgs<ExtArgs>>): Prisma__PermissionClient<$Result.GetResult<Prisma.$PermissionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -44526,7 +44526,7 @@ export namespace Prisma {
   export type ApplicationPolicyScalarFieldEnum = (typeof ApplicationPolicyScalarFieldEnum)[keyof typeof ApplicationPolicyScalarFieldEnum]
 
 
-  export const AuthzPermissionScalarFieldEnum: {
+  export const PermissionScalarFieldEnum: {
     id: 'id',
     name: 'name',
     description: 'description',
@@ -44539,7 +44539,7 @@ export namespace Prisma {
     tag: 'tag'
   };
 
-  export type AuthzPermissionScalarFieldEnum = (typeof AuthzPermissionScalarFieldEnum)[keyof typeof AuthzPermissionScalarFieldEnum]
+  export type PermissionScalarFieldEnum = (typeof PermissionScalarFieldEnum)[keyof typeof PermissionScalarFieldEnum]
 
 
   export const RoleScalarFieldEnum: {
@@ -46309,7 +46309,7 @@ export namespace Prisma {
     assets?: AssetListRelationFilter
     bridge?: ApplicationBridgeListRelationFilter
     policies?: ApplicationPolicyListRelationFilter
-    authzPermissions?: AuthzPermissionListRelationFilter
+    permissions?: PermissionListRelationFilter
     roles?: RoleListRelationFilter
     identities?: IdentityListRelationFilter
     notifications?: NotificationListRelationFilter
@@ -46345,7 +46345,7 @@ export namespace Prisma {
     assets?: AssetOrderByRelationAggregateInput
     bridge?: ApplicationBridgeOrderByRelationAggregateInput
     policies?: ApplicationPolicyOrderByRelationAggregateInput
-    authzPermissions?: AuthzPermissionOrderByRelationAggregateInput
+    permissions?: PermissionOrderByRelationAggregateInput
     roles?: RoleOrderByRelationAggregateInput
     identities?: IdentityOrderByRelationAggregateInput
     notifications?: NotificationOrderByRelationAggregateInput
@@ -46384,7 +46384,7 @@ export namespace Prisma {
     assets?: AssetListRelationFilter
     bridge?: ApplicationBridgeListRelationFilter
     policies?: ApplicationPolicyListRelationFilter
-    authzPermissions?: AuthzPermissionListRelationFilter
+    permissions?: PermissionListRelationFilter
     roles?: RoleListRelationFilter
     identities?: IdentityListRelationFilter
     notifications?: NotificationListRelationFilter
@@ -46947,25 +46947,25 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"ApplicationPolicy"> | Date | string
   }
 
-  export type AuthzPermissionWhereInput = {
-    AND?: AuthzPermissionWhereInput | AuthzPermissionWhereInput[]
-    OR?: AuthzPermissionWhereInput[]
-    NOT?: AuthzPermissionWhereInput | AuthzPermissionWhereInput[]
-    id?: StringFilter<"AuthzPermission"> | string
-    name?: StringFilter<"AuthzPermission"> | string
-    description?: StringNullableFilter<"AuthzPermission"> | string | null
-    appId?: StringNullableFilter<"AuthzPermission"> | string | null
-    scopeFor?: JsonNullableFilter<"AuthzPermission">
-    scopeLevel?: JsonNullableFilter<"AuthzPermission">
-    approvalPolicy?: StringNullableFilter<"AuthzPermission"> | string | null
-    rules?: StringNullableFilter<"AuthzPermission"> | string | null
-    status?: StringNullableFilter<"AuthzPermission"> | string | null
-    tag?: JsonNullableFilter<"AuthzPermission">
+  export type PermissionWhereInput = {
+    AND?: PermissionWhereInput | PermissionWhereInput[]
+    OR?: PermissionWhereInput[]
+    NOT?: PermissionWhereInput | PermissionWhereInput[]
+    id?: StringFilter<"Permission"> | string
+    name?: StringFilter<"Permission"> | string
+    description?: StringNullableFilter<"Permission"> | string | null
+    appId?: StringNullableFilter<"Permission"> | string | null
+    scopeFor?: JsonNullableFilter<"Permission">
+    scopeLevel?: JsonNullableFilter<"Permission">
+    approvalPolicy?: StringNullableFilter<"Permission"> | string | null
+    rules?: StringNullableFilter<"Permission"> | string | null
+    status?: StringNullableFilter<"Permission"> | string | null
+    tag?: JsonNullableFilter<"Permission">
     application?: XOR<ApplicationNullableScalarRelationFilter, ApplicationWhereInput> | null
     roleMappings?: AuthzRolePermissionMapListRelationFilter
   }
 
-  export type AuthzPermissionOrderByWithRelationInput = {
+  export type PermissionOrderByWithRelationInput = {
     id?: SortOrder
     name?: SortOrder
     description?: SortOrderInput | SortOrder
@@ -46980,26 +46980,26 @@ export namespace Prisma {
     roleMappings?: AuthzRolePermissionMapOrderByRelationAggregateInput
   }
 
-  export type AuthzPermissionWhereUniqueInput = Prisma.AtLeast<{
+  export type PermissionWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    name_appId?: AuthzPermissionNameAppIdCompoundUniqueInput
-    AND?: AuthzPermissionWhereInput | AuthzPermissionWhereInput[]
-    OR?: AuthzPermissionWhereInput[]
-    NOT?: AuthzPermissionWhereInput | AuthzPermissionWhereInput[]
-    name?: StringFilter<"AuthzPermission"> | string
-    description?: StringNullableFilter<"AuthzPermission"> | string | null
-    appId?: StringNullableFilter<"AuthzPermission"> | string | null
-    scopeFor?: JsonNullableFilter<"AuthzPermission">
-    scopeLevel?: JsonNullableFilter<"AuthzPermission">
-    approvalPolicy?: StringNullableFilter<"AuthzPermission"> | string | null
-    rules?: StringNullableFilter<"AuthzPermission"> | string | null
-    status?: StringNullableFilter<"AuthzPermission"> | string | null
-    tag?: JsonNullableFilter<"AuthzPermission">
+    name_appId?: PermissionNameAppIdCompoundUniqueInput
+    AND?: PermissionWhereInput | PermissionWhereInput[]
+    OR?: PermissionWhereInput[]
+    NOT?: PermissionWhereInput | PermissionWhereInput[]
+    name?: StringFilter<"Permission"> | string
+    description?: StringNullableFilter<"Permission"> | string | null
+    appId?: StringNullableFilter<"Permission"> | string | null
+    scopeFor?: JsonNullableFilter<"Permission">
+    scopeLevel?: JsonNullableFilter<"Permission">
+    approvalPolicy?: StringNullableFilter<"Permission"> | string | null
+    rules?: StringNullableFilter<"Permission"> | string | null
+    status?: StringNullableFilter<"Permission"> | string | null
+    tag?: JsonNullableFilter<"Permission">
     application?: XOR<ApplicationNullableScalarRelationFilter, ApplicationWhereInput> | null
     roleMappings?: AuthzRolePermissionMapListRelationFilter
   }, "id" | "name_appId">
 
-  export type AuthzPermissionOrderByWithAggregationInput = {
+  export type PermissionOrderByWithAggregationInput = {
     id?: SortOrder
     name?: SortOrder
     description?: SortOrderInput | SortOrder
@@ -47010,25 +47010,25 @@ export namespace Prisma {
     rules?: SortOrderInput | SortOrder
     status?: SortOrderInput | SortOrder
     tag?: SortOrderInput | SortOrder
-    _count?: AuthzPermissionCountOrderByAggregateInput
-    _max?: AuthzPermissionMaxOrderByAggregateInput
-    _min?: AuthzPermissionMinOrderByAggregateInput
+    _count?: PermissionCountOrderByAggregateInput
+    _max?: PermissionMaxOrderByAggregateInput
+    _min?: PermissionMinOrderByAggregateInput
   }
 
-  export type AuthzPermissionScalarWhereWithAggregatesInput = {
-    AND?: AuthzPermissionScalarWhereWithAggregatesInput | AuthzPermissionScalarWhereWithAggregatesInput[]
-    OR?: AuthzPermissionScalarWhereWithAggregatesInput[]
-    NOT?: AuthzPermissionScalarWhereWithAggregatesInput | AuthzPermissionScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"AuthzPermission"> | string
-    name?: StringWithAggregatesFilter<"AuthzPermission"> | string
-    description?: StringNullableWithAggregatesFilter<"AuthzPermission"> | string | null
-    appId?: StringNullableWithAggregatesFilter<"AuthzPermission"> | string | null
-    scopeFor?: JsonNullableWithAggregatesFilter<"AuthzPermission">
-    scopeLevel?: JsonNullableWithAggregatesFilter<"AuthzPermission">
-    approvalPolicy?: StringNullableWithAggregatesFilter<"AuthzPermission"> | string | null
-    rules?: StringNullableWithAggregatesFilter<"AuthzPermission"> | string | null
-    status?: StringNullableWithAggregatesFilter<"AuthzPermission"> | string | null
-    tag?: JsonNullableWithAggregatesFilter<"AuthzPermission">
+  export type PermissionScalarWhereWithAggregatesInput = {
+    AND?: PermissionScalarWhereWithAggregatesInput | PermissionScalarWhereWithAggregatesInput[]
+    OR?: PermissionScalarWhereWithAggregatesInput[]
+    NOT?: PermissionScalarWhereWithAggregatesInput | PermissionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Permission"> | string
+    name?: StringWithAggregatesFilter<"Permission"> | string
+    description?: StringNullableWithAggregatesFilter<"Permission"> | string | null
+    appId?: StringNullableWithAggregatesFilter<"Permission"> | string | null
+    scopeFor?: JsonNullableWithAggregatesFilter<"Permission">
+    scopeLevel?: JsonNullableWithAggregatesFilter<"Permission">
+    approvalPolicy?: StringNullableWithAggregatesFilter<"Permission"> | string | null
+    rules?: StringNullableWithAggregatesFilter<"Permission"> | string | null
+    status?: StringNullableWithAggregatesFilter<"Permission"> | string | null
+    tag?: JsonNullableWithAggregatesFilter<"Permission">
   }
 
   export type RoleWhereInput = {
@@ -47140,7 +47140,7 @@ export namespace Prisma {
     scopeLevel?: StringFilter<"AuthzRolePermissionMap"> | string
     createdAt?: DateTimeFilter<"AuthzRolePermissionMap"> | Date | string
     role?: XOR<RoleScalarRelationFilter, RoleWhereInput>
-    permission?: XOR<AuthzPermissionScalarRelationFilter, AuthzPermissionWhereInput>
+    permission?: XOR<PermissionScalarRelationFilter, PermissionWhereInput>
   }
 
   export type AuthzRolePermissionMapOrderByWithRelationInput = {
@@ -47151,7 +47151,7 @@ export namespace Prisma {
     scopeLevel?: SortOrder
     createdAt?: SortOrder
     role?: RoleOrderByWithRelationInput
-    permission?: AuthzPermissionOrderByWithRelationInput
+    permission?: PermissionOrderByWithRelationInput
   }
 
   export type AuthzRolePermissionMapWhereUniqueInput = Prisma.AtLeast<{
@@ -47166,7 +47166,7 @@ export namespace Prisma {
     scopeLevel?: StringFilter<"AuthzRolePermissionMap"> | string
     createdAt?: DateTimeFilter<"AuthzRolePermissionMap"> | Date | string
     role?: XOR<RoleScalarRelationFilter, RoleWhereInput>
-    permission?: XOR<AuthzPermissionScalarRelationFilter, AuthzPermissionWhereInput>
+    permission?: XOR<PermissionScalarRelationFilter, PermissionWhereInput>
   }, "id" | "roleId_permissionId_scopeFor_scopeLevel">
 
   export type AuthzRolePermissionMapOrderByWithAggregationInput = {
@@ -49006,7 +49006,7 @@ export namespace Prisma {
     assets?: AssetCreateNestedManyWithoutChildApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
-    authzPermissions?: AuthzPermissionCreateNestedManyWithoutApplicationInput
+    permissions?: PermissionCreateNestedManyWithoutApplicationInput
     roles?: RoleCreateNestedManyWithoutApplicationInput
     identities?: IdentityCreateNestedManyWithoutApplicationInput
     notifications?: NotificationCreateNestedManyWithoutApplicationInput
@@ -49038,7 +49038,7 @@ export namespace Prisma {
     assets?: AssetUncheckedCreateNestedManyWithoutChildApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
-    authzPermissions?: AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput
+    permissions?: PermissionUncheckedCreateNestedManyWithoutApplicationInput
     roles?: RoleUncheckedCreateNestedManyWithoutApplicationInput
     identities?: IdentityUncheckedCreateNestedManyWithoutApplicationInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutApplicationInput
@@ -49070,7 +49070,7 @@ export namespace Prisma {
     assets?: AssetUpdateManyWithoutChildApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
-    authzPermissions?: AuthzPermissionUpdateManyWithoutApplicationNestedInput
+    permissions?: PermissionUpdateManyWithoutApplicationNestedInput
     roles?: RoleUpdateManyWithoutApplicationNestedInput
     identities?: IdentityUpdateManyWithoutApplicationNestedInput
     notifications?: NotificationUpdateManyWithoutApplicationNestedInput
@@ -49102,7 +49102,7 @@ export namespace Prisma {
     assets?: AssetUncheckedUpdateManyWithoutChildApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
-    authzPermissions?: AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput
+    permissions?: PermissionUncheckedUpdateManyWithoutApplicationNestedInput
     roles?: RoleUncheckedUpdateManyWithoutApplicationNestedInput
     identities?: IdentityUncheckedUpdateManyWithoutApplicationNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutApplicationNestedInput
@@ -49688,7 +49688,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type AuthzPermissionCreateInput = {
+  export type PermissionCreateInput = {
     id?: string
     name: string
     description?: string | null
@@ -49698,11 +49698,11 @@ export namespace Prisma {
     rules?: string | null
     status?: string | null
     tag?: NullableJsonNullValueInput | InputJsonValue
-    application?: ApplicationCreateNestedOneWithoutAuthzPermissionsInput
+    application?: ApplicationCreateNestedOneWithoutPermissionsInput
     roleMappings?: AuthzRolePermissionMapCreateNestedManyWithoutPermissionInput
   }
 
-  export type AuthzPermissionUncheckedCreateInput = {
+  export type PermissionUncheckedCreateInput = {
     id?: string
     name: string
     description?: string | null
@@ -49716,7 +49716,7 @@ export namespace Prisma {
     roleMappings?: AuthzRolePermissionMapUncheckedCreateNestedManyWithoutPermissionInput
   }
 
-  export type AuthzPermissionUpdateInput = {
+  export type PermissionUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -49726,11 +49726,11 @@ export namespace Prisma {
     rules?: NullableStringFieldUpdateOperationsInput | string | null
     status?: NullableStringFieldUpdateOperationsInput | string | null
     tag?: NullableJsonNullValueInput | InputJsonValue
-    application?: ApplicationUpdateOneWithoutAuthzPermissionsNestedInput
+    application?: ApplicationUpdateOneWithoutPermissionsNestedInput
     roleMappings?: AuthzRolePermissionMapUpdateManyWithoutPermissionNestedInput
   }
 
-  export type AuthzPermissionUncheckedUpdateInput = {
+  export type PermissionUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -49744,7 +49744,7 @@ export namespace Prisma {
     roleMappings?: AuthzRolePermissionMapUncheckedUpdateManyWithoutPermissionNestedInput
   }
 
-  export type AuthzPermissionCreateManyInput = {
+  export type PermissionCreateManyInput = {
     id?: string
     name: string
     description?: string | null
@@ -49757,7 +49757,7 @@ export namespace Prisma {
     tag?: NullableJsonNullValueInput | InputJsonValue
   }
 
-  export type AuthzPermissionUpdateManyMutationInput = {
+  export type PermissionUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -49769,7 +49769,7 @@ export namespace Prisma {
     tag?: NullableJsonNullValueInput | InputJsonValue
   }
 
-  export type AuthzPermissionUncheckedUpdateManyInput = {
+  export type PermissionUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -49901,7 +49901,7 @@ export namespace Prisma {
     scopeLevel: string
     createdAt?: Date | string
     role: RoleCreateNestedOneWithoutPermissionMappingsInput
-    permission: AuthzPermissionCreateNestedOneWithoutRoleMappingsInput
+    permission: PermissionCreateNestedOneWithoutRoleMappingsInput
   }
 
   export type AuthzRolePermissionMapUncheckedCreateInput = {
@@ -49919,7 +49919,7 @@ export namespace Prisma {
     scopeLevel?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     role?: RoleUpdateOneRequiredWithoutPermissionMappingsNestedInput
-    permission?: AuthzPermissionUpdateOneRequiredWithoutRoleMappingsNestedInput
+    permission?: PermissionUpdateOneRequiredWithoutRoleMappingsNestedInput
   }
 
   export type AuthzRolePermissionMapUncheckedUpdateInput = {
@@ -51324,10 +51324,10 @@ export namespace Prisma {
     none?: ApplicationPolicyWhereInput
   }
 
-  export type AuthzPermissionListRelationFilter = {
-    every?: AuthzPermissionWhereInput
-    some?: AuthzPermissionWhereInput
-    none?: AuthzPermissionWhereInput
+  export type PermissionListRelationFilter = {
+    every?: PermissionWhereInput
+    some?: PermissionWhereInput
+    none?: PermissionWhereInput
   }
 
   export type RoleListRelationFilter = {
@@ -51356,7 +51356,7 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
-  export type AuthzPermissionOrderByRelationAggregateInput = {
+  export type PermissionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -51731,12 +51731,12 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
-  export type AuthzPermissionNameAppIdCompoundUniqueInput = {
+  export type PermissionNameAppIdCompoundUniqueInput = {
     name: string
     appId: string
   }
 
-  export type AuthzPermissionCountOrderByAggregateInput = {
+  export type PermissionCountOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
     description?: SortOrder
@@ -51749,7 +51749,7 @@ export namespace Prisma {
     tag?: SortOrder
   }
 
-  export type AuthzPermissionMaxOrderByAggregateInput = {
+  export type PermissionMaxOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
     description?: SortOrder
@@ -51759,7 +51759,7 @@ export namespace Prisma {
     status?: SortOrder
   }
 
-  export type AuthzPermissionMinOrderByAggregateInput = {
+  export type PermissionMinOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
     description?: SortOrder
@@ -51810,9 +51810,9 @@ export namespace Prisma {
     pushed?: SortOrder
   }
 
-  export type AuthzPermissionScalarRelationFilter = {
-    is?: AuthzPermissionWhereInput
-    isNot?: AuthzPermissionWhereInput
+  export type PermissionScalarRelationFilter = {
+    is?: PermissionWhereInput
+    isNot?: PermissionWhereInput
   }
 
   export type AuthzRolePermissionMapRoleIdPermissionIdScopeForScopeLevelCompoundUniqueInput = {
@@ -54155,11 +54155,11 @@ export namespace Prisma {
     connect?: ApplicationPolicyWhereUniqueInput | ApplicationPolicyWhereUniqueInput[]
   }
 
-  export type AuthzPermissionCreateNestedManyWithoutApplicationInput = {
-    create?: XOR<AuthzPermissionCreateWithoutApplicationInput, AuthzPermissionUncheckedCreateWithoutApplicationInput> | AuthzPermissionCreateWithoutApplicationInput[] | AuthzPermissionUncheckedCreateWithoutApplicationInput[]
-    connectOrCreate?: AuthzPermissionCreateOrConnectWithoutApplicationInput | AuthzPermissionCreateOrConnectWithoutApplicationInput[]
-    createMany?: AuthzPermissionCreateManyApplicationInputEnvelope
-    connect?: AuthzPermissionWhereUniqueInput | AuthzPermissionWhereUniqueInput[]
+  export type PermissionCreateNestedManyWithoutApplicationInput = {
+    create?: XOR<PermissionCreateWithoutApplicationInput, PermissionUncheckedCreateWithoutApplicationInput> | PermissionCreateWithoutApplicationInput[] | PermissionUncheckedCreateWithoutApplicationInput[]
+    connectOrCreate?: PermissionCreateOrConnectWithoutApplicationInput | PermissionCreateOrConnectWithoutApplicationInput[]
+    createMany?: PermissionCreateManyApplicationInputEnvelope
+    connect?: PermissionWhereUniqueInput | PermissionWhereUniqueInput[]
   }
 
   export type RoleCreateNestedManyWithoutApplicationInput = {
@@ -54232,11 +54232,11 @@ export namespace Prisma {
     connect?: ApplicationPolicyWhereUniqueInput | ApplicationPolicyWhereUniqueInput[]
   }
 
-  export type AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput = {
-    create?: XOR<AuthzPermissionCreateWithoutApplicationInput, AuthzPermissionUncheckedCreateWithoutApplicationInput> | AuthzPermissionCreateWithoutApplicationInput[] | AuthzPermissionUncheckedCreateWithoutApplicationInput[]
-    connectOrCreate?: AuthzPermissionCreateOrConnectWithoutApplicationInput | AuthzPermissionCreateOrConnectWithoutApplicationInput[]
-    createMany?: AuthzPermissionCreateManyApplicationInputEnvelope
-    connect?: AuthzPermissionWhereUniqueInput | AuthzPermissionWhereUniqueInput[]
+  export type PermissionUncheckedCreateNestedManyWithoutApplicationInput = {
+    create?: XOR<PermissionCreateWithoutApplicationInput, PermissionUncheckedCreateWithoutApplicationInput> | PermissionCreateWithoutApplicationInput[] | PermissionUncheckedCreateWithoutApplicationInput[]
+    connectOrCreate?: PermissionCreateOrConnectWithoutApplicationInput | PermissionCreateOrConnectWithoutApplicationInput[]
+    createMany?: PermissionCreateManyApplicationInputEnvelope
+    connect?: PermissionWhereUniqueInput | PermissionWhereUniqueInput[]
   }
 
   export type RoleUncheckedCreateNestedManyWithoutApplicationInput = {
@@ -54409,18 +54409,18 @@ export namespace Prisma {
     deleteMany?: ApplicationPolicyScalarWhereInput | ApplicationPolicyScalarWhereInput[]
   }
 
-  export type AuthzPermissionUpdateManyWithoutApplicationNestedInput = {
-    create?: XOR<AuthzPermissionCreateWithoutApplicationInput, AuthzPermissionUncheckedCreateWithoutApplicationInput> | AuthzPermissionCreateWithoutApplicationInput[] | AuthzPermissionUncheckedCreateWithoutApplicationInput[]
-    connectOrCreate?: AuthzPermissionCreateOrConnectWithoutApplicationInput | AuthzPermissionCreateOrConnectWithoutApplicationInput[]
-    upsert?: AuthzPermissionUpsertWithWhereUniqueWithoutApplicationInput | AuthzPermissionUpsertWithWhereUniqueWithoutApplicationInput[]
-    createMany?: AuthzPermissionCreateManyApplicationInputEnvelope
-    set?: AuthzPermissionWhereUniqueInput | AuthzPermissionWhereUniqueInput[]
-    disconnect?: AuthzPermissionWhereUniqueInput | AuthzPermissionWhereUniqueInput[]
-    delete?: AuthzPermissionWhereUniqueInput | AuthzPermissionWhereUniqueInput[]
-    connect?: AuthzPermissionWhereUniqueInput | AuthzPermissionWhereUniqueInput[]
-    update?: AuthzPermissionUpdateWithWhereUniqueWithoutApplicationInput | AuthzPermissionUpdateWithWhereUniqueWithoutApplicationInput[]
-    updateMany?: AuthzPermissionUpdateManyWithWhereWithoutApplicationInput | AuthzPermissionUpdateManyWithWhereWithoutApplicationInput[]
-    deleteMany?: AuthzPermissionScalarWhereInput | AuthzPermissionScalarWhereInput[]
+  export type PermissionUpdateManyWithoutApplicationNestedInput = {
+    create?: XOR<PermissionCreateWithoutApplicationInput, PermissionUncheckedCreateWithoutApplicationInput> | PermissionCreateWithoutApplicationInput[] | PermissionUncheckedCreateWithoutApplicationInput[]
+    connectOrCreate?: PermissionCreateOrConnectWithoutApplicationInput | PermissionCreateOrConnectWithoutApplicationInput[]
+    upsert?: PermissionUpsertWithWhereUniqueWithoutApplicationInput | PermissionUpsertWithWhereUniqueWithoutApplicationInput[]
+    createMany?: PermissionCreateManyApplicationInputEnvelope
+    set?: PermissionWhereUniqueInput | PermissionWhereUniqueInput[]
+    disconnect?: PermissionWhereUniqueInput | PermissionWhereUniqueInput[]
+    delete?: PermissionWhereUniqueInput | PermissionWhereUniqueInput[]
+    connect?: PermissionWhereUniqueInput | PermissionWhereUniqueInput[]
+    update?: PermissionUpdateWithWhereUniqueWithoutApplicationInput | PermissionUpdateWithWhereUniqueWithoutApplicationInput[]
+    updateMany?: PermissionUpdateManyWithWhereWithoutApplicationInput | PermissionUpdateManyWithWhereWithoutApplicationInput[]
+    deleteMany?: PermissionScalarWhereInput | PermissionScalarWhereInput[]
   }
 
   export type RoleUpdateManyWithoutApplicationNestedInput = {
@@ -54563,18 +54563,18 @@ export namespace Prisma {
     deleteMany?: ApplicationPolicyScalarWhereInput | ApplicationPolicyScalarWhereInput[]
   }
 
-  export type AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput = {
-    create?: XOR<AuthzPermissionCreateWithoutApplicationInput, AuthzPermissionUncheckedCreateWithoutApplicationInput> | AuthzPermissionCreateWithoutApplicationInput[] | AuthzPermissionUncheckedCreateWithoutApplicationInput[]
-    connectOrCreate?: AuthzPermissionCreateOrConnectWithoutApplicationInput | AuthzPermissionCreateOrConnectWithoutApplicationInput[]
-    upsert?: AuthzPermissionUpsertWithWhereUniqueWithoutApplicationInput | AuthzPermissionUpsertWithWhereUniqueWithoutApplicationInput[]
-    createMany?: AuthzPermissionCreateManyApplicationInputEnvelope
-    set?: AuthzPermissionWhereUniqueInput | AuthzPermissionWhereUniqueInput[]
-    disconnect?: AuthzPermissionWhereUniqueInput | AuthzPermissionWhereUniqueInput[]
-    delete?: AuthzPermissionWhereUniqueInput | AuthzPermissionWhereUniqueInput[]
-    connect?: AuthzPermissionWhereUniqueInput | AuthzPermissionWhereUniqueInput[]
-    update?: AuthzPermissionUpdateWithWhereUniqueWithoutApplicationInput | AuthzPermissionUpdateWithWhereUniqueWithoutApplicationInput[]
-    updateMany?: AuthzPermissionUpdateManyWithWhereWithoutApplicationInput | AuthzPermissionUpdateManyWithWhereWithoutApplicationInput[]
-    deleteMany?: AuthzPermissionScalarWhereInput | AuthzPermissionScalarWhereInput[]
+  export type PermissionUncheckedUpdateManyWithoutApplicationNestedInput = {
+    create?: XOR<PermissionCreateWithoutApplicationInput, PermissionUncheckedCreateWithoutApplicationInput> | PermissionCreateWithoutApplicationInput[] | PermissionUncheckedCreateWithoutApplicationInput[]
+    connectOrCreate?: PermissionCreateOrConnectWithoutApplicationInput | PermissionCreateOrConnectWithoutApplicationInput[]
+    upsert?: PermissionUpsertWithWhereUniqueWithoutApplicationInput | PermissionUpsertWithWhereUniqueWithoutApplicationInput[]
+    createMany?: PermissionCreateManyApplicationInputEnvelope
+    set?: PermissionWhereUniqueInput | PermissionWhereUniqueInput[]
+    disconnect?: PermissionWhereUniqueInput | PermissionWhereUniqueInput[]
+    delete?: PermissionWhereUniqueInput | PermissionWhereUniqueInput[]
+    connect?: PermissionWhereUniqueInput | PermissionWhereUniqueInput[]
+    update?: PermissionUpdateWithWhereUniqueWithoutApplicationInput | PermissionUpdateWithWhereUniqueWithoutApplicationInput[]
+    updateMany?: PermissionUpdateManyWithWhereWithoutApplicationInput | PermissionUpdateManyWithWhereWithoutApplicationInput[]
+    deleteMany?: PermissionScalarWhereInput | PermissionScalarWhereInput[]
   }
 
   export type RoleUncheckedUpdateManyWithoutApplicationNestedInput = {
@@ -54909,9 +54909,9 @@ export namespace Prisma {
     update?: XOR<XOR<ApplicationUpdateToOneWithWhereWithoutPoliciesInput, ApplicationUpdateWithoutPoliciesInput>, ApplicationUncheckedUpdateWithoutPoliciesInput>
   }
 
-  export type ApplicationCreateNestedOneWithoutAuthzPermissionsInput = {
-    create?: XOR<ApplicationCreateWithoutAuthzPermissionsInput, ApplicationUncheckedCreateWithoutAuthzPermissionsInput>
-    connectOrCreate?: ApplicationCreateOrConnectWithoutAuthzPermissionsInput
+  export type ApplicationCreateNestedOneWithoutPermissionsInput = {
+    create?: XOR<ApplicationCreateWithoutPermissionsInput, ApplicationUncheckedCreateWithoutPermissionsInput>
+    connectOrCreate?: ApplicationCreateOrConnectWithoutPermissionsInput
     connect?: ApplicationWhereUniqueInput
   }
 
@@ -54929,14 +54929,14 @@ export namespace Prisma {
     connect?: AuthzRolePermissionMapWhereUniqueInput | AuthzRolePermissionMapWhereUniqueInput[]
   }
 
-  export type ApplicationUpdateOneWithoutAuthzPermissionsNestedInput = {
-    create?: XOR<ApplicationCreateWithoutAuthzPermissionsInput, ApplicationUncheckedCreateWithoutAuthzPermissionsInput>
-    connectOrCreate?: ApplicationCreateOrConnectWithoutAuthzPermissionsInput
-    upsert?: ApplicationUpsertWithoutAuthzPermissionsInput
+  export type ApplicationUpdateOneWithoutPermissionsNestedInput = {
+    create?: XOR<ApplicationCreateWithoutPermissionsInput, ApplicationUncheckedCreateWithoutPermissionsInput>
+    connectOrCreate?: ApplicationCreateOrConnectWithoutPermissionsInput
+    upsert?: ApplicationUpsertWithoutPermissionsInput
     disconnect?: ApplicationWhereInput | boolean
     delete?: ApplicationWhereInput | boolean
     connect?: ApplicationWhereUniqueInput
-    update?: XOR<XOR<ApplicationUpdateToOneWithWhereWithoutAuthzPermissionsInput, ApplicationUpdateWithoutAuthzPermissionsInput>, ApplicationUncheckedUpdateWithoutAuthzPermissionsInput>
+    update?: XOR<XOR<ApplicationUpdateToOneWithWhereWithoutPermissionsInput, ApplicationUpdateWithoutPermissionsInput>, ApplicationUncheckedUpdateWithoutPermissionsInput>
   }
 
   export type AuthzRolePermissionMapUpdateManyWithoutPermissionNestedInput = {
@@ -55157,10 +55157,10 @@ export namespace Prisma {
     connect?: RoleWhereUniqueInput
   }
 
-  export type AuthzPermissionCreateNestedOneWithoutRoleMappingsInput = {
-    create?: XOR<AuthzPermissionCreateWithoutRoleMappingsInput, AuthzPermissionUncheckedCreateWithoutRoleMappingsInput>
-    connectOrCreate?: AuthzPermissionCreateOrConnectWithoutRoleMappingsInput
-    connect?: AuthzPermissionWhereUniqueInput
+  export type PermissionCreateNestedOneWithoutRoleMappingsInput = {
+    create?: XOR<PermissionCreateWithoutRoleMappingsInput, PermissionUncheckedCreateWithoutRoleMappingsInput>
+    connectOrCreate?: PermissionCreateOrConnectWithoutRoleMappingsInput
+    connect?: PermissionWhereUniqueInput
   }
 
   export type RoleUpdateOneRequiredWithoutPermissionMappingsNestedInput = {
@@ -55171,12 +55171,12 @@ export namespace Prisma {
     update?: XOR<XOR<RoleUpdateToOneWithWhereWithoutPermissionMappingsInput, RoleUpdateWithoutPermissionMappingsInput>, RoleUncheckedUpdateWithoutPermissionMappingsInput>
   }
 
-  export type AuthzPermissionUpdateOneRequiredWithoutRoleMappingsNestedInput = {
-    create?: XOR<AuthzPermissionCreateWithoutRoleMappingsInput, AuthzPermissionUncheckedCreateWithoutRoleMappingsInput>
-    connectOrCreate?: AuthzPermissionCreateOrConnectWithoutRoleMappingsInput
-    upsert?: AuthzPermissionUpsertWithoutRoleMappingsInput
-    connect?: AuthzPermissionWhereUniqueInput
-    update?: XOR<XOR<AuthzPermissionUpdateToOneWithWhereWithoutRoleMappingsInput, AuthzPermissionUpdateWithoutRoleMappingsInput>, AuthzPermissionUncheckedUpdateWithoutRoleMappingsInput>
+  export type PermissionUpdateOneRequiredWithoutRoleMappingsNestedInput = {
+    create?: XOR<PermissionCreateWithoutRoleMappingsInput, PermissionUncheckedCreateWithoutRoleMappingsInput>
+    connectOrCreate?: PermissionCreateOrConnectWithoutRoleMappingsInput
+    upsert?: PermissionUpsertWithoutRoleMappingsInput
+    connect?: PermissionWhereUniqueInput
+    update?: XOR<XOR<PermissionUpdateToOneWithWhereWithoutRoleMappingsInput, PermissionUpdateWithoutRoleMappingsInput>, PermissionUncheckedUpdateWithoutRoleMappingsInput>
   }
 
   export type AssetCreateNestedOneWithoutAuthzAssetsAccessGrantsInput = {
@@ -55984,7 +55984,7 @@ export namespace Prisma {
     assets?: AssetCreateNestedManyWithoutChildApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
-    authzPermissions?: AuthzPermissionCreateNestedManyWithoutApplicationInput
+    permissions?: PermissionCreateNestedManyWithoutApplicationInput
     roles?: RoleCreateNestedManyWithoutApplicationInput
     identities?: IdentityCreateNestedManyWithoutApplicationInput
     notifications?: NotificationCreateNestedManyWithoutApplicationInput
@@ -56015,7 +56015,7 @@ export namespace Prisma {
     assets?: AssetUncheckedCreateNestedManyWithoutChildApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
-    authzPermissions?: AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput
+    permissions?: PermissionUncheckedCreateNestedManyWithoutApplicationInput
     roles?: RoleUncheckedCreateNestedManyWithoutApplicationInput
     identities?: IdentityUncheckedCreateNestedManyWithoutApplicationInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutApplicationInput
@@ -58765,7 +58765,7 @@ export namespace Prisma {
     accessRows?: AccessCreateNestedManyWithoutAssetApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
-    authzPermissions?: AuthzPermissionCreateNestedManyWithoutApplicationInput
+    permissions?: PermissionCreateNestedManyWithoutApplicationInput
     roles?: RoleCreateNestedManyWithoutApplicationInput
     identities?: IdentityCreateNestedManyWithoutApplicationInput
     notifications?: NotificationCreateNestedManyWithoutApplicationInput
@@ -58796,7 +58796,7 @@ export namespace Prisma {
     accessRows?: AccessUncheckedCreateNestedManyWithoutAssetApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
-    authzPermissions?: AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput
+    permissions?: PermissionUncheckedCreateNestedManyWithoutApplicationInput
     roles?: RoleUncheckedCreateNestedManyWithoutApplicationInput
     identities?: IdentityUncheckedCreateNestedManyWithoutApplicationInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutApplicationInput
@@ -59175,7 +59175,7 @@ export namespace Prisma {
     accessRows?: AccessUpdateManyWithoutAssetApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
-    authzPermissions?: AuthzPermissionUpdateManyWithoutApplicationNestedInput
+    permissions?: PermissionUpdateManyWithoutApplicationNestedInput
     roles?: RoleUpdateManyWithoutApplicationNestedInput
     identities?: IdentityUpdateManyWithoutApplicationNestedInput
     notifications?: NotificationUpdateManyWithoutApplicationNestedInput
@@ -59206,7 +59206,7 @@ export namespace Prisma {
     accessRows?: AccessUncheckedUpdateManyWithoutAssetApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
-    authzPermissions?: AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput
+    permissions?: PermissionUncheckedUpdateManyWithoutApplicationNestedInput
     roles?: RoleUncheckedUpdateManyWithoutApplicationNestedInput
     identities?: IdentityUncheckedUpdateManyWithoutApplicationNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutApplicationNestedInput
@@ -60668,7 +60668,7 @@ export namespace Prisma {
     assets?: AssetCreateNestedManyWithoutChildApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
-    authzPermissions?: AuthzPermissionCreateNestedManyWithoutApplicationInput
+    permissions?: PermissionCreateNestedManyWithoutApplicationInput
     roles?: RoleCreateNestedManyWithoutApplicationInput
     identities?: IdentityCreateNestedManyWithoutApplicationInput
     devLogs?: ApplicationDevLogCreateNestedManyWithoutApplicationInput
@@ -60699,7 +60699,7 @@ export namespace Prisma {
     assets?: AssetUncheckedCreateNestedManyWithoutChildApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
-    authzPermissions?: AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput
+    permissions?: PermissionUncheckedCreateNestedManyWithoutApplicationInput
     roles?: RoleUncheckedCreateNestedManyWithoutApplicationInput
     identities?: IdentityUncheckedCreateNestedManyWithoutApplicationInput
     devLogs?: ApplicationDevLogUncheckedCreateNestedManyWithoutApplicationInput
@@ -60845,7 +60845,7 @@ export namespace Prisma {
     assets?: AssetUpdateManyWithoutChildApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
-    authzPermissions?: AuthzPermissionUpdateManyWithoutApplicationNestedInput
+    permissions?: PermissionUpdateManyWithoutApplicationNestedInput
     roles?: RoleUpdateManyWithoutApplicationNestedInput
     identities?: IdentityUpdateManyWithoutApplicationNestedInput
     devLogs?: ApplicationDevLogUpdateManyWithoutApplicationNestedInput
@@ -60876,7 +60876,7 @@ export namespace Prisma {
     assets?: AssetUncheckedUpdateManyWithoutChildApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
-    authzPermissions?: AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput
+    permissions?: PermissionUncheckedUpdateManyWithoutApplicationNestedInput
     roles?: RoleUncheckedUpdateManyWithoutApplicationNestedInput
     identities?: IdentityUncheckedUpdateManyWithoutApplicationNestedInput
     devLogs?: ApplicationDevLogUncheckedUpdateManyWithoutApplicationNestedInput
@@ -62712,7 +62712,7 @@ export namespace Prisma {
     assets?: AssetCreateNestedManyWithoutChildApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
-    authzPermissions?: AuthzPermissionCreateNestedManyWithoutApplicationInput
+    permissions?: PermissionCreateNestedManyWithoutApplicationInput
     roles?: RoleCreateNestedManyWithoutApplicationInput
     identities?: IdentityCreateNestedManyWithoutApplicationInput
     notifications?: NotificationCreateNestedManyWithoutApplicationInput
@@ -62743,7 +62743,7 @@ export namespace Prisma {
     assets?: AssetUncheckedCreateNestedManyWithoutChildApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
-    authzPermissions?: AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput
+    permissions?: PermissionUncheckedCreateNestedManyWithoutApplicationInput
     roles?: RoleUncheckedCreateNestedManyWithoutApplicationInput
     identities?: IdentityUncheckedCreateNestedManyWithoutApplicationInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutApplicationInput
@@ -62893,7 +62893,7 @@ export namespace Prisma {
     assets?: AssetCreateNestedManyWithoutChildApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
-    authzPermissions?: AuthzPermissionCreateNestedManyWithoutApplicationInput
+    permissions?: PermissionCreateNestedManyWithoutApplicationInput
     roles?: RoleCreateNestedManyWithoutApplicationInput
     identities?: IdentityCreateNestedManyWithoutApplicationInput
     notifications?: NotificationCreateNestedManyWithoutApplicationInput
@@ -62924,7 +62924,7 @@ export namespace Prisma {
     assets?: AssetUncheckedCreateNestedManyWithoutChildApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
-    authzPermissions?: AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput
+    permissions?: PermissionUncheckedCreateNestedManyWithoutApplicationInput
     roles?: RoleUncheckedCreateNestedManyWithoutApplicationInput
     identities?: IdentityUncheckedCreateNestedManyWithoutApplicationInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutApplicationInput
@@ -62960,7 +62960,7 @@ export namespace Prisma {
     assets?: AssetCreateNestedManyWithoutChildApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
-    authzPermissions?: AuthzPermissionCreateNestedManyWithoutApplicationInput
+    permissions?: PermissionCreateNestedManyWithoutApplicationInput
     roles?: RoleCreateNestedManyWithoutApplicationInput
     identities?: IdentityCreateNestedManyWithoutApplicationInput
     notifications?: NotificationCreateNestedManyWithoutApplicationInput
@@ -62991,7 +62991,7 @@ export namespace Prisma {
     assets?: AssetUncheckedCreateNestedManyWithoutChildApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
-    authzPermissions?: AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput
+    permissions?: PermissionUncheckedCreateNestedManyWithoutApplicationInput
     roles?: RoleUncheckedCreateNestedManyWithoutApplicationInput
     identities?: IdentityUncheckedCreateNestedManyWithoutApplicationInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutApplicationInput
@@ -63236,7 +63236,7 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type AuthzPermissionCreateWithoutApplicationInput = {
+  export type PermissionCreateWithoutApplicationInput = {
     id?: string
     name: string
     description?: string | null
@@ -63249,7 +63249,7 @@ export namespace Prisma {
     roleMappings?: AuthzRolePermissionMapCreateNestedManyWithoutPermissionInput
   }
 
-  export type AuthzPermissionUncheckedCreateWithoutApplicationInput = {
+  export type PermissionUncheckedCreateWithoutApplicationInput = {
     id?: string
     name: string
     description?: string | null
@@ -63262,13 +63262,13 @@ export namespace Prisma {
     roleMappings?: AuthzRolePermissionMapUncheckedCreateNestedManyWithoutPermissionInput
   }
 
-  export type AuthzPermissionCreateOrConnectWithoutApplicationInput = {
-    where: AuthzPermissionWhereUniqueInput
-    create: XOR<AuthzPermissionCreateWithoutApplicationInput, AuthzPermissionUncheckedCreateWithoutApplicationInput>
+  export type PermissionCreateOrConnectWithoutApplicationInput = {
+    where: PermissionWhereUniqueInput
+    create: XOR<PermissionCreateWithoutApplicationInput, PermissionUncheckedCreateWithoutApplicationInput>
   }
 
-  export type AuthzPermissionCreateManyApplicationInputEnvelope = {
-    data: AuthzPermissionCreateManyApplicationInput | AuthzPermissionCreateManyApplicationInput[]
+  export type PermissionCreateManyApplicationInputEnvelope = {
+    data: PermissionCreateManyApplicationInput | PermissionCreateManyApplicationInput[]
     skipDuplicates?: boolean
   }
 
@@ -63560,7 +63560,7 @@ export namespace Prisma {
     assets?: AssetUpdateManyWithoutChildApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
-    authzPermissions?: AuthzPermissionUpdateManyWithoutApplicationNestedInput
+    permissions?: PermissionUpdateManyWithoutApplicationNestedInput
     roles?: RoleUpdateManyWithoutApplicationNestedInput
     identities?: IdentityUpdateManyWithoutApplicationNestedInput
     notifications?: NotificationUpdateManyWithoutApplicationNestedInput
@@ -63591,7 +63591,7 @@ export namespace Prisma {
     assets?: AssetUncheckedUpdateManyWithoutChildApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
-    authzPermissions?: AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput
+    permissions?: PermissionUncheckedUpdateManyWithoutApplicationNestedInput
     roles?: RoleUncheckedUpdateManyWithoutApplicationNestedInput
     identities?: IdentityUncheckedUpdateManyWithoutApplicationNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutApplicationNestedInput
@@ -63787,36 +63787,36 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"ApplicationPolicy"> | Date | string
   }
 
-  export type AuthzPermissionUpsertWithWhereUniqueWithoutApplicationInput = {
-    where: AuthzPermissionWhereUniqueInput
-    update: XOR<AuthzPermissionUpdateWithoutApplicationInput, AuthzPermissionUncheckedUpdateWithoutApplicationInput>
-    create: XOR<AuthzPermissionCreateWithoutApplicationInput, AuthzPermissionUncheckedCreateWithoutApplicationInput>
+  export type PermissionUpsertWithWhereUniqueWithoutApplicationInput = {
+    where: PermissionWhereUniqueInput
+    update: XOR<PermissionUpdateWithoutApplicationInput, PermissionUncheckedUpdateWithoutApplicationInput>
+    create: XOR<PermissionCreateWithoutApplicationInput, PermissionUncheckedCreateWithoutApplicationInput>
   }
 
-  export type AuthzPermissionUpdateWithWhereUniqueWithoutApplicationInput = {
-    where: AuthzPermissionWhereUniqueInput
-    data: XOR<AuthzPermissionUpdateWithoutApplicationInput, AuthzPermissionUncheckedUpdateWithoutApplicationInput>
+  export type PermissionUpdateWithWhereUniqueWithoutApplicationInput = {
+    where: PermissionWhereUniqueInput
+    data: XOR<PermissionUpdateWithoutApplicationInput, PermissionUncheckedUpdateWithoutApplicationInput>
   }
 
-  export type AuthzPermissionUpdateManyWithWhereWithoutApplicationInput = {
-    where: AuthzPermissionScalarWhereInput
-    data: XOR<AuthzPermissionUpdateManyMutationInput, AuthzPermissionUncheckedUpdateManyWithoutApplicationInput>
+  export type PermissionUpdateManyWithWhereWithoutApplicationInput = {
+    where: PermissionScalarWhereInput
+    data: XOR<PermissionUpdateManyMutationInput, PermissionUncheckedUpdateManyWithoutApplicationInput>
   }
 
-  export type AuthzPermissionScalarWhereInput = {
-    AND?: AuthzPermissionScalarWhereInput | AuthzPermissionScalarWhereInput[]
-    OR?: AuthzPermissionScalarWhereInput[]
-    NOT?: AuthzPermissionScalarWhereInput | AuthzPermissionScalarWhereInput[]
-    id?: StringFilter<"AuthzPermission"> | string
-    name?: StringFilter<"AuthzPermission"> | string
-    description?: StringNullableFilter<"AuthzPermission"> | string | null
-    appId?: StringNullableFilter<"AuthzPermission"> | string | null
-    scopeFor?: JsonNullableFilter<"AuthzPermission">
-    scopeLevel?: JsonNullableFilter<"AuthzPermission">
-    approvalPolicy?: StringNullableFilter<"AuthzPermission"> | string | null
-    rules?: StringNullableFilter<"AuthzPermission"> | string | null
-    status?: StringNullableFilter<"AuthzPermission"> | string | null
-    tag?: JsonNullableFilter<"AuthzPermission">
+  export type PermissionScalarWhereInput = {
+    AND?: PermissionScalarWhereInput | PermissionScalarWhereInput[]
+    OR?: PermissionScalarWhereInput[]
+    NOT?: PermissionScalarWhereInput | PermissionScalarWhereInput[]
+    id?: StringFilter<"Permission"> | string
+    name?: StringFilter<"Permission"> | string
+    description?: StringNullableFilter<"Permission"> | string | null
+    appId?: StringNullableFilter<"Permission"> | string | null
+    scopeFor?: JsonNullableFilter<"Permission">
+    scopeLevel?: JsonNullableFilter<"Permission">
+    approvalPolicy?: StringNullableFilter<"Permission"> | string | null
+    rules?: StringNullableFilter<"Permission"> | string | null
+    status?: StringNullableFilter<"Permission"> | string | null
+    tag?: JsonNullableFilter<"Permission">
   }
 
   export type RoleUpsertWithWhereUniqueWithoutApplicationInput = {
@@ -63959,7 +63959,7 @@ export namespace Prisma {
     assets?: AssetCreateNestedManyWithoutChildApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
-    authzPermissions?: AuthzPermissionCreateNestedManyWithoutApplicationInput
+    permissions?: PermissionCreateNestedManyWithoutApplicationInput
     roles?: RoleCreateNestedManyWithoutApplicationInput
     identities?: IdentityCreateNestedManyWithoutApplicationInput
     notifications?: NotificationCreateNestedManyWithoutApplicationInput
@@ -63990,7 +63990,7 @@ export namespace Prisma {
     assets?: AssetUncheckedCreateNestedManyWithoutChildApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
-    authzPermissions?: AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput
+    permissions?: PermissionUncheckedCreateNestedManyWithoutApplicationInput
     roles?: RoleUncheckedCreateNestedManyWithoutApplicationInput
     identities?: IdentityUncheckedCreateNestedManyWithoutApplicationInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutApplicationInput
@@ -64037,7 +64037,7 @@ export namespace Prisma {
     assets?: AssetUpdateManyWithoutChildApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
-    authzPermissions?: AuthzPermissionUpdateManyWithoutApplicationNestedInput
+    permissions?: PermissionUpdateManyWithoutApplicationNestedInput
     roles?: RoleUpdateManyWithoutApplicationNestedInput
     identities?: IdentityUpdateManyWithoutApplicationNestedInput
     notifications?: NotificationUpdateManyWithoutApplicationNestedInput
@@ -64068,7 +64068,7 @@ export namespace Prisma {
     assets?: AssetUncheckedUpdateManyWithoutChildApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
-    authzPermissions?: AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput
+    permissions?: PermissionUncheckedUpdateManyWithoutApplicationNestedInput
     roles?: RoleUncheckedUpdateManyWithoutApplicationNestedInput
     identities?: IdentityUncheckedUpdateManyWithoutApplicationNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutApplicationNestedInput
@@ -64249,7 +64249,7 @@ export namespace Prisma {
     assets?: AssetCreateNestedManyWithoutChildApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
-    authzPermissions?: AuthzPermissionCreateNestedManyWithoutApplicationInput
+    permissions?: PermissionCreateNestedManyWithoutApplicationInput
     roles?: RoleCreateNestedManyWithoutApplicationInput
     identities?: IdentityCreateNestedManyWithoutApplicationInput
     notifications?: NotificationCreateNestedManyWithoutApplicationInput
@@ -64280,7 +64280,7 @@ export namespace Prisma {
     assets?: AssetUncheckedCreateNestedManyWithoutChildApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
-    authzPermissions?: AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput
+    permissions?: PermissionUncheckedCreateNestedManyWithoutApplicationInput
     roles?: RoleUncheckedCreateNestedManyWithoutApplicationInput
     identities?: IdentityUncheckedCreateNestedManyWithoutApplicationInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutApplicationInput
@@ -64837,7 +64837,7 @@ export namespace Prisma {
     assets?: AssetUpdateManyWithoutChildApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
-    authzPermissions?: AuthzPermissionUpdateManyWithoutApplicationNestedInput
+    permissions?: PermissionUpdateManyWithoutApplicationNestedInput
     roles?: RoleUpdateManyWithoutApplicationNestedInput
     identities?: IdentityUpdateManyWithoutApplicationNestedInput
     notifications?: NotificationUpdateManyWithoutApplicationNestedInput
@@ -64868,7 +64868,7 @@ export namespace Prisma {
     assets?: AssetUncheckedUpdateManyWithoutChildApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
-    authzPermissions?: AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput
+    permissions?: PermissionUncheckedUpdateManyWithoutApplicationNestedInput
     roles?: RoleUncheckedUpdateManyWithoutApplicationNestedInput
     identities?: IdentityUncheckedUpdateManyWithoutApplicationNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutApplicationNestedInput
@@ -65747,7 +65747,7 @@ export namespace Prisma {
     assets?: AssetCreateNestedManyWithoutChildApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
-    authzPermissions?: AuthzPermissionCreateNestedManyWithoutApplicationInput
+    permissions?: PermissionCreateNestedManyWithoutApplicationInput
     roles?: RoleCreateNestedManyWithoutApplicationInput
     identities?: IdentityCreateNestedManyWithoutApplicationInput
     notifications?: NotificationCreateNestedManyWithoutApplicationInput
@@ -65778,7 +65778,7 @@ export namespace Prisma {
     assets?: AssetUncheckedCreateNestedManyWithoutChildApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
-    authzPermissions?: AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput
+    permissions?: PermissionUncheckedCreateNestedManyWithoutApplicationInput
     roles?: RoleUncheckedCreateNestedManyWithoutApplicationInput
     identities?: IdentityUncheckedCreateNestedManyWithoutApplicationInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutApplicationInput
@@ -65960,7 +65960,7 @@ export namespace Prisma {
     assets?: AssetUpdateManyWithoutChildApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
-    authzPermissions?: AuthzPermissionUpdateManyWithoutApplicationNestedInput
+    permissions?: PermissionUpdateManyWithoutApplicationNestedInput
     roles?: RoleUpdateManyWithoutApplicationNestedInput
     identities?: IdentityUpdateManyWithoutApplicationNestedInput
     notifications?: NotificationUpdateManyWithoutApplicationNestedInput
@@ -65991,7 +65991,7 @@ export namespace Prisma {
     assets?: AssetUncheckedUpdateManyWithoutChildApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
-    authzPermissions?: AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput
+    permissions?: PermissionUncheckedUpdateManyWithoutApplicationNestedInput
     roles?: RoleUncheckedUpdateManyWithoutApplicationNestedInput
     identities?: IdentityUncheckedUpdateManyWithoutApplicationNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutApplicationNestedInput
@@ -66038,7 +66038,7 @@ export namespace Prisma {
     accessRows?: AccessCreateNestedManyWithoutAssetApplicationInput
     assets?: AssetCreateNestedManyWithoutChildApplicationInput
     policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
-    authzPermissions?: AuthzPermissionCreateNestedManyWithoutApplicationInput
+    permissions?: PermissionCreateNestedManyWithoutApplicationInput
     roles?: RoleCreateNestedManyWithoutApplicationInput
     identities?: IdentityCreateNestedManyWithoutApplicationInput
     notifications?: NotificationCreateNestedManyWithoutApplicationInput
@@ -66069,7 +66069,7 @@ export namespace Prisma {
     accessRows?: AccessUncheckedCreateNestedManyWithoutAssetApplicationInput
     assets?: AssetUncheckedCreateNestedManyWithoutChildApplicationInput
     policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
-    authzPermissions?: AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput
+    permissions?: PermissionUncheckedCreateNestedManyWithoutApplicationInput
     roles?: RoleUncheckedCreateNestedManyWithoutApplicationInput
     identities?: IdentityUncheckedCreateNestedManyWithoutApplicationInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutApplicationInput
@@ -66116,7 +66116,7 @@ export namespace Prisma {
     accessRows?: AccessUpdateManyWithoutAssetApplicationNestedInput
     assets?: AssetUpdateManyWithoutChildApplicationNestedInput
     policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
-    authzPermissions?: AuthzPermissionUpdateManyWithoutApplicationNestedInput
+    permissions?: PermissionUpdateManyWithoutApplicationNestedInput
     roles?: RoleUpdateManyWithoutApplicationNestedInput
     identities?: IdentityUpdateManyWithoutApplicationNestedInput
     notifications?: NotificationUpdateManyWithoutApplicationNestedInput
@@ -66147,7 +66147,7 @@ export namespace Prisma {
     accessRows?: AccessUncheckedUpdateManyWithoutAssetApplicationNestedInput
     assets?: AssetUncheckedUpdateManyWithoutChildApplicationNestedInput
     policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
-    authzPermissions?: AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput
+    permissions?: PermissionUncheckedUpdateManyWithoutApplicationNestedInput
     roles?: RoleUncheckedUpdateManyWithoutApplicationNestedInput
     identities?: IdentityUncheckedUpdateManyWithoutApplicationNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutApplicationNestedInput
@@ -66178,7 +66178,7 @@ export namespace Prisma {
     accessRows?: AccessCreateNestedManyWithoutAssetApplicationInput
     assets?: AssetCreateNestedManyWithoutChildApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
-    authzPermissions?: AuthzPermissionCreateNestedManyWithoutApplicationInput
+    permissions?: PermissionCreateNestedManyWithoutApplicationInput
     roles?: RoleCreateNestedManyWithoutApplicationInput
     identities?: IdentityCreateNestedManyWithoutApplicationInput
     notifications?: NotificationCreateNestedManyWithoutApplicationInput
@@ -66209,7 +66209,7 @@ export namespace Prisma {
     accessRows?: AccessUncheckedCreateNestedManyWithoutAssetApplicationInput
     assets?: AssetUncheckedCreateNestedManyWithoutChildApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
-    authzPermissions?: AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput
+    permissions?: PermissionUncheckedCreateNestedManyWithoutApplicationInput
     roles?: RoleUncheckedCreateNestedManyWithoutApplicationInput
     identities?: IdentityUncheckedCreateNestedManyWithoutApplicationInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutApplicationInput
@@ -66256,7 +66256,7 @@ export namespace Prisma {
     accessRows?: AccessUpdateManyWithoutAssetApplicationNestedInput
     assets?: AssetUpdateManyWithoutChildApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
-    authzPermissions?: AuthzPermissionUpdateManyWithoutApplicationNestedInput
+    permissions?: PermissionUpdateManyWithoutApplicationNestedInput
     roles?: RoleUpdateManyWithoutApplicationNestedInput
     identities?: IdentityUpdateManyWithoutApplicationNestedInput
     notifications?: NotificationUpdateManyWithoutApplicationNestedInput
@@ -66287,14 +66287,14 @@ export namespace Prisma {
     accessRows?: AccessUncheckedUpdateManyWithoutAssetApplicationNestedInput
     assets?: AssetUncheckedUpdateManyWithoutChildApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
-    authzPermissions?: AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput
+    permissions?: PermissionUncheckedUpdateManyWithoutApplicationNestedInput
     roles?: RoleUncheckedUpdateManyWithoutApplicationNestedInput
     identities?: IdentityUncheckedUpdateManyWithoutApplicationNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutApplicationNestedInput
     devLogs?: ApplicationDevLogUncheckedUpdateManyWithoutApplicationNestedInput
   }
 
-  export type ApplicationCreateWithoutAuthzPermissionsInput = {
+  export type ApplicationCreateWithoutPermissionsInput = {
     id: string
     name: string
     description?: string | null
@@ -66325,7 +66325,7 @@ export namespace Prisma {
     devLogs?: ApplicationDevLogCreateNestedManyWithoutApplicationInput
   }
 
-  export type ApplicationUncheckedCreateWithoutAuthzPermissionsInput = {
+  export type ApplicationUncheckedCreateWithoutPermissionsInput = {
     id: string
     name: string
     description?: string | null
@@ -66356,9 +66356,9 @@ export namespace Prisma {
     devLogs?: ApplicationDevLogUncheckedCreateNestedManyWithoutApplicationInput
   }
 
-  export type ApplicationCreateOrConnectWithoutAuthzPermissionsInput = {
+  export type ApplicationCreateOrConnectWithoutPermissionsInput = {
     where: ApplicationWhereUniqueInput
-    create: XOR<ApplicationCreateWithoutAuthzPermissionsInput, ApplicationUncheckedCreateWithoutAuthzPermissionsInput>
+    create: XOR<ApplicationCreateWithoutPermissionsInput, ApplicationUncheckedCreateWithoutPermissionsInput>
   }
 
   export type AuthzRolePermissionMapCreateWithoutPermissionInput = {
@@ -66387,18 +66387,18 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type ApplicationUpsertWithoutAuthzPermissionsInput = {
-    update: XOR<ApplicationUpdateWithoutAuthzPermissionsInput, ApplicationUncheckedUpdateWithoutAuthzPermissionsInput>
-    create: XOR<ApplicationCreateWithoutAuthzPermissionsInput, ApplicationUncheckedCreateWithoutAuthzPermissionsInput>
+  export type ApplicationUpsertWithoutPermissionsInput = {
+    update: XOR<ApplicationUpdateWithoutPermissionsInput, ApplicationUncheckedUpdateWithoutPermissionsInput>
+    create: XOR<ApplicationCreateWithoutPermissionsInput, ApplicationUncheckedCreateWithoutPermissionsInput>
     where?: ApplicationWhereInput
   }
 
-  export type ApplicationUpdateToOneWithWhereWithoutAuthzPermissionsInput = {
+  export type ApplicationUpdateToOneWithWhereWithoutPermissionsInput = {
     where?: ApplicationWhereInput
-    data: XOR<ApplicationUpdateWithoutAuthzPermissionsInput, ApplicationUncheckedUpdateWithoutAuthzPermissionsInput>
+    data: XOR<ApplicationUpdateWithoutPermissionsInput, ApplicationUncheckedUpdateWithoutPermissionsInput>
   }
 
-  export type ApplicationUpdateWithoutAuthzPermissionsInput = {
+  export type ApplicationUpdateWithoutPermissionsInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -66429,7 +66429,7 @@ export namespace Prisma {
     devLogs?: ApplicationDevLogUpdateManyWithoutApplicationNestedInput
   }
 
-  export type ApplicationUncheckedUpdateWithoutAuthzPermissionsInput = {
+  export type ApplicationUncheckedUpdateWithoutPermissionsInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -66513,7 +66513,7 @@ export namespace Prisma {
     assets?: AssetCreateNestedManyWithoutChildApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
-    authzPermissions?: AuthzPermissionCreateNestedManyWithoutApplicationInput
+    permissions?: PermissionCreateNestedManyWithoutApplicationInput
     identities?: IdentityCreateNestedManyWithoutApplicationInput
     notifications?: NotificationCreateNestedManyWithoutApplicationInput
     devLogs?: ApplicationDevLogCreateNestedManyWithoutApplicationInput
@@ -66544,7 +66544,7 @@ export namespace Prisma {
     assets?: AssetUncheckedCreateNestedManyWithoutChildApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
-    authzPermissions?: AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput
+    permissions?: PermissionUncheckedCreateNestedManyWithoutApplicationInput
     identities?: IdentityUncheckedCreateNestedManyWithoutApplicationInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutApplicationInput
     devLogs?: ApplicationDevLogUncheckedCreateNestedManyWithoutApplicationInput
@@ -66586,7 +66586,7 @@ export namespace Prisma {
     scopeFor: string
     scopeLevel: string
     createdAt?: Date | string
-    permission: AuthzPermissionCreateNestedOneWithoutRoleMappingsInput
+    permission: PermissionCreateNestedOneWithoutRoleMappingsInput
   }
 
   export type AuthzRolePermissionMapUncheckedCreateWithoutRoleInput = {
@@ -66687,7 +66687,7 @@ export namespace Prisma {
     assets?: AssetCreateNestedManyWithoutChildApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
-    authzPermissions?: AuthzPermissionCreateNestedManyWithoutApplicationInput
+    permissions?: PermissionCreateNestedManyWithoutApplicationInput
     roles?: RoleCreateNestedManyWithoutApplicationInput
     identities?: IdentityCreateNestedManyWithoutApplicationInput
     notifications?: NotificationCreateNestedManyWithoutApplicationInput
@@ -66718,7 +66718,7 @@ export namespace Prisma {
     assets?: AssetUncheckedCreateNestedManyWithoutChildApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
-    authzPermissions?: AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput
+    permissions?: PermissionUncheckedCreateNestedManyWithoutApplicationInput
     roles?: RoleUncheckedCreateNestedManyWithoutApplicationInput
     identities?: IdentityUncheckedCreateNestedManyWithoutApplicationInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutApplicationInput
@@ -66771,7 +66771,7 @@ export namespace Prisma {
     assets?: AssetUpdateManyWithoutChildApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
-    authzPermissions?: AuthzPermissionUpdateManyWithoutApplicationNestedInput
+    permissions?: PermissionUpdateManyWithoutApplicationNestedInput
     identities?: IdentityUpdateManyWithoutApplicationNestedInput
     notifications?: NotificationUpdateManyWithoutApplicationNestedInput
     devLogs?: ApplicationDevLogUpdateManyWithoutApplicationNestedInput
@@ -66802,7 +66802,7 @@ export namespace Prisma {
     assets?: AssetUncheckedUpdateManyWithoutChildApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
-    authzPermissions?: AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput
+    permissions?: PermissionUncheckedUpdateManyWithoutApplicationNestedInput
     identities?: IdentityUncheckedUpdateManyWithoutApplicationNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutApplicationNestedInput
     devLogs?: ApplicationDevLogUncheckedUpdateManyWithoutApplicationNestedInput
@@ -66911,7 +66911,7 @@ export namespace Prisma {
     create: XOR<RoleCreateWithoutPermissionMappingsInput, RoleUncheckedCreateWithoutPermissionMappingsInput>
   }
 
-  export type AuthzPermissionCreateWithoutRoleMappingsInput = {
+  export type PermissionCreateWithoutRoleMappingsInput = {
     id?: string
     name: string
     description?: string | null
@@ -66921,10 +66921,10 @@ export namespace Prisma {
     rules?: string | null
     status?: string | null
     tag?: NullableJsonNullValueInput | InputJsonValue
-    application?: ApplicationCreateNestedOneWithoutAuthzPermissionsInput
+    application?: ApplicationCreateNestedOneWithoutPermissionsInput
   }
 
-  export type AuthzPermissionUncheckedCreateWithoutRoleMappingsInput = {
+  export type PermissionUncheckedCreateWithoutRoleMappingsInput = {
     id?: string
     name: string
     description?: string | null
@@ -66937,9 +66937,9 @@ export namespace Prisma {
     tag?: NullableJsonNullValueInput | InputJsonValue
   }
 
-  export type AuthzPermissionCreateOrConnectWithoutRoleMappingsInput = {
-    where: AuthzPermissionWhereUniqueInput
-    create: XOR<AuthzPermissionCreateWithoutRoleMappingsInput, AuthzPermissionUncheckedCreateWithoutRoleMappingsInput>
+  export type PermissionCreateOrConnectWithoutRoleMappingsInput = {
+    where: PermissionWhereUniqueInput
+    create: XOR<PermissionCreateWithoutRoleMappingsInput, PermissionUncheckedCreateWithoutRoleMappingsInput>
   }
 
   export type RoleUpsertWithoutPermissionMappingsInput = {
@@ -66987,18 +66987,18 @@ export namespace Prisma {
     defaultForApplications?: ApplicationUncheckedUpdateManyWithoutDefaultRoleNestedInput
   }
 
-  export type AuthzPermissionUpsertWithoutRoleMappingsInput = {
-    update: XOR<AuthzPermissionUpdateWithoutRoleMappingsInput, AuthzPermissionUncheckedUpdateWithoutRoleMappingsInput>
-    create: XOR<AuthzPermissionCreateWithoutRoleMappingsInput, AuthzPermissionUncheckedCreateWithoutRoleMappingsInput>
-    where?: AuthzPermissionWhereInput
+  export type PermissionUpsertWithoutRoleMappingsInput = {
+    update: XOR<PermissionUpdateWithoutRoleMappingsInput, PermissionUncheckedUpdateWithoutRoleMappingsInput>
+    create: XOR<PermissionCreateWithoutRoleMappingsInput, PermissionUncheckedCreateWithoutRoleMappingsInput>
+    where?: PermissionWhereInput
   }
 
-  export type AuthzPermissionUpdateToOneWithWhereWithoutRoleMappingsInput = {
-    where?: AuthzPermissionWhereInput
-    data: XOR<AuthzPermissionUpdateWithoutRoleMappingsInput, AuthzPermissionUncheckedUpdateWithoutRoleMappingsInput>
+  export type PermissionUpdateToOneWithWhereWithoutRoleMappingsInput = {
+    where?: PermissionWhereInput
+    data: XOR<PermissionUpdateWithoutRoleMappingsInput, PermissionUncheckedUpdateWithoutRoleMappingsInput>
   }
 
-  export type AuthzPermissionUpdateWithoutRoleMappingsInput = {
+  export type PermissionUpdateWithoutRoleMappingsInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -67008,10 +67008,10 @@ export namespace Prisma {
     rules?: NullableStringFieldUpdateOperationsInput | string | null
     status?: NullableStringFieldUpdateOperationsInput | string | null
     tag?: NullableJsonNullValueInput | InputJsonValue
-    application?: ApplicationUpdateOneWithoutAuthzPermissionsNestedInput
+    application?: ApplicationUpdateOneWithoutPermissionsNestedInput
   }
 
-  export type AuthzPermissionUncheckedUpdateWithoutRoleMappingsInput = {
+  export type PermissionUncheckedUpdateWithoutRoleMappingsInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -67777,7 +67777,7 @@ export namespace Prisma {
     assets?: AssetCreateNestedManyWithoutChildApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
-    authzPermissions?: AuthzPermissionCreateNestedManyWithoutApplicationInput
+    permissions?: PermissionCreateNestedManyWithoutApplicationInput
     roles?: RoleCreateNestedManyWithoutApplicationInput
     notifications?: NotificationCreateNestedManyWithoutApplicationInput
     devLogs?: ApplicationDevLogCreateNestedManyWithoutApplicationInput
@@ -67808,7 +67808,7 @@ export namespace Prisma {
     assets?: AssetUncheckedCreateNestedManyWithoutChildApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
-    authzPermissions?: AuthzPermissionUncheckedCreateNestedManyWithoutApplicationInput
+    permissions?: PermissionUncheckedCreateNestedManyWithoutApplicationInput
     roles?: RoleUncheckedCreateNestedManyWithoutApplicationInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutApplicationInput
     devLogs?: ApplicationDevLogUncheckedCreateNestedManyWithoutApplicationInput
@@ -67855,7 +67855,7 @@ export namespace Prisma {
     assets?: AssetUpdateManyWithoutChildApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
-    authzPermissions?: AuthzPermissionUpdateManyWithoutApplicationNestedInput
+    permissions?: PermissionUpdateManyWithoutApplicationNestedInput
     roles?: RoleUpdateManyWithoutApplicationNestedInput
     notifications?: NotificationUpdateManyWithoutApplicationNestedInput
     devLogs?: ApplicationDevLogUpdateManyWithoutApplicationNestedInput
@@ -67886,7 +67886,7 @@ export namespace Prisma {
     assets?: AssetUncheckedUpdateManyWithoutChildApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
-    authzPermissions?: AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput
+    permissions?: PermissionUncheckedUpdateManyWithoutApplicationNestedInput
     roles?: RoleUncheckedUpdateManyWithoutApplicationNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutApplicationNestedInput
     devLogs?: ApplicationDevLogUncheckedUpdateManyWithoutApplicationNestedInput
@@ -68681,7 +68681,7 @@ export namespace Prisma {
     assets?: AssetUpdateManyWithoutChildApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
-    authzPermissions?: AuthzPermissionUpdateManyWithoutApplicationNestedInput
+    permissions?: PermissionUpdateManyWithoutApplicationNestedInput
     roles?: RoleUpdateManyWithoutApplicationNestedInput
     identities?: IdentityUpdateManyWithoutApplicationNestedInput
     notifications?: NotificationUpdateManyWithoutApplicationNestedInput
@@ -68712,7 +68712,7 @@ export namespace Prisma {
     assets?: AssetUncheckedUpdateManyWithoutChildApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
-    authzPermissions?: AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput
+    permissions?: PermissionUncheckedUpdateManyWithoutApplicationNestedInput
     roles?: RoleUncheckedUpdateManyWithoutApplicationNestedInput
     identities?: IdentityUncheckedUpdateManyWithoutApplicationNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutApplicationNestedInput
@@ -69864,7 +69864,7 @@ export namespace Prisma {
     assets?: AssetUpdateManyWithoutChildApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
-    authzPermissions?: AuthzPermissionUpdateManyWithoutApplicationNestedInput
+    permissions?: PermissionUpdateManyWithoutApplicationNestedInput
     roles?: RoleUpdateManyWithoutApplicationNestedInput
     identities?: IdentityUpdateManyWithoutApplicationNestedInput
     notifications?: NotificationUpdateManyWithoutApplicationNestedInput
@@ -69895,7 +69895,7 @@ export namespace Prisma {
     assets?: AssetUncheckedUpdateManyWithoutChildApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
-    authzPermissions?: AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput
+    permissions?: PermissionUncheckedUpdateManyWithoutApplicationNestedInput
     roles?: RoleUncheckedUpdateManyWithoutApplicationNestedInput
     identities?: IdentityUncheckedUpdateManyWithoutApplicationNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutApplicationNestedInput
@@ -69999,7 +69999,7 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
-  export type AuthzPermissionCreateManyApplicationInput = {
+  export type PermissionCreateManyApplicationInput = {
     id?: string
     name: string
     description?: string | null
@@ -70088,7 +70088,7 @@ export namespace Prisma {
     assets?: AssetUpdateManyWithoutChildApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
-    authzPermissions?: AuthzPermissionUpdateManyWithoutApplicationNestedInput
+    permissions?: PermissionUpdateManyWithoutApplicationNestedInput
     roles?: RoleUpdateManyWithoutApplicationNestedInput
     identities?: IdentityUpdateManyWithoutApplicationNestedInput
     notifications?: NotificationUpdateManyWithoutApplicationNestedInput
@@ -70119,7 +70119,7 @@ export namespace Prisma {
     assets?: AssetUncheckedUpdateManyWithoutChildApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
-    authzPermissions?: AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput
+    permissions?: PermissionUncheckedUpdateManyWithoutApplicationNestedInput
     roles?: RoleUncheckedUpdateManyWithoutApplicationNestedInput
     identities?: IdentityUncheckedUpdateManyWithoutApplicationNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutApplicationNestedInput
@@ -70323,7 +70323,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type AuthzPermissionUpdateWithoutApplicationInput = {
+  export type PermissionUpdateWithoutApplicationInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -70336,7 +70336,7 @@ export namespace Prisma {
     roleMappings?: AuthzRolePermissionMapUpdateManyWithoutPermissionNestedInput
   }
 
-  export type AuthzPermissionUncheckedUpdateWithoutApplicationInput = {
+  export type PermissionUncheckedUpdateWithoutApplicationInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -70349,7 +70349,7 @@ export namespace Prisma {
     roleMappings?: AuthzRolePermissionMapUncheckedUpdateManyWithoutPermissionNestedInput
   }
 
-  export type AuthzPermissionUncheckedUpdateManyWithoutApplicationInput = {
+  export type PermissionUncheckedUpdateManyWithoutApplicationInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -70696,7 +70696,7 @@ export namespace Prisma {
     scopeFor?: StringFieldUpdateOperationsInput | string
     scopeLevel?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    permission?: AuthzPermissionUpdateOneRequiredWithoutRoleMappingsNestedInput
+    permission?: PermissionUpdateOneRequiredWithoutRoleMappingsNestedInput
   }
 
   export type AuthzRolePermissionMapUncheckedUpdateWithoutRoleInput = {
@@ -70808,7 +70808,7 @@ export namespace Prisma {
     assets?: AssetUpdateManyWithoutChildApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
-    authzPermissions?: AuthzPermissionUpdateManyWithoutApplicationNestedInput
+    permissions?: PermissionUpdateManyWithoutApplicationNestedInput
     roles?: RoleUpdateManyWithoutApplicationNestedInput
     identities?: IdentityUpdateManyWithoutApplicationNestedInput
     notifications?: NotificationUpdateManyWithoutApplicationNestedInput
@@ -70839,7 +70839,7 @@ export namespace Prisma {
     assets?: AssetUncheckedUpdateManyWithoutChildApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
-    authzPermissions?: AuthzPermissionUncheckedUpdateManyWithoutApplicationNestedInput
+    permissions?: PermissionUncheckedUpdateManyWithoutApplicationNestedInput
     roles?: RoleUncheckedUpdateManyWithoutApplicationNestedInput
     identities?: IdentityUncheckedUpdateManyWithoutApplicationNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutApplicationNestedInput

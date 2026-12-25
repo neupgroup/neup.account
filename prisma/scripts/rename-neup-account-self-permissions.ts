@@ -117,19 +117,19 @@ async function main() {
 
   await prisma.$transaction(async (tx) => {
     for (const [from, to] of RENAMES) {
-      const sourceCount = await tx.authzPermission.count({ where: { appId: APP_ID, name: from } });
-      const targetCount = await tx.authzPermission.count({ where: { appId: APP_ID, name: to } });
+      const sourceCount = await tx.permission.count({ where: { appId: APP_ID, name: from } });
+      const targetCount = await tx.permission.count({ where: { appId: APP_ID, name: to } });
 
       if (sourceCount === 0) continue;
 
       if (targetCount > 0) {
-        await tx.authzPermission.deleteMany({
+        await tx.permission.deleteMany({
           where: { appId: APP_ID, name: from },
         });
         continue;
       }
 
-      await tx.authzPermission.updateMany({
+      await tx.permission.updateMany({
         where: { appId: APP_ID, name: from },
         data: { name: to },
       });

@@ -260,7 +260,7 @@ export async function getSyncedAppPermissions(credentials: AppCredentials): Prom
   if (auth.status !== 200) return auth;
 
   try {
-    const permissions = await prisma.authzPermission.findMany({
+    const permissions = await prisma.permission.findMany({
       where: { appId: await resolvePermissionSourceId(auth.app.id) },
       orderBy: { name: 'asc' },
     });
@@ -357,7 +357,7 @@ export async function postSyncedAppPermissions(credentials: AppCredentials, inpu
       for (const permission of permissions) {
         const id = permission.id.trim();
         const name = readPermissionName(permission) as string;
-        const existingById = await tx.authzPermission.findUnique({
+        const existingById = await tx.permission.findUnique({
           where: { id },
           select: { appId: true },
         });
@@ -365,7 +365,7 @@ export async function postSyncedAppPermissions(credentials: AppCredentials, inpu
           throw new Error(`permission_id_conflict:${id}`);
         }
 
-        const existingByName = await tx.authzPermission.findFirst({
+        const existingByName = await tx.permission.findFirst({
           where: { appId: auth.app.id, name },
           select: { id: true },
         });
@@ -373,7 +373,7 @@ export async function postSyncedAppPermissions(credentials: AppCredentials, inpu
           throw new Error(`permission_name_conflict:${name}`);
         }
 
-        await tx.authzPermission.upsert({
+        await tx.permission.upsert({
           where: { id },
           update: {
             name,
@@ -512,7 +512,7 @@ export async function postSyncedAppRoles(credentials: AppCredentials, input: unk
 
         const permissionNames = normalizeStringArray(role.permissions);
         const matchedPermissions = permissionNames.length > 0
-          ? await tx.authzPermission.findMany({
+          ? await tx.permission.findMany({
               where: { appId: await resolvePermissionSourceId(auth.app.id, tx), name: { in: permissionNames } },
               select: { id: true, name: true },
             })

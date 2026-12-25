@@ -381,7 +381,7 @@ model Application {
   assets              Asset[]
   bridge              ApplicationBridge[]
   policies            ApplicationPolicy[]
-  authzPermissions    AuthzPermission[]
+  permissions         Permission[]
   roles               Role[]
   identities          Identity[]
   notifications       Notification[]
@@ -578,7 +578,7 @@ enum MemberStatus {
  * ::private end
  * ::end
  */
-model AuthzPermission {
+model Permission {
   id             String                   @id @default(uuid())
   name           String
   description    String?
@@ -592,8 +592,8 @@ model AuthzPermission {
   application    Application?             @relation(fields: [appId], references: [id])
   roleMappings   AuthzRolePermissionMap[]
 
-  @@unique([name, appId], map: "authz_permission_name_app_id_key")
-  @@map("authz_permission")
+  @@unique([name, appId], map: "permissions_name_app_id_key")
+  @@map("permissions")
 }
 
 model Role {
@@ -619,14 +619,14 @@ model Role {
 }
 
 model AuthzRolePermissionMap {
-  id           String          @id @default(uuid())
-  roleId       String          @map("role_id")
-  permissionId String          @map("permission_id")
-  scopeFor     String          @map("scope_for")
-  scopeLevel   String          @map("scope_level")
-  createdAt    DateTime        @default(now()) @map("created_at")
-  role         Role            @relation(fields: [roleId], references: [id], onDelete: Cascade, map: "authz_role_permission_map_role_id_fkey")
-  permission   AuthzPermission @relation(fields: [permissionId], references: [id], onDelete: Cascade, map: "authz_role_permission_map_permission_id_fkey")
+  id           String     @id @default(uuid())
+  roleId       String     @map("role_id")
+  permissionId String     @map("permission_id")
+  scopeFor     String     @map("scope_for")
+  scopeLevel   String     @map("scope_level")
+  createdAt    DateTime   @default(now()) @map("created_at")
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade, map: "authz_role_permission_map_role_id_fkey")
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade, map: "authz_role_permission_map_permission_id_fkey")
 
   @@unique([roleId, permissionId, scopeFor, scopeLevel], map: "authz_role_permission_map_role_permission_scope_key")
   @@index([roleId], map: "authz_role_permission_map_role_id_idx")

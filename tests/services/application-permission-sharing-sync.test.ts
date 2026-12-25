@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 const db = vi.hoisted(() => ({
   application: { findUnique: vi.fn() },
-  authzPermission: { findMany: vi.fn(), findUnique: vi.fn(), findFirst: vi.fn(), upsert: vi.fn() },
+  permission: { findMany: vi.fn(), findUnique: vi.fn(), findFirst: vi.fn(), upsert: vi.fn() },
   role: { findUnique: vi.fn(), findFirst: vi.fn(), upsert: vi.fn(), update: vi.fn(), updateMany: vi.fn() },
   access: { updateMany: vi.fn() },
   authzRolePermissionMap: { deleteMany: vi.fn(), createMany: vi.fn(), findMany: vi.fn() },
@@ -18,7 +18,7 @@ beforeEach(() => {
     ? { id: 'consumer', name: 'Consumer', description: null, appSecret: 'secret' }
     : { usePermissionFrom: where.id === 'consumer' ? 'source' : null });
   db.$transaction.mockImplementation(async (callback) => callback(db));
-  db.authzPermission.findMany.mockResolvedValue([{ id: 'source.read', name: 'read' }]);
+  db.permission.findMany.mockResolvedValue([{ id: 'source.read', name: 'read' }]);
 });
 
 describe('permission sharing bridge sync', () => {
@@ -26,7 +26,7 @@ describe('permission sharing bridge sync', () => {
     const result = await getSyncedAppPermissions(credentials);
     expect(result.status).toBe(200);
     expect(result.body).toMatchObject({ appinfo: { id: 'consumer' }, permissions: [{ id: 'source.read' }] });
-    expect(db.authzPermission.findMany).toHaveBeenCalledWith(expect.objectContaining({ where: { appId: 'source' } }));
+    expect(db.permission.findMany).toHaveBeenCalledWith(expect.objectContaining({ where: { appId: 'source' } }));
   });
   it('denies writing definitions through consumer credentials', async () => {
     const result = await postSyncedAppPermissions(credentials, [{ id: 'consumer.write', title: 'write' }]);
@@ -36,7 +36,7 @@ describe('permission sharing bridge sync', () => {
   it('keeps imported roles in the consumer while mapping source permission IDs', async () => {
     const result = await postSyncedAppRoles(credentials, [{ id: 'consumer.reader', title: 'reader', permissions: ['read'] }]);
     expect(result.status).toBe(200);
-    expect(db.authzPermission.findMany).toHaveBeenCalledWith(expect.objectContaining({ where: { appId: 'source', name: { in: ['read'] } } }));
+    expect(db.permission.findMany).toHaveBeenCalledWith(expect.objectContaining({ where: { appId: 'source', name: { in: ['read'] } } }));
     expect(db.role.upsert).toHaveBeenCalledWith(expect.objectContaining({ create: expect.objectContaining({ appId: 'consumer' }) }));
     expect(db.authzRolePermissionMap.createMany).toHaveBeenCalledWith(expect.objectContaining({ data: [expect.objectContaining({ permissionId: 'source.read', roleId: 'consumer.reader' })] }));
   });
@@ -55,6 +55,6 @@ describe('permission sharing bridge sync', () => {
   it('rejects invalid consumer credentials before reading source permissions', async () => {
     const result = await getSyncedAppPermissions({ ...credentials, neupAppSecret: 'wrong' });
     expect(result.status).toBe(401);
-    expect(db.authzPermission.findMany).not.toHaveBeenCalled();
+    expect(db.permission.findMany).not.toHaveBeenCalled();
   });
 });

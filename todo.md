@@ -36,7 +36,7 @@
 - [ ] Replace or upgrade `access.guide.md`, which still documents old portfolio-era fields and no longer matches the current Prisma `Account` / `Member` / `Asset` / `Access` schema.
 - [ ] Fix the remaining authz tooling path drift from `logica/...` to `neup.logica/...`, especially `package.json` `getRoles` / `postRoles` and the export/post helper scripts that still target the old snapshot tree.
 - [ ] Finish the repo-wide permission literal migration from suffixed names like `.self` / `.managed` / `.root` to the new unsuffixed permission names in page/service declarations and old Prisma maintenance scripts such as `prisma/scripts/runner-neupaccount.ts`.
-- [ ] Remove stale `application.basics.edit` references from `prisma/scripts/runner-neupaccount.ts`; the live `neup.account` `authz_permission` row was deleted, but the old runner can reinsert it during a rebuild.
+- [ ] Remove stale `application.basics.edit` references from `prisma/scripts/runner-neupaccount.ts`; the live `neup.account` `permissions` row was deleted, but the old runner can reinsert it during a rebuild.
 - [ ] Add a Neup documentation block for `app/(manage)/config/socials/social-links-manager.tsx`, which currently exposes the socials editor UI without structured source-owned documentation.
 - [ ] Upgrade `core/helpers/link.ts` to `documentation.guide.md` with Neup documentation blocks instead of plain comments, including the URL-param and request-protocol helpers merged from `urlHelper.ts`.
 - [ ] Add a Neup documentation block for `core/helpers/request-url.ts`, which now owns server-side URL parameter and request protocol helpers without structured source-owned documentation.

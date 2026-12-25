@@ -311,7 +311,7 @@ Fields:
 > created_at: DateTime, default: now();
 .. app_id references application.id;
 
-Table: authz_permission, Model: AuthzPermission
+Table: permissions, Model: Permission
 Fields:
 > id: String, primary key, default: uuid();
 > name: String;
@@ -349,7 +349,7 @@ Fields:
 > scope_level: String;
 > created_at: DateTime, default: now();
 .. role_id references roles.id;
-.. permission_id references authz_permission.id;
+.. permission_id references permissions.id;
 
 Table: authz_assets_access_grant, Model: AuthzAssetsAccessGrant
 Fields:

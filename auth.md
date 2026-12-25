@@ -14,7 +14,7 @@ The unified permission system should make one authorization path responsible for
 3. Resolve the protected resource through `assets`.
 4. Resolve the grant through `access`.
 5. Resolve the assigned role through `authz_role`.
-6. Resolve role permissions through `authz_role_permission_map` and `authz_permission`.
+6. Resolve role permissions through `authz_role_permission_map` and `permissions`.
 7. Evaluate active status, temporary expiry, scope rules, and approval rules before allowing the action.
 
 The system should avoid duplicated business logic. Permission definitions and role definitions live in authz tables. Access rows and role assignment rows materialize who has what role over which asset.
@@ -200,7 +200,7 @@ action: change the table name and also change the dev log payload and make it st
 
 
 =======>done
-table: `authz_permission`
+table: `permissions`
 purpose: Canonical permission catalog for application and system permissions.
 
 id: `String`, not nullable, primary key, default `uuid()`.
@@ -240,7 +240,7 @@ purpose: Canonical many-to-many mapping from roles to permissions with scope met
 
 id: `String`, not nullable, primary key, default `uuid()`.
 role_id: `String`, not nullable, references `authz_role.id` with cascade delete.
-permission_id: `String`, not nullable, references `authz_permission.id` with cascade delete.
+permission_id: `String`, not nullable, references `permissions.id` with cascade delete.
 scope_for: `String`, not nullable.
 scope_level: `String`, not nullable.
 created_at: `DateTime`, not nullable, default `now()`.
@@ -588,9 +588,9 @@ The `application_dev_log` table stores application API request logs, response st
 
 Authorization definition data answers "what permissions and roles exist?"
 
-### `authz_permission`
+### `permissions`
 
-The `authz_permission` table is the canonical permission catalog.
+The `permissions` table is the canonical permission catalog.
 
 Important fields:
 
@@ -827,7 +827,7 @@ Runtime checks should follow this order:
 6. Resolve active `access` rows for `memberId + assetId + accessApplicationId` or the closest indexed denormalized fields.
 7. Reject inactive or expired `member`, `assets`, `access`, and role assignment rows.
 8. Load the assigned `authz_role`.
-9. Load permissions from `authz_role_permission_map` joined to `authz_permission`.
+9. Load permissions from `authz_role_permission_map` joined to `permissions`.
 10. Apply scope, approval, status, and rule checks.
 11. Return allow or deny with the correct HTTP status code.
 
@@ -857,7 +857,7 @@ When revoking access:
 | Login methods and credentials | `authn_method` |
 | Active sessions | `authn_session` |
 | Temporary auth flows | `authn_request` |
-| Permission definitions | `authz_permission` |
+| Permission definitions | `permissions` |
 | Role definitions | `authz_role` |
 | Role-to-permission mappings | `authz_role_permission_map` |
 | Subject membership | `member` |

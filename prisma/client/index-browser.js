@@ -423,7 +423,7 @@ exports.Prisma.ApplicationPolicyScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
-exports.Prisma.AuthzPermissionScalarFieldEnum = {
+exports.Prisma.PermissionScalarFieldEnum = {
   id: 'id',
   name: 'name',
   description: 'description',
@@ -567,7 +567,7 @@ exports.Prisma.ModelName = {
   Connection: 'Connection',
   ApplicationBridge: 'ApplicationBridge',
   ApplicationPolicy: 'ApplicationPolicy',
-  AuthzPermission: 'AuthzPermission',
+  Permission: 'Permission',
   Role: 'Role',
   AuthzRolePermissionMap: 'AuthzRolePermissionMap',
   AuthzAssetsAccessGrant: 'AuthzAssetsAccessGrant',

@@ -11,7 +11,7 @@ Fields:
 > linkedAccountId: String, nullable;
 .. linkedAccountId references accounts.id;
 
-Table: linked_accounts, Model: LinkedAccount
+Table: integrations, Model: Integration
 Fields:
 > id: String, primary key, default: uuid();
 > platform: String;
@@ -144,7 +144,7 @@ Fields:
 .. account_id references accounts.id;
 .. done_by references accounts.id;
 
-Table: contact, Model: Contact
+Table: contacts, Model: Contact
 Fields:
 > id: String, primary key, default: uuid();
 > accountId: String;

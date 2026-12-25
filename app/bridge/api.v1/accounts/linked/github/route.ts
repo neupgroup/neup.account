@@ -24,7 +24,7 @@ Send the account auth token in the JSON body as `token` or in the `Authorization
 
 ::private
 
-The route validates the first-party `auth_account` session, reads the latest `linked_accounts` GitHub payload for that account, extracts the OAuth access token, and encrypts it with `keys/communication/github/public.pem`.
+The route validates the first-party `auth_account` session, reads the latest `integrations` GitHub payload for that account, extracts the OAuth access token, and encrypts it with `keys/communication/github/public.pem`.
 
 ::private end
 

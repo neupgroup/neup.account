@@ -167,7 +167,7 @@ export async function storeLinkedAccount(input: StoreLinkedAccountInput): Promis
 
     const id = randomUUID();
     const rows = await prisma.$queryRaw<Array<{ id: string }>>(Prisma.sql`
-      INSERT INTO "linked_accounts" (
+      INSERT INTO "integrations" (
         "id",
         "platform",
         "created_on",
@@ -220,7 +220,7 @@ export async function getLatestLinkedAccount(
    * ::end
    */
   try {
-    const record = await prisma.linkedAccount.findFirst({
+    const record = await prisma.integration.findFirst({
       where: { ownerId, platform },
       orderBy: { createdOn: 'desc' },
       select: {
@@ -274,7 +274,7 @@ export async function getLatestLinkedAccountTokenRecord(
    * ::end
    */
   try {
-    const record = await prisma.linkedAccount.findFirst({
+    const record = await prisma.integration.findFirst({
       where: { ownerId, platform },
       orderBy: { createdOn: 'desc' },
       select: {

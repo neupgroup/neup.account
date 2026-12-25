@@ -132,7 +132,7 @@ exports.Prisma.AccountScalarFieldEnum = {
   linkedAccountId: 'linkedAccountId'
 };
 
-exports.Prisma.LinkedAccountScalarFieldEnum = {
+exports.Prisma.IntegrationScalarFieldEnum = {
   id: 'id',
   platform: 'platform',
   createdOn: 'createdOn',
@@ -531,7 +531,7 @@ exports.PortfolioMemberRole = exports.$Enums.PortfolioMemberRole = {
 
 exports.Prisma.ModelName = {
   Account: 'Account',
-  LinkedAccount: 'LinkedAccount',
+  Integration: 'Integration',
   Portfolio: 'Portfolio',
   Asset: 'Asset',
   Member: 'Member',

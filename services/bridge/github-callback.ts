@@ -27,7 +27,7 @@ Pass `ownerId` in the callback payload when there is no active `auth_account` se
 
 ::private
 
-The route persists the callback payload, then redirects the browser back to the linked-accounts page. The full inbound payload is stored in `linked_accounts.token_data`.
+The route persists the callback payload, then redirects the browser back to the linked-accounts page. The full inbound payload is stored in `integrations.token_data`.
 
 ::private end
 

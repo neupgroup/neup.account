@@ -45,8 +45,8 @@ model Account {
   childOwnerships         AccountOwnership[]       @relation("ParentAccount")
   linkedAccount           Account?                 @relation("LinkedAccount", fields: [linkedAccountId], references: [id])
   linkedFrom              Account[]                @relation("LinkedAccount")
-  connectedLinkedAccounts LinkedAccount[]          @relation("LinkedAccountConnectedBy")
-  ownedLinkedAccounts     LinkedAccount[]          @relation("LinkedAccountOwner")
+  connectedLinkedAccounts Integration[]             @relation("LinkedAccountConnectedBy")
+  ownedLinkedAccounts     Integration[]             @relation("LinkedAccountOwner")
   resources               Resource[]               @relation("ResourceAccount")
   uploadedResources       Resource[]               @relation("ResourceUploader")
 
@@ -57,7 +57,7 @@ model Account {
   @@map("accounts")
 }
 
-model LinkedAccount {
+model Integration {
   id          String   @id @default(uuid())
   platform    String
   createdOn   DateTime @default(now()) @map("created_on")
@@ -66,13 +66,13 @@ model LinkedAccount {
   moreDetails Json?    @map("more_details")
   tokenData   Json     @map("token_data")
 
-  connectedByAccount Account @relation("LinkedAccountConnectedBy", fields: [connectedBy], references: [id], onDelete: Cascade, map: "linked_accounts_connected_by_fkey")
-  ownerAccount       Account @relation("LinkedAccountOwner", fields: [ownerId], references: [id], onDelete: Cascade, map: "linked_accounts_owner_id_fkey")
+  connectedByAccount Account @relation("LinkedAccountConnectedBy", fields: [connectedBy], references: [id], onDelete: Cascade, map: "integrations_connected_by_fkey")
+  ownerAccount       Account @relation("LinkedAccountOwner", fields: [ownerId], references: [id], onDelete: Cascade, map: "integrations_owner_id_fkey")
 
-  @@index([platform], map: "linked_accounts_platform_idx")
-  @@index([connectedBy], map: "linked_accounts_connected_by_idx")
-  @@index([ownerId], map: "linked_accounts_owner_id_idx")
-  @@map("linked_accounts")
+  @@index([platform], map: "integrations_platform_idx")
+  @@index([connectedBy], map: "integrations_connected_by_idx")
+  @@index([ownerId], map: "integrations_owner_id_idx")
+  @@map("integrations")
 }
 
 model Portfolio {
@@ -295,7 +295,7 @@ model Contact {
   value       String
   account     Account @relation(fields: [accountId], references: [id], map: "contacts_accountId_fkey")
 
-  @@map("contact")
+  @@map("contacts")
 }
 
 model NeupId {

@@ -410,7 +410,7 @@ refreshes_on: `DateTime`, not nullable.
 valid_till: `DateTime`, not nullable.
 details: `Json`, not nullable, default `[]`.
 
-table: `contact`
+table: `contacts`
 purpose: Contact and login-address records associated with accounts.
 
 id: `String`, not nullable, primary key, default `uuid()`.

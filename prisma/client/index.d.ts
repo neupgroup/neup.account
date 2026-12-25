@@ -19,10 +19,10 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
  */
 export type Account = $Result.DefaultSelection<Prisma.$AccountPayload>
 /**
- * Model LinkedAccount
+ * Model Integration
  * 
  */
-export type LinkedAccount = $Result.DefaultSelection<Prisma.$LinkedAccountPayload>
+export type Integration = $Result.DefaultSelection<Prisma.$IntegrationPayload>
 /**
  * Model Portfolio
  * 
@@ -408,14 +408,14 @@ export class PrismaClient<
   get account(): Prisma.AccountDelegate<ExtArgs, ClientOptions>;
 
   /**
-   * `prisma.linkedAccount`: Exposes CRUD operations for the **LinkedAccount** model.
+   * `prisma.integration`: Exposes CRUD operations for the **Integration** model.
     * Example usage:
     * ```ts
-    * // Fetch zero or more LinkedAccounts
-    * const linkedAccounts = await prisma.linkedAccount.findMany()
+    * // Fetch zero or more Integrations
+    * const integrations = await prisma.integration.findMany()
     * ```
     */
-  get linkedAccount(): Prisma.LinkedAccountDelegate<ExtArgs, ClientOptions>;
+  get integration(): Prisma.IntegrationDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.portfolio`: Exposes CRUD operations for the **Portfolio** model.
@@ -1174,7 +1174,7 @@ export namespace Prisma {
 
   export const ModelName: {
     Account: 'Account',
-    LinkedAccount: 'LinkedAccount',
+    Integration: 'Integration',
     Portfolio: 'Portfolio',
     Asset: 'Asset',
     Member: 'Member',
@@ -1221,7 +1221,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "account" | "linkedAccount" | "portfolio" | "asset" | "member" | "resource" | "accountTypeIndividual" | "accountTypeBrand" | "systemConfig" | "authnRequest" | "activity" | "notification" | "request" | "family" | "familyMember" | "verification" | "contact" | "neupId" | "authnMethod" | "authnSession" | "applicationProvider" | "application" | "applicationDevlog" | "access" | "accountOwnership" | "connection" | "applicationBridge" | "applicationPolicy" | "permission" | "role" | "rolePermission" | "permit" | "identity"
+      modelProps: "account" | "integration" | "portfolio" | "asset" | "member" | "resource" | "accountTypeIndividual" | "accountTypeBrand" | "systemConfig" | "authnRequest" | "activity" | "notification" | "request" | "family" | "familyMember" | "verification" | "contact" | "neupId" | "authnMethod" | "authnSession" | "applicationProvider" | "application" | "applicationDevlog" | "access" | "accountOwnership" | "connection" | "applicationBridge" | "applicationPolicy" | "permission" | "role" | "rolePermission" | "permit" | "identity"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1299,77 +1299,77 @@ export namespace Prisma {
           }
         }
       }
-      LinkedAccount: {
-        payload: Prisma.$LinkedAccountPayload<ExtArgs>
-        fields: Prisma.LinkedAccountFieldRefs
+      Integration: {
+        payload: Prisma.$IntegrationPayload<ExtArgs>
+        fields: Prisma.IntegrationFieldRefs
         operations: {
           findUnique: {
-            args: Prisma.LinkedAccountFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$LinkedAccountPayload> | null
+            args: Prisma.IntegrationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationPayload> | null
           }
           findUniqueOrThrow: {
-            args: Prisma.LinkedAccountFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$LinkedAccountPayload>
+            args: Prisma.IntegrationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationPayload>
           }
           findFirst: {
-            args: Prisma.LinkedAccountFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$LinkedAccountPayload> | null
+            args: Prisma.IntegrationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationPayload> | null
           }
           findFirstOrThrow: {
-            args: Prisma.LinkedAccountFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$LinkedAccountPayload>
+            args: Prisma.IntegrationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationPayload>
           }
           findMany: {
-            args: Prisma.LinkedAccountFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$LinkedAccountPayload>[]
+            args: Prisma.IntegrationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationPayload>[]
           }
           create: {
-            args: Prisma.LinkedAccountCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$LinkedAccountPayload>
+            args: Prisma.IntegrationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationPayload>
           }
           createMany: {
-            args: Prisma.LinkedAccountCreateManyArgs<ExtArgs>
+            args: Prisma.IntegrationCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
           createManyAndReturn: {
-            args: Prisma.LinkedAccountCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$LinkedAccountPayload>[]
+            args: Prisma.IntegrationCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationPayload>[]
           }
           delete: {
-            args: Prisma.LinkedAccountDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$LinkedAccountPayload>
+            args: Prisma.IntegrationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationPayload>
           }
           update: {
-            args: Prisma.LinkedAccountUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$LinkedAccountPayload>
+            args: Prisma.IntegrationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationPayload>
           }
           deleteMany: {
-            args: Prisma.LinkedAccountDeleteManyArgs<ExtArgs>
+            args: Prisma.IntegrationDeleteManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateMany: {
-            args: Prisma.LinkedAccountUpdateManyArgs<ExtArgs>
+            args: Prisma.IntegrationUpdateManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateManyAndReturn: {
-            args: Prisma.LinkedAccountUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$LinkedAccountPayload>[]
+            args: Prisma.IntegrationUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationPayload>[]
           }
           upsert: {
-            args: Prisma.LinkedAccountUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$LinkedAccountPayload>
+            args: Prisma.IntegrationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationPayload>
           }
           aggregate: {
-            args: Prisma.LinkedAccountAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateLinkedAccount>
+            args: Prisma.IntegrationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateIntegration>
           }
           groupBy: {
-            args: Prisma.LinkedAccountGroupByArgs<ExtArgs>
-            result: $Utils.Optional<LinkedAccountGroupByOutputType>[]
+            args: Prisma.IntegrationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<IntegrationGroupByOutputType>[]
           }
           count: {
-            args: Prisma.LinkedAccountCountArgs<ExtArgs>
-            result: $Utils.Optional<LinkedAccountCountAggregateOutputType> | number
+            args: Prisma.IntegrationCountArgs<ExtArgs>
+            result: $Utils.Optional<IntegrationCountAggregateOutputType> | number
           }
         }
       }
@@ -3791,7 +3791,7 @@ export namespace Prisma {
   }
   export type GlobalOmitConfig = {
     account?: AccountOmit
-    linkedAccount?: LinkedAccountOmit
+    integration?: IntegrationOmit
     portfolio?: PortfolioOmit
     asset?: AssetOmit
     member?: MemberOmit
@@ -4135,14 +4135,14 @@ export namespace Prisma {
    * AccountCountOutputType without action
    */
   export type AccountCountOutputTypeCountConnectedLinkedAccountsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: LinkedAccountWhereInput
+    where?: IntegrationWhereInput
   }
 
   /**
    * AccountCountOutputType without action
    */
   export type AccountCountOutputTypeCountOwnedLinkedAccountsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: LinkedAccountWhereInput
+    where?: IntegrationWhereInput
   }
 
   /**
@@ -4929,8 +4929,8 @@ export namespace Prisma {
       childOwnerships: Prisma.$AccountOwnershipPayload<ExtArgs>[]
       linkedAccount: Prisma.$AccountPayload<ExtArgs> | null
       linkedFrom: Prisma.$AccountPayload<ExtArgs>[]
-      connectedLinkedAccounts: Prisma.$LinkedAccountPayload<ExtArgs>[]
-      ownedLinkedAccounts: Prisma.$LinkedAccountPayload<ExtArgs>[]
+      connectedLinkedAccounts: Prisma.$IntegrationPayload<ExtArgs>[]
+      ownedLinkedAccounts: Prisma.$IntegrationPayload<ExtArgs>[]
       resources: Prisma.$ResourcePayload<ExtArgs>[]
       uploadedResources: Prisma.$ResourcePayload<ExtArgs>[]
       receivedRequests: Prisma.$RequestPayload<ExtArgs>[]
@@ -5367,8 +5367,8 @@ export namespace Prisma {
     childOwnerships<T extends Account$childOwnershipsArgs<ExtArgs> = {}>(args?: Subset<T, Account$childOwnershipsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountOwnershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     linkedAccount<T extends Account$linkedAccountArgs<ExtArgs> = {}>(args?: Subset<T, Account$linkedAccountArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     linkedFrom<T extends Account$linkedFromArgs<ExtArgs> = {}>(args?: Subset<T, Account$linkedFromArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    connectedLinkedAccounts<T extends Account$connectedLinkedAccountsArgs<ExtArgs> = {}>(args?: Subset<T, Account$connectedLinkedAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LinkedAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    ownedLinkedAccounts<T extends Account$ownedLinkedAccountsArgs<ExtArgs> = {}>(args?: Subset<T, Account$ownedLinkedAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LinkedAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    connectedLinkedAccounts<T extends Account$connectedLinkedAccountsArgs<ExtArgs> = {}>(args?: Subset<T, Account$connectedLinkedAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IntegrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    ownedLinkedAccounts<T extends Account$ownedLinkedAccountsArgs<ExtArgs> = {}>(args?: Subset<T, Account$ownedLinkedAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IntegrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     resources<T extends Account$resourcesArgs<ExtArgs> = {}>(args?: Subset<T, Account$resourcesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ResourcePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     uploadedResources<T extends Account$uploadedResourcesArgs<ExtArgs> = {}>(args?: Subset<T, Account$uploadedResourcesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ResourcePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     receivedRequests<T extends Account$receivedRequestsArgs<ExtArgs> = {}>(args?: Subset<T, Account$receivedRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -6421,23 +6421,23 @@ export namespace Prisma {
    */
   export type Account$connectedLinkedAccountsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the LinkedAccount
+     * Select specific fields to fetch from the Integration
      */
-    select?: LinkedAccountSelect<ExtArgs> | null
+    select?: IntegrationSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the LinkedAccount
+     * Omit specific fields from the Integration
      */
-    omit?: LinkedAccountOmit<ExtArgs> | null
+    omit?: IntegrationOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: LinkedAccountInclude<ExtArgs> | null
-    where?: LinkedAccountWhereInput
-    orderBy?: LinkedAccountOrderByWithRelationInput | LinkedAccountOrderByWithRelationInput[]
-    cursor?: LinkedAccountWhereUniqueInput
+    include?: IntegrationInclude<ExtArgs> | null
+    where?: IntegrationWhereInput
+    orderBy?: IntegrationOrderByWithRelationInput | IntegrationOrderByWithRelationInput[]
+    cursor?: IntegrationWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: LinkedAccountScalarFieldEnum | LinkedAccountScalarFieldEnum[]
+    distinct?: IntegrationScalarFieldEnum | IntegrationScalarFieldEnum[]
   }
 
   /**
@@ -6445,23 +6445,23 @@ export namespace Prisma {
    */
   export type Account$ownedLinkedAccountsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the LinkedAccount
+     * Select specific fields to fetch from the Integration
      */
-    select?: LinkedAccountSelect<ExtArgs> | null
+    select?: IntegrationSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the LinkedAccount
+     * Omit specific fields from the Integration
      */
-    omit?: LinkedAccountOmit<ExtArgs> | null
+    omit?: IntegrationOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: LinkedAccountInclude<ExtArgs> | null
-    where?: LinkedAccountWhereInput
-    orderBy?: LinkedAccountOrderByWithRelationInput | LinkedAccountOrderByWithRelationInput[]
-    cursor?: LinkedAccountWhereUniqueInput
+    include?: IntegrationInclude<ExtArgs> | null
+    where?: IntegrationWhereInput
+    orderBy?: IntegrationOrderByWithRelationInput | IntegrationOrderByWithRelationInput[]
+    cursor?: IntegrationWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: LinkedAccountScalarFieldEnum | LinkedAccountScalarFieldEnum[]
+    distinct?: IntegrationScalarFieldEnum | IntegrationScalarFieldEnum[]
   }
 
   /**
@@ -6604,16 +6604,16 @@ export namespace Prisma {
 
 
   /**
-   * Model LinkedAccount
+   * Model Integration
    */
 
-  export type AggregateLinkedAccount = {
-    _count: LinkedAccountCountAggregateOutputType | null
-    _min: LinkedAccountMinAggregateOutputType | null
-    _max: LinkedAccountMaxAggregateOutputType | null
+  export type AggregateIntegration = {
+    _count: IntegrationCountAggregateOutputType | null
+    _min: IntegrationMinAggregateOutputType | null
+    _max: IntegrationMaxAggregateOutputType | null
   }
 
-  export type LinkedAccountMinAggregateOutputType = {
+  export type IntegrationMinAggregateOutputType = {
     id: string | null
     platform: string | null
     createdOn: Date | null
@@ -6621,7 +6621,7 @@ export namespace Prisma {
     ownerId: string | null
   }
 
-  export type LinkedAccountMaxAggregateOutputType = {
+  export type IntegrationMaxAggregateOutputType = {
     id: string | null
     platform: string | null
     createdOn: Date | null
@@ -6629,7 +6629,7 @@ export namespace Prisma {
     ownerId: string | null
   }
 
-  export type LinkedAccountCountAggregateOutputType = {
+  export type IntegrationCountAggregateOutputType = {
     id: number
     platform: number
     createdOn: number
@@ -6641,7 +6641,7 @@ export namespace Prisma {
   }
 
 
-  export type LinkedAccountMinAggregateInputType = {
+  export type IntegrationMinAggregateInputType = {
     id?: true
     platform?: true
     createdOn?: true
@@ -6649,7 +6649,7 @@ export namespace Prisma {
     ownerId?: true
   }
 
-  export type LinkedAccountMaxAggregateInputType = {
+  export type IntegrationMaxAggregateInputType = {
     id?: true
     platform?: true
     createdOn?: true
@@ -6657,7 +6657,7 @@ export namespace Prisma {
     ownerId?: true
   }
 
-  export type LinkedAccountCountAggregateInputType = {
+  export type IntegrationCountAggregateInputType = {
     id?: true
     platform?: true
     createdOn?: true
@@ -6668,79 +6668,79 @@ export namespace Prisma {
     _all?: true
   }
 
-  export type LinkedAccountAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IntegrationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which LinkedAccount to aggregate.
+     * Filter which Integration to aggregate.
      */
-    where?: LinkedAccountWhereInput
+    where?: IntegrationWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of LinkedAccounts to fetch.
+     * Determine the order of Integrations to fetch.
      */
-    orderBy?: LinkedAccountOrderByWithRelationInput | LinkedAccountOrderByWithRelationInput[]
+    orderBy?: IntegrationOrderByWithRelationInput | IntegrationOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
      * Sets the start position
      */
-    cursor?: LinkedAccountWhereUniqueInput
+    cursor?: IntegrationWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` LinkedAccounts from the position of the cursor.
+     * Take `±n` Integrations from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` LinkedAccounts.
+     * Skip the first `n` Integrations.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
-     * Count returned LinkedAccounts
+     * Count returned Integrations
     **/
-    _count?: true | LinkedAccountCountAggregateInputType
+    _count?: true | IntegrationCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the minimum value
     **/
-    _min?: LinkedAccountMinAggregateInputType
+    _min?: IntegrationMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the maximum value
     **/
-    _max?: LinkedAccountMaxAggregateInputType
+    _max?: IntegrationMaxAggregateInputType
   }
 
-  export type GetLinkedAccountAggregateType<T extends LinkedAccountAggregateArgs> = {
-        [P in keyof T & keyof AggregateLinkedAccount]: P extends '_count' | 'count'
+  export type GetIntegrationAggregateType<T extends IntegrationAggregateArgs> = {
+        [P in keyof T & keyof AggregateIntegration]: P extends '_count' | 'count'
       ? T[P] extends true
         ? number
-        : GetScalarType<T[P], AggregateLinkedAccount[P]>
-      : GetScalarType<T[P], AggregateLinkedAccount[P]>
+        : GetScalarType<T[P], AggregateIntegration[P]>
+      : GetScalarType<T[P], AggregateIntegration[P]>
   }
 
 
 
 
-  export type LinkedAccountGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: LinkedAccountWhereInput
-    orderBy?: LinkedAccountOrderByWithAggregationInput | LinkedAccountOrderByWithAggregationInput[]
-    by: LinkedAccountScalarFieldEnum[] | LinkedAccountScalarFieldEnum
-    having?: LinkedAccountScalarWhereWithAggregatesInput
+  export type IntegrationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: IntegrationWhereInput
+    orderBy?: IntegrationOrderByWithAggregationInput | IntegrationOrderByWithAggregationInput[]
+    by: IntegrationScalarFieldEnum[] | IntegrationScalarFieldEnum
+    having?: IntegrationScalarWhereWithAggregatesInput
     take?: number
     skip?: number
-    _count?: LinkedAccountCountAggregateInputType | true
-    _min?: LinkedAccountMinAggregateInputType
-    _max?: LinkedAccountMaxAggregateInputType
+    _count?: IntegrationCountAggregateInputType | true
+    _min?: IntegrationMinAggregateInputType
+    _max?: IntegrationMaxAggregateInputType
   }
 
-  export type LinkedAccountGroupByOutputType = {
+  export type IntegrationGroupByOutputType = {
     id: string
     platform: string
     createdOn: Date
@@ -6748,26 +6748,26 @@ export namespace Prisma {
     ownerId: string
     moreDetails: JsonValue | null
     tokenData: JsonValue
-    _count: LinkedAccountCountAggregateOutputType | null
-    _min: LinkedAccountMinAggregateOutputType | null
-    _max: LinkedAccountMaxAggregateOutputType | null
+    _count: IntegrationCountAggregateOutputType | null
+    _min: IntegrationMinAggregateOutputType | null
+    _max: IntegrationMaxAggregateOutputType | null
   }
 
-  type GetLinkedAccountGroupByPayload<T extends LinkedAccountGroupByArgs> = Prisma.PrismaPromise<
+  type GetIntegrationGroupByPayload<T extends IntegrationGroupByArgs> = Prisma.PrismaPromise<
     Array<
-      PickEnumerable<LinkedAccountGroupByOutputType, T['by']> &
+      PickEnumerable<IntegrationGroupByOutputType, T['by']> &
         {
-          [P in ((keyof T) & (keyof LinkedAccountGroupByOutputType))]: P extends '_count'
+          [P in ((keyof T) & (keyof IntegrationGroupByOutputType))]: P extends '_count'
             ? T[P] extends boolean
               ? number
-              : GetScalarType<T[P], LinkedAccountGroupByOutputType[P]>
-            : GetScalarType<T[P], LinkedAccountGroupByOutputType[P]>
+              : GetScalarType<T[P], IntegrationGroupByOutputType[P]>
+            : GetScalarType<T[P], IntegrationGroupByOutputType[P]>
         }
       >
     >
 
 
-  export type LinkedAccountSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type IntegrationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     platform?: boolean
     createdOn?: boolean
@@ -6777,9 +6777,9 @@ export namespace Prisma {
     tokenData?: boolean
     connectedByAccount?: boolean | AccountDefaultArgs<ExtArgs>
     ownerAccount?: boolean | AccountDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["linkedAccount"]>
+  }, ExtArgs["result"]["integration"]>
 
-  export type LinkedAccountSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type IntegrationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     platform?: boolean
     createdOn?: boolean
@@ -6789,9 +6789,9 @@ export namespace Prisma {
     tokenData?: boolean
     connectedByAccount?: boolean | AccountDefaultArgs<ExtArgs>
     ownerAccount?: boolean | AccountDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["linkedAccount"]>
+  }, ExtArgs["result"]["integration"]>
 
-  export type LinkedAccountSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type IntegrationSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     platform?: boolean
     createdOn?: boolean
@@ -6801,9 +6801,9 @@ export namespace Prisma {
     tokenData?: boolean
     connectedByAccount?: boolean | AccountDefaultArgs<ExtArgs>
     ownerAccount?: boolean | AccountDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["linkedAccount"]>
+  }, ExtArgs["result"]["integration"]>
 
-  export type LinkedAccountSelectScalar = {
+  export type IntegrationSelectScalar = {
     id?: boolean
     platform?: boolean
     createdOn?: boolean
@@ -6813,22 +6813,22 @@ export namespace Prisma {
     tokenData?: boolean
   }
 
-  export type LinkedAccountOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "platform" | "createdOn" | "connectedBy" | "ownerId" | "moreDetails" | "tokenData", ExtArgs["result"]["linkedAccount"]>
-  export type LinkedAccountInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IntegrationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "platform" | "createdOn" | "connectedBy" | "ownerId" | "moreDetails" | "tokenData", ExtArgs["result"]["integration"]>
+  export type IntegrationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     connectedByAccount?: boolean | AccountDefaultArgs<ExtArgs>
     ownerAccount?: boolean | AccountDefaultArgs<ExtArgs>
   }
-  export type LinkedAccountIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IntegrationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     connectedByAccount?: boolean | AccountDefaultArgs<ExtArgs>
     ownerAccount?: boolean | AccountDefaultArgs<ExtArgs>
   }
-  export type LinkedAccountIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IntegrationIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     connectedByAccount?: boolean | AccountDefaultArgs<ExtArgs>
     ownerAccount?: boolean | AccountDefaultArgs<ExtArgs>
   }
 
-  export type $LinkedAccountPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "LinkedAccount"
+  export type $IntegrationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Integration"
     objects: {
       connectedByAccount: Prisma.$AccountPayload<ExtArgs>
       ownerAccount: Prisma.$AccountPayload<ExtArgs>
@@ -6841,136 +6841,136 @@ export namespace Prisma {
       ownerId: string
       moreDetails: Prisma.JsonValue | null
       tokenData: Prisma.JsonValue
-    }, ExtArgs["result"]["linkedAccount"]>
+    }, ExtArgs["result"]["integration"]>
     composites: {}
   }
 
-  type LinkedAccountGetPayload<S extends boolean | null | undefined | LinkedAccountDefaultArgs> = $Result.GetResult<Prisma.$LinkedAccountPayload, S>
+  type IntegrationGetPayload<S extends boolean | null | undefined | IntegrationDefaultArgs> = $Result.GetResult<Prisma.$IntegrationPayload, S>
 
-  type LinkedAccountCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<LinkedAccountFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: LinkedAccountCountAggregateInputType | true
+  type IntegrationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<IntegrationFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: IntegrationCountAggregateInputType | true
     }
 
-  export interface LinkedAccountDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['LinkedAccount'], meta: { name: 'LinkedAccount' } }
+  export interface IntegrationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Integration'], meta: { name: 'Integration' } }
     /**
-     * Find zero or one LinkedAccount that matches the filter.
-     * @param {LinkedAccountFindUniqueArgs} args - Arguments to find a LinkedAccount
+     * Find zero or one Integration that matches the filter.
+     * @param {IntegrationFindUniqueArgs} args - Arguments to find a Integration
      * @example
-     * // Get one LinkedAccount
-     * const linkedAccount = await prisma.linkedAccount.findUnique({
+     * // Get one Integration
+     * const integration = await prisma.integration.findUnique({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUnique<T extends LinkedAccountFindUniqueArgs>(args: SelectSubset<T, LinkedAccountFindUniqueArgs<ExtArgs>>): Prisma__LinkedAccountClient<$Result.GetResult<Prisma.$LinkedAccountPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findUnique<T extends IntegrationFindUniqueArgs>(args: SelectSubset<T, IntegrationFindUniqueArgs<ExtArgs>>): Prisma__IntegrationClient<$Result.GetResult<Prisma.$IntegrationPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one LinkedAccount that matches the filter or throw an error with `error.code='P2025'`
+     * Find one Integration that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
-     * @param {LinkedAccountFindUniqueOrThrowArgs} args - Arguments to find a LinkedAccount
+     * @param {IntegrationFindUniqueOrThrowArgs} args - Arguments to find a Integration
      * @example
-     * // Get one LinkedAccount
-     * const linkedAccount = await prisma.linkedAccount.findUniqueOrThrow({
+     * // Get one Integration
+     * const integration = await prisma.integration.findUniqueOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUniqueOrThrow<T extends LinkedAccountFindUniqueOrThrowArgs>(args: SelectSubset<T, LinkedAccountFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LinkedAccountClient<$Result.GetResult<Prisma.$LinkedAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findUniqueOrThrow<T extends IntegrationFindUniqueOrThrowArgs>(args: SelectSubset<T, IntegrationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__IntegrationClient<$Result.GetResult<Prisma.$IntegrationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first LinkedAccount that matches the filter.
+     * Find the first Integration that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {LinkedAccountFindFirstArgs} args - Arguments to find a LinkedAccount
+     * @param {IntegrationFindFirstArgs} args - Arguments to find a Integration
      * @example
-     * // Get one LinkedAccount
-     * const linkedAccount = await prisma.linkedAccount.findFirst({
+     * // Get one Integration
+     * const integration = await prisma.integration.findFirst({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirst<T extends LinkedAccountFindFirstArgs>(args?: SelectSubset<T, LinkedAccountFindFirstArgs<ExtArgs>>): Prisma__LinkedAccountClient<$Result.GetResult<Prisma.$LinkedAccountPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findFirst<T extends IntegrationFindFirstArgs>(args?: SelectSubset<T, IntegrationFindFirstArgs<ExtArgs>>): Prisma__IntegrationClient<$Result.GetResult<Prisma.$IntegrationPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first LinkedAccount that matches the filter or
+     * Find the first Integration that matches the filter or
      * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {LinkedAccountFindFirstOrThrowArgs} args - Arguments to find a LinkedAccount
+     * @param {IntegrationFindFirstOrThrowArgs} args - Arguments to find a Integration
      * @example
-     * // Get one LinkedAccount
-     * const linkedAccount = await prisma.linkedAccount.findFirstOrThrow({
+     * // Get one Integration
+     * const integration = await prisma.integration.findFirstOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirstOrThrow<T extends LinkedAccountFindFirstOrThrowArgs>(args?: SelectSubset<T, LinkedAccountFindFirstOrThrowArgs<ExtArgs>>): Prisma__LinkedAccountClient<$Result.GetResult<Prisma.$LinkedAccountPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findFirstOrThrow<T extends IntegrationFindFirstOrThrowArgs>(args?: SelectSubset<T, IntegrationFindFirstOrThrowArgs<ExtArgs>>): Prisma__IntegrationClient<$Result.GetResult<Prisma.$IntegrationPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find zero or more LinkedAccounts that matches the filter.
+     * Find zero or more Integrations that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {LinkedAccountFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @param {IntegrationFindManyArgs} args - Arguments to filter and select certain fields only.
      * @example
-     * // Get all LinkedAccounts
-     * const linkedAccounts = await prisma.linkedAccount.findMany()
+     * // Get all Integrations
+     * const integrations = await prisma.integration.findMany()
      * 
-     * // Get first 10 LinkedAccounts
-     * const linkedAccounts = await prisma.linkedAccount.findMany({ take: 10 })
+     * // Get first 10 Integrations
+     * const integrations = await prisma.integration.findMany({ take: 10 })
      * 
      * // Only select the `id`
-     * const linkedAccountWithIdOnly = await prisma.linkedAccount.findMany({ select: { id: true } })
+     * const integrationWithIdOnly = await prisma.integration.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends LinkedAccountFindManyArgs>(args?: SelectSubset<T, LinkedAccountFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LinkedAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+    findMany<T extends IntegrationFindManyArgs>(args?: SelectSubset<T, IntegrationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IntegrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
-     * Create a LinkedAccount.
-     * @param {LinkedAccountCreateArgs} args - Arguments to create a LinkedAccount.
+     * Create a Integration.
+     * @param {IntegrationCreateArgs} args - Arguments to create a Integration.
      * @example
-     * // Create one LinkedAccount
-     * const LinkedAccount = await prisma.linkedAccount.create({
+     * // Create one Integration
+     * const Integration = await prisma.integration.create({
      *   data: {
-     *     // ... data to create a LinkedAccount
+     *     // ... data to create a Integration
      *   }
      * })
      * 
      */
-    create<T extends LinkedAccountCreateArgs>(args: SelectSubset<T, LinkedAccountCreateArgs<ExtArgs>>): Prisma__LinkedAccountClient<$Result.GetResult<Prisma.$LinkedAccountPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    create<T extends IntegrationCreateArgs>(args: SelectSubset<T, IntegrationCreateArgs<ExtArgs>>): Prisma__IntegrationClient<$Result.GetResult<Prisma.$IntegrationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Create many LinkedAccounts.
-     * @param {LinkedAccountCreateManyArgs} args - Arguments to create many LinkedAccounts.
+     * Create many Integrations.
+     * @param {IntegrationCreateManyArgs} args - Arguments to create many Integrations.
      * @example
-     * // Create many LinkedAccounts
-     * const linkedAccount = await prisma.linkedAccount.createMany({
+     * // Create many Integrations
+     * const integration = await prisma.integration.createMany({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      *     
      */
-    createMany<T extends LinkedAccountCreateManyArgs>(args?: SelectSubset<T, LinkedAccountCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    createMany<T extends IntegrationCreateManyArgs>(args?: SelectSubset<T, IntegrationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create many LinkedAccounts and returns the data saved in the database.
-     * @param {LinkedAccountCreateManyAndReturnArgs} args - Arguments to create many LinkedAccounts.
+     * Create many Integrations and returns the data saved in the database.
+     * @param {IntegrationCreateManyAndReturnArgs} args - Arguments to create many Integrations.
      * @example
-     * // Create many LinkedAccounts
-     * const linkedAccount = await prisma.linkedAccount.createManyAndReturn({
+     * // Create many Integrations
+     * const integration = await prisma.integration.createManyAndReturn({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      * 
-     * // Create many LinkedAccounts and only return the `id`
-     * const linkedAccountWithIdOnly = await prisma.linkedAccount.createManyAndReturn({
+     * // Create many Integrations and only return the `id`
+     * const integrationWithIdOnly = await prisma.integration.createManyAndReturn({
      *   select: { id: true },
      *   data: [
      *     // ... provide data here
@@ -6980,28 +6980,28 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    createManyAndReturn<T extends LinkedAccountCreateManyAndReturnArgs>(args?: SelectSubset<T, LinkedAccountCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LinkedAccountPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+    createManyAndReturn<T extends IntegrationCreateManyAndReturnArgs>(args?: SelectSubset<T, IntegrationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IntegrationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Delete a LinkedAccount.
-     * @param {LinkedAccountDeleteArgs} args - Arguments to delete one LinkedAccount.
+     * Delete a Integration.
+     * @param {IntegrationDeleteArgs} args - Arguments to delete one Integration.
      * @example
-     * // Delete one LinkedAccount
-     * const LinkedAccount = await prisma.linkedAccount.delete({
+     * // Delete one Integration
+     * const Integration = await prisma.integration.delete({
      *   where: {
-     *     // ... filter to delete one LinkedAccount
+     *     // ... filter to delete one Integration
      *   }
      * })
      * 
      */
-    delete<T extends LinkedAccountDeleteArgs>(args: SelectSubset<T, LinkedAccountDeleteArgs<ExtArgs>>): Prisma__LinkedAccountClient<$Result.GetResult<Prisma.$LinkedAccountPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    delete<T extends IntegrationDeleteArgs>(args: SelectSubset<T, IntegrationDeleteArgs<ExtArgs>>): Prisma__IntegrationClient<$Result.GetResult<Prisma.$IntegrationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Update one LinkedAccount.
-     * @param {LinkedAccountUpdateArgs} args - Arguments to update one LinkedAccount.
+     * Update one Integration.
+     * @param {IntegrationUpdateArgs} args - Arguments to update one Integration.
      * @example
-     * // Update one LinkedAccount
-     * const linkedAccount = await prisma.linkedAccount.update({
+     * // Update one Integration
+     * const integration = await prisma.integration.update({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -7011,30 +7011,30 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends LinkedAccountUpdateArgs>(args: SelectSubset<T, LinkedAccountUpdateArgs<ExtArgs>>): Prisma__LinkedAccountClient<$Result.GetResult<Prisma.$LinkedAccountPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    update<T extends IntegrationUpdateArgs>(args: SelectSubset<T, IntegrationUpdateArgs<ExtArgs>>): Prisma__IntegrationClient<$Result.GetResult<Prisma.$IntegrationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Delete zero or more LinkedAccounts.
-     * @param {LinkedAccountDeleteManyArgs} args - Arguments to filter LinkedAccounts to delete.
+     * Delete zero or more Integrations.
+     * @param {IntegrationDeleteManyArgs} args - Arguments to filter Integrations to delete.
      * @example
-     * // Delete a few LinkedAccounts
-     * const { count } = await prisma.linkedAccount.deleteMany({
+     * // Delete a few Integrations
+     * const { count } = await prisma.integration.deleteMany({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      * 
      */
-    deleteMany<T extends LinkedAccountDeleteManyArgs>(args?: SelectSubset<T, LinkedAccountDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    deleteMany<T extends IntegrationDeleteManyArgs>(args?: SelectSubset<T, IntegrationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more LinkedAccounts.
+     * Update zero or more Integrations.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {LinkedAccountUpdateManyArgs} args - Arguments to update one or more rows.
+     * @param {IntegrationUpdateManyArgs} args - Arguments to update one or more rows.
      * @example
-     * // Update many LinkedAccounts
-     * const linkedAccount = await prisma.linkedAccount.updateMany({
+     * // Update many Integrations
+     * const integration = await prisma.integration.updateMany({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -7044,14 +7044,14 @@ export namespace Prisma {
      * })
      * 
      */
-    updateMany<T extends LinkedAccountUpdateManyArgs>(args: SelectSubset<T, LinkedAccountUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    updateMany<T extends IntegrationUpdateManyArgs>(args: SelectSubset<T, IntegrationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more LinkedAccounts and returns the data updated in the database.
-     * @param {LinkedAccountUpdateManyAndReturnArgs} args - Arguments to update many LinkedAccounts.
+     * Update zero or more Integrations and returns the data updated in the database.
+     * @param {IntegrationUpdateManyAndReturnArgs} args - Arguments to update many Integrations.
      * @example
-     * // Update many LinkedAccounts
-     * const linkedAccount = await prisma.linkedAccount.updateManyAndReturn({
+     * // Update many Integrations
+     * const integration = await prisma.integration.updateManyAndReturn({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -7060,8 +7060,8 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more LinkedAccounts and only return the `id`
-     * const linkedAccountWithIdOnly = await prisma.linkedAccount.updateManyAndReturn({
+     * // Update zero or more Integrations and only return the `id`
+     * const integrationWithIdOnly = await prisma.integration.updateManyAndReturn({
      *   select: { id: true },
      *   where: {
      *     // ... provide filter here
@@ -7074,56 +7074,56 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    updateManyAndReturn<T extends LinkedAccountUpdateManyAndReturnArgs>(args: SelectSubset<T, LinkedAccountUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LinkedAccountPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+    updateManyAndReturn<T extends IntegrationUpdateManyAndReturnArgs>(args: SelectSubset<T, IntegrationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IntegrationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Create or update one LinkedAccount.
-     * @param {LinkedAccountUpsertArgs} args - Arguments to update or create a LinkedAccount.
+     * Create or update one Integration.
+     * @param {IntegrationUpsertArgs} args - Arguments to update or create a Integration.
      * @example
-     * // Update or create a LinkedAccount
-     * const linkedAccount = await prisma.linkedAccount.upsert({
+     * // Update or create a Integration
+     * const integration = await prisma.integration.upsert({
      *   create: {
-     *     // ... data to create a LinkedAccount
+     *     // ... data to create a Integration
      *   },
      *   update: {
      *     // ... in case it already exists, update
      *   },
      *   where: {
-     *     // ... the filter for the LinkedAccount we want to update
+     *     // ... the filter for the Integration we want to update
      *   }
      * })
      */
-    upsert<T extends LinkedAccountUpsertArgs>(args: SelectSubset<T, LinkedAccountUpsertArgs<ExtArgs>>): Prisma__LinkedAccountClient<$Result.GetResult<Prisma.$LinkedAccountPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    upsert<T extends IntegrationUpsertArgs>(args: SelectSubset<T, IntegrationUpsertArgs<ExtArgs>>): Prisma__IntegrationClient<$Result.GetResult<Prisma.$IntegrationPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
-     * Count the number of LinkedAccounts.
+     * Count the number of Integrations.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {LinkedAccountCountArgs} args - Arguments to filter LinkedAccounts to count.
+     * @param {IntegrationCountArgs} args - Arguments to filter Integrations to count.
      * @example
-     * // Count the number of LinkedAccounts
-     * const count = await prisma.linkedAccount.count({
+     * // Count the number of Integrations
+     * const count = await prisma.integration.count({
      *   where: {
-     *     // ... the filter for the LinkedAccounts we want to count
+     *     // ... the filter for the Integrations we want to count
      *   }
      * })
     **/
-    count<T extends LinkedAccountCountArgs>(
-      args?: Subset<T, LinkedAccountCountArgs>,
+    count<T extends IntegrationCountArgs>(
+      args?: Subset<T, IntegrationCountArgs>,
     ): Prisma.PrismaPromise<
       T extends $Utils.Record<'select', any>
         ? T['select'] extends true
           ? number
-          : GetScalarType<T['select'], LinkedAccountCountAggregateOutputType>
+          : GetScalarType<T['select'], IntegrationCountAggregateOutputType>
         : number
     >
 
     /**
-     * Allows you to perform aggregations operations on a LinkedAccount.
+     * Allows you to perform aggregations operations on a Integration.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {LinkedAccountAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @param {IntegrationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
      * @example
      * // Ordered by age ascending
      * // Where email contains prisma.io
@@ -7143,13 +7143,13 @@ export namespace Prisma {
      *   take: 10,
      * })
     **/
-    aggregate<T extends LinkedAccountAggregateArgs>(args: Subset<T, LinkedAccountAggregateArgs>): Prisma.PrismaPromise<GetLinkedAccountAggregateType<T>>
+    aggregate<T extends IntegrationAggregateArgs>(args: Subset<T, IntegrationAggregateArgs>): Prisma.PrismaPromise<GetIntegrationAggregateType<T>>
 
     /**
-     * Group by LinkedAccount.
+     * Group by Integration.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {LinkedAccountGroupByArgs} args - Group by arguments.
+     * @param {IntegrationGroupByArgs} args - Group by arguments.
      * @example
      * // Group by city, order by createdAt, get count
      * const result = await prisma.user.groupBy({
@@ -7164,14 +7164,14 @@ export namespace Prisma {
      * 
     **/
     groupBy<
-      T extends LinkedAccountGroupByArgs,
+      T extends IntegrationGroupByArgs,
       HasSelectOrTake extends Or<
         Extends<'skip', Keys<T>>,
         Extends<'take', Keys<T>>
       >,
       OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: LinkedAccountGroupByArgs['orderBy'] }
-        : { orderBy?: LinkedAccountGroupByArgs['orderBy'] },
+        ? { orderBy: IntegrationGroupByArgs['orderBy'] }
+        : { orderBy?: IntegrationGroupByArgs['orderBy'] },
       OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
       ByFields extends MaybeTupleToUnion<T['by']>,
       ByValid extends Has<ByFields, OrderFields>,
@@ -7220,20 +7220,20 @@ export namespace Prisma {
             ? never
             : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
         }[OrderFields]
-    >(args: SubsetIntersection<T, LinkedAccountGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetLinkedAccountGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+    >(args: SubsetIntersection<T, IntegrationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetIntegrationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
   /**
-   * Fields of the LinkedAccount model
+   * Fields of the Integration model
    */
-  readonly fields: LinkedAccountFieldRefs;
+  readonly fields: IntegrationFieldRefs;
   }
 
   /**
-   * The delegate class that acts as a "Promise-like" for LinkedAccount.
+   * The delegate class that acts as a "Promise-like" for Integration.
    * Why is this prefixed with `Prisma__`?
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__LinkedAccountClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__IntegrationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     connectedByAccount<T extends AccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AccountDefaultArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     ownerAccount<T extends AccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AccountDefaultArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
@@ -7263,432 +7263,432 @@ export namespace Prisma {
 
 
   /**
-   * Fields of the LinkedAccount model
+   * Fields of the Integration model
    */
-  interface LinkedAccountFieldRefs {
-    readonly id: FieldRef<"LinkedAccount", 'String'>
-    readonly platform: FieldRef<"LinkedAccount", 'String'>
-    readonly createdOn: FieldRef<"LinkedAccount", 'DateTime'>
-    readonly connectedBy: FieldRef<"LinkedAccount", 'String'>
-    readonly ownerId: FieldRef<"LinkedAccount", 'String'>
-    readonly moreDetails: FieldRef<"LinkedAccount", 'Json'>
-    readonly tokenData: FieldRef<"LinkedAccount", 'Json'>
+  interface IntegrationFieldRefs {
+    readonly id: FieldRef<"Integration", 'String'>
+    readonly platform: FieldRef<"Integration", 'String'>
+    readonly createdOn: FieldRef<"Integration", 'DateTime'>
+    readonly connectedBy: FieldRef<"Integration", 'String'>
+    readonly ownerId: FieldRef<"Integration", 'String'>
+    readonly moreDetails: FieldRef<"Integration", 'Json'>
+    readonly tokenData: FieldRef<"Integration", 'Json'>
   }
     
 
   // Custom InputTypes
   /**
-   * LinkedAccount findUnique
+   * Integration findUnique
    */
-  export type LinkedAccountFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IntegrationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the LinkedAccount
+     * Select specific fields to fetch from the Integration
      */
-    select?: LinkedAccountSelect<ExtArgs> | null
+    select?: IntegrationSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the LinkedAccount
+     * Omit specific fields from the Integration
      */
-    omit?: LinkedAccountOmit<ExtArgs> | null
+    omit?: IntegrationOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: LinkedAccountInclude<ExtArgs> | null
+    include?: IntegrationInclude<ExtArgs> | null
     /**
-     * Filter, which LinkedAccount to fetch.
+     * Filter, which Integration to fetch.
      */
-    where: LinkedAccountWhereUniqueInput
+    where: IntegrationWhereUniqueInput
   }
 
   /**
-   * LinkedAccount findUniqueOrThrow
+   * Integration findUniqueOrThrow
    */
-  export type LinkedAccountFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IntegrationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the LinkedAccount
+     * Select specific fields to fetch from the Integration
      */
-    select?: LinkedAccountSelect<ExtArgs> | null
+    select?: IntegrationSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the LinkedAccount
+     * Omit specific fields from the Integration
      */
-    omit?: LinkedAccountOmit<ExtArgs> | null
+    omit?: IntegrationOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: LinkedAccountInclude<ExtArgs> | null
+    include?: IntegrationInclude<ExtArgs> | null
     /**
-     * Filter, which LinkedAccount to fetch.
+     * Filter, which Integration to fetch.
      */
-    where: LinkedAccountWhereUniqueInput
+    where: IntegrationWhereUniqueInput
   }
 
   /**
-   * LinkedAccount findFirst
+   * Integration findFirst
    */
-  export type LinkedAccountFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IntegrationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the LinkedAccount
+     * Select specific fields to fetch from the Integration
      */
-    select?: LinkedAccountSelect<ExtArgs> | null
+    select?: IntegrationSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the LinkedAccount
+     * Omit specific fields from the Integration
      */
-    omit?: LinkedAccountOmit<ExtArgs> | null
+    omit?: IntegrationOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: LinkedAccountInclude<ExtArgs> | null
+    include?: IntegrationInclude<ExtArgs> | null
     /**
-     * Filter, which LinkedAccount to fetch.
+     * Filter, which Integration to fetch.
      */
-    where?: LinkedAccountWhereInput
+    where?: IntegrationWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of LinkedAccounts to fetch.
+     * Determine the order of Integrations to fetch.
      */
-    orderBy?: LinkedAccountOrderByWithRelationInput | LinkedAccountOrderByWithRelationInput[]
+    orderBy?: IntegrationOrderByWithRelationInput | IntegrationOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for LinkedAccounts.
+     * Sets the position for searching for Integrations.
      */
-    cursor?: LinkedAccountWhereUniqueInput
+    cursor?: IntegrationWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` LinkedAccounts from the position of the cursor.
+     * Take `±n` Integrations from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` LinkedAccounts.
+     * Skip the first `n` Integrations.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of LinkedAccounts.
+     * Filter by unique combinations of Integrations.
      */
-    distinct?: LinkedAccountScalarFieldEnum | LinkedAccountScalarFieldEnum[]
+    distinct?: IntegrationScalarFieldEnum | IntegrationScalarFieldEnum[]
   }
 
   /**
-   * LinkedAccount findFirstOrThrow
+   * Integration findFirstOrThrow
    */
-  export type LinkedAccountFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IntegrationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the LinkedAccount
+     * Select specific fields to fetch from the Integration
      */
-    select?: LinkedAccountSelect<ExtArgs> | null
+    select?: IntegrationSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the LinkedAccount
+     * Omit specific fields from the Integration
      */
-    omit?: LinkedAccountOmit<ExtArgs> | null
+    omit?: IntegrationOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: LinkedAccountInclude<ExtArgs> | null
+    include?: IntegrationInclude<ExtArgs> | null
     /**
-     * Filter, which LinkedAccount to fetch.
+     * Filter, which Integration to fetch.
      */
-    where?: LinkedAccountWhereInput
+    where?: IntegrationWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of LinkedAccounts to fetch.
+     * Determine the order of Integrations to fetch.
      */
-    orderBy?: LinkedAccountOrderByWithRelationInput | LinkedAccountOrderByWithRelationInput[]
+    orderBy?: IntegrationOrderByWithRelationInput | IntegrationOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for LinkedAccounts.
+     * Sets the position for searching for Integrations.
      */
-    cursor?: LinkedAccountWhereUniqueInput
+    cursor?: IntegrationWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` LinkedAccounts from the position of the cursor.
+     * Take `±n` Integrations from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` LinkedAccounts.
+     * Skip the first `n` Integrations.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of LinkedAccounts.
+     * Filter by unique combinations of Integrations.
      */
-    distinct?: LinkedAccountScalarFieldEnum | LinkedAccountScalarFieldEnum[]
+    distinct?: IntegrationScalarFieldEnum | IntegrationScalarFieldEnum[]
   }
 
   /**
-   * LinkedAccount findMany
+   * Integration findMany
    */
-  export type LinkedAccountFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IntegrationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the LinkedAccount
+     * Select specific fields to fetch from the Integration
      */
-    select?: LinkedAccountSelect<ExtArgs> | null
+    select?: IntegrationSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the LinkedAccount
+     * Omit specific fields from the Integration
      */
-    omit?: LinkedAccountOmit<ExtArgs> | null
+    omit?: IntegrationOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: LinkedAccountInclude<ExtArgs> | null
+    include?: IntegrationInclude<ExtArgs> | null
     /**
-     * Filter, which LinkedAccounts to fetch.
+     * Filter, which Integrations to fetch.
      */
-    where?: LinkedAccountWhereInput
+    where?: IntegrationWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of LinkedAccounts to fetch.
+     * Determine the order of Integrations to fetch.
      */
-    orderBy?: LinkedAccountOrderByWithRelationInput | LinkedAccountOrderByWithRelationInput[]
+    orderBy?: IntegrationOrderByWithRelationInput | IntegrationOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for listing LinkedAccounts.
+     * Sets the position for listing Integrations.
      */
-    cursor?: LinkedAccountWhereUniqueInput
+    cursor?: IntegrationWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` LinkedAccounts from the position of the cursor.
+     * Take `±n` Integrations from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` LinkedAccounts.
+     * Skip the first `n` Integrations.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of LinkedAccounts.
+     * Filter by unique combinations of Integrations.
      */
-    distinct?: LinkedAccountScalarFieldEnum | LinkedAccountScalarFieldEnum[]
+    distinct?: IntegrationScalarFieldEnum | IntegrationScalarFieldEnum[]
   }
 
   /**
-   * LinkedAccount create
+   * Integration create
    */
-  export type LinkedAccountCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IntegrationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the LinkedAccount
+     * Select specific fields to fetch from the Integration
      */
-    select?: LinkedAccountSelect<ExtArgs> | null
+    select?: IntegrationSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the LinkedAccount
+     * Omit specific fields from the Integration
      */
-    omit?: LinkedAccountOmit<ExtArgs> | null
+    omit?: IntegrationOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: LinkedAccountInclude<ExtArgs> | null
+    include?: IntegrationInclude<ExtArgs> | null
     /**
-     * The data needed to create a LinkedAccount.
+     * The data needed to create a Integration.
      */
-    data: XOR<LinkedAccountCreateInput, LinkedAccountUncheckedCreateInput>
+    data: XOR<IntegrationCreateInput, IntegrationUncheckedCreateInput>
   }
 
   /**
-   * LinkedAccount createMany
+   * Integration createMany
    */
-  export type LinkedAccountCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IntegrationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to create many LinkedAccounts.
+     * The data used to create many Integrations.
      */
-    data: LinkedAccountCreateManyInput | LinkedAccountCreateManyInput[]
+    data: IntegrationCreateManyInput | IntegrationCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * LinkedAccount createManyAndReturn
+   * Integration createManyAndReturn
    */
-  export type LinkedAccountCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IntegrationCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the LinkedAccount
+     * Select specific fields to fetch from the Integration
      */
-    select?: LinkedAccountSelectCreateManyAndReturn<ExtArgs> | null
+    select?: IntegrationSelectCreateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the LinkedAccount
+     * Omit specific fields from the Integration
      */
-    omit?: LinkedAccountOmit<ExtArgs> | null
+    omit?: IntegrationOmit<ExtArgs> | null
     /**
-     * The data used to create many LinkedAccounts.
+     * The data used to create many Integrations.
      */
-    data: LinkedAccountCreateManyInput | LinkedAccountCreateManyInput[]
+    data: IntegrationCreateManyInput | IntegrationCreateManyInput[]
     skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: LinkedAccountIncludeCreateManyAndReturn<ExtArgs> | null
+    include?: IntegrationIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
-   * LinkedAccount update
+   * Integration update
    */
-  export type LinkedAccountUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IntegrationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the LinkedAccount
+     * Select specific fields to fetch from the Integration
      */
-    select?: LinkedAccountSelect<ExtArgs> | null
+    select?: IntegrationSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the LinkedAccount
+     * Omit specific fields from the Integration
      */
-    omit?: LinkedAccountOmit<ExtArgs> | null
+    omit?: IntegrationOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: LinkedAccountInclude<ExtArgs> | null
+    include?: IntegrationInclude<ExtArgs> | null
     /**
-     * The data needed to update a LinkedAccount.
+     * The data needed to update a Integration.
      */
-    data: XOR<LinkedAccountUpdateInput, LinkedAccountUncheckedUpdateInput>
+    data: XOR<IntegrationUpdateInput, IntegrationUncheckedUpdateInput>
     /**
-     * Choose, which LinkedAccount to update.
+     * Choose, which Integration to update.
      */
-    where: LinkedAccountWhereUniqueInput
+    where: IntegrationWhereUniqueInput
   }
 
   /**
-   * LinkedAccount updateMany
+   * Integration updateMany
    */
-  export type LinkedAccountUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IntegrationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to update LinkedAccounts.
+     * The data used to update Integrations.
      */
-    data: XOR<LinkedAccountUpdateManyMutationInput, LinkedAccountUncheckedUpdateManyInput>
+    data: XOR<IntegrationUpdateManyMutationInput, IntegrationUncheckedUpdateManyInput>
     /**
-     * Filter which LinkedAccounts to update
+     * Filter which Integrations to update
      */
-    where?: LinkedAccountWhereInput
+    where?: IntegrationWhereInput
     /**
-     * Limit how many LinkedAccounts to update.
+     * Limit how many Integrations to update.
      */
     limit?: number
   }
 
   /**
-   * LinkedAccount updateManyAndReturn
+   * Integration updateManyAndReturn
    */
-  export type LinkedAccountUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IntegrationUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the LinkedAccount
+     * Select specific fields to fetch from the Integration
      */
-    select?: LinkedAccountSelectUpdateManyAndReturn<ExtArgs> | null
+    select?: IntegrationSelectUpdateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the LinkedAccount
+     * Omit specific fields from the Integration
      */
-    omit?: LinkedAccountOmit<ExtArgs> | null
+    omit?: IntegrationOmit<ExtArgs> | null
     /**
-     * The data used to update LinkedAccounts.
+     * The data used to update Integrations.
      */
-    data: XOR<LinkedAccountUpdateManyMutationInput, LinkedAccountUncheckedUpdateManyInput>
+    data: XOR<IntegrationUpdateManyMutationInput, IntegrationUncheckedUpdateManyInput>
     /**
-     * Filter which LinkedAccounts to update
+     * Filter which Integrations to update
      */
-    where?: LinkedAccountWhereInput
+    where?: IntegrationWhereInput
     /**
-     * Limit how many LinkedAccounts to update.
+     * Limit how many Integrations to update.
      */
     limit?: number
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: LinkedAccountIncludeUpdateManyAndReturn<ExtArgs> | null
+    include?: IntegrationIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
-   * LinkedAccount upsert
+   * Integration upsert
    */
-  export type LinkedAccountUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IntegrationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the LinkedAccount
+     * Select specific fields to fetch from the Integration
      */
-    select?: LinkedAccountSelect<ExtArgs> | null
+    select?: IntegrationSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the LinkedAccount
+     * Omit specific fields from the Integration
      */
-    omit?: LinkedAccountOmit<ExtArgs> | null
+    omit?: IntegrationOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: LinkedAccountInclude<ExtArgs> | null
+    include?: IntegrationInclude<ExtArgs> | null
     /**
-     * The filter to search for the LinkedAccount to update in case it exists.
+     * The filter to search for the Integration to update in case it exists.
      */
-    where: LinkedAccountWhereUniqueInput
+    where: IntegrationWhereUniqueInput
     /**
-     * In case the LinkedAccount found by the `where` argument doesn't exist, create a new LinkedAccount with this data.
+     * In case the Integration found by the `where` argument doesn't exist, create a new Integration with this data.
      */
-    create: XOR<LinkedAccountCreateInput, LinkedAccountUncheckedCreateInput>
+    create: XOR<IntegrationCreateInput, IntegrationUncheckedCreateInput>
     /**
-     * In case the LinkedAccount was found with the provided `where` argument, update it with this data.
+     * In case the Integration was found with the provided `where` argument, update it with this data.
      */
-    update: XOR<LinkedAccountUpdateInput, LinkedAccountUncheckedUpdateInput>
+    update: XOR<IntegrationUpdateInput, IntegrationUncheckedUpdateInput>
   }
 
   /**
-   * LinkedAccount delete
+   * Integration delete
    */
-  export type LinkedAccountDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IntegrationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the LinkedAccount
+     * Select specific fields to fetch from the Integration
      */
-    select?: LinkedAccountSelect<ExtArgs> | null
+    select?: IntegrationSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the LinkedAccount
+     * Omit specific fields from the Integration
      */
-    omit?: LinkedAccountOmit<ExtArgs> | null
+    omit?: IntegrationOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: LinkedAccountInclude<ExtArgs> | null
+    include?: IntegrationInclude<ExtArgs> | null
     /**
-     * Filter which LinkedAccount to delete.
+     * Filter which Integration to delete.
      */
-    where: LinkedAccountWhereUniqueInput
+    where: IntegrationWhereUniqueInput
   }
 
   /**
-   * LinkedAccount deleteMany
+   * Integration deleteMany
    */
-  export type LinkedAccountDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IntegrationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which LinkedAccounts to delete
+     * Filter which Integrations to delete
      */
-    where?: LinkedAccountWhereInput
+    where?: IntegrationWhereInput
     /**
-     * Limit how many LinkedAccounts to delete.
+     * Limit how many Integrations to delete.
      */
     limit?: number
   }
 
   /**
-   * LinkedAccount without action
+   * Integration without action
    */
-  export type LinkedAccountDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type IntegrationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the LinkedAccount
+     * Select specific fields to fetch from the Integration
      */
-    select?: LinkedAccountSelect<ExtArgs> | null
+    select?: IntegrationSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the LinkedAccount
+     * Omit specific fields from the Integration
      */
-    omit?: LinkedAccountOmit<ExtArgs> | null
+    omit?: IntegrationOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: LinkedAccountInclude<ExtArgs> | null
+    include?: IntegrationInclude<ExtArgs> | null
   }
 
 
@@ -42860,7 +42860,7 @@ export namespace Prisma {
   export type AccountScalarFieldEnum = (typeof AccountScalarFieldEnum)[keyof typeof AccountScalarFieldEnum]
 
 
-  export const LinkedAccountScalarFieldEnum: {
+  export const IntegrationScalarFieldEnum: {
     id: 'id',
     platform: 'platform',
     createdOn: 'createdOn',
@@ -42870,7 +42870,7 @@ export namespace Prisma {
     tokenData: 'tokenData'
   };
 
-  export type LinkedAccountScalarFieldEnum = (typeof LinkedAccountScalarFieldEnum)[keyof typeof LinkedAccountScalarFieldEnum]
+  export type IntegrationScalarFieldEnum = (typeof IntegrationScalarFieldEnum)[keyof typeof IntegrationScalarFieldEnum]
 
 
   export const PortfolioScalarFieldEnum: {
@@ -43519,8 +43519,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipListRelationFilter
     linkedAccount?: XOR<AccountNullableScalarRelationFilter, AccountWhereInput> | null
     linkedFrom?: AccountListRelationFilter
-    connectedLinkedAccounts?: LinkedAccountListRelationFilter
-    ownedLinkedAccounts?: LinkedAccountListRelationFilter
+    connectedLinkedAccounts?: IntegrationListRelationFilter
+    ownedLinkedAccounts?: IntegrationListRelationFilter
     resources?: ResourceListRelationFilter
     uploadedResources?: ResourceListRelationFilter
     receivedRequests?: RequestListRelationFilter
@@ -43564,8 +43564,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipOrderByRelationAggregateInput
     linkedAccount?: AccountOrderByWithRelationInput
     linkedFrom?: AccountOrderByRelationAggregateInput
-    connectedLinkedAccounts?: LinkedAccountOrderByRelationAggregateInput
-    ownedLinkedAccounts?: LinkedAccountOrderByRelationAggregateInput
+    connectedLinkedAccounts?: IntegrationOrderByRelationAggregateInput
+    ownedLinkedAccounts?: IntegrationOrderByRelationAggregateInput
     resources?: ResourceOrderByRelationAggregateInput
     uploadedResources?: ResourceOrderByRelationAggregateInput
     receivedRequests?: RequestOrderByRelationAggregateInput
@@ -43612,8 +43612,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipListRelationFilter
     linkedAccount?: XOR<AccountNullableScalarRelationFilter, AccountWhereInput> | null
     linkedFrom?: AccountListRelationFilter
-    connectedLinkedAccounts?: LinkedAccountListRelationFilter
-    ownedLinkedAccounts?: LinkedAccountListRelationFilter
+    connectedLinkedAccounts?: IntegrationListRelationFilter
+    ownedLinkedAccounts?: IntegrationListRelationFilter
     resources?: ResourceListRelationFilter
     uploadedResources?: ResourceListRelationFilter
     receivedRequests?: RequestListRelationFilter
@@ -43651,22 +43651,22 @@ export namespace Prisma {
     linkedAccountId?: StringNullableWithAggregatesFilter<"Account"> | string | null
   }
 
-  export type LinkedAccountWhereInput = {
-    AND?: LinkedAccountWhereInput | LinkedAccountWhereInput[]
-    OR?: LinkedAccountWhereInput[]
-    NOT?: LinkedAccountWhereInput | LinkedAccountWhereInput[]
-    id?: StringFilter<"LinkedAccount"> | string
-    platform?: StringFilter<"LinkedAccount"> | string
-    createdOn?: DateTimeFilter<"LinkedAccount"> | Date | string
-    connectedBy?: StringFilter<"LinkedAccount"> | string
-    ownerId?: StringFilter<"LinkedAccount"> | string
-    moreDetails?: JsonNullableFilter<"LinkedAccount">
-    tokenData?: JsonFilter<"LinkedAccount">
+  export type IntegrationWhereInput = {
+    AND?: IntegrationWhereInput | IntegrationWhereInput[]
+    OR?: IntegrationWhereInput[]
+    NOT?: IntegrationWhereInput | IntegrationWhereInput[]
+    id?: StringFilter<"Integration"> | string
+    platform?: StringFilter<"Integration"> | string
+    createdOn?: DateTimeFilter<"Integration"> | Date | string
+    connectedBy?: StringFilter<"Integration"> | string
+    ownerId?: StringFilter<"Integration"> | string
+    moreDetails?: JsonNullableFilter<"Integration">
+    tokenData?: JsonFilter<"Integration">
     connectedByAccount?: XOR<AccountScalarRelationFilter, AccountWhereInput>
     ownerAccount?: XOR<AccountScalarRelationFilter, AccountWhereInput>
   }
 
-  export type LinkedAccountOrderByWithRelationInput = {
+  export type IntegrationOrderByWithRelationInput = {
     id?: SortOrder
     platform?: SortOrder
     createdOn?: SortOrder
@@ -43678,22 +43678,22 @@ export namespace Prisma {
     ownerAccount?: AccountOrderByWithRelationInput
   }
 
-  export type LinkedAccountWhereUniqueInput = Prisma.AtLeast<{
+  export type IntegrationWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    AND?: LinkedAccountWhereInput | LinkedAccountWhereInput[]
-    OR?: LinkedAccountWhereInput[]
-    NOT?: LinkedAccountWhereInput | LinkedAccountWhereInput[]
-    platform?: StringFilter<"LinkedAccount"> | string
-    createdOn?: DateTimeFilter<"LinkedAccount"> | Date | string
-    connectedBy?: StringFilter<"LinkedAccount"> | string
-    ownerId?: StringFilter<"LinkedAccount"> | string
-    moreDetails?: JsonNullableFilter<"LinkedAccount">
-    tokenData?: JsonFilter<"LinkedAccount">
+    AND?: IntegrationWhereInput | IntegrationWhereInput[]
+    OR?: IntegrationWhereInput[]
+    NOT?: IntegrationWhereInput | IntegrationWhereInput[]
+    platform?: StringFilter<"Integration"> | string
+    createdOn?: DateTimeFilter<"Integration"> | Date | string
+    connectedBy?: StringFilter<"Integration"> | string
+    ownerId?: StringFilter<"Integration"> | string
+    moreDetails?: JsonNullableFilter<"Integration">
+    tokenData?: JsonFilter<"Integration">
     connectedByAccount?: XOR<AccountScalarRelationFilter, AccountWhereInput>
     ownerAccount?: XOR<AccountScalarRelationFilter, AccountWhereInput>
   }, "id">
 
-  export type LinkedAccountOrderByWithAggregationInput = {
+  export type IntegrationOrderByWithAggregationInput = {
     id?: SortOrder
     platform?: SortOrder
     createdOn?: SortOrder
@@ -43701,22 +43701,22 @@ export namespace Prisma {
     ownerId?: SortOrder
     moreDetails?: SortOrderInput | SortOrder
     tokenData?: SortOrder
-    _count?: LinkedAccountCountOrderByAggregateInput
-    _max?: LinkedAccountMaxOrderByAggregateInput
-    _min?: LinkedAccountMinOrderByAggregateInput
+    _count?: IntegrationCountOrderByAggregateInput
+    _max?: IntegrationMaxOrderByAggregateInput
+    _min?: IntegrationMinOrderByAggregateInput
   }
 
-  export type LinkedAccountScalarWhereWithAggregatesInput = {
-    AND?: LinkedAccountScalarWhereWithAggregatesInput | LinkedAccountScalarWhereWithAggregatesInput[]
-    OR?: LinkedAccountScalarWhereWithAggregatesInput[]
-    NOT?: LinkedAccountScalarWhereWithAggregatesInput | LinkedAccountScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"LinkedAccount"> | string
-    platform?: StringWithAggregatesFilter<"LinkedAccount"> | string
-    createdOn?: DateTimeWithAggregatesFilter<"LinkedAccount"> | Date | string
-    connectedBy?: StringWithAggregatesFilter<"LinkedAccount"> | string
-    ownerId?: StringWithAggregatesFilter<"LinkedAccount"> | string
-    moreDetails?: JsonNullableWithAggregatesFilter<"LinkedAccount">
-    tokenData?: JsonWithAggregatesFilter<"LinkedAccount">
+  export type IntegrationScalarWhereWithAggregatesInput = {
+    AND?: IntegrationScalarWhereWithAggregatesInput | IntegrationScalarWhereWithAggregatesInput[]
+    OR?: IntegrationScalarWhereWithAggregatesInput[]
+    NOT?: IntegrationScalarWhereWithAggregatesInput | IntegrationScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Integration"> | string
+    platform?: StringWithAggregatesFilter<"Integration"> | string
+    createdOn?: DateTimeWithAggregatesFilter<"Integration"> | Date | string
+    connectedBy?: StringWithAggregatesFilter<"Integration"> | string
+    ownerId?: StringWithAggregatesFilter<"Integration"> | string
+    moreDetails?: JsonNullableWithAggregatesFilter<"Integration">
+    tokenData?: JsonWithAggregatesFilter<"Integration">
   }
 
   export type PortfolioWhereInput = {
@@ -46057,8 +46057,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
     linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
     linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
@@ -46101,8 +46101,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
     linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
@@ -46145,8 +46145,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
     linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
     linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
@@ -46189,8 +46189,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
     linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
@@ -46233,7 +46233,7 @@ export namespace Prisma {
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
-  export type LinkedAccountCreateInput = {
+  export type IntegrationCreateInput = {
     id?: string
     platform: string
     createdOn?: Date | string
@@ -46243,7 +46243,7 @@ export namespace Prisma {
     ownerAccount: AccountCreateNestedOneWithoutOwnedLinkedAccountsInput
   }
 
-  export type LinkedAccountUncheckedCreateInput = {
+  export type IntegrationUncheckedCreateInput = {
     id?: string
     platform: string
     createdOn?: Date | string
@@ -46253,7 +46253,7 @@ export namespace Prisma {
     tokenData: JsonNullValueInput | InputJsonValue
   }
 
-  export type LinkedAccountUpdateInput = {
+  export type IntegrationUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     platform?: StringFieldUpdateOperationsInput | string
     createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -46263,7 +46263,7 @@ export namespace Prisma {
     ownerAccount?: AccountUpdateOneRequiredWithoutOwnedLinkedAccountsNestedInput
   }
 
-  export type LinkedAccountUncheckedUpdateInput = {
+  export type IntegrationUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     platform?: StringFieldUpdateOperationsInput | string
     createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -46273,7 +46273,7 @@ export namespace Prisma {
     tokenData?: JsonNullValueInput | InputJsonValue
   }
 
-  export type LinkedAccountCreateManyInput = {
+  export type IntegrationCreateManyInput = {
     id?: string
     platform: string
     createdOn?: Date | string
@@ -46283,7 +46283,7 @@ export namespace Prisma {
     tokenData: JsonNullValueInput | InputJsonValue
   }
 
-  export type LinkedAccountUpdateManyMutationInput = {
+  export type IntegrationUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     platform?: StringFieldUpdateOperationsInput | string
     createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -46291,7 +46291,7 @@ export namespace Prisma {
     tokenData?: JsonNullValueInput | InputJsonValue
   }
 
-  export type LinkedAccountUncheckedUpdateManyInput = {
+  export type IntegrationUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     platform?: StringFieldUpdateOperationsInput | string
     createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -48893,10 +48893,10 @@ export namespace Prisma {
     none?: AccountWhereInput
   }
 
-  export type LinkedAccountListRelationFilter = {
-    every?: LinkedAccountWhereInput
-    some?: LinkedAccountWhereInput
-    none?: LinkedAccountWhereInput
+  export type IntegrationListRelationFilter = {
+    every?: IntegrationWhereInput
+    some?: IntegrationWhereInput
+    none?: IntegrationWhereInput
   }
 
   export type ResourceListRelationFilter = {
@@ -48976,7 +48976,7 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
-  export type LinkedAccountOrderByRelationAggregateInput = {
+  export type IntegrationOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -49134,7 +49134,7 @@ export namespace Prisma {
     isNot?: AccountWhereInput
   }
 
-  export type LinkedAccountCountOrderByAggregateInput = {
+  export type IntegrationCountOrderByAggregateInput = {
     id?: SortOrder
     platform?: SortOrder
     createdOn?: SortOrder
@@ -49144,7 +49144,7 @@ export namespace Prisma {
     tokenData?: SortOrder
   }
 
-  export type LinkedAccountMaxOrderByAggregateInput = {
+  export type IntegrationMaxOrderByAggregateInput = {
     id?: SortOrder
     platform?: SortOrder
     createdOn?: SortOrder
@@ -49152,7 +49152,7 @@ export namespace Prisma {
     ownerId?: SortOrder
   }
 
-  export type LinkedAccountMinOrderByAggregateInput = {
+  export type IntegrationMinOrderByAggregateInput = {
     id?: SortOrder
     platform?: SortOrder
     createdOn?: SortOrder
@@ -50629,18 +50629,18 @@ export namespace Prisma {
     connect?: AccountWhereUniqueInput | AccountWhereUniqueInput[]
   }
 
-  export type LinkedAccountCreateNestedManyWithoutConnectedByAccountInput = {
-    create?: XOR<LinkedAccountCreateWithoutConnectedByAccountInput, LinkedAccountUncheckedCreateWithoutConnectedByAccountInput> | LinkedAccountCreateWithoutConnectedByAccountInput[] | LinkedAccountUncheckedCreateWithoutConnectedByAccountInput[]
-    connectOrCreate?: LinkedAccountCreateOrConnectWithoutConnectedByAccountInput | LinkedAccountCreateOrConnectWithoutConnectedByAccountInput[]
-    createMany?: LinkedAccountCreateManyConnectedByAccountInputEnvelope
-    connect?: LinkedAccountWhereUniqueInput | LinkedAccountWhereUniqueInput[]
+  export type IntegrationCreateNestedManyWithoutConnectedByAccountInput = {
+    create?: XOR<IntegrationCreateWithoutConnectedByAccountInput, IntegrationUncheckedCreateWithoutConnectedByAccountInput> | IntegrationCreateWithoutConnectedByAccountInput[] | IntegrationUncheckedCreateWithoutConnectedByAccountInput[]
+    connectOrCreate?: IntegrationCreateOrConnectWithoutConnectedByAccountInput | IntegrationCreateOrConnectWithoutConnectedByAccountInput[]
+    createMany?: IntegrationCreateManyConnectedByAccountInputEnvelope
+    connect?: IntegrationWhereUniqueInput | IntegrationWhereUniqueInput[]
   }
 
-  export type LinkedAccountCreateNestedManyWithoutOwnerAccountInput = {
-    create?: XOR<LinkedAccountCreateWithoutOwnerAccountInput, LinkedAccountUncheckedCreateWithoutOwnerAccountInput> | LinkedAccountCreateWithoutOwnerAccountInput[] | LinkedAccountUncheckedCreateWithoutOwnerAccountInput[]
-    connectOrCreate?: LinkedAccountCreateOrConnectWithoutOwnerAccountInput | LinkedAccountCreateOrConnectWithoutOwnerAccountInput[]
-    createMany?: LinkedAccountCreateManyOwnerAccountInputEnvelope
-    connect?: LinkedAccountWhereUniqueInput | LinkedAccountWhereUniqueInput[]
+  export type IntegrationCreateNestedManyWithoutOwnerAccountInput = {
+    create?: XOR<IntegrationCreateWithoutOwnerAccountInput, IntegrationUncheckedCreateWithoutOwnerAccountInput> | IntegrationCreateWithoutOwnerAccountInput[] | IntegrationUncheckedCreateWithoutOwnerAccountInput[]
+    connectOrCreate?: IntegrationCreateOrConnectWithoutOwnerAccountInput | IntegrationCreateOrConnectWithoutOwnerAccountInput[]
+    createMany?: IntegrationCreateManyOwnerAccountInputEnvelope
+    connect?: IntegrationWhereUniqueInput | IntegrationWhereUniqueInput[]
   }
 
   export type ResourceCreateNestedManyWithoutAccountInput = {
@@ -50850,18 +50850,18 @@ export namespace Prisma {
     connect?: AccountWhereUniqueInput | AccountWhereUniqueInput[]
   }
 
-  export type LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput = {
-    create?: XOR<LinkedAccountCreateWithoutConnectedByAccountInput, LinkedAccountUncheckedCreateWithoutConnectedByAccountInput> | LinkedAccountCreateWithoutConnectedByAccountInput[] | LinkedAccountUncheckedCreateWithoutConnectedByAccountInput[]
-    connectOrCreate?: LinkedAccountCreateOrConnectWithoutConnectedByAccountInput | LinkedAccountCreateOrConnectWithoutConnectedByAccountInput[]
-    createMany?: LinkedAccountCreateManyConnectedByAccountInputEnvelope
-    connect?: LinkedAccountWhereUniqueInput | LinkedAccountWhereUniqueInput[]
+  export type IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput = {
+    create?: XOR<IntegrationCreateWithoutConnectedByAccountInput, IntegrationUncheckedCreateWithoutConnectedByAccountInput> | IntegrationCreateWithoutConnectedByAccountInput[] | IntegrationUncheckedCreateWithoutConnectedByAccountInput[]
+    connectOrCreate?: IntegrationCreateOrConnectWithoutConnectedByAccountInput | IntegrationCreateOrConnectWithoutConnectedByAccountInput[]
+    createMany?: IntegrationCreateManyConnectedByAccountInputEnvelope
+    connect?: IntegrationWhereUniqueInput | IntegrationWhereUniqueInput[]
   }
 
-  export type LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput = {
-    create?: XOR<LinkedAccountCreateWithoutOwnerAccountInput, LinkedAccountUncheckedCreateWithoutOwnerAccountInput> | LinkedAccountCreateWithoutOwnerAccountInput[] | LinkedAccountUncheckedCreateWithoutOwnerAccountInput[]
-    connectOrCreate?: LinkedAccountCreateOrConnectWithoutOwnerAccountInput | LinkedAccountCreateOrConnectWithoutOwnerAccountInput[]
-    createMany?: LinkedAccountCreateManyOwnerAccountInputEnvelope
-    connect?: LinkedAccountWhereUniqueInput | LinkedAccountWhereUniqueInput[]
+  export type IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput = {
+    create?: XOR<IntegrationCreateWithoutOwnerAccountInput, IntegrationUncheckedCreateWithoutOwnerAccountInput> | IntegrationCreateWithoutOwnerAccountInput[] | IntegrationUncheckedCreateWithoutOwnerAccountInput[]
+    connectOrCreate?: IntegrationCreateOrConnectWithoutOwnerAccountInput | IntegrationCreateOrConnectWithoutOwnerAccountInput[]
+    createMany?: IntegrationCreateManyOwnerAccountInputEnvelope
+    connect?: IntegrationWhereUniqueInput | IntegrationWhereUniqueInput[]
   }
 
   export type ResourceUncheckedCreateNestedManyWithoutAccountInput = {
@@ -51263,32 +51263,32 @@ export namespace Prisma {
     deleteMany?: AccountScalarWhereInput | AccountScalarWhereInput[]
   }
 
-  export type LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput = {
-    create?: XOR<LinkedAccountCreateWithoutConnectedByAccountInput, LinkedAccountUncheckedCreateWithoutConnectedByAccountInput> | LinkedAccountCreateWithoutConnectedByAccountInput[] | LinkedAccountUncheckedCreateWithoutConnectedByAccountInput[]
-    connectOrCreate?: LinkedAccountCreateOrConnectWithoutConnectedByAccountInput | LinkedAccountCreateOrConnectWithoutConnectedByAccountInput[]
-    upsert?: LinkedAccountUpsertWithWhereUniqueWithoutConnectedByAccountInput | LinkedAccountUpsertWithWhereUniqueWithoutConnectedByAccountInput[]
-    createMany?: LinkedAccountCreateManyConnectedByAccountInputEnvelope
-    set?: LinkedAccountWhereUniqueInput | LinkedAccountWhereUniqueInput[]
-    disconnect?: LinkedAccountWhereUniqueInput | LinkedAccountWhereUniqueInput[]
-    delete?: LinkedAccountWhereUniqueInput | LinkedAccountWhereUniqueInput[]
-    connect?: LinkedAccountWhereUniqueInput | LinkedAccountWhereUniqueInput[]
-    update?: LinkedAccountUpdateWithWhereUniqueWithoutConnectedByAccountInput | LinkedAccountUpdateWithWhereUniqueWithoutConnectedByAccountInput[]
-    updateMany?: LinkedAccountUpdateManyWithWhereWithoutConnectedByAccountInput | LinkedAccountUpdateManyWithWhereWithoutConnectedByAccountInput[]
-    deleteMany?: LinkedAccountScalarWhereInput | LinkedAccountScalarWhereInput[]
+  export type IntegrationUpdateManyWithoutConnectedByAccountNestedInput = {
+    create?: XOR<IntegrationCreateWithoutConnectedByAccountInput, IntegrationUncheckedCreateWithoutConnectedByAccountInput> | IntegrationCreateWithoutConnectedByAccountInput[] | IntegrationUncheckedCreateWithoutConnectedByAccountInput[]
+    connectOrCreate?: IntegrationCreateOrConnectWithoutConnectedByAccountInput | IntegrationCreateOrConnectWithoutConnectedByAccountInput[]
+    upsert?: IntegrationUpsertWithWhereUniqueWithoutConnectedByAccountInput | IntegrationUpsertWithWhereUniqueWithoutConnectedByAccountInput[]
+    createMany?: IntegrationCreateManyConnectedByAccountInputEnvelope
+    set?: IntegrationWhereUniqueInput | IntegrationWhereUniqueInput[]
+    disconnect?: IntegrationWhereUniqueInput | IntegrationWhereUniqueInput[]
+    delete?: IntegrationWhereUniqueInput | IntegrationWhereUniqueInput[]
+    connect?: IntegrationWhereUniqueInput | IntegrationWhereUniqueInput[]
+    update?: IntegrationUpdateWithWhereUniqueWithoutConnectedByAccountInput | IntegrationUpdateWithWhereUniqueWithoutConnectedByAccountInput[]
+    updateMany?: IntegrationUpdateManyWithWhereWithoutConnectedByAccountInput | IntegrationUpdateManyWithWhereWithoutConnectedByAccountInput[]
+    deleteMany?: IntegrationScalarWhereInput | IntegrationScalarWhereInput[]
   }
 
-  export type LinkedAccountUpdateManyWithoutOwnerAccountNestedInput = {
-    create?: XOR<LinkedAccountCreateWithoutOwnerAccountInput, LinkedAccountUncheckedCreateWithoutOwnerAccountInput> | LinkedAccountCreateWithoutOwnerAccountInput[] | LinkedAccountUncheckedCreateWithoutOwnerAccountInput[]
-    connectOrCreate?: LinkedAccountCreateOrConnectWithoutOwnerAccountInput | LinkedAccountCreateOrConnectWithoutOwnerAccountInput[]
-    upsert?: LinkedAccountUpsertWithWhereUniqueWithoutOwnerAccountInput | LinkedAccountUpsertWithWhereUniqueWithoutOwnerAccountInput[]
-    createMany?: LinkedAccountCreateManyOwnerAccountInputEnvelope
-    set?: LinkedAccountWhereUniqueInput | LinkedAccountWhereUniqueInput[]
-    disconnect?: LinkedAccountWhereUniqueInput | LinkedAccountWhereUniqueInput[]
-    delete?: LinkedAccountWhereUniqueInput | LinkedAccountWhereUniqueInput[]
-    connect?: LinkedAccountWhereUniqueInput | LinkedAccountWhereUniqueInput[]
-    update?: LinkedAccountUpdateWithWhereUniqueWithoutOwnerAccountInput | LinkedAccountUpdateWithWhereUniqueWithoutOwnerAccountInput[]
-    updateMany?: LinkedAccountUpdateManyWithWhereWithoutOwnerAccountInput | LinkedAccountUpdateManyWithWhereWithoutOwnerAccountInput[]
-    deleteMany?: LinkedAccountScalarWhereInput | LinkedAccountScalarWhereInput[]
+  export type IntegrationUpdateManyWithoutOwnerAccountNestedInput = {
+    create?: XOR<IntegrationCreateWithoutOwnerAccountInput, IntegrationUncheckedCreateWithoutOwnerAccountInput> | IntegrationCreateWithoutOwnerAccountInput[] | IntegrationUncheckedCreateWithoutOwnerAccountInput[]
+    connectOrCreate?: IntegrationCreateOrConnectWithoutOwnerAccountInput | IntegrationCreateOrConnectWithoutOwnerAccountInput[]
+    upsert?: IntegrationUpsertWithWhereUniqueWithoutOwnerAccountInput | IntegrationUpsertWithWhereUniqueWithoutOwnerAccountInput[]
+    createMany?: IntegrationCreateManyOwnerAccountInputEnvelope
+    set?: IntegrationWhereUniqueInput | IntegrationWhereUniqueInput[]
+    disconnect?: IntegrationWhereUniqueInput | IntegrationWhereUniqueInput[]
+    delete?: IntegrationWhereUniqueInput | IntegrationWhereUniqueInput[]
+    connect?: IntegrationWhereUniqueInput | IntegrationWhereUniqueInput[]
+    update?: IntegrationUpdateWithWhereUniqueWithoutOwnerAccountInput | IntegrationUpdateWithWhereUniqueWithoutOwnerAccountInput[]
+    updateMany?: IntegrationUpdateManyWithWhereWithoutOwnerAccountInput | IntegrationUpdateManyWithWhereWithoutOwnerAccountInput[]
+    deleteMany?: IntegrationScalarWhereInput | IntegrationScalarWhereInput[]
   }
 
   export type ResourceUpdateManyWithoutAccountNestedInput = {
@@ -51699,32 +51699,32 @@ export namespace Prisma {
     deleteMany?: AccountScalarWhereInput | AccountScalarWhereInput[]
   }
 
-  export type LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput = {
-    create?: XOR<LinkedAccountCreateWithoutConnectedByAccountInput, LinkedAccountUncheckedCreateWithoutConnectedByAccountInput> | LinkedAccountCreateWithoutConnectedByAccountInput[] | LinkedAccountUncheckedCreateWithoutConnectedByAccountInput[]
-    connectOrCreate?: LinkedAccountCreateOrConnectWithoutConnectedByAccountInput | LinkedAccountCreateOrConnectWithoutConnectedByAccountInput[]
-    upsert?: LinkedAccountUpsertWithWhereUniqueWithoutConnectedByAccountInput | LinkedAccountUpsertWithWhereUniqueWithoutConnectedByAccountInput[]
-    createMany?: LinkedAccountCreateManyConnectedByAccountInputEnvelope
-    set?: LinkedAccountWhereUniqueInput | LinkedAccountWhereUniqueInput[]
-    disconnect?: LinkedAccountWhereUniqueInput | LinkedAccountWhereUniqueInput[]
-    delete?: LinkedAccountWhereUniqueInput | LinkedAccountWhereUniqueInput[]
-    connect?: LinkedAccountWhereUniqueInput | LinkedAccountWhereUniqueInput[]
-    update?: LinkedAccountUpdateWithWhereUniqueWithoutConnectedByAccountInput | LinkedAccountUpdateWithWhereUniqueWithoutConnectedByAccountInput[]
-    updateMany?: LinkedAccountUpdateManyWithWhereWithoutConnectedByAccountInput | LinkedAccountUpdateManyWithWhereWithoutConnectedByAccountInput[]
-    deleteMany?: LinkedAccountScalarWhereInput | LinkedAccountScalarWhereInput[]
+  export type IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput = {
+    create?: XOR<IntegrationCreateWithoutConnectedByAccountInput, IntegrationUncheckedCreateWithoutConnectedByAccountInput> | IntegrationCreateWithoutConnectedByAccountInput[] | IntegrationUncheckedCreateWithoutConnectedByAccountInput[]
+    connectOrCreate?: IntegrationCreateOrConnectWithoutConnectedByAccountInput | IntegrationCreateOrConnectWithoutConnectedByAccountInput[]
+    upsert?: IntegrationUpsertWithWhereUniqueWithoutConnectedByAccountInput | IntegrationUpsertWithWhereUniqueWithoutConnectedByAccountInput[]
+    createMany?: IntegrationCreateManyConnectedByAccountInputEnvelope
+    set?: IntegrationWhereUniqueInput | IntegrationWhereUniqueInput[]
+    disconnect?: IntegrationWhereUniqueInput | IntegrationWhereUniqueInput[]
+    delete?: IntegrationWhereUniqueInput | IntegrationWhereUniqueInput[]
+    connect?: IntegrationWhereUniqueInput | IntegrationWhereUniqueInput[]
+    update?: IntegrationUpdateWithWhereUniqueWithoutConnectedByAccountInput | IntegrationUpdateWithWhereUniqueWithoutConnectedByAccountInput[]
+    updateMany?: IntegrationUpdateManyWithWhereWithoutConnectedByAccountInput | IntegrationUpdateManyWithWhereWithoutConnectedByAccountInput[]
+    deleteMany?: IntegrationScalarWhereInput | IntegrationScalarWhereInput[]
   }
 
-  export type LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput = {
-    create?: XOR<LinkedAccountCreateWithoutOwnerAccountInput, LinkedAccountUncheckedCreateWithoutOwnerAccountInput> | LinkedAccountCreateWithoutOwnerAccountInput[] | LinkedAccountUncheckedCreateWithoutOwnerAccountInput[]
-    connectOrCreate?: LinkedAccountCreateOrConnectWithoutOwnerAccountInput | LinkedAccountCreateOrConnectWithoutOwnerAccountInput[]
-    upsert?: LinkedAccountUpsertWithWhereUniqueWithoutOwnerAccountInput | LinkedAccountUpsertWithWhereUniqueWithoutOwnerAccountInput[]
-    createMany?: LinkedAccountCreateManyOwnerAccountInputEnvelope
-    set?: LinkedAccountWhereUniqueInput | LinkedAccountWhereUniqueInput[]
-    disconnect?: LinkedAccountWhereUniqueInput | LinkedAccountWhereUniqueInput[]
-    delete?: LinkedAccountWhereUniqueInput | LinkedAccountWhereUniqueInput[]
-    connect?: LinkedAccountWhereUniqueInput | LinkedAccountWhereUniqueInput[]
-    update?: LinkedAccountUpdateWithWhereUniqueWithoutOwnerAccountInput | LinkedAccountUpdateWithWhereUniqueWithoutOwnerAccountInput[]
-    updateMany?: LinkedAccountUpdateManyWithWhereWithoutOwnerAccountInput | LinkedAccountUpdateManyWithWhereWithoutOwnerAccountInput[]
-    deleteMany?: LinkedAccountScalarWhereInput | LinkedAccountScalarWhereInput[]
+  export type IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput = {
+    create?: XOR<IntegrationCreateWithoutOwnerAccountInput, IntegrationUncheckedCreateWithoutOwnerAccountInput> | IntegrationCreateWithoutOwnerAccountInput[] | IntegrationUncheckedCreateWithoutOwnerAccountInput[]
+    connectOrCreate?: IntegrationCreateOrConnectWithoutOwnerAccountInput | IntegrationCreateOrConnectWithoutOwnerAccountInput[]
+    upsert?: IntegrationUpsertWithWhereUniqueWithoutOwnerAccountInput | IntegrationUpsertWithWhereUniqueWithoutOwnerAccountInput[]
+    createMany?: IntegrationCreateManyOwnerAccountInputEnvelope
+    set?: IntegrationWhereUniqueInput | IntegrationWhereUniqueInput[]
+    disconnect?: IntegrationWhereUniqueInput | IntegrationWhereUniqueInput[]
+    delete?: IntegrationWhereUniqueInput | IntegrationWhereUniqueInput[]
+    connect?: IntegrationWhereUniqueInput | IntegrationWhereUniqueInput[]
+    update?: IntegrationUpdateWithWhereUniqueWithoutOwnerAccountInput | IntegrationUpdateWithWhereUniqueWithoutOwnerAccountInput[]
+    updateMany?: IntegrationUpdateManyWithWhereWithoutOwnerAccountInput | IntegrationUpdateManyWithWhereWithoutOwnerAccountInput[]
+    deleteMany?: IntegrationScalarWhereInput | IntegrationScalarWhereInput[]
   }
 
   export type ResourceUncheckedUpdateManyWithoutAccountNestedInput = {
@@ -54788,8 +54788,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
     linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
@@ -54831,8 +54831,8 @@ export namespace Prisma {
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
@@ -54879,8 +54879,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
     linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
@@ -54922,8 +54922,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
     linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
@@ -54941,7 +54941,7 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type LinkedAccountCreateWithoutConnectedByAccountInput = {
+  export type IntegrationCreateWithoutConnectedByAccountInput = {
     id?: string
     platform: string
     createdOn?: Date | string
@@ -54950,7 +54950,7 @@ export namespace Prisma {
     ownerAccount: AccountCreateNestedOneWithoutOwnedLinkedAccountsInput
   }
 
-  export type LinkedAccountUncheckedCreateWithoutConnectedByAccountInput = {
+  export type IntegrationUncheckedCreateWithoutConnectedByAccountInput = {
     id?: string
     platform: string
     createdOn?: Date | string
@@ -54959,17 +54959,17 @@ export namespace Prisma {
     tokenData: JsonNullValueInput | InputJsonValue
   }
 
-  export type LinkedAccountCreateOrConnectWithoutConnectedByAccountInput = {
-    where: LinkedAccountWhereUniqueInput
-    create: XOR<LinkedAccountCreateWithoutConnectedByAccountInput, LinkedAccountUncheckedCreateWithoutConnectedByAccountInput>
+  export type IntegrationCreateOrConnectWithoutConnectedByAccountInput = {
+    where: IntegrationWhereUniqueInput
+    create: XOR<IntegrationCreateWithoutConnectedByAccountInput, IntegrationUncheckedCreateWithoutConnectedByAccountInput>
   }
 
-  export type LinkedAccountCreateManyConnectedByAccountInputEnvelope = {
-    data: LinkedAccountCreateManyConnectedByAccountInput | LinkedAccountCreateManyConnectedByAccountInput[]
+  export type IntegrationCreateManyConnectedByAccountInputEnvelope = {
+    data: IntegrationCreateManyConnectedByAccountInput | IntegrationCreateManyConnectedByAccountInput[]
     skipDuplicates?: boolean
   }
 
-  export type LinkedAccountCreateWithoutOwnerAccountInput = {
+  export type IntegrationCreateWithoutOwnerAccountInput = {
     id?: string
     platform: string
     createdOn?: Date | string
@@ -54978,7 +54978,7 @@ export namespace Prisma {
     connectedByAccount: AccountCreateNestedOneWithoutConnectedLinkedAccountsInput
   }
 
-  export type LinkedAccountUncheckedCreateWithoutOwnerAccountInput = {
+  export type IntegrationUncheckedCreateWithoutOwnerAccountInput = {
     id?: string
     platform: string
     createdOn?: Date | string
@@ -54987,13 +54987,13 @@ export namespace Prisma {
     tokenData: JsonNullValueInput | InputJsonValue
   }
 
-  export type LinkedAccountCreateOrConnectWithoutOwnerAccountInput = {
-    where: LinkedAccountWhereUniqueInput
-    create: XOR<LinkedAccountCreateWithoutOwnerAccountInput, LinkedAccountUncheckedCreateWithoutOwnerAccountInput>
+  export type IntegrationCreateOrConnectWithoutOwnerAccountInput = {
+    where: IntegrationWhereUniqueInput
+    create: XOR<IntegrationCreateWithoutOwnerAccountInput, IntegrationUncheckedCreateWithoutOwnerAccountInput>
   }
 
-  export type LinkedAccountCreateManyOwnerAccountInputEnvelope = {
-    data: LinkedAccountCreateManyOwnerAccountInput | LinkedAccountCreateManyOwnerAccountInput[]
+  export type IntegrationCreateManyOwnerAccountInputEnvelope = {
+    data: IntegrationCreateManyOwnerAccountInput | IntegrationCreateManyOwnerAccountInput[]
     skipDuplicates?: boolean
   }
 
@@ -55826,8 +55826,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
     linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
@@ -55869,8 +55869,8 @@ export namespace Prisma {
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
@@ -55909,49 +55909,49 @@ export namespace Prisma {
     linkedAccountId?: StringNullableFilter<"Account"> | string | null
   }
 
-  export type LinkedAccountUpsertWithWhereUniqueWithoutConnectedByAccountInput = {
-    where: LinkedAccountWhereUniqueInput
-    update: XOR<LinkedAccountUpdateWithoutConnectedByAccountInput, LinkedAccountUncheckedUpdateWithoutConnectedByAccountInput>
-    create: XOR<LinkedAccountCreateWithoutConnectedByAccountInput, LinkedAccountUncheckedCreateWithoutConnectedByAccountInput>
+  export type IntegrationUpsertWithWhereUniqueWithoutConnectedByAccountInput = {
+    where: IntegrationWhereUniqueInput
+    update: XOR<IntegrationUpdateWithoutConnectedByAccountInput, IntegrationUncheckedUpdateWithoutConnectedByAccountInput>
+    create: XOR<IntegrationCreateWithoutConnectedByAccountInput, IntegrationUncheckedCreateWithoutConnectedByAccountInput>
   }
 
-  export type LinkedAccountUpdateWithWhereUniqueWithoutConnectedByAccountInput = {
-    where: LinkedAccountWhereUniqueInput
-    data: XOR<LinkedAccountUpdateWithoutConnectedByAccountInput, LinkedAccountUncheckedUpdateWithoutConnectedByAccountInput>
+  export type IntegrationUpdateWithWhereUniqueWithoutConnectedByAccountInput = {
+    where: IntegrationWhereUniqueInput
+    data: XOR<IntegrationUpdateWithoutConnectedByAccountInput, IntegrationUncheckedUpdateWithoutConnectedByAccountInput>
   }
 
-  export type LinkedAccountUpdateManyWithWhereWithoutConnectedByAccountInput = {
-    where: LinkedAccountScalarWhereInput
-    data: XOR<LinkedAccountUpdateManyMutationInput, LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountInput>
+  export type IntegrationUpdateManyWithWhereWithoutConnectedByAccountInput = {
+    where: IntegrationScalarWhereInput
+    data: XOR<IntegrationUpdateManyMutationInput, IntegrationUncheckedUpdateManyWithoutConnectedByAccountInput>
   }
 
-  export type LinkedAccountScalarWhereInput = {
-    AND?: LinkedAccountScalarWhereInput | LinkedAccountScalarWhereInput[]
-    OR?: LinkedAccountScalarWhereInput[]
-    NOT?: LinkedAccountScalarWhereInput | LinkedAccountScalarWhereInput[]
-    id?: StringFilter<"LinkedAccount"> | string
-    platform?: StringFilter<"LinkedAccount"> | string
-    createdOn?: DateTimeFilter<"LinkedAccount"> | Date | string
-    connectedBy?: StringFilter<"LinkedAccount"> | string
-    ownerId?: StringFilter<"LinkedAccount"> | string
-    moreDetails?: JsonNullableFilter<"LinkedAccount">
-    tokenData?: JsonFilter<"LinkedAccount">
+  export type IntegrationScalarWhereInput = {
+    AND?: IntegrationScalarWhereInput | IntegrationScalarWhereInput[]
+    OR?: IntegrationScalarWhereInput[]
+    NOT?: IntegrationScalarWhereInput | IntegrationScalarWhereInput[]
+    id?: StringFilter<"Integration"> | string
+    platform?: StringFilter<"Integration"> | string
+    createdOn?: DateTimeFilter<"Integration"> | Date | string
+    connectedBy?: StringFilter<"Integration"> | string
+    ownerId?: StringFilter<"Integration"> | string
+    moreDetails?: JsonNullableFilter<"Integration">
+    tokenData?: JsonFilter<"Integration">
   }
 
-  export type LinkedAccountUpsertWithWhereUniqueWithoutOwnerAccountInput = {
-    where: LinkedAccountWhereUniqueInput
-    update: XOR<LinkedAccountUpdateWithoutOwnerAccountInput, LinkedAccountUncheckedUpdateWithoutOwnerAccountInput>
-    create: XOR<LinkedAccountCreateWithoutOwnerAccountInput, LinkedAccountUncheckedCreateWithoutOwnerAccountInput>
+  export type IntegrationUpsertWithWhereUniqueWithoutOwnerAccountInput = {
+    where: IntegrationWhereUniqueInput
+    update: XOR<IntegrationUpdateWithoutOwnerAccountInput, IntegrationUncheckedUpdateWithoutOwnerAccountInput>
+    create: XOR<IntegrationCreateWithoutOwnerAccountInput, IntegrationUncheckedCreateWithoutOwnerAccountInput>
   }
 
-  export type LinkedAccountUpdateWithWhereUniqueWithoutOwnerAccountInput = {
-    where: LinkedAccountWhereUniqueInput
-    data: XOR<LinkedAccountUpdateWithoutOwnerAccountInput, LinkedAccountUncheckedUpdateWithoutOwnerAccountInput>
+  export type IntegrationUpdateWithWhereUniqueWithoutOwnerAccountInput = {
+    where: IntegrationWhereUniqueInput
+    data: XOR<IntegrationUpdateWithoutOwnerAccountInput, IntegrationUncheckedUpdateWithoutOwnerAccountInput>
   }
 
-  export type LinkedAccountUpdateManyWithWhereWithoutOwnerAccountInput = {
-    where: LinkedAccountScalarWhereInput
-    data: XOR<LinkedAccountUpdateManyMutationInput, LinkedAccountUncheckedUpdateManyWithoutOwnerAccountInput>
+  export type IntegrationUpdateManyWithWhereWithoutOwnerAccountInput = {
+    where: IntegrationScalarWhereInput
+    data: XOR<IntegrationUpdateManyMutationInput, IntegrationUncheckedUpdateManyWithoutOwnerAccountInput>
   }
 
   export type ResourceUpsertWithWhereUniqueWithoutAccountInput = {
@@ -56097,7 +56097,7 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
     linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
     linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
@@ -56140,7 +56140,7 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
     linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
@@ -56188,7 +56188,7 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
     linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
     linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
@@ -56231,7 +56231,7 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
     linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
@@ -56290,7 +56290,7 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
     linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
     linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
@@ -56333,7 +56333,7 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
     linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
@@ -56387,7 +56387,7 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
     linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
     linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
@@ -56430,7 +56430,7 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
     linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
@@ -56472,8 +56472,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
     linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
     linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
@@ -56515,8 +56515,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
     linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
@@ -56696,8 +56696,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
     linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
     linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
@@ -56739,8 +56739,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
     linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
@@ -56853,8 +56853,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
     linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
     linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
@@ -56896,8 +56896,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
     linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
@@ -56944,8 +56944,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
     linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
     linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
@@ -56987,8 +56987,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
     linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
@@ -57221,8 +57221,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
     linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
     linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
@@ -57264,8 +57264,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
     linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
@@ -57318,8 +57318,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
     linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
     linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
@@ -57361,8 +57361,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
     linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
@@ -57545,8 +57545,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
     linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
     linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
@@ -57588,8 +57588,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
     linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
@@ -57636,8 +57636,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
     linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
     linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
@@ -57679,8 +57679,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
     linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
@@ -57823,8 +57823,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
     linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
     linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
@@ -57866,8 +57866,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
     linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
@@ -57920,8 +57920,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
     linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
     linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
@@ -57963,8 +57963,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
     linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
@@ -58023,8 +58023,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
     linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
     linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestCreateNestedManyWithoutSenderInput
@@ -58066,8 +58066,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
     linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
@@ -58114,8 +58114,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
     linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
     linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceCreateNestedManyWithoutAccountInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestCreateNestedManyWithoutSenderInput
@@ -58157,8 +58157,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
     linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
@@ -58216,8 +58216,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
     linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
     linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUpdateManyWithoutSenderNestedInput
@@ -58259,8 +58259,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
     linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
@@ -58313,8 +58313,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
     linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
     linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUpdateManyWithoutSenderNestedInput
@@ -58356,8 +58356,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
     linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
@@ -58398,8 +58398,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
     linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
     linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
@@ -58441,8 +58441,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
     linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
@@ -58500,8 +58500,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
     linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
     linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
@@ -58543,8 +58543,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
     linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
@@ -58586,8 +58586,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
     linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
     linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
@@ -58629,8 +58629,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
     linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
@@ -58688,8 +58688,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
     linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
     linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
@@ -58731,8 +58731,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
     linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
@@ -58774,8 +58774,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
     linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
     linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
@@ -58817,8 +58817,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
     linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
@@ -58943,8 +58943,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
     linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
     linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
@@ -58986,8 +58986,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
     linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
@@ -59103,8 +59103,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
     linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
     linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     sentRequests?: RequestCreateNestedManyWithoutSenderInput
@@ -59146,8 +59146,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
     linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
@@ -59194,8 +59194,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
     linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
     linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
@@ -59237,8 +59237,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
     linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
@@ -59296,8 +59296,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
     linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
     linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     sentRequests?: RequestUpdateManyWithoutSenderNestedInput
@@ -59339,8 +59339,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
     linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
@@ -59393,8 +59393,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
     linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
     linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
@@ -59436,8 +59436,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
     linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
@@ -59533,8 +59533,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
     linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
     linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
@@ -59576,8 +59576,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
     linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
@@ -59658,8 +59658,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
     linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
     linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
@@ -59701,8 +59701,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
     linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
@@ -59745,8 +59745,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
     linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
     linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
@@ -59788,8 +59788,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
     linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
@@ -59835,8 +59835,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
     linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
     linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
@@ -59878,8 +59878,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
     linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
@@ -59938,8 +59938,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
     linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
     linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
@@ -59981,8 +59981,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
     linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
@@ -60034,8 +60034,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
     linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
     linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
@@ -60077,8 +60077,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
     linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
@@ -60120,8 +60120,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
     linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
     linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
@@ -60163,8 +60163,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
     linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
@@ -60222,8 +60222,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
     linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
     linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
@@ -60265,8 +60265,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
     linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
@@ -60308,8 +60308,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
     linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
     linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
@@ -60351,8 +60351,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
     linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
@@ -60410,8 +60410,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
     linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
     linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
@@ -60453,8 +60453,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
     linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
@@ -60496,8 +60496,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
     linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
     linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
@@ -60539,8 +60539,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
     linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
@@ -60598,8 +60598,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
     linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
     linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
@@ -60641,8 +60641,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
     linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
@@ -60684,8 +60684,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
     linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
     linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
@@ -60727,8 +60727,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
     linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
@@ -60786,8 +60786,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
     linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
     linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
@@ -60829,8 +60829,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
     linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
@@ -60960,8 +60960,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
     linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
     linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
@@ -61003,8 +61003,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
     linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
@@ -61613,8 +61613,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
     linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
     linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
@@ -61656,8 +61656,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
     linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
@@ -62273,8 +62273,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
     linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
     linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
@@ -62316,8 +62316,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
     linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
@@ -62460,8 +62460,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
     linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
     linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
@@ -62503,8 +62503,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
     linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
@@ -62551,8 +62551,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
     linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
     linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
@@ -62594,8 +62594,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
     linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
@@ -62665,8 +62665,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
     linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
     linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
@@ -62708,8 +62708,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
     linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
@@ -62837,8 +62837,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
     linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
     linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
@@ -62880,8 +62880,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
     linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
@@ -63042,8 +63042,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
     linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
     linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
@@ -63085,8 +63085,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
     linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
@@ -63139,8 +63139,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
     linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
     linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
@@ -63182,8 +63182,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
     linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
@@ -63265,8 +63265,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
     linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
     linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
@@ -63308,8 +63308,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
     linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
@@ -63394,8 +63394,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
     linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
     linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
@@ -63437,8 +63437,8 @@ export namespace Prisma {
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
@@ -63485,8 +63485,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
     linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
     linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
@@ -63528,8 +63528,8 @@ export namespace Prisma {
     permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
     linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
@@ -63587,8 +63587,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
     linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
     linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
@@ -63630,8 +63630,8 @@ export namespace Prisma {
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
@@ -63684,8 +63684,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
     linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
     linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
@@ -63727,8 +63727,8 @@ export namespace Prisma {
     permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
     linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
@@ -63770,8 +63770,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
     linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
     linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
@@ -63813,8 +63813,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
     linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
@@ -63973,8 +63973,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
     linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
     linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
@@ -64016,8 +64016,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
     linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
@@ -65112,8 +65112,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
     linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
     linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
@@ -65155,8 +65155,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
     linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
@@ -65203,8 +65203,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
     linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
     linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
@@ -65246,8 +65246,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
     childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
     linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
@@ -65305,8 +65305,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
     linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
     linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
@@ -65348,8 +65348,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
     linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
@@ -65402,8 +65402,8 @@ export namespace Prisma {
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
     linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
     linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
@@ -65445,8 +65445,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
     linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
@@ -65868,7 +65868,7 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
-  export type LinkedAccountCreateManyConnectedByAccountInput = {
+  export type IntegrationCreateManyConnectedByAccountInput = {
     id?: string
     platform: string
     createdOn?: Date | string
@@ -65877,7 +65877,7 @@ export namespace Prisma {
     tokenData: JsonNullValueInput | InputJsonValue
   }
 
-  export type LinkedAccountCreateManyOwnerAccountInput = {
+  export type IntegrationCreateManyOwnerAccountInput = {
     id?: string
     platform: string
     createdOn?: Date | string
@@ -66792,8 +66792,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
     linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
@@ -66835,8 +66835,8 @@ export namespace Prisma {
     parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
     childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
     linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
@@ -66855,7 +66855,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type LinkedAccountUpdateWithoutConnectedByAccountInput = {
+  export type IntegrationUpdateWithoutConnectedByAccountInput = {
     id?: StringFieldUpdateOperationsInput | string
     platform?: StringFieldUpdateOperationsInput | string
     createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -66864,7 +66864,7 @@ export namespace Prisma {
     ownerAccount?: AccountUpdateOneRequiredWithoutOwnedLinkedAccountsNestedInput
   }
 
-  export type LinkedAccountUncheckedUpdateWithoutConnectedByAccountInput = {
+  export type IntegrationUncheckedUpdateWithoutConnectedByAccountInput = {
     id?: StringFieldUpdateOperationsInput | string
     platform?: StringFieldUpdateOperationsInput | string
     createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -66873,7 +66873,7 @@ export namespace Prisma {
     tokenData?: JsonNullValueInput | InputJsonValue
   }
 
-  export type LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountInput = {
+  export type IntegrationUncheckedUpdateManyWithoutConnectedByAccountInput = {
     id?: StringFieldUpdateOperationsInput | string
     platform?: StringFieldUpdateOperationsInput | string
     createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -66882,7 +66882,7 @@ export namespace Prisma {
     tokenData?: JsonNullValueInput | InputJsonValue
   }
 
-  export type LinkedAccountUpdateWithoutOwnerAccountInput = {
+  export type IntegrationUpdateWithoutOwnerAccountInput = {
     id?: StringFieldUpdateOperationsInput | string
     platform?: StringFieldUpdateOperationsInput | string
     createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -66891,7 +66891,7 @@ export namespace Prisma {
     connectedByAccount?: AccountUpdateOneRequiredWithoutConnectedLinkedAccountsNestedInput
   }
 
-  export type LinkedAccountUncheckedUpdateWithoutOwnerAccountInput = {
+  export type IntegrationUncheckedUpdateWithoutOwnerAccountInput = {
     id?: StringFieldUpdateOperationsInput | string
     platform?: StringFieldUpdateOperationsInput | string
     createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -66900,7 +66900,7 @@ export namespace Prisma {
     tokenData?: JsonNullValueInput | InputJsonValue
   }
 
-  export type LinkedAccountUncheckedUpdateManyWithoutOwnerAccountInput = {
+  export type IntegrationUncheckedUpdateManyWithoutOwnerAccountInput = {
     id?: StringFieldUpdateOperationsInput | string
     platform?: StringFieldUpdateOperationsInput | string
     createdOn?: DateTimeFieldUpdateOperationsInput | Date | string

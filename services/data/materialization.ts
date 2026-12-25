@@ -4,7 +4,7 @@ import { permission } from "@neup/logica/permission";
 import { z } from "zod";
 import { getActiveAccountId } from "@/services/account/verify";
 import { logActivity } from "@/services/log-actions";
-import { logError } from "@neup/logica/logger/files";
+import { logError } from "@/services/error-logger";
 import prisma from '@neup/core/database/prisma';
 import bcrypt from "bcryptjs";
 import { requireAnyPermission404, requirePersonalAccount404 } from "@/services/account/permission-guards";

@@ -5,7 +5,7 @@ import type { NextRequest } from 'next/server';
 import prisma from '@neup/core/database/prisma';
 import { verifyAccountToken } from '@/services/auth/account-token';
 import { validateAuthSession } from '@/services/auth/session';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import { assignOwnApplicationRole } from '@/services/applications/access';
 import { getRequestAuthToken } from '@/services/auth/request-auth';
 

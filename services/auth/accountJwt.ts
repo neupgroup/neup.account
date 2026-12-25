@@ -13,7 +13,7 @@
 
 import jwt from 'jsonwebtoken';
 import prisma from '@neup/core/database/prisma';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import { getApplicationDefaultRoleId } from '@/services/applications/default-role';
 import { normalizeApplicationId } from '@/services/applications/identifiers';
 

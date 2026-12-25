@@ -3,7 +3,7 @@
 import { permission } from '@neup/logica/permission';
 import {z} from 'zod';
 import {revalidatePath} from 'next/cache';
-import {logError} from '@neup/logica/logger/files';
+import {logError} from '@/services/error-logger';
 import { getCurrentAccountPermission } from '@/services/user';
 import { getWorkingProfile } from '@/services/account/access-profile-context';
 import { hasAnyPermission } from '@/inapp/permissions/profile-permissions';

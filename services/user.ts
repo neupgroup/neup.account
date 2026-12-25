@@ -5,7 +5,7 @@
 
 import prisma from '@neup/core/database/prisma';
 import { Prisma } from '@neup/core/database/prisma';
-import { logError } from "@neup/logica/logger/files";
+import { logError } from "@/services/error-logger";
 import { getActiveAccountId, getPersonalAccountId } from "@/services/account/verify";
 import { extractGenderFromDetails, resolveDisplayImage } from "@/inapp/display-image";
 import { getAccountSelectorContext } from "@/services/account/accountSelector";

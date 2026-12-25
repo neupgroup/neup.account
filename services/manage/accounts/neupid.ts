@@ -4,7 +4,7 @@
  import prisma from '@neup/core/database/prisma';
  import { getPersonalAccountId } from '@/services/account/verify';
  import { logActivity } from '@/services/log-actions';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import { checkPermissions, getUserNeupIds } from '@/services/user';
 import { revalidatePath } from 'next/cache';
 import { dispatchAccountUpdatedEvent } from '@/services/applications/account-update-events';

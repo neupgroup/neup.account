@@ -5,7 +5,7 @@ import { permission } from '@neup/logica/permission';
 import prisma from '@neup/core/database/prisma';
 import { getUserProfile, checkPermissions, getUserNeupIds } from '@/services/user';
 import { getActiveAccountId } from '@/services/account/verify';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import { revalidatePath } from 'next/cache';
 import { ensureAccessMember } from '@/services/access-model';
 import { isActiveFamilyAccount, isSelfIndividualAccount } from '@/services/manage/people/access-policy';

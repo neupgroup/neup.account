@@ -2,7 +2,7 @@
 
 import prisma from '@neup/core/database/prisma';
 import { getUserProfile, checkPermissions, isRootUser } from '@/services/user';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import { revalidatePath } from 'next/cache';
 import { deleteUserAccount } from '@/services/manage/users';
 import { getPersonalAccountId } from '@/services/account/verify';

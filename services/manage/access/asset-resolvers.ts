@@ -1,7 +1,7 @@
 'use server';
 
 import prisma from '@neup/core/database/prisma';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 
 export type ResolvedAsset = {
   name: string;

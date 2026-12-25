@@ -4,7 +4,7 @@ import prisma from '@neup/core/database/prisma';
 import type { Prisma } from '@neup/core/database/prisma';
 import { checkPermissions } from '@/services/user';
 import { getPersonalAccountId } from '@/services/account/verify';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import { logActivity } from '@/services/log-actions';
 import { revalidatePath } from 'next/cache';
 import { permission } from '@neup/logica/permission';
@@ -40,11 +40,6 @@ async function deleteGuestAccountsByIds(accountIds: string[]): Promise<number> {
         await tx.account.updateMany({
             where: { linkedAccountId: { in: accountIds } },
             data: { linkedAccountId: null },
-        });
-
-        await tx.systemError.updateMany({
-            where: { accountId: { in: accountIds } },
-            data: { accountId: null },
         });
 
         await tx.verification.updateMany({

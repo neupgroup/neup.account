@@ -3,7 +3,7 @@
 import { permission } from '@neup/logica/permission';
 import prisma from '@neup/core/database/prisma';
 import { getActiveAccountId } from '@/services/account/verify';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import { getUserProfile } from '@/services/user';
 import { isActiveFamilyAccount } from '@/services/manage/people/access-policy';
 import { revalidatePath } from 'next/cache';

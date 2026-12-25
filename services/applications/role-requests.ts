@@ -4,7 +4,7 @@ import { revalidatePath } from 'next/cache';
 import prisma from '@neup/core/database/prisma';
 import { getActiveAccountId } from '@/services/account/verify';
 import { checkPermissions } from '@/services/user';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import { cleanupExpiredAccessModel, ensureAccessGrant } from '@/services/access-model';
 import { roleApprovalRequiresRequest } from '@/services/role-scopes';
 import { dispatchAccountUpdatedEvent } from '@/services/applications/account-update-events';

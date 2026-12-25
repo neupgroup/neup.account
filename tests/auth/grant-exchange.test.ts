@@ -4,7 +4,7 @@ vi.mock('@neup/core/database/prisma', () => ({ default: {
   application: { findUnique: vi.fn() }, connection: { upsert: vi.fn() }, authnSession: { create: vi.fn() },
 } }));
 vi.mock('@/services/auth/proof-grant', () => ({ consumeProofGrant: vi.fn() }));
-vi.mock('@neup/logica/logger/files', () => ({ logError: vi.fn() }));
+vi.mock('@/services/error-logger', () => ({ logError: vi.fn() }));
 vi.mock('@/services/notifications', () => ({ makeNotification: vi.fn() }));
 vi.mock('@/services/user', () => ({ getAccountPermission: vi.fn(async () => []), isRootUser: vi.fn(async () => false) }));
 vi.mock('@/services/applications/default-role', () => ({ getApplicationDefaultRoleId: vi.fn(async () => 'role1') }));

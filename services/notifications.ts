@@ -2,7 +2,7 @@
 
 import prisma from '@neup/core/database/prisma';
 import { getActiveAccountId } from '@/services/account/verify';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import { revalidatePath } from 'next/cache';
 import { getUserProfile } from '@/services/user';
 import { getWorkingProfile } from '@/services/account/access-profile-context';

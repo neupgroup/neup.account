@@ -25,7 +25,7 @@ import {
 import { getSignedApplications } from '@/services/applications/connected';
 import { getPersonalAccountId } from '@/services/account/verify';
 import prisma from '@neup/core/database/prisma';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import type { ApplicationSection, FlatAppItem } from '@/services/applications/types';
 import { revalidateApplicationDetailRoutes } from '@/services/applications/revalidate-routes';
 import {

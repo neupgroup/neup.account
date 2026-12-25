@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { getBridgeApplicationCredentials, getBridgeLookupAccount, getBridgeLookupConnection, getBridgeLookupLastActive } from '@/services/bridge/accounts';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import { writeApplicationDevLog } from '@/services/bridge/dev-logs';
 import { resolveDisplayImage } from '@/inapp/display-image';
 import { normalizeApplicationId } from '@/services/applications/identifiers';

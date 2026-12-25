@@ -4,7 +4,7 @@
 
 import prisma from '@neup/core/database/prisma';
 import { getActiveAccountId, getPersonalAccountId } from '@/services/account/verify';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import type { Application } from '@/services/applications/types';
 
 type ConnectedApplications = {

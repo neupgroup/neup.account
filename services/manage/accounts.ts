@@ -3,7 +3,7 @@
 
 import { permission } from '@neup/logica/permission';
 import prisma from '@neup/core/database/prisma';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import { checkPermissions } from '@/services/user';
 import { getPersonalAccountId } from '@/services/account/verify';
 import type { StoredAccount } from '@/services/account/session';

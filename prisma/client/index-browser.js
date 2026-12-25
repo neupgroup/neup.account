@@ -317,16 +317,6 @@ exports.Prisma.AuthnSessionScalarFieldEnum = {
   deviceType: 'deviceType'
 };
 
-exports.Prisma.SystemErrorScalarFieldEnum = {
-  id: 'id',
-  message: 'message',
-  context: 'context',
-  timestamp: 'timestamp',
-  accountId: 'accountId',
-  geolocation: 'geolocation',
-  ipAddress: 'ipAddress'
-};
-
 exports.Prisma.ApplicationProviderScalarFieldEnum = {
   id: 'id',
   providerName: 'providerName',
@@ -573,7 +563,6 @@ exports.Prisma.ModelName = {
   NeupId: 'NeupId',
   AuthnMethod: 'AuthnMethod',
   AuthnSession: 'AuthnSession',
-  SystemError: 'SystemError',
   ApplicationProvider: 'ApplicationProvider',
   Application: 'Application',
   ApplicationDevLog: 'ApplicationDevLog',

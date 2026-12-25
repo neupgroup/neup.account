@@ -2,7 +2,7 @@
 
 import { createCipheriv, createHash, createHmac, randomBytes, randomUUID } from 'crypto';
 import prisma from '@neup/core/database/prisma';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import { activeAccessWhere } from '@/services/access-model';
 import {
   deriveLegacyRoleScopesFromPolicy,

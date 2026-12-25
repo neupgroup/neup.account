@@ -27,7 +27,7 @@ import { permission } from '@neup/logica/permission';
 import { Prisma } from '@neup/core/database/prisma';
 import prisma from '@neup/core/database/prisma';
 import { getActiveAccountId, getPersonalAccountId } from '@/services/account/verify';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import { dispatchAuthzWebhook } from './authz-webhook';
 import { dispatchRoleUpdateWebhook, getRolePayload } from './role-update-events';
 import { activeAccessWhere } from '@/services/access-model';

@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { getActiveAccountId } from '@/services/account/verify';
 import { logActivity } from '@/services/log-actions';
 import { activityAction } from '@/services/activity-action';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import { changePasswordSchema } from '@/services/security/schema';
 import { createNotification } from '../notifications';
 import { changePassword as changePasswordForAccount } from '@/services/auth/password';

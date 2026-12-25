@@ -3,7 +3,7 @@
 import { headers } from 'next/headers';
 import { clearSessionCookies } from '@/services/auth/session-cookies';
 import { logActivity } from '@/services/log-actions';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import { expireSession } from '@/services/auth/session';
 import { getActiveSession } from '@/services/account/verify';
 import { getAccount, addAccount } from '@/services/account/accounts';

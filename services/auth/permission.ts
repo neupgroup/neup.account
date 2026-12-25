@@ -1,7 +1,7 @@
 "use server";
 
 import prisma from '@neup/core/database/prisma';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import { activeAccessWhere, extractRolePermissionNames } from '@/services/access-model';
 import { resolveNeupAccountPermissionCandidates } from '@/inapp/permissions/permission-catalog';
 

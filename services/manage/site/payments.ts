@@ -6,7 +6,7 @@ import { permission } from '@neup/logica/permission';
 import { getCurrentAccountPermission } from '@/services/user';
 import { getWorkingProfile } from '@/services/account/access-profile-context';
 import { hasAnyPermission } from '@/inapp/permissions/profile-permissions';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import { SYSTEM_CONFIG_KEYS, readSystemConfigData, writeSystemConfigData } from '@/services/manage/site/system-config';
 
 const optionalText = z

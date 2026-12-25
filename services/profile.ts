@@ -4,7 +4,7 @@ import { permission } from '@neup/logica/permission';
 import prisma from '@neup/core/database/prisma';
 import { getPersonalAccountId } from '@/services/account/verify';
 import { getWorkingProfile } from '@/services/account/access-profile-context';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { format, isValid, parse as parseWithFormat } from 'date-fns';

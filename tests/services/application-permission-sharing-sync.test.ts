@@ -8,7 +8,7 @@ const db = vi.hoisted(() => ({
   $transaction: vi.fn(),
 }));
 vi.mock('@neup/core/database/prisma', () => ({ default: db, Prisma: { JsonNull: null } }));
-vi.mock('@neup/logica/logger/files', () => ({ logError: vi.fn() }));
+vi.mock('@/services/error-logger', () => ({ logError: vi.fn() }));
 import { getSyncedAppPermissions, postSyncedAppPermissions, postSyncedAppRoles } from '@/services/bridge/app-authz-sync';
 const credentials = { neupAppId: 'consumer', neupAppSecret: 'secret' };
 

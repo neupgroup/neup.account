@@ -6,7 +6,7 @@ import { z } from 'zod';
 import prisma from '@neup/core/database/prisma';
 import { getActiveAccountId, getPersonalAccountId } from '@/services/account/verify';
 import { getUserProfile } from '@/services/user';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import { cleanupExpiredAccessModel, ensureAccessGrant } from '@/services/access-model';
 import { checkPermissions } from '@/services/user';
 import {

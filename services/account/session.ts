@@ -7,7 +7,7 @@
 import prisma from '@neup/core/database/prisma';
 import crypto from 'crypto';
 
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 
 // Represents an active session with both shorthand and legacy field names.
 export type Session = {

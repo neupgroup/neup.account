@@ -8,7 +8,7 @@
 import prisma from '@neup/core/database/prisma';
 import { permission } from '@neup/logica/permission';
 import { checkPermissions } from '@/services/user';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import { getUserProfile, getUserNeupIds } from '@/services/user';
 import { getActiveAccountId } from '@/services/account/verify';
 import { canCurrentAccountViewApplicationRoles } from '@/services/applications/manage';

@@ -186,17 +186,6 @@ Fields:
 > deviceType: String, nullable;
 .. accountId references account.id;
 
-Table: error_logs, Model: SystemError
-Fields:
-> id: String, primary key, default: uuid();
-> message: String;
-> context: String;
-> timestamp: DateTime, default: now();
-> accountId: String, nullable;
-> geolocation: String, nullable;
-> ipAddress: String, nullable;
-.. accountId references account.id;
-
 Table: application_provider, Model: ApplicationProvider
 Fields:
 > id: String, primary key, default: uuid();

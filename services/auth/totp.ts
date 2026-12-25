@@ -7,7 +7,7 @@ import { z } from 'zod';
 import bcrypt from 'bcryptjs';
 import { logActivity } from '@/services/log-actions';
 import { activityAction } from '@/services/activity-action';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import { createNotification } from '@/services/notifications';
 import { encryptTotpSecret, decryptTotpSecret } from '@/services/security/totp-crypto';
 import { makeSessionFromRequest } from '@/services/account/makeSession';

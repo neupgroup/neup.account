@@ -1,6 +1,6 @@
 import { resolvePermissionSourceId, getLocalAuthzManagementError } from '@/services/applications/permission-source';
 import prisma from '@neup/core/database/prisma';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import { Prisma } from '@neup/core/database/prisma';
 import { normalizeApplicationId } from '@/services/applications/identifiers';
 

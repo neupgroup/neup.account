@@ -47,7 +47,6 @@ model Account {
 
   receivedRequests Request[]      @relation("ReceivedRequests")
   sentRequests     Request[]      @relation("SentRequests")
-  errorLogs        SystemError[]
   verifications    Verification[]
 
   @@map("account")
@@ -328,19 +327,6 @@ model AuthnSession {
   account      Account   @relation(fields: [accountId], references: [id], map: "sessions_accountId_fkey")
 
   @@map("authn_session")
-}
-
-model SystemError {
-  id          String   @id(map: "error_logs_pkey") @default(uuid())
-  message     String
-  context     String
-  timestamp   DateTime @default(now())
-  accountId   String?
-  geolocation String?
-  ipAddress   String?
-  account     Account? @relation(fields: [accountId], references: [id], map: "error_logs_accountId_fkey")
-
-  @@map("system_error")
 }
 
 model ApplicationProvider {

@@ -2,7 +2,7 @@
 'use server';
 
 import { permission } from '@neup/logica/permission';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import { checkPermissions } from '@/services/user';
 import prisma from '@neup/core/database/prisma';
 

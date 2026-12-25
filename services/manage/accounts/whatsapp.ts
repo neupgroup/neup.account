@@ -1,6 +1,6 @@
  'use server';
  
- import { logError } from '@neup/logica/logger/files';
+ import { logError } from '@/services/error-logger';
  import { z } from 'zod';
  import { whatsAppFormSchema, verifyCodeSchema } from '@/app/(manage)/access/link/whatsapp/schema';
  import { revalidatePath } from 'next/cache';

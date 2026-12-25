@@ -5,7 +5,7 @@ import prisma from '@neup/core/database/prisma';
 import { Prisma } from '@neup/core/database/prisma';
 import { getUserProfile, getUserNeupIds, checkPermissions } from '@/services/user';
 import { logActivity } from '@/services/log-actions';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 
 const servicePermissions = [
     permission('requests.root_approval.view', 'for_individual', 'service'),

@@ -153,16 +153,6 @@ action: make a standard payload system and use that on all applications. indepen
 
 
 =======>
-table: `system_error` -> let's push this to the neup.cloud
-purpose: Diagnostic error log with optional account and request metadata.
-
-id: `String`, not nullable, primary key, default `uuid()`.
-message: `String`, not nullable.
-context: `String`, not nullable.
-timestamp: `DateTime`, not nullable, default `now()`.
-accountId: `String`, nullable, references `account.id`.
-geolocation: `String`, nullable.
-ipAddress: `String`, nullable.
 =======>
 
 
@@ -582,10 +572,6 @@ Important fields:
 | `ip`, `geolocation`, `timestamp` | Audit metadata. |
 
 Permission changes, login-sensitive events, role assignment changes, and grant revocations should create activity rows.
-
-### `system_error`
-
-The `system_error` table stores auth-related and system errors with optional account, IP, and geolocation context. It is for diagnostics and audit support, not authorization.
 
 ### `application_dev_log`
 

@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { permission } from '@neup/logica/permission';
 import { getUserProfile } from '@/services/user';
 import { getRequestAuthToken } from '@/services/auth/request-auth';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import { notFound } from 'next/navigation';
 
 import { getProfileContacts, getProfileNeupIds } from '@/services/profile';

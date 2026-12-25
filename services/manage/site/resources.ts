@@ -8,7 +8,7 @@ import { getCurrentAccountPermission } from '@/services/user';
 import { getWorkingProfile } from '@/services/account/access-profile-context';
 import { hasAnyPermission } from '@/inapp/permissions/profile-permissions';
 import { getPersonalAccountId } from '@/services/account/verify';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 
 const servicePermissions = [
   permission('root.display_images.view', 'for_individual', 'service'),

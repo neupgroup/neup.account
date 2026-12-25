@@ -3,7 +3,7 @@
 import { permission } from '@neup/logica/permission';
 import prisma from '@neup/core/database/prisma';
 import { logActivity } from '@/services/log-actions';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import { phoneFormSchema } from '@/services/security/schema';
 import { z } from 'zod';
 import { revalidatePath } from 'next/cache';

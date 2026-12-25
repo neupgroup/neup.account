@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import prisma, { Prisma } from '@neup/core/database/prisma';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 
 /*
 ::neup.documentation::bridge-linked-accounts-service

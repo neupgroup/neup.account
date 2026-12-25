@@ -1,5 +1,5 @@
 import { getActiveSession } from '@/services/account/verify';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import prisma from '@neup/core/database/prisma';
 import crypto from 'crypto';
 

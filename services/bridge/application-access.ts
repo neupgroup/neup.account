@@ -15,7 +15,7 @@
  */
 
 import prisma from '@neup/core/database/prisma';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import { cleanupExpiredAccessModel, extractRolePermissionNames } from '@/services/access-model';
 import { deriveLegacyRoleScopesFromPolicy, normalizeAuthzScopeFor, normalizeSingleAuthzScopeLevel } from '@/services/applications/authz-scope-policy';
 import { normalizeApplicationId } from '@/services/applications/identifiers';

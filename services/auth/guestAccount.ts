@@ -1,5 +1,5 @@
 import prisma from '@neup/core/database/prisma';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import crypto from 'crypto';
 import { readFile } from 'node:fs/promises';
 import fs from 'node:fs';

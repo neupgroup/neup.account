@@ -1,7 +1,7 @@
 'use server';
 
 import prisma from '@neup/core/database/prisma';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import { assignOwnApplicationRole } from '@/services/applications/access';
 
 /*

@@ -1,7 +1,7 @@
 'use server';
 
 import prisma from '@neup/core/database/prisma';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import { getPersonalAccountId } from '@/services/account/verify';
 import { revalidatePath } from 'next/cache';
 import { cleanupExpiredAccessModel } from '@/services/access-model';

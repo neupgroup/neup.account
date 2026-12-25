@@ -6,7 +6,7 @@ import prisma from '@neup/core/database/prisma';
 import { checkGrantedPermissions, checkPermissions } from '@/services/user';
 import { getPersonalAccountId } from '@/services/account/verify';
 import { logActivity } from '@/services/log-actions';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import { revalidatePath } from 'next/cache';
 import { activityAction } from '@/services/activity-action';
 

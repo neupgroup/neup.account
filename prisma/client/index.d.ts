@@ -114,11 +114,6 @@ export type AuthnMethod = $Result.DefaultSelection<Prisma.$AuthnMethodPayload>
  */
 export type AuthnSession = $Result.DefaultSelection<Prisma.$AuthnSessionPayload>
 /**
- * Model SystemError
- * 
- */
-export type SystemError = $Result.DefaultSelection<Prisma.$SystemErrorPayload>
-/**
  * Model ApplicationProvider
  * 
  */
@@ -623,16 +618,6 @@ export class PrismaClient<
     * ```
     */
   get authnSession(): Prisma.AuthnSessionDelegate<ExtArgs, ClientOptions>;
-
-  /**
-   * `prisma.systemError`: Exposes CRUD operations for the **SystemError** model.
-    * Example usage:
-    * ```ts
-    * // Fetch zero or more SystemErrors
-    * const systemErrors = await prisma.systemError.findMany()
-    * ```
-    */
-  get systemError(): Prisma.SystemErrorDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.applicationProvider`: Exposes CRUD operations for the **ApplicationProvider** model.
@@ -1250,7 +1235,6 @@ export namespace Prisma {
     NeupId: 'NeupId',
     AuthnMethod: 'AuthnMethod',
     AuthnSession: 'AuthnSession',
-    SystemError: 'SystemError',
     ApplicationProvider: 'ApplicationProvider',
     Application: 'Application',
     ApplicationDevLog: 'ApplicationDevLog',
@@ -1281,7 +1265,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "account" | "linkedAccount" | "portfolio" | "asset" | "member" | "resource" | "accountTypeIndividual" | "accountTypeBrand" | "systemConfig" | "authnRequest" | "activity" | "notification" | "request" | "family" | "familyMember" | "verification" | "contact" | "neupId" | "authnMethod" | "authnSession" | "systemError" | "applicationProvider" | "application" | "applicationDevLog" | "access" | "accountOwnership" | "connection" | "applicationBridge" | "applicationPolicy" | "role" | "authzPermission" | "authzRole" | "authzRolePermissionMap" | "authzAssetsAccessGrant" | "permit" | "identity"
+      modelProps: "account" | "linkedAccount" | "portfolio" | "asset" | "member" | "resource" | "accountTypeIndividual" | "accountTypeBrand" | "systemConfig" | "authnRequest" | "activity" | "notification" | "request" | "family" | "familyMember" | "verification" | "contact" | "neupId" | "authnMethod" | "authnSession" | "applicationProvider" | "application" | "applicationDevLog" | "access" | "accountOwnership" | "connection" | "applicationBridge" | "applicationPolicy" | "role" | "authzPermission" | "authzRole" | "authzRolePermissionMap" | "authzAssetsAccessGrant" | "permit" | "identity"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2765,80 +2749,6 @@ export namespace Prisma {
           }
         }
       }
-      SystemError: {
-        payload: Prisma.$SystemErrorPayload<ExtArgs>
-        fields: Prisma.SystemErrorFieldRefs
-        operations: {
-          findUnique: {
-            args: Prisma.SystemErrorFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$SystemErrorPayload> | null
-          }
-          findUniqueOrThrow: {
-            args: Prisma.SystemErrorFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$SystemErrorPayload>
-          }
-          findFirst: {
-            args: Prisma.SystemErrorFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$SystemErrorPayload> | null
-          }
-          findFirstOrThrow: {
-            args: Prisma.SystemErrorFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$SystemErrorPayload>
-          }
-          findMany: {
-            args: Prisma.SystemErrorFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$SystemErrorPayload>[]
-          }
-          create: {
-            args: Prisma.SystemErrorCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$SystemErrorPayload>
-          }
-          createMany: {
-            args: Prisma.SystemErrorCreateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          createManyAndReturn: {
-            args: Prisma.SystemErrorCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$SystemErrorPayload>[]
-          }
-          delete: {
-            args: Prisma.SystemErrorDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$SystemErrorPayload>
-          }
-          update: {
-            args: Prisma.SystemErrorUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$SystemErrorPayload>
-          }
-          deleteMany: {
-            args: Prisma.SystemErrorDeleteManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateMany: {
-            args: Prisma.SystemErrorUpdateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateManyAndReturn: {
-            args: Prisma.SystemErrorUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$SystemErrorPayload>[]
-          }
-          upsert: {
-            args: Prisma.SystemErrorUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$SystemErrorPayload>
-          }
-          aggregate: {
-            args: Prisma.SystemErrorAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateSystemError>
-          }
-          groupBy: {
-            args: Prisma.SystemErrorGroupByArgs<ExtArgs>
-            result: $Utils.Optional<SystemErrorGroupByOutputType>[]
-          }
-          count: {
-            args: Prisma.SystemErrorCountArgs<ExtArgs>
-            result: $Utils.Optional<SystemErrorCountAggregateOutputType> | number
-          }
-        }
-      }
       ApplicationProvider: {
         payload: Prisma.$ApplicationProviderPayload<ExtArgs>
         fields: Prisma.ApplicationProviderFieldRefs
@@ -4092,7 +4002,6 @@ export namespace Prisma {
     neupId?: NeupIdOmit
     authnMethod?: AuthnMethodOmit
     authnSession?: AuthnSessionOmit
-    systemError?: SystemErrorOmit
     applicationProvider?: ApplicationProviderOmit
     application?: ApplicationOmit
     applicationDevLog?: ApplicationDevLogOmit
@@ -4212,7 +4121,6 @@ export namespace Prisma {
     uploadedResources: number
     receivedRequests: number
     sentRequests: number
-    errorLogs: number
     verifications: number
   }
 
@@ -4241,7 +4149,6 @@ export namespace Prisma {
     uploadedResources?: boolean | AccountCountOutputTypeCountUploadedResourcesArgs
     receivedRequests?: boolean | AccountCountOutputTypeCountReceivedRequestsArgs
     sentRequests?: boolean | AccountCountOutputTypeCountSentRequestsArgs
-    errorLogs?: boolean | AccountCountOutputTypeCountErrorLogsArgs
     verifications?: boolean | AccountCountOutputTypeCountVerificationsArgs
   }
 
@@ -4422,13 +4329,6 @@ export namespace Prisma {
    */
   export type AccountCountOutputTypeCountSentRequestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: RequestWhereInput
-  }
-
-  /**
-   * AccountCountOutputType without action
-   */
-  export type AccountCountOutputTypeCountErrorLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: SystemErrorWhereInput
   }
 
   /**
@@ -5126,7 +5026,6 @@ export namespace Prisma {
     uploadedResources?: boolean | Account$uploadedResourcesArgs<ExtArgs>
     receivedRequests?: boolean | Account$receivedRequestsArgs<ExtArgs>
     sentRequests?: boolean | Account$sentRequestsArgs<ExtArgs>
-    errorLogs?: boolean | Account$errorLogsArgs<ExtArgs>
     verifications?: boolean | Account$verificationsArgs<ExtArgs>
     _count?: boolean | AccountCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["account"]>
@@ -5199,7 +5098,6 @@ export namespace Prisma {
     uploadedResources?: boolean | Account$uploadedResourcesArgs<ExtArgs>
     receivedRequests?: boolean | Account$receivedRequestsArgs<ExtArgs>
     sentRequests?: boolean | Account$sentRequestsArgs<ExtArgs>
-    errorLogs?: boolean | Account$errorLogsArgs<ExtArgs>
     verifications?: boolean | Account$verificationsArgs<ExtArgs>
     _count?: boolean | AccountCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -5241,7 +5139,6 @@ export namespace Prisma {
       uploadedResources: Prisma.$ResourcePayload<ExtArgs>[]
       receivedRequests: Prisma.$RequestPayload<ExtArgs>[]
       sentRequests: Prisma.$RequestPayload<ExtArgs>[]
-      errorLogs: Prisma.$SystemErrorPayload<ExtArgs>[]
       verifications: Prisma.$VerificationPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -5676,7 +5573,6 @@ export namespace Prisma {
     uploadedResources<T extends Account$uploadedResourcesArgs<ExtArgs> = {}>(args?: Subset<T, Account$uploadedResourcesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ResourcePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     receivedRequests<T extends Account$receivedRequestsArgs<ExtArgs> = {}>(args?: Subset<T, Account$receivedRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     sentRequests<T extends Account$sentRequestsArgs<ExtArgs> = {}>(args?: Subset<T, Account$sentRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    errorLogs<T extends Account$errorLogsArgs<ExtArgs> = {}>(args?: Subset<T, Account$errorLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemErrorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     verifications<T extends Account$verificationsArgs<ExtArgs> = {}>(args?: Subset<T, Account$verificationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VerificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -6766,30 +6662,6 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: RequestScalarFieldEnum | RequestScalarFieldEnum[]
-  }
-
-  /**
-   * Account.errorLogs
-   */
-  export type Account$errorLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the SystemError
-     */
-    select?: SystemErrorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the SystemError
-     */
-    omit?: SystemErrorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: SystemErrorInclude<ExtArgs> | null
-    where?: SystemErrorWhereInput
-    orderBy?: SystemErrorOrderByWithRelationInput | SystemErrorOrderByWithRelationInput[]
-    cursor?: SystemErrorWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: SystemErrorScalarFieldEnum | SystemErrorScalarFieldEnum[]
   }
 
   /**
@@ -27652,1114 +27524,6 @@ export namespace Prisma {
 
 
   /**
-   * Model SystemError
-   */
-
-  export type AggregateSystemError = {
-    _count: SystemErrorCountAggregateOutputType | null
-    _min: SystemErrorMinAggregateOutputType | null
-    _max: SystemErrorMaxAggregateOutputType | null
-  }
-
-  export type SystemErrorMinAggregateOutputType = {
-    id: string | null
-    message: string | null
-    context: string | null
-    timestamp: Date | null
-    accountId: string | null
-    geolocation: string | null
-    ipAddress: string | null
-  }
-
-  export type SystemErrorMaxAggregateOutputType = {
-    id: string | null
-    message: string | null
-    context: string | null
-    timestamp: Date | null
-    accountId: string | null
-    geolocation: string | null
-    ipAddress: string | null
-  }
-
-  export type SystemErrorCountAggregateOutputType = {
-    id: number
-    message: number
-    context: number
-    timestamp: number
-    accountId: number
-    geolocation: number
-    ipAddress: number
-    _all: number
-  }
-
-
-  export type SystemErrorMinAggregateInputType = {
-    id?: true
-    message?: true
-    context?: true
-    timestamp?: true
-    accountId?: true
-    geolocation?: true
-    ipAddress?: true
-  }
-
-  export type SystemErrorMaxAggregateInputType = {
-    id?: true
-    message?: true
-    context?: true
-    timestamp?: true
-    accountId?: true
-    geolocation?: true
-    ipAddress?: true
-  }
-
-  export type SystemErrorCountAggregateInputType = {
-    id?: true
-    message?: true
-    context?: true
-    timestamp?: true
-    accountId?: true
-    geolocation?: true
-    ipAddress?: true
-    _all?: true
-  }
-
-  export type SystemErrorAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which SystemError to aggregate.
-     */
-    where?: SystemErrorWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of SystemErrors to fetch.
-     */
-    orderBy?: SystemErrorOrderByWithRelationInput | SystemErrorOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the start position
-     */
-    cursor?: SystemErrorWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` SystemErrors from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` SystemErrors.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Count returned SystemErrors
-    **/
-    _count?: true | SystemErrorCountAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the minimum value
-    **/
-    _min?: SystemErrorMinAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the maximum value
-    **/
-    _max?: SystemErrorMaxAggregateInputType
-  }
-
-  export type GetSystemErrorAggregateType<T extends SystemErrorAggregateArgs> = {
-        [P in keyof T & keyof AggregateSystemError]: P extends '_count' | 'count'
-      ? T[P] extends true
-        ? number
-        : GetScalarType<T[P], AggregateSystemError[P]>
-      : GetScalarType<T[P], AggregateSystemError[P]>
-  }
-
-
-
-
-  export type SystemErrorGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: SystemErrorWhereInput
-    orderBy?: SystemErrorOrderByWithAggregationInput | SystemErrorOrderByWithAggregationInput[]
-    by: SystemErrorScalarFieldEnum[] | SystemErrorScalarFieldEnum
-    having?: SystemErrorScalarWhereWithAggregatesInput
-    take?: number
-    skip?: number
-    _count?: SystemErrorCountAggregateInputType | true
-    _min?: SystemErrorMinAggregateInputType
-    _max?: SystemErrorMaxAggregateInputType
-  }
-
-  export type SystemErrorGroupByOutputType = {
-    id: string
-    message: string
-    context: string
-    timestamp: Date
-    accountId: string | null
-    geolocation: string | null
-    ipAddress: string | null
-    _count: SystemErrorCountAggregateOutputType | null
-    _min: SystemErrorMinAggregateOutputType | null
-    _max: SystemErrorMaxAggregateOutputType | null
-  }
-
-  type GetSystemErrorGroupByPayload<T extends SystemErrorGroupByArgs> = Prisma.PrismaPromise<
-    Array<
-      PickEnumerable<SystemErrorGroupByOutputType, T['by']> &
-        {
-          [P in ((keyof T) & (keyof SystemErrorGroupByOutputType))]: P extends '_count'
-            ? T[P] extends boolean
-              ? number
-              : GetScalarType<T[P], SystemErrorGroupByOutputType[P]>
-            : GetScalarType<T[P], SystemErrorGroupByOutputType[P]>
-        }
-      >
-    >
-
-
-  export type SystemErrorSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    message?: boolean
-    context?: boolean
-    timestamp?: boolean
-    accountId?: boolean
-    geolocation?: boolean
-    ipAddress?: boolean
-    account?: boolean | SystemError$accountArgs<ExtArgs>
-  }, ExtArgs["result"]["systemError"]>
-
-  export type SystemErrorSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    message?: boolean
-    context?: boolean
-    timestamp?: boolean
-    accountId?: boolean
-    geolocation?: boolean
-    ipAddress?: boolean
-    account?: boolean | SystemError$accountArgs<ExtArgs>
-  }, ExtArgs["result"]["systemError"]>
-
-  export type SystemErrorSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    message?: boolean
-    context?: boolean
-    timestamp?: boolean
-    accountId?: boolean
-    geolocation?: boolean
-    ipAddress?: boolean
-    account?: boolean | SystemError$accountArgs<ExtArgs>
-  }, ExtArgs["result"]["systemError"]>
-
-  export type SystemErrorSelectScalar = {
-    id?: boolean
-    message?: boolean
-    context?: boolean
-    timestamp?: boolean
-    accountId?: boolean
-    geolocation?: boolean
-    ipAddress?: boolean
-  }
-
-  export type SystemErrorOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "message" | "context" | "timestamp" | "accountId" | "geolocation" | "ipAddress", ExtArgs["result"]["systemError"]>
-  export type SystemErrorInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    account?: boolean | SystemError$accountArgs<ExtArgs>
-  }
-  export type SystemErrorIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    account?: boolean | SystemError$accountArgs<ExtArgs>
-  }
-  export type SystemErrorIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    account?: boolean | SystemError$accountArgs<ExtArgs>
-  }
-
-  export type $SystemErrorPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "SystemError"
-    objects: {
-      account: Prisma.$AccountPayload<ExtArgs> | null
-    }
-    scalars: $Extensions.GetPayloadResult<{
-      id: string
-      message: string
-      context: string
-      timestamp: Date
-      accountId: string | null
-      geolocation: string | null
-      ipAddress: string | null
-    }, ExtArgs["result"]["systemError"]>
-    composites: {}
-  }
-
-  type SystemErrorGetPayload<S extends boolean | null | undefined | SystemErrorDefaultArgs> = $Result.GetResult<Prisma.$SystemErrorPayload, S>
-
-  type SystemErrorCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<SystemErrorFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: SystemErrorCountAggregateInputType | true
-    }
-
-  export interface SystemErrorDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SystemError'], meta: { name: 'SystemError' } }
-    /**
-     * Find zero or one SystemError that matches the filter.
-     * @param {SystemErrorFindUniqueArgs} args - Arguments to find a SystemError
-     * @example
-     * // Get one SystemError
-     * const systemError = await prisma.systemError.findUnique({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUnique<T extends SystemErrorFindUniqueArgs>(args: SelectSubset<T, SystemErrorFindUniqueArgs<ExtArgs>>): Prisma__SystemErrorClient<$Result.GetResult<Prisma.$SystemErrorPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find one SystemError that matches the filter or throw an error with `error.code='P2025'`
-     * if no matches were found.
-     * @param {SystemErrorFindUniqueOrThrowArgs} args - Arguments to find a SystemError
-     * @example
-     * // Get one SystemError
-     * const systemError = await prisma.systemError.findUniqueOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUniqueOrThrow<T extends SystemErrorFindUniqueOrThrowArgs>(args: SelectSubset<T, SystemErrorFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SystemErrorClient<$Result.GetResult<Prisma.$SystemErrorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first SystemError that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {SystemErrorFindFirstArgs} args - Arguments to find a SystemError
-     * @example
-     * // Get one SystemError
-     * const systemError = await prisma.systemError.findFirst({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirst<T extends SystemErrorFindFirstArgs>(args?: SelectSubset<T, SystemErrorFindFirstArgs<ExtArgs>>): Prisma__SystemErrorClient<$Result.GetResult<Prisma.$SystemErrorPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first SystemError that matches the filter or
-     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {SystemErrorFindFirstOrThrowArgs} args - Arguments to find a SystemError
-     * @example
-     * // Get one SystemError
-     * const systemError = await prisma.systemError.findFirstOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirstOrThrow<T extends SystemErrorFindFirstOrThrowArgs>(args?: SelectSubset<T, SystemErrorFindFirstOrThrowArgs<ExtArgs>>): Prisma__SystemErrorClient<$Result.GetResult<Prisma.$SystemErrorPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find zero or more SystemErrors that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {SystemErrorFindManyArgs} args - Arguments to filter and select certain fields only.
-     * @example
-     * // Get all SystemErrors
-     * const systemErrors = await prisma.systemError.findMany()
-     * 
-     * // Get first 10 SystemErrors
-     * const systemErrors = await prisma.systemError.findMany({ take: 10 })
-     * 
-     * // Only select the `id`
-     * const systemErrorWithIdOnly = await prisma.systemError.findMany({ select: { id: true } })
-     * 
-     */
-    findMany<T extends SystemErrorFindManyArgs>(args?: SelectSubset<T, SystemErrorFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemErrorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
-
-    /**
-     * Create a SystemError.
-     * @param {SystemErrorCreateArgs} args - Arguments to create a SystemError.
-     * @example
-     * // Create one SystemError
-     * const SystemError = await prisma.systemError.create({
-     *   data: {
-     *     // ... data to create a SystemError
-     *   }
-     * })
-     * 
-     */
-    create<T extends SystemErrorCreateArgs>(args: SelectSubset<T, SystemErrorCreateArgs<ExtArgs>>): Prisma__SystemErrorClient<$Result.GetResult<Prisma.$SystemErrorPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Create many SystemErrors.
-     * @param {SystemErrorCreateManyArgs} args - Arguments to create many SystemErrors.
-     * @example
-     * // Create many SystemErrors
-     * const systemError = await prisma.systemError.createMany({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     *     
-     */
-    createMany<T extends SystemErrorCreateManyArgs>(args?: SelectSubset<T, SystemErrorCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create many SystemErrors and returns the data saved in the database.
-     * @param {SystemErrorCreateManyAndReturnArgs} args - Arguments to create many SystemErrors.
-     * @example
-     * // Create many SystemErrors
-     * const systemError = await prisma.systemError.createManyAndReturn({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Create many SystemErrors and only return the `id`
-     * const systemErrorWithIdOnly = await prisma.systemError.createManyAndReturn({
-     *   select: { id: true },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    createManyAndReturn<T extends SystemErrorCreateManyAndReturnArgs>(args?: SelectSubset<T, SystemErrorCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemErrorPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Delete a SystemError.
-     * @param {SystemErrorDeleteArgs} args - Arguments to delete one SystemError.
-     * @example
-     * // Delete one SystemError
-     * const SystemError = await prisma.systemError.delete({
-     *   where: {
-     *     // ... filter to delete one SystemError
-     *   }
-     * })
-     * 
-     */
-    delete<T extends SystemErrorDeleteArgs>(args: SelectSubset<T, SystemErrorDeleteArgs<ExtArgs>>): Prisma__SystemErrorClient<$Result.GetResult<Prisma.$SystemErrorPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Update one SystemError.
-     * @param {SystemErrorUpdateArgs} args - Arguments to update one SystemError.
-     * @example
-     * // Update one SystemError
-     * const systemError = await prisma.systemError.update({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    update<T extends SystemErrorUpdateArgs>(args: SelectSubset<T, SystemErrorUpdateArgs<ExtArgs>>): Prisma__SystemErrorClient<$Result.GetResult<Prisma.$SystemErrorPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Delete zero or more SystemErrors.
-     * @param {SystemErrorDeleteManyArgs} args - Arguments to filter SystemErrors to delete.
-     * @example
-     * // Delete a few SystemErrors
-     * const { count } = await prisma.systemError.deleteMany({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     * 
-     */
-    deleteMany<T extends SystemErrorDeleteManyArgs>(args?: SelectSubset<T, SystemErrorDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more SystemErrors.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {SystemErrorUpdateManyArgs} args - Arguments to update one or more rows.
-     * @example
-     * // Update many SystemErrors
-     * const systemError = await prisma.systemError.updateMany({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    updateMany<T extends SystemErrorUpdateManyArgs>(args: SelectSubset<T, SystemErrorUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more SystemErrors and returns the data updated in the database.
-     * @param {SystemErrorUpdateManyAndReturnArgs} args - Arguments to update many SystemErrors.
-     * @example
-     * // Update many SystemErrors
-     * const systemError = await prisma.systemError.updateManyAndReturn({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Update zero or more SystemErrors and only return the `id`
-     * const systemErrorWithIdOnly = await prisma.systemError.updateManyAndReturn({
-     *   select: { id: true },
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    updateManyAndReturn<T extends SystemErrorUpdateManyAndReturnArgs>(args: SelectSubset<T, SystemErrorUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemErrorPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Create or update one SystemError.
-     * @param {SystemErrorUpsertArgs} args - Arguments to update or create a SystemError.
-     * @example
-     * // Update or create a SystemError
-     * const systemError = await prisma.systemError.upsert({
-     *   create: {
-     *     // ... data to create a SystemError
-     *   },
-     *   update: {
-     *     // ... in case it already exists, update
-     *   },
-     *   where: {
-     *     // ... the filter for the SystemError we want to update
-     *   }
-     * })
-     */
-    upsert<T extends SystemErrorUpsertArgs>(args: SelectSubset<T, SystemErrorUpsertArgs<ExtArgs>>): Prisma__SystemErrorClient<$Result.GetResult<Prisma.$SystemErrorPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-
-    /**
-     * Count the number of SystemErrors.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {SystemErrorCountArgs} args - Arguments to filter SystemErrors to count.
-     * @example
-     * // Count the number of SystemErrors
-     * const count = await prisma.systemError.count({
-     *   where: {
-     *     // ... the filter for the SystemErrors we want to count
-     *   }
-     * })
-    **/
-    count<T extends SystemErrorCountArgs>(
-      args?: Subset<T, SystemErrorCountArgs>,
-    ): Prisma.PrismaPromise<
-      T extends $Utils.Record<'select', any>
-        ? T['select'] extends true
-          ? number
-          : GetScalarType<T['select'], SystemErrorCountAggregateOutputType>
-        : number
-    >
-
-    /**
-     * Allows you to perform aggregations operations on a SystemError.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {SystemErrorAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
-     * @example
-     * // Ordered by age ascending
-     * // Where email contains prisma.io
-     * // Limited to the 10 users
-     * const aggregations = await prisma.user.aggregate({
-     *   _avg: {
-     *     age: true,
-     *   },
-     *   where: {
-     *     email: {
-     *       contains: "prisma.io",
-     *     },
-     *   },
-     *   orderBy: {
-     *     age: "asc",
-     *   },
-     *   take: 10,
-     * })
-    **/
-    aggregate<T extends SystemErrorAggregateArgs>(args: Subset<T, SystemErrorAggregateArgs>): Prisma.PrismaPromise<GetSystemErrorAggregateType<T>>
-
-    /**
-     * Group by SystemError.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {SystemErrorGroupByArgs} args - Group by arguments.
-     * @example
-     * // Group by city, order by createdAt, get count
-     * const result = await prisma.user.groupBy({
-     *   by: ['city', 'createdAt'],
-     *   orderBy: {
-     *     createdAt: true
-     *   },
-     *   _count: {
-     *     _all: true
-     *   },
-     * })
-     * 
-    **/
-    groupBy<
-      T extends SystemErrorGroupByArgs,
-      HasSelectOrTake extends Or<
-        Extends<'skip', Keys<T>>,
-        Extends<'take', Keys<T>>
-      >,
-      OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: SystemErrorGroupByArgs['orderBy'] }
-        : { orderBy?: SystemErrorGroupByArgs['orderBy'] },
-      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
-      ByFields extends MaybeTupleToUnion<T['by']>,
-      ByValid extends Has<ByFields, OrderFields>,
-      HavingFields extends GetHavingFields<T['having']>,
-      HavingValid extends Has<ByFields, HavingFields>,
-      ByEmpty extends T['by'] extends never[] ? True : False,
-      InputErrors extends ByEmpty extends True
-      ? `Error: "by" must not be empty.`
-      : HavingValid extends False
-      ? {
-          [P in HavingFields]: P extends ByFields
-            ? never
-            : P extends string
-            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
-            : [
-                Error,
-                'Field ',
-                P,
-                ` in "having" needs to be provided in "by"`,
-              ]
-        }[HavingFields]
-      : 'take' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "take", you also need to provide "orderBy"'
-      : 'skip' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "skip", you also need to provide "orderBy"'
-      : ByValid extends True
-      ? {}
-      : {
-          [P in OrderFields]: P extends ByFields
-            ? never
-            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-        }[OrderFields]
-    >(args: SubsetIntersection<T, SystemErrorGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSystemErrorGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
-  /**
-   * Fields of the SystemError model
-   */
-  readonly fields: SystemErrorFieldRefs;
-  }
-
-  /**
-   * The delegate class that acts as a "Promise-like" for SystemError.
-   * Why is this prefixed with `Prisma__`?
-   * Because we want to prevent naming conflicts as mentioned in
-   * https://github.com/prisma/prisma-client-js/issues/707
-   */
-  export interface Prisma__SystemErrorClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
-    readonly [Symbol.toStringTag]: "PrismaPromise"
-    account<T extends SystemError$accountArgs<ExtArgs> = {}>(args?: Subset<T, SystemError$accountArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    /**
-     * Attaches callbacks for the resolution and/or rejection of the Promise.
-     * @param onfulfilled The callback to execute when the Promise is resolved.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of which ever callback is executed.
-     */
-    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
-    /**
-     * Attaches a callback for only the rejection of the Promise.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of the callback.
-     */
-    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
-    /**
-     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
-     * resolved value cannot be modified from the callback.
-     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
-     * @returns A Promise for the completion of the callback.
-     */
-    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
-  }
-
-
-
-
-  /**
-   * Fields of the SystemError model
-   */
-  interface SystemErrorFieldRefs {
-    readonly id: FieldRef<"SystemError", 'String'>
-    readonly message: FieldRef<"SystemError", 'String'>
-    readonly context: FieldRef<"SystemError", 'String'>
-    readonly timestamp: FieldRef<"SystemError", 'DateTime'>
-    readonly accountId: FieldRef<"SystemError", 'String'>
-    readonly geolocation: FieldRef<"SystemError", 'String'>
-    readonly ipAddress: FieldRef<"SystemError", 'String'>
-  }
-    
-
-  // Custom InputTypes
-  /**
-   * SystemError findUnique
-   */
-  export type SystemErrorFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the SystemError
-     */
-    select?: SystemErrorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the SystemError
-     */
-    omit?: SystemErrorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: SystemErrorInclude<ExtArgs> | null
-    /**
-     * Filter, which SystemError to fetch.
-     */
-    where: SystemErrorWhereUniqueInput
-  }
-
-  /**
-   * SystemError findUniqueOrThrow
-   */
-  export type SystemErrorFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the SystemError
-     */
-    select?: SystemErrorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the SystemError
-     */
-    omit?: SystemErrorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: SystemErrorInclude<ExtArgs> | null
-    /**
-     * Filter, which SystemError to fetch.
-     */
-    where: SystemErrorWhereUniqueInput
-  }
-
-  /**
-   * SystemError findFirst
-   */
-  export type SystemErrorFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the SystemError
-     */
-    select?: SystemErrorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the SystemError
-     */
-    omit?: SystemErrorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: SystemErrorInclude<ExtArgs> | null
-    /**
-     * Filter, which SystemError to fetch.
-     */
-    where?: SystemErrorWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of SystemErrors to fetch.
-     */
-    orderBy?: SystemErrorOrderByWithRelationInput | SystemErrorOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for SystemErrors.
-     */
-    cursor?: SystemErrorWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` SystemErrors from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` SystemErrors.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of SystemErrors.
-     */
-    distinct?: SystemErrorScalarFieldEnum | SystemErrorScalarFieldEnum[]
-  }
-
-  /**
-   * SystemError findFirstOrThrow
-   */
-  export type SystemErrorFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the SystemError
-     */
-    select?: SystemErrorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the SystemError
-     */
-    omit?: SystemErrorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: SystemErrorInclude<ExtArgs> | null
-    /**
-     * Filter, which SystemError to fetch.
-     */
-    where?: SystemErrorWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of SystemErrors to fetch.
-     */
-    orderBy?: SystemErrorOrderByWithRelationInput | SystemErrorOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for SystemErrors.
-     */
-    cursor?: SystemErrorWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` SystemErrors from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` SystemErrors.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of SystemErrors.
-     */
-    distinct?: SystemErrorScalarFieldEnum | SystemErrorScalarFieldEnum[]
-  }
-
-  /**
-   * SystemError findMany
-   */
-  export type SystemErrorFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the SystemError
-     */
-    select?: SystemErrorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the SystemError
-     */
-    omit?: SystemErrorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: SystemErrorInclude<ExtArgs> | null
-    /**
-     * Filter, which SystemErrors to fetch.
-     */
-    where?: SystemErrorWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of SystemErrors to fetch.
-     */
-    orderBy?: SystemErrorOrderByWithRelationInput | SystemErrorOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for listing SystemErrors.
-     */
-    cursor?: SystemErrorWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` SystemErrors from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` SystemErrors.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of SystemErrors.
-     */
-    distinct?: SystemErrorScalarFieldEnum | SystemErrorScalarFieldEnum[]
-  }
-
-  /**
-   * SystemError create
-   */
-  export type SystemErrorCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the SystemError
-     */
-    select?: SystemErrorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the SystemError
-     */
-    omit?: SystemErrorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: SystemErrorInclude<ExtArgs> | null
-    /**
-     * The data needed to create a SystemError.
-     */
-    data: XOR<SystemErrorCreateInput, SystemErrorUncheckedCreateInput>
-  }
-
-  /**
-   * SystemError createMany
-   */
-  export type SystemErrorCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to create many SystemErrors.
-     */
-    data: SystemErrorCreateManyInput | SystemErrorCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * SystemError createManyAndReturn
-   */
-  export type SystemErrorCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the SystemError
-     */
-    select?: SystemErrorSelectCreateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the SystemError
-     */
-    omit?: SystemErrorOmit<ExtArgs> | null
-    /**
-     * The data used to create many SystemErrors.
-     */
-    data: SystemErrorCreateManyInput | SystemErrorCreateManyInput[]
-    skipDuplicates?: boolean
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: SystemErrorIncludeCreateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * SystemError update
-   */
-  export type SystemErrorUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the SystemError
-     */
-    select?: SystemErrorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the SystemError
-     */
-    omit?: SystemErrorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: SystemErrorInclude<ExtArgs> | null
-    /**
-     * The data needed to update a SystemError.
-     */
-    data: XOR<SystemErrorUpdateInput, SystemErrorUncheckedUpdateInput>
-    /**
-     * Choose, which SystemError to update.
-     */
-    where: SystemErrorWhereUniqueInput
-  }
-
-  /**
-   * SystemError updateMany
-   */
-  export type SystemErrorUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to update SystemErrors.
-     */
-    data: XOR<SystemErrorUpdateManyMutationInput, SystemErrorUncheckedUpdateManyInput>
-    /**
-     * Filter which SystemErrors to update
-     */
-    where?: SystemErrorWhereInput
-    /**
-     * Limit how many SystemErrors to update.
-     */
-    limit?: number
-  }
-
-  /**
-   * SystemError updateManyAndReturn
-   */
-  export type SystemErrorUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the SystemError
-     */
-    select?: SystemErrorSelectUpdateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the SystemError
-     */
-    omit?: SystemErrorOmit<ExtArgs> | null
-    /**
-     * The data used to update SystemErrors.
-     */
-    data: XOR<SystemErrorUpdateManyMutationInput, SystemErrorUncheckedUpdateManyInput>
-    /**
-     * Filter which SystemErrors to update
-     */
-    where?: SystemErrorWhereInput
-    /**
-     * Limit how many SystemErrors to update.
-     */
-    limit?: number
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: SystemErrorIncludeUpdateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * SystemError upsert
-   */
-  export type SystemErrorUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the SystemError
-     */
-    select?: SystemErrorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the SystemError
-     */
-    omit?: SystemErrorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: SystemErrorInclude<ExtArgs> | null
-    /**
-     * The filter to search for the SystemError to update in case it exists.
-     */
-    where: SystemErrorWhereUniqueInput
-    /**
-     * In case the SystemError found by the `where` argument doesn't exist, create a new SystemError with this data.
-     */
-    create: XOR<SystemErrorCreateInput, SystemErrorUncheckedCreateInput>
-    /**
-     * In case the SystemError was found with the provided `where` argument, update it with this data.
-     */
-    update: XOR<SystemErrorUpdateInput, SystemErrorUncheckedUpdateInput>
-  }
-
-  /**
-   * SystemError delete
-   */
-  export type SystemErrorDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the SystemError
-     */
-    select?: SystemErrorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the SystemError
-     */
-    omit?: SystemErrorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: SystemErrorInclude<ExtArgs> | null
-    /**
-     * Filter which SystemError to delete.
-     */
-    where: SystemErrorWhereUniqueInput
-  }
-
-  /**
-   * SystemError deleteMany
-   */
-  export type SystemErrorDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which SystemErrors to delete
-     */
-    where?: SystemErrorWhereInput
-    /**
-     * Limit how many SystemErrors to delete.
-     */
-    limit?: number
-  }
-
-  /**
-   * SystemError.account
-   */
-  export type SystemError$accountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Account
-     */
-    select?: AccountSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Account
-     */
-    omit?: AccountOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AccountInclude<ExtArgs> | null
-    where?: AccountWhereInput
-  }
-
-  /**
-   * SystemError without action
-   */
-  export type SystemErrorDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the SystemError
-     */
-    select?: SystemErrorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the SystemError
-     */
-    omit?: SystemErrorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: SystemErrorInclude<ExtArgs> | null
-  }
-
-
-  /**
    * Model ApplicationProvider
    */
 
@@ -46448,19 +45212,6 @@ export namespace Prisma {
   export type AuthnSessionScalarFieldEnum = (typeof AuthnSessionScalarFieldEnum)[keyof typeof AuthnSessionScalarFieldEnum]
 
 
-  export const SystemErrorScalarFieldEnum: {
-    id: 'id',
-    message: 'message',
-    context: 'context',
-    timestamp: 'timestamp',
-    accountId: 'accountId',
-    geolocation: 'geolocation',
-    ipAddress: 'ipAddress'
-  };
-
-  export type SystemErrorScalarFieldEnum = (typeof SystemErrorScalarFieldEnum)[keyof typeof SystemErrorScalarFieldEnum]
-
-
   export const ApplicationProviderScalarFieldEnum: {
     id: 'id',
     providerName: 'providerName',
@@ -46908,7 +45659,6 @@ export namespace Prisma {
     uploadedResources?: ResourceListRelationFilter
     receivedRequests?: RequestListRelationFilter
     sentRequests?: RequestListRelationFilter
-    errorLogs?: SystemErrorListRelationFilter
     verifications?: VerificationListRelationFilter
   }
 
@@ -46950,7 +45700,6 @@ export namespace Prisma {
     uploadedResources?: ResourceOrderByRelationAggregateInput
     receivedRequests?: RequestOrderByRelationAggregateInput
     sentRequests?: RequestOrderByRelationAggregateInput
-    errorLogs?: SystemErrorOrderByRelationAggregateInput
     verifications?: VerificationOrderByRelationAggregateInput
   }
 
@@ -46995,7 +45744,6 @@ export namespace Prisma {
     uploadedResources?: ResourceListRelationFilter
     receivedRequests?: RequestListRelationFilter
     sentRequests?: RequestListRelationFilter
-    errorLogs?: SystemErrorListRelationFilter
     verifications?: VerificationListRelationFilter
   }, "id">
 
@@ -48283,71 +47031,6 @@ export namespace Prisma {
     deviceType?: StringNullableWithAggregatesFilter<"AuthnSession"> | string | null
   }
 
-  export type SystemErrorWhereInput = {
-    AND?: SystemErrorWhereInput | SystemErrorWhereInput[]
-    OR?: SystemErrorWhereInput[]
-    NOT?: SystemErrorWhereInput | SystemErrorWhereInput[]
-    id?: StringFilter<"SystemError"> | string
-    message?: StringFilter<"SystemError"> | string
-    context?: StringFilter<"SystemError"> | string
-    timestamp?: DateTimeFilter<"SystemError"> | Date | string
-    accountId?: StringNullableFilter<"SystemError"> | string | null
-    geolocation?: StringNullableFilter<"SystemError"> | string | null
-    ipAddress?: StringNullableFilter<"SystemError"> | string | null
-    account?: XOR<AccountNullableScalarRelationFilter, AccountWhereInput> | null
-  }
-
-  export type SystemErrorOrderByWithRelationInput = {
-    id?: SortOrder
-    message?: SortOrder
-    context?: SortOrder
-    timestamp?: SortOrder
-    accountId?: SortOrderInput | SortOrder
-    geolocation?: SortOrderInput | SortOrder
-    ipAddress?: SortOrderInput | SortOrder
-    account?: AccountOrderByWithRelationInput
-  }
-
-  export type SystemErrorWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
-    AND?: SystemErrorWhereInput | SystemErrorWhereInput[]
-    OR?: SystemErrorWhereInput[]
-    NOT?: SystemErrorWhereInput | SystemErrorWhereInput[]
-    message?: StringFilter<"SystemError"> | string
-    context?: StringFilter<"SystemError"> | string
-    timestamp?: DateTimeFilter<"SystemError"> | Date | string
-    accountId?: StringNullableFilter<"SystemError"> | string | null
-    geolocation?: StringNullableFilter<"SystemError"> | string | null
-    ipAddress?: StringNullableFilter<"SystemError"> | string | null
-    account?: XOR<AccountNullableScalarRelationFilter, AccountWhereInput> | null
-  }, "id">
-
-  export type SystemErrorOrderByWithAggregationInput = {
-    id?: SortOrder
-    message?: SortOrder
-    context?: SortOrder
-    timestamp?: SortOrder
-    accountId?: SortOrderInput | SortOrder
-    geolocation?: SortOrderInput | SortOrder
-    ipAddress?: SortOrderInput | SortOrder
-    _count?: SystemErrorCountOrderByAggregateInput
-    _max?: SystemErrorMaxOrderByAggregateInput
-    _min?: SystemErrorMinOrderByAggregateInput
-  }
-
-  export type SystemErrorScalarWhereWithAggregatesInput = {
-    AND?: SystemErrorScalarWhereWithAggregatesInput | SystemErrorScalarWhereWithAggregatesInput[]
-    OR?: SystemErrorScalarWhereWithAggregatesInput[]
-    NOT?: SystemErrorScalarWhereWithAggregatesInput | SystemErrorScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"SystemError"> | string
-    message?: StringWithAggregatesFilter<"SystemError"> | string
-    context?: StringWithAggregatesFilter<"SystemError"> | string
-    timestamp?: DateTimeWithAggregatesFilter<"SystemError"> | Date | string
-    accountId?: StringNullableWithAggregatesFilter<"SystemError"> | string | null
-    geolocation?: StringNullableWithAggregatesFilter<"SystemError"> | string | null
-    ipAddress?: StringNullableWithAggregatesFilter<"SystemError"> | string | null
-  }
-
   export type ApplicationProviderWhereInput = {
     AND?: ApplicationProviderWhereInput | ApplicationProviderWhereInput[]
     OR?: ApplicationProviderWhereInput[]
@@ -49578,7 +48261,6 @@ export namespace Prisma {
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorCreateNestedManyWithoutAccountInput
     verifications?: VerificationCreateNestedManyWithoutAccountInput
   }
 
@@ -49619,7 +48301,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorUncheckedCreateNestedManyWithoutAccountInput
     verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
   }
 
@@ -49660,7 +48341,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUpdateManyWithoutAccountNestedInput
   }
 
@@ -49701,7 +48381,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUncheckedUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
   }
 
@@ -51040,75 +49719,6 @@ export namespace Prisma {
     loginType?: StringFieldUpdateOperationsInput | string
     geolocation?: NullableStringFieldUpdateOperationsInput | string | null
     deviceType?: NullableStringFieldUpdateOperationsInput | string | null
-  }
-
-  export type SystemErrorCreateInput = {
-    id?: string
-    message: string
-    context: string
-    timestamp?: Date | string
-    geolocation?: string | null
-    ipAddress?: string | null
-    account?: AccountCreateNestedOneWithoutErrorLogsInput
-  }
-
-  export type SystemErrorUncheckedCreateInput = {
-    id?: string
-    message: string
-    context: string
-    timestamp?: Date | string
-    accountId?: string | null
-    geolocation?: string | null
-    ipAddress?: string | null
-  }
-
-  export type SystemErrorUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    message?: StringFieldUpdateOperationsInput | string
-    context?: StringFieldUpdateOperationsInput | string
-    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
-    geolocation?: NullableStringFieldUpdateOperationsInput | string | null
-    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
-    account?: AccountUpdateOneWithoutErrorLogsNestedInput
-  }
-
-  export type SystemErrorUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    message?: StringFieldUpdateOperationsInput | string
-    context?: StringFieldUpdateOperationsInput | string
-    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
-    accountId?: NullableStringFieldUpdateOperationsInput | string | null
-    geolocation?: NullableStringFieldUpdateOperationsInput | string | null
-    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
-  }
-
-  export type SystemErrorCreateManyInput = {
-    id?: string
-    message: string
-    context: string
-    timestamp?: Date | string
-    accountId?: string | null
-    geolocation?: string | null
-    ipAddress?: string | null
-  }
-
-  export type SystemErrorUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    message?: StringFieldUpdateOperationsInput | string
-    context?: StringFieldUpdateOperationsInput | string
-    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
-    geolocation?: NullableStringFieldUpdateOperationsInput | string | null
-    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
-  }
-
-  export type SystemErrorUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    message?: StringFieldUpdateOperationsInput | string
-    context?: StringFieldUpdateOperationsInput | string
-    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
-    accountId?: NullableStringFieldUpdateOperationsInput | string | null
-    geolocation?: NullableStringFieldUpdateOperationsInput | string | null
-    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ApplicationProviderCreateInput = {
@@ -52565,12 +51175,6 @@ export namespace Prisma {
     none?: RequestWhereInput
   }
 
-  export type SystemErrorListRelationFilter = {
-    every?: SystemErrorWhereInput
-    some?: SystemErrorWhereInput
-    none?: SystemErrorWhereInput
-  }
-
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -52649,10 +51253,6 @@ export namespace Prisma {
   }
 
   export type RequestOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
-  export type SystemErrorOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -53474,36 +52074,6 @@ export namespace Prisma {
     loginType?: SortOrder
     geolocation?: SortOrder
     deviceType?: SortOrder
-  }
-
-  export type SystemErrorCountOrderByAggregateInput = {
-    id?: SortOrder
-    message?: SortOrder
-    context?: SortOrder
-    timestamp?: SortOrder
-    accountId?: SortOrder
-    geolocation?: SortOrder
-    ipAddress?: SortOrder
-  }
-
-  export type SystemErrorMaxOrderByAggregateInput = {
-    id?: SortOrder
-    message?: SortOrder
-    context?: SortOrder
-    timestamp?: SortOrder
-    accountId?: SortOrder
-    geolocation?: SortOrder
-    ipAddress?: SortOrder
-  }
-
-  export type SystemErrorMinOrderByAggregateInput = {
-    id?: SortOrder
-    message?: SortOrder
-    context?: SortOrder
-    timestamp?: SortOrder
-    accountId?: SortOrder
-    geolocation?: SortOrder
-    ipAddress?: SortOrder
   }
 
   export type ApplicationProviderCountOrderByAggregateInput = {
@@ -54407,13 +52977,6 @@ export namespace Prisma {
     connect?: RequestWhereUniqueInput | RequestWhereUniqueInput[]
   }
 
-  export type SystemErrorCreateNestedManyWithoutAccountInput = {
-    create?: XOR<SystemErrorCreateWithoutAccountInput, SystemErrorUncheckedCreateWithoutAccountInput> | SystemErrorCreateWithoutAccountInput[] | SystemErrorUncheckedCreateWithoutAccountInput[]
-    connectOrCreate?: SystemErrorCreateOrConnectWithoutAccountInput | SystemErrorCreateOrConnectWithoutAccountInput[]
-    createMany?: SystemErrorCreateManyAccountInputEnvelope
-    connect?: SystemErrorWhereUniqueInput | SystemErrorWhereUniqueInput[]
-  }
-
   export type VerificationCreateNestedManyWithoutAccountInput = {
     create?: XOR<VerificationCreateWithoutAccountInput, VerificationUncheckedCreateWithoutAccountInput> | VerificationCreateWithoutAccountInput[] | VerificationUncheckedCreateWithoutAccountInput[]
     connectOrCreate?: VerificationCreateOrConnectWithoutAccountInput | VerificationCreateOrConnectWithoutAccountInput[]
@@ -54605,13 +53168,6 @@ export namespace Prisma {
     connectOrCreate?: RequestCreateOrConnectWithoutSenderInput | RequestCreateOrConnectWithoutSenderInput[]
     createMany?: RequestCreateManySenderInputEnvelope
     connect?: RequestWhereUniqueInput | RequestWhereUniqueInput[]
-  }
-
-  export type SystemErrorUncheckedCreateNestedManyWithoutAccountInput = {
-    create?: XOR<SystemErrorCreateWithoutAccountInput, SystemErrorUncheckedCreateWithoutAccountInput> | SystemErrorCreateWithoutAccountInput[] | SystemErrorUncheckedCreateWithoutAccountInput[]
-    connectOrCreate?: SystemErrorCreateOrConnectWithoutAccountInput | SystemErrorCreateOrConnectWithoutAccountInput[]
-    createMany?: SystemErrorCreateManyAccountInputEnvelope
-    connect?: SystemErrorWhereUniqueInput | SystemErrorWhereUniqueInput[]
   }
 
   export type VerificationUncheckedCreateNestedManyWithoutAccountInput = {
@@ -55013,20 +53569,6 @@ export namespace Prisma {
     deleteMany?: RequestScalarWhereInput | RequestScalarWhereInput[]
   }
 
-  export type SystemErrorUpdateManyWithoutAccountNestedInput = {
-    create?: XOR<SystemErrorCreateWithoutAccountInput, SystemErrorUncheckedCreateWithoutAccountInput> | SystemErrorCreateWithoutAccountInput[] | SystemErrorUncheckedCreateWithoutAccountInput[]
-    connectOrCreate?: SystemErrorCreateOrConnectWithoutAccountInput | SystemErrorCreateOrConnectWithoutAccountInput[]
-    upsert?: SystemErrorUpsertWithWhereUniqueWithoutAccountInput | SystemErrorUpsertWithWhereUniqueWithoutAccountInput[]
-    createMany?: SystemErrorCreateManyAccountInputEnvelope
-    set?: SystemErrorWhereUniqueInput | SystemErrorWhereUniqueInput[]
-    disconnect?: SystemErrorWhereUniqueInput | SystemErrorWhereUniqueInput[]
-    delete?: SystemErrorWhereUniqueInput | SystemErrorWhereUniqueInput[]
-    connect?: SystemErrorWhereUniqueInput | SystemErrorWhereUniqueInput[]
-    update?: SystemErrorUpdateWithWhereUniqueWithoutAccountInput | SystemErrorUpdateWithWhereUniqueWithoutAccountInput[]
-    updateMany?: SystemErrorUpdateManyWithWhereWithoutAccountInput | SystemErrorUpdateManyWithWhereWithoutAccountInput[]
-    deleteMany?: SystemErrorScalarWhereInput | SystemErrorScalarWhereInput[]
-  }
-
   export type VerificationUpdateManyWithoutAccountNestedInput = {
     create?: XOR<VerificationCreateWithoutAccountInput, VerificationUncheckedCreateWithoutAccountInput> | VerificationCreateWithoutAccountInput[] | VerificationUncheckedCreateWithoutAccountInput[]
     connectOrCreate?: VerificationCreateOrConnectWithoutAccountInput | VerificationCreateOrConnectWithoutAccountInput[]
@@ -55405,20 +53947,6 @@ export namespace Prisma {
     update?: RequestUpdateWithWhereUniqueWithoutSenderInput | RequestUpdateWithWhereUniqueWithoutSenderInput[]
     updateMany?: RequestUpdateManyWithWhereWithoutSenderInput | RequestUpdateManyWithWhereWithoutSenderInput[]
     deleteMany?: RequestScalarWhereInput | RequestScalarWhereInput[]
-  }
-
-  export type SystemErrorUncheckedUpdateManyWithoutAccountNestedInput = {
-    create?: XOR<SystemErrorCreateWithoutAccountInput, SystemErrorUncheckedCreateWithoutAccountInput> | SystemErrorCreateWithoutAccountInput[] | SystemErrorUncheckedCreateWithoutAccountInput[]
-    connectOrCreate?: SystemErrorCreateOrConnectWithoutAccountInput | SystemErrorCreateOrConnectWithoutAccountInput[]
-    upsert?: SystemErrorUpsertWithWhereUniqueWithoutAccountInput | SystemErrorUpsertWithWhereUniqueWithoutAccountInput[]
-    createMany?: SystemErrorCreateManyAccountInputEnvelope
-    set?: SystemErrorWhereUniqueInput | SystemErrorWhereUniqueInput[]
-    disconnect?: SystemErrorWhereUniqueInput | SystemErrorWhereUniqueInput[]
-    delete?: SystemErrorWhereUniqueInput | SystemErrorWhereUniqueInput[]
-    connect?: SystemErrorWhereUniqueInput | SystemErrorWhereUniqueInput[]
-    update?: SystemErrorUpdateWithWhereUniqueWithoutAccountInput | SystemErrorUpdateWithWhereUniqueWithoutAccountInput[]
-    updateMany?: SystemErrorUpdateManyWithWhereWithoutAccountInput | SystemErrorUpdateManyWithWhereWithoutAccountInput[]
-    deleteMany?: SystemErrorScalarWhereInput | SystemErrorScalarWhereInput[]
   }
 
   export type VerificationUncheckedUpdateManyWithoutAccountNestedInput = {
@@ -56149,22 +54677,6 @@ export namespace Prisma {
     upsert?: AccountUpsertWithoutSessionsInput
     connect?: AccountWhereUniqueInput
     update?: XOR<XOR<AccountUpdateToOneWithWhereWithoutSessionsInput, AccountUpdateWithoutSessionsInput>, AccountUncheckedUpdateWithoutSessionsInput>
-  }
-
-  export type AccountCreateNestedOneWithoutErrorLogsInput = {
-    create?: XOR<AccountCreateWithoutErrorLogsInput, AccountUncheckedCreateWithoutErrorLogsInput>
-    connectOrCreate?: AccountCreateOrConnectWithoutErrorLogsInput
-    connect?: AccountWhereUniqueInput
-  }
-
-  export type AccountUpdateOneWithoutErrorLogsNestedInput = {
-    create?: XOR<AccountCreateWithoutErrorLogsInput, AccountUncheckedCreateWithoutErrorLogsInput>
-    connectOrCreate?: AccountCreateOrConnectWithoutErrorLogsInput
-    upsert?: AccountUpsertWithoutErrorLogsInput
-    disconnect?: AccountWhereInput | boolean
-    delete?: AccountWhereInput | boolean
-    connect?: AccountWhereUniqueInput
-    update?: XOR<XOR<AccountUpdateToOneWithWhereWithoutErrorLogsInput, AccountUpdateWithoutErrorLogsInput>, AccountUncheckedUpdateWithoutErrorLogsInput>
   }
 
   export type ApplicationCreateNestedManyWithoutProviderInput = {
@@ -58397,7 +56909,6 @@ export namespace Prisma {
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorCreateNestedManyWithoutAccountInput
     verifications?: VerificationCreateNestedManyWithoutAccountInput
   }
 
@@ -58437,7 +56948,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorUncheckedCreateNestedManyWithoutAccountInput
     verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
   }
 
@@ -58482,7 +56992,6 @@ export namespace Prisma {
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorCreateNestedManyWithoutAccountInput
     verifications?: VerificationCreateNestedManyWithoutAccountInput
   }
 
@@ -58522,7 +57031,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorUncheckedCreateNestedManyWithoutAccountInput
     verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
   }
 
@@ -58709,34 +57217,6 @@ export namespace Prisma {
 
   export type RequestCreateManySenderInputEnvelope = {
     data: RequestCreateManySenderInput | RequestCreateManySenderInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type SystemErrorCreateWithoutAccountInput = {
-    id?: string
-    message: string
-    context: string
-    timestamp?: Date | string
-    geolocation?: string | null
-    ipAddress?: string | null
-  }
-
-  export type SystemErrorUncheckedCreateWithoutAccountInput = {
-    id?: string
-    message: string
-    context: string
-    timestamp?: Date | string
-    geolocation?: string | null
-    ipAddress?: string | null
-  }
-
-  export type SystemErrorCreateOrConnectWithoutAccountInput = {
-    where: SystemErrorWhereUniqueInput
-    create: XOR<SystemErrorCreateWithoutAccountInput, SystemErrorUncheckedCreateWithoutAccountInput>
-  }
-
-  export type SystemErrorCreateManyAccountInputEnvelope = {
-    data: SystemErrorCreateManyAccountInput | SystemErrorCreateManyAccountInput[]
     skipDuplicates?: boolean
   }
 
@@ -59388,7 +57868,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUpdateManyWithoutAccountNestedInput
   }
 
@@ -59428,7 +57907,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUncheckedUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
   }
 
@@ -59600,35 +58078,6 @@ export namespace Prisma {
     data: XOR<RequestUpdateManyMutationInput, RequestUncheckedUpdateManyWithoutSenderInput>
   }
 
-  export type SystemErrorUpsertWithWhereUniqueWithoutAccountInput = {
-    where: SystemErrorWhereUniqueInput
-    update: XOR<SystemErrorUpdateWithoutAccountInput, SystemErrorUncheckedUpdateWithoutAccountInput>
-    create: XOR<SystemErrorCreateWithoutAccountInput, SystemErrorUncheckedCreateWithoutAccountInput>
-  }
-
-  export type SystemErrorUpdateWithWhereUniqueWithoutAccountInput = {
-    where: SystemErrorWhereUniqueInput
-    data: XOR<SystemErrorUpdateWithoutAccountInput, SystemErrorUncheckedUpdateWithoutAccountInput>
-  }
-
-  export type SystemErrorUpdateManyWithWhereWithoutAccountInput = {
-    where: SystemErrorScalarWhereInput
-    data: XOR<SystemErrorUpdateManyMutationInput, SystemErrorUncheckedUpdateManyWithoutAccountInput>
-  }
-
-  export type SystemErrorScalarWhereInput = {
-    AND?: SystemErrorScalarWhereInput | SystemErrorScalarWhereInput[]
-    OR?: SystemErrorScalarWhereInput[]
-    NOT?: SystemErrorScalarWhereInput | SystemErrorScalarWhereInput[]
-    id?: StringFilter<"SystemError"> | string
-    message?: StringFilter<"SystemError"> | string
-    context?: StringFilter<"SystemError"> | string
-    timestamp?: DateTimeFilter<"SystemError"> | Date | string
-    accountId?: StringNullableFilter<"SystemError"> | string | null
-    geolocation?: StringNullableFilter<"SystemError"> | string | null
-    ipAddress?: StringNullableFilter<"SystemError"> | string | null
-  }
-
   export type VerificationUpsertWithWhereUniqueWithoutAccountInput = {
     where: VerificationWhereUniqueInput
     update: XOR<VerificationUpdateWithoutAccountInput, VerificationUncheckedUpdateWithoutAccountInput>
@@ -59681,7 +58130,6 @@ export namespace Prisma {
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorCreateNestedManyWithoutAccountInput
     verifications?: VerificationCreateNestedManyWithoutAccountInput
   }
 
@@ -59721,7 +58169,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorUncheckedCreateNestedManyWithoutAccountInput
     verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
   }
 
@@ -59766,7 +58213,6 @@ export namespace Prisma {
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorCreateNestedManyWithoutAccountInput
     verifications?: VerificationCreateNestedManyWithoutAccountInput
   }
 
@@ -59806,7 +58252,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorUncheckedCreateNestedManyWithoutAccountInput
     verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
   }
 
@@ -59862,7 +58307,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUpdateManyWithoutAccountNestedInput
   }
 
@@ -59902,7 +58346,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUncheckedUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
   }
 
@@ -59953,7 +58396,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUpdateManyWithoutAccountNestedInput
   }
 
@@ -59993,7 +58435,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUncheckedUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
   }
 
@@ -60033,7 +58474,6 @@ export namespace Prisma {
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorCreateNestedManyWithoutAccountInput
     verifications?: VerificationCreateNestedManyWithoutAccountInput
   }
 
@@ -60073,7 +58513,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorUncheckedCreateNestedManyWithoutAccountInput
     verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
   }
 
@@ -60223,7 +58662,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUpdateManyWithoutAccountNestedInput
   }
 
@@ -60263,7 +58701,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUncheckedUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
   }
 
@@ -60387,7 +58824,6 @@ export namespace Prisma {
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorCreateNestedManyWithoutAccountInput
     verifications?: VerificationCreateNestedManyWithoutAccountInput
   }
 
@@ -60427,7 +58863,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorUncheckedCreateNestedManyWithoutAccountInput
     verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
   }
 
@@ -60696,7 +59131,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUpdateManyWithoutAccountNestedInput
   }
 
@@ -60736,7 +59170,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUncheckedUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
   }
 
@@ -60949,7 +59382,6 @@ export namespace Prisma {
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorCreateNestedManyWithoutAccountInput
     verifications?: VerificationCreateNestedManyWithoutAccountInput
   }
 
@@ -60989,7 +59421,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorUncheckedCreateNestedManyWithoutAccountInput
     verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
   }
 
@@ -61102,7 +59533,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUpdateManyWithoutAccountNestedInput
   }
 
@@ -61142,7 +59572,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUncheckedUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
   }
 
@@ -61198,7 +59627,6 @@ export namespace Prisma {
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorCreateNestedManyWithoutAccountInput
     verifications?: VerificationCreateNestedManyWithoutAccountInput
   }
 
@@ -61238,7 +59666,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorUncheckedCreateNestedManyWithoutAccountInput
     verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
   }
 
@@ -61283,7 +59710,6 @@ export namespace Prisma {
     resources?: ResourceCreateNestedManyWithoutAccountInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorCreateNestedManyWithoutAccountInput
     verifications?: VerificationCreateNestedManyWithoutAccountInput
   }
 
@@ -61323,7 +59749,6 @@ export namespace Prisma {
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorUncheckedCreateNestedManyWithoutAccountInput
     verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
   }
 
@@ -61379,7 +59804,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUpdateManyWithoutAccountNestedInput
   }
 
@@ -61419,7 +59843,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUncheckedUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
   }
 
@@ -61470,7 +59893,6 @@ export namespace Prisma {
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUpdateManyWithoutAccountNestedInput
   }
 
@@ -61510,7 +59932,6 @@ export namespace Prisma {
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUncheckedUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
   }
 
@@ -61550,7 +59971,6 @@ export namespace Prisma {
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorCreateNestedManyWithoutAccountInput
     verifications?: VerificationCreateNestedManyWithoutAccountInput
   }
 
@@ -61590,7 +60010,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorUncheckedCreateNestedManyWithoutAccountInput
     verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
   }
 
@@ -61646,7 +60065,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUpdateManyWithoutAccountNestedInput
   }
 
@@ -61686,7 +60104,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUncheckedUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
   }
 
@@ -61726,7 +60143,6 @@ export namespace Prisma {
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorCreateNestedManyWithoutAccountInput
     verifications?: VerificationCreateNestedManyWithoutAccountInput
   }
 
@@ -61766,7 +60182,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorUncheckedCreateNestedManyWithoutAccountInput
     verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
   }
 
@@ -61822,7 +60237,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUpdateManyWithoutAccountNestedInput
   }
 
@@ -61862,7 +60276,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUncheckedUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
   }
 
@@ -61902,7 +60315,6 @@ export namespace Prisma {
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorCreateNestedManyWithoutAccountInput
     verifications?: VerificationCreateNestedManyWithoutAccountInput
   }
 
@@ -61942,7 +60354,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorUncheckedCreateNestedManyWithoutAccountInput
     verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
   }
 
@@ -62063,7 +60474,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUpdateManyWithoutAccountNestedInput
   }
 
@@ -62103,7 +60513,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUncheckedUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
   }
 
@@ -62214,7 +60623,6 @@ export namespace Prisma {
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     sentRequests?: RequestCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorCreateNestedManyWithoutAccountInput
     verifications?: VerificationCreateNestedManyWithoutAccountInput
   }
 
@@ -62254,7 +60662,6 @@ export namespace Prisma {
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorUncheckedCreateNestedManyWithoutAccountInput
     verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
   }
 
@@ -62299,7 +60706,6 @@ export namespace Prisma {
     resources?: ResourceCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
-    errorLogs?: SystemErrorCreateNestedManyWithoutAccountInput
     verifications?: VerificationCreateNestedManyWithoutAccountInput
   }
 
@@ -62339,7 +60745,6 @@ export namespace Prisma {
     resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
-    errorLogs?: SystemErrorUncheckedCreateNestedManyWithoutAccountInput
     verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
   }
 
@@ -62395,7 +60800,6 @@ export namespace Prisma {
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     sentRequests?: RequestUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUpdateManyWithoutAccountNestedInput
   }
 
@@ -62435,7 +60839,6 @@ export namespace Prisma {
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUncheckedUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
   }
 
@@ -62486,7 +60889,6 @@ export namespace Prisma {
     resources?: ResourceUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
-    errorLogs?: SystemErrorUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUpdateManyWithoutAccountNestedInput
   }
 
@@ -62526,7 +60928,6 @@ export namespace Prisma {
     resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
-    errorLogs?: SystemErrorUncheckedUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
   }
 
@@ -62621,7 +61022,6 @@ export namespace Prisma {
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorCreateNestedManyWithoutAccountInput
     verifications?: VerificationCreateNestedManyWithoutAccountInput
   }
 
@@ -62661,7 +61061,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorUncheckedCreateNestedManyWithoutAccountInput
     verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
   }
 
@@ -62740,7 +61139,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUpdateManyWithoutAccountNestedInput
   }
 
@@ -62780,7 +61178,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUncheckedUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
   }
 
@@ -62821,7 +61218,6 @@ export namespace Prisma {
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorCreateNestedManyWithoutAccountInput
   }
 
   export type AccountUncheckedCreateWithoutVerificationsInput = {
@@ -62861,7 +61257,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorUncheckedCreateNestedManyWithoutAccountInput
   }
 
   export type AccountCreateOrConnectWithoutVerificationsInput = {
@@ -62905,7 +61300,6 @@ export namespace Prisma {
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorCreateNestedManyWithoutAccountInput
     verifications?: VerificationCreateNestedManyWithoutAccountInput
   }
 
@@ -62945,7 +61339,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorUncheckedCreateNestedManyWithoutAccountInput
     verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
   }
 
@@ -63002,7 +61395,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUpdateManyWithoutAccountNestedInput
   }
 
   export type AccountUncheckedUpdateWithoutVerificationsInput = {
@@ -63042,7 +61434,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUncheckedUpdateManyWithoutAccountNestedInput
   }
 
   export type AccountUpsertWithoutVerificationActionsInput = {
@@ -63092,7 +61483,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUpdateManyWithoutAccountNestedInput
   }
 
@@ -63132,7 +61522,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUncheckedUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
   }
 
@@ -63172,7 +61561,6 @@ export namespace Prisma {
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorCreateNestedManyWithoutAccountInput
     verifications?: VerificationCreateNestedManyWithoutAccountInput
   }
 
@@ -63212,7 +61600,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorUncheckedCreateNestedManyWithoutAccountInput
     verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
   }
 
@@ -63268,7 +61655,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUpdateManyWithoutAccountNestedInput
   }
 
@@ -63308,7 +61694,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUncheckedUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
   }
 
@@ -63348,7 +61733,6 @@ export namespace Prisma {
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorCreateNestedManyWithoutAccountInput
     verifications?: VerificationCreateNestedManyWithoutAccountInput
   }
 
@@ -63388,7 +61772,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorUncheckedCreateNestedManyWithoutAccountInput
     verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
   }
 
@@ -63444,7 +61827,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUpdateManyWithoutAccountNestedInput
   }
 
@@ -63484,7 +61866,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUncheckedUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
   }
 
@@ -63524,7 +61905,6 @@ export namespace Prisma {
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorCreateNestedManyWithoutAccountInput
     verifications?: VerificationCreateNestedManyWithoutAccountInput
   }
 
@@ -63564,7 +61944,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorUncheckedCreateNestedManyWithoutAccountInput
     verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
   }
 
@@ -63620,7 +61999,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUpdateManyWithoutAccountNestedInput
   }
 
@@ -63660,7 +62038,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUncheckedUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
   }
 
@@ -63700,7 +62077,6 @@ export namespace Prisma {
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorCreateNestedManyWithoutAccountInput
     verifications?: VerificationCreateNestedManyWithoutAccountInput
   }
 
@@ -63740,7 +62116,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorUncheckedCreateNestedManyWithoutAccountInput
     verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
   }
 
@@ -63796,7 +62171,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUpdateManyWithoutAccountNestedInput
   }
 
@@ -63818,183 +62192,6 @@ export namespace Prisma {
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
-    contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
-    neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
-    notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
-    familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
-    verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedUpdateManyWithoutAccountNestedInput
-    denormRoles?: RoleUncheckedUpdateManyWithoutAccountNestedInput
-    permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
-    permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
-    parentOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutChildrenNestedInput
-    childOwnerships?: AccountOwnershipUncheckedUpdateManyWithoutParentNestedInput
-    linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedUpdateManyWithoutOwnerAccountNestedInput
-    resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
-    uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
-    receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
-    sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUncheckedUpdateManyWithoutAccountNestedInput
-    verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
-  }
-
-  export type AccountCreateWithoutErrorLogsInput = {
-    id?: string
-    displayName?: string | null
-    accountType?: string
-    displayImage?: string | null
-    status?: string | null
-    isVerified?: boolean
-    details?: NullableJsonNullValueInput | InputJsonValue
-    createdAt?: Date | string
-    portfolio?: PortfolioCreateNestedOneWithoutAccountInput
-    assets?: AssetCreateNestedManyWithoutChildAccountInput
-    memberAccounts?: MemberCreateNestedManyWithoutAccountInput
-    developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
-    brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
-    individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
-    connections?: ConnectionCreateNestedManyWithoutAccountInput
-    authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
-    sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
-    contacts?: ContactCreateNestedManyWithoutAccountInput
-    neupIds?: NeupIdCreateNestedManyWithoutAccountInput
-    notifications?: NotificationCreateNestedManyWithoutAccountInput
-    familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
-    verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantCreateNestedManyWithoutAccountInput
-    denormRoles?: RoleCreateNestedManyWithoutAccountInput
-    permits?: PermitCreateNestedManyWithoutAccountInput
-    permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
-    parentOwnerships?: AccountOwnershipCreateNestedManyWithoutChildrenInput
-    childOwnerships?: AccountOwnershipCreateNestedManyWithoutParentInput
-    linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
-    linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountCreateNestedManyWithoutOwnerAccountInput
-    resources?: ResourceCreateNestedManyWithoutAccountInput
-    uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
-    receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
-    sentRequests?: RequestCreateNestedManyWithoutSenderInput
-    verifications?: VerificationCreateNestedManyWithoutAccountInput
-  }
-
-  export type AccountUncheckedCreateWithoutErrorLogsInput = {
-    id?: string
-    displayName?: string | null
-    accountType?: string
-    displayImage?: string | null
-    status?: string | null
-    isVerified?: boolean
-    details?: NullableJsonNullValueInput | InputJsonValue
-    createdAt?: Date | string
-    linkedAccountId?: string | null
-    portfolio?: PortfolioUncheckedCreateNestedOneWithoutAccountInput
-    assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
-    memberAccounts?: MemberUncheckedCreateNestedManyWithoutAccountInput
-    developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
-    brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
-    individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
-    connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
-    authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
-    sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
-    contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
-    neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
-    notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
-    familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
-    verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUncheckedCreateNestedManyWithoutAccountInput
-    denormRoles?: RoleUncheckedCreateNestedManyWithoutAccountInput
-    permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
-    permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
-    parentOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutChildrenInput
-    childOwnerships?: AccountOwnershipUncheckedCreateNestedManyWithoutParentInput
-    linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: LinkedAccountUncheckedCreateNestedManyWithoutOwnerAccountInput
-    resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
-    uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
-    receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
-    sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
-    verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
-  }
-
-  export type AccountCreateOrConnectWithoutErrorLogsInput = {
-    where: AccountWhereUniqueInput
-    create: XOR<AccountCreateWithoutErrorLogsInput, AccountUncheckedCreateWithoutErrorLogsInput>
-  }
-
-  export type AccountUpsertWithoutErrorLogsInput = {
-    update: XOR<AccountUpdateWithoutErrorLogsInput, AccountUncheckedUpdateWithoutErrorLogsInput>
-    create: XOR<AccountCreateWithoutErrorLogsInput, AccountUncheckedCreateWithoutErrorLogsInput>
-    where?: AccountWhereInput
-  }
-
-  export type AccountUpdateToOneWithWhereWithoutErrorLogsInput = {
-    where?: AccountWhereInput
-    data: XOR<AccountUpdateWithoutErrorLogsInput, AccountUncheckedUpdateWithoutErrorLogsInput>
-  }
-
-  export type AccountUpdateWithoutErrorLogsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    displayName?: NullableStringFieldUpdateOperationsInput | string | null
-    accountType?: StringFieldUpdateOperationsInput | string
-    displayImage?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: NullableStringFieldUpdateOperationsInput | string | null
-    isVerified?: BoolFieldUpdateOperationsInput | boolean
-    details?: NullableJsonNullValueInput | InputJsonValue
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    portfolio?: PortfolioUpdateOneWithoutAccountNestedInput
-    assets?: AssetUpdateManyWithoutChildAccountNestedInput
-    memberAccounts?: MemberUpdateManyWithoutAccountNestedInput
-    developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
-    brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
-    individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
-    connections?: ConnectionUpdateManyWithoutAccountNestedInput
-    authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
-    sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
-    contacts?: ContactUpdateManyWithoutAccountNestedInput
-    neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
-    notifications?: NotificationUpdateManyWithoutAccountNestedInput
-    familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
-    verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    authzAssetsAccessGrants?: AuthzAssetsAccessGrantUpdateManyWithoutAccountNestedInput
-    denormRoles?: RoleUpdateManyWithoutAccountNestedInput
-    permits?: PermitUpdateManyWithoutAccountNestedInput
-    permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
-    parentOwnerships?: AccountOwnershipUpdateManyWithoutChildrenNestedInput
-    childOwnerships?: AccountOwnershipUpdateManyWithoutParentNestedInput
-    linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
-    linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: LinkedAccountUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: LinkedAccountUpdateManyWithoutOwnerAccountNestedInput
-    resources?: ResourceUpdateManyWithoutAccountNestedInput
-    uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
-    receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
-    sentRequests?: RequestUpdateManyWithoutSenderNestedInput
-    verifications?: VerificationUpdateManyWithoutAccountNestedInput
-  }
-
-  export type AccountUncheckedUpdateWithoutErrorLogsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    displayName?: NullableStringFieldUpdateOperationsInput | string | null
-    accountType?: StringFieldUpdateOperationsInput | string
-    displayImage?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: NullableStringFieldUpdateOperationsInput | string | null
-    isVerified?: BoolFieldUpdateOperationsInput | boolean
-    details?: NullableJsonNullValueInput | InputJsonValue
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
-    portfolio?: PortfolioUncheckedUpdateOneWithoutAccountNestedInput
-    assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
-    memberAccounts?: MemberUncheckedUpdateManyWithoutAccountNestedInput
-    developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
-    brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
-    individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
-    connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
-    authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
-    sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
     contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
@@ -64138,7 +62335,6 @@ export namespace Prisma {
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorCreateNestedManyWithoutAccountInput
     verifications?: VerificationCreateNestedManyWithoutAccountInput
   }
 
@@ -64178,7 +62374,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorUncheckedCreateNestedManyWithoutAccountInput
     verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
   }
 
@@ -64733,7 +62928,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUpdateManyWithoutAccountNestedInput
   }
 
@@ -64773,7 +62967,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUncheckedUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
   }
 
@@ -65592,7 +63785,6 @@ export namespace Prisma {
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorCreateNestedManyWithoutAccountInput
     verifications?: VerificationCreateNestedManyWithoutAccountInput
   }
 
@@ -65632,7 +63824,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorUncheckedCreateNestedManyWithoutAccountInput
     verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
   }
 
@@ -65677,7 +63868,6 @@ export namespace Prisma {
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorCreateNestedManyWithoutAccountInput
     verifications?: VerificationCreateNestedManyWithoutAccountInput
   }
 
@@ -65717,7 +63907,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorUncheckedCreateNestedManyWithoutAccountInput
     verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
   }
 
@@ -65773,7 +63962,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUpdateManyWithoutAccountNestedInput
   }
 
@@ -65813,7 +64001,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUncheckedUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
   }
 
@@ -65864,7 +64051,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUpdateManyWithoutAccountNestedInput
   }
 
@@ -65904,7 +64090,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUncheckedUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
   }
 
@@ -65944,7 +64129,6 @@ export namespace Prisma {
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorCreateNestedManyWithoutAccountInput
     verifications?: VerificationCreateNestedManyWithoutAccountInput
   }
 
@@ -65984,7 +64168,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorUncheckedCreateNestedManyWithoutAccountInput
     verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
   }
 
@@ -66181,7 +64364,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUpdateManyWithoutAccountNestedInput
   }
 
@@ -66221,7 +64403,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUncheckedUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
   }
 
@@ -66636,7 +64817,6 @@ export namespace Prisma {
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorCreateNestedManyWithoutAccountInput
     verifications?: VerificationCreateNestedManyWithoutAccountInput
   }
 
@@ -66676,7 +64856,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorUncheckedCreateNestedManyWithoutAccountInput
     verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
   }
 
@@ -66855,7 +65034,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUpdateManyWithoutAccountNestedInput
   }
 
@@ -66895,7 +65073,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUncheckedUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
   }
 
@@ -67799,7 +65976,6 @@ export namespace Prisma {
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorCreateNestedManyWithoutAccountInput
     verifications?: VerificationCreateNestedManyWithoutAccountInput
   }
 
@@ -67839,7 +66015,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorUncheckedCreateNestedManyWithoutAccountInput
     verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
   }
 
@@ -67971,7 +66146,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUpdateManyWithoutAccountNestedInput
   }
 
@@ -68011,7 +66185,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUncheckedUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
   }
 
@@ -68096,7 +66269,6 @@ export namespace Prisma {
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorCreateNestedManyWithoutAccountInput
     verifications?: VerificationCreateNestedManyWithoutAccountInput
   }
 
@@ -68136,7 +66308,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorUncheckedCreateNestedManyWithoutAccountInput
     verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
   }
 
@@ -68181,7 +66352,6 @@ export namespace Prisma {
     uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorCreateNestedManyWithoutAccountInput
     verifications?: VerificationCreateNestedManyWithoutAccountInput
   }
 
@@ -68221,7 +66391,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
     receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
     sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
-    errorLogs?: SystemErrorUncheckedCreateNestedManyWithoutAccountInput
     verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
   }
 
@@ -68277,7 +66446,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUpdateManyWithoutAccountNestedInput
   }
 
@@ -68317,7 +66485,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUncheckedUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
   }
 
@@ -68368,7 +66535,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUpdateManyWithoutAccountNestedInput
   }
 
@@ -68408,7 +66574,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUncheckedUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
   }
 
@@ -68785,15 +66950,6 @@ export namespace Prisma {
     data?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
-  }
-
-  export type SystemErrorCreateManyAccountInput = {
-    id?: string
-    message: string
-    context: string
-    timestamp?: Date | string
-    geolocation?: string | null
-    ipAddress?: string | null
   }
 
   export type VerificationCreateManyAccountInput = {
@@ -69387,7 +67543,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUpdateManyWithoutAccountNestedInput
   }
 
@@ -69427,7 +67582,6 @@ export namespace Prisma {
     uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
-    errorLogs?: SystemErrorUncheckedUpdateManyWithoutAccountNestedInput
     verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
   }
 
@@ -69614,33 +67768,6 @@ export namespace Prisma {
     data?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type SystemErrorUpdateWithoutAccountInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    message?: StringFieldUpdateOperationsInput | string
-    context?: StringFieldUpdateOperationsInput | string
-    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
-    geolocation?: NullableStringFieldUpdateOperationsInput | string | null
-    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
-  }
-
-  export type SystemErrorUncheckedUpdateWithoutAccountInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    message?: StringFieldUpdateOperationsInput | string
-    context?: StringFieldUpdateOperationsInput | string
-    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
-    geolocation?: NullableStringFieldUpdateOperationsInput | string | null
-    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
-  }
-
-  export type SystemErrorUncheckedUpdateManyWithoutAccountInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    message?: StringFieldUpdateOperationsInput | string
-    context?: StringFieldUpdateOperationsInput | string
-    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
-    geolocation?: NullableStringFieldUpdateOperationsInput | string | null
-    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type VerificationUpdateWithoutAccountInput = {

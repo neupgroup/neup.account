@@ -1,7 +1,7 @@
 import 'server-only';
 
 import prisma from '@neup/core/database/prisma';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 
 export type ActivityDetail = Record<string, string>;
 

@@ -4,7 +4,7 @@ import { permission } from '@neup/logica/permission';
 import prisma from '@neup/core/database/prisma';
 import { getActiveAccountId } from '@/services/account/verify';
 import { getUserProfile, getUserNeupIds, checkPermissions } from '@/services/user';
-import { logError } from '@neup/logica/logger/files';
+import { logError } from '@/services/error-logger';
 import { revalidatePath } from 'next/cache';
 import { isSelfIndividualAccount } from '@/services/manage/people/access-policy';
 import { z } from 'zod';

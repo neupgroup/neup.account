@@ -109,12 +109,6 @@ export const navItems = {
             description: "Manage who you share data and services with.",
             icon: Link2,
         },
-        {
-            href: "/access/portfolio",
-            label: "Portfolios",
-            description: "View your portfolios and their assets and members.",
-            icon: Wallet,
-        },
         { 
             href: "/payment", 
             label: "Payment & Subscription", 

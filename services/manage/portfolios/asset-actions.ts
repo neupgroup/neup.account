@@ -268,6 +268,79 @@ export async function assignPortfolioAssetsToMember(input: {
   return { success: true };
 }
 
+/** Grants one portfolio application asset to selected active portfolio members. */
+export async function assignPortfolioApplicationToMembers(input: {
+  portfolioId: string;
+  assetId: string;
+  memberIds: string[];
+}) {
+  const accountId = await getPersonalAccountId();
+  if (!accountId) return { success: false, error: 'Sign in to manage this portfolio.' };
+
+  const actor = await getPortfolioActor(input.portfolioId, accountId);
+  if (!actor || !['owner', 'manager'].includes(actor.member.role)) {
+    return { success: false, error: 'Only portfolio owners and managers can assign application access.' };
+  }
+
+  const memberIds = [...new Set(input.memberIds)];
+  if (memberIds.length === 0) return { success: false, error: 'Select at least one member.' };
+
+  const [members, asset, defaultRole] = await Promise.all([
+    prisma.member.findMany({
+      where: { id: { in: memberIds }, parentPortfolioId: input.portfolioId, status: 'active' },
+      select: { id: true, childAccountId: true },
+    }),
+    prisma.asset.findFirst({
+      where: { id: input.assetId, parentPortfolioId: input.portfolioId, type: 'application', status: 'active' },
+      select: { id: true, childApplicationId: true },
+    }),
+    prisma.role.findUnique({
+      where: { id: 'individual-default-neup-account' },
+      select: { id: true, name: true, permissions: true },
+    }),
+  ]);
+  if (members.length !== memberIds.length) return { success: false, error: 'One or more selected members are no longer active.' };
+  if (!asset) return { success: false, error: 'This application is no longer in the portfolio.' };
+  if (!defaultRole) return { success: false, error: 'The default access role is unavailable.' };
+
+  await prisma.$transaction(async (transaction) => {
+    for (const member of members) {
+      const existingGrant = await transaction.access.findFirst({
+        where: { parentPortfolioId: input.portfolioId, memberId: member.id, assetId: asset.id },
+        select: { id: true, status: true },
+      });
+      if (existingGrant) {
+        if (existingGrant.status !== 'active') {
+          await transaction.access.update({
+            where: { id: existingGrant.id },
+            data: { status: 'active', roleId: defaultRole.id, roleName: defaultRole.name, permissions: defaultRole.permissions as Prisma.InputJsonValue },
+          });
+        }
+        continue;
+      }
+      await transaction.access.create({
+        data: {
+          memberId: member.id,
+          memberAccountId: member.childAccountId,
+          assetId: asset.id,
+          assetApplicationId: asset.childApplicationId,
+          parentPortfolioId: input.portfolioId,
+          parentAccountId: accountId,
+          roleId: defaultRole.id,
+          roleName: defaultRole.name,
+          permissions: defaultRole.permissions as Prisma.InputJsonValue,
+        },
+      });
+    }
+  });
+
+  revalidatePath(`/access/portfolio/${encodeURIComponent(input.portfolioId)}/applications/${encodeURIComponent(asset.id)}`);
+  for (const member of members) {
+    revalidatePath(`/access/portfolios/${encodeURIComponent(input.portfolioId)}/members/${encodeURIComponent(member.id)}`);
+  }
+  return { success: true };
+}
+
 /** Removes one member's active access grants for a single portfolio asset. */
 export async function removePortfolioAssetAccessForMember(portfolioId: string, memberId: string, assetId: string) {
   const accountId = await getPersonalAccountId();

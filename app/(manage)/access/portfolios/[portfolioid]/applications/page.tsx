@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { formMetadata } from '@neup/core/metadata';
 import { getPersonalAccountId } from '@/services/account/verify';
 import { getSelectedAccountPortfolio } from '@/services/manage/portfolios';
-import { PortfolioSectionPage } from '../../_components/portfolio-section-page';
+import { PortfolioSectionPage } from '../../../portfolios/_components/portfolio-section-page';
 
 export const metadata: Metadata = formMetadata({ title: 'Portfolio Applications' });
 
@@ -20,13 +20,14 @@ export default async function PortfolioApplicationsPage({ params }: { params: Pr
       portfolioId={portfolio.id}
       portfolioName={portfolio.name}
       title="Applications"
-      activePath="application"
+      activePath="applications"
       showSectionNav={false}
       items={applications.map((asset) => ({
         id: asset.id,
         title: asset.childApplication!.name,
         description: asset.childApplication!.description || `Application · ${asset.status}`,
         iconKey: 'application' as const,
+        href: `/access/portfolio/${encodeURIComponent(portfolio.id)}/applications/${encodeURIComponent(asset.id)}`,
       }))}
       emptyTitle="No applications in this portfolio"
       emptyDescription="Applications added to this portfolio will appear here."

@@ -14,10 +14,12 @@ export const metadata: Metadata = formMetadata({ title: 'Assign Portfolio Assets
 /** Renders the asset assignment form for an active portfolio member. */
 export default async function AssignMemberAssetsPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ portfolioid: string; memberid: string }>;
+  searchParams: Promise<{ assetid?: string }>;
 }) {
-  const [{ portfolioid, memberid }, accountId] = await Promise.all([params, getPersonalAccountId()]);
+  const [{ portfolioid, memberid }, { assetid }, accountId] = await Promise.all([params, searchParams, getPersonalAccountId()]);
   if (!accountId) notFound();
 
   const portfolio = await getAccountPortfolio(accountId, portfolioid);
@@ -67,7 +69,7 @@ export default async function AssignMemberAssetsPage({
         <div className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">
           There are no unassigned active assets in this portfolio.
         </div>
-      ) : <AssignMemberAssetsForm portfolioId={portfolio.id} memberId={member.id} assets={assetOptions} />}
+      ) : <AssignMemberAssetsForm portfolioId={portfolio.id} memberId={member.id} assets={assetOptions} initialSelectedAssetIds={assetid ? [assetid] : []} />}
     </main>
   );
 }

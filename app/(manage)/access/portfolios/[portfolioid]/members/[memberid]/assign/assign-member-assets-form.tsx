@@ -16,13 +16,15 @@ export function AssignMemberAssetsForm({
   portfolioId,
   memberId,
   assets,
+  initialSelectedAssetIds = [],
 }: {
   portfolioId: string;
   memberId: string;
   assets: AssetOption[];
+  initialSelectedAssetIds?: string[];
 }) {
   const router = useRouter();
-  const [selectedAssetIds, setSelectedAssetIds] = useState<string[]>([]);
+  const [selectedAssetIds, setSelectedAssetIds] = useState<string[]>(() => initialSelectedAssetIds.filter((id) => assets.some((asset) => asset.id === id)));
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 

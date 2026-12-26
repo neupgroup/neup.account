@@ -87,7 +87,7 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
             description={`${portfolio.assets.filter((asset) => asset.type === 'connection').length} connections in this portfolio.`}
           />
           <CardGroupItem
-            href={`${portfolioPath}/application`}
+            href={`/access/portfolio/${encodeURIComponent(portfolio.id)}/applications`}
             iconKey="application"
             title="Application"
             description={`${portfolio.assets.filter((asset) => asset.type === 'application').length} applications in this portfolio.`}

@@ -20,7 +20,7 @@ export async function getAccountPortfolios(accountId: string) {
   });
 }
 
-/** Returns one portfolio and its assets and members when the account is an active member. */
+/** Returns portfolio assets and members for an active portfolio member. */
 export async function getAccountPortfolio(accountId: string, portfolioId: string) {
   return prisma.portfolio.findFirst({
     where: {
@@ -74,9 +74,11 @@ export async function getAccountPortfolio(accountId: string, portfolioId: string
             select: {
               id: true,
               displayName: true,
+              displayImage: true,
+              details: true,
               accountType: true,
               brandProfile: { select: { brandName: true } },
-              individualProfile: { select: { firstName: true, lastName: true } },
+              individualProfile: { select: { firstName: true, lastName: true, details: true } },
             },
           },
         },

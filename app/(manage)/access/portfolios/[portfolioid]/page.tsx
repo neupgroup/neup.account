@@ -22,6 +22,7 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
   const portfolio = await getAccountPortfolio(accountId, portfolioid);
   if (!portfolio) notFound();
   const portfolioPath = `/access/portfolios/${encodeURIComponent(portfolio.id)}`;
+  const accountCount = portfolio.assets.filter((asset) => asset.type === 'account').length;
 
   return (
     <main className="grid gap-8">
@@ -77,7 +78,7 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
             href={`${portfolioPath}/accounts`}
             iconKey="building"
             title="Accounts"
-            description={`${portfolio.assets.filter((asset) => asset.type === 'account').length} accounts in this portfolio.`}
+            description={`${accountCount} accounts in this portfolio.`}
           />
           <CardGroupItem
             href={`${portfolioPath}/connections`}

@@ -8,7 +8,7 @@ import { extractGenderFromDetails, resolveDisplayImage } from '@/inapp/display-i
 
 export const metadata: Metadata = formMetadata({ title: 'Portfolio Accounts' });
 
-/** Lists account assets from the requested portfolio. */
+/** Lists account assets stored on the requested portfolio. */
 export default async function PortfolioAccountsPage({ params }: { params: Promise<{ portfolioid: string }> }) {
   const [{ portfolioid: requestedId }, accountId] = await Promise.all([params, getPersonalAccountId()]);
   if (!accountId) notFound();

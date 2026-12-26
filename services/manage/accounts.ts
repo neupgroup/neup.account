@@ -8,7 +8,7 @@ import { checkPermissions } from '@/services/user';
 import { getPersonalAccountId } from '@/services/account/verify';
 import type { StoredAccount } from '@/services/account/session';
 import { extractGenderFromDetails, resolveDisplayImage } from '@/inapp/display-image';
-import { cleanupExpiredAccessModel, extractRolePermissionNames } from '@/services/access-model';
+import { activeAccessWhere, cleanupExpiredAccessModel, extractRolePermissionNames } from '@/services/access-model';
 import type { Prisma } from '@neup/core/database/prisma';
 
 const servicePermissions = [
@@ -101,7 +101,7 @@ export type AccessibleAccount = StoredAccount & {
 /**
  * Function getAccessibleAccounts.
  *
- * Returns active account assets from portfolios owned by or joined by the current personal account.
+ * Returns accounts granted to the current personal account through active Access rows.
  * Deduplicates accounts that appear in more than one portfolio.
  */
 export async function getAccessibleAccounts(): Promise<AccessibleAccount[]> {
@@ -129,37 +129,31 @@ export async function getAccessibleAccounts(): Promise<AccessibleAccount[]> {
     if (!personalAccountId) return [];
 
     try {
-        const assets = await prisma.asset.findMany({
+        const grants = await prisma.access.findMany({
             where: {
-                type: 'account',
+                memberAccountId: personalAccountId,
+                assetAccountId: { not: null },
                 status: 'active',
-                childAccountId: { not: null },
-                portfolio: {
-                    OR: [
-                        { accountId: personalAccountId },
-                        { members: { some: { childAccountId: personalAccountId, status: 'active' } } },
-                    ],
-                },
+                ...activeAccessWhere(),
             },
             select: {
-                childAccount: {
-                    include: {
-                        individualProfile: {
-                            select: {
-                                details: true,
-                            },
-                        },
-                        neupIds: {
-                            where: { isPrimary: true },
-                        },
+                assetAccount: {
+                    select: {
+                        id: true,
+                        displayName: true,
+                        displayImage: true,
+                        details: true,
+                        accountType: true,
+                        individualProfile: { select: { details: true } },
+                        neupIds: { where: { isPrimary: true }, select: { id: true } },
                     },
                 },
             },
         });
 
         const seen = new Set<string>();
-        const accounts = assets.map((asset) => {
-            const assetAccount = asset.childAccount;
+        const accounts = grants.map((grant) => {
+            const assetAccount = grant.assetAccount;
             if (!assetAccount) return null;
             if (assetAccount.id === personalAccountId) return null;
             // Skip duplicate portfolio asset references for the same account.

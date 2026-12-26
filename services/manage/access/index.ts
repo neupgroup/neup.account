@@ -69,10 +69,10 @@ export type DirectMember = {
 export async function getDirectMembers(
   accountId: string,
   options: { skipPermissionCheck?: boolean; workingAccountId?: string } = {},
-): Promise<{ accountName: string; ownerMemberId: string | null; teamAccountId: string; members: DirectMember[] }> {
+): Promise<{ accountName: string; ownerPhoto: string | null; ownerMemberId: string | null; teamAccountId: string; members: DirectMember[] }> {
   const activeAccountId = options.skipPermissionCheck ? accountId : await getActiveAccountId();
   if (activeAccountId !== accountId) {
-    return { accountName: accountId, ownerMemberId: null, teamAccountId: accountId, members: [] };
+    return { accountName: accountId, ownerPhoto: null, ownerMemberId: null, teamAccountId: accountId, members: [] };
   }
 
   try {
@@ -145,10 +145,16 @@ export async function getDirectMembers(
       }),
     );
 
-    return { accountName, ownerMemberId, teamAccountId, members: [...confirmedMembers, ...invitedMembers] };
+    return {
+      accountName,
+      ownerPhoto: accountProfile?.accountPhoto ?? null,
+      ownerMemberId,
+      teamAccountId,
+      members: [...confirmedMembers, ...invitedMembers],
+    };
   } catch (error) {
     await logError('database', error, `getDirectMembers for ${accountId}`);
-    return { accountName: accountId, ownerMemberId: null, teamAccountId: accountId, members: [] };
+    return { accountName: accountId, ownerPhoto: null, ownerMemberId: null, teamAccountId: accountId, members: [] };
   }
 }
 

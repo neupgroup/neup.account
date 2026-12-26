@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { BackButton } from '@neup/components/elements/backButton';
-import { Card, CardContent } from '@neup/components/ui/card';
-import { Shield, ChevronRight } from '@/components/icons';
+import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { getDirectMembers } from '@/services/manage/access';
 import { getUserProfile } from '@/services/user';
-import { FlowLink } from '@/components/flow-link';
 import { TitleSet } from '@neup/components/elements/titleset';
 import { formMetadata } from '@neup/core/metadata';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
@@ -25,9 +24,12 @@ type MemberCardRow = {
   name: string;
   description: string;
   status: MemberStatus;
+  image?: string;
   isSelf?: boolean;
   actionHref: string;
 };
+
+const FALLBACK_PHOTO = 'https://neupgroup.com/assets/user.png';
 
 function appendAccessContext(
   href: string,
@@ -56,28 +58,30 @@ function MembersCards({ rows }: { rows: MemberCardRow[] }) {
   };
 
   return (
-    <div className="divide-y">
+    <CardGroup>
       {rows.map((row) => (
-        <FlowLink key={row.id} href={row.actionHref} className="flex items-center gap-3 px-4 py-3">
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2">
-              <p className="truncate text-sm font-medium text-foreground">
-                {row.name}
-                {row.isSelf ? ' (you)' : ''}
-              </p>
-              {!row.isSelf && (row.status === 'active' || row.status === 'invited') && (
-                <span
-                  aria-hidden="true"
-                  className={`inline-block h-2.5 w-2.5 shrink-0 rounded-full ${dotClassByStatus[row.status]}`}
-                />
-              )}
-            </div>
-            <p className="mt-1 text-xs text-muted-foreground">{row.description}</p>
-          </div>
-          <ChevronRight className="h-4 w-4 shrink-0" />
-        </FlowLink>
+        <CardGroupItem
+          key={row.id}
+          href={row.actionHref}
+          title={`${row.name}${row.isSelf ? ' (you)' : ''}`}
+          description={row.description}
+          leading={
+            <span className="h-11 w-11 shrink-0 overflow-hidden rounded-full bg-muted">
+              <Image
+                src={row.image || FALLBACK_PHOTO}
+                alt={`${row.name} profile photo`}
+                width={44}
+                height={44}
+                className="h-full w-full object-cover"
+              />
+            </span>
+          }
+          trailing={!row.isSelf && (row.status === 'active' || row.status === 'invited') ? (
+            <span aria-label={row.status} className={`h-2.5 w-2.5 shrink-0 rounded-full ${dotClassByStatus[row.status]}`} />
+          ) : undefined}
+        />
       ))}
-    </div>
+    </CardGroup>
   );
 }
 
@@ -105,23 +109,8 @@ function MembersLayout({
 
       <div className="grid gap-3">
         {addForm}
-
-        <Card>
-          <CardContent className="p-0">{content}</CardContent>
-        </Card>
+        {content}
       </div>
-    </div>
-  );
-}
-
-function EmptyMembers({ message }: { message: string }) {
-  return (
-    <div className="flex flex-col items-center gap-2 px-4 py-12 text-center">
-      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-muted">
-        <Shield className="h-6 w-6 text-muted-foreground" />
-      </span>
-      <p className="font-medium">No members yet</p>
-      <p className="text-sm text-muted-foreground max-w-xs">{message}</p>
     </div>
   );
 }
@@ -157,7 +146,7 @@ async function DirectAccountPage({
   workingProfile?: string;
   skipPermissionCheck: boolean;
 }) {
-  const { accountName, ownerMemberId, teamAccountId, members } = await getDirectMembers(accountId, {
+  const { accountName, ownerPhoto, ownerMemberId, teamAccountId, members } = await getDirectMembers(accountId, {
     skipPermissionCheck,
     workingAccountId: workingProfile,
   });
@@ -176,6 +165,7 @@ async function DirectAccountPage({
                 name: accountName,
                 description: 'Account Owner',
                 status: 'active',
+                image: ownerPhoto ?? undefined,
                 isSelf: true,
                 actionHref: appendAccessContext(
                   ownerMemberId
@@ -191,6 +181,7 @@ async function DirectAccountPage({
                   ? 'Invitation pending'
                   : `${member.roleCount} role${member.roleCount !== 1 ? 's' : ''}, ${member.isPermanent ? 'permanent' : 'temporary'} account`,
                 status: member.status,
+                image: member.accountPhoto,
                 isSelf: false,
                 actionHref: appendAccessContext(
                   member.memberId

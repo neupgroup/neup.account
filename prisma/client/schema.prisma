@@ -41,8 +41,6 @@ model Account {
   verificationActions     Verification[]         @relation("VerificationDoneBy")
   permits                 Permit[]
   permitTargets           Permit[]               @relation("PermitTarget")
-  parentOwnerships        AccountOwnership[]     @relation("ChildAccount")
-  childOwnerships         AccountOwnership[]     @relation("ParentAccount")
   linkedAccount           Account?               @relation("LinkedAccount", fields: [linkedAccountId], references: [id])
   linkedFrom              Account[]              @relation("LinkedAccount")
   connectedLinkedAccounts Integration[]          @relation("LinkedAccountConnectedBy")
@@ -81,10 +79,9 @@ model Portfolio {
   createdOn DateTime @default(now()) @map("created_on")
   accountId String?  @unique(map: "portfolios_account_id_key") @map("account_id")
 
-  account    Account? @relation(fields: [accountId], references: [id], onDelete: SetNull, map: "portfolios_account_id_fkey")
-  members    Member[]
-  assets     Asset[]
-  accessRows Access[]
+  account Account? @relation(fields: [accountId], references: [id], onDelete: SetNull, map: "portfolios_account_id_fkey")
+  members Member[]
+  assets  Asset[]
 
   @@map("portfolios")
 }
@@ -381,7 +378,6 @@ model Application {
   policies            ApplicationPolicy[]
   permissions         Permission[]
   roles               Role[]
-  identities          Identity[]
   notifications       Notification[]
   devLogs             ApplicationDevlog[]
 
@@ -421,8 +417,7 @@ model Access {
   assetApplicationId String?  @map("asset_application_id")
   assetAccountId     String?  @map("asset_account_id")
   assetConnectionId  String?  @map("asset_connection_id")
-  parentPortfolioId  String?  @map("parent_portfolio_id")
-  parentAccountId    String?  @map("parent_account_id")
+  parentAccountId    String?  @map("parent_id")
   roleId             String   @map("role_id")
   roleMemberId       String?  @map("role_member_id")
   roleAccountId      String?  @map("role_account_id")
@@ -442,8 +437,7 @@ model Access {
   assetApplication Application? @relation("AccessAssetApplication", fields: [assetApplicationId], references: [id], onDelete: Cascade, map: "access_asset_application_id_fkey")
   assetAccount     Account?     @relation("AccessAssetAccount", fields: [assetAccountId], references: [id], onDelete: Cascade, map: "access_asset_account_id_fkey")
   assetConnection  Account?     @relation("AccessAssetConnection", fields: [assetConnectionId], references: [id], onDelete: Cascade, map: "access_asset_connection_id_fkey")
-  parentPortfolio  Portfolio?   @relation(fields: [parentPortfolioId], references: [id], onDelete: Cascade, map: "access_parent_portfolio_id_fkey")
-  parentAccount    Account?     @relation("AccessParentAccount", fields: [parentAccountId], references: [id], onDelete: Cascade, map: "access_parent_account_id_fkey")
+  parentAccount    Account?     @relation("AccessParentAccount", fields: [parentAccountId], references: [id], onDelete: Cascade, map: "access_parent_id_fkey")
   role             Role         @relation(fields: [roleId], references: [id], onDelete: Cascade, map: "access_role_id_fkey")
 
   @@index([memberId], map: "access_member_id_idx")
@@ -452,8 +446,7 @@ model Access {
   @@index([assetApplicationId], map: "access_asset_application_id_idx", where: raw("asset_application_id IS NOT NULL"))
   @@index([assetAccountId], map: "access_asset_account_id_idx", where: raw("asset_account_id IS NOT NULL"))
   @@index([assetConnectionId], map: "access_asset_connection_id_idx", where: raw("asset_connection_id IS NOT NULL"))
-  @@index([parentPortfolioId], map: "access_parent_portfolio_id_idx", where: raw("parent_portfolio_id IS NOT NULL"))
-  @@index([parentAccountId], map: "access_parent_account_id_idx", where: raw("parent_account_id IS NOT NULL"))
+  @@index([parentAccountId], map: "access_parent_id_idx", where: raw("parent_id IS NOT NULL"))
   @@index([roleId], map: "access_role_id_idx")
   @@index([roleMemberId], map: "access_role_member_id_idx")
   @@index([roleAccountId], map: "access_role_account_id_idx")
@@ -462,21 +455,6 @@ model Access {
   @@index([roleAssetType], map: "access_role_asset_type_idx")
   @@index([roleAssetIdDenorm], map: "access_role_asset_id_denorm_idx")
   @@map("access")
-}
-
-model AccountOwnership {
-  id         String   @id @default(uuid())
-  parentId   String   @map("parent_id")
-  childrenId String   @map("children_id")
-  type       String
-  createdAt  DateTime @default(now()) @map("created_at")
-
-  parent   Account @relation("ParentAccount", fields: [parentId], references: [id], onDelete: Cascade, map: "account_ownership_parent_id_fkey")
-  children Account @relation("ChildAccount", fields: [childrenId], references: [id], onDelete: Cascade, map: "account_ownership_children_id_fkey")
-
-  @@index([parentId], map: "account_ownership_parent_id_idx")
-  @@index([childrenId], map: "account_ownership_children_id_idx")
-  @@map("account_ownership")
 }
 
 model Connection {
@@ -648,22 +626,4 @@ model Permit {
   @@index([accountId], map: "permit_account_id_idx")
   @@index([memberId], map: "permit_target_account_id_idx")
   @@map("permit")
-}
-
-/// Stores per-app identity records keyed by guest account ID.
-/// trackId holds the guest account ID (from the guest_acc cookie) as the
-/// stable device identifier. This is the ssid issued to third-party apps.
-model Identity {
-  id           String   @id @default(cuid())
-  trackId      String   @map("track_id")
-  appId        String   @map("app_id")
-  originatedOn DateTime @default(now()) @map("originated_on")
-  refreshesOn  DateTime @map("refreshes_on")
-  validTill    DateTime @map("valid_till")
-  details      Json     @default("[]") @map("details")
-
-  application Application @relation(fields: [appId], references: [id])
-
-  @@unique([trackId, appId])
-  @@map("identity")
 }

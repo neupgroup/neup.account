@@ -373,7 +373,6 @@ exports.Prisma.AccessScalarFieldEnum = {
   assetApplicationId: 'assetApplicationId',
   assetAccountId: 'assetAccountId',
   assetConnectionId: 'assetConnectionId',
-  parentPortfolioId: 'parentPortfolioId',
   parentAccountId: 'parentAccountId',
   roleId: 'roleId',
   roleMemberId: 'roleMemberId',
@@ -387,14 +386,6 @@ exports.Prisma.AccessScalarFieldEnum = {
   status: 'status',
   details: 'details',
   assignedOn: 'assignedOn'
-};
-
-exports.Prisma.AccountOwnershipScalarFieldEnum = {
-  id: 'id',
-  parentId: 'parentId',
-  childrenId: 'childrenId',
-  type: 'type',
-  createdAt: 'createdAt'
 };
 
 exports.Prisma.ConnectionScalarFieldEnum = {
@@ -471,16 +462,6 @@ exports.Prisma.PermitScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
-exports.Prisma.IdentityScalarFieldEnum = {
-  id: 'id',
-  trackId: 'trackId',
-  appId: 'appId',
-  originatedOn: 'originatedOn',
-  refreshesOn: 'refreshesOn',
-  validTill: 'validTill',
-  details: 'details'
-};
-
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -554,15 +535,13 @@ exports.Prisma.ModelName = {
   Application: 'Application',
   ApplicationDevlog: 'ApplicationDevlog',
   Access: 'Access',
-  AccountOwnership: 'AccountOwnership',
   Connection: 'Connection',
   ApplicationBridge: 'ApplicationBridge',
   ApplicationPolicy: 'ApplicationPolicy',
   Permission: 'Permission',
   Role: 'Role',
   RolePermission: 'RolePermission',
-  Permit: 'Permit',
-  Identity: 'Identity'
+  Permit: 'Permit'
 };
 
 /**

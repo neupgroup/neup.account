@@ -80,7 +80,6 @@ model Portfolio {
   accountId String?  @unique(map: "portfolios_account_id_key") @map("account_id")
 
   account Account? @relation(fields: [accountId], references: [id], onDelete: SetNull, map: "portfolios_account_id_fkey")
-  members Member[]
   assets  Asset[]
 
   @@map("portfolios")
@@ -113,22 +112,19 @@ model Asset {
 }
 
 model Member {
-  id                String                @id @default(dbgenerated("gen_random_uuid()"))
-  parentPortfolioId String?               @map("parent_portfolio_id")
-  parentAccountId   String?               @map("parent_account_id")
-  childAccountId    String                @map("child_account_id")
-  status            PortfolioMemberStatus
-  details           Json
-  role              PortfolioMemberRole
-  addedOn           DateTime              @map("added_on")
+  id              String                @id @default(dbgenerated("gen_random_uuid()"))
+  parentAccountId String                @map("parent_id")
+  childAccountId  String                @map("child_account_id")
+  status          PortfolioMemberStatus
+  details         Json
+  role            PortfolioMemberRole
+  addedOn         DateTime              @map("added_on")
 
-  parentPortfolio Portfolio? @relation(fields: [parentPortfolioId], references: [id], onDelete: Cascade, map: "members_parent_portfolio_id_fkey")
-  parentAccount   Account?   @relation("MemberParentAccount", fields: [parentAccountId], references: [id], onDelete: Cascade, map: "members_parent_account_id_fkey")
-  childAccount    Account    @relation("PortfolioMemberAccount", fields: [childAccountId], references: [id], onDelete: Cascade, map: "members_child_account_id_fkey")
-  accessRows      Access[]
+  parentAccount Account  @relation("MemberParentAccount", fields: [parentAccountId], references: [id], onDelete: Cascade, map: "members_parent_id_fkey")
+  childAccount  Account  @relation("PortfolioMemberAccount", fields: [childAccountId], references: [id], onDelete: Cascade, map: "members_child_account_id_fkey")
+  accessRows    Access[]
 
-  @@index([parentPortfolioId], map: "members_parent_portfolio_id_idx", where: raw("parent_portfolio_id IS NOT NULL"))
-  @@index([parentAccountId], map: "members_parent_account_id_idx", where: raw("parent_account_id IS NOT NULL"))
+  @@index([parentAccountId], map: "members_parent_id_idx", where: raw("parent_id IS NOT NULL"))
   @@index([childAccountId], map: "members_child_account_id_idx")
   @@map("members")
 }

@@ -3984,12 +3984,10 @@ export namespace Prisma {
    */
 
   export type PortfolioCountOutputType = {
-    members: number
     assets: number
   }
 
   export type PortfolioCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    members?: boolean | PortfolioCountOutputTypeCountMembersArgs
     assets?: boolean | PortfolioCountOutputTypeCountAssetsArgs
   }
 
@@ -4002,13 +4000,6 @@ export namespace Prisma {
      * Select specific fields to fetch from the PortfolioCountOutputType
      */
     select?: PortfolioCountOutputTypeSelect<ExtArgs> | null
-  }
-
-  /**
-   * PortfolioCountOutputType without action
-   */
-  export type PortfolioCountOutputTypeCountMembersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: MemberWhereInput
   }
 
   /**
@@ -7573,7 +7564,6 @@ export namespace Prisma {
     createdOn?: boolean
     accountId?: boolean
     account?: boolean | Portfolio$accountArgs<ExtArgs>
-    members?: boolean | Portfolio$membersArgs<ExtArgs>
     assets?: boolean | Portfolio$assetsArgs<ExtArgs>
     _count?: boolean | PortfolioCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["portfolio"]>
@@ -7604,7 +7594,6 @@ export namespace Prisma {
   export type PortfolioOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "createdOn" | "accountId", ExtArgs["result"]["portfolio"]>
   export type PortfolioInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     account?: boolean | Portfolio$accountArgs<ExtArgs>
-    members?: boolean | Portfolio$membersArgs<ExtArgs>
     assets?: boolean | Portfolio$assetsArgs<ExtArgs>
     _count?: boolean | PortfolioCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -7619,7 +7608,6 @@ export namespace Prisma {
     name: "Portfolio"
     objects: {
       account: Prisma.$AccountPayload<ExtArgs> | null
-      members: Prisma.$MemberPayload<ExtArgs>[]
       assets: Prisma.$AssetPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -8022,7 +8010,6 @@ export namespace Prisma {
   export interface Prisma__PortfolioClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     account<T extends Portfolio$accountArgs<ExtArgs> = {}>(args?: Subset<T, Portfolio$accountArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    members<T extends Portfolio$membersArgs<ExtArgs> = {}>(args?: Subset<T, Portfolio$membersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     assets<T extends Portfolio$assetsArgs<ExtArgs> = {}>(args?: Subset<T, Portfolio$assetsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -8474,30 +8461,6 @@ export namespace Prisma {
      */
     include?: AccountInclude<ExtArgs> | null
     where?: AccountWhereInput
-  }
-
-  /**
-   * Portfolio.members
-   */
-  export type Portfolio$membersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Member
-     */
-    select?: MemberSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Member
-     */
-    omit?: MemberOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: MemberInclude<ExtArgs> | null
-    where?: MemberWhereInput
-    orderBy?: MemberOrderByWithRelationInput | MemberOrderByWithRelationInput[]
-    cursor?: MemberWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: MemberScalarFieldEnum | MemberScalarFieldEnum[]
   }
 
   /**
@@ -9827,7 +9790,6 @@ export namespace Prisma {
 
   export type MemberMinAggregateOutputType = {
     id: string | null
-    parentPortfolioId: string | null
     parentAccountId: string | null
     childAccountId: string | null
     status: $Enums.PortfolioMemberStatus | null
@@ -9837,7 +9799,6 @@ export namespace Prisma {
 
   export type MemberMaxAggregateOutputType = {
     id: string | null
-    parentPortfolioId: string | null
     parentAccountId: string | null
     childAccountId: string | null
     status: $Enums.PortfolioMemberStatus | null
@@ -9847,7 +9808,6 @@ export namespace Prisma {
 
   export type MemberCountAggregateOutputType = {
     id: number
-    parentPortfolioId: number
     parentAccountId: number
     childAccountId: number
     status: number
@@ -9860,7 +9820,6 @@ export namespace Prisma {
 
   export type MemberMinAggregateInputType = {
     id?: true
-    parentPortfolioId?: true
     parentAccountId?: true
     childAccountId?: true
     status?: true
@@ -9870,7 +9829,6 @@ export namespace Prisma {
 
   export type MemberMaxAggregateInputType = {
     id?: true
-    parentPortfolioId?: true
     parentAccountId?: true
     childAccountId?: true
     status?: true
@@ -9880,7 +9838,6 @@ export namespace Prisma {
 
   export type MemberCountAggregateInputType = {
     id?: true
-    parentPortfolioId?: true
     parentAccountId?: true
     childAccountId?: true
     status?: true
@@ -9964,8 +9921,7 @@ export namespace Prisma {
 
   export type MemberGroupByOutputType = {
     id: string
-    parentPortfolioId: string | null
-    parentAccountId: string | null
+    parentAccountId: string
     childAccountId: string
     status: $Enums.PortfolioMemberStatus
     details: JsonValue
@@ -9992,15 +9948,13 @@ export namespace Prisma {
 
   export type MemberSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    parentPortfolioId?: boolean
     parentAccountId?: boolean
     childAccountId?: boolean
     status?: boolean
     details?: boolean
     role?: boolean
     addedOn?: boolean
-    parentPortfolio?: boolean | Member$parentPortfolioArgs<ExtArgs>
-    parentAccount?: boolean | Member$parentAccountArgs<ExtArgs>
+    parentAccount?: boolean | AccountDefaultArgs<ExtArgs>
     childAccount?: boolean | AccountDefaultArgs<ExtArgs>
     accessRows?: boolean | Member$accessRowsArgs<ExtArgs>
     _count?: boolean | MemberCountOutputTypeDefaultArgs<ExtArgs>
@@ -10008,35 +9962,30 @@ export namespace Prisma {
 
   export type MemberSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    parentPortfolioId?: boolean
     parentAccountId?: boolean
     childAccountId?: boolean
     status?: boolean
     details?: boolean
     role?: boolean
     addedOn?: boolean
-    parentPortfolio?: boolean | Member$parentPortfolioArgs<ExtArgs>
-    parentAccount?: boolean | Member$parentAccountArgs<ExtArgs>
+    parentAccount?: boolean | AccountDefaultArgs<ExtArgs>
     childAccount?: boolean | AccountDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["member"]>
 
   export type MemberSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    parentPortfolioId?: boolean
     parentAccountId?: boolean
     childAccountId?: boolean
     status?: boolean
     details?: boolean
     role?: boolean
     addedOn?: boolean
-    parentPortfolio?: boolean | Member$parentPortfolioArgs<ExtArgs>
-    parentAccount?: boolean | Member$parentAccountArgs<ExtArgs>
+    parentAccount?: boolean | AccountDefaultArgs<ExtArgs>
     childAccount?: boolean | AccountDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["member"]>
 
   export type MemberSelectScalar = {
     id?: boolean
-    parentPortfolioId?: boolean
     parentAccountId?: boolean
     childAccountId?: boolean
     status?: boolean
@@ -10045,37 +9994,32 @@ export namespace Prisma {
     addedOn?: boolean
   }
 
-  export type MemberOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "parentPortfolioId" | "parentAccountId" | "childAccountId" | "status" | "details" | "role" | "addedOn", ExtArgs["result"]["member"]>
+  export type MemberOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "parentAccountId" | "childAccountId" | "status" | "details" | "role" | "addedOn", ExtArgs["result"]["member"]>
   export type MemberInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    parentPortfolio?: boolean | Member$parentPortfolioArgs<ExtArgs>
-    parentAccount?: boolean | Member$parentAccountArgs<ExtArgs>
+    parentAccount?: boolean | AccountDefaultArgs<ExtArgs>
     childAccount?: boolean | AccountDefaultArgs<ExtArgs>
     accessRows?: boolean | Member$accessRowsArgs<ExtArgs>
     _count?: boolean | MemberCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type MemberIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    parentPortfolio?: boolean | Member$parentPortfolioArgs<ExtArgs>
-    parentAccount?: boolean | Member$parentAccountArgs<ExtArgs>
+    parentAccount?: boolean | AccountDefaultArgs<ExtArgs>
     childAccount?: boolean | AccountDefaultArgs<ExtArgs>
   }
   export type MemberIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    parentPortfolio?: boolean | Member$parentPortfolioArgs<ExtArgs>
-    parentAccount?: boolean | Member$parentAccountArgs<ExtArgs>
+    parentAccount?: boolean | AccountDefaultArgs<ExtArgs>
     childAccount?: boolean | AccountDefaultArgs<ExtArgs>
   }
 
   export type $MemberPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Member"
     objects: {
-      parentPortfolio: Prisma.$PortfolioPayload<ExtArgs> | null
-      parentAccount: Prisma.$AccountPayload<ExtArgs> | null
+      parentAccount: Prisma.$AccountPayload<ExtArgs>
       childAccount: Prisma.$AccountPayload<ExtArgs>
       accessRows: Prisma.$AccessPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      parentPortfolioId: string | null
-      parentAccountId: string | null
+      parentAccountId: string
       childAccountId: string
       status: $Enums.PortfolioMemberStatus
       details: Prisma.JsonValue
@@ -10475,8 +10419,7 @@ export namespace Prisma {
    */
   export interface Prisma__MemberClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    parentPortfolio<T extends Member$parentPortfolioArgs<ExtArgs> = {}>(args?: Subset<T, Member$parentPortfolioArgs<ExtArgs>>): Prisma__PortfolioClient<$Result.GetResult<Prisma.$PortfolioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    parentAccount<T extends Member$parentAccountArgs<ExtArgs> = {}>(args?: Subset<T, Member$parentAccountArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    parentAccount<T extends AccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AccountDefaultArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     childAccount<T extends AccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AccountDefaultArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     accessRows<T extends Member$accessRowsArgs<ExtArgs> = {}>(args?: Subset<T, Member$accessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
@@ -10509,7 +10452,6 @@ export namespace Prisma {
    */
   interface MemberFieldRefs {
     readonly id: FieldRef<"Member", 'String'>
-    readonly parentPortfolioId: FieldRef<"Member", 'String'>
     readonly parentAccountId: FieldRef<"Member", 'String'>
     readonly childAccountId: FieldRef<"Member", 'String'>
     readonly status: FieldRef<"Member", 'PortfolioMemberStatus'>
@@ -10914,44 +10856,6 @@ export namespace Prisma {
      * Limit how many Members to delete.
      */
     limit?: number
-  }
-
-  /**
-   * Member.parentPortfolio
-   */
-  export type Member$parentPortfolioArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Portfolio
-     */
-    select?: PortfolioSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Portfolio
-     */
-    omit?: PortfolioOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: PortfolioInclude<ExtArgs> | null
-    where?: PortfolioWhereInput
-  }
-
-  /**
-   * Member.parentAccount
-   */
-  export type Member$parentAccountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Account
-     */
-    select?: AccountSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Account
-     */
-    omit?: AccountOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AccountInclude<ExtArgs> | null
-    where?: AccountWhereInput
   }
 
   /**
@@ -40372,7 +40276,6 @@ export namespace Prisma {
 
   export const MemberScalarFieldEnum: {
     id: 'id',
-    parentPortfolioId: 'parentPortfolioId',
     parentAccountId: 'parentAccountId',
     childAccountId: 'childAccountId',
     status: 'status',
@@ -41169,7 +41072,6 @@ export namespace Prisma {
     createdOn?: DateTimeFilter<"Portfolio"> | Date | string
     accountId?: StringNullableFilter<"Portfolio"> | string | null
     account?: XOR<AccountNullableScalarRelationFilter, AccountWhereInput> | null
-    members?: MemberListRelationFilter
     assets?: AssetListRelationFilter
   }
 
@@ -41179,7 +41081,6 @@ export namespace Prisma {
     createdOn?: SortOrder
     accountId?: SortOrderInput | SortOrder
     account?: AccountOrderByWithRelationInput
-    members?: MemberOrderByRelationAggregateInput
     assets?: AssetOrderByRelationAggregateInput
   }
 
@@ -41192,7 +41093,6 @@ export namespace Prisma {
     name?: StringFilter<"Portfolio"> | string
     createdOn?: DateTimeFilter<"Portfolio"> | Date | string
     account?: XOR<AccountNullableScalarRelationFilter, AccountWhereInput> | null
-    members?: MemberListRelationFilter
     assets?: AssetListRelationFilter
   }, "id" | "accountId">
 
@@ -41311,29 +41211,25 @@ export namespace Prisma {
     OR?: MemberWhereInput[]
     NOT?: MemberWhereInput | MemberWhereInput[]
     id?: StringFilter<"Member"> | string
-    parentPortfolioId?: StringNullableFilter<"Member"> | string | null
-    parentAccountId?: StringNullableFilter<"Member"> | string | null
+    parentAccountId?: StringFilter<"Member"> | string
     childAccountId?: StringFilter<"Member"> | string
     status?: EnumPortfolioMemberStatusFilter<"Member"> | $Enums.PortfolioMemberStatus
     details?: JsonFilter<"Member">
     role?: EnumPortfolioMemberRoleFilter<"Member"> | $Enums.PortfolioMemberRole
     addedOn?: DateTimeFilter<"Member"> | Date | string
-    parentPortfolio?: XOR<PortfolioNullableScalarRelationFilter, PortfolioWhereInput> | null
-    parentAccount?: XOR<AccountNullableScalarRelationFilter, AccountWhereInput> | null
+    parentAccount?: XOR<AccountScalarRelationFilter, AccountWhereInput>
     childAccount?: XOR<AccountScalarRelationFilter, AccountWhereInput>
     accessRows?: AccessListRelationFilter
   }
 
   export type MemberOrderByWithRelationInput = {
     id?: SortOrder
-    parentPortfolioId?: SortOrderInput | SortOrder
-    parentAccountId?: SortOrderInput | SortOrder
+    parentAccountId?: SortOrder
     childAccountId?: SortOrder
     status?: SortOrder
     details?: SortOrder
     role?: SortOrder
     addedOn?: SortOrder
-    parentPortfolio?: PortfolioOrderByWithRelationInput
     parentAccount?: AccountOrderByWithRelationInput
     childAccount?: AccountOrderByWithRelationInput
     accessRows?: AccessOrderByRelationAggregateInput
@@ -41344,23 +41240,20 @@ export namespace Prisma {
     AND?: MemberWhereInput | MemberWhereInput[]
     OR?: MemberWhereInput[]
     NOT?: MemberWhereInput | MemberWhereInput[]
-    parentPortfolioId?: StringNullableFilter<"Member"> | string | null
-    parentAccountId?: StringNullableFilter<"Member"> | string | null
+    parentAccountId?: StringFilter<"Member"> | string
     childAccountId?: StringFilter<"Member"> | string
     status?: EnumPortfolioMemberStatusFilter<"Member"> | $Enums.PortfolioMemberStatus
     details?: JsonFilter<"Member">
     role?: EnumPortfolioMemberRoleFilter<"Member"> | $Enums.PortfolioMemberRole
     addedOn?: DateTimeFilter<"Member"> | Date | string
-    parentPortfolio?: XOR<PortfolioNullableScalarRelationFilter, PortfolioWhereInput> | null
-    parentAccount?: XOR<AccountNullableScalarRelationFilter, AccountWhereInput> | null
+    parentAccount?: XOR<AccountScalarRelationFilter, AccountWhereInput>
     childAccount?: XOR<AccountScalarRelationFilter, AccountWhereInput>
     accessRows?: AccessListRelationFilter
   }, "id">
 
   export type MemberOrderByWithAggregationInput = {
     id?: SortOrder
-    parentPortfolioId?: SortOrderInput | SortOrder
-    parentAccountId?: SortOrderInput | SortOrder
+    parentAccountId?: SortOrder
     childAccountId?: SortOrder
     status?: SortOrder
     details?: SortOrder
@@ -41376,8 +41269,7 @@ export namespace Prisma {
     OR?: MemberScalarWhereWithAggregatesInput[]
     NOT?: MemberScalarWhereWithAggregatesInput | MemberScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Member"> | string
-    parentPortfolioId?: StringNullableWithAggregatesFilter<"Member"> | string | null
-    parentAccountId?: StringNullableWithAggregatesFilter<"Member"> | string | null
+    parentAccountId?: StringWithAggregatesFilter<"Member"> | string
     childAccountId?: StringWithAggregatesFilter<"Member"> | string
     status?: EnumPortfolioMemberStatusWithAggregatesFilter<"Member"> | $Enums.PortfolioMemberStatus
     details?: JsonWithAggregatesFilter<"Member">
@@ -43601,7 +43493,6 @@ export namespace Prisma {
     name: string
     createdOn?: Date | string
     account?: AccountCreateNestedOneWithoutPortfolioInput
-    members?: MemberCreateNestedManyWithoutParentPortfolioInput
     assets?: AssetCreateNestedManyWithoutPortfolioInput
   }
 
@@ -43610,7 +43501,6 @@ export namespace Prisma {
     name: string
     createdOn?: Date | string
     accountId?: string | null
-    members?: MemberUncheckedCreateNestedManyWithoutParentPortfolioInput
     assets?: AssetUncheckedCreateNestedManyWithoutPortfolioInput
   }
 
@@ -43619,7 +43509,6 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
     account?: AccountUpdateOneWithoutPortfolioNestedInput
-    members?: MemberUpdateManyWithoutParentPortfolioNestedInput
     assets?: AssetUpdateManyWithoutPortfolioNestedInput
   }
 
@@ -43628,7 +43517,6 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
     accountId?: NullableStringFieldUpdateOperationsInput | string | null
-    members?: MemberUncheckedUpdateManyWithoutParentPortfolioNestedInput
     assets?: AssetUncheckedUpdateManyWithoutPortfolioNestedInput
   }
 
@@ -43741,16 +43629,14 @@ export namespace Prisma {
     details: JsonNullValueInput | InputJsonValue
     role: $Enums.PortfolioMemberRole
     addedOn: Date | string
-    parentPortfolio?: PortfolioCreateNestedOneWithoutMembersInput
-    parentAccount?: AccountCreateNestedOneWithoutParentMemberAccountsInput
+    parentAccount: AccountCreateNestedOneWithoutParentMemberAccountsInput
     childAccount: AccountCreateNestedOneWithoutMemberAccountsInput
     accessRows?: AccessCreateNestedManyWithoutMemberInput
   }
 
   export type MemberUncheckedCreateInput = {
     id?: string
-    parentPortfolioId?: string | null
-    parentAccountId?: string | null
+    parentAccountId: string
     childAccountId: string
     status: $Enums.PortfolioMemberStatus
     details: JsonNullValueInput | InputJsonValue
@@ -43765,16 +43651,14 @@ export namespace Prisma {
     details?: JsonNullValueInput | InputJsonValue
     role?: EnumPortfolioMemberRoleFieldUpdateOperationsInput | $Enums.PortfolioMemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    parentPortfolio?: PortfolioUpdateOneWithoutMembersNestedInput
-    parentAccount?: AccountUpdateOneWithoutParentMemberAccountsNestedInput
+    parentAccount?: AccountUpdateOneRequiredWithoutParentMemberAccountsNestedInput
     childAccount?: AccountUpdateOneRequiredWithoutMemberAccountsNestedInput
     accessRows?: AccessUpdateManyWithoutMemberNestedInput
   }
 
   export type MemberUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    parentPortfolioId?: NullableStringFieldUpdateOperationsInput | string | null
-    parentAccountId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentAccountId?: StringFieldUpdateOperationsInput | string
     childAccountId?: StringFieldUpdateOperationsInput | string
     status?: EnumPortfolioMemberStatusFieldUpdateOperationsInput | $Enums.PortfolioMemberStatus
     details?: JsonNullValueInput | InputJsonValue
@@ -43785,8 +43669,7 @@ export namespace Prisma {
 
   export type MemberCreateManyInput = {
     id?: string
-    parentPortfolioId?: string | null
-    parentAccountId?: string | null
+    parentAccountId: string
     childAccountId: string
     status: $Enums.PortfolioMemberStatus
     details: JsonNullValueInput | InputJsonValue
@@ -43804,8 +43687,7 @@ export namespace Prisma {
 
   export type MemberUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    parentPortfolioId?: NullableStringFieldUpdateOperationsInput | string | null
-    parentAccountId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentAccountId?: StringFieldUpdateOperationsInput | string
     childAccountId?: StringFieldUpdateOperationsInput | string
     status?: EnumPortfolioMemberStatusFieldUpdateOperationsInput | $Enums.PortfolioMemberStatus
     details?: JsonNullValueInput | InputJsonValue
@@ -46434,7 +46316,6 @@ export namespace Prisma {
 
   export type MemberCountOrderByAggregateInput = {
     id?: SortOrder
-    parentPortfolioId?: SortOrder
     parentAccountId?: SortOrder
     childAccountId?: SortOrder
     status?: SortOrder
@@ -46445,7 +46326,6 @@ export namespace Prisma {
 
   export type MemberMaxOrderByAggregateInput = {
     id?: SortOrder
-    parentPortfolioId?: SortOrder
     parentAccountId?: SortOrder
     childAccountId?: SortOrder
     status?: SortOrder
@@ -46455,7 +46335,6 @@ export namespace Prisma {
 
   export type MemberMinOrderByAggregateInput = {
     id?: SortOrder
-    parentPortfolioId?: SortOrder
     parentAccountId?: SortOrder
     childAccountId?: SortOrder
     status?: SortOrder
@@ -48825,25 +48704,11 @@ export namespace Prisma {
     connect?: AccountWhereUniqueInput
   }
 
-  export type MemberCreateNestedManyWithoutParentPortfolioInput = {
-    create?: XOR<MemberCreateWithoutParentPortfolioInput, MemberUncheckedCreateWithoutParentPortfolioInput> | MemberCreateWithoutParentPortfolioInput[] | MemberUncheckedCreateWithoutParentPortfolioInput[]
-    connectOrCreate?: MemberCreateOrConnectWithoutParentPortfolioInput | MemberCreateOrConnectWithoutParentPortfolioInput[]
-    createMany?: MemberCreateManyParentPortfolioInputEnvelope
-    connect?: MemberWhereUniqueInput | MemberWhereUniqueInput[]
-  }
-
   export type AssetCreateNestedManyWithoutPortfolioInput = {
     create?: XOR<AssetCreateWithoutPortfolioInput, AssetUncheckedCreateWithoutPortfolioInput> | AssetCreateWithoutPortfolioInput[] | AssetUncheckedCreateWithoutPortfolioInput[]
     connectOrCreate?: AssetCreateOrConnectWithoutPortfolioInput | AssetCreateOrConnectWithoutPortfolioInput[]
     createMany?: AssetCreateManyPortfolioInputEnvelope
     connect?: AssetWhereUniqueInput | AssetWhereUniqueInput[]
-  }
-
-  export type MemberUncheckedCreateNestedManyWithoutParentPortfolioInput = {
-    create?: XOR<MemberCreateWithoutParentPortfolioInput, MemberUncheckedCreateWithoutParentPortfolioInput> | MemberCreateWithoutParentPortfolioInput[] | MemberUncheckedCreateWithoutParentPortfolioInput[]
-    connectOrCreate?: MemberCreateOrConnectWithoutParentPortfolioInput | MemberCreateOrConnectWithoutParentPortfolioInput[]
-    createMany?: MemberCreateManyParentPortfolioInputEnvelope
-    connect?: MemberWhereUniqueInput | MemberWhereUniqueInput[]
   }
 
   export type AssetUncheckedCreateNestedManyWithoutPortfolioInput = {
@@ -48863,20 +48728,6 @@ export namespace Prisma {
     update?: XOR<XOR<AccountUpdateToOneWithWhereWithoutPortfolioInput, AccountUpdateWithoutPortfolioInput>, AccountUncheckedUpdateWithoutPortfolioInput>
   }
 
-  export type MemberUpdateManyWithoutParentPortfolioNestedInput = {
-    create?: XOR<MemberCreateWithoutParentPortfolioInput, MemberUncheckedCreateWithoutParentPortfolioInput> | MemberCreateWithoutParentPortfolioInput[] | MemberUncheckedCreateWithoutParentPortfolioInput[]
-    connectOrCreate?: MemberCreateOrConnectWithoutParentPortfolioInput | MemberCreateOrConnectWithoutParentPortfolioInput[]
-    upsert?: MemberUpsertWithWhereUniqueWithoutParentPortfolioInput | MemberUpsertWithWhereUniqueWithoutParentPortfolioInput[]
-    createMany?: MemberCreateManyParentPortfolioInputEnvelope
-    set?: MemberWhereUniqueInput | MemberWhereUniqueInput[]
-    disconnect?: MemberWhereUniqueInput | MemberWhereUniqueInput[]
-    delete?: MemberWhereUniqueInput | MemberWhereUniqueInput[]
-    connect?: MemberWhereUniqueInput | MemberWhereUniqueInput[]
-    update?: MemberUpdateWithWhereUniqueWithoutParentPortfolioInput | MemberUpdateWithWhereUniqueWithoutParentPortfolioInput[]
-    updateMany?: MemberUpdateManyWithWhereWithoutParentPortfolioInput | MemberUpdateManyWithWhereWithoutParentPortfolioInput[]
-    deleteMany?: MemberScalarWhereInput | MemberScalarWhereInput[]
-  }
-
   export type AssetUpdateManyWithoutPortfolioNestedInput = {
     create?: XOR<AssetCreateWithoutPortfolioInput, AssetUncheckedCreateWithoutPortfolioInput> | AssetCreateWithoutPortfolioInput[] | AssetUncheckedCreateWithoutPortfolioInput[]
     connectOrCreate?: AssetCreateOrConnectWithoutPortfolioInput | AssetCreateOrConnectWithoutPortfolioInput[]
@@ -48889,20 +48740,6 @@ export namespace Prisma {
     update?: AssetUpdateWithWhereUniqueWithoutPortfolioInput | AssetUpdateWithWhereUniqueWithoutPortfolioInput[]
     updateMany?: AssetUpdateManyWithWhereWithoutPortfolioInput | AssetUpdateManyWithWhereWithoutPortfolioInput[]
     deleteMany?: AssetScalarWhereInput | AssetScalarWhereInput[]
-  }
-
-  export type MemberUncheckedUpdateManyWithoutParentPortfolioNestedInput = {
-    create?: XOR<MemberCreateWithoutParentPortfolioInput, MemberUncheckedCreateWithoutParentPortfolioInput> | MemberCreateWithoutParentPortfolioInput[] | MemberUncheckedCreateWithoutParentPortfolioInput[]
-    connectOrCreate?: MemberCreateOrConnectWithoutParentPortfolioInput | MemberCreateOrConnectWithoutParentPortfolioInput[]
-    upsert?: MemberUpsertWithWhereUniqueWithoutParentPortfolioInput | MemberUpsertWithWhereUniqueWithoutParentPortfolioInput[]
-    createMany?: MemberCreateManyParentPortfolioInputEnvelope
-    set?: MemberWhereUniqueInput | MemberWhereUniqueInput[]
-    disconnect?: MemberWhereUniqueInput | MemberWhereUniqueInput[]
-    delete?: MemberWhereUniqueInput | MemberWhereUniqueInput[]
-    connect?: MemberWhereUniqueInput | MemberWhereUniqueInput[]
-    update?: MemberUpdateWithWhereUniqueWithoutParentPortfolioInput | MemberUpdateWithWhereUniqueWithoutParentPortfolioInput[]
-    updateMany?: MemberUpdateManyWithWhereWithoutParentPortfolioInput | MemberUpdateManyWithWhereWithoutParentPortfolioInput[]
-    deleteMany?: MemberScalarWhereInput | MemberScalarWhereInput[]
   }
 
   export type AssetUncheckedUpdateManyWithoutPortfolioNestedInput = {
@@ -49045,12 +48882,6 @@ export namespace Prisma {
     deleteMany?: AccessScalarWhereInput | AccessScalarWhereInput[]
   }
 
-  export type PortfolioCreateNestedOneWithoutMembersInput = {
-    create?: XOR<PortfolioCreateWithoutMembersInput, PortfolioUncheckedCreateWithoutMembersInput>
-    connectOrCreate?: PortfolioCreateOrConnectWithoutMembersInput
-    connect?: PortfolioWhereUniqueInput
-  }
-
   export type AccountCreateNestedOneWithoutParentMemberAccountsInput = {
     create?: XOR<AccountCreateWithoutParentMemberAccountsInput, AccountUncheckedCreateWithoutParentMemberAccountsInput>
     connectOrCreate?: AccountCreateOrConnectWithoutParentMemberAccountsInput
@@ -49085,22 +48916,10 @@ export namespace Prisma {
     set?: $Enums.PortfolioMemberRole
   }
 
-  export type PortfolioUpdateOneWithoutMembersNestedInput = {
-    create?: XOR<PortfolioCreateWithoutMembersInput, PortfolioUncheckedCreateWithoutMembersInput>
-    connectOrCreate?: PortfolioCreateOrConnectWithoutMembersInput
-    upsert?: PortfolioUpsertWithoutMembersInput
-    disconnect?: PortfolioWhereInput | boolean
-    delete?: PortfolioWhereInput | boolean
-    connect?: PortfolioWhereUniqueInput
-    update?: XOR<XOR<PortfolioUpdateToOneWithWhereWithoutMembersInput, PortfolioUpdateWithoutMembersInput>, PortfolioUncheckedUpdateWithoutMembersInput>
-  }
-
-  export type AccountUpdateOneWithoutParentMemberAccountsNestedInput = {
+  export type AccountUpdateOneRequiredWithoutParentMemberAccountsNestedInput = {
     create?: XOR<AccountCreateWithoutParentMemberAccountsInput, AccountUncheckedCreateWithoutParentMemberAccountsInput>
     connectOrCreate?: AccountCreateOrConnectWithoutParentMemberAccountsInput
     upsert?: AccountUpsertWithoutParentMemberAccountsInput
-    disconnect?: AccountWhereInput | boolean
-    delete?: AccountWhereInput | boolean
     connect?: AccountWhereUniqueInput
     update?: XOR<XOR<AccountUpdateToOneWithWhereWithoutParentMemberAccountsInput, AccountUpdateWithoutParentMemberAccountsInput>, AccountUncheckedUpdateWithoutParentMemberAccountsInput>
   }
@@ -50775,7 +50594,6 @@ export namespace Prisma {
     id?: string
     name: string
     createdOn?: Date | string
-    members?: MemberCreateNestedManyWithoutParentPortfolioInput
     assets?: AssetCreateNestedManyWithoutPortfolioInput
   }
 
@@ -50783,7 +50601,6 @@ export namespace Prisma {
     id?: string
     name: string
     createdOn?: Date | string
-    members?: MemberUncheckedCreateNestedManyWithoutParentPortfolioInput
     assets?: AssetUncheckedCreateNestedManyWithoutPortfolioInput
   }
 
@@ -50866,15 +50683,13 @@ export namespace Prisma {
     details: JsonNullValueInput | InputJsonValue
     role: $Enums.PortfolioMemberRole
     addedOn: Date | string
-    parentPortfolio?: PortfolioCreateNestedOneWithoutMembersInput
-    parentAccount?: AccountCreateNestedOneWithoutParentMemberAccountsInput
+    parentAccount: AccountCreateNestedOneWithoutParentMemberAccountsInput
     accessRows?: AccessCreateNestedManyWithoutMemberInput
   }
 
   export type MemberUncheckedCreateWithoutChildAccountInput = {
     id?: string
-    parentPortfolioId?: string | null
-    parentAccountId?: string | null
+    parentAccountId: string
     status: $Enums.PortfolioMemberStatus
     details: JsonNullValueInput | InputJsonValue
     role: $Enums.PortfolioMemberRole
@@ -50898,14 +50713,12 @@ export namespace Prisma {
     details: JsonNullValueInput | InputJsonValue
     role: $Enums.PortfolioMemberRole
     addedOn: Date | string
-    parentPortfolio?: PortfolioCreateNestedOneWithoutMembersInput
     childAccount: AccountCreateNestedOneWithoutMemberAccountsInput
     accessRows?: AccessCreateNestedManyWithoutMemberInput
   }
 
   export type MemberUncheckedCreateWithoutParentAccountInput = {
     id?: string
-    parentPortfolioId?: string | null
     childAccountId: string
     status: $Enums.PortfolioMemberStatus
     details: JsonNullValueInput | InputJsonValue
@@ -51948,7 +51761,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    members?: MemberUpdateManyWithoutParentPortfolioNestedInput
     assets?: AssetUpdateManyWithoutPortfolioNestedInput
   }
 
@@ -51956,7 +51768,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    members?: MemberUncheckedUpdateManyWithoutParentPortfolioNestedInput
     assets?: AssetUncheckedUpdateManyWithoutPortfolioNestedInput
   }
 
@@ -52028,8 +51839,7 @@ export namespace Prisma {
     OR?: MemberScalarWhereInput[]
     NOT?: MemberScalarWhereInput | MemberScalarWhereInput[]
     id?: StringFilter<"Member"> | string
-    parentPortfolioId?: StringNullableFilter<"Member"> | string | null
-    parentAccountId?: StringNullableFilter<"Member"> | string | null
+    parentAccountId?: StringFilter<"Member"> | string
     childAccountId?: StringFilter<"Member"> | string
     status?: EnumPortfolioMemberStatusFilter<"Member"> | $Enums.PortfolioMemberStatus
     details?: JsonFilter<"Member">
@@ -53243,38 +53053,6 @@ export namespace Prisma {
     create: XOR<AccountCreateWithoutPortfolioInput, AccountUncheckedCreateWithoutPortfolioInput>
   }
 
-  export type MemberCreateWithoutParentPortfolioInput = {
-    id?: string
-    status: $Enums.PortfolioMemberStatus
-    details: JsonNullValueInput | InputJsonValue
-    role: $Enums.PortfolioMemberRole
-    addedOn: Date | string
-    parentAccount?: AccountCreateNestedOneWithoutParentMemberAccountsInput
-    childAccount: AccountCreateNestedOneWithoutMemberAccountsInput
-    accessRows?: AccessCreateNestedManyWithoutMemberInput
-  }
-
-  export type MemberUncheckedCreateWithoutParentPortfolioInput = {
-    id?: string
-    parentAccountId?: string | null
-    childAccountId: string
-    status: $Enums.PortfolioMemberStatus
-    details: JsonNullValueInput | InputJsonValue
-    role: $Enums.PortfolioMemberRole
-    addedOn: Date | string
-    accessRows?: AccessUncheckedCreateNestedManyWithoutMemberInput
-  }
-
-  export type MemberCreateOrConnectWithoutParentPortfolioInput = {
-    where: MemberWhereUniqueInput
-    create: XOR<MemberCreateWithoutParentPortfolioInput, MemberUncheckedCreateWithoutParentPortfolioInput>
-  }
-
-  export type MemberCreateManyParentPortfolioInputEnvelope = {
-    data: MemberCreateManyParentPortfolioInput | MemberCreateManyParentPortfolioInput[]
-    skipDuplicates?: boolean
-  }
-
   export type AssetCreateWithoutPortfolioInput = {
     id?: string
     type: $Enums.AssetType
@@ -53402,22 +53180,6 @@ export namespace Prisma {
     verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
   }
 
-  export type MemberUpsertWithWhereUniqueWithoutParentPortfolioInput = {
-    where: MemberWhereUniqueInput
-    update: XOR<MemberUpdateWithoutParentPortfolioInput, MemberUncheckedUpdateWithoutParentPortfolioInput>
-    create: XOR<MemberCreateWithoutParentPortfolioInput, MemberUncheckedCreateWithoutParentPortfolioInput>
-  }
-
-  export type MemberUpdateWithWhereUniqueWithoutParentPortfolioInput = {
-    where: MemberWhereUniqueInput
-    data: XOR<MemberUpdateWithoutParentPortfolioInput, MemberUncheckedUpdateWithoutParentPortfolioInput>
-  }
-
-  export type MemberUpdateManyWithWhereWithoutParentPortfolioInput = {
-    where: MemberScalarWhereInput
-    data: XOR<MemberUpdateManyMutationInput, MemberUncheckedUpdateManyWithoutParentPortfolioInput>
-  }
-
   export type AssetUpsertWithWhereUniqueWithoutPortfolioInput = {
     where: AssetWhereUniqueInput
     update: XOR<AssetUpdateWithoutPortfolioInput, AssetUncheckedUpdateWithoutPortfolioInput>
@@ -53439,7 +53201,6 @@ export namespace Prisma {
     name: string
     createdOn?: Date | string
     account?: AccountCreateNestedOneWithoutPortfolioInput
-    members?: MemberCreateNestedManyWithoutParentPortfolioInput
   }
 
   export type PortfolioUncheckedCreateWithoutAssetsInput = {
@@ -53447,7 +53208,6 @@ export namespace Prisma {
     name: string
     createdOn?: Date | string
     accountId?: string | null
-    members?: MemberUncheckedCreateNestedManyWithoutParentPortfolioInput
   }
 
   export type PortfolioCreateOrConnectWithoutAssetsInput = {
@@ -53787,7 +53547,6 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
     account?: AccountUpdateOneWithoutPortfolioNestedInput
-    members?: MemberUpdateManyWithoutParentPortfolioNestedInput
   }
 
   export type PortfolioUncheckedUpdateWithoutAssetsInput = {
@@ -53795,7 +53554,6 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
     accountId?: NullableStringFieldUpdateOperationsInput | string | null
-    members?: MemberUncheckedUpdateManyWithoutParentPortfolioNestedInput
   }
 
   export type AccountUpsertWithoutParentAssetsInput = {
@@ -54100,27 +53858,6 @@ export namespace Prisma {
     data: XOR<AccessUpdateManyMutationInput, AccessUncheckedUpdateManyWithoutAssetInput>
   }
 
-  export type PortfolioCreateWithoutMembersInput = {
-    id?: string
-    name: string
-    createdOn?: Date | string
-    account?: AccountCreateNestedOneWithoutPortfolioInput
-    assets?: AssetCreateNestedManyWithoutPortfolioInput
-  }
-
-  export type PortfolioUncheckedCreateWithoutMembersInput = {
-    id?: string
-    name: string
-    createdOn?: Date | string
-    accountId?: string | null
-    assets?: AssetUncheckedCreateNestedManyWithoutPortfolioInput
-  }
-
-  export type PortfolioCreateOrConnectWithoutMembersInput = {
-    where: PortfolioWhereUniqueInput
-    create: XOR<PortfolioCreateWithoutMembersInput, PortfolioUncheckedCreateWithoutMembersInput>
-  }
-
   export type AccountCreateWithoutParentMemberAccountsInput = {
     id?: string
     displayName?: string | null
@@ -54347,33 +54084,6 @@ export namespace Prisma {
   export type AccessCreateManyMemberInputEnvelope = {
     data: AccessCreateManyMemberInput | AccessCreateManyMemberInput[]
     skipDuplicates?: boolean
-  }
-
-  export type PortfolioUpsertWithoutMembersInput = {
-    update: XOR<PortfolioUpdateWithoutMembersInput, PortfolioUncheckedUpdateWithoutMembersInput>
-    create: XOR<PortfolioCreateWithoutMembersInput, PortfolioUncheckedCreateWithoutMembersInput>
-    where?: PortfolioWhereInput
-  }
-
-  export type PortfolioUpdateToOneWithWhereWithoutMembersInput = {
-    where?: PortfolioWhereInput
-    data: XOR<PortfolioUpdateWithoutMembersInput, PortfolioUncheckedUpdateWithoutMembersInput>
-  }
-
-  export type PortfolioUpdateWithoutMembersInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    account?: AccountUpdateOneWithoutPortfolioNestedInput
-    assets?: AssetUpdateManyWithoutPortfolioNestedInput
-  }
-
-  export type PortfolioUncheckedUpdateWithoutMembersInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    createdOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    accountId?: NullableStringFieldUpdateOperationsInput | string | null
-    assets?: AssetUncheckedUpdateManyWithoutPortfolioNestedInput
   }
 
   export type AccountUpsertWithoutParentMemberAccountsInput = {
@@ -58613,15 +58323,13 @@ export namespace Prisma {
     details: JsonNullValueInput | InputJsonValue
     role: $Enums.PortfolioMemberRole
     addedOn: Date | string
-    parentPortfolio?: PortfolioCreateNestedOneWithoutMembersInput
-    parentAccount?: AccountCreateNestedOneWithoutParentMemberAccountsInput
+    parentAccount: AccountCreateNestedOneWithoutParentMemberAccountsInput
     childAccount: AccountCreateNestedOneWithoutMemberAccountsInput
   }
 
   export type MemberUncheckedCreateWithoutAccessRowsInput = {
     id?: string
-    parentPortfolioId?: string | null
-    parentAccountId?: string | null
+    parentAccountId: string
     childAccountId: string
     status: $Enums.PortfolioMemberStatus
     details: JsonNullValueInput | InputJsonValue
@@ -59130,15 +58838,13 @@ export namespace Prisma {
     details?: JsonNullValueInput | InputJsonValue
     role?: EnumPortfolioMemberRoleFieldUpdateOperationsInput | $Enums.PortfolioMemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    parentPortfolio?: PortfolioUpdateOneWithoutMembersNestedInput
-    parentAccount?: AccountUpdateOneWithoutParentMemberAccountsNestedInput
+    parentAccount?: AccountUpdateOneRequiredWithoutParentMemberAccountsNestedInput
     childAccount?: AccountUpdateOneRequiredWithoutMemberAccountsNestedInput
   }
 
   export type MemberUncheckedUpdateWithoutAccessRowsInput = {
     id?: StringFieldUpdateOperationsInput | string
-    parentPortfolioId?: NullableStringFieldUpdateOperationsInput | string | null
-    parentAccountId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentAccountId?: StringFieldUpdateOperationsInput | string
     childAccountId?: StringFieldUpdateOperationsInput | string
     status?: EnumPortfolioMemberStatusFieldUpdateOperationsInput | $Enums.PortfolioMemberStatus
     details?: JsonNullValueInput | InputJsonValue
@@ -61361,8 +61067,7 @@ export namespace Prisma {
 
   export type MemberCreateManyChildAccountInput = {
     id?: string
-    parentPortfolioId?: string | null
-    parentAccountId?: string | null
+    parentAccountId: string
     status: $Enums.PortfolioMemberStatus
     details: JsonNullValueInput | InputJsonValue
     role: $Enums.PortfolioMemberRole
@@ -61371,7 +61076,6 @@ export namespace Prisma {
 
   export type MemberCreateManyParentAccountInput = {
     id?: string
-    parentPortfolioId?: string | null
     childAccountId: string
     status: $Enums.PortfolioMemberStatus
     details: JsonNullValueInput | InputJsonValue
@@ -61738,15 +61442,13 @@ export namespace Prisma {
     details?: JsonNullValueInput | InputJsonValue
     role?: EnumPortfolioMemberRoleFieldUpdateOperationsInput | $Enums.PortfolioMemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    parentPortfolio?: PortfolioUpdateOneWithoutMembersNestedInput
-    parentAccount?: AccountUpdateOneWithoutParentMemberAccountsNestedInput
+    parentAccount?: AccountUpdateOneRequiredWithoutParentMemberAccountsNestedInput
     accessRows?: AccessUpdateManyWithoutMemberNestedInput
   }
 
   export type MemberUncheckedUpdateWithoutChildAccountInput = {
     id?: StringFieldUpdateOperationsInput | string
-    parentPortfolioId?: NullableStringFieldUpdateOperationsInput | string | null
-    parentAccountId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentAccountId?: StringFieldUpdateOperationsInput | string
     status?: EnumPortfolioMemberStatusFieldUpdateOperationsInput | $Enums.PortfolioMemberStatus
     details?: JsonNullValueInput | InputJsonValue
     role?: EnumPortfolioMemberRoleFieldUpdateOperationsInput | $Enums.PortfolioMemberRole
@@ -61756,8 +61458,7 @@ export namespace Prisma {
 
   export type MemberUncheckedUpdateManyWithoutChildAccountInput = {
     id?: StringFieldUpdateOperationsInput | string
-    parentPortfolioId?: NullableStringFieldUpdateOperationsInput | string | null
-    parentAccountId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentAccountId?: StringFieldUpdateOperationsInput | string
     status?: EnumPortfolioMemberStatusFieldUpdateOperationsInput | $Enums.PortfolioMemberStatus
     details?: JsonNullValueInput | InputJsonValue
     role?: EnumPortfolioMemberRoleFieldUpdateOperationsInput | $Enums.PortfolioMemberRole
@@ -61770,14 +61471,12 @@ export namespace Prisma {
     details?: JsonNullValueInput | InputJsonValue
     role?: EnumPortfolioMemberRoleFieldUpdateOperationsInput | $Enums.PortfolioMemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    parentPortfolio?: PortfolioUpdateOneWithoutMembersNestedInput
     childAccount?: AccountUpdateOneRequiredWithoutMemberAccountsNestedInput
     accessRows?: AccessUpdateManyWithoutMemberNestedInput
   }
 
   export type MemberUncheckedUpdateWithoutParentAccountInput = {
     id?: StringFieldUpdateOperationsInput | string
-    parentPortfolioId?: NullableStringFieldUpdateOperationsInput | string | null
     childAccountId?: StringFieldUpdateOperationsInput | string
     status?: EnumPortfolioMemberStatusFieldUpdateOperationsInput | $Enums.PortfolioMemberStatus
     details?: JsonNullValueInput | InputJsonValue
@@ -61788,7 +61487,6 @@ export namespace Prisma {
 
   export type MemberUncheckedUpdateManyWithoutParentAccountInput = {
     id?: StringFieldUpdateOperationsInput | string
-    parentPortfolioId?: NullableStringFieldUpdateOperationsInput | string | null
     childAccountId?: StringFieldUpdateOperationsInput | string
     status?: EnumPortfolioMemberStatusFieldUpdateOperationsInput | $Enums.PortfolioMemberStatus
     details?: JsonNullValueInput | InputJsonValue
@@ -62727,16 +62425,6 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type MemberCreateManyParentPortfolioInput = {
-    id?: string
-    parentAccountId?: string | null
-    childAccountId: string
-    status: $Enums.PortfolioMemberStatus
-    details: JsonNullValueInput | InputJsonValue
-    role: $Enums.PortfolioMemberRole
-    addedOn: Date | string
-  }
-
   export type AssetCreateManyPortfolioInput = {
     id?: string
     parentAccountId?: string | null
@@ -62746,38 +62434,6 @@ export namespace Prisma {
     childConnectionId?: string | null
     status?: string
     addedOn?: Date | string
-  }
-
-  export type MemberUpdateWithoutParentPortfolioInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    status?: EnumPortfolioMemberStatusFieldUpdateOperationsInput | $Enums.PortfolioMemberStatus
-    details?: JsonNullValueInput | InputJsonValue
-    role?: EnumPortfolioMemberRoleFieldUpdateOperationsInput | $Enums.PortfolioMemberRole
-    addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    parentAccount?: AccountUpdateOneWithoutParentMemberAccountsNestedInput
-    childAccount?: AccountUpdateOneRequiredWithoutMemberAccountsNestedInput
-    accessRows?: AccessUpdateManyWithoutMemberNestedInput
-  }
-
-  export type MemberUncheckedUpdateWithoutParentPortfolioInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    parentAccountId?: NullableStringFieldUpdateOperationsInput | string | null
-    childAccountId?: StringFieldUpdateOperationsInput | string
-    status?: EnumPortfolioMemberStatusFieldUpdateOperationsInput | $Enums.PortfolioMemberStatus
-    details?: JsonNullValueInput | InputJsonValue
-    role?: EnumPortfolioMemberRoleFieldUpdateOperationsInput | $Enums.PortfolioMemberRole
-    addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    accessRows?: AccessUncheckedUpdateManyWithoutMemberNestedInput
-  }
-
-  export type MemberUncheckedUpdateManyWithoutParentPortfolioInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    parentAccountId?: NullableStringFieldUpdateOperationsInput | string | null
-    childAccountId?: StringFieldUpdateOperationsInput | string
-    status?: EnumPortfolioMemberStatusFieldUpdateOperationsInput | $Enums.PortfolioMemberStatus
-    details?: JsonNullValueInput | InputJsonValue
-    role?: EnumPortfolioMemberRoleFieldUpdateOperationsInput | $Enums.PortfolioMemberRole
-    addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AssetUpdateWithoutPortfolioInput = {

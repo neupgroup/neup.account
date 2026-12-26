@@ -1,0 +1,63 @@
+{
+  "expo": {
+    "name": "NeupApp",
+    "slug": "neupapp",
+    "scheme": "neupapp",
+    "version": "1.0.0",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.neupgroup.neupapp"
+    },
+    "android": {
+      "package": "com.neupgroup.neupapp",
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.BLUETOOTH",
+        "android.permission.BLUETOOTH_ADMIN",
+        "android.permission.BLUETOOTH_CONNECT",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.PACKAGE_USAGE_STATS"
+      ]
+    },
+    "experiments": {
+      "tsconfigPaths": true
+    },
+    "plugins": [
+      "expo-font",
+      "expo-router",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Allow NeupApp to record audio."
+        }
+      ],
+      "react-native-wifi-reborn",
+      "./plugins/with-connected-bluetooth-devices",
+      [
+        "react-native-ble-plx",
+        {
+          "neverForLocation": true,
+          "bluetoothAlwaysPermission": false
+        }
+      ]
+    ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "18c05daa-bd66-49dd-8ff8-0dae86e66436"
+      }
+    },
+    "owner": "neupkishor"
+  }
+}

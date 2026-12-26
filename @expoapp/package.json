@@ -1,0 +1,44 @@
+{
+  "name": "neupapp",
+  "version": "1.0.0",
+  "private": true,
+  "main": "expo-router/entry",
+  "scripts": {
+    "postinstall": "node ./scripts/patch-wifi-reborn-gradle.cjs",
+    "start": "expo start --ios --android",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "web": "expo start --web",
+    "build:android": "NODE_ENV=production npx expo prebuild --clean --platform android && NODE_ENV=production ANDROID_HOME=\"${ANDROID_HOME:-$HOME/Library/Android/sdk}\" ANDROID_SDK_ROOT=\"${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}\" sh -c 'mkdir -p generated/and.version && npx eas-cli build --platform android --profile production --local --output generated/and.version/app-release.aab'",
+    "build:android.apk": "node ./build-android-apk.cjs",
+    "install:android": "npm run build:android.apk && ANDROID_HOME=\"${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}\" bundletool install-apks --apks=generated/and.version/app-release.apks",
+    "build:ios": "NODE_ENV=production mkdir -p generated/ios.version && NODE_ENV=production npx eas build --platform ios --profile production --local --output generated/ios.version/app-release.ipa"
+  },
+  "dependencies": {
+    "@react-native-async-storage/async-storage": "^2.2.0",
+    "expo": "^58.0.26",
+    "expo-audio": "^58.0.10",
+    "expo-blur": "~58.0.6",
+    "expo-constants": "~58.0.16",
+    "expo-dev-client": "~58.0.21",
+    "expo-font": "~58.0.12",
+    "expo-linking": "~58.0.17",
+    "expo-router": "~58.0.32",
+    "expo-secure-store": "~58.0.3",
+    "expo-sqlite": "^58.0.18",
+    "expo-status-bar": "~58.0.5",
+    "expo-symbols": "~58.0.5",
+    "notification-access": "file:./modules/notification-access",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-ble-plx": "^3.5.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.30.1",
+    "react-native-webview": "^14.0.1",
+    "react-native-wifi-reborn": "^4.13.6"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "typescript": "~6.0.3"
+  }
+}

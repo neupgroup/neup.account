@@ -1,0 +1,25 @@
+Table: app_metadata, Model: AppMetadata
+Fields:
+> key: text, primary key;
+> value: text;
+> updated_at: timestamp, default: CURRENT_TIMESTAMP;
+
+Table: usage_events, Model: UsageEvent
+Fields:
+> id: uuid, primary key, default: random uuid;
+> app_identifier: text;
+> app_name: text;
+> website_host: text, nullable;
+> started_at: timestamp;
+> ended_at: timestamp;
+> duration_seconds: int, minimum: 0;
+> source: text, default: device;
+
+Table: digital_time_feature_requests, Model: DigitalTimeFeatureRequest
+Fields:
+> id: uuid, primary key, default: random uuid;
+> requested_features: text, JSON array of requested capability identifiers;
+> browser_name: text, nullable;
+> details: text, nullable;
+> status: text, default: pending;
+> created_at: timestamp, default: CURRENT_TIMESTAMP;

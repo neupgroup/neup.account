@@ -14,12 +14,12 @@ const pagePermissions = [
 ];
 
 type PageProps = {
-    searchParams: Promise<{ type?: string; selectedProfile?: string; mode?: string; workingProfile?: string; portfolio?: string }>;
+    searchParams: Promise<{ type?: string; selectedProfile?: string; mode?: string; workingProfile?: string }>;
 };
 
 function buildAccessHref(
     pathname: string,
-    context: { selectedProfile?: string; mode?: string; workingProfile?: string; portfolio?: string },
+    context: { selectedProfile?: string; mode?: string; workingProfile?: string },
 ) {
     const [basePathname, query = ''] = pathname.split('?', 2);
     const params = new URLSearchParams(query);
@@ -27,7 +27,6 @@ function buildAccessHref(
     if (context.selectedProfile) params.set('selectedProfile', context.selectedProfile);
     if (context.mode) params.set('mode', context.mode);
     if (context.workingProfile) params.set('workingProfile', context.workingProfile);
-    if (context.portfolio) params.set('portfolio', context.portfolio);
 
     const nextQuery = params.toString();
     return nextQuery ? `${basePathname}?${nextQuery}` : basePathname;
@@ -44,8 +43,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
 }
 
 export default async function CreateAccountPage({ searchParams }: PageProps) {
-    const { type, selectedProfile, mode, workingProfile, portfolio } = await searchParams;
-    if (portfolio && type !== 'brand') notFound();
+    const { type, selectedProfile, mode, workingProfile } = await searchParams;
     let managerAccountId: string;
     if (type === 'brand' || type === 'dependent') {
         const personalAccountId = await getPersonalAccountId();
@@ -75,7 +73,6 @@ export default async function CreateAccountPage({ searchParams }: PageProps) {
         selectedProfile: managerAccountId,
         mode,
         workingProfile,
-        portfolio,
     };
     const backHref = buildAccessHref('/access', hrefContext);
 
@@ -84,7 +81,6 @@ export default async function CreateAccountPage({ searchParams }: PageProps) {
             <CreateBrandPageClient
                 managerAccountId={managerAccountId}
                 backHref={backHref}
-                portfolioId={portfolio}
             />
         );
     }

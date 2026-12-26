@@ -3,10 +3,9 @@
 import { permission } from '@neup/logica/permission';
 import prisma from '@neup/core/database/prisma';
 import { Prisma } from '@neup/core/database/prisma';
-import { checkPermissions, getUserProfile, isRootUser } from '@/services/user';
+import { checkPermissions, getUserProfile } from '@/services/user';
 import { getPersonalAccountId, getActiveAccountId } from '@/services/account/verify';
 import { logError } from '@/services/error-logger';
-import { assignAssetMemberRole, getRolesForAsset } from '@/services/manage/access/assets';
 import { BRAND_OWNER_ROLE_ID } from '@/inapp/permissions/brand-roles';
 import { resolveNeupAccountPermissionCandidates } from '@/inapp/permissions/permission-catalog';
 import { roleMatchesAccountTypeScopePolicy, roleMatchesAssignmentModesPolicy } from '@/services/applications/authz-scope-policy';
@@ -145,7 +144,6 @@ async function getBrandAssets(): Promise<SelectableAsset[]> {
         memberAccountId: personalAccountId,
         roleId: BRAND_OWNER_ROLE_ID,
         status: 'active',
-        OR: [{ isTemporary: null }, { isTemporary: { gt: new Date() } }],
         role: { appId: 'neup.account' },
       },
       select: { parentAccountId: true },
@@ -180,22 +178,30 @@ async function getSubbrandAssets(): Promise<SelectableAsset[]> {
     const activeAccountId = await getActiveAccountId();
     if (!activeAccountId) return [];
 
-    // Subbrands are owned by the active brand account — find them via AccountOwnership.
-    const subbrands = await prisma.account.findMany({
+    const memberships = await prisma.member.findMany({
       where: {
+        parentAccountId: activeAccountId,
+        status: 'active',
+        account: {
         accountType: { in: ['branch', 'subbrand'] },
-        parentOwnerships: {
-          some: { parentId: activeAccountId },
         },
       },
-      include: { neupIds: { where: { isPrimary: true }, select: { id: true } } },
+      select: {
+        account: {
+          select: {
+            id: true,
+            displayName: true,
+            neupIds: { where: { isPrimary: true }, select: { id: true } },
+          },
+        },
+      },
     });
 
-    return subbrands.map((a) => ({
-      assetId: a.id,
-      name: a.displayName || 'Unnamed Subbrand',
+    return memberships.map(({ account }) => ({
+      assetId: account.id,
+      name: account.displayName || 'Unnamed Subbrand',
       assetType: 'subbrand_account',
-      subtitle: a.neupIds[0]?.id,
+      subtitle: account.neupIds[0]?.id,
     }));
   } catch (error) {
     await logError('database', error, 'getSubbrandAssets');
@@ -218,7 +224,6 @@ async function getApplicationAssets(): Promise<SelectableAsset[]> {
         parentAccountId: accountId,
         assetApplicationId: { not: null },
         status: 'active',
-        OR: [{ isTemporary: null }, { isTemporary: { gt: new Date() } }],
       },
       select: {
         assetApplicationId: true,
@@ -303,7 +308,6 @@ export async function getSelectableAssets(
 
 import { revalidatePath } from 'next/cache';
 import { logActivity } from '@/services/log-actions';
-import { removeAssetGroupMember } from '@/services/manage/access/assets';
 import { ensureAccessGrant, extractRolePermissionNames } from '@/services/access-model';
 
 const DIRECT_CUSTOM_ROLE_PREFIX = 'account.access.';
@@ -715,7 +719,6 @@ export async function updateDirectMemberAccess(input: {
           memberAccountId: input.memberAccountId,
           parentAccountId: accountId,
           childAccountId: accountId,
-          accessApplicationId: 'neup.account',
           roleId,
         });
       }
@@ -731,7 +734,6 @@ export async function updateDirectMemberAccess(input: {
           select: { id: true, data: true },
         });
         const directRequestIds = pendingRequests
-          .filter((request) => !(request.data as Record<string, unknown> | null)?.parentPortfolioId)
           .map((request) => request.id);
 
         if (directRequestIds.length > 0) {
@@ -759,7 +761,7 @@ export async function updateDirectMemberAccess(input: {
 }
 
 /**
- * Removes all direct (non-portfolio) access grants a member holds on the
+ * Removes all access grants a member holds on the
  * active account, then revalidates the access pages.
  *
  * Security rules:
@@ -812,7 +814,7 @@ export async function removeDirectMember(
 }
 
 /**
- * Cancels a pending direct (non-portfolio) access invitation sent to a member.
+ * Cancels a pending account access invitation sent to a member.
  */
 export async function cancelDirectInvitation(
   recipientAccountId: string,
@@ -836,9 +838,7 @@ export async function cancelDirectInvitation(
       },
       select: { id: true, data: true },
     });
-    const directRequestIds = requests
-      .filter((request) => !(request.data as Record<string, unknown> | null)?.parentPortfolioId)
-      .map((request) => request.id);
+    const directRequestIds = requests.map((request) => request.id);
     if (directRequestIds.length > 0) {
       await prisma.$transaction([
         prisma.request.deleteMany({ where: { id: { in: directRequestIds } } }),
@@ -862,40 +862,7 @@ export async function cancelDirectInvitation(
 }
 
 /**
- * Removes a member from a portfolio by looking up their member row
- * and delegating to removeAssetGroupMember.
- */
-export async function removePortfolioMember(
-  _parentPortfolioId: string,
-  _memberAccountId: string,
-): Promise<{ success: boolean; error?: string }> {
-  return { success: false, error: 'Portfolio access has been removed.' };
-}
-
-/**
- * Cancels a pending portfolio membership invitation by removing the
- * PortfolioMember row with status 'invited' or 'expired'.
- */
-export async function cancelPortfolioInvitation(
-  _parentPortfolioId: string,
-  _recipientAccountId: string,
-): Promise<{ success: boolean; error?: string }> {
-  return { success: false, error: 'Portfolio access has been removed.' };
-}
-
-/**
- * Sends a portfolio membership invitation to an account that is not yet a member.
- * Role is null at invite time — flags default to isPermanent: false, hasFullAccess: false.
- */
-export async function inviteToPortfolio(
-  _parentPortfolioId: string,
-  _recipientAccountId: string,
-): Promise<{ success: boolean; error?: string }> {
-  return { success: false, error: 'Portfolio access has been removed.' };
-}
-
-/**
- * Sends a direct (non-portfolio) access invitation to an account that has no
+ * Sends an account access invitation to an account that has no
  * existing grants on the active account. Role is null at invite time.
  */
 export async function inviteDirectMember(
@@ -944,26 +911,10 @@ export async function inviteDirectMember(
         senderId: senderAccountId,
         recipientId: recipientAccountId,
         status: 'pending',
-        data: { path: ['parentPortfolioId'], equals: Prisma.JsonNull },
       },
-      select: { id: true, data: true },
+      select: { id: true },
     });
-
-    // Fallback: also check without parentPortfolioId filter (direct invitations may not have data)
-    const existingInvitationFallback = existingInvitation ?? await prisma.request.findFirst({
-      where: {
-        action: 'access_invitation',
-        senderId: senderAccountId,
-        recipientId: recipientAccountId,
-        status: 'pending',
-      },
-      select: { id: true, data: true },
-    });
-
-    if (
-      existingInvitationFallback &&
-      !(existingInvitationFallback.data as Record<string, unknown> | null)?.parentPortfolioId
-    ) {
+    if (existingInvitation) {
       return { success: false, error: 'An invitation has already been sent to this account.' };
     }
 
@@ -1008,177 +959,5 @@ export async function inviteDirectMember(
   } catch (error) {
     await logError('database', error, `inviteDirectMember:${recipientAccountId}`);
     return { success: false, error: 'Failed to send invitation.' };
-  }
-}
-
-async function resolveAssetRow(assetRef: string): Promise<{
-  rowId: string;
-  assetId: string;
-  assetType: string;
-} | null> {
-  const toLogicalAssetId = (row: {
-    id: string;
-    childAccountId: string | null;
-    childApplicationId: string | null;
-    childConnectionId: string | null;
-  }): string => row.childAccountId ?? row.childApplicationId ?? row.childConnectionId ?? row.id;
-
-  const byRow = await prisma.asset.findUnique({
-    where: { id: assetRef },
-    select: {
-      id: true,
-      type: true,
-      childAccountId: true,
-      childApplicationId: true,
-      childConnectionId: true,
-    },
-  });
-  if (byRow) {
-    return {
-      rowId: byRow.id,
-      assetId: toLogicalAssetId(byRow),
-      assetType: byRow.type === 'account' ? 'acc_in_acc' : byRow.type === 'application' ? 'app_in_acc' : 'conn_in_acc',
-    };
-  }
-
-  const byLogical = await prisma.asset.findFirst({
-    where: {
-      OR: [
-        { childAccountId: assetRef },
-        { childApplicationId: assetRef },
-        { childConnectionId: assetRef },
-      ],
-    },
-    select: {
-      id: true,
-      type: true,
-      childAccountId: true,
-      childApplicationId: true,
-      childConnectionId: true,
-    },
-    orderBy: { id: 'asc' },
-  });
-  if (!byLogical) return null;
-  return {
-    rowId: byLogical.id,
-    assetId: toLogicalAssetId(byLogical),
-    assetType: byLogical.type === 'account' ? 'acc_in_acc' : byLogical.type === 'application' ? 'app_in_acc' : 'conn_in_acc',
-  };
-}
-
-export async function assignOrInviteAssetMember(input: {
-  assetRef: string;
-  memberId: string;
-  roleId?: string;
-  rootMode?: boolean;
-}): Promise<{ success: boolean; error?: string; mode?: 'assigned' | 'invited' }> {
-  const senderAccountId = await getActiveAccountId();
-  if (!senderAccountId) return { success: false, error: 'Not authenticated.' };
-
-  if (!input.assetRef || !input.memberId) {
-    return { success: false, error: 'Missing required fields.' };
-  }
-
-  if (input.memberId === senderAccountId) {
-    return { success: false, error: 'You cannot assign/invite yourself.' };
-  }
-
-  try {
-    const asset = await resolveAssetRow(input.assetRef);
-    if (!asset) return { success: false, error: 'Asset not found.' };
-
-    if (input.rootMode) {
-      const rootAllowed = await isRootUser(senderAccountId);
-      if (!rootAllowed) return { success: false, error: 'Root mode is not allowed.' };
-
-      const roles = await getRolesForAsset(asset.rowId);
-      if (roles.length === 0) {
-        return { success: false, error: 'No roles are available for this asset type.' };
-      }
-      if (!input.roleId) {
-        return { success: false, error: 'Please select a role before assigning access.' };
-      }
-      const selectedRole = roles.find((role) => role.id === input.roleId);
-      if (!selectedRole) {
-        return { success: false, error: 'Selected role is not valid for this asset.' };
-      }
-
-      const result = await assignAssetMemberRole({
-        assetMember: input.memberId,
-        asset: asset.rowId,
-        role: selectedRole.id,
-      }, { rootMode: true });
-
-      if (!result.success) {
-        return { success: false, error: result.error || 'Failed to assign asset access.' };
-      }
-
-      revalidatePath('/access');
-      revalidatePath(`/access/team?asset=${encodeURIComponent(asset.assetId)}&mode=root`);
-      revalidatePath(`/access/asset?asset=${encodeURIComponent(asset.assetId)}&mode=root`);
-      return { success: true, mode: 'assigned' };
-    }
-
-    const existingInvitation = await prisma.request.findFirst({
-      where: {
-        action: 'asset_access_invitation',
-        senderId: senderAccountId,
-        recipientId: input.memberId,
-        status: 'pending',
-        data: {
-          path: ['assetId'],
-          equals: asset.assetId,
-        },
-      },
-      select: { id: true },
-    });
-    if (existingInvitation) {
-      return { success: false, error: 'An invitation has already been sent for this asset.' };
-    }
-
-    const expiresOn = new Date();
-    expiresOn.setDate(expiresOn.getDate() + 7);
-
-    await prisma.request.create({
-      data: {
-        action: 'asset_access_invitation',
-        senderId: senderAccountId,
-        recipientId: input.memberId,
-        status: 'pending',
-        data: {
-          assetId: asset.assetId,
-          assetType: asset.assetType,
-          expiresOn: expiresOn.toISOString(),
-        },
-      },
-    });
-
-    revalidatePath('/access');
-      revalidatePath(`/access/team?asset=${encodeURIComponent(asset.assetId)}`);
-    revalidatePath(`/access/asset?asset=${encodeURIComponent(asset.assetId)}`);
-    return { success: true, mode: 'invited' };
-  } catch (error) {
-    await logError('database', error, `assignOrInviteAssetMember:${input.assetRef}:${input.memberId}`);
-    return { success: false, error: 'Failed to process asset member action.' };
-  }
-}
-
-export async function getAssignableRolesForAsset(assetRef: string): Promise<{
-  success: boolean;
-  roles?: Array<{ id: string; name: string; description?: string }>;
-  error?: string;
-}> {
-  const accountId = await getActiveAccountId();
-  if (!accountId) return { success: false, error: 'Not authenticated.' };
-
-  try {
-    const asset = await resolveAssetRow(assetRef);
-    if (!asset) return { success: false, error: 'Asset not found.' };
-
-    const roles = await getRolesForAsset(asset.rowId);
-    return { success: true, roles };
-  } catch (error) {
-    await logError('database', error, `getAssignableRolesForAsset:${assetRef}`);
-    return { success: false, error: 'Failed to load asset roles.' };
   }
 }

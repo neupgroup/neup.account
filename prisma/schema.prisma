@@ -99,13 +99,13 @@ model Asset {
 }
 
 model Member {
-  id              String                @id @default(dbgenerated("gen_random_uuid()"))
-  parentAccountId String                @map("parent_id")
-  accountId       String                @map("account_id")
-  status          PortfolioMemberStatus
+  id              String       @id @default(dbgenerated("gen_random_uuid()"))
+  parentAccountId String       @map("parent_id")
+  accountId       String       @map("account_id")
+  status          MemberStatus
   details         Json
   role            MemberRole
-  addedOn         DateTime              @map("added_on")
+  addedOn         DateTime     @map("added_on")
 
   parentAccount     Account  @relation("MemberParentAccount", fields: [parentAccountId], references: [id], onDelete: Cascade, map: "members_parent_id_fkey")
   account           Account  @relation("MemberAccount", fields: [accountId], references: [id], onDelete: Cascade, map: "members_account_id_fkey")
@@ -494,13 +494,13 @@ enum AuthzGrantStatus {
   expired
 }
 
-enum PortfolioMemberStatus {
+enum MemberStatus {
   invited
   active
   inactive
   paused
 
-  @@map("portfolio_member_status")
+  @@map("member_status")
 }
 
 enum MemberRole {
@@ -515,12 +515,6 @@ enum MemberAccessFor {
   account
   application
   connection
-}
-
-enum MemberStatus {
-  active
-  paused
-  removed
 }
 
 /**

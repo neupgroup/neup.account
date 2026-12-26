@@ -4,9 +4,7 @@ import { BackButton } from '@neup/components/elements/backButton';
 import { Card, CardContent } from '@neup/components/ui/card';
 import { Shield, ChevronRight } from '@/components/icons';
 import { getDirectMembers } from '@/services/manage/access';
-import { getTeamAssetPageData } from '@/services/manage/access/page-data';
 import { getUserProfile } from '@/services/user';
-import { AssetMemberLookupForm } from '../_components/asset-member-lookup-form';
 import { FlowLink } from '@/components/flow-link';
 import { TitleSet } from '@neup/components/elements/titleset';
 import { formMetadata } from '@neup/core/metadata';
@@ -15,7 +13,7 @@ import { logActivity } from '@/services/log-actions';
 import { activityAction } from '@/services/activity-action';
 
 type PageProps = {
-  searchParams: Promise<{ asset?: string; mode?: string; workingProfile?: string; selectedProfile?: string }>;
+  searchParams: Promise<{ mode?: string; workingProfile?: string; selectedProfile?: string }>;
 };
 
 export const metadata: Metadata = formMetadata({ title: 'Team Management' });
@@ -135,17 +133,17 @@ function EmptyMembers({ message }: { message: string }) {
  * ::neup.documentation::access-team-page
  * ::title Access Team Page
  *
- * Renders the team-management views for direct account access and asset-member lookups.
+ * Renders team membership and account role assignments for the selected account.
  *
  * ::public
  *
- * The page accepts `selectedProfile`, `asset`, `mode`, and `workingProfile` query parameters. Local navigation keeps the selected-profile context intact.
+ * The page accepts `selectedProfile`, `mode`, and `workingProfile` query parameters. Local navigation keeps the selected-profile context intact.
  *
  * ::public end
  *
  * ::private
  *
- * Each branch appends `selectedProfile` and `workingProfile` to child routes because downstream access pages resolve the selected and acting profile from those query params rather than from the default session context.
+ * Navigation appends `selectedProfile` and `workingProfile` because downstream access pages resolve the selected and acting profile from those query params rather than from the default session context.
  *
  * ::private end
  *
@@ -199,62 +197,8 @@ async function DirectAccountPage({
   );
 }
 
-async function AssetMembersPage({
-  assetRef,
-  accountId,
-  rootMode,
-  mode,
-  workingProfile,
-}: {
-  assetRef: string;
-  accountId: string;
-  rootMode: boolean;
-  mode?: string;
-  workingProfile?: string;
-}) {
-  const hrefContext = { selectedProfile: accountId, mode, workingProfile };
-
-  const toLogicalAssetId = (row: {
-    id: string;
-    member_account_id: string | null;
-    access_application_id: string | null;
-    member_connection_id: string | null;
-  }) => row.member_account_id ?? row.access_application_id ?? row.member_connection_id ?? row.id;
-
-  const pageData = await getTeamAssetPageData({ assetRef, accountId, rootMode });
-  if (!pageData) notFound();
-  const resolvedAssetId = pageData.assetId;
-  const rowIds = pageData.rowIds;
-  const assetName = pageData.assetName;
-  const rootAssetLabel = rootMode ? 'Root asset' : 'Asset members';
-
-  return (
-    <MembersLayout
-      backHref={appendAccessContext('/access', hrefContext)}
-      description={`${rootAssetLabel} for ${assetName}`}
-      addForm={<AssetMemberLookupForm assetId={resolvedAssetId} rootMode={rootMode} />}
-      content={
-        rowIds.length > 0 ? (
-          <MembersCards
-            rows={rowIds.map((id) => ({
-              id,
-              name: assetName,
-              description: 'Direct asset access',
-              status: 'active',
-              actionHref: appendAccessContext(`/access/team?asset=${encodeURIComponent(id)}`, hrefContext),
-            }))}
-          />
-        ) : (
-          <EmptyMembers message="No asset members found." />
-        )
-      }
-    >
-    </MembersLayout>
-  );
-}
-
 export default async function TeamPage({ searchParams }: PageProps) {
-  const { asset, mode, workingProfile, selectedProfile } = await searchParams;
+  const { mode, workingProfile, selectedProfile } = await searchParams;
   const accessContext = await resolveAccessProfileContext({
     selectedProfile,
     workingProfile,
@@ -273,18 +217,6 @@ export default async function TeamPage({ searchParams }: PageProps) {
     undefined,
     [{ workingProfile: accessContext.workingProfile }],
   );
-
-  if (asset) {
-    return (
-      <AssetMembersPage
-        assetRef={asset}
-        accountId={accessContext.selectedProfile}
-        rootMode={mode === 'root'}
-        mode={mode}
-        workingProfile={workingProfile}
-      />
-    );
-  }
 
   return (
     <DirectAccountPage

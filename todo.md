@@ -1,12 +1,12 @@
 # Access Model Migration Todo
 
-- [x] Treat `access.guide.md` as the source of truth for access, asset, and member relationships.
+- [x] Keep `access.guide.md` aligned with the account-owned access, asset, and member schema.
 - [x] Update Prisma schema so `member`, `assets`, and `access` match the guide fields.
 - [x] Add a migration that moves the current asset-shaped `access` table back to `assets` and creates the new denormalized `access` table.
 - [x] Add service helpers for member, asset, access-grant creation, expiry cleanup, and role permission lookup.
 - [x] Update application access services to read/write through `access` and resolve permissions from `AuthzRole.permissions`.
 - [x] Update direct account access services to use `member` plus `access`, not legacy `Role` grant rows.
-- [x] Update portfolio asset access services to use `access`, not `authzAssetsAccessGrant`.
+- [x] Update asset access services to use the account-owned `access` model.
 - [x] Update bridge/API service responses so apps receive consistent access, asset, and permission data from the new model.
 - [x] Run Prisma generation and a type-oriented check if available, without running a build.
 
@@ -33,7 +33,7 @@
 - [ ] Fix `prisma/grant-root.ts` so it uses the current `authz_role` schema and looks up NeupID records by `neupId`, not stale role fields.
 - [ ] Document `package.json` authz maintenance commands so `sync:permissions:neup-account` / `rebuild:authz:neup-account` clearly describe when they rebuild database catalog tables versus when they only export snapshots.
 - [ ] Document `local/basics/roles.json` and `local/basics/permissions.json` as generated authz snapshots, including which script owns them and how they are used as database rebuild inputs.
-- [ ] Replace or upgrade `access.guide.md`, which still documents old portfolio-era fields and no longer matches the current Prisma `Account` / `Member` / `Asset` / `Access` schema.
+- [x] Replace the old access guide with the current Prisma `Account` / `Member` / `Asset` / `Access` schema.
 - [ ] Fix the remaining authz tooling path drift from `logica/...` to `neup.logica/...`, especially `package.json` `getRoles` / `postRoles` and the export/post helper scripts that still target the old snapshot tree.
 - [ ] Finish the repo-wide permission literal migration from suffixed names like `.self` / `.managed` / `.root` to the new unsuffixed permission names in page/service declarations and old Prisma maintenance scripts such as `prisma/scripts/runner-neupaccount.ts`.
 - [ ] Remove stale `application.basics.edit` references from `prisma/scripts/runner-neupaccount.ts`; the live `neup.account` `permissions` row was deleted, but the old runner can reinsert it during a rebuild.

@@ -23,7 +23,7 @@ export type AccessGroupViewProps = {
   /** Main page description */
   pageDescription: string;
   showPageTitle?: boolean;
-  /** Sub-heading — individual's name or portfolio name */
+  /** Sub-heading — individual's name or account name */
   name: string;
   /** Sub-heading description */
   description?: string;
@@ -88,7 +88,7 @@ export function AccessGroupView({
         </div>
       )}
 
-      {/* Section 2 — only on individual view (portfolios etc.) */}
+      {/* Section 2 — only on individual view */}
       {children}
     </div>
   );

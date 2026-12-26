@@ -199,24 +199,25 @@ async function queryAccessRoleRows(input: {
       roles.scope_level AS "roleScopeLevel",
       COALESCE(access_row.permissions, roles.permissions) AS "rolePermissions"
     FROM access AS access_row
-    JOIN members AS portfolio_member
-      ON portfolio_member.id = access_row.member_id
-      AND portfolio_member.status = 'active'
+    JOIN members AS access_member
+      ON access_member.id = access_row.member_id
+      AND access_member.parent_id = access_row.parent_id
+      AND access_member.account_id = access_row.member_account_id
+      AND access_member.status = 'active'
     JOIN assets AS asset
       ON asset.id = access_row.asset_id
+      AND asset.parent_id = access_row.parent_id
     JOIN roles
       ON roles.id = access_row.role_id
-    WHERE portfolio_member.child_account_id = ${input.memberAccountId}
+    WHERE access_row.member_account_id = ${input.memberAccountId}
       AND access_row.status = 'active'
       AND roles.app_id = ${input.appId}
       AND (
-        (${isAccountPermission} AND asset.type = 'account'
-          AND asset.child_account_id = ${targetAccountId}
-          AND COALESCE(asset.parent_account_id, asset.parent_portfolio_id) = ${targetAccountId})
+        (${isAccountPermission} AND asset.asset_account_id = ${targetAccountId}
+          AND asset.parent_id = ${targetAccountId})
         OR
-        (NOT ${isAccountPermission} AND asset.type = 'application'
-          AND asset.child_application_id = ${input.appId}
-          AND (${input.parentAccountId ?? null}::text IS NULL OR COALESCE(asset.parent_account_id, asset.parent_portfolio_id) = ${input.parentAccountId ?? null}))
+        (NOT ${isAccountPermission} AND asset.asset_application_id = ${input.appId}
+          AND (${input.parentAccountId ?? null}::text IS NULL OR asset.parent_id = ${input.parentAccountId ?? null}))
       )
     ORDER BY access_row.role_id ASC, access_row.id ASC
   `;
@@ -523,7 +524,7 @@ export async function getAccountPermission(
    *
    * ::public
    *
-   * The permission set is assembled from active portfolio memberships and their active account access rows whose authz roles belong to `neup.account`.
+   * The permission set is assembled from active account memberships and their active account access rows whose authz roles belong to `neup.account`.
    *
    * ::public end
    *

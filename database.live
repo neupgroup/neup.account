@@ -384,7 +384,7 @@ Fields:
 > id: String, primary key, default: gen_random_uuid();
 > parent_id: String;
 > account_id: String, references accounts.id;
-> status: enum(invited, active, inactive, paused);
+> status: MemberStatus(invited, active, inactive, paused);
 > details: Json;
 > role: MemberRole(owner, manager, member);
 > added_on: DateTime;

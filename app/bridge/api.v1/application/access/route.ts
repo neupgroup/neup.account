@@ -72,7 +72,7 @@ export const dynamic = 'force-dynamic';
  *       permissions: [
  *         { permissionId, permissionName, permissionTag, denormalized }
  *       ],
- *       parentPortfolioId
+ *       parentAccountId
  *     },
  *     ...
  *   ],

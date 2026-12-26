@@ -401,17 +401,19 @@ export async function getManagedApplications(): Promise<Array<{ id: string; name
         COALESCE(access_row.role_name, roles.name) AS "roleName",
         COALESCE(access_row.permissions, roles.permissions) AS "rolePermissions"
       FROM access AS access_row
-      JOIN members AS portfolio_member
-        ON portfolio_member.id = access_row.member_id
-        AND portfolio_member.status = 'active'
+      JOIN members AS access_member
+        ON access_member.id = access_row.member_id
+        AND access_member.parent_id = access_row.parent_id
+        AND access_member.account_id = access_row.member_account_id
+        AND access_member.status = 'active'
       JOIN assets AS asset
         ON asset.id = access_row.asset_id
-        AND asset.type = 'application'
+        AND asset.parent_id = access_row.parent_id
       JOIN application
-        ON application.id = asset.child_application_id
+        ON application.id = asset.asset_application_id
       JOIN roles
         ON roles.id = access_row.role_id
-      WHERE portfolio_member.child_account_id = ${accountId}
+      WHERE access_row.member_account_id = ${accountId}
         AND access_row.status = 'active'
       ORDER BY application.created_at DESC, access_row.assigned_on DESC
     `);

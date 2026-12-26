@@ -405,7 +405,7 @@ export async function updatePermission(input: UpdatePermissionInput): Promise<Pe
 
 		return {
 			success: false,
-			error: 'Direct permission mutation is deprecated. Assign portfolio roles for accountId + assetType + assetId.',
+			error: 'Direct permission mutation is deprecated. Assign roles through account access management.',
 			permissions: nextPermissions,
 		};
 	} catch (error) {
@@ -451,7 +451,7 @@ export async function revokePermission(input: RevokePermissionInput): Promise<Pe
 
 		return {
 			success: false,
-			error: 'Direct permission revocation is deprecated. Remove portfolio roles for accountId + assetType + assetId.',
+			error: 'Direct permission revocation is deprecated. Remove roles through account access management.',
 			permissions: toRevoke,
 		};
 	} catch (error) {

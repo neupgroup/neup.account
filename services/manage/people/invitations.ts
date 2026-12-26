@@ -159,19 +159,10 @@ export async function acceptRequest(requestId: string, notificationId: string): 
                 }
 
             } else if (request.action === 'access_invitation') {
-                const data = request.data as Record<string, unknown> | null;
-                const parentPortfolioId =
-                    typeof data?.parentPortfolioId === 'string' ? data.parentPortfolioId : null;
-
-                if (parentPortfolioId) {
-                    throw new Error('Portfolio invitations are no longer supported.');
-                } else {
-                    await ensureAccessMember(tx, {
-                        childAccountId: inviteeId,
-                        parentAccountId: request.senderId,
-                        status: 'active',
-                    });
-                }
+                await ensureAccessMember(tx, {
+                    childAccountId: inviteeId,
+                    parentAccountId: request.senderId,
+                });
             }
 
             await tx.request.update({
@@ -230,14 +221,6 @@ export async function rejectRequest(requestId: string, notificationId: string): 
         }
 
         await prisma.$transaction(async (tx) => {
-            const data = request.data as Record<string, unknown> | null;
-            const parentPortfolioId =
-                typeof data?.parentPortfolioId === 'string' ? data.parentPortfolioId : null;
-
-            if (request.action === 'access_invitation' && parentPortfolioId) {
-                throw new Error('Portfolio invitations are no longer supported.');
-            }
-
             await tx.request.update({
                 where: { id: requestId },
                 data: { status: 'rejected' }

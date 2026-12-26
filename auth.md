@@ -265,10 +265,10 @@ action: rename child_account_id to targetAccountId and parentAccountId to actorA
 
 =======>
 table: `assets`
-purpose: Portfolio-owned account, application, and connection asset rows.
+purpose: Account-owned account, application, and connection asset rows.
 
 id: `String`, not nullable, primary key, default `uuid()`.
-portfolio_id: `String`, not nullable, references `portfolios.id` with cascade delete.
+parent_id: `String`, not nullable, references `accounts.id` with cascade delete.
 type: `AssetType`, not nullable.
 child_account_id: `String`, nullable, references `accounts.id` with cascade delete.
 child_application_id: `String`, nullable, references `application.id` with cascade delete.

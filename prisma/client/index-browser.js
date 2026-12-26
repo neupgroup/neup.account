@@ -482,7 +482,7 @@ exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
 };
-exports.PortfolioMemberStatus = exports.$Enums.PortfolioMemberStatus = {
+exports.MemberStatus = exports.$Enums.MemberStatus = {
   invited: 'invited',
   active: 'active',
   inactive: 'inactive',

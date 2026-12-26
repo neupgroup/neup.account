@@ -10,6 +10,7 @@ import { ACCESS_CONNECTION_VIEW_PERMISSIONS } from '@/inapp/permissions/access-v
 import { permission } from '@neup/logica/permission';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
 import { isSelfIndividualOrDependentAccount } from '@/services/manage/people/access-policy';
+import { getPersonalAccountId } from '@/services/account/verify';
 import { TitleSet } from '@neup/components/elements/titleset';
 
 export const metadata: Metadata = formMetadata({ title: 'Applications Connected' });
@@ -62,6 +63,7 @@ function AccessSummary({ accessCount }: { accessCount: number }) {
 
 export default async function ConnectionPage({ searchParams }: PageProps) {
   const { selectedProfile, mode, workingProfile, application } = await searchParams;
+  const personalAccountId = await getPersonalAccountId();
   const isViewingOwnIndividualOrDependent = Boolean(
     personalAccountId &&
     (!selectedProfile || selectedProfile === personalAccountId) &&

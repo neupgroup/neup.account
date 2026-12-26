@@ -143,8 +143,7 @@ async function getDirectTeamMembershipStatus(
   const [membership, pendingInvitation] = await Promise.all([
     prisma.member.findFirst({
       where: {
-        memberType: 'acc_in_acc',
-        memberAccountId,
+        accountId: memberAccountId,
         parentAccountId: ownerAccountId,
         status: 'active',
       },
@@ -162,9 +161,7 @@ async function getDirectTeamMembershipStatus(
   ]);
 
   if (membership) return 'active';
-  if (pendingInvitation && !(pendingInvitation.data as Record<string, unknown> | null)?.parentPortfolioId) {
-    return 'invited';
-  }
+  if (pendingInvitation) return 'invited';
 
   return 'none';
 }
@@ -201,9 +198,8 @@ export async function getApplicationAccessPageData(
         const myGrants = await prisma.access.findMany({
           where: {
             memberAccountId: personalAccountId,
-            accessApplicationId: app.id,
+            assetApplicationId: app.id,
             status: 'active',
-            OR: [{ isTemporary: null }, { isTemporary: { gt: new Date() } }],
           },
           select: {
             roleId: true,
@@ -216,9 +212,8 @@ export async function getApplicationAccessPageData(
           where: {
             parentAccountId: personalAccountId,
             NOT: { memberAccountId: personalAccountId },
-            accessApplicationId: app.id,
+            assetApplicationId: app.id,
             status: 'active',
-            OR: [{ isTemporary: null }, { isTemporary: { gt: new Date() } }],
           },
           select: {
             memberAccountId: true,
@@ -323,24 +318,24 @@ export async function getConnectionPageData(
     const accessRows = applicationIds.length
       ? await prisma.access.findMany({
           where: {
-            portfolio: { accountId },
+            parentAccountId: accountId,
             status: 'active',
-            asset: { childApplicationId: { in: applicationIds } },
-            member: { accountId: { not: accountId } },
+            assetApplicationId: { in: applicationIds },
+            memberAccountId: { not: accountId },
           },
           select: {
-            member: { select: { accountId: true } },
-            asset: { select: { childApplicationId: true } },
+            memberAccountId: true,
+            assetApplicationId: true,
           },
         })
       : [];
 
     const memberIdsByApplication = new Map<string, Set<string>>();
     for (const row of accessRows) {
-      const appId = row.asset.childApplicationId;
+      const appId = row.assetApplicationId;
       if (!appId) continue;
       const memberIds = memberIdsByApplication.get(appId) ?? new Set<string>();
-      memberIds.add(row.member.accountId);
+      memberIds.add(row.memberAccountId);
       memberIdsByApplication.set(appId, memberIds);
     }
 
@@ -394,13 +389,6 @@ export async function getConnectionDetail(
         id: true,
         connectedAt: true,
         status: true,
-        role: {
-          select: {
-            id: true,
-            name: true,
-            description: true,
-          },
-        },
         application: {
           select: {
             id: true,
@@ -421,9 +409,8 @@ export async function getConnectionDetail(
       prisma.access.findMany({
       where: {
         parentAccountId: accountId,
-        accessApplicationId: connection.application.id,
+        assetApplicationId: connection.application.id,
         status: 'active',
-        OR: [{ isTemporary: null }, { isTemporary: { gt: new Date() } }],
       },
       select: {
         memberAccountId: true,
@@ -483,15 +470,7 @@ export async function getConnectionDetail(
 
     const ownerProfile = await getUserProfile(accountId);
     const existingOwner = memberMap.get(accountId);
-    const ownerRoles = existingOwner?.roles?.length
-      ? existingOwner.roles
-      : connection.role
-      ? [{
-          roleId: connection.role.id,
-          roleName: connection.role.name ?? connection.role.id,
-          roleDescription: connection.role.description ?? null,
-        }]
-      : [];
+    const ownerRoles = existingOwner?.roles ?? [];
 
     memberMap.set(accountId, {
       accountId,
@@ -515,9 +494,9 @@ export async function getConnectionDetail(
       appStatus: connection.application.status,
       connectedAt: connection.connectedAt,
       connectionStatus: connection.status,
-      roleId: connection.role?.id ?? null,
-      roleName: connection.role?.name ?? null,
-      roleDescription: connection.role?.description ?? null,
+      roleId: ownerRoles[0]?.roleId ?? null,
+      roleName: ownerRoles[0]?.roleName ?? null,
+      roleDescription: ownerRoles[0]?.roleDescription ?? null,
       accessCount: memberMap.size,
       availableRoles,
       canGrantDirectAccess,
@@ -689,7 +668,7 @@ export async function assignAppAccessToAccount(input: {
         where: {
           memberAccountId: memberId,
           parentAccountId: accessTo,
-          accessApplicationId: appId,
+          assetApplicationId: appId,
         },
       });
 
@@ -698,7 +677,6 @@ export async function assignAppAccessToAccount(input: {
           memberAccountId: memberId,
           parentAccountId: accessTo,
           childConnectionId: existingConnection.id,
-          accessApplicationId: appId,
           roleId,
           details: {
             connectionId: existingConnection.id,
@@ -742,7 +720,7 @@ export async function revokeAppAccessFromAccount(input: {
         where: {
           memberAccountId: input.memberId,
           parentAccountId: accessTo,
-          accessApplicationId: input.appId,
+          assetApplicationId: input.appId,
         },
       });
     });

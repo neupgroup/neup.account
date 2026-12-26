@@ -38,11 +38,9 @@ type FormData = z.infer<typeof brandCreationSchema>;
 export default function CreateBrandPageClient({
     managerAccountId,
     backHref,
-    portfolioId,
 }: {
     managerAccountId: string;
     backHref: string;
-    portfolioId?: string;
 }) {
     const router = useRouter()
     const { toast } = useToast()
@@ -104,7 +102,7 @@ export default function CreateBrandPageClient({
                  return;
             }
 
-            const result = await createBrandAccount(data, managerAccountId, undefined, portfolioId);
+            const result = await createBrandAccount(data, managerAccountId);
 
             if (result.success) {
                 toast({ title: "Success", description: "Brand Account created successfully!", className: "bg-accent text-accent-foreground" });
@@ -146,9 +144,7 @@ export default function CreateBrandPageClient({
             <div>
                 <h1 className="font-bold tracking-tight text-2xl leading-8">Create a Brand Account</h1>
                 <p className="text-muted-foreground text-sm leading-6">
-                    {portfolioId
-                        ? 'Fill in the details below. This brand account will be added to the selected portfolio.'
-                        : 'Fill in the details below to set up a new brand account.'}
+                    Fill in the details below to set up a new brand account.
                 </p>
             </div>
              <Form {...form}>

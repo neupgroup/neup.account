@@ -4,7 +4,7 @@ import { TitleSet } from '@neup/components/elements/titleset';
 import { formMetadata } from '@neup/core/metadata';
 import { getPersonalAccountId } from '@/services/account/verify';
 import { getAccountPortfolio } from '@/services/manage/portfolios';
-import { getPortfolioMemberAccess } from '@/services/manage/portfolios/member-access';
+import { getUnassignedAssetsFromPortfolio } from '@/services/manage/portfolio-assets';
 import { PortfolioBackLink } from '../../../../_components/portfolio-back-link';
 import { AssignMemberAssetsForm, AssignMemberAssetsFormSkeleton } from './assign-member-assets-form';
 
@@ -24,14 +24,8 @@ export default async function AssignMemberAssetsPage({
   const member = portfolio.members.find((entry) => entry.id === memberid && entry.status === 'active');
   if (!member) notFound();
 
-  const callerMembership = portfolio.members.find((entry) => entry.childAccount.id === accountId && entry.status === 'active');
-  const callerRole = portfolio.accountId === accountId ? 'owner' : callerMembership?.role;
-  if (callerRole !== 'owner' && callerRole !== 'manager') notFound();
-
-  const [grants] = await Promise.all([getPortfolioMemberAccess(portfolio.id, member.id)]);
-  const grantedAssetIds = new Set(grants.map((grant) => grant.assetId));
-  const assets = portfolio.assets
-    .filter((asset) => !grantedAssetIds.has(asset.id))
+  const assets = await getUnassignedAssetsFromPortfolio(portfolio.id, member.childAccount.id);
+  const assetOptions = assets
     .map((asset) => {
       if (asset.type === 'account' && asset.childAccount) {
         const account = asset.childAccount;
@@ -55,13 +49,11 @@ export default async function AssignMemberAssetsPage({
     <main className="grid gap-6">
       <PortfolioBackLink href={`/access/portfolios/${encodeURIComponent(portfolio.id)}/members/${encodeURIComponent(member.id)}`} />
       <TitleSet level={1} title={`Assign assets to ${memberName}`} subtitle="Grant this member access to assets in the portfolio." titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" />
-      {assets.length > 0 ? (
-        <AssignMemberAssetsForm portfolioId={portfolio.id} memberId={member.id} assets={assets} />
-      ) : (
+      {assetOptions.length === 0 ? (
         <div className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">
-          This member already has access to every asset in the portfolio.
+          There are no unassigned active assets in this portfolio.
         </div>
-      )}
+      ) : <AssignMemberAssetsForm portfolioId={portfolio.id} memberId={member.id} assets={assetOptions} />}
     </main>
   );
 }

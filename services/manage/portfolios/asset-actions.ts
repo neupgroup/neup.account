@@ -203,10 +203,6 @@ export async function assignPortfolioAssetsToMember(input: {
   const accountId = await getPersonalAccountId();
   if (!accountId) return { success: false, error: 'Sign in to manage this portfolio.' };
 
-  const actor = await getPortfolioActor(input.portfolioId, accountId);
-  if (!actor || !['owner', 'manager'].includes(actor.member.role)) {
-    return { success: false, error: 'Only portfolio owners and managers can assign assets.' };
-  }
   const assetIds = [...new Set(input.assetIds)];
   if (assetIds.length === 0) return { success: false, error: 'Select at least one asset.' };
 
@@ -216,7 +212,7 @@ export async function assignPortfolioAssetsToMember(input: {
       select: { id: true, childAccountId: true },
     }),
     prisma.asset.findMany({
-      where: { id: { in: assetIds }, parentPortfolioId: input.portfolioId },
+      where: { id: { in: assetIds }, parentPortfolioId: input.portfolioId, status: 'active' },
       select: {
         id: true,
         type: true,

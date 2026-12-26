@@ -54,14 +54,14 @@ export async function switchToBrand(brandId: string): Promise<{ success: boolean
     const ownership = await prisma.access.findFirst({
       where: {
         memberAccountId: personalAccountId,
-        parentAccountId: brandId,
+        assetAccountId: brandId,
         roleId: BRAND_OWNER_ROLE_ID,
         status: 'active',
         role: { appId: 'neup.account' },
       },
       select: { id: true },
     });
-    if (!ownership) return { success: false, error: 'Brand account not found or not owned by you.' };
+    if (!ownership) return { success: false, error: 'Account not found or not owned by you.' };
 
     await logActivity(personalAccountId, activityAction.accountSwitch(), 'Success', undefined, personalAccountId, undefined, [{ targetAccountId: brandId }]);
     revalidatePath('/');

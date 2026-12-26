@@ -14,6 +14,7 @@ import { getFallbackDisplayImage } from '@/inapp/display-image';
 import { LetterDisplayImage } from '@/components/elements/letterDisplayImage';
 import { switchToAccount, switchToBrand, switchToDependent } from '@/services/auth/switch';
 import { CardGroupItem } from '@/components/ui/card-group';
+import { useToast } from '@neup/core/hooks/useToast';
 
 type CombinedAccount = StoredAccount & {
     displayName?: string;
@@ -54,6 +55,50 @@ export function AccountListItem({
     const router = useRouter();
     const searchParams = useSearchParams();
     const workingProfileId = searchParams.get('workingProfile');
+    const { toast } = useToast();
+
+    /** Runs and reports the access-page account switch action before navigating. */
+    async function handleAccessAccountSwitch(targetAccountId: string) {
+        const accountName = finalAccount.displayName || 'this account';
+        if (!targetAccountId) {
+            const response = { success: false, error: 'The account ID is missing.' };
+            console.error('[access-account-switch] full response', response);
+            toast({ variant: 'destructive', title: `Unable to switch to ${accountName}`, description: response.error });
+            return;
+        }
+
+        try {
+            const response = finalAccount.isBrand
+                ? await switchToBrand(targetAccountId)
+                : finalAccount.isDependent
+                  ? await switchToDependent(targetAccountId)
+                  : await switchToAccount(targetAccountId);
+
+            console.info('[access-account-switch] full response', {
+                targetAccountId,
+                accountType: finalAccount.accountType,
+                response,
+            });
+
+            if (!response?.success) {
+                toast({
+                    variant: 'destructive',
+                    title: `Unable to switch to ${accountName}`,
+                    description: response?.error || 'The switch action did not return success.',
+                });
+                return;
+            }
+
+            router.push(`/home?workingProfile=${encodeURIComponent(targetAccountId)}`);
+        } catch (error) {
+            const response = {
+                success: false,
+                error: error instanceof Error ? { name: error.name, message: error.message, stack: error.stack } : error,
+            };
+            console.error('[access-account-switch] full response', { targetAccountId, accountType: finalAccount.accountType, response });
+            toast({ variant: 'destructive', title: `Unable to switch to ${accountName}`, description: 'The switch action threw an error. Check the console for its full response.' });
+        }
+    }
 
     useEffect(() => {
         let isMounted = true;
@@ -186,14 +231,7 @@ export function AccountListItem({
             <CardGroupItem
                 onClick={() => {
                     if (!interactive || isSwitching) return;
-                    startSwitchTransition(async () => {
-                        const result = finalAccount.isBrand
-                            ? await switchToBrand(currentAccountId)
-                            : finalAccount.isDependent
-                              ? await switchToDependent(currentAccountId)
-                              : await switchToAccount(currentAccountId);
-                        if (result.success) router.push(`/home?workingProfile=${encodeURIComponent(currentAccountId)}`);
-                    });
+                    startSwitchTransition(() => handleAccessAccountSwitch(currentAccountId));
                 }}
                 ariaLabel={`Switch to ${finalAccount.displayName}`}
                 className="min-h-[76px]"

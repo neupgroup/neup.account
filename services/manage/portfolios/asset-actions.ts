@@ -268,6 +268,39 @@ export async function assignPortfolioAssetsToMember(input: {
   return { success: true };
 }
 
+/** Removes one member's active access grants for a single portfolio asset. */
+export async function removePortfolioAssetAccessForMember(portfolioId: string, memberId: string, assetId: string) {
+  const accountId = await getPersonalAccountId();
+  if (!accountId) return { success: false, error: 'Sign in to manage this portfolio.' };
+
+  const actor = await getPortfolioActor(portfolioId, accountId);
+  if (!actor || !['owner', 'manager'].includes(actor.member.role)) {
+    return { success: false, error: 'Only portfolio owners and managers can remove asset access.' };
+  }
+
+  const [targetMember, asset] = await Promise.all([
+    prisma.member.findFirst({
+      where: { id: memberId, parentPortfolioId: portfolioId, status: 'active' },
+      select: { id: true },
+    }),
+    prisma.asset.findFirst({
+      where: { id: assetId, parentPortfolioId: portfolioId, status: 'active' },
+      select: { id: true },
+    }),
+  ]);
+  if (!targetMember || !asset) return { success: false, error: 'The member or portfolio asset is no longer available.' };
+
+  const result = await prisma.access.deleteMany({
+    where: { parentPortfolioId: portfolioId, memberId: targetMember.id, assetId: asset.id },
+  });
+  if (result.count === 0) return { success: false, error: 'This member no longer has access to the asset.' };
+
+  revalidatePath('/access');
+  revalidatePath(`/access/portfolios/${encodeURIComponent(portfolioId)}/members/${encodeURIComponent(memberId)}`);
+  revalidatePath(`/access/portfolio/${encodeURIComponent(portfolioId)}/assignment`);
+  return { success: true };
+}
+
 /** Updates a portfolio member role under owner and manager role rules. */
 export async function updatePortfolioMemberRole(input: {
   portfolioId: string;

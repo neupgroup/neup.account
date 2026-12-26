@@ -56,13 +56,31 @@ export function PortfolioMemberManagement({
   const roleOptions: PortfolioRole[] = callerRole === 'owner' ? ['owner', 'manager', 'member'] : ['manager', 'member'];
   const cannotDemoteLastOwner = callerRole === 'owner' && memberRole === 'owner' && activeOwnerCount < 2;
 
-  /** Renders one category of assigned assets as a grouped card list. */
-  function renderAssignedAssetSection(title: string, assets: AssignedAsset[]) {
-    return (
-      <section className="grid gap-3" aria-label={title}>
-        <TitleSet level={3} title={title} titleClassName="text-base leading-6" />
+  function handleRoleSave() {
+    setError(null);
+    startRoleTransition(async () => {
+      const result = await updatePortfolioMemberRole({ portfolioId, memberId, role });
+      if (result.success) router.refresh();
+      else setError(result.error ?? 'Could not update this member role.');
+    });
+  }
+
+  return (
+    <div className="grid gap-6">
+      <section className="grid gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <TitleSet level={2} title="Assigned Assets" subtitle="Assets this member can access in the portfolio." titleClassName="text-lg leading-7" subtitleClassName="text-sm leading-6" />
+        </div>
         <CardGroup gap={4} innerRadius={6}>
-          {assets.length ? assets.map((asset) => (
+          {canManage && (
+            <CardGroupItem
+              href={`/access/portfolios/${encodeURIComponent(portfolioId)}/members/${encodeURIComponent(memberId)}/assign`}
+              title="Add assets"
+              description={`Grant ${memberName} access to assets in the portfolio.`}
+              iconKey="access"
+            />
+          )}
+          {assignedAssets.length > 0 ? assignedAssets.map((asset) => (
             <CardGroupItem
               key={asset.id}
               href={`/access/portfolio/${encodeURIComponent(portfolioId)}/assignment?member_id=${encodeURIComponent(memberId)}&asset_id=${encodeURIComponent(asset.assetId)}`}
@@ -79,39 +97,9 @@ export function PortfolioMemberManagement({
               ) : undefined}
             />
           )) : (
-            <CardGroupItem title={`No ${title.toLowerCase()}`} description={`No ${title.toLowerCase()} are assigned to this member.`} />
+            <CardGroupItem title="No assigned assets" description={`${memberName} does not have any active asset grants in this portfolio.`} />
           )}
         </CardGroup>
-      </section>
-    );
-  }
-
-  function handleRoleSave() {
-    setError(null);
-    startRoleTransition(async () => {
-      const result = await updatePortfolioMemberRole({ portfolioId, memberId, role });
-      if (result.success) router.refresh();
-      else setError(result.error ?? 'Could not update this member role.');
-    });
-  }
-
-  return (
-    <div className="grid gap-6">
-      <section className="grid gap-3">
-        <TitleSet level={2} title="Assigned assets" subtitle={`Assets this member can access in the portfolio.`} titleClassName="text-lg leading-7" subtitleClassName="text-sm leading-6" />
-        {canManage && <CardGroup gap={4} innerRadius={6}>
-            <CardGroupItem
-              href={`/access/portfolios/${encodeURIComponent(portfolioId)}/members/${encodeURIComponent(memberId)}/assign`}
-              title={`Assign assets to ${memberName}`}
-              description="Grant this member access to assets in the portfolio."
-              iconKey="access"
-            />
-          </CardGroup>}
-        <div className="grid gap-5">
-          {renderAssignedAssetSection('Assigned accounts', assignedAssets.filter((asset) => asset.category === 'account'))}
-          {renderAssignedAssetSection('Assigned connections', assignedAssets.filter((asset) => asset.category === 'connection'))}
-          {renderAssignedAssetSection('Assigned applications', assignedAssets.filter((asset) => asset.category === 'application'))}
-        </div>
       </section>
 
       {canManage && <section className="grid gap-3">

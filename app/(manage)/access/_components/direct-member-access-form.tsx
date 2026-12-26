@@ -34,11 +34,13 @@ export function DirectMemberAccessForm({
   memberDisplayName,
   roles,
   assignedRoleIds,
+  assetAccountId,
 }: {
   memberAccountId: string;
   memberDisplayName: string;
   roles: DirectAccessAssignableRole[];
   assignedRoleIds: string[];
+  assetAccountId?: string;
 }) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -62,6 +64,7 @@ export function DirectMemberAccessForm({
       const result = await updateDirectMemberAccess({
         memberAccountId,
         roleIds: Array.from(selectedRoleIds),
+        assetAccountId,
         selectedAccountId:
           searchParams.get("selectedProfile") ??
           searchParams.get("selectedAccount") ??
@@ -96,7 +99,9 @@ export function DirectMemberAccessForm({
               <h2 className="font-semibold text-lg leading-7">Assign direct access</h2>
             </div>
             <p className="text-sm text-muted-foreground">
-              Set the roles this member should hold on the selected account.
+              {assetAccountId
+                ? 'Set the roles this member should hold on this account asset.'
+                : 'Set the roles this member should hold on the selected account.'}
             </p>
           </div>
           <Badge variant="outline">

@@ -58,7 +58,7 @@ function MembersCards({ rows }: { rows: MemberCardRow[] }) {
   return (
     <div className="divide-y">
       {rows.map((row) => (
-        <div key={row.id} className="flex items-center gap-3 px-4 py-3">
+        <FlowLink key={row.id} href={row.actionHref} className="flex items-center gap-3 px-4 py-3">
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
               <p className="truncate text-sm font-medium text-foreground">
@@ -74,11 +74,8 @@ function MembersCards({ rows }: { rows: MemberCardRow[] }) {
             </div>
             <p className="mt-1 text-xs text-muted-foreground">{row.description}</p>
           </div>
-          <FlowLink href={row.actionHref} className="inline-flex items-center gap-1 text-sm font-medium">
-                Open
-                <ChevronRight className="h-4 w-4" />
-          </FlowLink>
-        </div>
+          <ChevronRight className="h-4 w-4 shrink-0" />
+        </FlowLink>
       ))}
     </div>
   );
@@ -177,7 +174,7 @@ async function DirectAccountPage({
                 description: 'Account Owner',
                 status: 'active',
                 isSelf: true,
-                actionHref: appendAccessContext(`/access/assignment?account=${accountId}`, hrefContext),
+                actionHref: appendAccessContext(`/access/assignment?member_id=${accountId}`, hrefContext),
               },
               ...members.map((member) => ({
                 id: `account:${accountId}:${member.accountId}`,
@@ -187,7 +184,7 @@ async function DirectAccountPage({
                   : `${member.roleCount} role${member.roleCount !== 1 ? 's' : ''}, ${member.isPermanent ? 'permanent' : 'temporary'} account`,
                 status: member.status,
                 isSelf: false,
-                actionHref: appendAccessContext(`/access/assignment?account=${member.accountId}`, hrefContext),
+                actionHref: appendAccessContext(`/access/assignment?member_id=${member.accountId}`, hrefContext),
               })),
             ]}
           />

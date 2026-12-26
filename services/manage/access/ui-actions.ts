@@ -580,6 +580,7 @@ export async function getDirectAccessAssignmentOptions(selectedAccountId?: strin
 export async function updateDirectMemberAccess(input: {
   memberAccountId: string;
   roleIds: string[];
+  assetAccountId?: string;
   selectedAccountId?: string | null;
 }): Promise<{ success: boolean; error?: string }> {
   const accessContext = await resolveAccessProfileContext({
@@ -609,7 +610,7 @@ export async function updateDirectMemberAccess(input: {
       }
     }
 
-    const [targetMember, activeMembership, selectedRoles, parentAccount] = await Promise.all([
+    const [targetMember, activeMembership, selectedRoles, parentAccount, asset] = await Promise.all([
       prisma.account.findUnique({
         where: { id: input.memberAccountId },
         select: { id: true, accountType: true },
@@ -631,6 +632,12 @@ export async function updateDirectMemberAccess(input: {
         where: { id: accountId },
         select: { accountType: true },
       }),
+      input.assetAccountId
+        ? prisma.asset.findFirst({
+            where: { parentAccountId: accountId, childAccountId: input.assetAccountId },
+            select: { id: true },
+          })
+        : Promise.resolve(null),
     ]);
 
     if (!targetMember) return { success: false, error: 'Member account not found.' };
@@ -641,6 +648,7 @@ export async function updateDirectMemberAccess(input: {
       return { success: false, error: 'The invitation must be accepted before roles can be assigned.' };
     }
     if (!parentAccount) return { success: false, error: 'Selected account not found.' };
+    if (input.assetAccountId && !asset) return { success: false, error: 'Account asset not found.' };
     if (selectedRoles.length !== roleIds.length) return { success: false, error: 'One or more roles are invalid.' };
     if (selectedRoles.some((role) => !roleMatchesAssignmentModesPolicy({
       accountType: parentAccount.accountType,
@@ -687,6 +695,7 @@ export async function updateDirectMemberAccess(input: {
         where: {
           parentAccountId: accountId,
           memberAccountId: input.memberAccountId,
+          ...(asset ? { assetId: asset.id } : {}),
           role: {
             name: { startsWith: DIRECT_CUSTOM_ROLE_PREFIX },
           },
@@ -699,6 +708,7 @@ export async function updateDirectMemberAccess(input: {
         where: {
           parentAccountId: accountId,
           memberAccountId: input.memberAccountId,
+          ...(asset ? { assetId: asset.id } : {}),
         },
       });
 
@@ -718,7 +728,7 @@ export async function updateDirectMemberAccess(input: {
         await ensureAccessGrant(tx, {
           memberAccountId: input.memberAccountId,
           parentAccountId: accountId,
-          childAccountId: accountId,
+          childAccountId: input.assetAccountId ?? accountId,
           roleId,
         });
       }
@@ -752,7 +762,9 @@ export async function updateDirectMemberAccess(input: {
 
     revalidatePath('/access');
     revalidatePath('/access/team');
-    revalidatePath(`/access/assignment?account=${input.memberAccountId}`);
+    revalidatePath(input.assetAccountId
+      ? `/access/assignment?asset_id=${asset?.id}&member_id=${input.memberAccountId}`
+      : `/access/assignment?member_id=${input.memberAccountId}`);
     return { success: true };
   } catch (error) {
     await logError('database', error, `updateDirectMemberAccess:${accountId}:${input.memberAccountId}`);

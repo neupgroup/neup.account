@@ -103,6 +103,7 @@ export type DirectMemberDetail = {
 export async function getDirectMemberDetail(
   accessTo: string,
   memberAccountId: string,
+  assetId?: string,
 ): Promise<DirectMemberDetail | null> {
   const activeAccountId = await getActiveAccountId();
   if (!activeAccountId || activeAccountId !== accessTo) return null;
@@ -111,7 +112,7 @@ export async function getDirectMemberDetail(
     const [profile, grants, membership, pendingInvitation] = await Promise.all([
       getUserProfile(memberAccountId),
       prisma.access.findMany({
-        where: { parentAccountId: accessTo, memberAccountId, ...activeAccessWhere() },
+        where: { parentAccountId: accessTo, memberAccountId, ...(assetId ? { assetId } : {}), ...activeAccessWhere() },
         select: {
           roleId: true,
           role: { select: { name: true, description: true } },

@@ -11,7 +11,8 @@ import { getUserProfile } from '@/services/user';
 import { hasPendingDirectAccessInvitation } from '@/services/manage/access/page-data';
 import { getConnectionDetail } from '@/services/manage/access/connection-actions';
 import { AssignAppAccessForm } from '../connections/assign-app-access-form';
-import { getDirectMemberDetail } from '@/services/manage/access';
+import { getDirectMemberDetail, getDirectMembers } from '@/services/manage/access';
+import { getDirectAccountAsset, getDirectAccountAssetByChildAccount } from '@/services/manage/account-assets';
 import { RemoveMemberButton } from '../_components/remove-member-button';
 import { InviteButton } from '../_components/invite-button';
 import { cancelDirectInvitation, getDirectAccessAssignmentOptions, inviteDirectMember, removeDirectMember } from '@/services/manage/access/ui-actions';
@@ -30,6 +31,9 @@ type PageProps = {
   searchParams: Promise<{
     connection?: string;
     account?: string;
+    asset_id?: string;
+    asset_account?: string;
+    member_id?: string;
     member?: string;
     mode?: string;
     workingProfile?: string;
@@ -61,12 +65,64 @@ function EmptyRoles({ message }: { message: string }) {
 
 /** Shows direct account role assignments or connection app role assignments. */
 export default async function AssignmentPage({ searchParams }: PageProps) {
-  const { connection: connectionId, account, member, mode, workingProfile, selectedProfile, selectedAccount } = await searchParams;
-  const accountId = account || member;
+  const { connection: connectionId, account, asset_id: assetId, asset_account: legacyAssetAccountId, member_id: memberId, member, mode, workingProfile, selectedProfile, selectedAccount } = await searchParams;
+  const accountId = memberId || account || member;
   const selectedProfileParam = selectedProfile ?? selectedAccount;
   const accessContext = { selectedProfile: selectedProfileParam, mode, workingProfile };
   const directOwnerContext = selectedProfileParam ?? workingProfile;
   const backToTeam = appendAccessContext('/access/team', accessContext);
+
+  if (assetId || legacyAssetAccountId) {
+    const context = await resolveAccessProfileContext({
+      selectedProfile: selectedProfileParam,
+      workingProfile,
+      requiredPermissions: ACCESS_TEAM_ADD_PERMISSIONS,
+    });
+    if (!context) notFound();
+
+    const [asset, team, assignmentOptions] = await Promise.all([
+      assetId
+        ? getDirectAccountAsset(context.selectedProfile, assetId)
+        : getDirectAccountAssetByChildAccount(context.selectedProfile, legacyAssetAccountId!),
+      getDirectMembers(context.selectedProfile),
+      getDirectAccessAssignmentOptions(context.selectedProfile),
+    ]);
+    if (!asset?.childAccount) notFound();
+
+    const scopedMembers = memberId ? team.members.filter((teamMember) => teamMember.accountId === memberId) : team.members;
+    if (memberId && scopedMembers.length === 0) notFound();
+    const targetAccount = asset.childAccount;
+    const targetName = targetAccount.brandProfile?.brandName || targetAccount.displayName ||
+      [targetAccount.individualProfile?.firstName, targetAccount.individualProfile?.lastName].filter(Boolean).join(' ') ||
+      'Account';
+    const assignedMemberDetails = await Promise.all(scopedMembers.map(async (teamMember) => ({
+      teamMember,
+      detail: await getDirectMemberDetail(context.selectedProfile, teamMember.accountId, asset.id),
+    })));
+
+    return <main className="grid gap-6">
+      <BackButton backsTo={appendAccessContext(`/access/accounts/${asset.id}`, accessContext)} />
+      <PageHeader photo={targetAccount.displayImage ?? FALLBACK_PHOTO} displayName={targetName} description={`Manage team access to this account asset under ${team.accountName}.`} />
+      {assignedMemberDetails.length ? assignedMemberDetails.map(({ teamMember, detail }) => {
+        if (!detail) return null;
+        const visibleRoles = detail.roles.filter((role) => !role.roleId.startsWith(DIRECT_CUSTOM_ROLE_PREFIX));
+        return <section key={teamMember.accountId} className="grid gap-3 rounded-xl border bg-card p-4">
+          <div className="flex items-center justify-between gap-3">
+            <div><h2 className="font-semibold">{detail.displayName}</h2><p className="text-sm text-muted-foreground">{detail.membershipStatus === 'active' ? 'Team member' : 'Invitation pending'}</p></div>
+            <Badge variant="outline">{visibleRoles.length} role{visibleRoles.length === 1 ? '' : 's'}</Badge>
+          </div>
+          {visibleRoles.length > 0 && <div className="flex flex-wrap gap-2">{visibleRoles.map((role) => <Badge key={role.roleId} variant="secondary">{role.roleName}</Badge>)}</div>}
+          {detail.membershipStatus === 'active' && teamMember.accountId !== context.selectedProfile && <DirectMemberAccessForm
+            memberAccountId={teamMember.accountId}
+            memberDisplayName={detail.displayName}
+            roles={assignmentOptions.roles}
+            assignedRoleIds={visibleRoles.map((role) => role.roleId)}
+            assetAccountId={targetAccount.id}
+          />}
+        </section>;
+      }) : <EmptyRoles message="Add a team member before assigning access to this account asset." />}
+    </main>;
+  }
 
   if (connectionId) {
     const connection = await getConnectionDetail(connectionId, directOwnerContext);

@@ -36,9 +36,9 @@ export default async function AccountAssetDetailPage({ params, searchParams }: P
         id: grant.id,
         name: grant.memberAccount.displayName || 'Account',
         description: `${grant.memberAccount.accountType} · ${grant.roleName || 'Assigned'}`,
-        href: `/access/assignment?account=${encodeURIComponent(grant.memberAccount.id)}${query ? `&${query}` : ''}`,
+        href: `/access/assignment?asset_id=${encodeURIComponent(asset.id)}&member_id=${encodeURIComponent(grant.memberAccount.id)}${query ? `&${query}` : ''}`,
       }));
-  const assignHref = `/access/team?asset=${encodeURIComponent(account.id)}${query ? `&${query}` : ''}`;
+  const assignHref = `/access/assignment?asset_id=${encodeURIComponent(asset.id)}${query ? `&${query}` : ''}`;
   return <main className="grid gap-6">
     <BackButton backsTo={`/access/accounts${query ? `?${query}` : ''}`} />
     <header className="flex items-center gap-4"><LetterDisplayImage src={image.includes('/_plain_') ? null : image} displayName={displayName} alt={displayName} className="h-14 w-14 shrink-0 rounded-full" /><TitleSet level={1} title={name} subtitle={account.accountType} titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" /></header>

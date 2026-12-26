@@ -386,7 +386,7 @@ Fields:
 > account_id: String, references accounts.id;
 > status: enum(invited, active, inactive, paused);
 > details: Json;
-> role: enum(owner, manager, member);
+> role: MemberRole(owner, manager, member);
 > added_on: DateTime;
 .. parent_id references accounts.id;
 .. account_id references accounts.id;

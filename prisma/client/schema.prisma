@@ -104,7 +104,7 @@ model Member {
   accountId       String                @map("account_id")
   status          PortfolioMemberStatus
   details         Json
-  role            PortfolioMemberRole
+  role            MemberRole
   addedOn         DateTime              @map("added_on")
 
   parentAccount     Account  @relation("MemberParentAccount", fields: [parentAccountId], references: [id], onDelete: Cascade, map: "members_parent_id_fkey")
@@ -503,12 +503,12 @@ enum PortfolioMemberStatus {
   @@map("portfolio_member_status")
 }
 
-enum PortfolioMemberRole {
+enum MemberRole {
   owner
   manager
   member
 
-  @@map("portfolio_member_role")
+  @@map("member_role")
 }
 
 enum MemberAccessFor {

@@ -489,7 +489,7 @@ exports.PortfolioMemberStatus = exports.$Enums.PortfolioMemberStatus = {
   paused: 'paused'
 };
 
-exports.PortfolioMemberRole = exports.$Enums.PortfolioMemberRole = {
+exports.MemberRole = exports.$Enums.MemberRole = {
   owner: 'owner',
   manager: 'manager',
   member: 'member'

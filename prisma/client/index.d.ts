@@ -198,13 +198,13 @@ export const PortfolioMemberStatus: {
 export type PortfolioMemberStatus = (typeof PortfolioMemberStatus)[keyof typeof PortfolioMemberStatus]
 
 
-export const PortfolioMemberRole: {
+export const MemberRole: {
   owner: 'owner',
   manager: 'manager',
   member: 'member'
 };
 
-export type PortfolioMemberRole = (typeof PortfolioMemberRole)[keyof typeof PortfolioMemberRole]
+export type MemberRole = (typeof MemberRole)[keyof typeof MemberRole]
 
 
 export const MemberAccessFor: {
@@ -234,9 +234,9 @@ export type PortfolioMemberStatus = $Enums.PortfolioMemberStatus
 
 export const PortfolioMemberStatus: typeof $Enums.PortfolioMemberStatus
 
-export type PortfolioMemberRole = $Enums.PortfolioMemberRole
+export type MemberRole = $Enums.MemberRole
 
-export const PortfolioMemberRole: typeof $Enums.PortfolioMemberRole
+export const MemberRole: typeof $Enums.MemberRole
 
 export type MemberAccessFor = $Enums.MemberAccessFor
 
@@ -8510,7 +8510,7 @@ export namespace Prisma {
     parentAccountId: string | null
     accountId: string | null
     status: $Enums.PortfolioMemberStatus | null
-    role: $Enums.PortfolioMemberRole | null
+    role: $Enums.MemberRole | null
     addedOn: Date | null
   }
 
@@ -8519,7 +8519,7 @@ export namespace Prisma {
     parentAccountId: string | null
     accountId: string | null
     status: $Enums.PortfolioMemberStatus | null
-    role: $Enums.PortfolioMemberRole | null
+    role: $Enums.MemberRole | null
     addedOn: Date | null
   }
 
@@ -8642,7 +8642,7 @@ export namespace Prisma {
     accountId: string
     status: $Enums.PortfolioMemberStatus
     details: JsonValue
-    role: $Enums.PortfolioMemberRole
+    role: $Enums.MemberRole
     addedOn: Date
     _count: MemberCountAggregateOutputType | null
     _min: MemberMinAggregateOutputType | null
@@ -8746,7 +8746,7 @@ export namespace Prisma {
       accountId: string
       status: $Enums.PortfolioMemberStatus
       details: Prisma.JsonValue
-      role: $Enums.PortfolioMemberRole
+      role: $Enums.MemberRole
       addedOn: Date
     }, ExtArgs["result"]["member"]>
     composites: {}
@@ -9181,7 +9181,7 @@ export namespace Prisma {
     readonly accountId: FieldRef<"Member", 'String'>
     readonly status: FieldRef<"Member", 'PortfolioMemberStatus'>
     readonly details: FieldRef<"Member", 'Json'>
-    readonly role: FieldRef<"Member", 'PortfolioMemberRole'>
+    readonly role: FieldRef<"Member", 'MemberRole'>
     readonly addedOn: FieldRef<"Member", 'DateTime'>
   }
     
@@ -39516,16 +39516,16 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'PortfolioMemberRole'
+   * Reference to a field of type 'MemberRole'
    */
-  export type EnumPortfolioMemberRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PortfolioMemberRole'>
+  export type EnumMemberRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MemberRole'>
     
 
 
   /**
-   * Reference to a field of type 'PortfolioMemberRole[]'
+   * Reference to a field of type 'MemberRole[]'
    */
-  export type ListEnumPortfolioMemberRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PortfolioMemberRole[]'>
+  export type ListEnumMemberRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MemberRole[]'>
     
 
 
@@ -39883,7 +39883,7 @@ export namespace Prisma {
     accountId?: StringFilter<"Member"> | string
     status?: EnumPortfolioMemberStatusFilter<"Member"> | $Enums.PortfolioMemberStatus
     details?: JsonFilter<"Member">
-    role?: EnumPortfolioMemberRoleFilter<"Member"> | $Enums.PortfolioMemberRole
+    role?: EnumMemberRoleFilter<"Member"> | $Enums.MemberRole
     addedOn?: DateTimeFilter<"Member"> | Date | string
     parentAccount?: XOR<AccountScalarRelationFilter, AccountWhereInput>
     account?: XOR<AccountScalarRelationFilter, AccountWhereInput>
@@ -39918,7 +39918,7 @@ export namespace Prisma {
     accountId?: StringFilter<"Member"> | string
     status?: EnumPortfolioMemberStatusFilter<"Member"> | $Enums.PortfolioMemberStatus
     details?: JsonFilter<"Member">
-    role?: EnumPortfolioMemberRoleFilter<"Member"> | $Enums.PortfolioMemberRole
+    role?: EnumMemberRoleFilter<"Member"> | $Enums.MemberRole
     addedOn?: DateTimeFilter<"Member"> | Date | string
     parentAccount?: XOR<AccountScalarRelationFilter, AccountWhereInput>
     account?: XOR<AccountScalarRelationFilter, AccountWhereInput>
@@ -39949,7 +39949,7 @@ export namespace Prisma {
     accountId?: StringWithAggregatesFilter<"Member"> | string
     status?: EnumPortfolioMemberStatusWithAggregatesFilter<"Member"> | $Enums.PortfolioMemberStatus
     details?: JsonWithAggregatesFilter<"Member">
-    role?: EnumPortfolioMemberRoleWithAggregatesFilter<"Member"> | $Enums.PortfolioMemberRole
+    role?: EnumMemberRoleWithAggregatesFilter<"Member"> | $Enums.MemberRole
     addedOn?: DateTimeWithAggregatesFilter<"Member"> | Date | string
   }
 
@@ -42246,7 +42246,7 @@ export namespace Prisma {
     id?: string
     status: $Enums.PortfolioMemberStatus
     details: JsonNullValueInput | InputJsonValue
-    role: $Enums.PortfolioMemberRole
+    role: $Enums.MemberRole
     addedOn: Date | string
     parentAccount: AccountCreateNestedOneWithoutParentMemberAccountsInput
     account: AccountCreateNestedOneWithoutMemberAccountsInput
@@ -42261,7 +42261,7 @@ export namespace Prisma {
     accountId: string
     status: $Enums.PortfolioMemberStatus
     details: JsonNullValueInput | InputJsonValue
-    role: $Enums.PortfolioMemberRole
+    role: $Enums.MemberRole
     addedOn: Date | string
     accessRows?: AccessUncheckedCreateNestedManyWithoutMembershipInput
     accountAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberAccountScopeInput
@@ -42272,7 +42272,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     status?: EnumPortfolioMemberStatusFieldUpdateOperationsInput | $Enums.PortfolioMemberStatus
     details?: JsonNullValueInput | InputJsonValue
-    role?: EnumPortfolioMemberRoleFieldUpdateOperationsInput | $Enums.PortfolioMemberRole
+    role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     parentAccount?: AccountUpdateOneRequiredWithoutParentMemberAccountsNestedInput
     account?: AccountUpdateOneRequiredWithoutMemberAccountsNestedInput
@@ -42287,7 +42287,7 @@ export namespace Prisma {
     accountId?: StringFieldUpdateOperationsInput | string
     status?: EnumPortfolioMemberStatusFieldUpdateOperationsInput | $Enums.PortfolioMemberStatus
     details?: JsonNullValueInput | InputJsonValue
-    role?: EnumPortfolioMemberRoleFieldUpdateOperationsInput | $Enums.PortfolioMemberRole
+    role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     accessRows?: AccessUncheckedUpdateManyWithoutMembershipNestedInput
     accountAccessRows?: AccessUncheckedUpdateManyWithoutMemberAccountScopeNestedInput
@@ -42300,7 +42300,7 @@ export namespace Prisma {
     accountId: string
     status: $Enums.PortfolioMemberStatus
     details: JsonNullValueInput | InputJsonValue
-    role: $Enums.PortfolioMemberRole
+    role: $Enums.MemberRole
     addedOn: Date | string
   }
 
@@ -42308,7 +42308,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     status?: EnumPortfolioMemberStatusFieldUpdateOperationsInput | $Enums.PortfolioMemberStatus
     details?: JsonNullValueInput | InputJsonValue
-    role?: EnumPortfolioMemberRoleFieldUpdateOperationsInput | $Enums.PortfolioMemberRole
+    role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -42318,7 +42318,7 @@ export namespace Prisma {
     accountId?: StringFieldUpdateOperationsInput | string
     status?: EnumPortfolioMemberStatusFieldUpdateOperationsInput | $Enums.PortfolioMemberStatus
     details?: JsonNullValueInput | InputJsonValue
-    role?: EnumPortfolioMemberRoleFieldUpdateOperationsInput | $Enums.PortfolioMemberRole
+    role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -44912,11 +44912,11 @@ export namespace Prisma {
     not?: NestedEnumPortfolioMemberStatusFilter<$PrismaModel> | $Enums.PortfolioMemberStatus
   }
 
-  export type EnumPortfolioMemberRoleFilter<$PrismaModel = never> = {
-    equals?: $Enums.PortfolioMemberRole | EnumPortfolioMemberRoleFieldRefInput<$PrismaModel>
-    in?: $Enums.PortfolioMemberRole[] | ListEnumPortfolioMemberRoleFieldRefInput<$PrismaModel>
-    notIn?: $Enums.PortfolioMemberRole[] | ListEnumPortfolioMemberRoleFieldRefInput<$PrismaModel>
-    not?: NestedEnumPortfolioMemberRoleFilter<$PrismaModel> | $Enums.PortfolioMemberRole
+  export type EnumMemberRoleFilter<$PrismaModel = never> = {
+    equals?: $Enums.MemberRole | EnumMemberRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.MemberRole[] | ListEnumMemberRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MemberRole[] | ListEnumMemberRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumMemberRoleFilter<$PrismaModel> | $Enums.MemberRole
   }
 
   export type MemberParentAccountIdIdCompoundUniqueInput = {
@@ -44967,14 +44967,14 @@ export namespace Prisma {
     _max?: NestedEnumPortfolioMemberStatusFilter<$PrismaModel>
   }
 
-  export type EnumPortfolioMemberRoleWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.PortfolioMemberRole | EnumPortfolioMemberRoleFieldRefInput<$PrismaModel>
-    in?: $Enums.PortfolioMemberRole[] | ListEnumPortfolioMemberRoleFieldRefInput<$PrismaModel>
-    notIn?: $Enums.PortfolioMemberRole[] | ListEnumPortfolioMemberRoleFieldRefInput<$PrismaModel>
-    not?: NestedEnumPortfolioMemberRoleWithAggregatesFilter<$PrismaModel> | $Enums.PortfolioMemberRole
+  export type EnumMemberRoleWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.MemberRole | EnumMemberRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.MemberRole[] | ListEnumMemberRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MemberRole[] | ListEnumMemberRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumMemberRoleWithAggregatesFilter<$PrismaModel> | $Enums.MemberRole
     _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumPortfolioMemberRoleFilter<$PrismaModel>
-    _max?: NestedEnumPortfolioMemberRoleFilter<$PrismaModel>
+    _min?: NestedEnumMemberRoleFilter<$PrismaModel>
+    _max?: NestedEnumMemberRoleFilter<$PrismaModel>
   }
 
   export type ResourceCountOrderByAggregateInput = {
@@ -47493,8 +47493,8 @@ export namespace Prisma {
     set?: $Enums.PortfolioMemberStatus
   }
 
-  export type EnumPortfolioMemberRoleFieldUpdateOperationsInput = {
-    set?: $Enums.PortfolioMemberRole
+  export type EnumMemberRoleFieldUpdateOperationsInput = {
+    set?: $Enums.MemberRole
   }
 
   export type AccountUpdateOneRequiredWithoutParentMemberAccountsNestedInput = {
@@ -49090,11 +49090,11 @@ export namespace Prisma {
     not?: NestedEnumPortfolioMemberStatusFilter<$PrismaModel> | $Enums.PortfolioMemberStatus
   }
 
-  export type NestedEnumPortfolioMemberRoleFilter<$PrismaModel = never> = {
-    equals?: $Enums.PortfolioMemberRole | EnumPortfolioMemberRoleFieldRefInput<$PrismaModel>
-    in?: $Enums.PortfolioMemberRole[] | ListEnumPortfolioMemberRoleFieldRefInput<$PrismaModel>
-    notIn?: $Enums.PortfolioMemberRole[] | ListEnumPortfolioMemberRoleFieldRefInput<$PrismaModel>
-    not?: NestedEnumPortfolioMemberRoleFilter<$PrismaModel> | $Enums.PortfolioMemberRole
+  export type NestedEnumMemberRoleFilter<$PrismaModel = never> = {
+    equals?: $Enums.MemberRole | EnumMemberRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.MemberRole[] | ListEnumMemberRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MemberRole[] | ListEnumMemberRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumMemberRoleFilter<$PrismaModel> | $Enums.MemberRole
   }
 
   export type NestedEnumPortfolioMemberStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -49107,14 +49107,14 @@ export namespace Prisma {
     _max?: NestedEnumPortfolioMemberStatusFilter<$PrismaModel>
   }
 
-  export type NestedEnumPortfolioMemberRoleWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.PortfolioMemberRole | EnumPortfolioMemberRoleFieldRefInput<$PrismaModel>
-    in?: $Enums.PortfolioMemberRole[] | ListEnumPortfolioMemberRoleFieldRefInput<$PrismaModel>
-    notIn?: $Enums.PortfolioMemberRole[] | ListEnumPortfolioMemberRoleFieldRefInput<$PrismaModel>
-    not?: NestedEnumPortfolioMemberRoleWithAggregatesFilter<$PrismaModel> | $Enums.PortfolioMemberRole
+  export type NestedEnumMemberRoleWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.MemberRole | EnumMemberRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.MemberRole[] | ListEnumMemberRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.MemberRole[] | ListEnumMemberRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumMemberRoleWithAggregatesFilter<$PrismaModel> | $Enums.MemberRole
     _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumPortfolioMemberRoleFilter<$PrismaModel>
-    _max?: NestedEnumPortfolioMemberRoleFilter<$PrismaModel>
+    _min?: NestedEnumMemberRoleFilter<$PrismaModel>
+    _max?: NestedEnumMemberRoleFilter<$PrismaModel>
   }
 
   export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
@@ -49270,7 +49270,7 @@ export namespace Prisma {
     id?: string
     status: $Enums.PortfolioMemberStatus
     details: JsonNullValueInput | InputJsonValue
-    role: $Enums.PortfolioMemberRole
+    role: $Enums.MemberRole
     addedOn: Date | string
     parentAccount: AccountCreateNestedOneWithoutParentMemberAccountsInput
     accessRows?: AccessCreateNestedManyWithoutMembershipInput
@@ -49283,7 +49283,7 @@ export namespace Prisma {
     parentAccountId: string
     status: $Enums.PortfolioMemberStatus
     details: JsonNullValueInput | InputJsonValue
-    role: $Enums.PortfolioMemberRole
+    role: $Enums.MemberRole
     addedOn: Date | string
     accessRows?: AccessUncheckedCreateNestedManyWithoutMembershipInput
     accountAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberAccountScopeInput
@@ -49304,7 +49304,7 @@ export namespace Prisma {
     id?: string
     status: $Enums.PortfolioMemberStatus
     details: JsonNullValueInput | InputJsonValue
-    role: $Enums.PortfolioMemberRole
+    role: $Enums.MemberRole
     addedOn: Date | string
     account: AccountCreateNestedOneWithoutMemberAccountsInput
     accessRows?: AccessCreateNestedManyWithoutMembershipInput
@@ -49317,7 +49317,7 @@ export namespace Prisma {
     accountId: string
     status: $Enums.PortfolioMemberStatus
     details: JsonNullValueInput | InputJsonValue
-    role: $Enums.PortfolioMemberRole
+    role: $Enums.MemberRole
     addedOn: Date | string
     accessRows?: AccessUncheckedCreateNestedManyWithoutMembershipInput
     accountAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberAccountScopeInput
@@ -50297,7 +50297,7 @@ export namespace Prisma {
     accountId?: StringFilter<"Member"> | string
     status?: EnumPortfolioMemberStatusFilter<"Member"> | $Enums.PortfolioMemberStatus
     details?: JsonFilter<"Member">
-    role?: EnumPortfolioMemberRoleFilter<"Member"> | $Enums.PortfolioMemberRole
+    role?: EnumMemberRoleFilter<"Member"> | $Enums.MemberRole
     addedOn?: DateTimeFilter<"Member"> | Date | string
   }
 
@@ -56485,7 +56485,7 @@ export namespace Prisma {
     id?: string
     status: $Enums.PortfolioMemberStatus
     details: JsonNullValueInput | InputJsonValue
-    role: $Enums.PortfolioMemberRole
+    role: $Enums.MemberRole
     addedOn: Date | string
     parentAccount: AccountCreateNestedOneWithoutParentMemberAccountsInput
     account: AccountCreateNestedOneWithoutMemberAccountsInput
@@ -56499,7 +56499,7 @@ export namespace Prisma {
     accountId: string
     status: $Enums.PortfolioMemberStatus
     details: JsonNullValueInput | InputJsonValue
-    role: $Enums.PortfolioMemberRole
+    role: $Enums.MemberRole
     addedOn: Date | string
     accountAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberAccountScopeInput
     memberAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberInput
@@ -56514,7 +56514,7 @@ export namespace Prisma {
     id?: string
     status: $Enums.PortfolioMemberStatus
     details: JsonNullValueInput | InputJsonValue
-    role: $Enums.PortfolioMemberRole
+    role: $Enums.MemberRole
     addedOn: Date | string
     parentAccount: AccountCreateNestedOneWithoutParentMemberAccountsInput
     account: AccountCreateNestedOneWithoutMemberAccountsInput
@@ -56528,7 +56528,7 @@ export namespace Prisma {
     accountId: string
     status: $Enums.PortfolioMemberStatus
     details: JsonNullValueInput | InputJsonValue
-    role: $Enums.PortfolioMemberRole
+    role: $Enums.MemberRole
     addedOn: Date | string
     accessRows?: AccessUncheckedCreateNestedManyWithoutMembershipInput
     accountAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberAccountScopeInput
@@ -56543,7 +56543,7 @@ export namespace Prisma {
     id?: string
     status: $Enums.PortfolioMemberStatus
     details: JsonNullValueInput | InputJsonValue
-    role: $Enums.PortfolioMemberRole
+    role: $Enums.MemberRole
     addedOn: Date | string
     parentAccount: AccountCreateNestedOneWithoutParentMemberAccountsInput
     account: AccountCreateNestedOneWithoutMemberAccountsInput
@@ -56557,7 +56557,7 @@ export namespace Prisma {
     accountId: string
     status: $Enums.PortfolioMemberStatus
     details: JsonNullValueInput | InputJsonValue
-    role: $Enums.PortfolioMemberRole
+    role: $Enums.MemberRole
     addedOn: Date | string
     accessRows?: AccessUncheckedCreateNestedManyWithoutMembershipInput
     memberAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberInput
@@ -56906,7 +56906,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     status?: EnumPortfolioMemberStatusFieldUpdateOperationsInput | $Enums.PortfolioMemberStatus
     details?: JsonNullValueInput | InputJsonValue
-    role?: EnumPortfolioMemberRoleFieldUpdateOperationsInput | $Enums.PortfolioMemberRole
+    role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     parentAccount?: AccountUpdateOneRequiredWithoutParentMemberAccountsNestedInput
     account?: AccountUpdateOneRequiredWithoutMemberAccountsNestedInput
@@ -56920,7 +56920,7 @@ export namespace Prisma {
     accountId?: StringFieldUpdateOperationsInput | string
     status?: EnumPortfolioMemberStatusFieldUpdateOperationsInput | $Enums.PortfolioMemberStatus
     details?: JsonNullValueInput | InputJsonValue
-    role?: EnumPortfolioMemberRoleFieldUpdateOperationsInput | $Enums.PortfolioMemberRole
+    role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     accountAccessRows?: AccessUncheckedUpdateManyWithoutMemberAccountScopeNestedInput
     memberAccessRows?: AccessUncheckedUpdateManyWithoutMemberNestedInput
@@ -56941,7 +56941,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     status?: EnumPortfolioMemberStatusFieldUpdateOperationsInput | $Enums.PortfolioMemberStatus
     details?: JsonNullValueInput | InputJsonValue
-    role?: EnumPortfolioMemberRoleFieldUpdateOperationsInput | $Enums.PortfolioMemberRole
+    role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     parentAccount?: AccountUpdateOneRequiredWithoutParentMemberAccountsNestedInput
     account?: AccountUpdateOneRequiredWithoutMemberAccountsNestedInput
@@ -56955,7 +56955,7 @@ export namespace Prisma {
     accountId?: StringFieldUpdateOperationsInput | string
     status?: EnumPortfolioMemberStatusFieldUpdateOperationsInput | $Enums.PortfolioMemberStatus
     details?: JsonNullValueInput | InputJsonValue
-    role?: EnumPortfolioMemberRoleFieldUpdateOperationsInput | $Enums.PortfolioMemberRole
+    role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     accessRows?: AccessUncheckedUpdateManyWithoutMembershipNestedInput
     accountAccessRows?: AccessUncheckedUpdateManyWithoutMemberAccountScopeNestedInput
@@ -56976,7 +56976,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     status?: EnumPortfolioMemberStatusFieldUpdateOperationsInput | $Enums.PortfolioMemberStatus
     details?: JsonNullValueInput | InputJsonValue
-    role?: EnumPortfolioMemberRoleFieldUpdateOperationsInput | $Enums.PortfolioMemberRole
+    role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     parentAccount?: AccountUpdateOneRequiredWithoutParentMemberAccountsNestedInput
     account?: AccountUpdateOneRequiredWithoutMemberAccountsNestedInput
@@ -56990,7 +56990,7 @@ export namespace Prisma {
     accountId?: StringFieldUpdateOperationsInput | string
     status?: EnumPortfolioMemberStatusFieldUpdateOperationsInput | $Enums.PortfolioMemberStatus
     details?: JsonNullValueInput | InputJsonValue
-    role?: EnumPortfolioMemberRoleFieldUpdateOperationsInput | $Enums.PortfolioMemberRole
+    role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     accessRows?: AccessUncheckedUpdateManyWithoutMembershipNestedInput
     memberAccessRows?: AccessUncheckedUpdateManyWithoutMemberNestedInput
@@ -59001,7 +59001,7 @@ export namespace Prisma {
     parentAccountId: string
     status: $Enums.PortfolioMemberStatus
     details: JsonNullValueInput | InputJsonValue
-    role: $Enums.PortfolioMemberRole
+    role: $Enums.MemberRole
     addedOn: Date | string
   }
 
@@ -59010,7 +59010,7 @@ export namespace Prisma {
     accountId: string
     status: $Enums.PortfolioMemberStatus
     details: JsonNullValueInput | InputJsonValue
-    role: $Enums.PortfolioMemberRole
+    role: $Enums.MemberRole
     addedOn: Date | string
   }
 
@@ -59329,7 +59329,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     status?: EnumPortfolioMemberStatusFieldUpdateOperationsInput | $Enums.PortfolioMemberStatus
     details?: JsonNullValueInput | InputJsonValue
-    role?: EnumPortfolioMemberRoleFieldUpdateOperationsInput | $Enums.PortfolioMemberRole
+    role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     parentAccount?: AccountUpdateOneRequiredWithoutParentMemberAccountsNestedInput
     accessRows?: AccessUpdateManyWithoutMembershipNestedInput
@@ -59342,7 +59342,7 @@ export namespace Prisma {
     parentAccountId?: StringFieldUpdateOperationsInput | string
     status?: EnumPortfolioMemberStatusFieldUpdateOperationsInput | $Enums.PortfolioMemberStatus
     details?: JsonNullValueInput | InputJsonValue
-    role?: EnumPortfolioMemberRoleFieldUpdateOperationsInput | $Enums.PortfolioMemberRole
+    role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     accessRows?: AccessUncheckedUpdateManyWithoutMembershipNestedInput
     accountAccessRows?: AccessUncheckedUpdateManyWithoutMemberAccountScopeNestedInput
@@ -59354,7 +59354,7 @@ export namespace Prisma {
     parentAccountId?: StringFieldUpdateOperationsInput | string
     status?: EnumPortfolioMemberStatusFieldUpdateOperationsInput | $Enums.PortfolioMemberStatus
     details?: JsonNullValueInput | InputJsonValue
-    role?: EnumPortfolioMemberRoleFieldUpdateOperationsInput | $Enums.PortfolioMemberRole
+    role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -59362,7 +59362,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     status?: EnumPortfolioMemberStatusFieldUpdateOperationsInput | $Enums.PortfolioMemberStatus
     details?: JsonNullValueInput | InputJsonValue
-    role?: EnumPortfolioMemberRoleFieldUpdateOperationsInput | $Enums.PortfolioMemberRole
+    role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     account?: AccountUpdateOneRequiredWithoutMemberAccountsNestedInput
     accessRows?: AccessUpdateManyWithoutMembershipNestedInput
@@ -59375,7 +59375,7 @@ export namespace Prisma {
     accountId?: StringFieldUpdateOperationsInput | string
     status?: EnumPortfolioMemberStatusFieldUpdateOperationsInput | $Enums.PortfolioMemberStatus
     details?: JsonNullValueInput | InputJsonValue
-    role?: EnumPortfolioMemberRoleFieldUpdateOperationsInput | $Enums.PortfolioMemberRole
+    role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     accessRows?: AccessUncheckedUpdateManyWithoutMembershipNestedInput
     accountAccessRows?: AccessUncheckedUpdateManyWithoutMemberAccountScopeNestedInput
@@ -59387,7 +59387,7 @@ export namespace Prisma {
     accountId?: StringFieldUpdateOperationsInput | string
     status?: EnumPortfolioMemberStatusFieldUpdateOperationsInput | $Enums.PortfolioMemberStatus
     details?: JsonNullValueInput | InputJsonValue
-    role?: EnumPortfolioMemberRoleFieldUpdateOperationsInput | $Enums.PortfolioMemberRole
+    role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 

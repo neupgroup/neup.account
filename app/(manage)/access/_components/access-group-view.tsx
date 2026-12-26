@@ -57,33 +57,36 @@ export function AccessGroupView({
       {/* Main title */}
       {showPageTitle && <TitleSet level={1} title={pageTitle} subtitle={pageDescription} titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" />}
 
-      {/* Section 1 */}
-      <div className="space-y-2">
-        <TitleSet level={2}
-          title={name}
-          subtitle={description ?? ''}
-          titleClassName="text-lg leading-7"
-          subtitleClassName="text-sm leading-6"
-        />
-        <CardGroup>
-          {showMembers && (
-            <CardGroupItem
-              href={membersHref}
-              iconKey="access"
-              title="Team"
-              description="See people who have access to this profile."
+      {(name || showMembers || showConnections) && (
+        <div className="space-y-2">
+          {name && (
+            <TitleSet level={2}
+              title={name}
+              subtitle={description ?? ''}
+              titleClassName="text-lg leading-7"
+              subtitleClassName="text-sm leading-6"
             />
           )}
-          {showConnections && (
-            <CardGroupItem
-              href={connectionsHref}
-              iconKey="appWindow"
-              title="Application Connections"
-              description="See applications connected to this account."
-            />
-          )}
-        </CardGroup>
-      </div>
+          <CardGroup>
+            {showMembers && (
+              <CardGroupItem
+                href={membersHref}
+                iconKey="access"
+                title="Team"
+                description="See people who have access to this profile."
+              />
+            )}
+            {showConnections && (
+              <CardGroupItem
+                href={connectionsHref}
+                iconKey="appWindow"
+                title="Application Connections"
+                description="See applications connected to this account."
+              />
+            )}
+          </CardGroup>
+        </div>
+      )}
 
       {/* Section 2 — only on individual view (portfolios etc.) */}
       {children}

@@ -13,30 +13,29 @@ import { activityAction } from '@/services/activity-action';
  * Validates access to any account the current user has been granted access to.
  * Selected-account state is URL-driven on the client.
  */
-export async function switchToAccount(memberId: string): Promise<{ success: boolean; error?: string }> {
+export async function switchToAccount(targetAccountId: string): Promise<{ success: boolean; error?: string }> {
   const personalAccountId = await getPersonalAccountId();
   if (!personalAccountId) return { success: false, error: 'Not authenticated.' };
 
   try {
     await cleanupExpiredAccessModel();
 
-    // Verify a grant exists giving this user access to the target account
+    // Verify the target through the account asset referenced by the grant.
     const grant = await prisma.access.findFirst({
       where: {
         memberAccountId: personalAccountId,
-        parentAccountId: memberId,
+        assetAccountId: targetAccountId,
         status: 'active',
-        OR: [{ isTemporary: null }, { isTemporary: { gt: new Date() } }],
       },
       select: { id: true },
     });
     if (!grant) return { success: false, error: 'No access found for this account.' };
 
-    await logActivity(personalAccountId, activityAction.accountSwitch(), 'Success', undefined, personalAccountId, undefined, [{ targetAccountId: memberId }]);
+    await logActivity(personalAccountId, activityAction.accountSwitch(), 'Success', undefined, personalAccountId, undefined, [{ targetAccountId }]);
     revalidatePath('/');
     return { success: true };
   } catch (error) {
-    await logError('auth', error, `switchToAccount:${memberId}`);
+    await logError('auth', error, `switchToAccount:${targetAccountId}`);
     return { success: false, error: 'Failed to switch account.' };
   }
 }
@@ -58,7 +57,6 @@ export async function switchToBrand(brandId: string): Promise<{ success: boolean
         parentAccountId: brandId,
         roleId: BRAND_OWNER_ROLE_ID,
         status: 'active',
-        OR: [{ isTemporary: null }, { isTemporary: { gt: new Date() } }],
         role: { appId: 'neup.account' },
       },
       select: { id: true },
@@ -91,7 +89,6 @@ export async function switchToDependent(dependentId: string): Promise<{ success:
         parentAccountId: dependentId,
         roleId: 'account.guardian',
         status: 'active',
-        OR: [{ isTemporary: null }, { isTemporary: { gt: new Date() } }],
         role: { appId: 'neup.account' },
       },
       select: { id: true },

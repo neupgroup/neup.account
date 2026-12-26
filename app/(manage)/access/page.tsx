@@ -6,6 +6,7 @@ import { AccessGroupView } from './_components/access-group-view';
 import { AccessibleAccountsList } from './_components/accessible-accounts-list';
 import { getUserProfile } from '@/services/user';
 import { getAccessibleAccounts } from '@/services/manage/accounts';
+import { getDirectAccountAssets } from '@/services/manage/account-assets';
 import { getAccountPortfolios } from '@/services/manage/portfolios';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
 import { formMetadata } from '@neup/core/metadata';
@@ -111,8 +112,9 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
   const activeProfile = await getUserProfile(selectedAccountId);
   if (!activeProfile) notFound();
   const accountName = activeProfile.nameDisplay || [activeProfile.nameFirst, activeProfile.nameLast].filter(Boolean).join(' ').trim() || selectedAccountId;
-  const canViewTeam = true;
-  const canViewConnections = true;
+  const pageDescription = accessContext.isSelf
+    ? `Manage the access and controls of your account: ${accountName}.`
+    : `Manage the access and control of Account ${accountName}.`;
   const showLinkedAccounts = true;
   const canCreateBrand = accessContext.isSelf && activeProfile?.accountType === 'individual';
   const canCreateDependent = canCreateBrand;
@@ -128,6 +130,7 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
     accessContext.isSelf && accessContext.isWorkingAsSignedIn
       ? await getAccountPortfolios(selectedAccountId)
       : [];
+  const directAccountAssets = await getDirectAccountAssets(selectedAccountId);
   const childHrefContext = {
     selectedProfile: selectedAccountId,
     mode,
@@ -136,18 +139,81 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
 
   return (
     <main className="grid gap-8">
-      <TitleSet level={1} title="Access and Controls" subtitle="Manage your account or brand accounts using the portfolio." titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" />
+      <TitleSet level={1} title="Access and Controls" subtitle={pageDescription} titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" />
       <AccessGroupView
       showPageTitle={false}
       pageTitle="Access and Controls"
-      pageDescription="Manage your account or brand accounts using the portfolio."
-      name={accountName}
-      description="Direct access grants on this account."
+      pageDescription={pageDescription}
+      name=""
       membersHref={buildAccessHref('/access/team', childHrefContext)}
       connectionsHref={buildAccessHref('/access/connections', childHrefContext)}
-      showMembers={canViewTeam}
-      showConnections={canViewConnections}
+      showMembers={false}
+      showConnections={false}
     >
+      <section className="space-y-2">
+        <TitleSet level={2}
+          title="Members"
+          subtitle="Manage people who have access to this account."
+          titleClassName="text-lg leading-7"
+          subtitleClassName="text-sm leading-6"
+        />
+        <CardGroup>
+          <CardGroupItem
+            href={buildAccessHref('/access/team', childHrefContext)}
+            iconKey="access"
+            title="Team"
+            description="See people who have access to this profile."
+          />
+        </CardGroup>
+      </section>
+
+      <section className="space-y-2">
+        <TitleSet level={2}
+          title="Assets"
+          subtitle={`${directAccountAssets.length} ${directAccountAssets.length === 1 ? 'account' : 'accounts'} attached directly to this account.`}
+          titleClassName="text-lg leading-7"
+          subtitleClassName="text-sm leading-6"
+        />
+        <CardGroup>
+          <CardGroupItem
+            href={buildAccessHref('/access/accounts', childHrefContext)}
+            iconKey="building"
+            title="Accounts"
+            description={`${directAccountAssets.length} ${directAccountAssets.length === 1 ? 'account' : 'accounts'} attached to this account, outside portfolios.`}
+          />
+          <CardGroupItem
+            href={buildAccessHref('/access/connections', childHrefContext)}
+            iconKey="appWindow"
+            title="Application Connections"
+            description="See applications connected to this account."
+          />
+          <CardGroupItem
+            href={buildAccessHref('/access/applications', childHrefContext)}
+            iconKey="application"
+            title="Applications"
+            description="View applications attached directly to this account."
+          />
+        </CardGroup>
+      </section>
+
+      {canViewManageAccounts && accessContext.isSelf && accessContext.isWorkingAsSignedIn && (
+        <div className="space-y-2">
+          <TitleSet level={2}
+            title="Manage Accounts"
+            subtitle="Switch to another account you have access to."
+            titleClassName="text-lg leading-7"
+            subtitleClassName="text-sm leading-6"
+          />
+          {accountsToShow.length > 0 ? (
+            <AccessibleAccountsList accounts={accountsToShow} />
+          ) : (
+            <CardGroup>
+              <CardGroupItem title="No other accounts found" description="There are no additional accounts available to your profile." />
+            </CardGroup>
+          )}
+        </div>
+      )}
+
       {(showLinkedAccounts || canCreateBrand) && (
         <div className="space-y-2">
           <TitleSet level={2}
@@ -182,24 +248,6 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
               />
             )}
           </CardGroup>
-        </div>
-      )}
-
-      {canViewManageAccounts && accessContext.isSelf && accessContext.isWorkingAsSignedIn && (
-        <div className="space-y-2">
-          <TitleSet level={2}
-            title="Manage Accounts"
-            subtitle="Switch to another account you have access to."
-            titleClassName="text-lg leading-7"
-            subtitleClassName="text-sm leading-6"
-          />
-          {accountsToShow.length > 0 ? (
-            <AccessibleAccountsList accounts={accountsToShow} />
-          ) : (
-            <CardGroup>
-              <CardGroupItem title="No other accounts found" description="There are no additional accounts available to your profile." />
-            </CardGroup>
-          )}
         </div>
       )}
 
@@ -291,6 +339,10 @@ export function AccessControlPageSkeleton() {
       <section className="grid gap-2">
         <div className="h-7 w-40 rounded bg-muted" />
         <CardGroupSkeleton count={3} />
+      </section>
+      <section className="grid gap-2">
+        <div className="h-7 w-24 rounded bg-muted" />
+        <CardGroupSkeleton count={1} />
       </section>
       <section className="grid gap-2">
         <div className="h-7 w-32 rounded bg-muted" />

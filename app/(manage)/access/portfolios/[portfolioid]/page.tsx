@@ -30,7 +30,7 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
       <TitleSet
         level={1}
         title={portfolio.name}
-        subtitle="Manage portfolio details, assets, and team access."
+        subtitle={`Manage the access and control of Portfolio ${portfolio.name}.`}
         titleClassName="text-2xl leading-8"
         subtitleClassName="text-sm leading-6"
       />

@@ -2,7 +2,7 @@
  
  import { logError } from '@/services/error-logger';
  import { z } from 'zod';
- import { whatsAppFormSchema, verifyCodeSchema } from '@/app/(manage)/access/link/whatsapp/schema';
+ import { whatsAppFormSchema, verifyCodeSchema } from '@/app/(manage)/access/integrations/whatsapp/schema';
  import { revalidatePath } from 'next/cache';
  import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
  import { ACCESS_LINKED_ACCOUNT_ADD_PERMISSIONS } from '@/inapp/permissions/access-view-permissions';
@@ -68,7 +68,7 @@
    try {
      if (code === '123456') {
       console.log(`Successfully linked WhatsApp number ${whatsappNumber} to account ${accountId}`);
-      revalidatePath(`/access/link/whatsapp?selectedProfile=${accountId}`);
+      revalidatePath(`/access/integrations/whatsapp?selectedProfile=${accountId}`);
       return { success: true };
     }
      return { success: false, error: 'The verification code is incorrect.' };

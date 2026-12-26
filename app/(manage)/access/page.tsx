@@ -174,24 +174,16 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
             <CardGroupItem href={portfolioHref('/access/payments')} iconKey="payment" title="Payments" description="Review payment settings for this portfolio." />
           </CardGroup>
         </section>
-        {(showLinkedAccounts || canCreateBrand) && (
+        {canCreateBrand && (
           <section className="space-y-2">
             <TitleSet
               level={2}
-              title="Link & Create Accounts"
-              subtitle="Link other accounts or create a brand account for your profile."
+              title="Create Accounts"
+              subtitle="Create a brand account for your profile."
               titleClassName="text-lg leading-7"
               subtitleClassName="text-sm leading-6"
             />
             <CardGroup>
-              {showLinkedAccounts && (
-                <CardGroupItem
-                  href={buildAccessHref('/access/link', childHrefContext)}
-                  iconKey="access"
-                  title="Link Other Accounts"
-                  description="Connect third-party platforms like WhatsApp."
-                />
-              )}
               {canCreateBrand && (
                 <CardGroupItem
                   href={portfolioHref('/access/createAccount?type=brand')}
@@ -251,6 +243,14 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
             title="Accounts"
             description={`${directAccountAssets.length} ${directAccountAssets.length === 1 ? 'account' : 'accounts'} attached to this account, outside portfolios.`}
           />
+          {showLinkedAccounts && (
+            <CardGroupItem
+              href={buildAccessHref('/access/integrations', childHrefContext)}
+              iconKey="access"
+              title="Link Other Accounts"
+              description="Connect third-party platforms like WhatsApp."
+            />
+          )}
           <CardGroupItem
             href={buildAccessHref('/access/connections', childHrefContext)}
             iconKey="appWindow"
@@ -284,23 +284,15 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
         </div>
       )}
 
-      {(showLinkedAccounts || canCreateBrand) && (
+      {canCreateBrand && (
         <div className="space-y-2">
           <TitleSet level={2}
-            title="Link & Create Accounts"
-            subtitle="Add new brand or dependent accounts to your profile."
+            title="Create Accounts"
+            subtitle="Add a new brand or dependent account to your profile."
             titleClassName="text-lg leading-7"
             subtitleClassName="text-sm leading-6"
           />
           <CardGroup>
-            {showLinkedAccounts && (
-              <CardGroupItem
-                href={buildAccessHref('/access/link', childHrefContext)}
-                iconKey="access"
-                title="Link Other Accounts"
-                description="Connect third-party platforms like WhatsApp."
-              />
-            )}
             {canCreateBrand && (
               <CardGroupItem
                 href={buildAccessHref('/access/createAccount?type=brand', childHrefContext)}

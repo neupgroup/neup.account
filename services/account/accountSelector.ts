@@ -29,9 +29,11 @@ async function canManageSelectedAccount(
   const grant = await prisma.access.findFirst({
     where: {
       memberAccountId: personalAccountId,
-      parentAccountId: requestedAccountId,
       status: 'active',
-      OR: [{ isTemporary: null }, { isTemporary: { gt: new Date() } }],
+      OR: [
+        { parentAccountId: requestedAccountId },
+        { assetAccountId: requestedAccountId },
+      ],
       role: {
         appId: 'neup.account',
       },

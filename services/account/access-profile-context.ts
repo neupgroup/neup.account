@@ -67,7 +67,10 @@ async function hasActiveAccountManagementGrant(
   const grant = await prisma.access.findFirst({
     where: {
       memberAccountId: signedInProfile,
-      parentAccountId: targetProfile,
+      OR: [
+        { parentAccountId: targetProfile },
+        { assetAccountId: targetProfile },
+      ],
       status: 'active',
       role: { appId: 'neup.account' },
     },

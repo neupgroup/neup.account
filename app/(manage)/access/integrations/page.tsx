@@ -64,7 +64,7 @@ function buildAccessHref(pathname: string, context: { selectedProfile?: string; 
 export default async function LinkAccountsPage({ searchParams }: PageProps) {
     const { selectedProfile, mode, workingProfile } = await searchParams;
     const hrefContext = { selectedProfile, mode, workingProfile };
-    const githubLinkHref = buildAccessHref('/access/link/github', hrefContext);
+    const githubLinkHref = buildAccessHref('/access/integrations/github', hrefContext);
     const githubLinkedAccount = selectedProfile
         ? await getLatestLinkedAccount(selectedProfile, 'github')
         : null;
@@ -98,7 +98,7 @@ export default async function LinkAccountsPage({ searchParams }: PageProps) {
                         icon={Bot}
                         title="Link WhatsApp Account"
                         description="Connect your WhatsApp for notifications and services."
-                        href={buildAccessHref('/access/link/whatsapp', hrefContext)}
+                        href={buildAccessHref('/access/integrations/whatsapp', hrefContext)}
                     />
                 </CardContent>
             </Card>

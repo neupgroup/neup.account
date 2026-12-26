@@ -27,7 +27,7 @@ export default async function LinkWhatsAppPage({ searchParams }: PageProps) {
   return (
     <LinkWhatsAppPageClient
       managerAccountId={selectedProfile}
-      backHref={buildAccessHref('/access/link', hrefContext)}
+      backHref={buildAccessHref('/access/integrations', hrefContext)}
     />
   );
 }

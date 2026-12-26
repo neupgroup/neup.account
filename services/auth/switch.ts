@@ -5,7 +5,6 @@ import { logError } from '@/services/error-logger';
 import { getPersonalAccountId } from '@/services/account/verify';
 import { revalidatePath } from 'next/cache';
 import { cleanupExpiredAccessModel } from '@/services/access-model';
-import { BRAND_OWNER_ROLE_ID } from '@/inapp/permissions/brand-roles';
 import { logActivity } from '@/services/log-actions';
 import { activityAction } from '@/services/activity-action';
 
@@ -55,9 +54,9 @@ export async function switchToBrand(brandId: string): Promise<{ success: boolean
       where: {
         memberAccountId: personalAccountId,
         assetAccountId: brandId,
-        roleId: BRAND_OWNER_ROLE_ID,
         status: 'active',
         role: { appId: 'neup.account' },
+        assetAccount: { accountType: 'brand' },
       },
       select: { id: true },
     });

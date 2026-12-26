@@ -51,11 +51,11 @@ function resolveTitle(pathname: string, searchParams: URLSearchParams) {
     return formatAppTitle('Applications Connected');
   }
 
-  if (pathname === '/access/link') {
+  if (pathname === '/access/integrations') {
     return formatAppTitle('Link Other Accounts');
   }
 
-  if (pathname === '/access/link/whatsapp') {
+  if (pathname === '/access/integrations/whatsapp') {
     return formatAppTitle('Link WhatsApp');
   }
 

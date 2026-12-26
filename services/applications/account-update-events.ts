@@ -179,12 +179,6 @@ export async function dispatchAccountUpdatedEvent(input: DispatchInput): Promise
           select: {
             id: true,
             appId: true,
-            role: {
-              select: {
-                id: true,
-                name: true,
-              },
-            },
             application: {
               select: {
                 appSecret: true,
@@ -217,28 +211,7 @@ export async function dispatchAccountUpdatedEvent(input: DispatchInput): Promise
           },
           select: {
             accessApplicationId: true,
-            role: {
-              select: {
-                id: true,
-                name: true,
-                description: true,
-                scopeFor: true,
-                scopeLevel: true,
-                acquisitionType: true,
-                approvalPolicy: true,
-                applicableFor: true,
-                permissionMappings: {
-                  orderBy: { createdAt: 'asc' },
-                  select: {
-                    permission: {
-                      select: {
-                        name: true,
-                      },
-                    },
-                  },
-                },
-              },
-            },
+            roleId: true,
           },
         })
       : [];
@@ -260,23 +233,32 @@ export async function dispatchAccountUpdatedEvent(input: DispatchInput): Promise
     }>>();
 
     for (const row of activeRoleRows) {
-      if (!row.role || !row.accessApplicationId) continue;
+      if (!row.accessApplicationId) continue;
+      const role = await prisma.role.findUnique({
+        where: { id: row.roleId },
+        select: {
+          id: true, name: true, description: true, scopeFor: true, scopeLevel: true,
+          acquisitionType: true, approvalPolicy: true, applicableFor: true,
+          permissionMappings: { orderBy: { createdAt: 'asc' }, select: { permission: { select: { name: true } } } },
+        },
+      });
+      if (!role) continue;
       const current = rolesByAppId.get(row.accessApplicationId) ?? [];
       current.push({
-        ...getRoleAccessFlags(row.role.acquisitionType, row.role.approvalPolicy),
-        id: row.role.id,
-        name: row.role.name,
-        description: row.role.description ?? null,
+        ...getRoleAccessFlags(role.acquisitionType, role.approvalPolicy),
+        id: role.id,
+        name: role.name,
+        description: role.description ?? null,
         scope: deriveLegacyRoleScopesFromPolicy(
-          normalizeAuthzScopeFor(row.role.scopeFor),
-          normalizeSingleAuthzScopeLevel(row.role.scopeLevel),
+          normalizeAuthzScopeFor(role.scopeFor),
+          normalizeSingleAuthzScopeLevel(role.scopeLevel),
         ),
-        acquisitionType: normalizeRoleAcquisitionType(row.role.acquisitionType),
-        approvalPolicy: normalizeRoleApprovalPolicy(row.role.approvalPolicy),
-        applicableFor: extractApplicableFor(row.role.applicableFor),
+        acquisitionType: normalizeRoleAcquisitionType(role.acquisitionType),
+        approvalPolicy: normalizeRoleApprovalPolicy(role.approvalPolicy),
+        applicableFor: extractApplicableFor(role.applicableFor),
         permissions: Array.from(
           new Set(
-            row.role.permissionMappings
+            role.permissionMappings
               .map((mapping) => mapping.permission?.name?.trim() ?? '')
               .filter(Boolean),
           ),

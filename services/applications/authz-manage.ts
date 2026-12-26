@@ -1323,7 +1323,6 @@ export async function getAppRoleAccountCount(appId: string, roleId: string): Pro
     const grantedRoleAccessRows = await prisma.access.findMany({
       where: {
         roleId,
-        memberAccountId: { not: null },
         AND: [
           { OR: [
             { accessApplicationId: appId },
@@ -1342,10 +1341,7 @@ export async function getAppRoleAccountCount(appId: string, roleId: string): Pro
     return await prisma.connection.count({
       where: {
         appId,
-        OR: [
-          { roleId },
-          ...(grantedAccountIds.length > 0 ? [{ accountId: { in: grantedAccountIds } }] : []),
-        ],
+        ...(grantedAccountIds.length > 0 ? { accountId: { in: grantedAccountIds } } : { id: '__none__' }),
       },
     });
   } catch (error) {
@@ -1741,7 +1737,7 @@ export async function deleteAppRole(input: {
 
       const [defaultRoleCount, connectionCount, accessCount] = await Promise.all([
         tx.application.count({ where: { defaultRoleId: input.roleId } }),
-        tx.connection.count({ where: { roleId: input.roleId } }),
+        tx.connection.count({ where: { id: '__none__' } }),
         tx.access.count({ where: { roleId: input.roleId } }),
       ]);
 

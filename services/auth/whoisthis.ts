@@ -147,7 +147,7 @@ async function ensureConnectionForApp(accountId: string, appId: string): Promise
   const connection = await prisma.connection.upsert({
     where: { accountId_appId: { accountId, appId } },
     update: {},
-    create: { accountId, appId, status: 'active', roleId: defaultRoleId },
+    create: { accountId, appId, status: 'active' },
     select: { status: true },
   });
 

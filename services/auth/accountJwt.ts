@@ -190,7 +190,7 @@ export async function issueAccountToken(input: {
     const connection = await prisma.connection.upsert({
       where: { accountId_appId: { accountId: aid, appId } },
       update: {},
-      create: { accountId: aid, appId, status: 'active', roleId: defaultRoleId },
+      create: { accountId: aid, appId, status: 'active' },
       select: { id: true },
     });
 

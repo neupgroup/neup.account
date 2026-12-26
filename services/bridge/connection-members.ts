@@ -264,13 +264,6 @@ export async function getConnectionMembers(input: {
         accountId: true,
         connectedAt: true,
         status: true,
-        role: {
-          select: {
-            id: true,
-            name: true,
-            description: true,
-          },
-        },
         application: {
           select: {
             id: true,
@@ -298,24 +291,13 @@ export async function getConnectionMembers(input: {
       where: {
         parentAccountId: profileAccountId,
         accessApplicationId: connection.application.id,
-        memberAccountId: { not: null },
         status: 'active',
         OR: [{ isTemporary: null }, { isTemporary: { gt: new Date() } }],
-        role: {
-          appId: connection.application.id,
-        },
       },
       select: {
         id: true,
         memberAccountId: true,
         roleId: true,
-        role: {
-          select: {
-            id: true,
-            name: true,
-            description: true,
-          },
-        },
       },
       orderBy: [
         { memberAccountId: 'asc' },
@@ -346,9 +328,9 @@ export async function getConnectionMembers(input: {
         for (const row of rows) {
           if (roleMap.has(row.roleId)) continue;
           roleMap.set(row.roleId, {
-            roleId: row.role.id,
-            roleName: row.role.name,
-            roleDescription: row.role.description ?? null,
+            roleId: row.roleId,
+            roleName: row.roleId,
+            roleDescription: null,
           });
         }
 
@@ -380,9 +362,9 @@ export async function getConnectionMembers(input: {
           appStatus: connection.application.status,
           connectedAt: connection.connectedAt.toISOString(),
           connectionStatus: connection.status,
-          roleId: connection.role?.id ?? null,
-          roleName: connection.role?.name ?? null,
-          roleDescription: connection.role?.description ?? null,
+          roleId: null,
+          roleName: null,
+          roleDescription: null,
           accessCount: accessRows.length,
           members,
         },

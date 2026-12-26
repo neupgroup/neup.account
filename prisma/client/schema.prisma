@@ -434,9 +434,9 @@ model Access {
   parentAccount      Account      @relation("AccessParentAccount", fields: [parentAccountId], references: [id], onDelete: Cascade, map: "access_parent_id_fkey")
   role               Role         @relation(fields: [roleId], references: [id], onDelete: Cascade, map: "access_role_id_fkey")
   accessApplication  Application? @relation("AccessApplication", fields: [accessApplicationId], references: [id], onDelete: SetNull, map: "access_access_application_id_fkey")
-  roleMember         Member?      @relation("AccessRoleMember", fields: [roleMemberId], references: [id], onDelete: Cascade)
-  roleAccount        Account?     @relation("AccessRoleAccount", fields: [roleAccountId], references: [id], onDelete: Cascade)
-  roleAsset          Asset?       @relation("AccessRoleAsset", fields: [roleAssetId], references: [id], onDelete: Cascade)
+  roleMember         Member?      @relation("AccessRoleMember", fields: [roleMemberId], references: [id], onDelete: Cascade, map: "access_role_member_id_fkey")
+  roleAccount        Account?     @relation("AccessRoleAccount", fields: [roleAccountId], references: [id], onDelete: Cascade, map: "access_role_account_id_fkey")
+  roleAsset          Asset?       @relation("AccessRoleAsset", fields: [roleAssetId], references: [id], onDelete: Cascade, map: "access_role_asset_id_fkey")
 
   @@index([accountId], map: "access_account_id_idx")
   @@index([memberId], map: "access_member_id_idx")

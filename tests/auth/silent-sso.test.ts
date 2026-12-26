@@ -6,7 +6,6 @@ import jwt from 'jsonwebtoken';
 vi.mock('@neup/core/database/prisma', () => ({
   default: {
     applicationBridge: { findMany: vi.fn() },
-    identity: { upsert: vi.fn(), findFirst: vi.fn(), create: vi.fn(), update: vi.fn() },
     application: { findUnique: vi.fn() },
     authnRequest: { findFirst: vi.fn(), updateMany: vi.fn(), create: vi.fn() },
     account: { findUnique: vi.fn() },
@@ -26,13 +25,9 @@ import {
   checkRateLimit,
   rateLimitMap,
 } from '@/services/auth/silent-sso';
-import type { Identity } from '@neup/core/database/prisma';
+type Identity = { id: string; trackId: string; appId: string; originatedOn: Date; refreshesOn: Date; validTill: Date; details: unknown };
 
 const mockApplicationFindUnique = prisma.application.findUnique as ReturnType<typeof vi.fn>;
-const mockIdentityUpsert = prisma.identity.upsert as ReturnType<typeof vi.fn>;
-const mockIdentityFindFirst = prisma.identity.findFirst as ReturnType<typeof vi.fn>;
-const mockIdentityCreate = prisma.identity.create as ReturnType<typeof vi.fn>;
-const mockIdentityUpdate = prisma.identity.update as ReturnType<typeof vi.fn>;
 const mockBridgeFindMany = prisma.applicationBridge.findMany as ReturnType<typeof vi.fn>;
 const mockAuthnRequestFindFirst = prisma.authnRequest.findFirst as ReturnType<typeof vi.fn>;
 const mockAuthnRequestUpdateMany = prisma.authnRequest.updateMany as ReturnType<typeof vi.fn>;
@@ -90,16 +85,6 @@ describe('Property 2: Identity temporal invariants', () => {
           const originatedOn = new Date(originatedOnMs);
           const refreshesOn = new Date(originatedOn.getTime() + 3_600_000);
           const validTill = new Date(originatedOn.getTime() + 4 * 7 * 24 * 3_600_000);
-
-          mockIdentityUpsert.mockResolvedValue({
-            id: 'test-id',
-            accountId: 'acc',
-            appId: 'app',
-            sessionId: null,
-            originatedOn,
-            refreshesOn,
-            validTill,
-          });
 
           const identity = await resolveOrCreateIdentity('acc', 'app');
 
@@ -189,8 +174,6 @@ describe('Property 4: Identity idempotency (stable ssid)', () => {
             refreshesOn: new Date(),
             validTill: new Date(),
           };
-
-          mockIdentityUpsert.mockResolvedValue(stableRecord);
 
           const first = await resolveOrCreateIdentity(accountId, appId);
           const second = await resolveOrCreateIdentity(accountId, appId);

@@ -271,27 +271,14 @@ export async function getApplicationTeamMembers(input: {
       where: {
         parentAccountId: profileAccountId,
         accessApplicationId: appId,
-        memberAccountId: { not: null },
         status: 'active',
         OR: [{ isTemporary: null }, { isTemporary: { gt: new Date() } }],
-        role: {
-          appId,
-        },
       },
       select: {
         id: true,
         memberAccountId: true,
         roleId: true,
-        role: {
-          select: {
-            id: true,
-            name: true,
-            description: true,
-            scopeFor: true,
-            scopeLevel: true,
-            permissions: true,
-          },
-        },
+        permissions: true,
       },
       orderBy: [
         { memberAccountId: 'asc' },
@@ -321,7 +308,11 @@ export async function getApplicationTeamMembers(input: {
         const roleMap = new Map<string, ApplicationTeamMemberRole>();
         for (const row of rows) {
           const existing = roleMap.get(row.roleId);
-          const permissionNames = extractRolePermissionNames(row.role.permissions);
+          const [role, permissionNames] = await Promise.all([
+            prisma.role.findUnique({ where: { id: row.roleId }, select: { id: true, name: true, description: true, scopeFor: true, scopeLevel: true, permissions: true } }),
+            Promise.resolve(extractRolePermissionNames(row.permissions)),
+          ]);
+          if (!role) continue;
 
           if (existing) {
             existing.permissions = Array.from(new Set([...existing.permissions, ...permissionNames]));
@@ -330,12 +321,12 @@ export async function getApplicationTeamMembers(input: {
           }
 
           roleMap.set(row.roleId, {
-            roleId: row.role.id,
-            roleName: row.role.name,
-            roleDescription: row.role.description ?? null,
+            roleId: role.id,
+            roleName: role.name,
+            roleDescription: role.description ?? null,
             roleScope: deriveLegacyRoleScopesFromPolicy(
-              normalizeAuthzScopeFor(row.role.scopeFor),
-              normalizeSingleAuthzScopeLevel(row.role.scopeLevel),
+              normalizeAuthzScopeFor(role.scopeFor),
+              normalizeSingleAuthzScopeLevel(role.scopeLevel),
             ),
             permissions: Array.from(new Set(permissionNames)),
             grantCount: 1,

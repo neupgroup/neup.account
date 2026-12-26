@@ -115,7 +115,7 @@ export async function bridgeSignIntoApplication(input: { appId?: string; appType
 					},
 				},
 				update: {},
-				create: { accountId, appId, roleId: defaultRoleId },
+				create: { accountId, appId },
 			});
 
 						await prisma.authnSession.create({
@@ -225,13 +225,11 @@ export async function bridgeConnectionSignAndGet(input: {
     const connection = await prisma.connection.upsert({
       where: { accountId_appId: { accountId, appId } },
       update: {},
-      create: { accountId, appId, status: 'active', roleId: defaultRoleId },
+      create: { accountId, appId, status: 'active' },
       select: {
         id: true,
         status: true,
         connectedAt: true,
-        roleId: true,
-        role: { select: { id: true, name: true } },
       },
     });
 
@@ -286,13 +284,16 @@ export async function bridgeConnectionSignAndGet(input: {
     if (selectedFields.has('dateBirth') && profile.dateBirth) profilePayload.birthDate = profile.dateBirth;
     if (selectedFields.has('lastActive') && lastSession?.lastLoggedIn) profilePayload.lastActive = lastSession.lastLoggedIn.toISOString();
 
-    const rolePayload =
-      selectedFields.has('role') && (connection.role?.id || connection.roleId)
-        ? {
-            id: connection.role?.id || connection.roleId,
-            name: connection.role?.name || connection.roleId || '',
-          }
-        : null;
+    const accessRole = selectedFields.has('role')
+      ? await prisma.access.findFirst({
+          where: { memberAccountId: accountId, accessApplicationId: appId },
+          orderBy: { assignedOn: 'desc' },
+          select: { roleId: true, role: { select: { name: true } } },
+        })
+      : null;
+    const rolePayload = accessRole
+      ? { id: accessRole.roleId, name: accessRole.role.name }
+      : null;
 
     const iat = Math.floor(Date.now() / 1000);
     const exp = iat + (60 * 60 * 24 * 7);
@@ -311,11 +312,9 @@ export async function bridgeConnectionSignAndGet(input: {
       tokenPayload.isMinor = isMinor;
     }
     if (selectedFields.has('role')) {
-      if (connection.role?.id || connection.roleId) {
-        tokenPayload.roleId = connection.role?.id || connection.roleId;
-      }
-      if (connection.role?.name || connection.roleId) {
-        tokenPayload.roleName = connection.role?.name || connection.roleId;
+      if (accessRole) {
+        tokenPayload.roleId = accessRole.roleId;
+        tokenPayload.roleName = accessRole.role.name;
       }
     }
     const token = jwt.sign(tokenPayload, application.appSecret, { algorithm: 'HS256' });

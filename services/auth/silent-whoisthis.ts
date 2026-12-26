@@ -293,7 +293,7 @@ export async function handleSilentWhoIsThis(request: NextRequest): Promise<Respo
       const connection = await prisma.connection.upsert({
         where: { accountId_appId: { accountId, appId } },
         update: {},
-        create: { accountId, appId, status: 'active', roleId: defaultRoleId },
+        create: { accountId, appId, status: 'active' },
         select: { id: true },
       });
       cid = connection.id;

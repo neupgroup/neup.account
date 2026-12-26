@@ -184,7 +184,6 @@ export async function bridgeIssueGrant(input: {
       create: {
         accountId: request.accountId,
         appId,
-        roleId: defaultRoleId,
       },
     });
 

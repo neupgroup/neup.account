@@ -5,7 +5,6 @@ import { z } from 'zod';
 import prisma from '@neup/core/database/prisma';
 import { getPersonalAccountId } from '@/services/account/verify';
 import { logError } from '@/services/error-logger';
-import { getApplicationDefaultRoleId } from '@/services/applications/default-role';
 import { dispatchAccountUpdatedEvent } from '@/services/applications/account-update-events';
 import { logActivity } from '@/services/log-actions';
 import { activityAction } from '@/services/activity-action';
@@ -125,7 +124,6 @@ export async function assignOwnApplicationRole(input: {
     const connectionDetails = await prisma.$transaction(async (tx) => {
       await cleanupExpiredAccessModel(tx);
 
-      const defaultRoleId = await getApplicationDefaultRoleId(appId, { accountType: account.accountType });
       const existingConnection = await tx.connection.findUnique({
         where: { accountId_appId: { accountId, appId } },
         select: { id: true },
@@ -133,7 +131,7 @@ export async function assignOwnApplicationRole(input: {
       const connection = existingConnection
         ? existingConnection
         : await tx.connection.create({
-            data: { accountId, appId, status: 'active', roleId: defaultRoleId },
+            data: { accountId, appId, status: 'active' },
             select: { id: true },
           });
 
@@ -352,11 +350,10 @@ export async function addUserApplicationAccess(input: { appId: string; permissio
         select: { id: true },
       });
 
-      const defaultRoleId = await getApplicationDefaultRoleId(appId, { accountType: account.accountType });
       const connection = existingConnection
         ? existingConnection
         : await tx.connection.create({
-            data: { accountId, appId, status: 'active', roleId: defaultRoleId },
+            data: { accountId, appId, status: 'active' },
           });
 
       if (!existingConnection) {

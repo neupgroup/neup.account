@@ -596,39 +596,15 @@ export async function getApplicationUsersPaginated(params: {
 
     if (roleFilter) {
       const [directRoleConnections, grantedRoleAccessRows] = await Promise.all([
-        prisma.connection.findMany({
+        prisma.access.findMany({
           where: {
-            appId,
-            OR: [
-              {
-                role: {
-                  id: {
-                    equals: roleFilter,
-                    mode: 'insensitive',
-                  },
-                },
-              },
-              {
-                role: {
-                  name: {
-                    equals: roleFilter,
-                    mode: 'insensitive',
-                  },
-                },
-              },
-              {
-                roleId: {
-                  equals: roleFilter,
-                  mode: 'insensitive',
-                },
-              },
-            ],
+            OR: [{ accessApplicationId: appId }, { assetApplicationId: appId }],
+            role: { appId, OR: [{ id: { equals: roleFilter, mode: 'insensitive' } }, { name: { equals: roleFilter, mode: 'insensitive' } }] },
           },
-          select: { accountId: true },
+          select: { memberAccountId: true },
         }),
         prisma.access.findMany({
           where: {
-            memberAccountId: { not: null },
             AND: [
               { OR: [
                 { accessApplicationId: appId },
@@ -660,7 +636,7 @@ export async function getApplicationUsersPaginated(params: {
       ]);
 
       const matchingAccountIds = Array.from(new Set([
-        ...directRoleConnections.map((row) => row.accountId),
+        ...directRoleConnections.map((row) => row.memberAccountId),
         ...grantedRoleAccessRows.map((row) => row.memberAccountId).filter((value): value is string => typeof value === 'string' && value.length > 0),
       ]));
 
@@ -776,7 +752,6 @@ export async function getApplicationUserConnectionDetails(params: {
           accountId: true,
           connectedAt: true,
           status: true,
-          roleId: true,
           account: {
             select: {
               id: true,
@@ -838,20 +813,15 @@ export async function getApplicationUserConnectionDetails(params: {
 
     const roleIds = Array.from(
       new Set(
-        [
-          ...(row.roleId ? [row.roleId] : []),
-          ...accessRows
+        accessRows
           .filter((accessRow) => accessRow.role.appId === params.appId)
-          .filter((accessRow) =>
-            roleMatchesAssignmentModesPolicy({
-              accountType: row.account.accountType,
-              scopeFor: accessRow.role.scopeFor,
-              scopeLevel: accessRow.role.scopeLevel,
-              modes: ['public', 'toApprove', 'root'],
-            }),
-          )
+          .filter((accessRow) => roleMatchesAssignmentModesPolicy({
+            accountType: row.account.accountType,
+            scopeFor: accessRow.role.scopeFor,
+            scopeLevel: accessRow.role.scopeLevel,
+            modes: ['public', 'toApprove', 'root'],
+          }))
           .map((accessRow) => accessRow.roleId),
-        ],
       ),
     );
 
@@ -879,7 +849,7 @@ export async function getApplicationUserConnectionDetails(params: {
       accountId: row.accountId,
       connectedAt: row.connectedAt,
       connectionStatus: row.status,
-      roleId: row.roleId,
+      roleId: roleIds[0] ?? null,
       roleIds,
       pendingRoleIds,
       displayName: row.account.displayName,

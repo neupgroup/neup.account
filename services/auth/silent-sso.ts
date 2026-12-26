@@ -2,7 +2,6 @@ import prisma from '@neup/core/database/prisma';
 import { logError } from '@/services/error-logger';
 import crypto from 'crypto';
 import jwt from 'jsonwebtoken';
-import type { Identity } from '@neup/core/database/prisma';
 import { getApplicationDefaultRoleId } from '@/services/applications/default-role';
 import { extractGenderFromDetails, resolveDisplayImage } from '@/inapp/display-image';
 
@@ -36,6 +35,18 @@ export const rateLimitMap = new Map<string, RateLimitEntry>();
 
 const RATE_LIMIT_MAX = 10;
 const RATE_LIMIT_WINDOW_MS = 60_000;
+
+type Identity = {
+  id: string;
+  trackId: string;
+  appId: string;
+  originatedOn: Date;
+  refreshesOn: Date;
+  validTill: Date;
+  details: unknown;
+};
+
+const guestIdentityCache = new Map<string, Identity>();
 
 /**
  * In-memory rate limiter: 10 requests per origin per minute.
@@ -137,18 +148,21 @@ export async function resolveOrCreateIdentity(
   const validTill = new Date(now.getTime() + 4 * 7 * 24 * 3_600_000);
 
   // Identity.trackId now stores the guest account ID as the stable device identifier
-  return prisma.identity.upsert({
-    where: { trackId_appId: { trackId: guestAccountId, appId } },
-    create: {
-      trackId: guestAccountId,
-      appId,
-      originatedOn: now,
-      refreshesOn,
-      validTill,
-      details: [],
-    },
-    update: {},
-  });
+  const cacheKey = `${appId}:${guestAccountId}`;
+  const existing = guestIdentityCache.get(cacheKey);
+  if (existing && existing.validTill > now) return existing;
+
+  const identity: Identity = {
+    id: guestAccountId,
+    trackId: guestAccountId,
+    appId,
+    originatedOn: now,
+    refreshesOn,
+    validTill,
+    details: [],
+  };
+  guestIdentityCache.set(cacheKey, identity);
+  return identity;
 }
 
 // ---------------------------------------------------------------------------
@@ -324,7 +338,7 @@ export async function ensureApplicationConnection(
     await prisma.connection.upsert({
       where: { accountId_appId: { accountId, appId } },
       update: {},
-      create: { accountId, appId, status: 'active', roleId: defaultRoleId },
+      create: { accountId, appId, status: 'active' },
     });
   } catch (error) {
     // Non-fatal — log but don't block the auth response

@@ -69,7 +69,7 @@ export function DashboardNav({ activeProfile, activePermissions, activeAccountLo
 
         const activeNeupId = activeProfile?.neupId ?? null;
         const primaryNeupId = activeNeupId ? `@${activeNeupId}` : 'NeupID';
-        const title = isManaging ? (activeProfile?.displayName || 'Account') : primaryNeupId;
+        const title = activeProfile?.displayName || (isManaging ? 'Account' : primaryNeupId);
 
         const config: NavSection[] = [];
 
@@ -141,7 +141,7 @@ export function DashboardNav({ activeProfile, activePermissions, activeAccountLo
                 <div key={section.title} className="mt-3">
                     {section.title && (
                         <div className="flex justify-between items-center px-3 py-2 text-xs font-semibold text-muted-foreground tracking-wider uppercase">
-                            <span>{section.title}</span>
+                            <span className="block min-w-0 truncate whitespace-nowrap" title={section.title}>{section.title}</span>
                         </div>
                     )}
                     <div className="flex flex-col gap-1">

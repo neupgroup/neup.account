@@ -91,6 +91,9 @@ export function MobileNav() {
         
         const activeNeupId = workingProfileNeupId || profile?.neupIdPrimary || null;
         const primaryNeupId = activeNeupId ? `@${activeNeupId}` : 'NeupID';
+        const accountName = isManaging
+            ? workingProfileName || profile?.nameDisplay || 'Account'
+            : profile?.nameDisplay || primaryNeupId;
 
         const config: NavSection[] = [];
         
@@ -106,12 +109,12 @@ export function MobileNav() {
             ].filter((item) => hasAnyPermission(permissions, item.requiredPermissions));
 
             if (managedPrimaryItems.length > 0) {
-                config.push({ title: workingProfileName || profile?.nameDisplay || "Brand", items: managedPrimaryItems });
+                config.push({ title: accountName, items: managedPrimaryItems });
             }
              config.push({ title: "Account", items: visibleAccountNav });
         } else {
             if (visibleNeupIdNav.length > 0) {
-                config.push({ title: primaryNeupId, items: visibleNeupIdNav });
+                config.push({ title: accountName, items: visibleNeupIdNav });
             }
             if (visibleRootNav.length > 0) {
                 config.push({ title: "Root", items: visibleRootNav });
@@ -151,7 +154,7 @@ export function MobileNav() {
             </div>
             {navConfig.map((section: NavSection) => (
                  <div key={section.title || 'main'} className="space-y-2">
-                    {section.title && <h2 className="font-semibold tracking-tight text-lg leading-7">{section.title}</h2>}
+                    {section.title && <h2 className="truncate whitespace-nowrap font-semibold tracking-tight text-lg leading-7" title={section.title}>{section.title}</h2>}
                     <Card>
                         <CardContent className="divide-y p-0">
                            {section.items.map((item, index) => {

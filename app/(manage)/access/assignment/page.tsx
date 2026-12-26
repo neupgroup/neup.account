@@ -1,165 +1,114 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import { notFound } from 'next/navigation';
+import Image from 'next/image';
+import { BackButton } from '@neup/components/elements/backButton';
+import { Card, CardContent } from '@neup/components/ui/card';
 import { TitleSet } from '@neup/components/elements/titleset';
-import { formMetadata } from '@neup/core/metadata';
-import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
-import { ChevronRight } from '@/components/icons';
-import { getPersonalAccountId } from '@/services/account/verify';
-import { getAccountPortfolio } from '@/services/manage/portfolios';
-import { getPortfolioMemberAccess } from '@/services/manage/portfolios/member-access';
-import { LetterDisplayImage } from '@/components/elements/letterDisplayImage';
-import { extractGenderFromDetails, resolveDisplayImage } from '@/inapp/display-image';
-import { PortfolioBackLink } from '../_components/portfolio-back-link';
+import { Badge } from '@neup/components/ui/badge';
+import { FlowLink } from '@/components/flow-link';
+import { Clock, UserCircle } from '@/components/icons';
+import { getUserProfile } from '@/services/user';
+import { hasPendingDirectAccessInvitation } from '@/services/manage/access/page-data';
+import { getConnectionDetail } from '@/services/manage/access/connection-actions';
+import { AssignAppAccessForm } from '../connections/assign-app-access-form';
+import { getDirectMemberDetail } from '@/services/manage/access';
 import { RemoveMemberButton } from '../_components/remove-member-button';
-import { removePortfolioAssetAccessForMember } from '@/services/manage/portfolios/asset-actions';
+import { InviteButton } from '../_components/invite-button';
+import { cancelDirectInvitation, getDirectAccessAssignmentOptions, inviteDirectMember, removeDirectMember } from '@/services/manage/access/ui-actions';
+import { DirectMemberAccessForm } from '../_components/direct-member-access-form';
+import { AddUserForm } from '../add-user-form';
+import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
+import { ACCESS_TEAM_ADD_PERMISSIONS } from '@/inapp/permissions/access-view-permissions';
+import { formMetadata } from '@neup/core/metadata';
 
 export const metadata: Metadata = formMetadata({ title: 'Access Assignment' });
 
-/** Shows every active portfolio role assigned to one member for one asset. */
-export default async function PortfolioAssetAssignmentPage({
-  searchParams,
-}: {
-    searchParams: Promise<{ portfolio?: string; member_id?: string; asset_id?: string }>;
-}) {
-  const [{ portfolio: portfolioid, member_id: memberId, asset_id: assetId }, accountId] = await Promise.all([searchParams, getPersonalAccountId()]);
-  if (!accountId || !portfolioid || !memberId || !assetId) notFound();
+const FALLBACK_PHOTO = 'https://neupgroup.com/assets/user.png';
+const DIRECT_CUSTOM_ROLE_PREFIX = 'account.access.';
 
-  const portfolio = await getAccountPortfolio(accountId, portfolioid);
-  if (!portfolio) notFound();
-  const member = portfolio.members.find((entry) => entry.id === memberId);
-  if (!member) notFound();
+type PageProps = {
+  searchParams: Promise<{
+    connection?: string;
+    account?: string;
+    member?: string;
+    mode?: string;
+    workingProfile?: string;
+    selectedProfile?: string;
+    selectedAccount?: string;
+  }>;
+};
 
-  const grants = await getPortfolioMemberAccess(portfolio.id, member.id, assetId);
-  if (grants.length === 0) notFound();
-  const firstGrant = grants[0];
-  const assetName = firstGrant.assetAccount?.brandProfile?.brandName
-    || firstGrant.assetAccount?.displayName
-    || [firstGrant.assetAccount?.individualProfile?.firstName, firstGrant.assetAccount?.individualProfile?.lastName].filter(Boolean).join(' ')
-    || firstGrant.assetApplication?.name
-    || firstGrant.assetConnection?.displayName
-    || 'Portfolio asset';
-  const assetType = firstGrant.assetAccount ? 'Account' : firstGrant.assetConnection ? 'Connection' : firstGrant.assetApplication ? 'Application' : 'Asset';
-  const memberName = member.childAccount.brandProfile?.brandName
-    || member.childAccount.displayName
-    || [member.childAccount.individualProfile?.firstName, member.childAccount.individualProfile?.lastName].filter(Boolean).join(' ')
-    || 'Member';
-  const callerMembership = portfolio.members.find((entry) => entry.childAccount.id === accountId && entry.status === 'active');
-  const canManage = portfolio.accountId === accountId || callerMembership?.role === 'owner' || callerMembership?.role === 'manager';
-  const memberImage = resolveDisplayImage({
-    displayImage: member.childAccount.displayImage,
-    accountType: member.childAccount.accountType,
-    gender: extractGenderFromDetails({
-      accountDetails: member.childAccount.details,
-      individualDetails: member.childAccount.individualProfile?.details,
-    }),
-  });
-  const assetImage = firstGrant.assetAccount
-    ? resolveDisplayImage({
-        displayImage: firstGrant.assetAccount.displayImage,
-        accountType: firstGrant.assetAccount.accountType,
-        gender: extractGenderFromDetails({
-          accountDetails: firstGrant.assetAccount.details,
-          individualDetails: firstGrant.assetAccount.individualProfile?.details,
-        }),
-      })
-    : firstGrant.assetApplication?.icon || (firstGrant.assetConnection
-      ? resolveDisplayImage({
-          displayImage: firstGrant.assetConnection.displayImage,
-          accountType: firstGrant.assetConnection.accountType,
-          gender: extractGenderFromDetails({ accountDetails: firstGrant.assetConnection.details }),
-        })
-      : null);
-  const applicationIcon = firstGrant.assetApplication?.icon || null;
-  const assetIconKey = firstGrant.assetApplication ? 'application' : firstGrant.assetAccount ? 'building' : 'access';
-
-  return (
-    <main className="grid gap-6">
-      <PortfolioBackLink href={`/access/team/${encodeURIComponent(member.id)}?portfolio=${encodeURIComponent(portfolio.id)}`} />
-      <TitleSet level={1} title="Access Assignment" subtitle="Review the member, asset, and roles in this assignment." titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" />
-      <section className="grid gap-3" aria-label="Member">
-        <TitleSet level={2} title="Member" titleClassName="text-lg leading-7" />
-        <CardGroup gap={4} innerRadius={6}>
-          <CardGroupItem
-            className="!cursor-default"
-            leading={<LetterDisplayImage src={memberImage.includes('/_plain_') ? null : memberImage} displayName={memberName} alt={memberName} className="h-11 w-11 shrink-0 rounded-full" />}
-            title={memberName}
-            description={`${portfolio.name} · ${member.role} · ${member.status}`}
-          />
-          {canManage && (
-            <CardGroupItem children={(
-              <RemoveMemberButton
-                label="Remove from this asset"
-                confirmTitle="Remove this member from the asset?"
-                confirmDescription={`${memberName} will lose all roles and access grants for ${assetName}. Their portfolio membership and access to other assets will remain.`}
-                action={removePortfolioAssetAccessForMember.bind(null, portfolio.id, member.id, assetId)}
-                redirectTo={`/access/team/${encodeURIComponent(member.id)}?portfolio=${encodeURIComponent(portfolio.id)}`}
-                variant="outline"
-                triggerContent={(
-                  <div className="flex w-full items-center justify-between gap-4 text-left text-card-foreground">
-                    <span className="min-w-0">
-                      <span className="block font-medium">Remove from this asset</span>
-                      <span className="mt-1 block text-sm text-muted-foreground">Remove this member’s roles and access to {assetName}.</span>
-                    </span>
-                    <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" />
-                  </div>
-                )}
-              />
-            )} />
-          )}
-        </CardGroup>
-      </section>
-      <section className="grid gap-3" aria-label="Asset">
-        <TitleSet level={2} title="Asset" titleClassName="text-lg leading-7" />
-        <CardGroup gap={4} innerRadius={6}>
-          <CardGroupItem
-            className="!cursor-default"
-            iconKey={assetImage ? undefined : assetIconKey}
-            leading={applicationIcon ? (
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border bg-muted/40">
-                <Image src={applicationIcon} alt={`${assetName} app icon`} width={44} height={44} unoptimized className="h-full w-full object-cover" />
-              </span>
-            ) : assetImage ? (
-              <LetterDisplayImage src={assetImage.includes('/_plain_') ? null : assetImage} displayName={assetName} alt={assetName} className="h-11 w-11 shrink-0 rounded-full" />
-            ) : undefined}
-            title={assetName}
-            description={assetType}
-          />
-        </CardGroup>
-      </section>
-      <section className="grid gap-3" aria-label="Roles">
-        <TitleSet level={2} title="Roles" titleClassName="text-lg leading-7" />
-        <CardGroup gap={4} innerRadius={6}>
-          {canManage && (
-            <CardGroupItem
-              href={`/access/team/${encodeURIComponent(member.id)}?portfolio=${encodeURIComponent(portfolio.id)}`}
-              title="Manage member access"
-              description={`Review ${memberName}’s role and asset access in this portfolio.`}
-              iconKey="roles"
-            />
-          )}
-          {grants.map((grant) => (
-            <CardGroupItem
-              key={grant.id}
-              className="!cursor-default"
-              title={grant.roleName || grant.role.name}
-              description={`Assigned to ${memberName} for this ${assetType.toLowerCase()}`}
-              iconKey="roles"
-            />
-          ))}
-        </CardGroup>
-      </section>
-    </main>
-  );
+function appendAccessContext(href: string, context: { selectedProfile?: string; mode?: string; workingProfile?: string }) {
+  const [pathname, query = ''] = href.split('?', 2);
+  const params = new URLSearchParams(query);
+  if (context.selectedProfile) params.set('selectedProfile', context.selectedProfile);
+  if (context.mode) params.set('mode', context.mode);
+  if (context.workingProfile) params.set('workingProfile', context.workingProfile);
+  return `${pathname}?${params.toString()}`;
 }
 
-/** Shows grouped role cards while the assignment details load. */
-export function PortfolioAssetAssignmentPageSkeleton() {
-  return (
-    <main className="grid gap-6" aria-busy="true" aria-label="Loading assigned asset roles">
-      <div className="h-5 w-24 rounded bg-muted" />
-      <div className="grid gap-2"><div className="h-8 w-72 rounded bg-muted" /><div className="h-5 w-80 max-w-full rounded bg-muted/60" /></div>
-      <div className="grid gap-3"><div className="h-7 w-40 rounded bg-muted" /><div className="h-20 rounded-xl bg-muted/60" /></div>
-    </main>
-  );
+function PageHeader({ photo, displayName, description }: { photo: string; displayName: string; description: React.ReactNode }) {
+  return <div className="flex items-center gap-4"><span className="shrink-0 overflow-hidden rounded-lg border bg-muted"><Image src={photo} alt={displayName} width={72} height={72} className="h-[72px] w-[72px] object-cover" /></span><div><p className="text-lg font-semibold">{displayName}</p><p className="text-sm text-muted-foreground">{description}</p></div></div>;
+}
+
+function InvitedBanner({ message }: { message: string }) {
+  return <div className="flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 dark:border-amber-800 dark:bg-amber-950/30"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" /><p className="text-sm text-amber-700 dark:text-amber-400">{message}</p></div>;
+}
+
+function EmptyRoles({ message }: { message: string }) {
+  return <Card><CardContent className="flex flex-col items-center gap-2 py-16 text-center"><span className="flex h-12 w-12 items-center justify-center rounded-full bg-muted"><UserCircle className="h-6 w-6 text-muted-foreground" /></span><p className="font-medium">No roles assigned</p><p className="max-w-xs text-sm text-muted-foreground">{message}</p></CardContent></Card>;
+}
+
+/** Shows direct account role assignments or connection app role assignments. */
+export default async function AssignmentPage({ searchParams }: PageProps) {
+  const { connection: connectionId, account, member, mode, workingProfile, selectedProfile, selectedAccount } = await searchParams;
+  const accountId = account || member;
+  const selectedProfileParam = selectedProfile ?? selectedAccount;
+  const accessContext = { selectedProfile: selectedProfileParam, mode, workingProfile };
+  const directOwnerContext = selectedProfileParam ?? workingProfile;
+  const backToTeam = appendAccessContext('/access/team', accessContext);
+
+  if (connectionId) {
+    const connection = await getConnectionDetail(connectionId, directOwnerContext);
+    if (!connection || !connection.canGrantDirectAccess) notFound();
+    const selectedMember = accountId ? connection.members.find((item) => item.accountId === accountId) ?? null : null;
+    if (accountId && !selectedMember) notFound();
+    return <div className="grid gap-8"><BackButton backsTo={appendAccessContext(`/access/connections/${connection.id}`, accessContext)} /><TitleSet level={1} title={selectedMember ? 'Edit Connection Access' : 'Add People to This Connection'} subtitle={selectedMember ? `Update direct ${connection.appName} access for ${selectedMember.displayName}.` : `Grant direct access to ${connection.appName} for accounts that already have an active connection.`} titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" /><Card><CardContent className="p-0"><AssignAppAccessForm appId={connection.appId} connectionId={connection.id} appName={connection.appName} availableRoles={connection.availableRoles} initialAccount={selectedMember ? { accountId: selectedMember.accountId, displayName: selectedMember.displayName, teamMembershipStatus: 'active' } : null} initialRoleIds={selectedMember?.roles.map((role) => role.roleId) ?? []} /></CardContent></Card></div>;
+  }
+
+  const context = await resolveAccessProfileContext({ selectedProfile: selectedProfileParam, workingProfile, requiredPermissions: ACCESS_TEAM_ADD_PERMISSIONS });
+  if (!context) notFound();
+  const ownerId = context.selectedProfile;
+  if (!accountId) {
+    const ownerProfile = await getUserProfile(ownerId);
+    const ownerName = ownerProfile?.nameDisplay ?? ownerId;
+    return <div className="grid gap-6"><BackButton backsTo={backToTeam} /><TitleSet level={1} title="Assign Account Access" subtitle={`Enter a NeupID to assign access for ${ownerName}.`} titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" /><Card><CardContent className="p-4"><AddUserForm /></CardContent></Card></div>;
+  }
+
+  const [detail, ownerProfile, isPendingInvitation, assignmentOptions] = await Promise.all([
+    getDirectMemberDetail(ownerId, accountId),
+    getUserProfile(ownerId),
+    hasPendingDirectAccessInvitation(ownerId, accountId),
+    getDirectAccessAssignmentOptions(ownerId),
+  ]);
+  if (!detail) notFound();
+  const ownerName = ownerProfile?.nameDisplay ?? ownerId;
+  const isOwnerAccount = accountId === ownerId;
+  const visibleRoles = detail.roles.filter((role) => !role.roleId.startsWith(DIRECT_CUSTOM_ROLE_PREFIX));
+  const isActiveMember = detail.membershipStatus === 'active';
+  const hasNoAccess = detail.membershipStatus === 'none';
+  const avatar = <span className="flex h-14 w-14 shrink-0 overflow-hidden rounded-full bg-muted"><Image src={detail.accountPhoto ?? FALLBACK_PHOTO} alt={detail.displayName} width={56} height={56} className="h-full w-full object-cover" /></span>;
+
+  return <div className="grid gap-6"><BackButton backsTo={backToTeam} /><PageHeader photo={detail.accountPhoto ?? FALLBACK_PHOTO} displayName={detail.displayName} description={isOwnerAccount ? 'Assign roles on your own account.' : <>Assign roles to <span className="font-medium text-foreground">{detail.displayName}</span> for account of <span className="font-medium text-foreground">{ownerName}</span></>} />
+    {isPendingInvitation && <InvitedBanner message={`An invitation has been sent to ${detail.displayName}. Waiting for them to accept.`} />}
+    {!isOwnerAccount && isActiveMember && <DirectMemberAccessForm memberAccountId={accountId} memberDisplayName={detail.displayName} roles={assignmentOptions.roles} assignedRoleIds={visibleRoles.map((role) => role.roleId)} />}
+    {visibleRoles.length > 0 ? <Card><CardContent className="divide-y p-0">{visibleRoles.map((role, index) => <div key={`${role.roleId}-${index}`} className="flex items-center gap-4 px-4 py-3">{avatar}<div className="min-w-0"><p className="text-base font-semibold">{detail.displayName}</p><p className="text-sm text-muted-foreground"><span className="font-medium text-foreground">{role.roleName}</span>{role.roleDescription && <> · {role.roleDescription}</>}</p></div><Badge variant="outline">Account role</Badge></div>)}</CardContent></Card> : !isPendingInvitation ? <EmptyRoles message="This account has no roles assigned on your account." /> : null}
+    {!isOwnerAccount && <div className="flex justify-start">{hasNoAccess ? <InviteButton displayName={detail.displayName} confirmDescription={`This will send an access invitation to ${detail.displayName}. They will be able to accept or decline it.`} action={inviteDirectMember.bind(null, accountId, ownerId)} redirectTo={backToTeam} /> : isPendingInvitation || detail.membershipStatus === 'invited' ? <RemoveMemberButton label="Cancel Invitation" confirmTitle="Cancel invitation?" confirmDescription={`This will cancel the pending access invitation sent to ${detail.displayName}. They will no longer be able to accept it.`} action={cancelDirectInvitation.bind(null, accountId, ownerId)} redirectTo={backToTeam} variant="outline" /> : <RemoveMemberButton label="Remove All Access" confirmTitle="Remove all access?" confirmDescription={`This will remove all roles ${detail.displayName} holds on your account. This cannot be undone.`} action={removeDirectMember.bind(null, accountId, ownerId)} redirectTo={backToTeam} />}</div>}
+    <FlowLink href={appendAccessContext('/access/accounts', accessContext)} className="text-sm text-muted-foreground">Manage account assets</FlowLink>
+  </div>;
+}
+
+/** Renders assignment details while account and role data load. */
+export function AssignmentPageSkeleton() {
+  return <main className="grid gap-6" aria-busy="true" aria-label="Loading access assignment"><div className="h-5 w-24 rounded bg-muted" /><div className="h-14 w-72 rounded bg-muted" /><div className="h-40 rounded-xl bg-muted/60" /><div className="h-24 rounded-xl bg-muted/60" /></main>;
 }

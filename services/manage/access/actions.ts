@@ -89,7 +89,7 @@ export async function assignRoleToAssetMemberFromForm(groupId: string, formData:
   }, { rootMode: mode === 'root' });
 
   const suffix = mode === 'root' ? '&mode=root' : '';
-  redirect(`/access/assign?portfolio=${groupId}${suffix}`);
+  redirect(`/access/assignment?portfolio=${groupId}${suffix}`);
 }
 
 
@@ -113,7 +113,7 @@ export async function bulkAssignPermissionsFromForm(groupId: string, formData: F
   }, { rootMode: mode === 'root' });
 
   const suffix = mode === 'root' ? '&mode=root' : '';
-  redirect(`/access/assign?portfolio=${groupId}${suffix}`);
+  redirect(`/access/assignment?portfolio=${groupId}${suffix}`);
 }
 
 

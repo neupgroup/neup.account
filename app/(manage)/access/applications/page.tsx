@@ -5,27 +5,24 @@ import { CardGroup, CardGroupItem, CardGroupSkeleton } from '@/components/ui/car
 import { formMetadata } from '@neup/core/metadata';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
 import { getDirectAccountApplications } from '@/services/manage/account-assets';
-import { getPersonalAccountId } from '@/services/account/verify';
-import { getAccountPortfolio } from '@/services/manage/portfolios';
 
 export const metadata: Metadata = formMetadata({ title: 'Account Applications' });
 
 type PageProps = {
-  searchParams: Promise<{ selectedProfile?: string; mode?: string; workingProfile?: string; portfolio?: string }>;
+  searchParams: Promise<{ selectedProfile?: string; mode?: string; workingProfile?: string }>;
 };
 
 /** Builds a route while preserving the selected access profile context. */
-function buildAccessHref(pathname: string, context: { selectedProfile: string; mode?: string; workingProfile?: string; portfolio?: string }) {
+function buildAccessHref(pathname: string, context: { selectedProfile: string; mode?: string; workingProfile?: string }) {
   const params = new URLSearchParams({ selectedProfile: context.selectedProfile });
   if (context.mode) params.set('mode', context.mode);
   if (context.workingProfile) params.set('workingProfile', context.workingProfile);
-  if (context.portfolio) params.set('portfolio', context.portfolio);
   return `${pathname}?${params.toString()}`;
 }
 
 /** Lists application assets attached directly to the selected account. */
 export default async function AccountApplicationsPage({ searchParams }: PageProps) {
-  const { selectedProfile, mode, workingProfile, portfolio: portfolioId } = await searchParams;
+  const { selectedProfile, mode, workingProfile } = await searchParams;
   const accessContext = await resolveAccessProfileContext({
     selectedProfile,
     workingProfile,
@@ -34,20 +31,15 @@ export default async function AccountApplicationsPage({ searchParams }: PageProp
   });
   if (!accessContext) notFound();
 
-  const personalAccountId = await getPersonalAccountId();
-  const portfolio = portfolioId && personalAccountId ? await getAccountPortfolio(personalAccountId, portfolioId) : null;
-  if (portfolioId && !portfolio) notFound();
-  const applications = portfolio
-    ? portfolio.assets.filter((asset) => asset.type === 'application' && asset.childApplication)
-    : await getDirectAccountApplications(accessContext.selectedProfile);
-  const hrefContext = { selectedProfile: accessContext.selectedProfile, mode, workingProfile, portfolio: portfolio?.id };
+  const applications = await getDirectAccountApplications(accessContext.selectedProfile);
+  const hrefContext = { selectedProfile: accessContext.selectedProfile, mode, workingProfile };
 
   return (
     <main className="grid gap-6">
       <TitleSet
         level={1}
         title="Applications"
-        subtitle={portfolio ? `Applications in ${portfolio.name}.` : 'Applications attached directly to this account, outside portfolios.'}
+        subtitle="Applications attached directly to this account."
         titleClassName="text-2xl leading-8"
         subtitleClassName="text-sm leading-6"
       />
@@ -72,7 +64,7 @@ export default async function AccountApplicationsPage({ searchParams }: PageProp
           <CardGroupItem
             iconKey="application"
             title="No applications"
-            description="Applications attached directly to this account will appear here."
+            description="Applications owned by this account will appear here."
           />
         </CardGroup>
       )}

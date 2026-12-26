@@ -1,2 +1,5 @@
-import { PortfolioAssetAssignmentPageSkeleton } from './page';
-export default function LoadingPortfolioAssetAssignment() { return <PortfolioAssetAssignmentPageSkeleton />; }
+import { AssignmentPageSkeleton } from './page';
+
+export default function LoadingAssignmentPage() {
+  return <AssignmentPageSkeleton />;
+}

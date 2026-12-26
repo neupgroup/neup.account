@@ -1,12 +1,10 @@
 import prisma from '@neup/core/database/prisma';
 
-/** Lists active account assets owned directly by an account, excluding portfolio assets. */
+/** Lists account assets owned directly by an account. */
 export async function getDirectAccountAssets(accountId: string) {
   return prisma.asset.findMany({
     where: {
       parentAccountId: accountId,
-      parentPortfolioId: null,
-      type: 'account',
       childAccountId: { not: null },
     },
     orderBy: [{ addedOn: 'desc' }, { id: 'asc' }],
@@ -35,8 +33,6 @@ export async function getDirectAccountAsset(accountId: string, assetId: string) 
     where: {
       id: assetId,
       parentAccountId: accountId,
-      parentPortfolioId: null,
-      type: 'account',
       childAccountId: { not: null },
     },
     select: {
@@ -66,13 +62,11 @@ export async function getDirectAccountAsset(accountId: string, assetId: string) 
   });
 }
 
-/** Lists application assets attached directly to an account, excluding portfolio assets. */
+/** Lists application assets attached directly to an account. */
 export async function getDirectAccountApplications(accountId: string) {
   return prisma.asset.findMany({
     where: {
       parentAccountId: accountId,
-      parentPortfolioId: null,
-      type: 'application',
       childApplicationId: { not: null },
     },
     orderBy: [{ addedOn: 'desc' }, { id: 'asc' }],
@@ -93,8 +87,6 @@ export async function getDirectAccountApplication(accountId: string, assetId: st
     where: {
       id: assetId,
       parentAccountId: accountId,
-      parentPortfolioId: null,
-      type: 'application',
       childApplicationId: { not: null },
     },
     select: {

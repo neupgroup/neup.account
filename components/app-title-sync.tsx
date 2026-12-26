@@ -11,7 +11,6 @@ function getText(selector: string) {
 function resolveTitle(pathname: string, searchParams: URLSearchParams) {
   const type = searchParams.get('type');
   const accountId = searchParams.get('account');
-  const portfolioId = searchParams.get('portfolio');
   const applicationId = searchParams.get('application');
 
   if (pathname === '/manage') {
@@ -31,11 +30,6 @@ function resolveTitle(pathname: string, searchParams: URLSearchParams) {
   }
 
   if (pathname === '/access') {
-    if (portfolioId) {
-      const portfolioName = getText('main h2');
-      return formatAppTitle('Access', portfolioName ? `${portfolioName} Portfolio` : 'Portfolio');
-    }
-
     if (accountId) {
       return formatAppTitle('Access', `${accountId}'s Account`);
     }
@@ -51,11 +45,11 @@ function resolveTitle(pathname: string, searchParams: URLSearchParams) {
     return formatAppTitle('Applications Connected');
   }
 
-  if (pathname === '/access/integrations') {
-    return formatAppTitle('Link Other Accounts');
+  if (pathname === '/integrations') {
+    return formatAppTitle('Integrations');
   }
 
-  if (pathname === '/access/integrations/whatsapp') {
+  if (pathname === '/integrations/whatsapp') {
     return formatAppTitle('Link WhatsApp');
   }
 

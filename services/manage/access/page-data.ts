@@ -21,25 +21,33 @@ export async function getTeamAssetPageData(input: { assetRef: string; accountId:
       { childApplicationId: input.assetRef },
       { childConnectionId: input.assetRef },
     ] },
-    select: { id: true, childAccountId: true, childApplicationId: true, childConnectionId: true, type: true },
+    select: { id: true, childAccountId: true, childApplicationId: true, childConnectionId: true },
   });
   if (!resolved) return null;
   const logicalId = resolved.childAccountId ?? resolved.childApplicationId ?? resolved.childConnectionId ?? resolved.id;
-  const childWhere = resolved.type === 'account'
+  const assetType = resolved.childAccountId
+    ? 'account'
+    : resolved.childApplicationId
+      ? 'application'
+      : resolved.childConnectionId
+        ? 'connection'
+        : null;
+  if (!assetType) return null;
+  const childWhere = assetType === 'account'
     ? { childAccountId: logicalId }
-    : resolved.type === 'application'
+    : assetType === 'application'
       ? { childApplicationId: logicalId }
       : { childConnectionId: logicalId };
   const rows = await prisma.asset.findMany({
-    where: { type: resolved.type, ...childWhere },
+    where: childWhere,
     select: { id: true },
   });
   if (!rows.length) return null;
   if (!input.rootMode) {
-    const membership = await prisma.member.findFirst({ where: { childAccountId: input.accountId }, select: { id: true } });
+    const membership = await prisma.member.findFirst({ where: { accountId: input.accountId }, select: { id: true } });
     if (!membership) return null;
   }
-  const accessType = resolved.type === 'account' ? 'acc_in_acc' : resolved.type === 'application' ? 'app_in_acc' : 'conn_in_acc';
+  const accessType = assetType === 'account' ? 'acc_in_acc' : assetType === 'application' ? 'app_in_acc' : 'conn_in_acc';
   const asset = await resolveAssetName(logicalId, accessType);
   return { assetId: logicalId, rowIds: rows.map((row) => row.id), accessType, assetName: asset.name };
 }

@@ -10,8 +10,9 @@ import { FlowLink } from '@/components/flow-link';
 import { ChevronRight } from '@/components/icons';
 import { formatReadableDateTime } from '@neup/core/helpers/date';
 import { getLatestLinkedAccount } from '@/services/bridge/linked-accounts';
+import { getActiveAccountId } from '@/services/account/verify';
 
-export const metadata: Metadata = formMetadata({ title: 'Link Other Accounts' });
+export const metadata: Metadata = formMetadata({ title: 'Integrations' });
 
 type PageProps = {
     searchParams: Promise<{ selectedProfile?: string; mode?: string; workingProfile?: string }>;
@@ -63,17 +64,18 @@ function buildAccessHref(pathname: string, context: { selectedProfile?: string; 
 
 export default async function LinkAccountsPage({ searchParams }: PageProps) {
     const { selectedProfile, mode, workingProfile } = await searchParams;
-    const hrefContext = { selectedProfile, mode, workingProfile };
-    const githubLinkHref = buildAccessHref('/access/integrations/github', hrefContext);
-    const githubLinkedAccount = selectedProfile
-        ? await getLatestLinkedAccount(selectedProfile, 'github')
+    const activeAccountId = selectedProfile || await getActiveAccountId();
+    const hrefContext = { selectedProfile: activeAccountId ?? undefined, mode, workingProfile };
+    const githubLinkHref = buildAccessHref('/integrations/github', hrefContext);
+    const githubLinkedAccount = activeAccountId
+        ? await getLatestLinkedAccount(activeAccountId, 'github')
         : null;
 
     return (
         <div className="grid gap-8">
             <BackButton backsTo={buildAccessHref('/access', hrefContext)} />
             <TitleSet level={1}
-                title="Link Other Accounts"
+                title="Integrations"
                 subtitle="Connect your accounts from other platforms to NeupID for a seamless experience."
                 titleClassName="text-2xl leading-8"
                 subtitleClassName="text-sm leading-6"
@@ -98,7 +100,7 @@ export default async function LinkAccountsPage({ searchParams }: PageProps) {
                         icon={Bot}
                         title="Link WhatsApp Account"
                         description="Connect your WhatsApp for notifications and services."
-                        href={buildAccessHref('/access/integrations/whatsapp', hrefContext)}
+                        href={buildAccessHref('/integrations/whatsapp', hrefContext)}
                     />
                 </CardContent>
             </Card>

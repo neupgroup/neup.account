@@ -185,7 +185,6 @@ export async function getAccountRoles(accountId: string): Promise<{ id: string; 
     try {
         const grants = await prisma.access.findMany({
             where: {
-                memberId: accountId,
                 memberAccountId: accountId,
                 parentAccountId: accountId,
                 accessApplicationId: 'neup.account',

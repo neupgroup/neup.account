@@ -2,12 +2,10 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { BackButton } from '@neup/components/elements/backButton';
 import { Card, CardContent } from '@neup/components/ui/card';
-import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { Shield, ChevronRight } from '@/components/icons';
 import { getDirectMembers } from '@/services/manage/access';
 import { getTeamAssetPageData } from '@/services/manage/access/page-data';
 import { getUserProfile } from '@/services/user';
-import { getActiveAccountId, getPersonalAccountId } from '@/services/account/verify';
 import { AssetMemberLookupForm } from '../_components/asset-member-lookup-form';
 import { FlowLink } from '@/components/flow-link';
 import { TitleSet } from '@neup/components/elements/titleset';
@@ -15,12 +13,9 @@ import { formMetadata } from '@neup/core/metadata';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
 import { logActivity } from '@/services/log-actions';
 import { activityAction } from '@/services/activity-action';
-import { getAccountPortfolio, getAccountPortfolios } from '@/services/manage/portfolios';
-import { LetterDisplayImage } from '@/components/elements/letterDisplayImage';
-import { extractGenderFromDetails, resolveDisplayImage } from '@/inapp/display-image';
 
 type PageProps = {
-  searchParams: Promise<{ portfolio?: string; asset?: string; mode?: string; workingProfile?: string; selectedProfile?: string }>;
+  searchParams: Promise<{ asset?: string; mode?: string; workingProfile?: string; selectedProfile?: string }>;
 };
 
 export const metadata: Metadata = formMetadata({ title: 'Team Management' });
@@ -140,11 +135,11 @@ function EmptyMembers({ message }: { message: string }) {
  * ::neup.documentation::access-team-page
  * ::title Access Team Page
  *
- * Renders the team-management views for direct profile access, portfolio members, and asset-member lookups.
+ * Renders the team-management views for direct account access and asset-member lookups.
  *
  * ::public
  *
- * The page accepts `selectedProfile`, `portfolio`, `asset`, `mode`, and `workingProfile` query parameters. Local navigation keeps the selected-profile context intact.
+ * The page accepts `selectedProfile`, `asset`, `mode`, and `workingProfile` query parameters. Local navigation keeps the selected-profile context intact.
  *
  * ::public end
  *
@@ -158,13 +153,11 @@ function EmptyMembers({ message }: { message: string }) {
  */
 async function DirectAccountPage({
   accountId,
-  portfolioId,
   mode,
   workingProfile,
   skipPermissionCheck,
 }: {
   accountId: string;
-  portfolioId?: string;
   mode?: string;
   workingProfile?: string;
   skipPermissionCheck: boolean;
@@ -176,16 +169,7 @@ async function DirectAccountPage({
     <MembersLayout
       backHref={appendAccessContext('/access', hrefContext)}
       description={`Members with access to profile "${accountName}"`}
-      addForm={portfolioId ? (
-        <CardGroup>
-          <CardGroupItem
-            href={`/access/team/add?portfolio=${encodeURIComponent(portfolioId)}`}
-            iconKey="access"
-            title="Add another member"
-            description="Invite someone to join this portfolio."
-          />
-        </CardGroup>
-      ) : null}
+      addForm={null}
         content={
           <MembersCards
             rows={[
@@ -195,7 +179,7 @@ async function DirectAccountPage({
                 description: 'Account Owner',
                 status: 'active',
                 isSelf: true,
-                actionHref: appendAccessContext(`/access/assign?account=${accountId}`, hrefContext),
+                actionHref: appendAccessContext(`/access/assignment?account=${accountId}`, hrefContext),
               },
               ...members.map((member) => ({
                 id: `account:${accountId}:${member.accountId}`,
@@ -205,7 +189,7 @@ async function DirectAccountPage({
                   : `${member.roleCount} role${member.roleCount !== 1 ? 's' : ''}, ${member.isPermanent ? 'permanent' : 'temporary'} account`,
                 status: member.status,
                 isSelf: false,
-                actionHref: appendAccessContext(`/access/assign?account=${member.accountId}`, hrefContext),
+                actionHref: appendAccessContext(`/access/assignment?account=${member.accountId}`, hrefContext),
               })),
             ]}
           />
@@ -270,11 +254,7 @@ async function AssetMembersPage({
 }
 
 export default async function TeamPage({ searchParams }: PageProps) {
-  const { portfolio, asset, mode, workingProfile, selectedProfile } = await searchParams;
-  const [personalAccountId, activeAccountId] = await Promise.all([
-    getPersonalAccountId(),
-    getActiveAccountId(),
-  ]);
+  const { asset, mode, workingProfile, selectedProfile } = await searchParams;
   const accessContext = await resolveAccessProfileContext({
     selectedProfile,
     workingProfile,
@@ -306,51 +286,9 @@ export default async function TeamPage({ searchParams }: PageProps) {
     );
   }
 
-  if (portfolio) {
-    const selectedPortfolio = await getAccountPortfolio(accessContext.signedInProfile, portfolio);
-    if (!selectedPortfolio) notFound();
-    const portfolioHref = (path: string) => appendAccessContext(`${path}?portfolio=${encodeURIComponent(selectedPortfolio.id)}`, {
-      selectedProfile: accessContext.selectedProfile,
-      mode,
-      workingProfile,
-    });
-    return (
-      <div className="grid gap-8">
-        <BackButton backsTo={portfolioHref('/access')} />
-        <TitleSet level={1} title={`${selectedPortfolio.name} · Members`} subtitle="View and manage members of this portfolio." titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" />
-        <CardGroup>
-          <CardGroupItem href={portfolioHref('/access/team/add')} iconKey="access" title="Add another member" description="Invite someone to join this portfolio." />
-          {selectedPortfolio.members.length ? selectedPortfolio.members.map((member) => {
-            const account = member.childAccount;
-            const name = account.brandProfile?.brandName || account.displayName || [account.individualProfile?.firstName, account.individualProfile?.lastName].filter(Boolean).join(' ') || 'Account';
-            const displayName = account.displayName || name;
-            const image = resolveDisplayImage({
-              displayImage: account.displayImage,
-              accountType: account.accountType,
-              gender: extractGenderFromDetails({ accountDetails: account.details, individualDetails: account.individualProfile?.details }),
-            });
-            return (
-              <CardGroupItem
-                key={member.id}
-                href={portfolioHref(`/access/team/${encodeURIComponent(member.id)}`)}
-                leading={<LetterDisplayImage src={image.includes('/_plain_') ? null : image} displayName={displayName} alt={displayName} className="h-11 w-11 shrink-0 rounded-full" />}
-                title={name}
-                description={`${member.role} · ${member.status}`}
-              />
-            );
-          }) : <CardGroupItem title="No team members in this portfolio" description="Portfolio members will appear here." />}
-        </CardGroup>
-      </div>
-    );
-  }
-
-  const portfolios = await getAccountPortfolios(accessContext.selectedProfile);
-  const selectedPortfolio = portfolios.find((item) => item.accountId === accessContext.selectedProfile) ?? portfolios[0];
-
   return (
     <DirectAccountPage
       accountId={accessContext.selectedProfile}
-      portfolioId={selectedPortfolio?.id}
       mode={mode}
       workingProfile={workingProfile}
       skipPermissionCheck

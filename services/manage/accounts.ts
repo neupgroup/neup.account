@@ -101,8 +101,8 @@ export type AccessibleAccount = StoredAccount & {
 /**
  * Function getAccessibleAccounts.
  *
- * Returns accounts granted to the current personal account through active Access rows.
- * Deduplicates accounts that appear in more than one portfolio.
+ * Returns owner accounts that granted access to the current personal account.
+ * Each access row stores the member account in member_id and its owner in parent_id.
  */
 export async function getAccessibleAccounts(): Promise<AccessibleAccount[]> {
     /**
@@ -119,7 +119,7 @@ export async function getAccessibleAccounts(): Promise<AccessibleAccount[]> {
      *
      * ::private
      *
-     * Duplicate account assets across the user's portfolios are collapsed to one result row.
+     * Multiple role grants for the same owner account are collapsed to one result row.
      *
      * ::private end
      *
@@ -132,12 +132,12 @@ export async function getAccessibleAccounts(): Promise<AccessibleAccount[]> {
         const grants = await prisma.access.findMany({
             where: {
                 memberAccountId: personalAccountId,
-                assetAccountId: { not: null },
+                parentAccountId: { not: personalAccountId },
                 status: 'active',
-                ...activeAccessWhere(),
+                role: { appId: 'neup.account' },
             },
             select: {
-                assetAccount: {
+                parentAccount: {
                     select: {
                         id: true,
                         displayName: true,
@@ -145,7 +145,7 @@ export async function getAccessibleAccounts(): Promise<AccessibleAccount[]> {
                         details: true,
                         accountType: true,
                         individualProfile: { select: { details: true } },
-                        neupIds: { where: { isPrimary: true }, select: { id: true } },
+                        neupIds: { where: { isPrimary: true }, select: { neupId: true } },
                     },
                 },
             },
@@ -153,33 +153,31 @@ export async function getAccessibleAccounts(): Promise<AccessibleAccount[]> {
 
         const seen = new Set<string>();
         const accounts = grants.map((grant) => {
-            const assetAccount = grant.assetAccount;
-            if (!assetAccount) return null;
-            if (assetAccount.id === personalAccountId) return null;
-            // Skip duplicate portfolio asset references for the same account.
-            if (seen.has(assetAccount.id)) return null;
-            seen.add(assetAccount.id);
+            const accessibleOwner = grant.parentAccount;
+            if (!accessibleOwner || accessibleOwner.id === personalAccountId) return null;
+            if (seen.has(accessibleOwner.id)) return null;
+            seen.add(accessibleOwner.id);
 
-            const neupId = assetAccount.neupIds[0]?.id || 'unknown';
-            const displayName = assetAccount.displayName || 'Unnamed Account';
+            const neupId = accessibleOwner.neupIds[0]?.neupId || 'unknown';
+            const displayName = accessibleOwner.displayName || 'Unnamed Account';
 
             const accessibleAccount: AccessibleAccount = {
-                aid: assetAccount.id,
+                aid: accessibleOwner.id,
                 def: 0,
                 sid: '',
                 skey: '',
                 neupId,
                 active: false,
-                isBrand: assetAccount.accountType === 'brand',
-                isDependent: assetAccount.accountType === 'dependent',
-                accountType: assetAccount.accountType,
+                isBrand: accessibleOwner.accountType === 'brand',
+                isDependent: accessibleOwner.accountType === 'dependent',
+                accountType: accessibleOwner.accountType,
                 displayName,
                 displayPhoto: resolveDisplayImage({
-                    displayImage: assetAccount.displayImage,
-                    accountType: assetAccount.accountType,
+                    displayImage: accessibleOwner.displayImage,
+                    accountType: accessibleOwner.accountType,
                     gender: extractGenderFromDetails({
-                        accountDetails: assetAccount.details,
-                        individualDetails: assetAccount.individualProfile?.details,
+                        accountDetails: accessibleOwner.details,
+                        individualDetails: accessibleOwner.individualProfile?.details,
                     }),
                 }),
             };
@@ -278,9 +276,8 @@ export async function getAccessableAccountIds(accountId: string): Promise<string
         const grants = await prisma.access.findMany({
             where: {
                 memberAccountId: accountId,
-                parentAccountId: { not: null },
+                parentAccountId: { not: accountId },
                 status: 'active',
-                OR: [{ isTemporary: null }, { isTemporary: { gt: new Date() } }],
                 role: {
                     appId: 'neup.account',
                 },
@@ -951,7 +948,6 @@ export async function getAccessableAccountsWithPermissions(
                     memberAccountId: accountId,
                     parentAccountId: { in: ids },
                     status: 'active',
-                    OR: [{ isTemporary: null }, { isTemporary: { gt: new Date() } }],
                     role: {
                         appId: 'neup.account',
                     },
@@ -1044,7 +1040,6 @@ export async function getAccessableBrandAccountsWithPermissions(
                     memberAccountId: accountId,
                     parentAccountId: { in: ids },
                     status: 'active',
-                    OR: [{ isTemporary: null }, { isTemporary: { gt: new Date() } }],
                     role: {
                         appId: 'neup.account',
                     },

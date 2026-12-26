@@ -239,11 +239,12 @@ Table: access, Model: Access
 Fields:
 > id: UUID, primary key, default: gen_random_uuid();
 > account_id: String, not nullable, references members.id; -> full index
-> member_id: String, not nullable, references accounts.id; -> full index
+> member_id: String, not nullable, references members.id; -> full index
+> member_account_id: String, not nullable, references accounts.id; -> full index
 > asset_id: String, not nullable, references assets.id; -> full index
-> asset_application_id: String, nullable, references application.id; -> partial index (where not null)
-> asset_account_id: String, nullable, references accounts.id; -> partial index (where not null)
-> asset_connection_id: String, nullable, references accounts.id; -> partial index (where not null)
+> asset_application_id: String, nullable; -> partial index (where not null)
+> asset_account_id: String, nullable; -> partial index (where not null)
+> asset_connection_id: String, nullable; -> partial index (where not null)
 > parent_id: String, not nullable, references accounts.id; -> full index
 > role_id: String, not nullable, references roles.id; -> full index
 > role_member_id: String, nullable; -> full index
@@ -258,12 +259,13 @@ Fields:
 > details: Json, nullable;
 > assigned_on: DateTime, default: now();
 .. (parent_id, account_id) references members(parent_id, id);
-.. (parent_id, member_id) references members(parent_id, account_id);
+.. (parent_id, member_id) references members(parent_id, id);
+.. (parent_id, member_account_id) references members(parent_id, account_id);
 .. (parent_id, asset_id) references assets(parent_id, id);
-.. member_id references accounts.id;
-.. asset_application_id references application.id;
-.. asset_account_id references accounts.id;
-.. asset_connection_id references accounts.id;
+.. (parent_id, asset_id, asset_application_id) references assets(parent_id, id, asset_application_id);
+.. (parent_id, asset_id, asset_account_id) references assets(parent_id, id, asset_account_id);
+.. (parent_id, asset_id, asset_connection_id) references assets(parent_id, id, asset_connection_id);
+.. member_account_id references accounts.id;
 .. parent_id references accounts.id;
 .. role_id references roles.id;
 .. role_account_id references accounts.id;
@@ -358,21 +360,24 @@ Table: assets, Model: Asset
 Fields:
 > id: String, primary key, default: gen_random_uuid();
 > parent_id: String, references accounts.id;
-> child_account_id: String, nullable;
-> child_application_id: String, nullable;
-> child_connection_id: String, nullable;
+> asset_account_id: String, nullable;
+> asset_application_id: String, nullable;
+> asset_connection_id: String, nullable;
 > status: String, default: active;
 > added_on: DateTime, default: now();
 .. parent_id references accounts.id;
-.. child_account_id references accounts.id;
-.. child_application_id references application.id;
-.. child_connection_id references connection.id;
+.. asset_account_id references accounts.id;
+.. asset_application_id references application.id;
+.. asset_connection_id references connection.id;
 .. check exactly one child field is set;
 .. id has a full unique index as the primary key;
 .. unique (parent_id, id);
-.. partial index on child_account_id where child_account_id is not null;
-.. partial index on child_application_id where child_application_id is not null;
-.. partial index on child_connection_id where child_connection_id is not null;
+.. unique (parent_id, id, asset_account_id);
+.. unique (parent_id, id, asset_application_id);
+.. unique (parent_id, id, asset_connection_id);
+.. partial index on asset_account_id where asset_account_id is not null;
+.. partial index on asset_application_id where asset_application_id is not null;
+.. partial index on asset_connection_id where asset_connection_id is not null;
 
 Table: members, Model: Member
 Fields:

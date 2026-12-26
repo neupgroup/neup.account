@@ -144,7 +144,7 @@ export function DirectMemberAccessForm({
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm text-muted-foreground">
-            Saving replaces direct role assignments on this selected account. Portfolio asset roles are unchanged.
+            Saving replaces direct role assignments on this selected account. Asset-specific roles are unchanged.
           </p>
           <Button variant="primary" type="solid" htmlType="button" onClick={handleSave} disabled={isPending} preIcon={isPending && (<Loader2 className=" h-4 w-4 animate-spin" />)}>
 

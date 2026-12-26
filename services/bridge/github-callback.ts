@@ -63,7 +63,7 @@ function buildReturnUrl(
   },
 ): URL {
   const basePath = getConfiguredAppBasePath();
-  const url = new URL(makeAppPath('/access/integrations', basePath), request.nextUrl.origin);
+  const url = new URL(makeAppPath('/integrations', basePath), request.nextUrl.origin);
   if (options.ownerId) url.searchParams.set('selectedProfile', options.ownerId);
   url.searchParams.set('github', options.status);
   if (options.error) url.searchParams.set('error', options.error);

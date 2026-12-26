@@ -109,6 +109,12 @@ export const navItems = {
             description: "Manage who you share data and services with.",
             icon: Link2,
         },
+        {
+            href: "/integrations",
+            label: "Integrations",
+            description: "Connect accounts from other platforms.",
+            icon: Link2,
+        },
         { 
             href: "/payment", 
             label: "Payment & Subscription", 
@@ -149,6 +155,7 @@ export const allPermissionsMap: Record<string, string[]> = {
     "Password & Security": [],
     "Data & Privacy": [...DATA_PRIVACY_NAV_PERMISSIONS],
     "Access & Control": [],
+    "Integrations": [],
     "Payment & Subscription": ['payment.method.show', 'payment.transactions.show', 'payment.subscriptions.show', 'payment.purchase_neup_pro.view'],
     "Account": ["root.account.view", "root.account.search", "root.account.create_individual"],
     "Requests": ["requests.root_approval.view"],

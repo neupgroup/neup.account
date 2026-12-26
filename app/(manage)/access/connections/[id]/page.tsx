@@ -90,7 +90,7 @@ function AccessCard({
 }) {
   return (
     <FlowLink
-      href={appendAccessContext(`/access/assign?connection=${encodeURIComponent(connectionId)}&account=${encodeURIComponent(accountId)}`, hrefContext)}
+      href={appendAccessContext(`/access/assignment?connection=${encodeURIComponent(connectionId)}&account=${encodeURIComponent(accountId)}`, hrefContext)}
       className={`block border bg-background p-4 transition-colors duration-200 hover:relative hover:z-10 hover:border-muted-foreground/40 hover:bg-muted/20 ${className ?? ''}`}
     >
       <div className="flex items-start gap-3">
@@ -186,7 +186,7 @@ export default async function ConnectionDetailPage({ params, searchParams }: Pag
 
       <div className="overflow-hidden rounded-xl">
         {connection.canGrantDirectAccess ? (
-          <FlowLink href={appendAccessContext(`/access/assign?connection=${encodeURIComponent(connection.id)}`, hrefContext)} className="block">
+          <FlowLink href={appendAccessContext(`/access/assignment?connection=${encodeURIComponent(connection.id)}`, hrefContext)} className="block">
             <Card className="rounded-none border-b-0 transition-colors duration-200 hover:relative hover:z-10 hover:border-muted-foreground/40 hover:bg-muted/20">
               <CardContent className="p-4">
                 <div className="flex items-center justify-between gap-3">

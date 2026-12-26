@@ -460,7 +460,7 @@ async function MemberPortfolioRolesView({
             displayName={displayName}
             confirmDescription={`This will invite ${displayName} to portfolio "${portfolioName}". They will join with no roles assigned initially.`}
             action={inviteToPortfolio.bind(null, parentPortfolioId, memberAccountId)}
-            redirectTo={`/access/assign?account=${memberAccountId}&portfolio=${parentPortfolioId}`}
+            redirectTo={`/access/assignment?account=${memberAccountId}&portfolio=${parentPortfolioId}`}
           />
         </div>
       </div>
@@ -516,7 +516,7 @@ async function MemberPortfolioRolesView({
                 : `This will cancel the pending invitation for ${displayName} to join portfolio "${detail.portfolioName}".`
             }
             action={cancelPortfolioInvitation.bind(null, parentPortfolioId, memberAccountId)}
-            redirectTo={`/access/assign?account=${memberAccountId}&portfolio=${parentPortfolioId}`}
+            redirectTo={`/access/assignment?account=${memberAccountId}&portfolio=${parentPortfolioId}`}
             variant="outline"
           />
           {/* Re-invite if expired */}
@@ -525,7 +525,7 @@ async function MemberPortfolioRolesView({
               displayName={displayName}
               confirmDescription={`This will send a new invitation to ${displayName} to join portfolio "${detail.portfolioName}".`}
               action={inviteToPortfolio.bind(null, parentPortfolioId, memberAccountId)}
-              redirectTo={`/access/assign?account=${memberAccountId}&portfolio=${parentPortfolioId}`}
+              redirectTo={`/access/assignment?account=${memberAccountId}&portfolio=${parentPortfolioId}`}
             />
           )}
         </div>
@@ -597,7 +597,7 @@ async function MemberPortfolioRolesView({
 
       {detail.status === 'active' && (
         <div className="flex justify-start">
-          <FlowLinkButton variant="primary" type="solid" href={`/access/assign?portfolio=${parentPortfolioId}&member=${memberAccountId}`}>
+          <FlowLinkButton variant="primary" type="solid" href={`/access/assignment?portfolio=${parentPortfolioId}&member=${memberAccountId}`}>
 
               Assign Asset Roles
 
@@ -640,7 +640,7 @@ export default async function RolePage({ searchParams }: PageProps) {
       portfolio: parentPortfolioId,
     });
     if (workingProfile) params.set('workingProfile', workingProfile);
-    redirect(`/access/assign?${params.toString()}`);
+    redirect(`/access/assignment?${params.toString()}`);
   }
 
   if (memberAccountId) {
@@ -648,7 +648,7 @@ export default async function RolePage({ searchParams }: PageProps) {
       account: memberAccountId,
     });
     if (workingProfile) params.set('workingProfile', workingProfile);
-    redirect(`/access/assign?${params.toString()}`);
+    redirect(`/access/assignment?${params.toString()}`);
   }
 
   if (parentPortfolioId) {
@@ -656,7 +656,7 @@ export default async function RolePage({ searchParams }: PageProps) {
       portfolio: parentPortfolioId,
     });
     if (workingProfile) params.set('workingProfile', workingProfile);
-    redirect(`/access/assign?${params.toString()}`);
+    redirect(`/access/assignment?${params.toString()}`);
   }
 
   return <MyDirectRolesView />;

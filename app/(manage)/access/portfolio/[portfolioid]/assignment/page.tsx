@@ -138,7 +138,7 @@ export default async function PortfolioAssetAssignmentPage({
         <CardGroup gap={4} innerRadius={6}>
           {canManage && (
             <CardGroupItem
-              href={`/access/assign?portfolio=${encodeURIComponent(portfolio.id)}&account=${encodeURIComponent(member.childAccount.id)}`}
+              href={`/access/assignment?portfolio=${encodeURIComponent(portfolio.id)}&account=${encodeURIComponent(member.childAccount.id)}`}
               title="Update roles of this member"
               description={`Manage roles assigned to ${memberName} in this portfolio.`}
               iconKey="roles"

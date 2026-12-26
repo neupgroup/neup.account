@@ -142,18 +142,9 @@ exports.Prisma.IntegrationScalarFieldEnum = {
   tokenData: 'tokenData'
 };
 
-exports.Prisma.PortfolioScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
-  createdOn: 'createdOn',
-  accountId: 'accountId'
-};
-
 exports.Prisma.AssetScalarFieldEnum = {
   id: 'id',
-  parentPortfolioId: 'parentPortfolioId',
   parentAccountId: 'parentAccountId',
-  type: 'type',
   childAccountId: 'childAccountId',
   childApplicationId: 'childApplicationId',
   childConnectionId: 'childConnectionId',
@@ -164,7 +155,7 @@ exports.Prisma.AssetScalarFieldEnum = {
 exports.Prisma.MemberScalarFieldEnum = {
   id: 'id',
   parentAccountId: 'parentAccountId',
-  childAccountId: 'childAccountId',
+  accountId: 'accountId',
   status: 'status',
   details: 'details',
   role: 'role',
@@ -366,6 +357,7 @@ exports.Prisma.ApplicationDevlogScalarFieldEnum = {
 
 exports.Prisma.AccessScalarFieldEnum = {
   id: 'id',
+  accountId: 'accountId',
   memberId: 'memberId',
   memberAccountId: 'memberAccountId',
   assetId: 'assetId',
@@ -490,12 +482,6 @@ exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
 };
-exports.AssetType = exports.$Enums.AssetType = {
-  account: 'account',
-  application: 'application',
-  connection: 'connection'
-};
-
 exports.PortfolioMemberStatus = exports.$Enums.PortfolioMemberStatus = {
   invited: 'invited',
   active: 'active',
@@ -512,7 +498,6 @@ exports.PortfolioMemberRole = exports.$Enums.PortfolioMemberRole = {
 exports.Prisma.ModelName = {
   Account: 'Account',
   Integration: 'Integration',
-  Portfolio: 'Portfolio',
   Asset: 'Asset',
   Member: 'Member',
   Resource: 'Resource',

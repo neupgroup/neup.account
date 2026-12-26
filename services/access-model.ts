@@ -78,43 +78,30 @@ export async function cleanupExpiredAccessModel(tx: Tx = prisma) {
    *
    * ::end
    */
-  // The portfolio-based access model has no temporary member or asset rows to clean up.
+  // Current account access rows do not store temporary expiration fields.
   void tx;
 }
 
 export async function ensureAccessMember(tx: Tx, input: ParentRef & {
   childAccountId: string;
 }) {
-  const account = await tx.account.findUnique({ where: { id: input.parentAccountId }, select: { displayName: true } });
-  const portfolio = await tx.portfolio.upsert({
-    where: { accountId: input.parentAccountId },
+  return tx.member.upsert({
+    where: {
+      parentAccountId_accountId: {
+        parentAccountId: input.parentAccountId,
+        accountId: input.childAccountId,
+      },
+    },
     update: {},
     create: {
-      accountId: input.parentAccountId,
-      name: account?.displayName ? `${account.displayName}'s Portfolio` : 'Portfolio',
-    },
-    select: { id: true },
-  });
-  const existing = await tx.member.findFirst({
-    where: {
-      parentPortfolioId: portfolio.id,
-      childAccountId: input.childAccountId,
-    },
-    select: { id: true, parentPortfolioId: true },
-  });
-
-  if (existing) return existing;
-
-  return tx.member.create({
-    data: {
-      parentPortfolioId: portfolio.id,
-      childAccountId: input.childAccountId,
+      parentAccountId: input.parentAccountId,
+      accountId: input.childAccountId,
       status: 'active',
       role: input.childAccountId === input.parentAccountId ? 'owner' : 'member',
       details: {},
       addedOn: new Date(),
     },
-    select: { id: true, parentPortfolioId: true },
+    select: { id: true, parentAccountId: true, accountId: true },
   });
 }
 
@@ -123,50 +110,30 @@ export async function ensureAccessAsset(tx: Tx, input: ParentRef & AssetChildRef
   status?: string;
   details?: Prisma.InputJsonValue;
 }) {
-  const account = await tx.account.findUnique({
-    where: { id: input.parentAccountId },
-    select: { displayName: true },
-  });
-  const portfolio = await tx.portfolio.upsert({
-    where: { accountId: input.parentAccountId },
-    update: {},
-    create: {
-      accountId: input.parentAccountId,
-      name: account?.displayName ? `${account.displayName}'s Portfolio` : 'Portfolio',
-    },
-    select: { id: true },
-  });
-  const type = 'childAccountId' in input
-    ? 'account'
-    : 'childApplicationId' in input
-      ? 'application'
-      : 'connection';
   const childAccountId = 'childAccountId' in input ? input.childAccountId : null;
   const childApplicationId = 'childApplicationId' in input ? input.childApplicationId : null;
   const childConnectionId = 'childConnectionId' in input ? input.childConnectionId : null;
   const existing = await tx.asset.findFirst({
     where: {
-      parentPortfolioId: portfolio.id,
-      type,
+      parentAccountId: input.parentAccountId,
       childAccountId,
-      childConnectionId,
       childApplicationId,
+      childConnectionId,
     },
-    select: { id: true },
+    select: { id: true, parentAccountId: true },
   });
 
   if (existing) return existing;
 
   return tx.asset.create({
     data: {
-      parentPortfolioId: portfolio.id,
-      type,
+      parentAccountId: input.parentAccountId,
       childAccountId,
       childConnectionId,
       childApplicationId,
       status: input.status ?? 'active',
     },
-    select: { id: true },
+    select: { id: true, parentAccountId: true },
   });
 }
 
@@ -203,7 +170,10 @@ export async function ensureAccessGrant(tx: Tx, input: AccessGrantInput) {
 
   const existing = await tx.access.findFirst({
     where: {
+      accountId: member.id,
       memberId: member.id,
+      memberAccountId: input.memberAccountId,
+      parentAccountId: input.parentAccountId,
       assetId: asset.id,
       roleId: input.roleId,
       ...activeWhere(),
@@ -215,13 +185,13 @@ export async function ensureAccessGrant(tx: Tx, input: AccessGrantInput) {
 
   return tx.access.create({
     data: {
+      accountId: member.id,
       memberId: member.id,
       memberAccountId: input.memberAccountId,
       assetId: asset.id,
       assetApplicationId: input.childApplicationId ?? null,
       assetAccountId: input.childAccountId ?? null,
       assetConnectionId: input.childConnectionId ?? null,
-      parentPortfolioId: member.parentPortfolioId,
       parentAccountId: input.parentAccountId,
       roleId: input.roleId,
       roleName: roleDefinition?.name ?? null,

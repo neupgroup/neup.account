@@ -43,7 +43,7 @@ export function AddUserForm() {
         const workingProfile = searchParams.get("workingProfile");
         if (selectedProfile) params.set("selectedProfile", selectedProfile);
         if (workingProfile) params.set("workingProfile", workingProfile);
-        redirectInApp(router, `/access/assign?${params.toString()}`);
+        redirectInApp(router, `/access/assignment?${params.toString()}`);
       } else {
         setLookupError(result.error);
         inputRef.current?.focus();

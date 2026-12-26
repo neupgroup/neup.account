@@ -335,9 +335,7 @@ async function getSelfManagedDirectRoleIds(): Promise<Set<string> | null> {
     where: {
       memberAccountId: activeAccountId,
       parentAccountId: activeAccountId,
-      accessType: 'acc_self',
       status: 'active',
-      OR: [{ isTemporary: null }, { isTemporary: { gt: new Date() } }],
       role: {
         appId: 'neup.account',
         name: { not: { startsWith: DIRECT_CUSTOM_ROLE_PREFIX } },
@@ -614,9 +612,8 @@ export async function updateDirectMemberAccess(input: {
       }),
       prisma.member.findFirst({
         where: {
-          memberType: 'acc_in_acc',
-          memberAccountId: input.memberAccountId,
           parentAccountId: accountId,
+          accountId: input.memberAccountId,
           status: 'active',
         },
         select: { id: true },
@@ -753,7 +750,7 @@ export async function updateDirectMemberAccess(input: {
 
     revalidatePath('/access');
     revalidatePath('/access/team');
-    revalidatePath(`/access/assign?account=${input.memberAccountId}`);
+    revalidatePath(`/access/assignment?account=${input.memberAccountId}`);
     return { success: true };
   } catch (error) {
     await logError('database', error, `updateDirectMemberAccess:${accountId}:${input.memberAccountId}`);
@@ -793,9 +790,8 @@ export async function removeDirectMember(
   try {
     await prisma.member.deleteMany({
       where: {
-        memberType: 'acc_in_acc',
-        memberAccountId,
         parentAccountId: accessTo,
+        accountId: memberAccountId,
       },
     });
     await prisma.access.deleteMany({
@@ -932,9 +928,8 @@ export async function inviteDirectMember(
     // Check for existing grants
     const existingGrant = await prisma.member.findFirst({
       where: {
-        memberType: 'acc_in_acc',
-        memberAccountId: recipientAccountId,
         parentAccountId: senderAccountId,
+        accountId: recipientAccountId,
       },
       select: { id: true },
     });
@@ -1008,7 +1003,7 @@ export async function inviteDirectMember(
 
     revalidatePath('/access');
     revalidatePath('/access/team');
-    revalidatePath(`/access/assign?account=${recipientAccountId}`);
+    revalidatePath(`/access/assignment?account=${recipientAccountId}`);
     return { success: true };
   } catch (error) {
     await logError('database', error, `inviteDirectMember:${recipientAccountId}`);

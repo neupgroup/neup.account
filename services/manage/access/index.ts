@@ -4,11 +4,62 @@ import { getUserProfile } from '@/services/user';
 import { logError } from '@/services/error-logger';
 import { activeAccessWhere } from '@/services/access-model';
 
+export type MemberBasics = {
+  name: string;
+  image: string | null;
+  neupid: string | null;
+};
+
+/** Looks up account basics using a members.id value. */
+export async function lookupMemberBasics(memberId: string): Promise<MemberBasics | null> {
+  try {
+    const member = await prisma.member.findUnique({
+      where: { id: memberId },
+      select: {
+        account: {
+          select: {
+            displayName: true,
+            displayImage: true,
+            brandProfile: { select: { brandName: true } },
+            individualProfile: { select: { firstName: true, lastName: true } },
+            neupIds: { where: { isPrimary: true }, select: { neupId: true }, take: 1 },
+          },
+        },
+      },
+    });
+    const account = member?.account;
+    if (!account) return null;
+
+    const individualName = [account.individualProfile?.firstName, account.individualProfile?.lastName]
+      .filter(Boolean)
+      .join(' ');
+    return {
+      name: account.displayName || account.brandProfile?.brandName || individualName || 'Unnamed Account',
+      image: account.displayImage,
+      neupid: account.neupIds[0]?.neupId ?? null,
+    };
+  } catch (error) {
+    await logError('database', error, `lookupMemberBasics:${memberId}`);
+    return null;
+  }
+}
+
+/** Resolves a member row ID to its account ID inside one parent account. */
+export async function getDirectMemberAccountId(parentAccountId: string, memberId: string): Promise<string | null> {
+  const member = await prisma.member.findFirst({
+    where: { id: memberId, parentAccountId, status: 'active' },
+    select: { accountId: true },
+  });
+  return member?.accountId ?? null;
+}
+
 /** Member summary returned by the account team page. */
 export type DirectMember = {
+  memberId: string | null;
   accountId: string;
   displayName: string;
   accountPhoto?: string;
+  neupId: string | null;
   roleCount: number;
   isPermanent: boolean;
   status: 'active' | 'invited' | 'on_hold' | 'expired';
@@ -17,19 +68,28 @@ export type DirectMember = {
 /** Returns active team members and pending invitations for one account. */
 export async function getDirectMembers(
   accountId: string,
-  _options: { skipPermissionCheck?: boolean } = {},
-): Promise<{ accountName: string; members: DirectMember[] }> {
-  const activeAccountId = await getActiveAccountId();
-  if (!activeAccountId || activeAccountId !== accountId) {
-    return { accountName: accountId, members: [] };
+  options: { skipPermissionCheck?: boolean; workingAccountId?: string } = {},
+): Promise<{ accountName: string; ownerMemberId: string | null; teamAccountId: string; members: DirectMember[] }> {
+  const activeAccountId = options.skipPermissionCheck ? accountId : await getActiveAccountId();
+  if (activeAccountId !== accountId) {
+    return { accountName: accountId, ownerMemberId: null, teamAccountId: accountId, members: [] };
   }
 
   try {
+    const workingAsset = options.workingAccountId
+      ? await prisma.asset.findFirst({
+          where: { childAccountId: options.workingAccountId, status: 'active' },
+          orderBy: [{ addedOn: 'asc' }, { id: 'asc' }],
+          select: { parentAccountId: true },
+        })
+      : null;
+    const teamAccountId = workingAsset?.parentAccountId ?? accountId;
     const [accountProfile, memberships, invitations] = await Promise.all([
-      getUserProfile(accountId),
+      getUserProfile(teamAccountId),
       prisma.member.findMany({
-        where: { parentAccountId: accountId, status: 'active' },
+        where: { parentAccountId: teamAccountId, status: 'active' },
         select: {
+          id: true,
           accountId: true,
           accessRows: {
             where: { status: 'active' },
@@ -38,7 +98,7 @@ export async function getDirectMembers(
         },
       }),
       prisma.request.findMany({
-        where: { action: 'access_invitation', senderId: accountId, status: 'pending' },
+        where: { action: 'access_invitation', senderId: teamAccountId, status: 'pending' },
         select: { recipientId: true },
       }),
     ]);
@@ -46,18 +106,18 @@ export async function getDirectMembers(
     const accountName =
       accountProfile?.nameDisplay ||
       `${accountProfile?.nameFirst ?? ''} ${accountProfile?.nameLast ?? ''}`.trim() ||
-      accountId;
+      teamAccountId;
     const memberIds = new Set(memberships.map((membership) => membership.accountId));
+    const ownerMemberId = memberships.find((membership) => membership.accountId === teamAccountId)?.id ?? null;
     const confirmedMembers = await Promise.all(
       memberships.map(async (membership): Promise<DirectMember> => {
-        const profile = await getUserProfile(membership.accountId);
+        const basics = await lookupMemberBasics(membership.id);
         return {
+          memberId: membership.id,
           accountId: membership.accountId,
-          displayName:
-            profile?.nameDisplay ||
-            `${profile?.nameFirst ?? ''} ${profile?.nameLast ?? ''}`.trim() ||
-            membership.accountId,
-          accountPhoto: profile?.accountPhoto,
+          displayName: basics?.name ?? membership.accountId,
+          accountPhoto: basics?.image ?? undefined,
+          neupId: basics?.neupid ?? null,
           roleCount: membership.accessRows.length,
           isPermanent: true,
           status: 'active',
@@ -70,12 +130,14 @@ export async function getDirectMembers(
       invitedIds.map(async (memberId): Promise<DirectMember> => {
         const profile = await getUserProfile(memberId);
         return {
+          memberId: null,
           accountId: memberId,
           displayName:
             profile?.nameDisplay ||
             `${profile?.nameFirst ?? ''} ${profile?.nameLast ?? ''}`.trim() ||
             memberId,
           accountPhoto: profile?.accountPhoto,
+          neupId: profile?.neupIdPrimary ?? null,
           roleCount: 0,
           isPermanent: false,
           status: 'invited',
@@ -83,10 +145,10 @@ export async function getDirectMembers(
       }),
     );
 
-    return { accountName, members: [...confirmedMembers, ...invitedMembers] };
+    return { accountName, ownerMemberId, teamAccountId, members: [...confirmedMembers, ...invitedMembers] };
   } catch (error) {
     await logError('database', error, `getDirectMembers for ${accountId}`);
-    return { accountName: accountId, members: [] };
+    return { accountName: accountId, ownerMemberId: null, teamAccountId: accountId, members: [] };
   }
 }
 

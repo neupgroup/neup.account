@@ -157,7 +157,10 @@ async function DirectAccountPage({
   workingProfile?: string;
   skipPermissionCheck: boolean;
 }) {
-  const { accountName, members } = await getDirectMembers(accountId, { skipPermissionCheck });
+  const { accountName, ownerMemberId, teamAccountId, members } = await getDirectMembers(accountId, {
+    skipPermissionCheck,
+    workingAccountId: workingProfile,
+  });
   const hrefContext = { selectedProfile: accountId, mode, workingProfile };
 
   return (
@@ -174,9 +177,14 @@ async function DirectAccountPage({
                 description: 'Account Owner',
                 status: 'active',
                 isSelf: true,
-                actionHref: appendAccessContext(`/access/assignment?member_id=${accountId}`, hrefContext),
+                actionHref: appendAccessContext(
+                  ownerMemberId
+                    ? `/access/assignment?member_id=${ownerMemberId}`
+                    : `/access/assignment?account=${accountId}`,
+                  hrefContext,
+                ),
               },
-              ...members.map((member) => ({
+              ...members.filter((member) => member.accountId !== teamAccountId).map((member) => ({
                 id: `account:${accountId}:${member.accountId}`,
                 name: member.displayName,
                 description: member.status === 'invited'
@@ -184,7 +192,12 @@ async function DirectAccountPage({
                   : `${member.roleCount} role${member.roleCount !== 1 ? 's' : ''}, ${member.isPermanent ? 'permanent' : 'temporary'} account`,
                 status: member.status,
                 isSelf: false,
-                actionHref: appendAccessContext(`/access/assignment?member_id=${member.accountId}`, hrefContext),
+                actionHref: appendAccessContext(
+                  member.memberId
+                    ? `/access/assignment?member_id=${member.memberId}`
+                    : `/access/assignment?account=${member.accountId}`,
+                  hrefContext,
+                ),
               })),
             ]}
           />

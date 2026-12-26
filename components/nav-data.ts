@@ -9,6 +9,7 @@ import {
     Link2,
     List,
     LogOut,
+    Plug,
     ShieldCheck,
     Terminal,
     Trash2,
@@ -113,7 +114,7 @@ export const navItems = {
             href: "/integrations",
             label: "Integrations",
             description: "Connect accounts from other platforms.",
-            icon: Link2,
+            icon: Plug,
         },
         { 
             href: "/payment", 

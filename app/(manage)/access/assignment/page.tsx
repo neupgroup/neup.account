@@ -11,7 +11,7 @@ import { getUserProfile } from '@/services/user';
 import { hasPendingDirectAccessInvitation } from '@/services/manage/access/page-data';
 import { getConnectionDetail } from '@/services/manage/access/connection-actions';
 import { AssignAppAccessForm } from '../connections/assign-app-access-form';
-import { getDirectMemberDetail, getDirectMembers } from '@/services/manage/access';
+import { getDirectMemberAccountId, getDirectMemberDetail, getDirectMembers } from '@/services/manage/access';
 import { getDirectAccountAsset, getDirectAccountAssetByChildAccount } from '@/services/manage/account-assets';
 import { RemoveMemberButton } from '../_components/remove-member-button';
 import { InviteButton } from '../_components/invite-button';
@@ -66,7 +66,7 @@ function EmptyRoles({ message }: { message: string }) {
 /** Shows direct account role assignments or connection app role assignments. */
 export default async function AssignmentPage({ searchParams }: PageProps) {
   const { connection: connectionId, account, asset_id: assetId, asset_account: legacyAssetAccountId, member_id: memberId, member, mode, workingProfile, selectedProfile, selectedAccount } = await searchParams;
-  const accountId = memberId || account || member;
+  const accountId = account || member;
   const selectedProfileParam = selectedProfile ?? selectedAccount;
   const accessContext = { selectedProfile: selectedProfileParam, mode, workingProfile };
   const directOwnerContext = selectedProfileParam ?? workingProfile;
@@ -84,12 +84,12 @@ export default async function AssignmentPage({ searchParams }: PageProps) {
       assetId
         ? getDirectAccountAsset(context.selectedProfile, assetId)
         : getDirectAccountAssetByChildAccount(context.selectedProfile, legacyAssetAccountId!),
-      getDirectMembers(context.selectedProfile),
+      getDirectMembers(context.selectedProfile, { skipPermissionCheck: true, workingAccountId: workingProfile }),
       getDirectAccessAssignmentOptions(context.selectedProfile),
     ]);
     if (!asset?.childAccount) notFound();
 
-    const scopedMembers = memberId ? team.members.filter((teamMember) => teamMember.accountId === memberId) : team.members;
+    const scopedMembers = memberId ? team.members.filter((teamMember) => teamMember.memberId === memberId) : team.members;
     if (memberId && scopedMembers.length === 0) notFound();
     const targetAccount = asset.childAccount;
     const targetName = targetAccount.brandProfile?.brandName || targetAccount.displayName ||
@@ -135,21 +135,25 @@ export default async function AssignmentPage({ searchParams }: PageProps) {
   const context = await resolveAccessProfileContext({ selectedProfile: selectedProfileParam, workingProfile, requiredPermissions: ACCESS_TEAM_ADD_PERMISSIONS });
   if (!context) notFound();
   const ownerId = context.selectedProfile;
-  if (!accountId) {
+  const selectedMemberAccountId = memberId
+    ? await getDirectMemberAccountId(ownerId, memberId)
+    : accountId;
+  if (memberId && !selectedMemberAccountId) notFound();
+  if (!selectedMemberAccountId) {
     const ownerProfile = await getUserProfile(ownerId);
     const ownerName = ownerProfile?.nameDisplay ?? ownerId;
     return <div className="grid gap-6"><BackButton backsTo={backToTeam} /><TitleSet level={1} title="Assign Account Access" subtitle={`Enter a NeupID to assign access for ${ownerName}.`} titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" /><Card><CardContent className="p-4"><AddUserForm /></CardContent></Card></div>;
   }
 
   const [detail, ownerProfile, isPendingInvitation, assignmentOptions] = await Promise.all([
-    getDirectMemberDetail(ownerId, accountId),
+    getDirectMemberDetail(ownerId, selectedMemberAccountId),
     getUserProfile(ownerId),
-    hasPendingDirectAccessInvitation(ownerId, accountId),
+    hasPendingDirectAccessInvitation(ownerId, selectedMemberAccountId),
     getDirectAccessAssignmentOptions(ownerId),
   ]);
   if (!detail) notFound();
   const ownerName = ownerProfile?.nameDisplay ?? ownerId;
-  const isOwnerAccount = accountId === ownerId;
+  const isOwnerAccount = selectedMemberAccountId === ownerId;
   const visibleRoles = detail.roles.filter((role) => !role.roleId.startsWith(DIRECT_CUSTOM_ROLE_PREFIX));
   const isActiveMember = detail.membershipStatus === 'active';
   const hasNoAccess = detail.membershipStatus === 'none';
@@ -157,9 +161,9 @@ export default async function AssignmentPage({ searchParams }: PageProps) {
 
   return <div className="grid gap-6"><BackButton backsTo={backToTeam} /><PageHeader photo={detail.accountPhoto ?? FALLBACK_PHOTO} displayName={detail.displayName} description={isOwnerAccount ? 'Assign roles on your own account.' : <>Assign roles to <span className="font-medium text-foreground">{detail.displayName}</span> for account of <span className="font-medium text-foreground">{ownerName}</span></>} />
     {isPendingInvitation && <InvitedBanner message={`An invitation has been sent to ${detail.displayName}. Waiting for them to accept.`} />}
-    {!isOwnerAccount && isActiveMember && <DirectMemberAccessForm memberAccountId={accountId} memberDisplayName={detail.displayName} roles={assignmentOptions.roles} assignedRoleIds={visibleRoles.map((role) => role.roleId)} />}
+    {!isOwnerAccount && isActiveMember && <DirectMemberAccessForm memberAccountId={selectedMemberAccountId} memberDisplayName={detail.displayName} roles={assignmentOptions.roles} assignedRoleIds={visibleRoles.map((role) => role.roleId)} />}
     {visibleRoles.length > 0 ? <Card><CardContent className="divide-y p-0">{visibleRoles.map((role, index) => <div key={`${role.roleId}-${index}`} className="flex items-center gap-4 px-4 py-3">{avatar}<div className="min-w-0"><p className="text-base font-semibold">{detail.displayName}</p><p className="text-sm text-muted-foreground"><span className="font-medium text-foreground">{role.roleName}</span>{role.roleDescription && <> · {role.roleDescription}</>}</p></div><Badge variant="outline">Account role</Badge></div>)}</CardContent></Card> : !isPendingInvitation ? <EmptyRoles message="This account has no roles assigned on your account." /> : null}
-    {!isOwnerAccount && <div className="flex justify-start">{hasNoAccess ? <InviteButton displayName={detail.displayName} confirmDescription={`This will send an access invitation to ${detail.displayName}. They will be able to accept or decline it.`} action={inviteDirectMember.bind(null, accountId, ownerId)} redirectTo={backToTeam} /> : isPendingInvitation || detail.membershipStatus === 'invited' ? <RemoveMemberButton label="Cancel Invitation" confirmTitle="Cancel invitation?" confirmDescription={`This will cancel the pending access invitation sent to ${detail.displayName}. They will no longer be able to accept it.`} action={cancelDirectInvitation.bind(null, accountId, ownerId)} redirectTo={backToTeam} variant="outline" /> : <RemoveMemberButton label="Remove All Access" confirmTitle="Remove all access?" confirmDescription={`This will remove all roles ${detail.displayName} holds on your account. This cannot be undone.`} action={removeDirectMember.bind(null, accountId, ownerId)} redirectTo={backToTeam} />}</div>}
+    {!isOwnerAccount && <div className="flex justify-start">{hasNoAccess ? <InviteButton displayName={detail.displayName} confirmDescription={`This will send an access invitation to ${detail.displayName}. They will be able to accept or decline it.`} action={inviteDirectMember.bind(null, selectedMemberAccountId, ownerId)} redirectTo={backToTeam} /> : isPendingInvitation || detail.membershipStatus === 'invited' ? <RemoveMemberButton label="Cancel Invitation" confirmTitle="Cancel invitation?" confirmDescription={`This will cancel the pending access invitation sent to ${detail.displayName}. They will no longer be able to accept it.`} action={cancelDirectInvitation.bind(null, selectedMemberAccountId, ownerId)} redirectTo={backToTeam} variant="outline" /> : <RemoveMemberButton label="Remove All Access" confirmTitle="Remove all access?" confirmDescription={`This will remove all roles ${detail.displayName} holds on your account. This cannot be undone.`} action={removeDirectMember.bind(null, selectedMemberAccountId, ownerId)} redirectTo={backToTeam} />}</div>}
     <FlowLink href={appendAccessContext('/access/accounts', accessContext)} className="text-sm text-muted-foreground">Manage account assets</FlowLink>
   </div>;
 }

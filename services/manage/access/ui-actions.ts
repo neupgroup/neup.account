@@ -763,8 +763,8 @@ export async function updateDirectMemberAccess(input: {
     revalidatePath('/access');
     revalidatePath('/access/team');
     revalidatePath(input.assetAccountId
-      ? `/access/assignment?asset_id=${asset?.id}&member_id=${input.memberAccountId}`
-      : `/access/assignment?member_id=${input.memberAccountId}`);
+      ? `/access/assignment?asset_id=${asset?.id}&member_id=${activeMembership.id}`
+      : `/access/assignment?member_id=${activeMembership.id}`);
     return { success: true };
   } catch (error) {
     await logError('database', error, `updateDirectMemberAccess:${accountId}:${input.memberAccountId}`);

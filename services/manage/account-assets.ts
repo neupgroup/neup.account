@@ -54,6 +54,7 @@ export async function getDirectAccountAsset(accountId: string, assetId: string) 
         orderBy: [{ assignedOn: 'asc' }, { id: 'asc' }],
         select: {
           id: true,
+          memberId: true,
           roleName: true,
           memberAccount: { select: { id: true, displayName: true, accountType: true } },
         },

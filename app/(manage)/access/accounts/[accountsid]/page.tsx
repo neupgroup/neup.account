@@ -36,7 +36,7 @@ export default async function AccountAssetDetailPage({ params, searchParams }: P
         id: grant.id,
         name: grant.memberAccount.displayName || 'Account',
         description: `${grant.memberAccount.accountType} · ${grant.roleName || 'Assigned'}`,
-        href: `/access/assignment?asset_id=${encodeURIComponent(asset.id)}&member_id=${encodeURIComponent(grant.memberAccount.id)}${query ? `&${query}` : ''}`,
+        href: `/access/assignment?asset_id=${encodeURIComponent(asset.id)}&member_id=${encodeURIComponent(grant.memberId)}${query ? `&${query}` : ''}`,
       }));
   const assignHref = `/access/assignment?asset_id=${encodeURIComponent(asset.id)}${query ? `&${query}` : ''}`;
   return <main className="grid gap-6">

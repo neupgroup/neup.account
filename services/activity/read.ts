@@ -7,6 +7,7 @@ import { getCurrentAccountPermission } from '@/services/user';
 import { hasAnyPermission } from '@/inapp/permissions/profile-permissions';
 import { compileActivityAction } from '@/services/activity-action';
 import { canCurrentAccountViewApplicationLogs } from '@/services/applications/manage';
+import { getAccountSelectorContext } from '@/services/account/accountSelector';
 
 const PAGE_SIZE = 10;
 
@@ -71,8 +72,9 @@ export async function getActivities({ startAfter, forCurrentUser = false, target
       return { logs: [], hasNextPage: false };
     }
   } else {
-    const permissions = await getCurrentAccountPermission(accountId);
-    if (!hasAnyPermission(permissions, ['neup_account.security.recent_activities.view'])) {
+    const { isSelf } = await getAccountSelectorContext(accountId);
+    const permissions = isSelf ? [] : await getCurrentAccountPermission(accountId);
+    if (!isSelf && !hasAnyPermission(permissions, ['neup_account.security.recent_activities.view'])) {
       return { logs: [], hasNextPage: false };
     }
   }

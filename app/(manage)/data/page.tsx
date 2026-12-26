@@ -1,6 +1,7 @@
 import { permission } from '@neup/logica/permission';
-import { checkPermissions } from '@/services/user';
-import { requirePersonalAccount404 } from '@/services/account/permission-guards';
+import { getCurrentAccountPermission } from '@/services/user';
+import { hasAnyPermission } from '@/inapp/permissions/profile-permissions';
+import { getAccountSelectorContext } from '@/services/account/accountSelector';
 import { getWorkingProfile } from '@/services/account/access-profile-context';
 import { notFound } from 'next/navigation';
 import DataAndPrivacyPage from './page.client';
@@ -39,13 +40,16 @@ export default async function DataPage({ searchParams }: { searchParams: Promise
   const { workingProfile } = await searchParams;
   const accountId = await getWorkingProfile(workingProfile);
   if (!accountId) notFound();
-  await requirePersonalAccount404();
+  const { personalAccountId, isSelf } = await getAccountSelectorContext(accountId);
+  if (!personalAccountId) notFound();
+  const permissions = isSelf ? [] : await getCurrentAccountPermission(accountId);
+  const canViewPermission = (required: string[]) => isSelf || hasAnyPermission(permissions, required);
   const [canViewAppConnections, canViewActivity, canRequestDeletion, canDeactivate, canManageMaterialization] = await Promise.all([
-    checkPermissions(['access.connection.view.self']),
-    checkPermissions(['neup_account.security.recent_activities.view']),
-    checkPermissions(['neup_account.data.delete_account.start']),
-    checkPermissions(['neup_account.data.deactivate_account.start']),
-    checkPermissions(['neup_account.data.materialization.modify']),
+    Promise.resolve(canViewPermission(['access.connection.view.self'])),
+    Promise.resolve(canViewPermission(['neup_account.security.recent_activities.view'])),
+    Promise.resolve(canViewPermission(['neup_account.data.delete_account.start'])),
+    Promise.resolve(canViewPermission(['neup_account.data.deactivate_account.start'])),
+    Promise.resolve(canViewPermission(['neup_account.data.materialization.modify'])),
   ]);
   return <DataAndPrivacyPage permissions={{ canViewAppConnections, canViewActivity, canRequestDeletion, canDeactivate, canManageMaterialization }} workingProfile={workingProfile || accountId} />;
 }

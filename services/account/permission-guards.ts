@@ -4,7 +4,7 @@ import { hasAnyPermission } from '@/inapp/permissions/profile-permissions';
 import { getAccountSelectorContext } from '@/services/account/accountSelector';
 import { getActiveSession } from '@/services/account/verify';
 
-/** Checks a permission group, while restricting the personal security actions to the signed-in owner account. */
+/** Checks delegated permissions for managed accounts and skips permission lookups for self-scoped account settings. */
 export async function requireAnyPermission404(
   requiredPermissions: readonly string[],
   accountId?: string,
@@ -15,13 +15,18 @@ export async function requireAnyPermission404(
   if (!session) notFound();
 
   const securityPermissions = requiredPermissions.filter((name) => name.startsWith('neup_account.security.'));
-  if (securityPermissions.length === requiredPermissions.length) {
-    const { activeAccountId } = await getAccountSelectorContext(accountId, session.accountId);
+  const personalPermissions = requiredPermissions.filter((name) =>
+    name.startsWith('neup_account.data.') || name === 'access.connection.view.self',
+  );
+  const selfScopedPermissions = [...securityPermissions, ...personalPermissions];
+  if (selfScopedPermissions.length === requiredPermissions.length) {
+    const { activeAccountId, isSelf } = await getAccountSelectorContext(accountId, session.accountId);
     if (!activeAccountId || (accountId && activeAccountId !== accountId)) notFound();
+    if (isSelf) return;
   }
 
   const grantedPermissions = accountId
-    ? securityPermissions.length === requiredPermissions.length
+    ? selfScopedPermissions.length === requiredPermissions.length
       ? await getCurrentAccountPermission(accountId)
       : await getAccountPermission(accountId)
     : await getCurrentAccountPermission();

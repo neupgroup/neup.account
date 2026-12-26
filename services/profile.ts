@@ -205,6 +205,21 @@ export async function getSelectedProfilePageData(input: {
         };
     }
 
+    const selectedProfile = await getUserProfile(input.selectedProfile);
+    if (!selectedProfile) return null;
+    // Brand managers already need an active account grant to open the brand context.
+    // Profile page reads in that context do not require an additional capability.
+    if (selectedProfile.accountType === 'brand' && workingProfile === input.selectedProfile) {
+        const accessContext = await resolveAccessProfileContext({
+            selectedProfile: input.selectedProfile,
+            workingProfile,
+            requiredPermissions: [],
+            allowManagedAccountGrant: true,
+        });
+        if (!accessContext) return null;
+        return { accountId: input.selectedProfile, profile: selectedProfile, permissions: ['neup_account.profile.read'] };
+    }
+
     const accessContext = await resolveAccessProfileContext({
         selectedProfile: input.selectedProfile,
         workingProfile,

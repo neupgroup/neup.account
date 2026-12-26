@@ -76,8 +76,8 @@ export function DashboardNav({ activeProfile, activePermissions, activeAccountLo
         if (isManaging) {
             const managedPrimaryItems = [
                 { href: "/home", label: "Dashboard", description: "Your central account management hub.", icon: navItems.neupIdNav[0].icon, requiredPermissions: [] as string[] },
-                { href: "/profile", label: "Brand Info", description: "Manage profile details.", icon: navItems.neupIdNav[1].icon, requiredPermissions: PROFILE_NAV_PERMISSIONS },
-                { href: "/notifications", label: "Notifications", description: "View and manage account notifications.", icon: navItems.neupIdNav[2].icon, requiredPermissions: ['neup_account.notifications.list'] },
+                { href: "/profile", label: "Brand Info", description: "Manage profile details.", icon: navItems.neupIdNav[1].icon, requiredPermissions: [] as string[] },
+                { href: "/notifications", label: "Notifications", description: "View and manage account notifications.", icon: navItems.neupIdNav[2].icon, requiredPermissions: [] as string[] },
                 { href: "/data", label: "Data & Privacy", description: "View data access, activity, and privacy controls for this account.", icon: navItems.neupIdNav[4].icon, requiredPermissions: DATA_PRIVACY_NAV_PERMISSIONS },
                 { href: "/access", label: "Access & Control", description: "Manage access, people, and linked accounts for this brand.", icon: navItems.neupIdNav[6].icon, requiredPermissions: [] as string[] },
                 { href: "/application", label: "Applications", description: "Manage applications owned by this brand account.", icon: navItems.neupIdNav[5].icon, requiredPermissions: ['application.view'] },

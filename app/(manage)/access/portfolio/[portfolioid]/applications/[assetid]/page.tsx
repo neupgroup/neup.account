@@ -8,6 +8,7 @@ import { getPersonalAccountId } from '@/services/account/verify';
 import { getSelectedAccountPortfolio } from '@/services/manage/portfolios';
 import { getPortfolioAssetAccess } from '@/services/manage/portfolios/member-access';
 import { PortfolioBackLink } from '../../../../_components/portfolio-back-link';
+import { AssetAccessSection } from '../../../../_components/asset-access-section';
 
 export const metadata: Metadata = formMetadata({ title: 'Application Access' });
 
@@ -63,41 +64,19 @@ export default async function PortfolioApplicationPage({
           className="!cursor-default"
         />
       </CardGroup>
-      <section className="grid gap-3" aria-label="Application members">
-        <TitleSet
-          level={2}
-          title="Members"
-          subtitle="Assign this application to portfolio members and review who already has access."
-          titleClassName="text-lg leading-7"
-          subtitleClassName="text-sm leading-6"
-        />
-        <CardGroup gap={4} innerRadius={6}>
-          {canManage && (
-            <CardGroupItem
-              href={`/access/applications/${encodeURIComponent(asset.id)}/assign?portfolio=${encodeURIComponent(portfolio.id)}`}
-              title="Assign members for this application"
-              description="Choose portfolio members who should get access."
-              iconKey="access"
-            />
-          )}
-          {assignedMembers.length ? assignedMembers.map((member) => {
+      <AssetAccessSection
+        members={assignedMembers.map((member) => {
             const memberName = member.childAccount.brandProfile?.brandName
               || member.childAccount.displayName
               || [member.childAccount.individualProfile?.firstName, member.childAccount.individualProfile?.lastName].filter(Boolean).join(' ')
               || 'Portfolio member';
             const roles = rolesByMember.get(member.id) ?? [];
-            return (
-              <CardGroupItem
-                key={member.id}
-                title={memberName}
-                description={`Has access · ${roles.join(', ')}`}
-                iconKey="access"
-                href={`/access/team/${encodeURIComponent(member.id)}?portfolio=${encodeURIComponent(portfolio.id)}`}
-              />
-            );
-          }) : <CardGroupItem title="No members assigned" description="Members assigned to this application will appear here." />}
-        </CardGroup>
-      </section>
+            return { id: member.id, name: memberName, description: `${member.childAccount.accountType} · ${roles.join(', ')}`, href: `/access/team/${encodeURIComponent(member.id)}?portfolio=${encodeURIComponent(portfolio.id)}` };
+          })}
+        description="Portfolio members with an active grant for this application."
+        canManage={canManage}
+        manageHref={`/access/applications/${encodeURIComponent(asset.id)}/assign?portfolio=${encodeURIComponent(portfolio.id)}`}
+      />
     </main>
   );
 }

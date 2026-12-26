@@ -84,11 +84,14 @@ export default async function ProfilePage({ searchParams }: PageProps) {
         notFound();
     }
 
-    const [contacts, neupIdRows, permissions] = await Promise.all([
+    const [contacts, neupIdRows, currentPermissions] = await Promise.all([
         getProfileContacts(accountId).catch(() => ({})),
         getProfileNeupIds(accountId).catch(() => []),
         getCurrentAccountPermission(accountId),
     ]);
+    const permissions = accountProfile.accountType === 'brand'
+        ? Array.from(new Set([...currentPermissions, 'neup_account.profile.read']))
+        : currentPermissions;
     const profileInitialData = {
         selectedProfile: { accountId, profile: accountProfile, permissions },
         contacts,

@@ -5,9 +5,20 @@ import { extractGenderFromDetails, resolveDisplayImage } from '@/inapp/display-i
 import { getDirectAccountAssets } from '@/services/manage/account-assets';
 
 type DirectAccountAsset = Awaited<ReturnType<typeof getDirectAccountAssets>>[number];
+export type AccountAssetListItem = Pick<DirectAccountAsset, 'id' | 'status' | 'childAccount'>;
 
 /** Renders accounts attached directly to the selected account. */
-export function AccountAssetsList({ assets }: { assets: DirectAccountAsset[] }) {
+export function AccountAssetsList({
+  assets,
+  hrefForAsset,
+  emptyTitle = 'No account assets',
+  emptyDescription = 'Accounts attached directly to this account will appear here.',
+}: {
+  assets: AccountAssetListItem[];
+  hrefForAsset: (assetId: string) => string;
+  emptyTitle?: string;
+  emptyDescription?: string;
+}) {
   return assets.length ? (
     <CardGroup>
       {assets.map((asset) => {
@@ -29,6 +40,7 @@ export function AccountAssetsList({ assets }: { assets: DirectAccountAsset[] }) 
         return (
           <CardGroupItem
             key={asset.id}
+            href={hrefForAsset(asset.id)}
             leading={(
               <LetterDisplayImage
                 src={profileImage.includes('/_plain_') ? null : profileImage}
@@ -46,10 +58,8 @@ export function AccountAssetsList({ assets }: { assets: DirectAccountAsset[] }) 
   ) : (
     <Card>
       <CardContent className="px-4 py-12 text-center">
-        <p className="text-sm font-medium">No account assets</p>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Accounts attached directly to this account will appear here.
-        </p>
+        <p className="text-sm font-medium">{emptyTitle}</p>
+        <p className="mt-1 text-sm text-muted-foreground">{emptyDescription}</p>
       </CardContent>
     </Card>
   );

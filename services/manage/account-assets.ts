@@ -29,6 +29,43 @@ export async function getDirectAccountAssets(accountId: string) {
   });
 }
 
+/** Reads one account asset attached directly to an account. */
+export async function getDirectAccountAsset(accountId: string, assetId: string) {
+  return prisma.asset.findFirst({
+    where: {
+      id: assetId,
+      parentAccountId: accountId,
+      parentPortfolioId: null,
+      type: 'account',
+      childAccountId: { not: null },
+    },
+    select: {
+      id: true,
+      status: true,
+      childAccount: {
+        select: {
+          id: true,
+          displayName: true,
+          displayImage: true,
+          details: true,
+          accountType: true,
+          brandProfile: { select: { brandName: true } },
+          individualProfile: { select: { firstName: true, lastName: true, details: true } },
+        },
+      },
+      accessRows: {
+        where: { status: 'active' },
+        orderBy: [{ assignedOn: 'asc' }, { id: 'asc' }],
+        select: {
+          id: true,
+          roleName: true,
+          memberAccount: { select: { id: true, displayName: true, accountType: true } },
+        },
+      },
+    },
+  });
+}
+
 /** Lists application assets attached directly to an account, excluding portfolio assets. */
 export async function getDirectAccountApplications(accountId: string) {
   return prisma.asset.findMany({

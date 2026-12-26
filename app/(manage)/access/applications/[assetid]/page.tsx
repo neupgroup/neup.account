@@ -10,6 +10,7 @@ import { getDirectAccountApplication } from '@/services/manage/account-assets';
 import { getPersonalAccountId } from '@/services/account/verify';
 import { getAccountPortfolio } from '@/services/manage/portfolios';
 import { getPortfolioAssetAccess } from '@/services/manage/portfolios/member-access';
+import { AssetAccessSection } from '../../_components/asset-access-section';
 
 export const metadata: Metadata = formMetadata({ title: 'Application Access' });
 
@@ -20,11 +21,13 @@ type PageProps = {
 
 /** Builds a route while preserving the selected access profile context. */
 function buildAccessHref(pathname: string, context: { selectedProfile: string; mode?: string; workingProfile?: string; portfolio?: string }) {
-  const params = new URLSearchParams({ selectedProfile: context.selectedProfile });
+  const [basePathname, existingQuery = ''] = pathname.split('?', 2);
+  const params = new URLSearchParams(existingQuery);
+  params.set('selectedProfile', context.selectedProfile);
   if (context.mode) params.set('mode', context.mode);
   if (context.workingProfile) params.set('workingProfile', context.workingProfile);
   if (context.portfolio) params.set('portfolio', context.portfolio);
-  return `${pathname}?${params.toString()}`;
+  return `${basePathname}?${params.toString()}`;
 }
 
 /** Shows one application asset attached directly to the selected account. */
@@ -69,17 +72,16 @@ export default async function AccountApplicationPage({ params, searchParams }: P
             className="!cursor-default"
           />
         </CardGroup>
-        {canManage && <CardGroup><CardGroupItem href={buildAccessHref(`/access/applications/${encodeURIComponent(asset.id)}/assign`, hrefContext)} iconKey="access" title="Assign members" description="Grant this application to active portfolio members." /></CardGroup>}
-        <section className="grid gap-3" aria-label="Application members">
-          <TitleSet level={2} title="Members" subtitle="Portfolio members with active access to this application." titleClassName="text-lg leading-7" subtitleClassName="text-sm leading-6" />
-          <CardGroup>
-            {activeMembers.length ? activeMembers.map((member) => {
+        <AssetAccessSection
+          members={activeMembers.map((member) => {
               const account = member.childAccount;
               const name = account.brandProfile?.brandName || account.displayName || [account.individualProfile?.firstName, account.individualProfile?.lastName].filter(Boolean).join(' ') || 'Portfolio member';
-              return <CardGroupItem key={member.id} iconKey="access" title={name} description={`Has access · ${(memberRoles.get(member.id) ?? []).join(', ')}`} />;
-            }) : <CardGroupItem title="No members assigned" description="Members assigned to this application will appear here." />}
-          </CardGroup>
-        </section>
+              return { id: member.id, name, description: `${account.accountType} · ${(memberRoles.get(member.id) ?? []).join(', ')}`, href: `/access/team/${encodeURIComponent(member.id)}?portfolio=${encodeURIComponent(portfolio.id)}` };
+            })}
+          description="Portfolio members with an active grant for this application."
+          canManage={canManage}
+          manageHref={buildAccessHref(`/access/applications/${encodeURIComponent(asset.id)}/assign`, hrefContext)}
+        />
       </main>
     );
   }
@@ -123,27 +125,17 @@ export default async function AccountApplicationPage({ params, searchParams }: P
           className="!cursor-default"
         />
       </CardGroup>
-      <section className="grid gap-3" aria-label="Accounts with application access">
-        <TitleSet
-          level={2}
-          title="Accounts with access"
-          subtitle="Accounts with an active grant for this application."
-          titleClassName="text-lg leading-7"
-          subtitleClassName="text-sm leading-6"
-        />
-        <CardGroup>
-          {members.size ? Array.from(members.entries()).map(([id, member]) => (
-            <CardGroupItem
-              key={id}
-              iconKey="access"
-              title={member.name}
-              description={`${member.accountType}${member.roles.size ? ` · ${Array.from(member.roles).join(', ')}` : ''}`}
-            />
-          )) : (
-            <CardGroupItem title="No accounts assigned" description="Accounts assigned to this application will appear here." />
-          )}
-        </CardGroup>
-      </section>
+      <AssetAccessSection
+        members={Array.from(members.entries()).map(([id, member]) => ({
+          id,
+          name: member.name,
+          description: `${member.accountType}${member.roles.size ? ` · ${Array.from(member.roles).join(', ')}` : ''}`,
+          href: buildAccessHref(`/access/assign?account=${encodeURIComponent(id)}`, hrefContext),
+        }))}
+        description="Accounts with an active grant for this application."
+        canManage
+        manageHref={buildAccessHref(`/access/team?asset=${encodeURIComponent(asset.id)}`, hrefContext)}
+      />
     </main>
   );
 }

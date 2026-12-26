@@ -7,9 +7,6 @@ import { resolveAccessProfileContext } from '@/services/account/access-profile-c
 import { getDirectAccountAssets } from '@/services/manage/account-assets';
 import { getPersonalAccountId } from '@/services/account/verify';
 import { getAccountPortfolio } from '@/services/manage/portfolios';
-import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
-import { LetterDisplayImage } from '@/components/elements/letterDisplayImage';
-import { extractGenderFromDetails, resolveDisplayImage } from '@/inapp/display-image';
 import { AccountAssetsList } from './accounts-page-view';
 
 export const metadata: Metadata = formMetadata({ title: 'Account Assets' });
@@ -50,31 +47,12 @@ export default async function AccountAssetsPage({ searchParams }: PageProps) {
     return (
       <main className="grid gap-6">
         <TitleSet level={1} title={`${portfolio.name} · Accounts`} subtitle="Accounts added to this portfolio." titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" />
-        {accounts.length ? (
-          <CardGroup>
-            {accounts.map((asset) => {
-              const account = asset.childAccount!;
-              const name = account.brandProfile?.brandName || account.displayName || [account.individualProfile?.firstName, account.individualProfile?.lastName].filter(Boolean).join(' ') || 'Account';
-              const displayName = account.displayName || name;
-              const profileImage = resolveDisplayImage({
-                displayImage: account.displayImage,
-                accountType: account.accountType,
-                gender: extractGenderFromDetails({ accountDetails: account.details, individualDetails: account.individualProfile?.details }),
-              });
-              return (
-                <CardGroupItem
-                  key={asset.id}
-                  href={buildAccessHref(`/access/accounts/${encodeURIComponent(account.id)}`, context)}
-                  leading={<LetterDisplayImage src={profileImage.includes('/_plain_') ? null : profileImage} displayName={displayName} alt={displayName} className="h-11 w-11 shrink-0 rounded-full" />}
-                  title={name}
-                  description={`${account.accountType} · ${asset.status}`}
-                />
-              );
-            })}
-          </CardGroup>
-        ) : (
-          <CardGroup><CardGroupItem title="No accounts in this portfolio" description="Accounts added to this portfolio will appear here." /></CardGroup>
-        )}
+        <AccountAssetsList
+          assets={accounts}
+          hrefForAsset={(assetId) => buildAccessHref(`/access/accounts/${encodeURIComponent(assetId)}`, context)}
+          emptyTitle="No accounts in this portfolio"
+          emptyDescription="Accounts added to this portfolio will appear here."
+        />
       </main>
     );
   }
@@ -96,7 +74,10 @@ export default async function AccountAssetsPage({ searchParams }: PageProps) {
         titleClassName="text-2xl leading-8"
         subtitleClassName="text-sm leading-6"
       />
-      <AccountAssetsList assets={accountAssets} />
+      <AccountAssetsList
+        assets={accountAssets}
+        hrefForAsset={(assetId) => buildAccessHref(`/access/accounts/${encodeURIComponent(assetId)}`, hrefContext)}
+      />
     </main>
   );
 }

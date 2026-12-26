@@ -5,6 +5,7 @@ import { formMetadata } from '@neup/core/metadata';
 import { getPersonalAccountId } from '@/services/account/verify';
 import { getAccountPortfolio } from '@/services/manage/portfolios';
 import { getUnassignedAssetsFromPortfolio } from '@/services/manage/portfolio-assets';
+import { extractGenderFromDetails, resolveDisplayImage } from '@/inapp/display-image';
 import { PortfolioBackLink } from '../../../../_components/portfolio-back-link';
 import { AssignMemberAssetsForm, AssignMemberAssetsFormSkeleton } from './assign-member-assets-form';
 
@@ -33,15 +34,28 @@ export default async function AssignMemberAssetsPage({
           id: asset.id,
           name: account.brandProfile?.brandName || account.displayName || [account.individualProfile?.firstName, account.individualProfile?.lastName].filter(Boolean).join(' ') || 'Account',
           type: 'Account',
+          logo: resolveDisplayImage({
+            displayImage: account.displayImage,
+            accountType: account.accountType,
+            gender: extractGenderFromDetails({
+              accountDetails: account.details,
+              individualDetails: account.individualProfile?.details,
+            }),
+          }),
         };
       }
       if (asset.type === 'application' && asset.childApplication) {
-        return { id: asset.id, name: asset.childApplication.name, type: 'Application' };
+        return { id: asset.id, name: asset.childApplication.name, type: 'Application', logo: asset.childApplication.icon ?? null };
       }
       if (asset.type === 'connection' && asset.childConnection) {
-        return { id: asset.id, name: `${asset.childConnection.application.name} · ${asset.childConnection.account.displayName || 'Account'}`, type: 'Connection' };
+        return {
+          id: asset.id,
+          name: `${asset.childConnection.application.name} · ${asset.childConnection.account.displayName || 'Account'}`,
+          type: 'Connection',
+          logo: asset.childConnection.application.icon ?? null,
+        };
       }
-      return { id: asset.id, name: 'Portfolio asset', type: asset.type };
+      return { id: asset.id, name: 'Portfolio asset', type: asset.type, logo: null };
     });
   const memberName = member.childAccount.brandProfile?.brandName || member.childAccount.displayName || [member.childAccount.individualProfile?.firstName, member.childAccount.individualProfile?.lastName].filter(Boolean).join(' ') || 'Account';
 

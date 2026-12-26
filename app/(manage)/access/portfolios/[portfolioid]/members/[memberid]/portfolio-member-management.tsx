@@ -18,6 +18,8 @@ import {
 type PortfolioRole = 'owner' | 'manager' | 'member';
 type AssignedAsset = {
   id: string;
+  assetId: string;
+  category: 'account' | 'connection' | 'application';
   title: string;
   description: string;
   iconKey: 'building' | 'application' | 'access';
@@ -54,6 +56,36 @@ export function PortfolioMemberManagement({
   const roleOptions: PortfolioRole[] = callerRole === 'owner' ? ['owner', 'manager', 'member'] : ['manager', 'member'];
   const cannotDemoteLastOwner = callerRole === 'owner' && memberRole === 'owner' && activeOwnerCount < 2;
 
+  /** Renders one category of assigned assets as a grouped card list. */
+  function renderAssignedAssetSection(title: string, assets: AssignedAsset[]) {
+    return (
+      <section className="grid gap-3" aria-label={title}>
+        <TitleSet level={3} title={title} titleClassName="text-base leading-6" />
+        <CardGroup gap={4} innerRadius={6}>
+          {assets.length ? assets.map((asset) => (
+            <CardGroupItem
+              key={asset.id}
+              href={`/access/portfolio/${encodeURIComponent(portfolioId)}/assignment?member_id=${encodeURIComponent(memberId)}&asset_id=${encodeURIComponent(asset.assetId)}`}
+              title={asset.title}
+              description={asset.description}
+              iconKey={asset.profileImage ? undefined : asset.iconKey}
+              leading={asset.profileImage ? (
+                <LetterDisplayImage
+                  src={asset.profileImage.src.includes('/_plain_') ? null : asset.profileImage.src}
+                  displayName={asset.profileImage.displayName}
+                  alt={asset.profileImage.displayName}
+                  className="h-11 w-11 shrink-0 rounded-full"
+                />
+              ) : undefined}
+            />
+          )) : (
+            <CardGroupItem title={`No ${title.toLowerCase()}`} description={`No ${title.toLowerCase()} are assigned to this member.`} />
+          )}
+        </CardGroup>
+      </section>
+    );
+  }
+
   function handleRoleSave() {
     setError(null);
     startRoleTransition(async () => {
@@ -67,42 +99,19 @@ export function PortfolioMemberManagement({
     <div className="grid gap-6">
       <section className="grid gap-3">
         <TitleSet level={2} title="Assigned assets" subtitle={`Assets this member can access in the portfolio.`} titleClassName="text-lg leading-7" subtitleClassName="text-sm leading-6" />
-        <CardGroup gap={4} innerRadius={6}>
-          {canManage && (
+        {canManage && <CardGroup gap={4} innerRadius={6}>
             <CardGroupItem
               href={`/access/portfolios/${encodeURIComponent(portfolioId)}/members/${encodeURIComponent(memberId)}/assign`}
               title={`Assign assets to ${memberName}`}
               description="Grant this member access to assets in the portfolio."
               iconKey="access"
             />
-          )}
-          {assignedAssets.length > 0 ? assignedAssets.map((asset) => (
-                <CardGroupItem
-                  key={asset.id}
-                  className="h-full min-h-[76px] !cursor-default"
-                  title={asset.title}
-                  description={asset.description}
-                  iconKey={asset.profileImage ? undefined : asset.iconKey}
-                  leading={asset.profileImage ? (
-                    <LetterDisplayImage
-                      src={asset.profileImage.src.includes('/_plain_') ? null : asset.profileImage.src}
-                      displayName={asset.profileImage.displayName}
-                      alt={asset.profileImage.displayName}
-                      className="h-11 w-11 shrink-0 rounded-full"
-                    />
-                  ) : undefined}
-                />
-          )) : (
-            <CardGroupItem children={() => (
-              <div className="w-full">
-                <span className="block font-medium">No assigned assets</span>
-                <span className="mt-1 block text-sm text-muted-foreground">
-                  {memberName} does not have any active asset grants in this portfolio.
-                </span>
-              </div>
-            )} />
-          )}
-        </CardGroup>
+          </CardGroup>}
+        <div className="grid gap-5">
+          {renderAssignedAssetSection('Assigned accounts', assignedAssets.filter((asset) => asset.category === 'account'))}
+          {renderAssignedAssetSection('Assigned connections', assignedAssets.filter((asset) => asset.category === 'connection'))}
+          {renderAssignedAssetSection('Assigned applications', assignedAssets.filter((asset) => asset.category === 'application'))}
+        </div>
       </section>
 
       {canManage && <section className="grid gap-3">

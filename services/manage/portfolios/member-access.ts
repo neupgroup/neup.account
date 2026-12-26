@@ -1,11 +1,12 @@
 import prisma from '@neup/core/database/prisma';
 
 /** Returns active portfolio-scoped Access grants for one portfolio member. */
-export async function getPortfolioMemberAccess(portfolioId: string, memberId: string) {
+export async function getPortfolioMemberAccess(portfolioId: string, memberId: string, assetId?: string) {
   return prisma.access.findMany({
     where: {
       parentPortfolioId: portfolioId,
       memberId,
+      ...(assetId ? { assetId } : {}),
       status: 'active',
     },
     orderBy: [{ assignedOn: 'desc' }, { id: 'asc' }],
@@ -26,7 +27,7 @@ export async function getPortfolioMemberAccess(portfolioId: string, memberId: st
         },
       },
       assetApplication: { select: { id: true, name: true, description: true, icon: true } },
-      assetConnection: { select: { id: true, displayName: true } },
+      assetConnection: { select: { id: true, displayName: true, displayImage: true, accountType: true, details: true } },
     },
   });
 }

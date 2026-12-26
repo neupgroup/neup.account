@@ -46,6 +46,8 @@ export default async function PortfolioMemberAccessPage({ params }: PageProps) {
       const displayName = account.displayName || name;
       return {
         id: grant.id,
+        assetId: grant.assetId,
+        category: 'account' as const,
         title: name,
         description: `Account · ${grant.roleName || grant.role.name}`,
         iconKey: 'building' as const,
@@ -62,21 +64,40 @@ export default async function PortfolioMemberAccessPage({ params }: PageProps) {
     if (grant.assetApplication) {
       return {
         id: grant.id,
+        assetId: grant.assetId,
+        category: 'application' as const,
         title: grant.assetApplication.name,
         description: `Application · ${grant.roleName || grant.role.name}`,
         iconKey: 'application' as const,
+        profileImage: {
+          src: grant.assetApplication.icon || '',
+          displayName: grant.assetApplication.name,
+        },
       };
     }
     if (grant.assetConnection) {
+      const connectionImage = resolveDisplayImage({
+        displayImage: grant.assetConnection.displayImage,
+        accountType: grant.assetConnection.accountType,
+        gender: extractGenderFromDetails({ accountDetails: grant.assetConnection.details }),
+      });
       return {
         id: grant.id,
+        assetId: grant.assetId,
+        category: 'connection' as const,
         title: grant.assetConnection.displayName || 'Connection',
         description: `Connection · ${grant.roleName || grant.role.name}`,
         iconKey: 'access' as const,
+        profileImage: {
+          src: connectionImage,
+          displayName: grant.assetConnection.displayName || 'Connection',
+        },
       };
     }
     return {
       id: grant.id,
+      assetId: grant.assetId,
+      category: 'account' as const,
       title: 'Portfolio asset',
       description: grant.roleName || grant.role.name,
       iconKey: 'access' as const,

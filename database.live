@@ -353,14 +353,6 @@ Fields:
 .. account_id references accounts.id;
 .. target_account_id references accounts.id;
 
-Table: portfolios, Model: Portfolio
-Fields:
-> id: String, primary key, default: gen_random_uuid();
-> name: String;
-> created_on: DateTime, default: now();
-> account_id: String, nullable, unique;
-.. account_id references accounts.id;
-
 Table: assets, Model: Asset
 Fields:
 > id: String, primary key, default: gen_random_uuid();

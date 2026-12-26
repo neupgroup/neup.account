@@ -18,7 +18,6 @@ model Account {
   details         Json?
   createdAt       DateTime @default(now())
   linkedAccountId String?
-  portfolio       Portfolio?
   assets Asset[] @relation("AssetChildAccount")
   parentAssets Asset[] @relation("AssetParentAccount")
   memberAccounts          Member[]          @relation("PortfolioMemberAccount")
@@ -71,17 +70,6 @@ model Integration {
   @@index([connectedBy], map: "integrations_connected_by_idx")
   @@index([ownerId], map: "integrations_owner_id_idx")
   @@map("integrations")
-}
-
-model Portfolio {
-  id        String   @id @default(uuid())
-  name      String
-  createdOn DateTime @default(now()) @map("created_on")
-  accountId String?  @unique(map: "portfolios_account_id_key") @map("account_id")
-
-  account Account? @relation(fields: [accountId], references: [id], onDelete: SetNull, map: "portfolios_account_id_fkey")
-
-  @@map("portfolios")
 }
 
 model Asset {

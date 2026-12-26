@@ -50,17 +50,21 @@ export async function switchToBrand(brandId: string): Promise<{ success: boolean
   try {
     await cleanupExpiredAccessModel();
 
-    const ownership = await prisma.access.findFirst({
-      where: {
-        memberAccountId: personalAccountId,
-        assetAccountId: brandId,
-        status: 'active',
-        role: { appId: 'neup.account' },
-        assetAccount: { accountType: 'brand' },
-      },
-      select: { id: true },
-    });
-    if (!ownership) return { success: false, error: 'Account not found or not owned by you.' };
+    const [brand, grant] = await Promise.all([
+      prisma.account.findFirst({
+        where: { id: brandId, accountType: 'brand' },
+        select: { id: true },
+      }),
+      prisma.access.findFirst({
+        where: {
+          memberAccountId: personalAccountId,
+          assetAccountId: brandId,
+          status: 'active',
+        },
+        select: { id: true },
+      }),
+    ]);
+    if (!brand || !grant) return { success: false, error: 'Account not found or not accessible.' };
 
     await logActivity(personalAccountId, activityAction.accountSwitch(), 'Success', undefined, personalAccountId, undefined, [{ targetAccountId: brandId }]);
     revalidatePath('/');
@@ -82,17 +86,21 @@ export async function switchToDependent(dependentId: string): Promise<{ success:
   try {
     await cleanupExpiredAccessModel();
 
-    const ownership = await prisma.access.findFirst({
-      where: {
-        memberAccountId: personalAccountId,
-        parentAccountId: dependentId,
-        roleId: 'account.guardian',
-        status: 'active',
-        role: { appId: 'neup.account' },
-      },
-      select: { id: true },
-    });
-    if (!ownership) return { success: false, error: 'Dependent account not found or not owned by you.' };
+    const [dependent, grant] = await Promise.all([
+      prisma.account.findFirst({
+        where: { id: dependentId, accountType: 'dependent' },
+        select: { id: true },
+      }),
+      prisma.access.findFirst({
+        where: {
+          memberAccountId: personalAccountId,
+          assetAccountId: dependentId,
+          status: 'active',
+        },
+        select: { id: true },
+      }),
+    ]);
+    if (!dependent || !grant) return { success: false, error: 'Dependent account not found or not accessible.' };
 
     await logActivity(personalAccountId, activityAction.accountSwitch(), 'Success', undefined, personalAccountId, undefined, [{ targetAccountId: dependentId }]);
     revalidatePath('/');

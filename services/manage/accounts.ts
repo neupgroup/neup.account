@@ -97,14 +97,12 @@ export type AccessibleAccount = StoredAccount & {
     active: boolean;
 };
 
-
 /**
  * Function getAccessibleAccounts.
  *
- * Returns owner accounts that granted access to the current personal account.
- * Each access row stores the member account in member_id and its owner in parent_id.
+ * Returns account assets granted to the current working account.
  */
-export async function getAccessibleAccounts(): Promise<AccessibleAccount[]> {
+export async function getAccessibleAccounts(workingProfile?: string | null): Promise<AccessibleAccount[]> {
     /**
      * ::neup.documentation::manage-accounts-get-accessible-accounts
      * ::function getAccessibleAccounts()
@@ -125,66 +123,58 @@ export async function getAccessibleAccounts(): Promise<AccessibleAccount[]> {
      *
      * ::end
      */
-    const personalAccountId = await getPersonalAccountId();
-    if (!personalAccountId) return [];
+    const accountId = workingProfile ?? await getPersonalAccountId();
+    if (!accountId) return [];
 
     try {
         const grants = await prisma.access.findMany({
             where: {
-                memberAccountId: personalAccountId,
-                parentAccountId: { not: personalAccountId },
+                memberAccountId: accountId,
+                assetAccountId: { not: null },
                 status: 'active',
-                role: { appId: 'neup.account' },
             },
+            select: { assetAccountId: true },
+        });
+        const accessibleAccountIds = Array.from(new Set(
+            grants
+                .map((grant) => grant.assetAccountId)
+                .filter((id): id is string => Boolean(id) && id !== accountId),
+        ));
+        if (accessibleAccountIds.length === 0) return [];
+
+        const accessibleAccounts = await prisma.account.findMany({
+            where: { id: { in: accessibleAccountIds } },
             select: {
-                parentAccount: {
-                    select: {
-                        id: true,
-                        displayName: true,
-                        displayImage: true,
-                        details: true,
-                        accountType: true,
-                        individualProfile: { select: { details: true } },
-                        neupIds: { where: { isPrimary: true }, select: { neupId: true } },
-                    },
-                },
+                id: true,
+                displayName: true,
+                displayImage: true,
+                details: true,
+                accountType: true,
+                individualProfile: { select: { details: true } },
+                neupIds: { where: { isPrimary: true }, select: { neupId: true } },
             },
         });
 
-        const seen = new Set<string>();
-        const accounts = grants.map((grant) => {
-            const accessibleOwner = grant.parentAccount;
-            if (!accessibleOwner || accessibleOwner.id === personalAccountId) return null;
-            if (seen.has(accessibleOwner.id)) return null;
-            seen.add(accessibleOwner.id);
-
-            const neupId = accessibleOwner.neupIds[0]?.neupId || 'unknown';
-            const displayName = accessibleOwner.displayName || 'Unnamed Account';
-
-            const accessibleAccount: AccessibleAccount = {
-                aid: accessibleOwner.id,
+        return accessibleAccounts.map((account) => ({
+                aid: account.id,
                 def: 0,
                 sid: '',
                 skey: '',
-                neupId,
+                neupId: account.neupIds[0]?.neupId || 'unknown',
                 active: false,
-                isBrand: accessibleOwner.accountType === 'brand',
-                isDependent: accessibleOwner.accountType === 'dependent',
-                accountType: accessibleOwner.accountType,
-                displayName,
+                isBrand: account.accountType === 'brand',
+                isDependent: account.accountType === 'dependent',
+                accountType: account.accountType,
+                displayName: account.displayName || 'Unnamed Account',
                 displayPhoto: resolveDisplayImage({
-                    displayImage: accessibleOwner.displayImage,
-                    accountType: accessibleOwner.accountType,
+                    displayImage: account.displayImage,
+                    accountType: account.accountType,
                     gender: extractGenderFromDetails({
-                        accountDetails: accessibleOwner.details,
-                        individualDetails: accessibleOwner.individualProfile?.details,
+                        accountDetails: account.details,
+                        individualDetails: account.individualProfile?.details,
                     }),
                 }),
-            };
-            return accessibleAccount;
-        });
-
-        return accounts.filter((acc): acc is AccessibleAccount => acc !== null);
+            }));
 
     } catch (error) {
         await logError('database', error, 'getAccessibleAccounts');
@@ -276,19 +266,17 @@ export async function getAccessableAccountIds(accountId: string): Promise<string
         const grants = await prisma.access.findMany({
             where: {
                 memberAccountId: accountId,
-                parentAccountId: { not: accountId },
+                assetAccountId: { not: null },
                 status: 'active',
-                role: {
-                    appId: 'neup.account',
-                },
             },
-            select: { parentAccountId: true },
-            distinct: ['parentAccountId'],
+            select: { assetAccountId: true },
         });
 
-        return grants
-            .map((g) => g.parentAccountId)
-            .filter((id): id is string => typeof id === 'string' && id.length > 0);
+        return Array.from(new Set(
+            grants
+                .map((grant) => grant.assetAccountId)
+                .filter((id): id is string => Boolean(id) && id !== accountId),
+        ));
     } catch (error) {
         await logError('database', error, `getAccessableAccountIds:${accountId}`);
         return [];

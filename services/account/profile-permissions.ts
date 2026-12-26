@@ -150,12 +150,8 @@ export async function hasProfileDisplayPermission(
     const accountAccess = await prisma.access.findFirst({
       where: {
         memberAccountId: personalAccountId,
+        assetAccountId: targetAccountId,
         status: 'active',
-        OR: [
-          { parentAccountId: targetAccountId },
-          { assetAccountId: targetAccountId },
-        ],
-        role: { appId: 'neup.account' },
       },
       select: { id: true },
     });

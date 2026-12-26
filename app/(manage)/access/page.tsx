@@ -113,7 +113,7 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
   const canBlockUsers = true;
   const accountsToShow =
     canViewManageAccounts && accessContext.isSelf && accessContext.isWorkingAsSignedIn
-      ? await getAccessibleAccounts()
+      ? await getAccessibleAccounts(accessContext.workingProfile ?? accessContext.signedInProfile)
       : [];
   const directAccountAssets = await getDirectAccountAssets(selectedAccountId);
   const childHrefContext = {

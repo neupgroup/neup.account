@@ -98,6 +98,7 @@ export async function createBrandAccount(
     data: z.infer<typeof brandCreationSchema>,
     managerAccountId?: string | null,
     geolocation?: string,
+    portfolioId?: string,
 ) {
     const ownerAccountId = await getPersonalAccountId();
     if (!ownerAccountId || (managerAccountId && managerAccountId !== ownerAccountId)) {
@@ -113,6 +114,24 @@ export async function createBrandAccount(
     }
 
     const actorAccountId = ownerAccountId;
+
+    if (portfolioId) {
+        const portfolio = await prisma.portfolio.findUnique({
+            where: { id: portfolioId },
+            select: {
+                accountId: true,
+                members: {
+                    where: { childAccountId: ownerAccountId, status: 'active' },
+                    select: { role: true },
+                    take: 1,
+                },
+            },
+        });
+        const memberRole = portfolio?.members[0]?.role;
+        if (!portfolio || (portfolio.accountId !== ownerAccountId && memberRole !== 'owner' && memberRole !== 'manager')) {
+            return { success: false, error: 'You do not have permission to add an account to this portfolio.' };
+        }
+    }
 
     const validation = brandCreationSchema.safeParse(data);
     if (!validation.success) {
@@ -219,6 +238,17 @@ export async function createBrandAccount(
                 },
             });
 
+            if (portfolioId) {
+                await tx.asset.create({
+                    data: {
+                        parentPortfolioId: portfolioId,
+                        type: 'account',
+                        childAccountId: account.id,
+                        status: 'active',
+                    },
+                });
+            }
+
             return account.id;
         });
 
@@ -231,6 +261,10 @@ export async function createBrandAccount(
             geolocation
         );
         revalidatePath(`/access?selectedProfile=${ownerAccountId}`);
+        if (portfolioId) {
+            revalidatePath('/access');
+            revalidatePath('/access/accounts');
+        }
 
         return { success: true };
 

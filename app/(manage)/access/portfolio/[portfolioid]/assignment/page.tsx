@@ -10,7 +10,7 @@ import { getAccountPortfolio } from '@/services/manage/portfolios';
 import { getPortfolioMemberAccess } from '@/services/manage/portfolios/member-access';
 import { LetterDisplayImage } from '@/components/elements/letterDisplayImage';
 import { extractGenderFromDetails, resolveDisplayImage } from '@/inapp/display-image';
-import { PortfolioBackLink } from '../../../portfolios/_components/portfolio-back-link';
+import { PortfolioBackLink } from '../../../_components/portfolio-back-link';
 import { RemoveMemberButton } from '../../../_components/remove-member-button';
 import { removePortfolioAssetAccessForMember } from '@/services/manage/portfolios/asset-actions';
 
@@ -81,7 +81,7 @@ export default async function PortfolioAssetAssignmentPage({
 
   return (
     <main className="grid gap-6">
-      <PortfolioBackLink href={`/access/portfolios/${encodeURIComponent(portfolio.id)}/members/${encodeURIComponent(member.id)}`} />
+      <PortfolioBackLink href={`/access/team/${encodeURIComponent(member.id)}?portfolio=${encodeURIComponent(portfolio.id)}`} />
       <TitleSet level={1} title="Access Assignment" subtitle="Review the member, asset, and roles in this assignment." titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" />
       <section className="grid gap-3" aria-label="Member">
         <TitleSet level={2} title="Member" titleClassName="text-lg leading-7" />
@@ -99,7 +99,7 @@ export default async function PortfolioAssetAssignmentPage({
                 confirmTitle="Remove this member from the asset?"
                 confirmDescription={`${memberName} will lose all roles and access grants for ${assetName}. Their portfolio membership and access to other assets will remain.`}
                 action={removePortfolioAssetAccessForMember.bind(null, portfolio.id, member.id, assetId)}
-                redirectTo={`/access/portfolios/${encodeURIComponent(portfolio.id)}/members/${encodeURIComponent(member.id)}`}
+                redirectTo={`/access/team/${encodeURIComponent(member.id)}?portfolio=${encodeURIComponent(portfolio.id)}`}
                 variant="outline"
                 triggerContent={(
                   <div className="flex w-full items-center justify-between gap-4 text-left text-card-foreground">

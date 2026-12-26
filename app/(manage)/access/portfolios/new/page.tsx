@@ -4,7 +4,7 @@ import { TitleSet } from '@neup/components/elements/titleset';
 import { formMetadata } from '@neup/core/metadata';
 import { getPersonalAccountId } from '@/services/account/verify';
 import { PortfolioForm } from './portfolio-form';
-import { PortfolioBackLink } from '../_components/portfolio-back-link';
+import { PortfolioBackLink } from '../../_components/portfolio-back-link';
 
 export const metadata: Metadata = formMetadata({ title: 'Create Portfolio' });
 

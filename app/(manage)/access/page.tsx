@@ -7,7 +7,7 @@ import { AccessibleAccountsList } from './_components/accessible-accounts-list';
 import { getUserProfile } from '@/services/user';
 import { getAccessibleAccounts } from '@/services/manage/accounts';
 import { getDirectAccountAssets } from '@/services/manage/account-assets';
-import { getAccountPortfolios } from '@/services/manage/portfolios';
+import { getAccountPortfolio, getAccountPortfolios } from '@/services/manage/portfolios';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
 import { formMetadata } from '@neup/core/metadata';
 import { getPersonalAccountId } from '@/services/account/verify';
@@ -22,7 +22,9 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
   const { portfolio, selectedProfile } = await searchParams;
 
   if (portfolio) {
-    return formMetadata({ title: 'Access, Not Found' });
+    const accountId = await getPersonalAccountId();
+    const selectedPortfolio = accountId ? await getAccountPortfolio(accountId, portfolio) : null;
+    return formMetadata({ title: selectedPortfolio ? `Access, ${selectedPortfolio.name}` : 'Access and Controls' });
   }
 
   if (selectedProfile) {
@@ -67,10 +69,6 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
     mode,
     workingProfile,
   } = await searchParams;
-
-  if (parentPortfolioId) {
-    notFound();
-  }
 
   let accessContext = await resolveAccessProfileContext({
     selectedProfile,
@@ -136,6 +134,78 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
     mode,
     workingProfile,
   };
+
+  if (parentPortfolioId) {
+    const portfolio = await getAccountPortfolio(accessContext.signedInProfile, parentPortfolioId);
+    if (!portfolio) notFound();
+    const portfolioHref = (pathname: string) => buildAccessHref(`${pathname}?portfolio=${encodeURIComponent(portfolio.id)}`, childHrefContext);
+    const portfolioAccounts = portfolio.assets.filter((asset) => asset.type === 'account').length;
+    const portfolioConnections = portfolio.assets.filter((asset) => asset.type === 'connection').length;
+    const portfolioApplications = portfolio.assets.filter((asset) => asset.type === 'application').length;
+
+    return (
+      <main className="grid gap-8">
+        <TitleSet
+          level={1}
+          title="Access and Controls"
+          subtitle={`Manage the access and control of Portfolio ${portfolio.name}.`}
+          titleClassName="text-2xl leading-8"
+          subtitleClassName="text-sm leading-6"
+        />
+        <section className="space-y-2">
+          <TitleSet level={2} title="Members" subtitle={`${portfolio.members.length} members in this portfolio.`} titleClassName="text-lg leading-7" subtitleClassName="text-sm leading-6" />
+          <CardGroup>
+            <CardGroupItem href={portfolioHref('/access/team')} iconKey="access" title="Team" description="View and manage portfolio members." />
+          </CardGroup>
+        </section>
+        <section className="space-y-2">
+          <TitleSet level={2} title="Assets" subtitle={`${portfolio.assets.length} assets in this portfolio.`} titleClassName="text-lg leading-7" subtitleClassName="text-sm leading-6" />
+          <CardGroup>
+            <CardGroupItem href={portfolioHref('/access/accounts')} iconKey="building" title="Accounts" description={`${portfolioAccounts} ${portfolioAccounts === 1 ? 'account' : 'accounts'} in this portfolio.`} />
+            <CardGroupItem href={portfolioHref('/access/connections')} iconKey="appWindow" title="Connections" description={`${portfolioConnections} ${portfolioConnections === 1 ? 'connection' : 'connections'} in this portfolio.`} />
+            <CardGroupItem href={portfolioHref('/access/applications')} iconKey="application" title="Applications" description={`${portfolioApplications} ${portfolioApplications === 1 ? 'application' : 'applications'} in this portfolio.`} />
+          </CardGroup>
+        </section>
+        <section className="space-y-2">
+          <TitleSet level={2} title="Manage Portfolio" subtitle="Update portfolio details and settings." titleClassName="text-lg leading-7" subtitleClassName="text-sm leading-6" />
+          <CardGroup>
+            <CardGroupItem href={portfolioHref('/access/edit')} iconKey="access" title="Edit details" description="Change the portfolio name and basic details." />
+            <CardGroupItem href={portfolioHref('/access/security')} iconKey="verification" title="Security" description="Review who can access this portfolio." />
+            <CardGroupItem href={portfolioHref('/access/payments')} iconKey="payment" title="Payments" description="Review payment settings for this portfolio." />
+          </CardGroup>
+        </section>
+        {(showLinkedAccounts || canCreateBrand) && (
+          <section className="space-y-2">
+            <TitleSet
+              level={2}
+              title="Link & Create Accounts"
+              subtitle="Link other accounts or create a brand account for your profile."
+              titleClassName="text-lg leading-7"
+              subtitleClassName="text-sm leading-6"
+            />
+            <CardGroup>
+              {showLinkedAccounts && (
+                <CardGroupItem
+                  href={buildAccessHref('/access/link', childHrefContext)}
+                  iconKey="access"
+                  title="Link Other Accounts"
+                  description="Connect third-party platforms like WhatsApp."
+                />
+              )}
+              {canCreateBrand && (
+                <CardGroupItem
+                  href={portfolioHref('/access/createAccount?type=brand')}
+                  iconKey="building"
+                  title="Create Brand Account"
+                  description="Set up a new profile for a business or organization."
+                />
+              )}
+            </CardGroup>
+          </section>
+        )}
+      </main>
+    );
+  }
 
   return (
     <main className="grid gap-8">
@@ -276,7 +346,7 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
               portfoliosToShow.map((portfolio) => (
                 <CardGroupItem
                   key={portfolio.id}
-                  href={`/access/portfolios/${encodeURIComponent(portfolio.id)}`}
+                  href={`/access?portfolio=${encodeURIComponent(portfolio.id)}`}
                   iconKey="building"
                   title={portfolio.name}
                   description={`${portfolio._count.assets} ${portfolio._count.assets === 1 ? 'asset' : 'assets'} · ${portfolio._count.members} ${portfolio._count.members === 1 ? 'member' : 'members'}`}

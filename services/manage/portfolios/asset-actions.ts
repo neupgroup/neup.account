@@ -126,8 +126,8 @@ export async function removePortfolioAccountAsset(portfolioId: string, assetId: 
 
   revalidatePath('/access/portfolios');
   revalidatePath('/access');
-  revalidatePath(`/access/portfolios/${encodeURIComponent(portfolioId)}/accounts`);
-  revalidatePath(`/access/portfolios/${encodeURIComponent(portfolioId)}/accounts/${encodeURIComponent(movedAccountId)}`);
+  revalidatePath('/access/accounts');
+  revalidatePath(`/access/accounts/${encodeURIComponent(movedAccountId)}`);
   return { success: true };
 }
 
@@ -190,7 +190,7 @@ export async function assignPortfolioAccountAsset(input: {
   });
 
   revalidatePath('/access');
-  revalidatePath(`/access/portfolios/${encodeURIComponent(input.portfolioId)}/accounts/${encodeURIComponent(input.assetAccountId)}`);
+  revalidatePath(`/access/accounts/${encodeURIComponent(input.assetAccountId)}`);
   return { success: true };
 }
 
@@ -264,7 +264,7 @@ export async function assignPortfolioAssetsToMember(input: {
   });
 
   revalidatePath('/access');
-  revalidatePath(`/access/portfolios/${encodeURIComponent(input.portfolioId)}/members/${encodeURIComponent(input.memberId)}`);
+  revalidatePath(`/access/team/${encodeURIComponent(input.memberId)}`);
   return { success: true };
 }
 
@@ -334,9 +334,9 @@ export async function assignPortfolioApplicationToMembers(input: {
     }
   });
 
-  revalidatePath(`/access/portfolio/${encodeURIComponent(input.portfolioId)}/applications/${encodeURIComponent(asset.id)}`);
+  revalidatePath(`/access/applications/${encodeURIComponent(asset.id)}`);
   for (const member of members) {
-    revalidatePath(`/access/portfolios/${encodeURIComponent(input.portfolioId)}/members/${encodeURIComponent(member.id)}`);
+    revalidatePath(`/access/team/${encodeURIComponent(member.id)}`);
   }
   return { success: true };
 }
@@ -369,8 +369,8 @@ export async function removePortfolioAssetAccessForMember(portfolioId: string, m
   if (result.count === 0) return { success: false, error: 'This member no longer has access to the asset.' };
 
   revalidatePath('/access');
-  revalidatePath(`/access/portfolios/${encodeURIComponent(portfolioId)}/members/${encodeURIComponent(memberId)}`);
-  revalidatePath(`/access/portfolio/${encodeURIComponent(portfolioId)}/assignment`);
+  revalidatePath(`/access/team/${encodeURIComponent(memberId)}`);
+  revalidatePath('/access/assignment');
   return { success: true };
 }
 
@@ -420,8 +420,8 @@ export async function updatePortfolioMemberRole(input: {
   if (!updated) return { success: false, error: 'The portfolio must have at least one active owner.' };
 
   revalidatePath('/access/portfolios');
-  revalidatePath(`/access/portfolios/${encodeURIComponent(input.portfolioId)}/members`);
-  revalidatePath(`/access/portfolios/${encodeURIComponent(input.portfolioId)}/members/${encodeURIComponent(input.memberId)}`);
+  revalidatePath('/access/team');
+  revalidatePath(`/access/team/${encodeURIComponent(input.memberId)}`);
   return { success: true };
 }
 
@@ -462,6 +462,6 @@ export async function removePortfolioMemberFromPortfolio(portfolioId: string, me
 
   revalidatePath('/access');
   revalidatePath('/access/portfolios');
-  revalidatePath(`/access/portfolios/${encodeURIComponent(portfolioId)}/members`);
+  revalidatePath('/access/team');
   return { success: true };
 }

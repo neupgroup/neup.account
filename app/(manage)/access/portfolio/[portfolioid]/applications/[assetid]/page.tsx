@@ -7,7 +7,7 @@ import { formMetadata } from '@neup/core/metadata';
 import { getPersonalAccountId } from '@/services/account/verify';
 import { getSelectedAccountPortfolio } from '@/services/manage/portfolios';
 import { getPortfolioAssetAccess } from '@/services/manage/portfolios/member-access';
-import { PortfolioBackLink } from '../../../../portfolios/_components/portfolio-back-link';
+import { PortfolioBackLink } from '../../../../_components/portfolio-back-link';
 
 export const metadata: Metadata = formMetadata({ title: 'Application Access' });
 
@@ -42,7 +42,7 @@ export default async function PortfolioApplicationPage({
 
   return (
     <main className="grid gap-6">
-      <PortfolioBackLink href={`/access/portfolio/${encodeURIComponent(portfolio.id)}/applications`} />
+      <PortfolioBackLink href={`/access/applications?portfolio=${encodeURIComponent(portfolio.id)}`} />
       <TitleSet
         level={1}
         title="Application Access"
@@ -74,7 +74,7 @@ export default async function PortfolioApplicationPage({
         <CardGroup gap={4} innerRadius={6}>
           {canManage && (
             <CardGroupItem
-              href={`/access/portfolio/${encodeURIComponent(portfolio.id)}/applications/${encodeURIComponent(asset.id)}/assign`}
+              href={`/access/applications/${encodeURIComponent(asset.id)}/assign?portfolio=${encodeURIComponent(portfolio.id)}`}
               title="Assign members for this application"
               description="Choose portfolio members who should get access."
               iconKey="access"
@@ -92,7 +92,7 @@ export default async function PortfolioApplicationPage({
                 title={memberName}
                 description={`Has access · ${roles.join(', ')}`}
                 iconKey="access"
-                href={`/access/portfolios/${encodeURIComponent(portfolio.id)}/members/${encodeURIComponent(member.id)}`}
+                href={`/access/team/${encodeURIComponent(member.id)}?portfolio=${encodeURIComponent(portfolio.id)}`}
               />
             );
           }) : <CardGroupItem title="No members assigned" description="Members assigned to this application will appear here." />}

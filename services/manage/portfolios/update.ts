@@ -21,7 +21,7 @@ export async function updatePortfolio(input: { portfolioId: string; name: string
 
   await prisma.portfolio.update({ where: { id: input.portfolioId }, data: { name } });
   revalidatePath('/access/portfolios');
-  revalidatePath(`/access/portfolios/${encodeURIComponent(input.portfolioId)}`);
-  revalidatePath(`/access/portfolios/${encodeURIComponent(input.portfolioId)}/edit`);
+  revalidatePath('/access');
+  revalidatePath('/access/edit');
   return { success: true as const };
 }

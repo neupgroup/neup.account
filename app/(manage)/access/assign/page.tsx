@@ -46,6 +46,8 @@ type PageProps = {
     workingProfile?: string;
     selectedProfile?: string;
     selectedAccount?: string;
+    assetAccount?: string;
+    memberAccount?: string;
   }>;
 };
 
@@ -218,11 +220,32 @@ export default async function AssignPermissionsPage({ searchParams }: PageProps)
     workingProfile,
     selectedProfile,
     selectedAccount,
+    assetAccount,
+    memberAccount,
   } = await searchParams;
   const accountId = account || member;
   const selectedProfileParam = selectedProfile ?? selectedAccount;
   const accessContext = { selectedProfile: selectedProfileParam, mode, workingProfile };
   const directOwnerContext = selectedProfileParam ?? workingProfile;
+
+  if (portfolio && assetAccount) {
+    const { getPersonalAccountId } = await import('@/services/account/verify');
+    const { getAccountPortfolio } = await import('@/services/manage/portfolios');
+    const { AssignPortfolioAccountForm } = await import('../_components/assign-portfolio-account-form');
+    const ownerId = await getPersonalAccountId();
+    const selectedPortfolio = ownerId ? await getAccountPortfolio(ownerId, portfolio) : null;
+    if (!selectedPortfolio) notFound();
+    const actor = selectedPortfolio.members.find((entry) => entry.childAccount.id === ownerId && entry.status === 'active');
+    const isOwner = selectedPortfolio.accountId === ownerId || actor?.role === 'owner';
+    const role = selectedPortfolio.accountId === ownerId ? 'owner' : actor?.role;
+    if (!role || !['owner', 'manager'].includes(role) || (memberAccount && (!isOwner || memberAccount !== ownerId))) notFound();
+    const asset = selectedPortfolio.assets.find((entry) => entry.type === 'account' && entry.childAccount?.id === assetAccount);
+    if (!asset?.childAccount) notFound();
+    const nameFor = (entry: (typeof selectedPortfolio.members)[number]) => entry.childAccount.brandProfile?.brandName || entry.childAccount.displayName || 'Account';
+    const members = selectedPortfolio.members.filter((entry) => entry.status === 'active').map((entry) => ({ accountId: entry.childAccount.id, name: nameFor(entry), role: entry.role }));
+    const selectedName = asset.childAccount.brandProfile?.brandName || asset.childAccount.displayName || 'Account';
+    return <div className="grid gap-6"><BackButton backsTo={`/access/accounts/${encodeURIComponent(assetAccount)}?portfolio=${encodeURIComponent(selectedPortfolio.id)}`} /><PageHeader photo={FALLBACK_PHOTO} displayName="Assign account" description={`Choose a portfolio member and role for ${selectedName}.`} /><AssignPortfolioAccountForm portfolioId={selectedPortfolio.id} assetAccountId={assetAccount} members={members} allowedRoles={role === 'owner' ? ['member', 'manager', 'owner'] : ['member']} initialMemberAccountId={memberAccount} /></div>;
+  }
 
   const appendAccessContext = (href: string) => {
     const [pathname, query = ''] = href.split('?', 2);

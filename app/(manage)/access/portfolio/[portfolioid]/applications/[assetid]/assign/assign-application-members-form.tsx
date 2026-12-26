@@ -29,7 +29,7 @@ export function AssignApplicationMembersForm({
     startTransition(async () => {
       const result = await assignPortfolioApplicationToMembers({ portfolioId, assetId, memberIds: selectedMemberIds });
       if (result.success) {
-        router.push(`/access/portfolio/${encodeURIComponent(portfolioId)}/applications/${encodeURIComponent(assetId)}`);
+        router.push(`/access/applications/${encodeURIComponent(assetId)}?portfolio=${encodeURIComponent(portfolioId)}`);
         router.refresh();
       } else {
         setError(result.error ?? 'Could not assign this application to the selected members.');

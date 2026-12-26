@@ -7,25 +7,29 @@ import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { formMetadata } from '@neup/core/metadata';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
 import { getDirectAccountApplication } from '@/services/manage/account-assets';
+import { getPersonalAccountId } from '@/services/account/verify';
+import { getAccountPortfolio } from '@/services/manage/portfolios';
+import { getPortfolioAssetAccess } from '@/services/manage/portfolios/member-access';
 
 export const metadata: Metadata = formMetadata({ title: 'Application Access' });
 
 type PageProps = {
   params: Promise<{ assetid: string }>;
-  searchParams: Promise<{ selectedProfile?: string; mode?: string; workingProfile?: string }>;
+  searchParams: Promise<{ selectedProfile?: string; mode?: string; workingProfile?: string; portfolio?: string }>;
 };
 
 /** Builds a route while preserving the selected access profile context. */
-function buildAccessHref(pathname: string, context: { selectedProfile: string; mode?: string; workingProfile?: string }) {
+function buildAccessHref(pathname: string, context: { selectedProfile: string; mode?: string; workingProfile?: string; portfolio?: string }) {
   const params = new URLSearchParams({ selectedProfile: context.selectedProfile });
   if (context.mode) params.set('mode', context.mode);
   if (context.workingProfile) params.set('workingProfile', context.workingProfile);
+  if (context.portfolio) params.set('portfolio', context.portfolio);
   return `${pathname}?${params.toString()}`;
 }
 
 /** Shows one application asset attached directly to the selected account. */
 export default async function AccountApplicationPage({ params, searchParams }: PageProps) {
-  const [{ assetid }, { selectedProfile, mode, workingProfile }] = await Promise.all([params, searchParams]);
+  const [{ assetid }, { selectedProfile, mode, workingProfile, portfolio: portfolioId }] = await Promise.all([params, searchParams]);
   const accessContext = await resolveAccessProfileContext({
     selectedProfile,
     workingProfile,
@@ -33,6 +37,52 @@ export default async function AccountApplicationPage({ params, searchParams }: P
     allowManagedAccountGrant: true,
   });
   if (!accessContext) notFound();
+
+  if (portfolioId) {
+    const personalAccountId = await getPersonalAccountId();
+    const portfolio = personalAccountId ? await getAccountPortfolio(personalAccountId, portfolioId) : null;
+    if (!portfolio) notFound();
+    const asset = portfolio.assets.find((entry) => entry.id === assetid && entry.type === 'application');
+    if (!asset?.childApplication) notFound();
+    const grants = await getPortfolioAssetAccess(portfolio.id, asset.id);
+    const memberRoles = new Map<string, string[]>();
+    for (const grant of grants) {
+      const roles = memberRoles.get(grant.memberId) ?? [];
+      roles.push(grant.roleName || grant.role.name);
+      memberRoles.set(grant.memberId, roles);
+    }
+    const activeMembers = portfolio.members.filter((member) => member.status === 'active' && memberRoles.has(member.id));
+    const caller = portfolio.members.find((member) => member.childAccount.id === accessContext.signedInProfile && member.status === 'active');
+    const canManage = portfolio.accountId === accessContext.signedInProfile || caller?.role === 'owner' || caller?.role === 'manager';
+    const hrefContext = { selectedProfile: accessContext.selectedProfile, mode, workingProfile, portfolio: portfolio.id };
+
+    return (
+      <main className="grid gap-6">
+        <BackButton backsTo={buildAccessHref('/access/applications', hrefContext)} />
+        <TitleSet level={1} title="Application Access" subtitle={`Application access for ${asset.childApplication.name}.`} titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" />
+        <CardGroup>
+          <CardGroupItem
+            leading={asset.childApplication.icon ? <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border bg-muted/40"><Image src={asset.childApplication.icon} alt={`${asset.childApplication.name} application icon`} width={44} height={44} unoptimized className="h-full w-full object-cover" /></span> : undefined}
+            iconKey={asset.childApplication.icon ? undefined : 'application'}
+            title={asset.childApplication.name}
+            description={asset.childApplication.description || `Application · ${asset.status}`}
+            className="!cursor-default"
+          />
+        </CardGroup>
+        {canManage && <CardGroup><CardGroupItem href={buildAccessHref(`/access/applications/${encodeURIComponent(asset.id)}/assign`, hrefContext)} iconKey="access" title="Assign members" description="Grant this application to active portfolio members." /></CardGroup>}
+        <section className="grid gap-3" aria-label="Application members">
+          <TitleSet level={2} title="Members" subtitle="Portfolio members with active access to this application." titleClassName="text-lg leading-7" subtitleClassName="text-sm leading-6" />
+          <CardGroup>
+            {activeMembers.length ? activeMembers.map((member) => {
+              const account = member.childAccount;
+              const name = account.brandProfile?.brandName || account.displayName || [account.individualProfile?.firstName, account.individualProfile?.lastName].filter(Boolean).join(' ') || 'Portfolio member';
+              return <CardGroupItem key={member.id} iconKey="access" title={name} description={`Has access · ${(memberRoles.get(member.id) ?? []).join(', ')}`} />;
+            }) : <CardGroupItem title="No members assigned" description="Members assigned to this application will appear here." />}
+          </CardGroup>
+        </section>
+      </main>
+    );
+  }
 
   const asset = await getDirectAccountApplication(accessContext.selectedProfile, assetid);
   if (!asset?.childApplication) notFound();

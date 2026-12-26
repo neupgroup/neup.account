@@ -5,7 +5,7 @@ import { formMetadata } from '@neup/core/metadata';
 import { getPersonalAccountId } from '@/services/account/verify';
 import { getAccountPortfolio } from '@/services/manage/portfolios';
 import { getPortfolioAssetAccess } from '@/services/manage/portfolios/member-access';
-import { PortfolioBackLink } from '../../../../../portfolios/_components/portfolio-back-link';
+import { PortfolioBackLink } from '../../../../../_components/portfolio-back-link';
 import { AssignApplicationMembersForm } from './assign-application-members-form';
 
 export const metadata: Metadata = formMetadata({ title: 'Assign Application Members' });
@@ -42,7 +42,7 @@ export default async function AssignApplicationMembersPage({
 
   return (
     <main className="grid gap-6">
-      <PortfolioBackLink href={`/access/portfolio/${encodeURIComponent(portfolio.id)}/applications/${encodeURIComponent(asset.id)}`} />
+      <PortfolioBackLink href={`/access/applications/${encodeURIComponent(asset.id)}?portfolio=${encodeURIComponent(portfolio.id)}`} />
       <TitleSet
         level={1}
         title={`Assign ${asset.childApplication.name}`}

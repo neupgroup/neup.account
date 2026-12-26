@@ -11,6 +11,8 @@ import { permission } from '@neup/logica/permission';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
 import { getPersonalAccountId } from '@/services/account/verify';
 import { isSelfIndividualOrDependentAccount } from '@/services/manage/people/access-policy';
+import { getAccountPortfolio } from '@/services/manage/portfolios';
+import { TitleSet } from '@neup/components/elements/titleset';
 
 export const metadata: Metadata = formMetadata({ title: 'Applications Connected' });
 
@@ -19,7 +21,7 @@ const pagePermissions = [
 ];
 
 type PageProps = {
-  searchParams: Promise<{ selectedProfile?: string; mode?: string; workingProfile?: string; application?: string }>;
+  searchParams: Promise<{ selectedProfile?: string; mode?: string; workingProfile?: string; application?: string; portfolio?: string }>;
 };
 
 function buildAccessHref(
@@ -61,7 +63,7 @@ function AccessSummary({ accessCount }: { accessCount: number }) {
 }
 
 export default async function ConnectionPage({ searchParams }: PageProps) {
-  const { selectedProfile, mode, workingProfile, application } = await searchParams;
+  const { selectedProfile, mode, workingProfile, application, portfolio: portfolioId } = await searchParams;
   const personalAccountId = await getPersonalAccountId();
   const isViewingOwnIndividualOrDependent = Boolean(
     personalAccountId &&
@@ -80,6 +82,31 @@ export default async function ConnectionPage({ searchParams }: PageProps) {
   }
 
   const hrefContext = { selectedProfile: accessContext.selectedProfile, mode, workingProfile };
+  if (portfolioId && personalAccountId) {
+    const portfolio = await getAccountPortfolio(personalAccountId, portfolioId);
+    if (!portfolio) notFound();
+    const connections = portfolio.assets.filter((asset) => asset.type === 'connection' && asset.childConnection);
+    return (
+      <div className="grid gap-8">
+        <BackButton backsTo={buildAccessHref(`/access?portfolio=${encodeURIComponent(portfolio.id)}`, hrefContext)} />
+        <TitleSet level={1} title={`${portfolio.name} · Connections`} subtitle="Connections added to this portfolio." titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" />
+        {connections.length ? (
+          <CardGroup>
+            {connections.map((asset) => (
+              <CardGroupItem
+                key={asset.id}
+                iconKey="appWindow"
+                title={asset.childConnection!.application.name}
+                description={`Connected to ${asset.childConnection!.account.displayName || 'account'} · ${asset.status}`}
+              />
+            ))}
+          </CardGroup>
+        ) : (
+          <CardGroup><CardGroupItem title="No connections in this portfolio" description="Connections added to this portfolio will appear here." /></CardGroup>
+        )}
+      </div>
+    );
+  }
   const allConnections = await getConnectionPageData(accessContext.selectedProfile, {
     skipPermissionCheck: isViewingOwnIndividualOrDependent,
   });

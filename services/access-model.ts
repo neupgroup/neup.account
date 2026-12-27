@@ -88,14 +88,39 @@ export async function ensureAccessMember(tx: Tx, input: ParentRef & {
   childAccountId: string;
   role?: TeamMemberRole;
 }) {
-  const childAccount = input.role
-    ? null
-    : await tx.account.findUnique({ where: { id: input.childAccountId }, select: { accountType: true } });
+  const [parentAccount, childAccount] = await Promise.all([
+    tx.account.findUnique({ where: { id: input.parentAccountId }, select: { accountType: true } }),
+    tx.account.findUnique({ where: { id: input.childAccountId }, select: { accountType: true } }),
+  ]);
+  if (!parentAccount || !childAccount) throw new Error('Membership accounts must exist.');
+
   const defaultRole: TeamMemberRole = input.role ?? (
     input.childAccountId === input.parentAccountId
-      ? childAccount?.accountType === 'individual' ? 'self' : childAccount?.accountType === 'brand' ? 'owner' : childAccount?.accountType === 'dependent' ? 'dependent' : 'assistant'
-      : childAccount?.accountType === 'brand' ? 'owner' : 'assistant'
+      ? childAccount.accountType === 'individual' ? 'self' : childAccount.accountType === 'brand' ? 'owner' : childAccount.accountType === 'dependent' ? 'dependent' : 'assistant'
+      : parentAccount.accountType === 'dependent' && childAccount.accountType === 'individual' ? 'guardian' : 'assistant'
   );
+
+  const isRootMembership = input.parentAccountId === input.childAccountId;
+  const roleMatchesAccountType = defaultRole === 'assistant' || defaultRole === 'manager'
+    || (defaultRole === 'self' && isRootMembership && parentAccount.accountType === 'individual')
+    || (defaultRole === 'owner' && parentAccount.accountType === 'brand')
+    || (defaultRole === 'guardian' && parentAccount.accountType === 'dependent' && childAccount.accountType === 'individual')
+    || (defaultRole === 'dependent' && isRootMembership && parentAccount.accountType === 'dependent');
+  if (!roleMatchesAccountType) {
+    throw new Error(`The ${defaultRole} membership role is not valid for a ${parentAccount.accountType} account.`);
+  }
+
+  if (defaultRole === 'owner' || defaultRole === 'guardian') {
+    const existingPrimary = await tx.member.findFirst({
+      where: {
+        parentAccountId: input.parentAccountId,
+        role: defaultRole,
+        accountId: { not: input.childAccountId },
+      },
+      select: { id: true },
+    });
+    if (existingPrimary) throw new Error(`This ${parentAccount.accountType} account already has its ${defaultRole}.`);
+  }
 
   return tx.member.upsert({
     where: {

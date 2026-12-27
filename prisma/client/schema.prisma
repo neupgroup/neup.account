@@ -118,7 +118,7 @@ model Member {
 
   @@unique([parentAccountId, id], map: "members_parent_id_id_key")
   @@unique([parentAccountId, accountId], map: "members_parent_id_account_id_key")
-  @@unique([parentAccountId], where: raw("role IN ('self', 'owner', 'guardian')"), map: "members_single_primary_role_per_parent")
+  @@unique([parentAccountId], where: raw("role IN ('owner', 'guardian')"), map: "members_single_primary_role_per_parent")
   @@index([accountId], map: "members_account_id_idx")
   @@map("members")
 }

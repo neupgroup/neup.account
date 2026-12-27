@@ -15,7 +15,7 @@ This guide describes the current account-owned permission model. `Account` owns 
 - `added_on`: membership creation time.
 
 The `(parent_id, account_id)` pair is unique. An account can belong to different parent accounts through separate member rows.
-Each account may have at most one primary membership role among `self`, `owner`, and `guardian`. Individual roots use `self`, brand roots use `owner`, and dependent roots use `dependent`; their authorized team members use `manager` or `assistant`.
+`owner` is reserved for one owner membership on a brand account, and `guardian` is reserved for one guardian membership on a dependent account. Individual `self` authority is derived from the authenticated account ID and cannot be invited or removed as a team member. Dependent accounts have a separate `dependent` root role; their authorized team members use `manager` or `assistant`.
 
 ## Asset
 

@@ -878,18 +878,25 @@ export async function removeDirectMember(
   const accessTo = selectedAccountId;
 
   try {
-    await prisma.member.deleteMany({
-      where: {
-        parentAccountId: accessTo,
-        accountId: memberAccountId,
-      },
+    const removal = await prisma.$transaction(async (tx) => {
+      const removedMember = await tx.member.deleteMany({
+        where: {
+          parentAccountId: accessTo,
+          accountId: memberAccountId,
+          role: { notIn: ['self', 'owner', 'guardian', 'dependent'] },
+        },
+      });
+      if (removedMember.count === 1) {
+        await tx.access.deleteMany({
+          where: {
+            memberAccountId,
+            parentAccountId: accessTo,
+          },
+        });
+      }
+      return removedMember;
     });
-    await prisma.access.deleteMany({
-      where: {
-        memberAccountId,
-        parentAccountId: accessTo,
-      },
-    });
+    if (removal.count !== 1) return { success: false, error: 'This account role cannot be removed.' };
 
     await logActivity(accessTo, `Removed all direct access for ${memberAccountId}`, 'Success');
     revalidatePath('/access');

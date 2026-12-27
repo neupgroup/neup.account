@@ -387,7 +387,7 @@ Fields:
 > status: MemberStatus(invited, active, inactive, paused);
 > details: Json;
 > role: MemberRole(self, owner, guardian, manager, assistant, dependent);
-.. at most one membership per parent may have a primary role of self, owner, or guardian;
+.. at most one owner membership per brand parent and one guardian membership per dependent parent; individual self is derived from the authenticated account;
 > added_on: DateTime;
 .. parent_id references accounts.id;
 .. account_id references accounts.id;

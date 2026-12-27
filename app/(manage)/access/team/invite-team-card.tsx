@@ -32,7 +32,8 @@ export function InviteTeamCard({ canInvite, href }: {
     setInviteMessage(null);
     startInviting(async () => {
       const selectedProfile = searchParams.get('selectedProfile') ?? searchParams.get('selectedAccount') ?? searchParams.get('workingProfile');
-      const results = await Promise.all(suggestionState.selectedSuggestions.map((suggestion) => inviteDirectMember(suggestion.accountId, selectedProfile)));
+      const workingProfile = searchParams.get('workingProfile');
+      const results = await Promise.all(suggestionState.selectedSuggestions.map((suggestion) => inviteDirectMember(suggestion.accountId, selectedProfile, workingProfile)));
       const failed = results.filter((result) => !result.success).length;
       setInviteMessage(failed ? `${results.length - failed} invited, ${failed} failed. ${results.find((result) => !result.success)?.error ?? ''}` : `Invitation${results.length === 1 ? '' : 's'} sent.`);
     });

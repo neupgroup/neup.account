@@ -22,6 +22,7 @@ import { Prisma } from '@neup/core/database/prisma';
  * ::end
  */
 type Tx = Prisma.TransactionClient;
+type TeamMemberRole = 'self' | 'owner' | 'guardian' | 'manager' | 'assistant' | 'dependent';
 
 type ParentRef = { parentAccountId: string };
 
@@ -33,6 +34,7 @@ type AssetChildRef =
 export type AccessGrantInput = ParentRef & AssetChildRef & {
   memberAccountId: string;
   roleId: string;
+  memberRole?: TeamMemberRole;
   accessApplicationId?: string | null;
   isTemporary?: Date | null;
   details?: Prisma.InputJsonValue;
@@ -84,7 +86,17 @@ export async function cleanupExpiredAccessModel(tx: Tx = prisma) {
 
 export async function ensureAccessMember(tx: Tx, input: ParentRef & {
   childAccountId: string;
+  role?: TeamMemberRole;
 }) {
+  const childAccount = input.role
+    ? null
+    : await tx.account.findUnique({ where: { id: input.childAccountId }, select: { accountType: true } });
+  const defaultRole: TeamMemberRole = input.role ?? (
+    input.childAccountId === input.parentAccountId
+      ? childAccount?.accountType === 'individual' ? 'self' : childAccount?.accountType === 'brand' ? 'owner' : childAccount?.accountType === 'dependent' ? 'dependent' : 'assistant'
+      : childAccount?.accountType === 'brand' ? 'owner' : 'assistant'
+  );
+
   return tx.member.upsert({
     where: {
       parentAccountId_accountId: {
@@ -92,12 +104,12 @@ export async function ensureAccessMember(tx: Tx, input: ParentRef & {
         accountId: input.childAccountId,
       },
     },
-    update: {},
+    update: input.role ? { role: input.role } : {},
     create: {
       parentAccountId: input.parentAccountId,
       accountId: input.childAccountId,
       status: 'active',
-      role: input.childAccountId === input.parentAccountId ? 'owner' : 'member',
+      role: defaultRole,
       details: {},
       addedOn: new Date(),
     },
@@ -161,6 +173,7 @@ export async function ensureAccessGrant(tx: Tx, input: AccessGrantInput) {
   const member = await ensureAccessMember(tx, {
     childAccountId: input.memberAccountId,
     parentAccountId: input.parentAccountId,
+    role: input.memberRole,
   });
   const asset = await ensureAccessAsset(tx, input);
   const roleDefinition = await tx.role.findUnique({

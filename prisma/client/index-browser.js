@@ -492,9 +492,12 @@ exports.MemberStatus = exports.$Enums.MemberStatus = {
 };
 
 exports.MemberRole = exports.$Enums.MemberRole = {
+  self: 'self',
   owner: 'owner',
+  guardian: 'guardian',
   manager: 'manager',
-  member: 'member'
+  assistant: 'assistant',
+  dependent: 'dependent'
 };
 
 exports.Prisma.ModelName = {

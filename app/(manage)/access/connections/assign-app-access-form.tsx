@@ -126,7 +126,7 @@ export function AssignAppAccessForm({
     startTransition(async () => {
       const result = await inviteDirectMember(
         resolved.accountId,
-        searchParams.get('workingProfile'),
+        searchParams.get('selectedProfile') ?? searchParams.get('selectedAccount') ?? searchParams.get('workingProfile'),
       );
       if (!result.success) {
         setSubmitError(result.error ?? 'Failed to add this person to your team.');

@@ -237,6 +237,7 @@ export async function createDependentAccount(
                 childAccountId: accountId,
                 accessApplicationId: 'neup.account',
                 roleId: 'account.guardian',
+                memberRole: 'guardian',
             });
 
             await ensureAccessGrant(tx, {
@@ -245,6 +246,7 @@ export async function createDependentAccount(
                 childAccountId: accountId,
                 accessApplicationId: 'neup.account',
                 roleId: 'account.dependent',
+                memberRole: 'dependent',
             });
 
             return accountId;

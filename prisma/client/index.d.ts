@@ -199,9 +199,12 @@ export type MemberStatus = (typeof MemberStatus)[keyof typeof MemberStatus]
 
 
 export const MemberRole: {
+  self: 'self',
   owner: 'owner',
+  guardian: 'guardian',
   manager: 'manager',
-  member: 'member'
+  assistant: 'assistant',
+  dependent: 'dependent'
 };
 
 export type MemberRole = (typeof MemberRole)[keyof typeof MemberRole]
@@ -40188,12 +40191,12 @@ export namespace Prisma {
 
   export type MemberWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    parentAccountId?: string
     parentAccountId_id?: MemberParentAccountIdIdCompoundUniqueInput
     parentAccountId_accountId?: MemberParentAccountIdAccountIdCompoundUniqueInput
     AND?: MemberWhereInput | MemberWhereInput[]
     OR?: MemberWhereInput[]
     NOT?: MemberWhereInput | MemberWhereInput[]
-    parentAccountId?: StringFilter<"Member"> | string
     accountId?: StringFilter<"Member"> | string
     status?: EnumMemberStatusFilter<"Member"> | $Enums.MemberStatus
     details?: JsonFilter<"Member">
@@ -40205,7 +40208,7 @@ export namespace Prisma {
     accountAccessRows?: AccessListRelationFilter
     memberAccessRows?: AccessListRelationFilter
     accessAsRoleMember?: AccessListRelationFilter
-  }, "id" | "parentAccountId_id" | "parentAccountId_accountId">
+  }, "id" | "parentAccountId_id" | "parentAccountId_accountId" | "parentAccountId">
 
   export type MemberOrderByWithAggregationInput = {
     id?: SortOrder

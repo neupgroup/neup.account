@@ -57,6 +57,7 @@ export async function getDirectMemberAccountId(parentAccountId: string, memberId
 export type DirectMember = {
   memberId: string | null;
   accountId: string;
+  role: 'self' | 'owner' | 'guardian' | 'manager' | 'assistant' | 'dependent';
   displayName: string;
   accountPhoto?: string;
   neupId: string | null;
@@ -69,10 +70,10 @@ export type DirectMember = {
 export async function getDirectMembers(
   accountId: string,
   options: { skipPermissionCheck?: boolean; workingAccountId?: string } = {},
-): Promise<{ accountName: string; ownerPhoto: string | null; ownerMemberId: string | null; teamAccountId: string; members: DirectMember[] }> {
+): Promise<{ accountName: string; accountType: string; ownerPhoto: string | null; ownerMemberId: string | null; teamAccountId: string; members: DirectMember[] }> {
   const activeAccountId = options.skipPermissionCheck ? accountId : await getActiveAccountId();
   if (activeAccountId !== accountId) {
-    return { accountName: accountId, ownerPhoto: null, ownerMemberId: null, teamAccountId: accountId, members: [] };
+    return { accountName: accountId, accountType: 'individual', ownerPhoto: null, ownerMemberId: null, teamAccountId: accountId, members: [] };
   }
 
   try {
@@ -84,13 +85,15 @@ export async function getDirectMembers(
         })
       : null;
     const teamAccountId = workingAsset?.parentAccountId ?? accountId;
-    const [accountProfile, memberships, invitations] = await Promise.all([
+    const [accountProfile, targetAccount, memberships, invitations] = await Promise.all([
       getUserProfile(teamAccountId),
+      prisma.account.findUnique({ where: { id: teamAccountId }, select: { accountType: true } }),
       prisma.member.findMany({
         where: { parentAccountId: teamAccountId, status: 'active' },
         select: {
           id: true,
           accountId: true,
+          role: true,
           accessRows: {
             where: { status: 'active' },
             select: { id: true },
@@ -99,7 +102,7 @@ export async function getDirectMembers(
       }),
       prisma.request.findMany({
         where: { action: 'access_invitation', senderId: teamAccountId, status: 'pending' },
-        select: { recipientId: true },
+        select: { recipientId: true, data: true },
       }),
     ]);
 
@@ -115,6 +118,7 @@ export async function getDirectMembers(
         return {
           memberId: membership.id,
           accountId: membership.accountId,
+          role: membership.role,
           displayName: basics?.name ?? membership.accountId,
           accountPhoto: basics?.image ?? undefined,
           neupId: basics?.neupid ?? null,
@@ -124,7 +128,8 @@ export async function getDirectMembers(
         };
       }),
     );
-    const invitedIds = Array.from(new Set(invitations.map((request) => request.recipientId)))
+    const invitationsByRecipient = new Map(invitations.map((request) => [request.recipientId, request]));
+    const invitedIds = Array.from(invitationsByRecipient.keys())
       .filter((recipientId) => !memberIds.has(recipientId));
     const invitedMembers = await Promise.all(
       invitedIds.map(async (memberId): Promise<DirectMember> => {
@@ -132,6 +137,7 @@ export async function getDirectMembers(
         return {
           memberId: null,
           accountId: memberId,
+          role: 'assistant',
           displayName:
             profile?.nameDisplay ||
             `${profile?.nameFirst ?? ''} ${profile?.nameLast ?? ''}`.trim() ||
@@ -147,6 +153,7 @@ export async function getDirectMembers(
 
     return {
       accountName,
+      accountType: targetAccount?.accountType ?? 'individual',
       ownerPhoto: accountProfile?.accountPhoto ?? null,
       ownerMemberId,
       teamAccountId,
@@ -154,7 +161,7 @@ export async function getDirectMembers(
     };
   } catch (error) {
     await logError('database', error, `getDirectMembers for ${accountId}`);
-    return { accountName: accountId, ownerPhoto: null, ownerMemberId: null, teamAccountId: accountId, members: [] };
+    return { accountName: accountId, accountType: 'individual', ownerPhoto: null, ownerMemberId: null, teamAccountId: accountId, members: [] };
   }
 }
 

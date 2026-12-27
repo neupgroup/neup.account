@@ -199,6 +199,7 @@ export async function createBrandAccount(
             const member = await ensureAccessMember(tx, {
                 childAccountId: ownerAccountId,
                 parentAccountId: account.id,
+              role: 'owner',
             });
 
             const asset = await ensureAccessAsset(tx, {

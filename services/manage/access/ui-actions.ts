@@ -404,22 +404,24 @@ export type DirectAccessAssignableRole = {
   description?: string;
 };
 
-/** Allows team invitations for accounts with the add permission or an owner/manager membership. */
-export async function canManageDirectTeamMembers(selectedAccountId?: string | null, workingProfile?: string | null): Promise<boolean> {
-  const permissionContext = await resolveAccessProfileContext({
-    selectedProfile: selectedAccountId,
-    workingProfile,
-    requiredPermissions: ACCESS_TEAM_ADD_PERMISSIONS,
-  });
-  if (permissionContext) return true;
+/** Checks whether the signed-in account can invite assistant members to the selected account. */
+export async function canManageDirectTeamMembers(selectedAccountId?: string | null, _workingProfile?: string | null): Promise<boolean> {
+  const authenticatedAccountId = await getPersonalAccountId();
+  if (!authenticatedAccountId || !selectedAccountId) return false;
 
-  const context = await resolveAccessProfileContext({
-    selectedProfile: selectedAccountId,
-    workingProfile,
-    allowManagedAccountGrant: true,
-    allowTeamManagementRole: true,
+  const targetAccount = await prisma.account.findUnique({ where: { id: selectedAccountId }, select: { accountType: true } });
+  if (!targetAccount) return false;
+  if (targetAccount.accountType === 'individual' && authenticatedAccountId === selectedAccountId) return true;
+
+  const membership = await prisma.member.findFirst({
+    where: { parentAccountId: selectedAccountId, accountId: authenticatedAccountId, status: 'active' },
+    select: { role: true },
   });
-  return Boolean(context);
+  if (!membership) return false;
+  if (targetAccount.accountType === 'individual') return membership.role === 'manager';
+  if (targetAccount.accountType === 'brand') return membership.role === 'owner' || membership.role === 'manager';
+  if (targetAccount.accountType === 'dependent') return membership.role === 'guardian' || membership.role === 'manager';
+  return false;
 }
 
 type RawDirectAssignableRoleRow = {
@@ -845,20 +847,35 @@ export async function removeDirectMember(
   memberAccountId: string,
   selectedAccountId?: string | null,
 ): Promise<{ success: boolean; error?: string }> {
-  const accessContext = await resolveAccessProfileContext({
-    selectedProfile: selectedAccountId,
-    requiredPermissions: ACCESS_TEAM_REMOVE_PERMISSIONS,
-  });
-  if (!accessContext) return { success: false, error: 'Permission denied.' };
+  const authenticatedAccountId = await getPersonalAccountId();
+  if (!authenticatedAccountId || !selectedAccountId || memberAccountId === selectedAccountId) return { success: false, error: 'Permission denied.' };
+  const targetAccount = await prisma.account.findUnique({ where: { id: selectedAccountId }, select: { accountType: true } });
+  if (!targetAccount) return { success: false, error: 'Permission denied.' };
 
-  const accessTo = accessContext.selectedProfile;
-
-  // Nobody can remove the account owner's own direct grants:
-  // - not a delegated actor (personalAccountId !== accessTo)
-  // - not the owner themselves
-  if (memberAccountId === accessTo) {
-    return { success: false, error: 'Direct account roles cannot be removed.' };
+  let actorRole: string | null = null;
+  if (targetAccount.accountType === 'individual' && authenticatedAccountId === selectedAccountId) {
+    actorRole = 'self';
+  } else {
+    const actorMembership = await prisma.member.findFirst({
+      where: { parentAccountId: selectedAccountId, accountId: authenticatedAccountId, status: 'active' },
+      select: { role: true },
+    });
+    actorRole = actorMembership?.role ?? null;
   }
+  if (!actorRole || !['self', 'owner', 'guardian', 'manager'].includes(actorRole)) return { success: false, error: 'Permission denied.' };
+
+  const targetMembership = await prisma.member.findFirst({
+    where: { parentAccountId: selectedAccountId, accountId: memberAccountId, status: { in: ['active', 'invited'] } },
+    select: { role: true },
+  });
+  if (!targetMembership || ['self', 'owner', 'guardian', 'dependent'].includes(targetMembership.role)) {
+    return { success: false, error: 'This account role cannot be removed.' };
+  }
+  if (actorRole === 'manager' && !['manager', 'assistant'].includes(targetMembership.role)) {
+    return { success: false, error: 'Managers can remove managers or assistants only.' };
+  }
+
+  const accessTo = selectedAccountId;
 
   try {
     await prisma.member.deleteMany({
@@ -932,23 +949,47 @@ export async function cancelDirectInvitation(
   }
 }
 
-/**
- * Sends an account access invitation to an account that has no
- * existing grants on the active account. Role is null at invite time.
- */
+/** Authorizes and sends a team invitation using the target account's database account type. */
 export async function inviteDirectMember(
   recipientAccountId: string,
   selectedAccountId?: string | null,
+  _workingProfile?: string | null,
 ): Promise<{ success: boolean; error?: string }> {
-  const accessContext = await resolveAccessProfileContext({
-    selectedProfile: selectedAccountId,
-    requiredPermissions: ACCESS_TEAM_ADD_PERMISSIONS,
-    allowManagedAccountGrant: true,
-    allowTeamManagementRole: true,
-  });
-  if (!accessContext) return { success: false, error: 'Permission denied.' };
+  const authenticatedAccountId = await getPersonalAccountId();
+  if (!authenticatedAccountId || !selectedAccountId) return { success: false, error: 'Permission denied.' };
 
-  const senderAccountId = accessContext.selectedProfile;
+  const targetAccount = await prisma.account.findUnique({
+    where: { id: selectedAccountId },
+    select: { accountType: true },
+  });
+  if (!targetAccount) return { success: false, error: 'Permission denied.' };
+
+  const invitationMemberRole: 'assistant' = 'assistant';
+  let actorRole: string | null = targetAccount.accountType === 'individual' && authenticatedAccountId === selectedAccountId ? 'self' : null;
+  if (!actorRole) {
+    const membership = await prisma.member.findFirst({
+      where: {
+        parentAccountId: selectedAccountId,
+        accountId: authenticatedAccountId,
+        status: 'active',
+      },
+      select: { role: true },
+    });
+    actorRole = membership?.role ?? null;
+  }
+
+  const canInviteAssistant = targetAccount.accountType === 'individual'
+    ? actorRole === 'self' || actorRole === 'manager'
+    : targetAccount.accountType === 'brand'
+      ? actorRole === 'owner' || actorRole === 'manager'
+      : targetAccount.accountType === 'dependent'
+        ? actorRole === 'guardian' || actorRole === 'manager'
+        : false;
+  if (!canInviteAssistant) {
+    return { success: false, error: 'Permission denied.' };
+  }
+
+  const senderAccountId = selectedAccountId;
 
   try {
     // Prevent inviting self
@@ -1004,6 +1045,7 @@ export async function inviteDirectMember(
           status: 'pending',
           data: {
             parentAccountId: senderAccountId,
+            invitationMemberRole,
             expiresOn: expiresOn.toISOString(),
           },
         },
@@ -1028,6 +1070,7 @@ export async function inviteDirectMember(
     revalidatePath('/access');
     revalidatePath('/access/team');
     revalidatePath(`/access/assignment?account=${recipientAccountId}`);
+    await logActivity(recipientAccountId, 'access.team.add', 'Success', undefined, authenticatedAccountId, undefined, [{ targetAccountId: senderAccountId }]);
     return { success: true };
   } catch (error) {
     await logError('database', error, `inviteDirectMember:${recipientAccountId}`);

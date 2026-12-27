@@ -10,11 +10,12 @@ This guide describes the current account-owned permission model. `Account` owns 
 - `parent_id`: owning account; references `accounts.id`.
 - `account_id`: member account; references `accounts.id`.
 - `status`: `MemberStatus` (`invited`, `active`, `inactive`, `paused`).
-- `role`: `MemberRole` (`owner`, `manager`, `member`).
+- `role`: `MemberRole` (`self`, `owner`, `guardian`, `manager`, `assistant`, `dependent`).
 - `details`: member metadata.
 - `added_on`: membership creation time.
 
 The `(parent_id, account_id)` pair is unique. An account can belong to different parent accounts through separate member rows.
+Each account may have at most one primary membership role among `self`, `owner`, and `guardian`. Individual roots use `self`, brand roots use `owner`, and dependent roots use `dependent`; their authorized team members use `manager` or `assistant`.
 
 ## Asset
 

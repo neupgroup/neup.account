@@ -154,7 +154,7 @@ async function DirectAccountPage({
   skipPermissionCheck: boolean;
   canInvite: boolean;
 }) {
-  const { accountName, ownerPhoto, ownerMemberId, teamAccountId, members } = await getDirectMembers(accountId, {
+  const { accountName, accountType, ownerPhoto, ownerMemberId, teamAccountId, members } = await getDirectMembers(accountId, {
     skipPermissionCheck,
     workingAccountId: workingProfile,
   });
@@ -172,7 +172,15 @@ async function DirectAccountPage({
               {
                 id: `account-owner:${accountId}`,
                 name: accountName,
-                description: 'Account Owner',
+                description: teamAccountId !== accountId
+                  ? 'Account profile'
+                  : accountType === 'individual'
+                    ? 'Self'
+                    : accountType === 'brand'
+                      ? 'Owner'
+                      : accountType === 'dependent'
+                        ? 'Dependent'
+                        : 'Account',
                 status: 'active',
                 image: ownerPhoto ?? undefined,
                 isSelf: true,

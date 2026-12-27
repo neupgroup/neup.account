@@ -29,7 +29,7 @@ type AssignmentAssetOption = {
 
 type ExistingRoleAssignment = {
   memberAccountId: string;
-  assetAccountId: string;
+  assetAccountId: string | null;
   roleId: string;
 };
 

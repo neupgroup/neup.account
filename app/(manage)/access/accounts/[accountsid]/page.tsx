@@ -36,7 +36,7 @@ export default async function AccountAssetDetailPage({ params, searchParams }: P
   const assignedAccounts = (asset.accessRows ?? []).map((grant) => ({
         id: grant.id,
         name: grant.memberAccount.displayName || 'Account',
-        description: `${formatAccountType(grant.memberAccount.accountType)} · ${grant.roleName || 'Assigned'}`,
+        description: `${formatAccountType(grant.memberAccount.accountType)} · ${grant.role.name || 'Assigned'}`,
         href: `/access/assignment?asset_id=${encodeURIComponent(asset.id)}&member_id=${encodeURIComponent(grant.memberId)}${query ? `&${query}` : ''}`,
       }));
   const assignHref = `/access/assignment?asset_id=${encodeURIComponent(asset.id)}${query ? `&${query}` : ''}`;

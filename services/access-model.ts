@@ -37,6 +37,7 @@ export type AccessGrantInput = ParentRef & AssetChildRef & {
   memberRole?: TeamMemberRole;
   accessApplicationId?: string | null;
   isTemporary?: Date | null;
+  details?: Prisma.InputJsonValue;
 };
 
 function activeWhere() {

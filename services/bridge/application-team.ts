@@ -278,7 +278,7 @@ export async function getApplicationTeamMembers(input: {
         id: true,
         memberAccountId: true,
         roleId: true,
-        permissions: true,
+        role: { select: { permissions: true } },
       },
       orderBy: [
         { memberAccountId: 'asc' },
@@ -310,7 +310,7 @@ export async function getApplicationTeamMembers(input: {
           const existing = roleMap.get(row.roleId);
           const [role, permissionNames] = await Promise.all([
             prisma.role.findUnique({ where: { id: row.roleId }, select: { id: true, name: true, description: true, scopeFor: true, scopeLevel: true, permissions: true } }),
-            Promise.resolve(extractRolePermissionNames(row.permissions)),
+            Promise.resolve(extractRolePermissionNames(row.role.permissions)),
           ]);
           if (!role) continue;
 

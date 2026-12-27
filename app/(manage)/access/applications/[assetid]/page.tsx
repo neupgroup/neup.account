@@ -50,7 +50,7 @@ export default async function AccountApplicationPage({ params, searchParams }: P
       accountType: grant.memberAccount.accountType,
       roles: new Set<string>(),
     };
-    if (grant.roleName) member.roles.add(grant.roleName);
+    if (grant.role.name) member.roles.add(grant.role.name);
     members.set(grant.memberAccount.id, member);
   }
 

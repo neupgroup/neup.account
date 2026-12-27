@@ -316,41 +316,6 @@ function normalizeStringList(values: string[]): string[] {
   return Array.from(new Set(values.map((value) => value.trim()).filter(Boolean)));
 }
 
-async function getSelfManagedDirectRoleIds(): Promise<Set<string> | null> {
-  const [activeAccountId, personalAccountId] = await Promise.all([
-    getActiveAccountId(),
-    getPersonalAccountId(),
-  ]);
-
-  if (!activeAccountId || !personalAccountId || activeAccountId !== personalAccountId) {
-    return null;
-  }
-
-  const account = await prisma.account.findUnique({
-    where: { id: activeAccountId },
-    select: { accountType: true },
-  });
-
-  if (account?.accountType !== 'individual') {
-    return null;
-  }
-
-  const accessRows = await prisma.access.findMany({
-    where: {
-      memberAccountId: activeAccountId,
-      parentAccountId: activeAccountId,
-      status: 'active',
-      role: {
-        appId: 'neup.account',
-        name: { not: { startsWith: DIRECT_CUSTOM_ROLE_PREFIX } },
-      },
-    },
-    select: { roleId: true },
-  });
-
-  return new Set(accessRows.map((row) => row.roleId));
-}
-
 async function rolePermissionNames(roleIds: string[]): Promise<Map<string, string[]>> {
   if (roleIds.length === 0) return new Map();
 
@@ -483,11 +448,6 @@ export async function getDirectAccessAssignmentOptions(selectedAccountId?: strin
   const accountId = accessContext.selectedProfile;
 
   try {
-    const allowedRoleIds = await getSelfManagedDirectRoleIds();
-    if (allowedRoleIds && allowedRoleIds.size === 0) {
-      return { roles: [] };
-    }
-
     const account = await prisma.account.findUnique({
       where: { id: accountId },
       select: { accountType: true },
@@ -500,7 +460,6 @@ export async function getDirectAccessAssignmentOptions(selectedAccountId?: strin
           where: {
             appId: 'neup.account',
             name: { not: { startsWith: DIRECT_CUSTOM_ROLE_PREFIX } },
-            ...(allowedRoleIds ? { id: { in: Array.from(allowedRoleIds) } } : {}),
           },
           select: { id: true, name: true, description: true, scopeFor: true, scopeLevel: true, permissions: true },
           orderBy: [{ name: 'asc' }],
@@ -508,7 +467,7 @@ export async function getDirectAccessAssignmentOptions(selectedAccountId?: strin
       } catch (error) {
         if (!isInvalidStoredJsonReadError(error)) throw error;
         return loadDirectAccessAssignableRolesWithMalformedJsonFallback({
-          allowedRoleIds,
+          allowedRoleIds: null,
         });
       }
     })();
@@ -597,19 +556,7 @@ export async function updateDirectMemberAccess(input: {
     return { success: false, error: 'Missing member account.' };
   }
 
-  if (input.memberAccountId === accountId) {
-    return { success: false, error: 'Direct account roles cannot be edited from this member page.' };
-  }
-
   try {
-    const allowedRoleIds = await getSelfManagedDirectRoleIds();
-    if (allowedRoleIds) {
-      const disallowedRoleIds = roleIds.filter((roleId) => !allowedRoleIds.has(roleId));
-      if (disallowedRoleIds.length > 0) {
-        return { success: false, error: 'One or more roles are not available for your self account.' };
-      }
-    }
-
     const [targetMember, activeMembership, selectedRoles, parentAccount, asset] = await Promise.all([
       prisma.account.findUnique({
         where: { id: input.memberAccountId },
@@ -632,12 +579,10 @@ export async function updateDirectMemberAccess(input: {
         where: { id: accountId },
         select: { accountType: true },
       }),
-      input.assetAccountId
-        ? prisma.asset.findFirst({
-            where: { parentAccountId: accountId, childAccountId: input.assetAccountId },
-            select: { id: true },
-          })
-        : Promise.resolve(null),
+      prisma.asset.findFirst({
+        where: { parentAccountId: accountId, childAccountId: input.assetAccountId ?? accountId },
+        select: { id: true },
+      }),
     ]);
 
     if (!targetMember) return { success: false, error: 'Member account not found.' };
@@ -691,37 +636,39 @@ export async function updateDirectMemberAccess(input: {
     }
 
     await prisma.$transaction(async (tx) => {
-      const customAccessRows = await tx.access.findMany({
-        where: {
-          parentAccountId: accountId,
-          memberAccountId: input.memberAccountId,
-          ...(asset ? { assetId: asset.id } : {}),
-          role: {
-            name: { startsWith: DIRECT_CUSTOM_ROLE_PREFIX },
-          },
-        },
-        select: { roleId: true },
-      });
-      const customRoleIds = Array.from(new Set(customAccessRows.map((row) => row.roleId)));
-
-      await tx.access.deleteMany({
-        where: {
-          parentAccountId: accountId,
-          memberAccountId: input.memberAccountId,
-          ...(asset ? { assetId: asset.id } : {}),
-        },
-      });
-
-      if (customRoleIds.length > 0) {
-        await tx.rolePermission.deleteMany({
-          where: { roleId: { in: customRoleIds } },
-        });
-        await tx.role.deleteMany({
+      if (asset) {
+        const customAccessRows = await tx.access.findMany({
           where: {
-            id: { in: customRoleIds },
-            accessRows: { none: {} },
+            parentAccountId: accountId,
+            memberAccountId: input.memberAccountId,
+            assetId: asset.id,
+            role: {
+              name: { startsWith: DIRECT_CUSTOM_ROLE_PREFIX },
+            },
+          },
+          select: { roleId: true },
+        });
+        const customRoleIds = Array.from(new Set(customAccessRows.map((row) => row.roleId)));
+
+        await tx.access.deleteMany({
+          where: {
+            parentAccountId: accountId,
+            memberAccountId: input.memberAccountId,
+            assetId: asset.id,
           },
         });
+
+        if (customRoleIds.length > 0) {
+          await tx.rolePermission.deleteMany({
+            where: { roleId: { in: customRoleIds } },
+          });
+          await tx.role.deleteMany({
+            where: {
+              id: { in: customRoleIds },
+              accessRows: { none: {} },
+            },
+          });
+        }
       }
 
       for (const roleId of roleIds) {
@@ -769,6 +716,39 @@ export async function updateDirectMemberAccess(input: {
   } catch (error) {
     await logError('database', error, `updateDirectMemberAccess:${accountId}:${input.memberAccountId}`);
     return { success: false, error: 'Failed to update direct access.' };
+  }
+}
+
+/** Removes one direct role grant without changing the member's other assignments. */
+export async function removeDirectMemberRole(input: {
+  accessId: string;
+  memberAccountId: string;
+  selectedAccountId?: string | null;
+}): Promise<{ success: boolean; error?: string }> {
+  const accessContext = await resolveAccessProfileContext({
+    selectedProfile: input.selectedAccountId,
+    requiredPermissions: ACCESS_TEAM_ADD_PERMISSIONS,
+  });
+  if (!accessContext) return { success: false, error: 'Permission denied.' };
+
+  try {
+    const removed = await prisma.access.deleteMany({
+      where: {
+        id: input.accessId,
+        parentAccountId: accessContext.selectedProfile,
+        memberAccountId: input.memberAccountId,
+      },
+    });
+    if (removed.count === 0) return { success: false, error: 'Role assignment not found.' };
+
+    await logActivity(accessContext.selectedProfile, `Removed direct role assignment ${input.accessId} for ${input.memberAccountId}`, 'Success');
+    revalidatePath('/access');
+    revalidatePath('/access/team');
+    revalidatePath('/access/assignment');
+    return { success: true };
+  } catch (error) {
+    await logError('database', error, `removeDirectMemberRole:${input.accessId}`);
+    return { success: false, error: 'Failed to remove role assignment.' };
   }
 }
 

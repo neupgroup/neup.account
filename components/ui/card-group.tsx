@@ -272,7 +272,7 @@ export function CardGroupItem({
 
   const itemClassName = cn(
     'flex w-full items-center gap-4 border-0 bg-[var(--card-group-surface)] text-card-foreground shadow-none transition-[background-color,border-radius,margin,height] ease-in-out motion-reduce:transition-none',
-    (href || onClick) && 'hover:bg-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:bg-muted',
+    (href || onClick) && 'hover:bg-muted/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:bg-muted',
     className,
   );
   const content = typeof children === 'function'

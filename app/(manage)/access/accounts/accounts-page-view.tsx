@@ -3,6 +3,7 @@ import { CardGroup, CardGroupItem, CardGroupSkeleton } from '@/components/ui/car
 import { LetterDisplayImage } from '@/components/elements/letterDisplayImage';
 import { extractGenderFromDetails, resolveDisplayImage } from '@/inapp/display-image';
 import { getDirectAccountAssets } from '@/services/manage/account-assets';
+import { formatAccountType } from '@/lib/format-account-type';
 
 type DirectAccountAsset = Awaited<ReturnType<typeof getDirectAccountAssets>>[number];
 export type AccountAssetListItem = Pick<DirectAccountAsset, 'id' | 'status' | 'childAccount'>;
@@ -50,7 +51,7 @@ export function AccountAssetsList({
               />
             )}
             title={name}
-            description={asset.status === 'active' ? account.accountType : `${account.accountType} · ${asset.status}`}
+            description={asset.status === 'active' ? formatAccountType(account.accountType) : `${formatAccountType(account.accountType)} · ${asset.status}`}
           />
         );
       })}

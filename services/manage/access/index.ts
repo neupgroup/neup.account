@@ -163,9 +163,67 @@ export type DirectMemberDetail = {
   accountId: string;
   displayName: string;
   accountPhoto?: string;
-  roles: { roleId: string; roleName: string; roleDescription?: string }[];
+  roles: {
+    accessId: string;
+    roleId: string;
+    roleName: string;
+    roleDescription?: string;
+    resourceType: 'account' | 'application' | 'connection';
+    resourceName: string;
+    resourceImage?: string;
+    resourceDetail: string;
+  }[];
   membershipStatus: 'active' | 'invited' | 'none';
 };
+
+type DirectAccessRoleAssetContext = {
+  childAccount: {
+    displayName: string | null;
+    displayImage: string | null;
+    brandProfile: { brandName: string | null } | null;
+    individualProfile: { firstName: string | null; lastName: string | null } | null;
+  } | null;
+  childApplication: { name: string; icon: string | null } | null;
+  childConnection: {
+    account: { displayName: string | null; displayImage: string | null };
+    application: { name: string; icon: string | null };
+  } | null;
+};
+
+/** Resolves a grant's account, application, or connection for its role card. */
+function getDirectAccessRoleAssetContext(asset: DirectAccessRoleAssetContext) {
+  if (asset.childConnection) {
+    const accountName = asset.childConnection.account.displayName ?? 'Connected account';
+    return {
+      resourceType: 'connection' as const,
+      resourceName: asset.childConnection.application.name,
+      resourceImage: asset.childConnection.application.icon ?? asset.childConnection.account.displayImage ?? undefined,
+      resourceDetail: `Connection to ${asset.childConnection.application.name} for ${accountName}`,
+    };
+  }
+
+  if (asset.childApplication) {
+    return {
+      resourceType: 'application' as const,
+      resourceName: asset.childApplication.name,
+      resourceImage: asset.childApplication.icon ?? undefined,
+      resourceDetail: `Application access for ${asset.childApplication.name}`,
+    };
+  }
+
+  const accountName = asset.childAccount?.brandProfile?.brandName ||
+    asset.childAccount?.displayName ||
+    [asset.childAccount?.individualProfile?.firstName, asset.childAccount?.individualProfile?.lastName]
+      .filter(Boolean)
+      .join(' ') ||
+    'Account';
+  return {
+    resourceType: 'account' as const,
+    resourceName: accountName,
+    resourceImage: asset.childAccount?.displayImage ?? undefined,
+    resourceDetail: `Account access for ${accountName}`,
+  };
+}
 
 /** Loads one member's account membership, role grants, and invitation state. */
 export async function getDirectMemberDetail(
@@ -182,8 +240,28 @@ export async function getDirectMemberDetail(
       prisma.access.findMany({
         where: { parentAccountId: accessTo, memberAccountId, ...(assetId ? { assetId } : {}), ...activeAccessWhere() },
         select: {
+          id: true,
           roleId: true,
           role: { select: { name: true, description: true } },
+          asset: {
+            select: {
+              childAccount: {
+                select: {
+                  displayName: true,
+                  displayImage: true,
+                  brandProfile: { select: { brandName: true } },
+                  individualProfile: { select: { firstName: true, lastName: true } },
+                },
+              },
+              childApplication: { select: { name: true, icon: true } },
+              childConnection: {
+                select: {
+                  account: { select: { displayName: true, displayImage: true } },
+                  application: { select: { name: true, icon: true } },
+                },
+              },
+            },
+          },
         },
       }),
       prisma.member.findFirst({
@@ -211,15 +289,37 @@ export async function getDirectMemberDetail(
       accountPhoto: profile.accountPhoto,
       membershipStatus: membership ? 'active' : pendingInvitation ? 'invited' : 'none',
       roles: grants.map((grant) => ({
+        accessId: grant.id,
         roleId: grant.roleId,
         roleName: grant.role?.name ?? grant.roleId,
         roleDescription: grant.role?.description ?? undefined,
+        ...getDirectAccessRoleAssetContext(grant.asset),
       })),
     };
   } catch (error) {
     await logError('database', error, `getDirectMemberDetail:${accessTo}:${memberAccountId}`);
     return null;
   }
+}
+
+/** Returns direct account-asset role IDs keyed by member and child account scope. */
+export async function getDirectMemberRoleAssignments(parentAccountId: string) {
+  const grants = await prisma.access.findMany({
+    where: { parentAccountId, status: 'active' },
+    select: {
+      memberAccountId: true,
+      roleId: true,
+      asset: { select: { childAccountId: true } },
+    },
+  });
+
+  return grants
+    .filter((grant) => grant.asset.childAccountId !== null)
+    .map((grant) => ({
+      memberAccountId: grant.memberAccountId,
+      assetAccountId: grant.asset.childAccountId,
+      roleId: grant.roleId,
+    }));
 }
 
 /** Role held by the signed-in account on a managed account. */

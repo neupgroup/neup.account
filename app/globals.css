@@ -17,6 +17,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
     --primary: 198 79% 35%;
+    --selection-outline: 198 55% 64%;
     --primary-foreground: 0 0% 98%;
     --primary-hover: 198 79% 30%;
     --primary-press: 198 79% 26%;
@@ -73,6 +74,7 @@
     --popover: 224 71% 4%;
     --popover-foreground: 210 40% 98%;
     --primary: 198 79% 35%;
+    --selection-outline: 198 55% 72%;
     --primary-foreground: 0 0% 98%;
     --primary-hover: 198 79% 42%;
     --primary-press: 198 79% 48%;
@@ -111,6 +113,29 @@
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
   }
+}
+
+.selection-outline-fade {
+  position: relative;
+}
+
+.selection-outline-fade::after {
+  position: absolute;
+  pointer-events: none;
+  content: '';
+  inset: 0;
+  border: 2px solid hsl(var(--selection-outline));
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+.selection-outline-fade.selection-outline-active::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .selection-outline-fade::after { transition: none; }
 }
 
 @layer base {

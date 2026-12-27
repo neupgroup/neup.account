@@ -9,6 +9,7 @@ import { resolveAccessProfileContext } from '@/services/account/access-profile-c
 import { getDirectAccountAsset } from '@/services/manage/account-assets';
 import { AssetAccessSection } from '../../_components/asset-access-section';
 import { extractGenderFromDetails, resolveDisplayImage } from '@/inapp/display-image';
+import { formatAccountType } from '@/lib/format-account-type';
 
 export const metadata: Metadata = formMetadata({ title: 'Account Asset' });
 
@@ -35,14 +36,14 @@ export default async function AccountAssetDetailPage({ params, searchParams }: P
   const assignedAccounts = (asset.accessRows ?? []).map((grant) => ({
         id: grant.id,
         name: grant.memberAccount.displayName || 'Account',
-        description: `${grant.memberAccount.accountType} · ${grant.roleName || 'Assigned'}`,
+        description: `${formatAccountType(grant.memberAccount.accountType)} · ${grant.roleName || 'Assigned'}`,
         href: `/access/assignment?asset_id=${encodeURIComponent(asset.id)}&member_id=${encodeURIComponent(grant.memberId)}${query ? `&${query}` : ''}`,
       }));
   const assignHref = `/access/assignment?asset_id=${encodeURIComponent(asset.id)}${query ? `&${query}` : ''}`;
   return <main className="grid gap-6">
     <BackButton backsTo={`/access/accounts${query ? `?${query}` : ''}`} />
-    <header className="flex items-center gap-4"><LetterDisplayImage src={image.includes('/_plain_') ? null : image} displayName={displayName} alt={displayName} className="h-14 w-14 shrink-0 rounded-full" /><TitleSet level={1} title={name} subtitle={account.accountType} titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" /></header>
-    <section className="grid gap-2"><TitleSet level={2} title="Account access" subtitle="This account is attached directly as an asset." titleClassName="text-lg leading-7" subtitleClassName="text-sm leading-6" /><CardGroup><CardGroupItem title="Status" description={asset.status} iconKey="access" /><CardGroupItem title="Account type" description={account.accountType} iconKey="building" /></CardGroup></section>
+    <header className="flex items-center gap-4"><LetterDisplayImage src={image.includes('/_plain_') ? null : image} displayName={displayName} alt={displayName} className="h-14 w-14 shrink-0 rounded-full" /><TitleSet level={1} title={name} subtitle={formatAccountType(account.accountType)} titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" /></header>
+    <section className="grid gap-2"><TitleSet level={2} title="Account access" subtitle="This account is attached directly as an asset." titleClassName="text-lg leading-7" subtitleClassName="text-sm leading-6" /><CardGroup><CardGroupItem title="Status" description={asset.status} iconKey="access" /><CardGroupItem title="Account type" description={formatAccountType(account.accountType)} iconKey="building" /></CardGroup></section>
     <AssetAccessSection
       members={assignedAccounts}
       description="Accounts with an active grant for this account."

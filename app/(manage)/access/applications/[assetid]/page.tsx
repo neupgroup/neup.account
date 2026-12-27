@@ -8,6 +8,7 @@ import { formMetadata } from '@neup/core/metadata';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
 import { getDirectAccountApplication } from '@/services/manage/account-assets';
 import { AssetAccessSection } from '../../_components/asset-access-section';
+import { formatAccountType } from '@/lib/format-account-type';
 
 export const metadata: Metadata = formMetadata({ title: 'Application Access' });
 
@@ -80,7 +81,7 @@ export default async function AccountApplicationPage({ params, searchParams }: P
         members={Array.from(members.entries()).map(([id, member]) => ({
           id,
           name: member.name,
-          description: `${member.accountType}${member.roles.size ? ` · ${Array.from(member.roles).join(', ')}` : ''}`,
+          description: `${formatAccountType(member.accountType)}${member.roles.size ? ` · ${Array.from(member.roles).join(', ')}` : ''}`,
           href: buildAccessHref(`/access/assignment?account=${encodeURIComponent(id)}`, hrefContext),
         }))}
         description="Accounts with an active grant for this application."

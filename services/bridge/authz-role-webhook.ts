@@ -105,10 +105,6 @@ async function syncRolePermissionSnapshots(tx: any, roleId: string): Promise<voi
     data: { permissions },
   });
 
-  await tx.access.updateMany({
-    where: { roleId },
-    data: { permissions },
-  });
 }
 
 async function syncAffectedRoleSnapshots(tx: any, roleIds: string[]): Promise<void> {

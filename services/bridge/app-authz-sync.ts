@@ -411,7 +411,6 @@ export async function postSyncedAppPermissions(credentials: AppCredentials, inpu
         });
         const names = Array.from(new Set(mappings.map((mapping) => mapping.permission.name)));
         await tx.role.update({ where: { id: roleId }, data: { permissions: names, pushed: false } });
-        await tx.access.updateMany({ where: { roleId }, data: { permissions: names } });
       }
     });
 

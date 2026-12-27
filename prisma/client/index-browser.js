@@ -368,16 +368,7 @@ exports.Prisma.AccessScalarFieldEnum = {
   isTemporary: 'isTemporary',
   parentAccountId: 'parentAccountId',
   roleId: 'roleId',
-  roleMemberId: 'roleMemberId',
-  roleAccountId: 'roleAccountId',
-  roleConnectionId: 'roleConnectionId',
-  roleAssetId: 'roleAssetId',
-  roleAssetType: 'roleAssetType',
-  roleAssetIdDenorm: 'roleAssetIdDenorm',
-  roleName: 'roleName',
-  permissions: 'permissions',
   status: 'status',
-  details: 'details',
   assignedOn: 'assignedOn'
 };
 

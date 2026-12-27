@@ -43,7 +43,7 @@ Composite unique keys include `parent_id` so access grants cannot bind an asset 
 - `asset_account_id`, `asset_application_id`, `asset_connection_id`: typed asset references that must match the referenced asset row.
 - `parent_id`: owning account; scopes the member, grant, and asset relationships.
 - `role_id`: assigned role.
-- `role_name`, `permissions`, `status`, and `details`: denormalized role and grant data.
+- `status`: grant state. Role names and permissions are read from the assigned role through `role_id`.
 - `assigned_on`: grant creation time.
 
 Composite foreign keys enforce that the member and asset both belong to `parent_id`. This prevents cross-account asset grants.

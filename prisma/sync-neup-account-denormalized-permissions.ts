@@ -507,13 +507,6 @@ async function main() {
         });
       }
 
-      await tx.access.updateMany({
-        where: { roleId: targetRoleId },
-        data: {
-          roleName,
-          permissions: permissionNames,
-        },
-      });
     }
 
     const [dbRoles, dbPermissions] = await Promise.all([

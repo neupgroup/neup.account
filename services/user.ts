@@ -197,7 +197,7 @@ async function queryAccessRoleRows(input: {
       roles.name AS "roleName",
       roles.scope_for::text AS "roleScopeForText",
       roles.scope_level AS "roleScopeLevel",
-      COALESCE(access_row.permissions, roles.permissions) AS "rolePermissions"
+      roles.permissions AS "rolePermissions"
     FROM access AS access_row
     JOIN members AS access_member
       ON access_member.id = access_row.member_id

@@ -678,9 +678,6 @@ export async function assignAppAccessToAccount(input: {
           parentAccountId: accessTo,
           childConnectionId: existingConnection.id,
           roleId,
-          details: {
-            connectionId: existingConnection.id,
-          },
         });
       }
     });

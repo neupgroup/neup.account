@@ -704,10 +704,6 @@ async function syncRolePermissionsDenormalized(tx: any, roleId: string): Promise
     data: { permissions },
   });
 
-  await tx.access.updateMany({
-    where: { roleId },
-    data: { permissions },
-  });
 }
 
 async function syncAllRolePermissionsDenormalized(tx: any, appId: string): Promise<void> {

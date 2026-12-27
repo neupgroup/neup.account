@@ -150,20 +150,6 @@ async function main() {
       });
     }
 
-    const legacyRoles = await tx.access.findMany({
-      where: { role: { appId: APP_ID } },
-      select: { id: true, permissions: true },
-    });
-
-    for (const role of legacyRoles) {
-      const nextPermissions = renameJsonPermissions(role.permissions);
-      if (nextPermissions === role.permissions) continue;
-
-      await tx.access.update({
-        where: { id: role.id },
-        data: { permissions: nextPermissions as Prisma.InputJsonValue },
-      });
-    }
   }, { timeout: 60000 });
 
   console.log(`Renamed ${renameMap.size} permission names for ${APP_ID}.`);

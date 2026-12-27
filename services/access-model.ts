@@ -37,7 +37,6 @@ export type AccessGrantInput = ParentRef & AssetChildRef & {
   memberRole?: TeamMemberRole;
   accessApplicationId?: string | null;
   isTemporary?: Date | null;
-  details?: Prisma.InputJsonValue;
 };
 
 function activeWhere() {
@@ -201,11 +200,6 @@ export async function ensureAccessGrant(tx: Tx, input: AccessGrantInput) {
     role: input.memberRole,
   });
   const asset = await ensureAccessAsset(tx, input);
-  const roleDefinition = await tx.role.findUnique({
-    where: { id: input.roleId },
-    select: { name: true, permissions: true },
-  });
-
   const existing = await tx.access.findFirst({
     where: {
       accountId: member.id,
@@ -232,9 +226,6 @@ export async function ensureAccessGrant(tx: Tx, input: AccessGrantInput) {
       assetConnectionId: input.childConnectionId ?? null,
       parentAccountId: input.parentAccountId,
       roleId: input.roleId,
-      roleName: roleDefinition?.name ?? null,
-      permissions: roleDefinition?.permissions ?? [],
-      details: input.details,
     },
     select: { id: true },
   });

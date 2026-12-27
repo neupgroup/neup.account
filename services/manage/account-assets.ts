@@ -55,7 +55,7 @@ export async function getDirectAccountAsset(accountId: string, assetId: string) 
         select: {
           id: true,
           memberId: true,
-          roleName: true,
+          role: { select: { name: true } },
           memberAccount: { select: { id: true, displayName: true, accountType: true } },
         },
       },
@@ -92,7 +92,7 @@ export async function getDirectAccountAssetByChildAccount(accountId: string, chi
           id: true,
           memberAccountId: true,
           roleId: true,
-          roleName: true,
+          role: { select: { name: true } },
           memberAccount: { select: { id: true, displayName: true, accountType: true } },
         },
       },
@@ -138,7 +138,7 @@ export async function getDirectAccountApplication(accountId: string, assetId: st
         orderBy: [{ assignedOn: 'asc' }, { id: 'asc' }],
         select: {
           id: true,
-          roleName: true,
+          role: { select: { name: true } },
           memberAccount: { select: { id: true, displayName: true, accountType: true } },
         },
       },

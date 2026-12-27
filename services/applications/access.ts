@@ -155,10 +155,6 @@ export async function assignOwnApplicationRole(input: {
           childApplicationId: appId,
           accessApplicationId: appId,
           roleId: role.id,
-          details: {
-            connectionId: connection.id,
-            source: input.requestSource ?? 'assignOwnApplicationRole',
-          },
         });
 
         return { connectionId: connection.id, requestId: null as string | null };
@@ -385,9 +381,6 @@ export async function addUserApplicationAccess(input: { appId: string; permissio
             childApplicationId: appId,
             accessApplicationId: appId,
             roleId: role.id,
-            details: {
-              connectionId: connection.id,
-            },
           });
         }
       }
@@ -546,9 +539,6 @@ export async function updateUserApplicationPermissions(input: { appId: string; p
             childApplicationId: appId,
             accessApplicationId: appId,
             roleId: role.id,
-            details: {
-              connectionId: connection?.id ?? null,
-            },
           });
         }
       }

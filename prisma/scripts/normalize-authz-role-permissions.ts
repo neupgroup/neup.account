@@ -44,28 +44,21 @@ async function main() {
     orderBy: { name: 'asc' },
   });
 
-  const updates: Array<{ id: string; name: string; mapCount: number; snapshotCount: number }> = [];
+  const updates: Array<{ id: string; name: string; mapCount: number; permissionCount: number }> = [];
 
   for (const role of roles) {
-    const [mapRows, legacyRows] = await Promise.all([
-      prisma.rolePermission.findMany({
+    const mapRows = await prisma.rolePermission.findMany({
         where: { roleId: role.id },
         select: {
           permission: {
             select: { name: true },
           },
         },
-      }),
-      prisma.access.findMany({
-        where: { roleId: role.id },
-        select: { id: true, permissions: true },
-      }),
-    ]);
+      });
 
     const permissionNames = Array.from(
       new Set([
         ...extractPermissionNames(role.permissions),
-        ...legacyRows.flatMap((row) => extractPermissionNames(row.permissions)),
         ...mapRows
           .map((row) => row.permission?.name)
           .filter((name): name is string => typeof name === 'string' && name.trim().length > 0),
@@ -106,21 +99,17 @@ async function main() {
         data: { permissions: permissionNames },
       });
 
-      await tx.access.updateMany({
-        where: { roleId: role.id },
-        data: { permissions: permissionNames },
-      });
     });
 
     updates.push({
       id: role.id,
       name: role.name,
       mapCount: permissionIds.length,
-      snapshotCount: permissionNames.length,
+      permissionCount: permissionNames.length,
     });
   }
 
-  console.log(`Normalized ${updates.length} authz roles and legacy role rows.`);
+  console.log(`Normalized permissions for ${updates.length} authz roles.`);
   if (updates.length > 0) {
     console.table(updates);
   }

@@ -216,8 +216,6 @@ export async function createBrandAccount(
                     assetAccountId: account.id,
                     parentAccountId: account.id,
                     roleId: BRAND_OWNER_ROLE_ID,
-                    roleName: BRAND_OWNER_ROLE_NAME,
-                    permissions: BRAND_OWNER_PERMISSION_NAMES,
                 },
             });
 

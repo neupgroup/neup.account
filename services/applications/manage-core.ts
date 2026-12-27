@@ -398,8 +398,8 @@ export async function getManagedApplications(): Promise<Array<{ id: string; name
         application.app_secret AS "appSecret",
         application.status,
         access_row.role_id AS "roleId",
-        COALESCE(access_row.role_name, roles.name) AS "roleName",
-        COALESCE(access_row.permissions, roles.permissions) AS "rolePermissions"
+        roles.name AS "roleName",
+        roles.permissions AS "rolePermissions"
       FROM access AS access_row
       JOIN members AS access_member
         ON access_member.id = access_row.member_id

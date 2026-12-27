@@ -38,7 +38,6 @@ async function deleteGuestAccountsByIds(accountIds: string[]): Promise<number> {
         });
 
         await tx.access.deleteMany({ where: { OR: [
-            { roleAccountId: { in: accountIds } },
             { memberAccountId: { in: accountIds } },
             { parentAccountId: { in: accountIds } },
           ] } });

@@ -294,7 +294,6 @@ access_application_id: `String`, nullable, references `application.id` with set 
 is_temporary: `DateTime`, nullable.
 role_id: `String`, not nullable, references `authz_role.id`.
 status: `String`, not nullable, default `active`.
-details: `Json`, nullable.
 
 table: `role`
 purpose: Denormalized member role assignment read model for account, connection, and asset contexts.

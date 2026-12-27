@@ -247,16 +247,7 @@ Fields:
 > asset_connection_id: String, nullable; -> partial index (where not null)
 > parent_id: String, not nullable, references accounts.id; -> full index
 > role_id: String, not nullable, references roles.id; -> full index
-> role_member_id: String, nullable; -> full index
-> role_account_id: String, nullable, references accounts.id; -> full index
-> role_connection_id: String, nullable, references connection.id; -> full index
-> role_asset_id: String, nullable, references assets.id; -> full index
-> role_asset_type: String, nullable; -> full index
-> role_asset_id_denorm: String, nullable; -> full index
-> role_name: String, nullable;
-> permissions: Json, default: [];
 > status: String, default: active;
-> details: Json, nullable;
 > assigned_on: DateTime, default: now();
 .. (parent_id, account_id) references members(parent_id, id);
 .. (parent_id, member_id) references members(parent_id, id);
@@ -268,9 +259,6 @@ Fields:
 .. member_account_id references accounts.id;
 .. parent_id references accounts.id;
 .. role_id references roles.id;
-.. role_account_id references accounts.id;
-.. role_connection_id references connection.id;
-.. role_asset_id references assets.id;
 
 Table: connection, Model: Connection
 Fields:

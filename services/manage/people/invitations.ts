@@ -190,7 +190,7 @@ export async function acceptRequest(requestId: string, notificationId: string): 
         revalidatePath('/access/invitations');
         revalidatePath('/manage/notifications');
         revalidatePath('/manage/access');
-        revalidatePath('/access/team');
+        revalidatePath('/access/memberTeam');
         revalidatePath('/access/family');
         return { success: true };
     } catch (error) {

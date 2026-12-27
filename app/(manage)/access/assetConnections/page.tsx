@@ -110,7 +110,7 @@ export default async function ConnectionPage({ searchParams }: PageProps) {
           {connections.map((connection) => (
             <CardGroupItem
               key={connection.id}
-              href={buildAccessHref(`/access/connections/${connection.id}`, hrefContext)}
+              href={buildAccessHref(`/access/assetConnections/${connection.id}`, hrefContext)}
               iconKey="appWindow"
               title={connection.appName}
               description={connection.appDescription || `Connected application · ${connection.appId}`}

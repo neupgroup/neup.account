@@ -52,9 +52,9 @@ export default async function AccountAssetDetailPage({ params, searchParams }: P
   const removeLabel = accessContext.signedInProfile === accessContext.selectedProfile
     ? 'Remove from your group'
     : `Remove from ${groupName} group`;
-  const accountsHref = `/access/accounts${query ? `?${query}` : ''}`;
+  const accountsHref = `/access/assetAccounts${query ? `?${query}` : ''}`;
   return <main className="grid gap-6">
-    <BackButton backsTo={`/access/accounts${query ? `?${query}` : ''}`} />
+    <BackButton backsTo={`/access/assetAccounts${query ? `?${query}` : ''}`} />
     <header className="flex items-center gap-4"><LetterDisplayImage src={image.includes('/_plain_') ? null : image} displayName={displayName} alt={displayName} className="h-14 w-14 shrink-0 rounded-full" /><TitleSet level={1} title={name} subtitle={formatAccountType(account.accountType)} titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" /></header>
     <section className="grid gap-2"><TitleSet level={2} title="Account access" subtitle="This account is attached directly as an asset." titleClassName="text-lg leading-7" subtitleClassName="text-sm leading-6" /><CardGroup><CardGroupItem title="Status" description={asset.status} iconKey="access" /><CardGroupItem title="Account type" description={formatAccountType(account.accountType)} iconKey="building" /></CardGroup></section>
     {canRemoveAsset && <OwnerAssetRemovalCard label={removeLabel} action={removeDirectAccountAsset.bind(null, { assetId: asset.id, selectedAccountId: accessContext.selectedProfile })} redirectTo={accountsHref} />}

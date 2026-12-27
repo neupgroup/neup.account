@@ -56,7 +56,7 @@ export default async function AccountApplicationPage({ params, searchParams }: P
 
   return (
     <main className="grid gap-6">
-      <BackButton backsTo={buildAccessHref('/access/applications', hrefContext)} />
+      <BackButton backsTo={buildAccessHref('/access/assetApplications', hrefContext)} />
       <TitleSet
         level={1}
         title="Application Access"
@@ -86,7 +86,7 @@ export default async function AccountApplicationPage({ params, searchParams }: P
         }))}
         description="Accounts with an active grant for this application."
         canManage
-        manageHref={buildAccessHref(`/access/team?asset=${encodeURIComponent(asset.id)}`, hrefContext)}
+        manageHref={buildAccessHref(`/access/memberTeam?asset=${encodeURIComponent(asset.id)}`, hrefContext)}
       />
     </main>
   );

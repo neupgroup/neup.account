@@ -7,8 +7,8 @@ import { AppWindow, UserCircle, UserPlus, Users } from '@/components/icons';
 import { formMetadata } from '@neup/core/metadata';
 import { getActiveAccountId } from '@/services/account/verify';
 import { getApplicationAccessPageData } from '@/services/manage/access/connection-actions';
-import { AssignAppAccessForm } from '@/app/(manage)/access/connections/assign-app-access-form';
-import { RevokeAppAccessButton } from '@/app/(manage)/access/connections/revoke-app-access-form';
+import { AssignAppAccessForm } from '@/app/(manage)/access/assetConnections/assign-app-access-form';
+import { RevokeAppAccessButton } from '@/app/(manage)/access/assetConnections/revoke-app-access-form';
 
 type PageProps = {
   params: Promise<{ appid: string }>;

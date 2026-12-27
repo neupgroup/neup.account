@@ -8,13 +8,13 @@ import { RoleAssignmentWorkflow } from '../_components/role-assignment-workflow'
 import { getUserProfile } from '@/services/user';
 import { hasPendingDirectAccessInvitation } from '@/services/manage/access/page-data';
 import { getConnectionDetail } from '@/services/manage/access/connection-actions';
-import { AssignAppAccessForm } from '../connections/assign-app-access-form';
+import { AssignAppAccessForm } from '../assetConnections/assign-app-access-form';
 import { getDirectMemberAccountId, getDirectMemberDetail, getDirectMemberRoleAssignments, getDirectMembers } from '@/services/manage/access';
 import { getDirectAccountAsset, getDirectAccountAssetByChildAccount, getDirectAccountAssets } from '@/services/manage/account-assets';
 import { InviteButton } from '../_components/invite-button';
 import { canManageDirectTeamMembers, getDirectAccessAssignmentOptions, inviteDirectMember } from '@/services/manage/access/ui-actions';
 import { AddUserForm } from '../add-user-form';
-import { InviteTeamCard } from '../team/invite-team-card';
+import { InviteTeamCard } from '../memberTeam/invite-team-card';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
 import {
   ACCESS_TEAM_ADD_PERMISSIONS,
@@ -74,7 +74,7 @@ export default async function AssignmentPage({ searchParams }: PageProps) {
   const selectedProfileParam = selectedProfile ?? selectedAccount;
   const accessContext = { selectedProfile: selectedProfileParam, mode, workingProfile };
   const directOwnerContext = selectedProfileParam ?? workingProfile;
-  const backToTeam = appendAccessContext('/access/team', accessContext);
+  const backToTeam = appendAccessContext('/access/memberTeam', accessContext);
   const viewContext = await resolveAccessProfileContext({
     selectedProfile: selectedProfileParam,
     workingProfile,
@@ -131,7 +131,7 @@ export default async function AssignmentPage({ searchParams }: PageProps) {
       .map((role) => ({ accessId: role.accessId, memberAccountId: teamMember.accountId, memberName: detail.displayName, memberPhoto: detail.accountPhoto, resourceName: role.resourceName, resourceImage: role.resourceImage, roleName: role.roleName })) ?? []);
 
     return <main className="grid gap-6">
-      <AssignmentBackLink href={appendAccessContext(`/access/accounts/${asset.id}`, accessContext)} />
+      <AssignmentBackLink href={appendAccessContext(`/access/assetAccounts/${asset.id}`, accessContext)} />
       <PageHeader displayName="Role assignment" description={assignmentDescription} />
       <RoleAssignmentWorkflow
         title={memberId ? 'Update role assignment for this account for this asset.' : 'Update role assignment for this asset.'}
@@ -155,7 +155,7 @@ export default async function AssignmentPage({ searchParams }: PageProps) {
     if (!connection) notFound();
     const selectedMember = accountId ? connection.members.find((item) => item.accountId === accountId) ?? null : null;
     if (accountId && !selectedMember) notFound();
-    return <div className="grid gap-8"><AssignmentBackLink href={appendAccessContext(`/access/connections/${connection.id}`, accessContext)} /><TitleSet level={1} title={selectedMember ? 'Edit Connection Access' : 'Add People to This Connection'} subtitle={selectedMember ? `Update direct ${connection.appName} access for ${selectedMember.displayName}.` : `Grant direct access to ${connection.appName} for accounts that already have an active connection.`} titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" /><Card><CardContent className="p-0">{connection.canGrantDirectAccess ? <AssignAppAccessForm appId={connection.appId} connectionId={connection.id} appName={connection.appName} availableRoles={connection.availableRoles} initialAccount={selectedMember ? { accountId: selectedMember.accountId, displayName: selectedMember.displayName, teamMembershipStatus: 'active' } : null} initialRoleIds={selectedMember?.roles.map((role) => role.roleId) ?? []} /> : <p className="p-4 text-sm text-muted-foreground">You can view this connection, but you do not have permission to change its access.</p>}</CardContent></Card></div>;
+    return <div className="grid gap-8"><AssignmentBackLink href={appendAccessContext(`/access/assetConnections/${connection.id}`, accessContext)} /><TitleSet level={1} title={selectedMember ? 'Edit Connection Access' : 'Add People to This Connection'} subtitle={selectedMember ? `Update direct ${connection.appName} access for ${selectedMember.displayName}.` : `Grant direct access to ${connection.appName} for accounts that already have an active connection.`} titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" /><Card><CardContent className="p-0">{connection.canGrantDirectAccess ? <AssignAppAccessForm appId={connection.appId} connectionId={connection.id} appName={connection.appName} availableRoles={connection.availableRoles} initialAccount={selectedMember ? { accountId: selectedMember.accountId, displayName: selectedMember.displayName, teamMembershipStatus: 'active' } : null} initialRoleIds={selectedMember?.roles.map((role) => role.roleId) ?? []} /> : <p className="p-4 text-sm text-muted-foreground">You can view this connection, but you do not have permission to change its access.</p>}</CardContent></Card></div>;
   }
 
   const ownerId = viewContext.selectedProfile;

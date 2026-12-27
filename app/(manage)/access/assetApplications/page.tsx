@@ -51,7 +51,7 @@ export default async function AccountApplicationsPage({ searchParams }: PageProp
             return (
               <CardGroupItem
                 key={asset.id}
-                href={buildAccessHref(`/access/applications/${encodeURIComponent(asset.id)}`, hrefContext)}
+                href={buildAccessHref(`/access/assetApplications/${encodeURIComponent(asset.id)}`, hrefContext)}
                 iconKey="application"
                 title={application.name}
                 description={application.description || `Application · ${asset.status}`}

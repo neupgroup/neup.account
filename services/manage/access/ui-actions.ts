@@ -789,7 +789,7 @@ export async function updateDirectMemberAccess(input: {
     );
 
     revalidatePath('/access');
-    revalidatePath('/access/team');
+    revalidatePath('/access/memberTeam');
     revalidatePath(input.assetAccountId
       ? `/access/assignment?asset_id=${asset?.id}&member_id=${activeMembership.id}`
       : `/access/assignment?member_id=${activeMembership.id}`);
@@ -824,7 +824,7 @@ export async function removeDirectMemberRole(input: {
 
     await logActivity(accessContext.selectedProfile, `Removed direct role assignment ${input.accessId} for ${input.memberAccountId}`, 'Success');
     revalidatePath('/access');
-    revalidatePath('/access/team');
+    revalidatePath('/access/memberTeam');
     revalidatePath('/access/assignment');
     return { success: true };
   } catch (error) {
@@ -954,11 +954,11 @@ export async function removeDirectAccountAsset(input: {
       return asset.childAccountId;
     });
 
-    revalidatePath('/access/accounts');
-    revalidatePath(`/access/accounts/${input.assetId}`);
-    revalidatePath('/access/team');
+    revalidatePath('/access/assetAccounts');
+    revalidatePath(`/access/assetAccounts/${input.assetId}`);
+    revalidatePath('/access/memberTeam');
     revalidatePath('/access/assignment');
-    revalidatePath(`/access/accounts/${removedAccountId}`);
+    revalidatePath(`/access/assetAccounts/${removedAccountId}`);
     return { success: true };
   } catch (error) {
     await logError('database', error, `removeDirectAccountAsset:${input.assetId}`);
@@ -1033,7 +1033,7 @@ export async function removeDirectMember(
 
     await logActivity(accessTo, `Removed all direct access for ${memberAccountId}`, 'Success');
     revalidatePath('/access');
-    revalidatePath('/access/team');
+    revalidatePath('/access/memberTeam');
     return { success: true };
   } catch (error) {
     await logError('database', error, `removeDirectMember:${memberAccountId}`);
@@ -1081,7 +1081,7 @@ export async function cancelDirectInvitation(
     }
 
     revalidatePath('/access');
-    revalidatePath('/access/team');
+    revalidatePath('/access/memberTeam');
     return { success: true };
   } catch (error) {
     await logError('database', error, `cancelDirectInvitation:${recipientAccountId}`);
@@ -1208,7 +1208,7 @@ export async function inviteDirectMember(
     });
 
     revalidatePath('/access');
-    revalidatePath('/access/team');
+    revalidatePath('/access/memberTeam');
     revalidatePath(`/access/assignment?account=${recipientAccountId}`);
     await logActivity(recipientAccountId, 'access.team.add', 'Success', undefined, authenticatedAccountId, undefined, [{ targetAccountId: senderAccountId }]);
     return { success: true };

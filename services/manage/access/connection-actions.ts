@@ -682,12 +682,12 @@ export async function assignAppAccessToAccount(input: {
       }
     });
 
-    revalidatePath('/access/connections');
+    revalidatePath('/access/assetConnections');
     revalidatePath(`/application/${appId}/access`);
     if (input.connectionId) {
-      revalidatePath(`/access/connections/${input.connectionId}`);
+      revalidatePath(`/access/assetConnections/${input.connectionId}`);
     }
-    revalidatePath('/access/connections');
+    revalidatePath('/access/assetConnections');
     return {
       success: true,
       invited: false,
@@ -722,7 +722,7 @@ export async function revokeAppAccessFromAccount(input: {
       });
     });
 
-    revalidatePath('/access/connections');
+    revalidatePath('/access/assetConnections');
     revalidatePath(`/application/${input.appId}/access`);
     return { success: true };
   } catch (error) {

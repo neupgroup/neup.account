@@ -17,5 +17,5 @@ function buildQuery(searchParams: Record<string, string | string[] | undefined>)
 
 export default async function MemberRedirectPage({ searchParams }: PageProps) {
   const params = await searchParams;
-  redirect(`/access/team${buildQuery(params)}`);
+  redirect(`/access/memberTeam${buildQuery(params)}`);
 }

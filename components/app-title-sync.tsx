@@ -37,11 +37,11 @@ function resolveTitle(pathname: string, searchParams: URLSearchParams) {
     return formatAppTitle('Access & Control');
   }
 
-  if (pathname === '/access/team') {
+  if (pathname === '/access/memberTeam') {
     return formatAppTitle('Team Management');
   }
 
-  if (pathname === '/access/connections') {
+  if (pathname === '/access/assetConnections') {
     return formatAppTitle('Applications Connected');
   }
 

@@ -54,7 +54,7 @@ export default async function AccountAssetsPage({ searchParams }: PageProps) {
       />
       <AccountAssetsList
         assets={accountAssets}
-        hrefForAsset={(assetId) => buildAccessHref(`/access/accounts/${encodeURIComponent(assetId)}`, hrefContext)}
+        hrefForAsset={(assetId) => buildAccessHref(`/access/assetAccounts/${encodeURIComponent(assetId)}`, hrefContext)}
       />
     </main>
   );

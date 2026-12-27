@@ -103,6 +103,10 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
   const activeProfile = await getUserProfile(selectedAccountId);
   if (!activeProfile) notFound();
   const accountName = activeProfile.nameDisplay || [activeProfile.nameFirst, activeProfile.nameLast].filter(Boolean).join(' ').trim() || selectedAccountId;
+  const isWorkingOnOwnAccount = accessContext.workingProfile === accessContext.signedInProfile;
+  const accountGroupDescription = isWorkingOnOwnAccount
+    ? 'View all the accounts created from your group.'
+    : `View all the accounts created from ${accountName}'s group.`;
   const pageDescription = accessContext.isSelf
     ? `Manage the access and controls of your account: ${accountName}.`
     : `Manage the access and control of Account ${accountName}.`;
@@ -130,53 +134,42 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
       pageTitle="Access and Controls"
       pageDescription={pageDescription}
       name=""
-      membersHref={buildAccessHref('/access/team', childHrefContext)}
-      connectionsHref={buildAccessHref('/access/connections', childHrefContext)}
+      membersHref={buildAccessHref('/access/memberTeam', childHrefContext)}
+      connectionsHref={buildAccessHref('/access/assetConnections', childHrefContext)}
       showMembers={false}
       showConnections={false}
     >
       <section className="space-y-2">
         <TitleSet level={2}
-          title="Members"
-          subtitle="Manage people who have access to this account."
+          title="Assets and Team"
+          subtitle="View the accounts, applications, connections, and team members in this group."
           titleClassName="text-lg leading-7"
           subtitleClassName="text-sm leading-6"
         />
         <CardGroup>
           <CardGroupItem
-            href={buildAccessHref('/access/team', childHrefContext)}
-            iconKey="access"
-            title="Team"
-            description="See people who have access to this profile."
-          />
-        </CardGroup>
-      </section>
-
-      <section className="space-y-2">
-        <TitleSet level={2}
-          title="Assets"
-          subtitle={`${directAccountAssets.length} ${directAccountAssets.length === 1 ? 'account' : 'accounts'} attached directly to this account.`}
-          titleClassName="text-lg leading-7"
-          subtitleClassName="text-sm leading-6"
-        />
-        <CardGroup>
-          <CardGroupItem
-            href={buildAccessHref('/access/accounts', childHrefContext)}
+            href={buildAccessHref('/access/assetAccounts', childHrefContext)}
             iconKey="building"
             title="Accounts"
-              description={`${directAccountAssets.length} ${directAccountAssets.length === 1 ? 'account' : 'accounts'} attached to this account.`}
+            description={accountGroupDescription}
           />
           <CardGroupItem
-            href={buildAccessHref('/access/connections', childHrefContext)}
+            href={buildAccessHref('/access/assetApplications', childHrefContext)}
+            iconKey="application"
+            title="Applications"
+            description="View applications attached directly to this account."
+          />
+          <CardGroupItem
+            href={buildAccessHref('/access/assetConnections', childHrefContext)}
             iconKey="appWindow"
             title="Application Connections"
             description="See applications connected to this account."
           />
           <CardGroupItem
-            href={buildAccessHref('/access/applications', childHrefContext)}
-            iconKey="application"
-            title="Applications"
-            description="View applications attached directly to this account."
+            href={buildAccessHref('/access/memberTeam', childHrefContext)}
+            iconKey="access"
+            title="Team Members"
+            description="See people who have access to this profile."
           />
         </CardGroup>
       </section>

@@ -1,13 +1,14 @@
 'use client';
 
-import { useState, useTransition } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useContext, useState, useTransition } from 'react';
+import { useRouter } from 'next/navigation';
 import { Button } from '@neup/components/ui/button';
 import { Checkbox } from '@neup/components/ui/checkbox';
 import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { LetterDisplayImage } from '@/components/elements/letterDisplayImage';
 import { Check, Loader2, ShieldCheck, X } from '@/components/icons';
 import { useToast } from '@neup/core/hooks/useToast';
+import { AssignmentWizardVisibilityContext } from './member-role-editor';
 import {
   removeDirectMemberRole,
   updateDirectMemberAccess,
@@ -56,6 +57,8 @@ type RoleAssignmentWorkflowProps = {
   initialMemberAccountIds: string[];
   initialAssetAccountIds: string[];
   canAssign: boolean;
+  renderInCardGroup?: boolean;
+  selectedAccountId?: string | null;
 };
 
 /** Renders the grouped loading state for the role assignment wizard. */
@@ -77,9 +80,11 @@ export function RoleAssignmentWorkflow({
   initialMemberAccountIds,
   initialAssetAccountIds,
   canAssign,
+  renderInCardGroup = false,
+  selectedAccountId = null,
 }: RoleAssignmentWorkflowProps) {
   const router = useRouter();
-  const searchParams = useSearchParams();
+  const setAssignmentWizardOpen = useContext(AssignmentWizardVisibilityContext);
   const { toast } = useToast();
   const [isEditing, setIsEditing] = useState(false);
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
@@ -103,6 +108,7 @@ export function RoleAssignmentWorkflow({
         : 'Confirm assignment';
 
   const openWizard = () => {
+    setAssignmentWizardOpen?.(true);
     setSelectedMemberIds(initialMemberAccountIds);
     setSelectedAssetIds(initialAssetAccountIds);
     setRoleIdsByAsset(makeInitialRoleMap(existingAssignments, initialMemberAccountIds, initialAssetAccountIds));
@@ -111,7 +117,10 @@ export function RoleAssignmentWorkflow({
     setIsEditing(true);
   };
 
-  const closeWizard = () => setIsEditing(false);
+  const closeWizard = () => {
+    setIsEditing(false);
+    setAssignmentWizardOpen?.(false);
+  };
 
   const toggleMember = (memberAccountId: string) => {
     const nextMemberIds = selectedMemberIds.includes(memberAccountId)
@@ -150,7 +159,6 @@ export function RoleAssignmentWorkflow({
   const confirmAssignments = () => {
     if (selectedMemberIds.length === 0 || selectedAssetIds.length === 0) return;
     startTransition(async () => {
-      const selectedAccountId = searchParams.get('selectedProfile') ?? searchParams.get('selectedAccount') ?? searchParams.get('workingProfile');
       for (const memberAccountId of selectedMemberIds) {
         for (const assetAccountId of selectedAssetIds) {
           const result = await updateDirectMemberAccess({
@@ -168,6 +176,7 @@ export function RoleAssignmentWorkflow({
 
       toast({ title: 'Role assignments updated', description: 'The selected roles were assigned to the selected members and assets.', className: 'bg-accent text-accent-foreground' });
       setIsEditing(false);
+      setAssignmentWizardOpen?.(false);
       setStep(1);
       setAssetStepIndex(0);
       router.refresh();
@@ -194,7 +203,22 @@ export function RoleAssignmentWorkflow({
     }
   };
 
-  return <div className="grid gap-4">
+  const roleCards = <CardGroup className="mt-2" gap={4}>
+    {currentAssignments.length === 0 ? <CardGroupItem title="No roles assigned" description="There are no roles assigned to this member." /> : currentAssignments.map((assignment) => <CurrentAssignmentCard key={assignment.accessId} assignment={assignment} canRemove={canAssign} selectedAccountId={selectedAccountId} onRemoved={() => { toast({ title: 'Role removed', description: `${assignment.roleName} was removed from ${assignment.memberName}.`, className: 'bg-accent text-accent-foreground' }); router.refresh(); }} onError={(message) => toast({ variant: 'destructive', title: 'Could not remove role', description: message })} />)}
+  </CardGroup>;
+
+  const assignmentCards = <>
+    <CardGroupItem
+      title={title}
+      description="Manage the access roles assigned to this member and the account assets they can use."
+      icon={ShieldCheck}
+      onClick={openWizard}
+      className="cursor-pointer font-medium"
+    />
+    {roleCards}
+  </>;
+
+  return <div className={renderInCardGroup && !isEditing ? 'contents' : 'grid gap-4'}>
     {isEditing && step === 1 ? <>
       <CardGroup><CardGroupItem title={wizardTitle} icon={ShieldCheck} /></CardGroup>
       {members.length > 0 ? <CardGroup className="w-full">
@@ -235,13 +259,9 @@ export function RoleAssignmentWorkflow({
         })}
       </CardGroup> : <p className="text-sm text-muted-foreground">No active assets are available.</p>}
       <WizardActions onBack={goToPreviousStep} backLabel="Back to Members" onNext={goToNextStep} nextLabel="Choose Permissions" nextDisabled={selectedAssetIds.length === 0 || isPending} />
-    </> : <CardGroup>
-    {isEditing ? <CardGroupItem title={wizardTitle} icon={ShieldCheck} /> : <>
-      <CardGroupItem title={title} icon={ShieldCheck} onClick={openWizard} className="cursor-pointer font-medium" />
-      {currentAssignments.length === 0 ? <CardGroupItem title="No roles assigned" description="Select this card to assign roles to a member." /> : currentAssignments.map((assignment) => <CurrentAssignmentCard key={assignment.accessId} assignment={assignment} canRemove={canAssign} selectedAccountId={searchParams.get('selectedProfile') ?? searchParams.get('selectedAccount') ?? searchParams.get('workingProfile')} onRemoved={() => { toast({ title: 'Role removed', description: `${assignment.roleName} was removed from ${assignment.memberName}.`, className: 'bg-accent text-accent-foreground' }); router.refresh(); }} onError={(message) => toast({ variant: 'destructive', title: 'Could not remove role', description: message })} />)}
-    </>}
-
-    {isEditing && step === 3 && currentAsset && <CardGroupItem>
+    </> : isEditing ? <CardGroup>
+    <CardGroupItem title={wizardTitle} icon={ShieldCheck} />
+    {step === 3 && currentAsset && <CardGroupItem>
       <div className="grid w-full gap-4">
         <p className="text-sm text-muted-foreground">Asset {assetStepIndex + 1} of {selectedAssetIds.length}. These roles apply to every selected member.</p>
         <div className="grid gap-2 sm:grid-cols-2">
@@ -252,7 +272,7 @@ export function RoleAssignmentWorkflow({
       </div>
     </CardGroupItem>}
 
-    {isEditing && step === 4 && <CardGroupItem>
+    {step === 4 && <CardGroupItem>
       <div className="grid w-full gap-4">
         <p className="text-sm text-muted-foreground">Review the role set for each selected asset before assigning.</p>
         <div className="grid gap-2">
@@ -270,7 +290,7 @@ export function RoleAssignmentWorkflow({
         <WizardActions onBack={goToPreviousStep} backLabel="Back to Permissions" onConfirm={confirmAssignments} confirmDisabled={!canAssign || isPending} confirming={isPending} />
       </div>
     </CardGroupItem>}
-    </CardGroup>}
+    </CardGroup> : renderInCardGroup ? assignmentCards : <CardGroup>{assignmentCards}</CardGroup>}
   </div>;
 }
 

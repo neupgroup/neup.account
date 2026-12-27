@@ -21,6 +21,8 @@ import {
 } from '@/inapp/permissions/access-view-permissions';
 import { formMetadata } from '@neup/core/metadata';
 import { formatAccountType } from '@/lib/format-account-type';
+import { canUpdateDirectMemberRole } from '@/services/manage/access/ui-actions';
+import { MemberRoleEditor } from '../_components/member-role-editor';
 
 export const metadata: Metadata = formMetadata({ title: 'Access Assignment' });
 
@@ -146,6 +148,7 @@ export default async function AssignmentPage({ searchParams }: PageProps) {
         initialMemberAccountIds={memberId && scopedMembers[0]?.accountId ? [scopedMembers[0].accountId] : []}
         initialAssetAccountIds={[targetAccount.id]}
         canAssign={canAssign}
+        selectedAccountId={selectedProfileParam ?? workingProfile ?? null}
       />
     </main>;
   }
@@ -190,6 +193,7 @@ export default async function AssignmentPage({ searchParams }: PageProps) {
       initialMemberAccountIds={[]}
       initialAssetAccountIds={[ownerId]}
       canAssign={canAssign}
+      selectedAccountId={selectedProfileParam ?? workingProfile ?? null}
     /> : <Card><CardContent className="grid gap-4 p-4"><p className="text-sm text-muted-foreground">Add a team member before assigning roles.</p>{canAssign ? <AddUserForm /> : <p className="text-sm text-muted-foreground">You can view account access, but you do not have permission to add members.</p>}</CardContent></Card>}</div>;
   }
 
@@ -203,6 +207,10 @@ export default async function AssignmentPage({ searchParams }: PageProps) {
     getUserProfile(ownerId),
   ]);
   if (!detail) notFound();
+  const memberRoleUpdate = memberId
+    ? await canUpdateDirectMemberRole(ownerId, memberId)
+    : null;
+  const teamMember = team.members.find((item) => item.accountId === selectedMemberAccountId);
   const isOwnerAccount = selectedMemberAccountId === ownerId;
   const isActiveMember = detail.membershipStatus === 'active';
   const hasNoAccess = detail.membershipStatus === 'none';
@@ -212,22 +220,36 @@ export default async function AssignmentPage({ searchParams }: PageProps) {
   const currentAssignments = currentAssignmentDetails.flatMap(({ teamMember, detail: memberDetail }) => memberDetail?.roles
     .filter((role) => !role.roleId.startsWith(DIRECT_CUSTOM_ROLE_PREFIX))
     .map((role) => ({ accessId: role.accessId, memberAccountId: teamMember.accountId, memberName: memberDetail.displayName, memberPhoto: memberDetail.accountPhoto, resourceName: role.resourceName, resourceImage: role.resourceImage, roleName: role.roleName })) ?? []);
+  const canUpdateMemberRole = Boolean(isActiveMember && memberRoleUpdate?.allowed && teamMember && (memberRoleUpdate.memberRole === 'manager' || memberRoleUpdate.memberRole === 'assistant'));
+  const roleAssignment = <RoleAssignmentWorkflow
+    title="Update role assignment for this account."
+    ownerAccountId={ownerId}
+    ownerName={ownerProfile?.nameDisplay ?? ownerId}
+    ownerImage={ownerProfile?.accountPhoto}
+    members={team.members.filter((teamMember) => teamMember.status === 'active').map((teamMember) => ({ accountId: teamMember.accountId, displayName: teamMember.displayName, accountPhoto: teamMember.accountPhoto }))}
+    assets={accountAssets.flatMap((accountAsset) => accountAsset.status === 'active' && accountAsset.childAccount && accountAsset.childAccount.id !== ownerId ? [{ accountId: accountAsset.childAccount.id, name: accountAsset.childAccount.brandProfile?.brandName || accountAsset.childAccount.displayName || accountAsset.childAccount.id, type: formatAccountType(accountAsset.childAccount.accountType), image: accountAsset.childAccount.displayImage ?? undefined }] : [])}
+    roles={assignmentOptions.roles}
+    existingAssignments={existingAssignments.filter((assignment) => !assignment.roleId.startsWith(DIRECT_CUSTOM_ROLE_PREFIX))}
+    currentAssignments={currentAssignments}
+    initialMemberAccountIds={[selectedMemberAccountId]}
+    initialAssetAccountIds={[ownerId]}
+    canAssign={canAssign}
+    renderInCardGroup={canUpdateMemberRole}
+    selectedAccountId={selectedProfileParam ?? workingProfile ?? null}
+  />;
   return <div className="grid gap-6"><AssignmentBackLink href={backToTeam} /><PageHeader displayName="Role assignment" description={`For member ${detail.displayName}`} />
     {isPendingInvitation && <InvitedBanner message={`An invitation has been sent to ${detail.displayName}. Waiting for them to accept.`} />}
-    {isActiveMember && <RoleAssignmentWorkflow
-      title="Update role assignment for this account."
-      ownerAccountId={ownerId}
-      ownerName={ownerProfile?.nameDisplay ?? ownerId}
-      ownerImage={ownerProfile?.accountPhoto}
-      members={team.members.filter((teamMember) => teamMember.status === 'active').map((teamMember) => ({ accountId: teamMember.accountId, displayName: teamMember.displayName, accountPhoto: teamMember.accountPhoto }))}
-      assets={accountAssets.flatMap((accountAsset) => accountAsset.status === 'active' && accountAsset.childAccount && accountAsset.childAccount.id !== ownerId ? [{ accountId: accountAsset.childAccount.id, name: accountAsset.childAccount.brandProfile?.brandName || accountAsset.childAccount.displayName || accountAsset.childAccount.id, type: formatAccountType(accountAsset.childAccount.accountType), image: accountAsset.childAccount.displayImage ?? undefined }] : [])}
-      roles={assignmentOptions.roles}
-      existingAssignments={existingAssignments.filter((assignment) => !assignment.roleId.startsWith(DIRECT_CUSTOM_ROLE_PREFIX))}
-      currentAssignments={currentAssignments}
-      initialMemberAccountIds={[selectedMemberAccountId]}
-      initialAssetAccountIds={[ownerId]}
-      canAssign={canAssign}
-    />}
+    {canUpdateMemberRole ? (
+      <MemberRoleEditor
+        parentAccountId={ownerId}
+        memberId={memberId!}
+        memberName={detail.displayName}
+        currentRole={memberRoleUpdate!.memberRole as 'manager' | 'assistant'}
+        actorRole={memberRoleUpdate!.actorRole!}
+      >
+        {roleAssignment}
+      </MemberRoleEditor>
+    ) : isActiveMember ? roleAssignment : null}
     {!isOwnerAccount && canInvite && hasNoAccess && <div className="flex justify-start"><InviteButton displayName={detail.displayName} confirmDescription={`This will send an access invitation to ${detail.displayName}. They will be able to accept or decline it.`} action={inviteDirectMember.bind(null, selectedMemberAccountId, ownerId)} redirectTo={backToTeam} /></div>}
   </div>;
 }

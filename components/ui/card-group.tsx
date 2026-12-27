@@ -285,23 +285,28 @@ export function CardGroupItem({
         <span className={cn('block text-sm text-muted-foreground', descriptionClassName)}>{description}</span>
       </span>
       {trailing}
-      <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" />
+    </>
+  );
+  const contentWithActionIndicator = (
+    <>
+      {content}
+      {(href || onClick) && <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" />}
     </>
   );
 
   if (external && href) {
-    return <a id={id} ref={itemRef as Ref<HTMLAnchorElement>} href={href} target="_blank" rel="noopener noreferrer" style={style} className={itemClassName}>{content}</a>;
+    return <a id={id} ref={itemRef as Ref<HTMLAnchorElement>} href={href} target="_blank" rel="noopener noreferrer" style={style} className={itemClassName}>{contentWithActionIndicator}</a>;
   }
 
   if (onClick) {
-    return <button id={id} ref={itemRef as Ref<HTMLButtonElement>} type="button" onClick={onClick} aria-label={ariaLabel} style={style} className={cn(itemClassName, 'text-left')}>{content}</button>;
+    return <button id={id} ref={itemRef as Ref<HTMLButtonElement>} type="button" onClick={onClick} aria-label={ariaLabel} style={style} className={cn(itemClassName, 'text-left')}>{contentWithActionIndicator}</button>;
   }
 
   if (href) {
-    return <FlowLink id={id} ref={itemRef as Ref<HTMLAnchorElement>} href={href} style={style} className={itemClassName}>{content}</FlowLink>;
+    return <FlowLink id={id} ref={itemRef as Ref<HTMLAnchorElement>} href={href} style={style} className={itemClassName}>{contentWithActionIndicator}</FlowLink>;
   }
 
-  return <div id={id} ref={itemRef as Ref<HTMLDivElement>} style={style} className={itemClassName}>{content}</div>;
+  return <div id={id} ref={itemRef as Ref<HTMLDivElement>} style={style} className={itemClassName}>{contentWithActionIndicator}</div>;
 }
 
 // Keep the grouped-card loading state visually aligned with the finished cards.

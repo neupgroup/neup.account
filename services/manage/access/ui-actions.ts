@@ -1041,6 +1041,68 @@ export async function removeDirectMember(
   }
 }
 
+export type DirectMemberRoleUpdate = 'manager' | 'assistant';
+
+/** Checks whether the signed-in active team member may update a member's assignable role. */
+export async function canUpdateDirectMemberRole(
+  parentAccountId: string,
+  memberId: string,
+): Promise<{ allowed: boolean; actorRole: string | null; memberRole: string | null }> {
+  const authenticatedAccountId = await getPersonalAccountId();
+  if (!authenticatedAccountId) return { allowed: false, actorRole: null, memberRole: null };
+
+  const [actor, target] = await Promise.all([
+    prisma.member.findFirst({
+      where: { parentAccountId, accountId: authenticatedAccountId, status: 'active' },
+      select: { role: true },
+    }),
+    prisma.member.findFirst({
+      where: { parentAccountId, id: memberId, status: 'active' },
+      select: { role: true },
+    }),
+  ]);
+  const actorRole = actor?.role ?? null;
+  const memberRole = target?.role ?? null;
+  const canManageTeamRole = actorRole !== null && ['self', 'owner', 'manager', 'guardian'].includes(actorRole);
+  const canUpdateAssignableRole = memberRole === 'manager' || memberRole === 'assistant';
+  return {
+    allowed: canManageTeamRole && canUpdateAssignableRole,
+    actorRole,
+    memberRole,
+  };
+}
+
+/** Updates an active same-parent member between manager and member roles. */
+export async function updateDirectMemberRole(input: {
+  parentAccountId: string;
+  memberId: string;
+  role: DirectMemberRoleUpdate;
+}): Promise<{ success: boolean; error?: string }> {
+  const eligibility = await canUpdateDirectMemberRole(input.parentAccountId, input.memberId);
+  if (!eligibility.allowed) return { success: false, error: 'You cannot update this member role.' };
+
+  try {
+    const updated = await prisma.member.updateMany({
+      where: {
+        parentAccountId: input.parentAccountId,
+        id: input.memberId,
+        status: 'active',
+        role: { in: ['manager', 'assistant'] },
+      },
+      data: { role: input.role },
+    });
+    if (updated.count !== 1) return { success: false, error: 'This member role could not be updated.' };
+
+    await logActivity(input.parentAccountId, `Updated team member role to ${input.role}`, 'Success');
+    revalidatePath('/access/memberTeam');
+    revalidatePath('/access/assignment');
+    return { success: true };
+  } catch (error) {
+    await logError('database', error, `updateDirectMemberRole:${input.memberId}`);
+    return { success: false, error: 'Failed to update this member role.' };
+  }
+}
+
 /**
  * Cancels a pending account access invitation sent to a member.
  */

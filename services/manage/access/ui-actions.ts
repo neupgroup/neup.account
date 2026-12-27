@@ -852,9 +852,9 @@ async function canRemoveFromParentGroup(parentAccountId: string, memberId: strin
 export async function canRemoveAssetFromGroup(asset_id: string, member_id: string): Promise<boolean> {
   const asset = await prisma.asset.findUnique({
     where: { id: asset_id },
-    select: { parentAccountId: true },
+    select: { parentAccountId: true, childAccountId: true },
   });
-  if (!asset) return false;
+  if (!asset || !asset.childAccountId || asset.parentAccountId === asset.childAccountId) return false;
   return canRemoveFromParentGroup(asset.parentAccountId, member_id);
 }
 

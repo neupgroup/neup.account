@@ -11,12 +11,27 @@ import { getWorkingProfileSummary, type WorkingProfileSummary } from '@/componen
 import { HeaderAddSidebarFullScreenV1 } from '@neup/components/layout/header.addSidebar.fullScreen.v1';
 
 // Resolve the active working account once so the header and sidebar show the same profile.
-function DashboardFullScreenShell({ children, initialWorkingProfile }: { children: ReactNode; initialWorkingProfile: WorkingProfileSummary | null }) {
-  const { profile, permissions, personalAccountId, isManaging } = useSession();
+function DashboardFullScreenShell({
+  children,
+  initialWorkingProfile,
+  initialProfile,
+  initialPermissions,
+  initialPersonalAccountId,
+  initialIsManaging,
+}: {
+  children: ReactNode;
+  initialWorkingProfile: WorkingProfileSummary | null;
+  initialProfile: { neupIdPrimary: string | null; nameDisplay: string | null; displayImage: string | null; accountType: string | null } | null;
+  initialPermissions: string[] | null;
+  initialPersonalAccountId: string | null;
+  initialIsManaging: boolean;
+}) {
+  const { profile, permissions, personalAccountId, isManaging, loading: sessionLoading } = useSession();
   const searchParams = useSearchParams();
   const requestedWorkingProfile = searchParams.get('workingProfile')?.trim() || null;
+  const effectivePersonalAccountId = personalAccountId ?? initialPersonalAccountId;
   const hasDifferentWorkingProfile = Boolean(
-    requestedWorkingProfile && requestedWorkingProfile !== personalAccountId,
+    requestedWorkingProfile && requestedWorkingProfile !== effectivePersonalAccountId,
   );
   const [workingProfile, setWorkingProfile] = useState<WorkingProfileSummary | null>(initialWorkingProfile);
 
@@ -53,15 +68,15 @@ function DashboardFullScreenShell({ children, initialWorkingProfile }: { childre
         neupId: workingProfile.neupIdPrimary,
       } : null
     : {
-        displayName: profile?.nameDisplay ?? profile?.displayName ?? null,
-        displayImage: profile?.accountPhoto ?? null,
-        neupId: profile?.neupIdPrimary ?? profile?.neupId ?? null,
+        displayName: profile?.nameDisplay ?? profile?.displayName ?? initialProfile?.nameDisplay ?? null,
+        displayImage: profile?.accountPhoto ?? initialProfile?.displayImage ?? null,
+        neupId: profile?.neupIdPrimary ?? profile?.neupId ?? initialProfile?.neupIdPrimary ?? null,
       };
   const activePermissions = hasDifferentWorkingProfile
     ? workingProfileIsResolved && workingProfile ? workingProfile.permissions : null
-    : permissions;
+    : permissions ?? initialPermissions;
   const activeAccountLoading = hasDifferentWorkingProfile && !activeProfile;
-  const activeIsManaging = hasDifferentWorkingProfile || isManaging;
+  const activeIsManaging = hasDifferentWorkingProfile || (sessionLoading ? initialIsManaging : isManaging);
   const activeProfileHref = requestedWorkingProfile
     ? `/profile?workingProfile=${encodeURIComponent(requestedWorkingProfile)}`
     : '/profile';
@@ -90,10 +105,30 @@ function DashboardFullScreenShell({ children, initialWorkingProfile }: { childre
 }
 
 // Render the authenticated dashboard shell with a fixed shared sidebar layout.
-export function DashboardLayoutClient({ children, initialWorkingProfile }: { children: ReactNode; initialWorkingProfile: WorkingProfileSummary | null }) {
+export function DashboardLayoutClient({
+  children,
+  initialWorkingProfile,
+  initialProfile,
+  initialPermissions,
+  initialPersonalAccountId,
+  initialIsManaging,
+}: {
+  children: ReactNode;
+  initialWorkingProfile: WorkingProfileSummary | null;
+  initialProfile: { neupIdPrimary: string | null; nameDisplay: string | null; displayImage: string | null; accountType: string | null } | null;
+  initialPermissions: string[] | null;
+  initialPersonalAccountId: string | null;
+  initialIsManaging: boolean;
+}) {
   return (
     <AuthProxy>
-      <DashboardFullScreenShell initialWorkingProfile={initialWorkingProfile}>{children}</DashboardFullScreenShell>
+      <DashboardFullScreenShell
+        initialWorkingProfile={initialWorkingProfile}
+        initialProfile={initialProfile}
+        initialPermissions={initialPermissions}
+        initialPersonalAccountId={initialPersonalAccountId}
+        initialIsManaging={initialIsManaging}
+      >{children}</DashboardFullScreenShell>
     </AuthProxy>
   );
 }

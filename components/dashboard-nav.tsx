@@ -38,7 +38,7 @@ export function DashboardNav({ activeProfile, activePermissions, activeAccountLo
     const workingProfile = searchParams.get('workingProfile')?.trim() || null;
     const permissions = activePermissions;
     const isManaging = activeIsManaging;
-    const loading = sessionLoading || activeAccountLoading;
+    const loading = activeAccountLoading || (!activePermissions && sessionLoading);
 
     const handleSwitchBack = () => {
         startSwitchTransition(async () => {

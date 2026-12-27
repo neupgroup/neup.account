@@ -13,8 +13,10 @@ export async function DashboardLayoutServer({ children, requestedWorkingProfile 
     session.accountId,
   );
   let initialWorkingProfile: WorkingProfileSummary | null = null;
+  let initialProfile: Omit<WorkingProfileSummary, 'permissions' | 'accountId'> | null = null;
+  let initialPermissions: string[] | null = null;
 
-  if (activeAccountId && personalAccountId && activeAccountId !== personalAccountId) {
+  if (activeAccountId && personalAccountId) {
     const [profile, permissions] = await Promise.all([
       getUserProfile(activeAccountId),
       isManagingOtherAccount
@@ -23,16 +25,24 @@ export async function DashboardLayoutServer({ children, requestedWorkingProfile 
     ]);
 
     if (profile) {
-      initialWorkingProfile = {
-        accountId: activeAccountId,
+      initialProfile = {
         neupIdPrimary: profile.neupIdPrimary ?? null,
         nameDisplay: profile.nameDisplay ?? profile.displayName ?? null,
         displayImage: profile.accountPhoto ?? null,
         accountType: profile.accountType ?? null,
-        permissions,
       };
+      initialPermissions = permissions;
+      if (isManagingOtherAccount) {
+        initialWorkingProfile = { accountId: activeAccountId, ...initialProfile, permissions };
+      }
     }
   }
 
-  return <DashboardLayoutClient initialWorkingProfile={initialWorkingProfile}>{children}</DashboardLayoutClient>;
+  return <DashboardLayoutClient
+    initialWorkingProfile={initialWorkingProfile}
+    initialProfile={initialProfile}
+    initialPermissions={initialPermissions}
+    initialPersonalAccountId={personalAccountId}
+    initialIsManaging={isManagingOtherAccount}
+  >{children}</DashboardLayoutClient>;
 }

@@ -34,8 +34,26 @@ async function canManageSelectedAccount(
     },
     select: { id: true },
   });
+  if (grant) return true;
 
-  return Boolean(grant);
+  const assets = await prisma.asset.findMany({
+    where: { childAccountId: requestedAccountId, status: 'active' },
+    select: { parentAccountId: true },
+  });
+  const parentAccountIds = Array.from(new Set([
+    requestedAccountId,
+    ...assets.map((asset) => asset.parentAccountId),
+  ]));
+  const membership = await prisma.member.findFirst({
+    where: {
+      parentAccountId: { in: parentAccountIds },
+      accountId: personalAccountId,
+      status: 'active',
+      role: { in: ['manager', 'owner', 'guardian'] },
+    },
+    select: { id: true },
+  });
+  return Boolean(membership);
 }
 
 export async function getAccountSelectorContext(

@@ -67,6 +67,7 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
     workingProfile,
     requiredPermissions: [],
     allowManagedAccountGrant: true,
+    allowTeamManagementRole: true,
   });
 
   if (!accessContext) {

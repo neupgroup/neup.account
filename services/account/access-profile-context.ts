@@ -77,6 +77,31 @@ async function hasActiveAccountManagementGrant(
   return Boolean(grant);
 }
 
+/** Checks owner, manager, and guardian membership on the selected account's group. */
+async function hasActiveTeamManagementRole(
+  signedInProfile: string,
+  targetProfile: string,
+): Promise<boolean> {
+  const assets = await prisma.asset.findMany({
+    where: { childAccountId: targetProfile, status: 'active' },
+    select: { parentAccountId: true },
+  });
+  const parentAccountIds = Array.from(new Set([
+    targetProfile,
+    ...assets.map((asset) => asset.parentAccountId),
+  ]));
+  const membership = await prisma.member.findFirst({
+    where: {
+      parentAccountId: { in: parentAccountIds },
+      accountId: signedInProfile,
+      status: 'active',
+      role: { in: ['manager', 'owner', 'guardian'] },
+    },
+    select: { id: true },
+  });
+  return Boolean(membership);
+}
+
 /** Resolves a requested working profile after the caller has authenticated its owner. */
 async function resolveWorkingProfileForSignedInAccount(
   signedInProfile: string,
@@ -86,7 +111,11 @@ async function resolveWorkingProfileForSignedInAccount(
     await getUrlParam('workingProfile', explicitWorkingProfile),
   );
   const workingProfile = requestedWorkingProfile ?? signedInProfile;
-  return await hasActiveAccountManagementGrant(signedInProfile, workingProfile)
+  const [hasGrant, hasTeamManagementRole] = await Promise.all([
+    hasActiveAccountManagementGrant(signedInProfile, workingProfile),
+    hasActiveTeamManagementRole(signedInProfile, workingProfile),
+  ]);
+  return hasGrant || hasTeamManagementRole
     ? workingProfile
     : null;
 }
@@ -181,15 +210,7 @@ export async function resolveAccessProfileContext(
     ? await hasActiveAccountManagementGrant(signedInProfile, selectedProfile)
     : false;
   const hasTeamManagementRole = input.allowTeamManagementRole
-    ? Boolean(await prisma.member.findFirst({
-        where: {
-          parentAccountId: selectedProfile,
-          accountId: signedInProfile,
-          status: 'active',
-          role: { in: ['manager', 'owner'] },
-        },
-        select: { id: true },
-      }))
+    ? await hasActiveTeamManagementRole(signedInProfile, selectedProfile)
     : false;
 
   if (!hasManagedAccess && !hasRootAccess && !hasManagedAccountGrant && !hasTeamManagementRole) {

@@ -8,6 +8,37 @@ import { cleanupExpiredAccessModel } from '@/services/access-model';
 import { logActivity } from '@/services/log-actions';
 import { activityAction } from '@/services/activity-action';
 
+/** Checks explicit asset access or elevated membership in the asset's parent group. */
+async function canSwitchToManagedAccount(memberAccountId: string, targetAccountId: string): Promise<boolean> {
+  const grant = await prisma.access.findFirst({
+    where: {
+      memberAccountId,
+      assetAccountId: targetAccountId,
+      status: 'active',
+    },
+    select: { id: true },
+  });
+  if (grant) return true;
+
+  const assets = await prisma.asset.findMany({
+    where: { childAccountId: targetAccountId, status: 'active' },
+    select: { parentAccountId: true },
+  });
+  const parentAccountIds = Array.from(new Set(assets.map((asset) => asset.parentAccountId)));
+  if (parentAccountIds.length === 0) return false;
+
+  const membership = await prisma.member.findFirst({
+    where: {
+      parentAccountId: { in: parentAccountIds },
+      accountId: memberAccountId,
+      status: 'active',
+      role: { in: ['manager', 'owner', 'guardian'] },
+    },
+    select: { id: true },
+  });
+  return Boolean(membership);
+}
+
 /**
  * Validates access to any account the current user has been granted access to.
  * Selected-account state is URL-driven on the client.
@@ -19,16 +50,9 @@ export async function switchToAccount(targetAccountId: string): Promise<{ succes
   try {
     await cleanupExpiredAccessModel();
 
-    // Verify the target through the account asset referenced by the grant.
-    const grant = await prisma.access.findFirst({
-      where: {
-        memberAccountId: personalAccountId,
-        assetAccountId: targetAccountId,
-        status: 'active',
-      },
-      select: { id: true },
-    });
-    if (!grant) return { success: false, error: 'No access found for this account.' };
+    if (!await canSwitchToManagedAccount(personalAccountId, targetAccountId)) {
+      return { success: false, error: 'No access found for this account.' };
+    }
 
     await logActivity(personalAccountId, activityAction.accountSwitch(), 'Success', undefined, personalAccountId, undefined, [{ targetAccountId }]);
     revalidatePath('/');
@@ -50,21 +74,13 @@ export async function switchToBrand(brandId: string): Promise<{ success: boolean
   try {
     await cleanupExpiredAccessModel();
 
-    const [brand, grant] = await Promise.all([
-      prisma.account.findFirst({
-        where: { id: brandId, accountType: 'brand' },
-        select: { id: true },
-      }),
-      prisma.access.findFirst({
-        where: {
-          memberAccountId: personalAccountId,
-          assetAccountId: brandId,
-          status: 'active',
-        },
-        select: { id: true },
-      }),
-    ]);
-    if (!brand || !grant) return { success: false, error: 'Account not found or not accessible.' };
+    const brand = await prisma.account.findFirst({
+      where: { id: brandId, accountType: 'brand' },
+      select: { id: true },
+    });
+    if (!brand || !await canSwitchToManagedAccount(personalAccountId, brandId)) {
+      return { success: false, error: 'Account not found or not accessible.' };
+    }
 
     await logActivity(personalAccountId, activityAction.accountSwitch(), 'Success', undefined, personalAccountId, undefined, [{ targetAccountId: brandId }]);
     revalidatePath('/');
@@ -86,21 +102,13 @@ export async function switchToDependent(dependentId: string): Promise<{ success:
   try {
     await cleanupExpiredAccessModel();
 
-    const [dependent, grant] = await Promise.all([
-      prisma.account.findFirst({
-        where: { id: dependentId, accountType: 'dependent' },
-        select: { id: true },
-      }),
-      prisma.access.findFirst({
-        where: {
-          memberAccountId: personalAccountId,
-          assetAccountId: dependentId,
-          status: 'active',
-        },
-        select: { id: true },
-      }),
-    ]);
-    if (!dependent || !grant) return { success: false, error: 'Dependent account not found or not accessible.' };
+    const dependent = await prisma.account.findFirst({
+      where: { id: dependentId, accountType: 'dependent' },
+      select: { id: true },
+    });
+    if (!dependent || !await canSwitchToManagedAccount(personalAccountId, dependentId)) {
+      return { success: false, error: 'Dependent account not found or not accessible.' };
+    }
 
     await logActivity(personalAccountId, activityAction.accountSwitch(), 'Success', undefined, personalAccountId, undefined, [{ targetAccountId: dependentId }]);
     revalidatePath('/');

@@ -185,7 +185,7 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
         <div className="space-y-2">
           <TitleSet level={2}
             title="Manage Accounts"
-            subtitle="Switch to another account you have access to."
+            subtitle="Switch to an account you can access or manage as a manager, owner, or guardian."
             titleClassName="text-lg leading-7"
             subtitleClassName="text-sm leading-6"
           />

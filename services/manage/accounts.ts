@@ -100,7 +100,7 @@ export type AccessibleAccount = StoredAccount & {
 /**
  * Function getAccessibleAccounts.
  *
- * Returns account assets granted to the current working account.
+ * Returns account assets available through direct access grants or elevated group membership.
  */
 export async function getAccessibleAccounts(workingProfile?: string | null): Promise<AccessibleAccount[]> {
     /**
@@ -127,19 +127,39 @@ export async function getAccessibleAccounts(workingProfile?: string | null): Pro
     if (!accountId) return [];
 
     try {
-        const grants = await prisma.access.findMany({
-            where: {
-                memberAccountId: accountId,
-                assetAccountId: { not: null },
-                status: 'active',
-            },
-            select: { assetAccountId: true },
-        });
-        const accessibleAccountIds = Array.from(new Set(
-            grants
-                .map((grant) => grant.assetAccountId)
-                .filter((id): id is string => Boolean(id) && id !== accountId),
-        ));
+        const [grants, elevatedMemberships] = await Promise.all([
+            prisma.access.findMany({
+                where: {
+                    memberAccountId: accountId,
+                    assetAccountId: { not: null },
+                    status: 'active',
+                },
+                select: { assetAccountId: true },
+            }),
+            prisma.member.findMany({
+                where: {
+                    accountId,
+                    status: 'active',
+                    role: { in: ['manager', 'owner', 'guardian'] },
+                },
+                select: { parentAccountId: true },
+            }),
+        ]);
+        const parentAccountIds = Array.from(new Set(elevatedMemberships.map((membership) => membership.parentAccountId)));
+        const groupAssets = parentAccountIds.length > 0
+            ? await prisma.asset.findMany({
+                where: {
+                    parentAccountId: { in: parentAccountIds },
+                    childAccountId: { not: null },
+                    status: 'active',
+                },
+                select: { childAccountId: true },
+            })
+            : [];
+        const accessibleAccountIds = Array.from(new Set([
+            ...grants.map((grant) => grant.assetAccountId),
+            ...groupAssets.map((asset) => asset.childAccountId),
+        ].filter((id): id is string => Boolean(id) && id !== accountId)));
         if (accessibleAccountIds.length === 0) return [];
 
         const accessibleAccounts = await prisma.account.findMany({

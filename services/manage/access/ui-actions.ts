@@ -841,7 +841,7 @@ async function canRemoveFromParentGroup(parentAccountId: string, memberId: strin
       parentAccountId,
       accountId: memberId,
       status: 'active',
-      role: { in: ['owner', 'self', 'guardian'] },
+      role: 'owner',
     },
     select: { id: true },
   });
@@ -885,42 +885,84 @@ export async function removeDirectAccountAsset(input: {
   const authenticatedAccountId = await getPersonalAccountId();
   if (!authenticatedAccountId) return { success: false, error: 'Permission denied.' };
 
-  const asset = await prisma.asset.findFirst({
-    where: {
-      id: input.assetId,
-      parentAccountId: input.selectedAccountId,
-      childAccountId: { not: null },
-    },
-    select: { parentAccountId: true },
-  });
-  if (!asset) return { success: false, error: 'Account asset not found.' };
-
-  const assetAccountId = await prisma.asset.findFirst({
-    where: { id: input.assetId, parentAccountId: asset.parentAccountId },
-    select: { childAccountId: true },
-  });
-  if (!assetAccountId?.childAccountId || !await canRemoveFromParentGroup(asset.parentAccountId, authenticatedAccountId)) {
-    return { success: false, error: 'You do not have permission to remove this account.' };
-  }
-
   try {
-    const removed = await prisma.asset.deleteMany({
-      where: {
-        id: input.assetId,
-        parentAccountId: input.selectedAccountId,
-        childAccountId: { not: null },
-      },
+    const removedAccountId = await prisma.$transaction(async (tx) => {
+      const asset = await tx.asset.findFirst({
+        where: {
+          id: input.assetId,
+          parentAccountId: input.selectedAccountId,
+          childAccountId: { not: null },
+        },
+        select: { parentAccountId: true, childAccountId: true },
+      });
+      if (!asset?.childAccountId) throw new Error('Account asset not found.');
+
+      const allowed = asset.parentAccountId === authenticatedAccountId || Boolean(await tx.member.findFirst({
+        where: {
+          parentAccountId: asset.parentAccountId,
+          accountId: authenticatedAccountId,
+          status: 'active',
+          role: 'owner',
+        },
+        select: { id: true },
+      }));
+      if (!allowed) throw new Error('You do not have permission to remove this account.');
+
+      await tx.access.deleteMany({
+        where: { parentAccountId: asset.parentAccountId, assetId: input.assetId },
+      });
+      const removedAsset = await tx.asset.deleteMany({
+        where: { id: input.assetId, parentAccountId: asset.parentAccountId, childAccountId: asset.childAccountId },
+      });
+      if (removedAsset.count !== 1) throw new Error('Account asset not found.');
+
+      await tx.asset.create({
+        data: {
+          parentAccountId: asset.childAccountId,
+          childAccountId: asset.childAccountId,
+          status: 'active',
+        },
+      });
+
+      await tx.member.updateMany({
+        where: {
+          parentAccountId: asset.childAccountId,
+          accountId: { not: authenticatedAccountId },
+          role: 'owner',
+        },
+        data: { role: 'manager' },
+      });
+      await tx.member.upsert({
+        where: {
+          parentAccountId_accountId: {
+            parentAccountId: asset.childAccountId,
+            accountId: authenticatedAccountId,
+          },
+        },
+        update: { status: 'active', role: 'owner' },
+        create: {
+          parentAccountId: asset.childAccountId,
+          accountId: authenticatedAccountId,
+          status: 'active',
+          role: 'owner',
+          details: {},
+          addedOn: new Date(),
+        },
+        select: { id: true },
+      });
+
+      return asset.childAccountId;
     });
-    if (removed.count !== 1) return { success: false, error: 'Account asset not found.' };
 
     revalidatePath('/access/accounts');
     revalidatePath(`/access/accounts/${input.assetId}`);
     revalidatePath('/access/team');
     revalidatePath('/access/assignment');
+    revalidatePath(`/access/accounts/${removedAccountId}`);
     return { success: true };
   } catch (error) {
     await logError('database', error, `removeDirectAccountAsset:${input.assetId}`);
-    return { success: false, error: 'Failed to remove this account from the group.' };
+    return { success: false, error: error instanceof Error ? error.message : 'Failed to remove this account from the group.' };
   }
 }
 

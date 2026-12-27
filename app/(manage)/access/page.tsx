@@ -107,7 +107,6 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
     ? `Manage the access and controls of your account: ${accountName}.`
     : `Manage the access and control of Account ${accountName}.`;
   const canCreateBrand = accessContext.isSelf && activeProfile?.accountType === 'individual';
-  const canCreateDependent = canCreateBrand;
   const canViewManageAccounts = canCreateBrand || accessContext.isSelf;
   const canViewFamily = activeProfile?.accountType === 'individual' || activeProfile?.accountType === 'dependent';
   const canViewInvitations = true;
@@ -190,45 +189,30 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
             titleClassName="text-lg leading-7"
             subtitleClassName="text-sm leading-6"
           />
-          {accountsToShow.length > 0 ? (
-            <AccessibleAccountsList accounts={accountsToShow} />
-          ) : (
-            <CardGroup>
-              <CardGroupItem title="No other accounts found" description="There are no additional accounts available to your profile." />
-            </CardGroup>
-          )}
-        </div>
-      )}
-
-      {canCreateBrand && (
-        <div className="space-y-2">
-          <TitleSet level={2}
-            title="Create Accounts"
-            subtitle="Add a new brand or dependent account to your profile."
-            titleClassName="text-lg leading-7"
-            subtitleClassName="text-sm leading-6"
+          <AccessibleAccountsList
+            accounts={accountsToShow}
+            leadingItems={canCreateBrand ? [
+              <>
+                <CardGroupItem
+                  key="create-brand-account"
+                  href={buildAccessHref('/access/createAccount?type=brand', childHrefContext)}
+                  iconKey="building"
+                  title="Create Brand Account"
+                  description="Set up a new profile for a business or organization."
+                />
+                <CardGroupItem
+                  key="create-dependent-account"
+                  href={buildAccessHref('/access/createAccount?type=dependent', childHrefContext)}
+                  iconKey="access"
+                  title="Create Dependent Account"
+                  description="Create and manage an account for a family member."
+                />
+              </>
+            ] : []}
+            emptyItem={<CardGroupItem title="No other accounts found" description="There are no additional accounts available to your profile." />}
           />
-          <CardGroup>
-            {canCreateBrand && (
-              <CardGroupItem
-                href={buildAccessHref('/access/createAccount?type=brand', childHrefContext)}
-                iconKey="building"
-                title="Create Brand Account"
-                description="Set up a new profile for a business or organization."
-              />
-            )}
-            {canCreateDependent && (
-              <CardGroupItem
-                href={buildAccessHref('/access/createAccount?type=dependent', childHrefContext)}
-                iconKey="access"
-                title="Create Dependent Account"
-                description="Create and manage an account for a family member."
-              />
-            )}
-          </CardGroup>
         </div>
       )}
-
 
       {(canViewFamily || canViewInvitations || canBlockUsers) && (
         <div className="space-y-2">

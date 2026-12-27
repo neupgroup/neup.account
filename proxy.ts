@@ -204,6 +204,7 @@ export default async function proxy(request: NextRequest) {
   requestHeaders.set('x-next-pathname', pathname);
   if (selectedAccountId) {
     requestHeaders.set('x-selected-account', selectedAccountId);
+    requestHeaders.set('x-working-profile', selectedAccountId);
   }
 
 

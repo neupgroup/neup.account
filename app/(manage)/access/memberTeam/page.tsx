@@ -12,6 +12,7 @@ import { logActivity } from '@/services/log-actions';
 import { activityAction } from '@/services/activity-action';
 import { canManageDirectTeamMembers } from '@/services/manage/access/ui-actions';
 import { InviteTeamCard } from './invite-team-card';
+import { canViewFullAssetGroup, getAssetPageMembershipRole } from '@/services/manage/access/asset-page-visibility';
 
 type PageProps = {
   searchParams: Promise<{ mode?: string; workingProfile?: string; selectedProfile?: string }>;
@@ -152,12 +153,14 @@ async function DirectAccountPage({
   workingProfile,
   skipPermissionCheck,
   canInvite,
+  visibleMemberAccountId,
 }: {
   accountId: string;
   mode?: string;
   workingProfile?: string;
   skipPermissionCheck: boolean;
   canInvite: boolean;
+  visibleMemberAccountId?: string;
 }) {
   const { accountName, accountType, ownerPhoto, ownerMemberId, teamAccountId, members } = await getDirectMembers(accountId, {
     skipPermissionCheck,
@@ -188,7 +191,12 @@ async function DirectAccountPage({
                   hrefContext,
                 ),
               },
-              ...members.filter((member) => member.accountId !== teamAccountId).map((member) => ({
+      ...members.filter((member) => member.accountId !== teamAccountId && (
+        !visibleMemberAccountId ||
+        member.accountId === visibleMemberAccountId ||
+        member.role === 'owner' ||
+        member.role === 'manager'
+      )).map((member) => ({
                 id: `account:${accountId}:${member.accountId}`,
                 name: member.displayName,
                 description: member.status === 'invited'
@@ -220,11 +228,15 @@ export default async function TeamPage({ searchParams }: PageProps) {
     requiredPermissions: [],
     allowManagedAccountGrant: true,
     allowTeamManagementRole: true,
+    allowAssistantTeamRole: true,
   });
 
   if (!accessContext) notFound();
 
-  const canInvite = await canManageDirectTeamMembers(accessContext.selectedProfile, workingProfile);
+  const membershipRole = await getAssetPageMembershipRole(accessContext.selectedProfile, accessContext.signedInProfile);
+  const canViewAllMembers = canViewFullAssetGroup(membershipRole, accessContext.selectedProfile, accessContext.signedInProfile);
+  if (!canViewAllMembers && membershipRole !== 'assistant') notFound();
+  const canInvite = canViewAllMembers && await canManageDirectTeamMembers(accessContext.selectedProfile, workingProfile);
 
   await logActivity(
     accessContext.selectedProfile,
@@ -243,6 +255,7 @@ export default async function TeamPage({ searchParams }: PageProps) {
       workingProfile={workingProfile}
       skipPermissionCheck
       canInvite={canInvite}
+      visibleMemberAccountId={canViewAllMembers ? undefined : accessContext.signedInProfile}
     />
   );
 }

@@ -281,7 +281,7 @@ export async function getApplicationAccessPageData(
 
 export async function getConnectionPageData(
   selectedAccountId?: string | null,
-  options: { skipPermissionCheck?: boolean } = {},
+  options: { skipPermissionCheck?: boolean; memberAccountId?: string } = {},
 ): Promise<ConnectionPageItem[]> {
   if (!options.skipPermissionCheck) {
     const canView = await checkPermissions([...ACCESS_CONNECTION_VIEW_PERMISSIONS]);
@@ -292,10 +292,22 @@ export async function getConnectionPageData(
   if (!accountId) return [];
 
   try {
+    const grantedConnectionIds = options.memberAccountId
+      ? await prisma.access.findMany({
+          where: {
+            parentAccountId: accountId,
+            memberAccountId: options.memberAccountId,
+            status: 'active',
+            assetConnectionId: { not: null },
+          },
+          select: { assetConnectionId: true },
+        }).then((rows) => rows.map((row) => row.assetConnectionId).filter((id): id is string => Boolean(id)))
+      : null;
     const connections = await prisma.connection.findMany({
       where: {
         accountId,
         appId: { not: 'neup.account' },
+        ...(grantedConnectionIds ? { id: { in: grantedConnectionIds } } : {}),
       },
       select: {
         id: true,

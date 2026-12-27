@@ -51,6 +51,7 @@ type ResolveAccessProfileContextInput = {
   requiredPermissions?: readonly string[];
   allowManagedAccountGrant?: boolean;
   allowTeamManagementRole?: boolean;
+  allowAssistantTeamRole?: boolean;
 };
 
 function normalizeProfileId(profileId?: string | null): string | null {
@@ -81,6 +82,7 @@ async function hasActiveAccountManagementGrant(
 async function hasActiveTeamManagementRole(
   signedInProfile: string,
   targetProfile: string,
+  allowAssistant = false,
 ): Promise<boolean> {
   const assets = await prisma.asset.findMany({
     where: { childAccountId: targetProfile, status: 'active' },
@@ -95,7 +97,7 @@ async function hasActiveTeamManagementRole(
       parentAccountId: { in: parentAccountIds },
       accountId: signedInProfile,
       status: 'active',
-      role: { in: ['manager', 'owner', 'guardian'] },
+      role: { in: allowAssistant ? ['manager', 'owner', 'guardian', 'assistant'] : ['manager', 'owner', 'guardian'] },
     },
     select: { id: true },
   });
@@ -106,6 +108,7 @@ async function hasActiveTeamManagementRole(
 async function resolveWorkingProfileForSignedInAccount(
   signedInProfile: string,
   explicitWorkingProfile?: string | null,
+  allowAssistantTeamRole = false,
 ): Promise<string | null> {
   const requestedWorkingProfile = normalizeProfileId(
     await getUrlParam('workingProfile', explicitWorkingProfile),
@@ -113,7 +116,7 @@ async function resolveWorkingProfileForSignedInAccount(
   const workingProfile = requestedWorkingProfile ?? signedInProfile;
   const [hasGrant, hasTeamManagementRole] = await Promise.all([
     hasActiveAccountManagementGrant(signedInProfile, workingProfile),
-    hasActiveTeamManagementRole(signedInProfile, workingProfile),
+    hasActiveTeamManagementRole(signedInProfile, workingProfile, allowAssistantTeamRole),
   ]);
   return hasGrant || hasTeamManagementRole
     ? workingProfile
@@ -164,6 +167,7 @@ export async function resolveAccessProfileContext(
   const workingProfile = await resolveWorkingProfileForSignedInAccount(
     signedInProfile,
     input.workingProfile,
+    input.allowAssistantTeamRole,
   );
   if (!workingProfile) return null;
 
@@ -210,7 +214,7 @@ export async function resolveAccessProfileContext(
     ? await hasActiveAccountManagementGrant(signedInProfile, selectedProfile)
     : false;
   const hasTeamManagementRole = input.allowTeamManagementRole
-    ? await hasActiveTeamManagementRole(signedInProfile, selectedProfile)
+    ? await hasActiveTeamManagementRole(signedInProfile, selectedProfile, input.allowAssistantTeamRole)
     : false;
 
   if (!hasManagedAccess && !hasRootAccess && !hasManagedAccountGrant && !hasTeamManagementRole) {

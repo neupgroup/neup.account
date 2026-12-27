@@ -6,6 +6,7 @@ import { formMetadata } from '@neup/core/metadata';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
 import { getDirectAccountAssets } from '@/services/manage/account-assets';
 import { AccountAssetsList } from './accounts-page-view';
+import { canViewFullAssetGroup, getAssetPageMembershipRole } from '@/services/manage/access/asset-page-visibility';
 
 export const metadata: Metadata = formMetadata({ title: 'Account Assets' });
 
@@ -32,10 +33,17 @@ export default async function AccountAssetsPage({ searchParams }: PageProps) {
     workingProfile,
     requiredPermissions: [],
     allowManagedAccountGrant: true,
+    allowTeamManagementRole: true,
+    allowAssistantTeamRole: true,
   });
   if (!accessContext) notFound();
 
-  const accountAssets = await getDirectAccountAssets(accessContext.selectedProfile);
+  const membershipRole = await getAssetPageMembershipRole(accessContext.selectedProfile, accessContext.signedInProfile);
+  const canViewAllAssets = canViewFullAssetGroup(membershipRole, accessContext.selectedProfile, accessContext.signedInProfile);
+  if (!canViewAllAssets && membershipRole !== 'assistant') notFound();
+  const accountAssets = await getDirectAccountAssets(accessContext.selectedProfile, {
+    memberAccountId: canViewAllAssets ? undefined : accessContext.signedInProfile,
+  });
   const hrefContext = {
     selectedProfile: accessContext.selectedProfile,
     mode,

@@ -6,18 +6,13 @@ import { AppWindow, Users } from '@/components/icons';
 import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { getConnectionPageData } from '@/services/manage/access/connection-actions';
 import { formMetadata } from '@neup/core/metadata';
-import { ACCESS_CONNECTION_VIEW_PERMISSIONS } from '@/inapp/permissions/access-view-permissions';
-import { permission } from '@neup/logica/permission';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
 import { isSelfIndividualOrDependentAccount } from '@/services/manage/people/access-policy';
 import { getPersonalAccountId } from '@/services/account/verify';
 import { TitleSet } from '@neup/components/elements/titleset';
+import { canViewFullAssetGroup, getAssetPageMembershipRole } from '@/services/manage/access/asset-page-visibility';
 
 export const metadata: Metadata = formMetadata({ title: 'Applications Connected' });
-
-const pagePermissions = [
-  permission('access.connection.view.self', 'for_individual', 'page'),
-];
 
 type PageProps = {
   searchParams: Promise<{ selectedProfile?: string; mode?: string; workingProfile?: string; application?: string }>;
@@ -73,16 +68,22 @@ export default async function ConnectionPage({ searchParams }: PageProps) {
   const accessContext = await resolveAccessProfileContext({
     selectedProfile,
     workingProfile,
-    requiredPermissions: isViewingOwnIndividualOrDependent ? [] : ACCESS_CONNECTION_VIEW_PERMISSIONS,
+    requiredPermissions: [],
+    allowTeamManagementRole: true,
+    allowAssistantTeamRole: true,
   });
 
   if (!accessContext) {
     notFound();
   }
 
+  const membershipRole = await getAssetPageMembershipRole(accessContext.selectedProfile, accessContext.signedInProfile);
+  const canViewAllAssets = canViewFullAssetGroup(membershipRole, accessContext.selectedProfile, accessContext.signedInProfile);
+  if (!canViewAllAssets && membershipRole !== 'assistant') notFound();
   const hrefContext = { selectedProfile: accessContext.selectedProfile, mode, workingProfile };
   const allConnections = await getConnectionPageData(accessContext.selectedProfile, {
-    skipPermissionCheck: isViewingOwnIndividualOrDependent,
+    skipPermissionCheck: isViewingOwnIndividualOrDependent || canViewAllAssets || membershipRole === 'assistant',
+    memberAccountId: canViewAllAssets ? undefined : accessContext.signedInProfile,
   });
   const connections = application
     ? allConnections.filter((connection) => connection.appId === application)

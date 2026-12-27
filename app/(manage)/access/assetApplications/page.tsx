@@ -5,6 +5,7 @@ import { CardGroup, CardGroupItem, CardGroupSkeleton } from '@/components/ui/car
 import { formMetadata } from '@neup/core/metadata';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
 import { getDirectAccountApplications } from '@/services/manage/account-assets';
+import { canViewFullAssetGroup, getAssetPageMembershipRole } from '@/services/manage/access/asset-page-visibility';
 
 export const metadata: Metadata = formMetadata({ title: 'Account Applications' });
 
@@ -28,10 +29,17 @@ export default async function AccountApplicationsPage({ searchParams }: PageProp
     workingProfile,
     requiredPermissions: [],
     allowManagedAccountGrant: true,
+    allowTeamManagementRole: true,
+    allowAssistantTeamRole: true,
   });
   if (!accessContext) notFound();
 
-  const applications = await getDirectAccountApplications(accessContext.selectedProfile);
+  const membershipRole = await getAssetPageMembershipRole(accessContext.selectedProfile, accessContext.signedInProfile);
+  const canViewAllAssets = canViewFullAssetGroup(membershipRole, accessContext.selectedProfile, accessContext.signedInProfile);
+  if (!canViewAllAssets && membershipRole !== 'assistant') notFound();
+  const applications = await getDirectAccountApplications(accessContext.selectedProfile, {
+    memberAccountId: canViewAllAssets ? undefined : accessContext.signedInProfile,
+  });
   const hrefContext = { selectedProfile: accessContext.selectedProfile, mode, workingProfile };
 
   return (

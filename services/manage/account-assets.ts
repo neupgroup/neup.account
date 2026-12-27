@@ -1,11 +1,14 @@
 import prisma from '@neup/core/database/prisma';
 
 /** Lists account assets owned directly by an account. */
-export async function getDirectAccountAssets(accountId: string) {
+export async function getDirectAccountAssets(accountId: string, options: { memberAccountId?: string } = {}) {
   return prisma.asset.findMany({
     where: {
       parentAccountId: accountId,
       childAccountId: { not: null },
+      ...(options.memberAccountId ? {
+        accessRows: { some: { memberAccountId: options.memberAccountId, status: 'active', assetAccountId: { not: null } } },
+      } : {}),
     },
     orderBy: [{ addedOn: 'desc' }, { id: 'asc' }],
     select: {
@@ -101,11 +104,14 @@ export async function getDirectAccountAssetByChildAccount(accountId: string, chi
 }
 
 /** Lists application assets attached directly to an account. */
-export async function getDirectAccountApplications(accountId: string) {
+export async function getDirectAccountApplications(accountId: string, options: { memberAccountId?: string } = {}) {
   return prisma.asset.findMany({
     where: {
       parentAccountId: accountId,
       childApplicationId: { not: null },
+      ...(options.memberAccountId ? {
+        accessRows: { some: { memberAccountId: options.memberAccountId, status: 'active', assetApplicationId: { not: null } } },
+      } : {}),
     },
     orderBy: [{ addedOn: 'desc' }, { id: 'asc' }],
     select: {

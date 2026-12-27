@@ -31,6 +31,11 @@ type MemberCardRow = {
   actionHref: string;
 };
 
+/** Formats a stored membership role for display on a team member card. */
+function formatMembershipRole(role: 'self' | 'owner' | 'guardian' | 'manager' | 'assistant' | 'dependent') {
+  return role.charAt(0).toUpperCase() + role.slice(1);
+}
+
 const FALLBACK_PHOTO = 'https://neupgroup.com/assets/user.png';
 
 function appendAccessContext(
@@ -65,7 +70,7 @@ function MembersCards({ rows }: { rows: MemberCardRow[] }) {
         <CardGroupItem
           key={row.id}
           href={row.actionHref}
-          title={`${row.name}${row.isSelf ? ' (you)' : ''}`}
+          title={row.name}
           description={row.description}
           leading={
             <span className="h-11 w-11 shrink-0 overflow-hidden rounded-full bg-muted">
@@ -172,15 +177,7 @@ async function DirectAccountPage({
               {
                 id: `account-owner:${accountId}`,
                 name: accountName,
-                description: teamAccountId !== accountId
-                  ? 'Account profile'
-                  : accountType === 'individual'
-                    ? 'Self'
-                    : accountType === 'brand'
-                      ? 'Owner'
-                      : accountType === 'dependent'
-                        ? 'Dependent'
-                        : 'Account',
+                description: 'Your account',
                 status: 'active',
                 image: ownerPhoto ?? undefined,
                 isSelf: true,
@@ -195,8 +192,8 @@ async function DirectAccountPage({
                 id: `account:${accountId}:${member.accountId}`,
                 name: member.displayName,
                 description: member.status === 'invited'
-                  ? 'Invitation pending'
-                  : `${member.roleCount} role${member.roleCount !== 1 ? 's' : ''}, ${member.isPermanent ? 'permanent' : 'temporary'} account`,
+                  ? `${formatMembershipRole(member.role)} · Invitation pending`
+                  : `${formatMembershipRole(member.role)} · ${member.roleCount} role${member.roleCount !== 1 ? 's' : ''}, ${member.isPermanent ? 'permanent' : 'temporary'} account`,
                 status: member.status,
                 image: member.accountPhoto,
                 isSelf: false,

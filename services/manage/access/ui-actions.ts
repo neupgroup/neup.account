@@ -833,6 +833,97 @@ export async function removeDirectMemberRole(input: {
   }
 }
 
+/** Checks group membership or direct ownership for a known parent account. */
+async function canRemoveFromParentGroup(parentAccountId: string, memberId: string): Promise<boolean> {
+  if (parentAccountId === memberId) return true;
+  const membership = await prisma.member.findFirst({
+    where: {
+      parentAccountId,
+      accountId: memberId,
+      status: 'active',
+      role: { in: ['owner', 'self', 'guardian'] },
+    },
+    select: { id: true },
+  });
+  return Boolean(membership);
+}
+
+/** Checks whether a member can remove an asset from its parent group. */
+export async function canRemoveAssetFromGroup(asset_id: string, member_id: string): Promise<boolean> {
+  const asset = await prisma.asset.findUnique({
+    where: { id: asset_id },
+    select: { parentAccountId: true },
+  });
+  if (!asset) return false;
+  return canRemoveFromParentGroup(asset.parentAccountId, member_id);
+}
+
+/** Checks whether an account can remove an application from its parent group. */
+export async function canRemoveApplicationFromGroup(application_id: string, account_id: string): Promise<boolean> {
+  const assets = await prisma.asset.findMany({
+    where: { childApplicationId: application_id },
+    select: { parentAccountId: true },
+  });
+  return (await Promise.all(assets.map((asset) => canRemoveFromParentGroup(asset.parentAccountId, account_id))))
+    .some(Boolean);
+}
+
+/** Checks whether an account can remove an account asset from its parent group. */
+export async function canRemoveAccountFromGroup(asset_account_id: string, remover_account_id: string): Promise<boolean> {
+  const assets = await prisma.asset.findMany({
+    where: { childAccountId: asset_account_id },
+    select: { parentAccountId: true },
+  });
+  return (await Promise.all(assets.map((asset) => canRemoveFromParentGroup(asset.parentAccountId, remover_account_id))))
+    .some(Boolean);
+}
+
+export async function removeDirectAccountAsset(input: {
+  assetId: string;
+  selectedAccountId: string;
+}): Promise<{ success: boolean; error?: string }> {
+  const authenticatedAccountId = await getPersonalAccountId();
+  if (!authenticatedAccountId) return { success: false, error: 'Permission denied.' };
+
+  const asset = await prisma.asset.findFirst({
+    where: {
+      id: input.assetId,
+      parentAccountId: input.selectedAccountId,
+      childAccountId: { not: null },
+    },
+    select: { parentAccountId: true },
+  });
+  if (!asset) return { success: false, error: 'Account asset not found.' };
+
+  const assetAccountId = await prisma.asset.findFirst({
+    where: { id: input.assetId, parentAccountId: asset.parentAccountId },
+    select: { childAccountId: true },
+  });
+  if (!assetAccountId?.childAccountId || !await canRemoveFromParentGroup(asset.parentAccountId, authenticatedAccountId)) {
+    return { success: false, error: 'You do not have permission to remove this account.' };
+  }
+
+  try {
+    const removed = await prisma.asset.deleteMany({
+      where: {
+        id: input.assetId,
+        parentAccountId: input.selectedAccountId,
+        childAccountId: { not: null },
+      },
+    });
+    if (removed.count !== 1) return { success: false, error: 'Account asset not found.' };
+
+    revalidatePath('/access/accounts');
+    revalidatePath(`/access/accounts/${input.assetId}`);
+    revalidatePath('/access/team');
+    revalidatePath('/access/assignment');
+    return { success: true };
+  } catch (error) {
+    await logError('database', error, `removeDirectAccountAsset:${input.assetId}`);
+    return { success: false, error: 'Failed to remove this account from the group.' };
+  }
+}
+
 /**
  * Removes all access grants a member holds on the
  * active account, then revalidates the access pages.

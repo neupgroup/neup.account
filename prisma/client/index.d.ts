@@ -3910,13 +3910,11 @@ export namespace Prisma {
    */
 
   export type MemberCountOutputType = {
-    accessRows: number
     accountAccessRows: number
     memberAccessRows: number
   }
 
   export type MemberCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    accessRows?: boolean | MemberCountOutputTypeCountAccessRowsArgs
     accountAccessRows?: boolean | MemberCountOutputTypeCountAccountAccessRowsArgs
     memberAccessRows?: boolean | MemberCountOutputTypeCountMemberAccessRowsArgs
   }
@@ -3930,13 +3928,6 @@ export namespace Prisma {
      * Select specific fields to fetch from the MemberCountOutputType
      */
     select?: MemberCountOutputTypeSelect<ExtArgs> | null
-  }
-
-  /**
-   * MemberCountOutputType without action
-   */
-  export type MemberCountOutputTypeCountAccessRowsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: AccessWhereInput
   }
 
   /**
@@ -8672,7 +8663,6 @@ export namespace Prisma {
     addedOn?: boolean
     parentAccount?: boolean | AccountDefaultArgs<ExtArgs>
     account?: boolean | AccountDefaultArgs<ExtArgs>
-    accessRows?: boolean | Member$accessRowsArgs<ExtArgs>
     accountAccessRows?: boolean | Member$accountAccessRowsArgs<ExtArgs>
     memberAccessRows?: boolean | Member$memberAccessRowsArgs<ExtArgs>
     _count?: boolean | MemberCountOutputTypeDefaultArgs<ExtArgs>
@@ -8716,7 +8706,6 @@ export namespace Prisma {
   export type MemberInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     parentAccount?: boolean | AccountDefaultArgs<ExtArgs>
     account?: boolean | AccountDefaultArgs<ExtArgs>
-    accessRows?: boolean | Member$accessRowsArgs<ExtArgs>
     accountAccessRows?: boolean | Member$accountAccessRowsArgs<ExtArgs>
     memberAccessRows?: boolean | Member$memberAccessRowsArgs<ExtArgs>
     _count?: boolean | MemberCountOutputTypeDefaultArgs<ExtArgs>
@@ -8735,7 +8724,6 @@ export namespace Prisma {
     objects: {
       parentAccount: Prisma.$AccountPayload<ExtArgs>
       account: Prisma.$AccountPayload<ExtArgs>
-      accessRows: Prisma.$AccessPayload<ExtArgs>[]
       accountAccessRows: Prisma.$AccessPayload<ExtArgs>[]
       memberAccessRows: Prisma.$AccessPayload<ExtArgs>[]
     }
@@ -9143,7 +9131,6 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     parentAccount<T extends AccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AccountDefaultArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     account<T extends AccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AccountDefaultArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    accessRows<T extends Member$accessRowsArgs<ExtArgs> = {}>(args?: Subset<T, Member$accessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     accountAccessRows<T extends Member$accountAccessRowsArgs<ExtArgs> = {}>(args?: Subset<T, Member$accountAccessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     memberAccessRows<T extends Member$memberAccessRowsArgs<ExtArgs> = {}>(args?: Subset<T, Member$memberAccessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
@@ -9580,30 +9567,6 @@ export namespace Prisma {
      * Limit how many Members to delete.
      */
     limit?: number
-  }
-
-  /**
-   * Member.accessRows
-   */
-  export type Member$accessRowsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Access
-     */
-    select?: AccessSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Access
-     */
-    omit?: AccessOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AccessInclude<ExtArgs> | null
-    where?: AccessWhereInput
-    orderBy?: AccessOrderByWithRelationInput | AccessOrderByWithRelationInput[]
-    cursor?: AccessWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: AccessScalarFieldEnum | AccessScalarFieldEnum[]
   }
 
   /**
@@ -29770,7 +29733,6 @@ export namespace Prisma {
 
   export type AccessMinAggregateOutputType = {
     id: string | null
-    accountId: string | null
     memberId: string | null
     memberAccountId: string | null
     assetId: string | null
@@ -29787,7 +29749,6 @@ export namespace Prisma {
 
   export type AccessMaxAggregateOutputType = {
     id: string | null
-    accountId: string | null
     memberId: string | null
     memberAccountId: string | null
     assetId: string | null
@@ -29804,7 +29765,6 @@ export namespace Prisma {
 
   export type AccessCountAggregateOutputType = {
     id: number
-    accountId: number
     memberId: number
     memberAccountId: number
     assetId: number
@@ -29823,7 +29783,6 @@ export namespace Prisma {
 
   export type AccessMinAggregateInputType = {
     id?: true
-    accountId?: true
     memberId?: true
     memberAccountId?: true
     assetId?: true
@@ -29840,7 +29799,6 @@ export namespace Prisma {
 
   export type AccessMaxAggregateInputType = {
     id?: true
-    accountId?: true
     memberId?: true
     memberAccountId?: true
     assetId?: true
@@ -29857,7 +29815,6 @@ export namespace Prisma {
 
   export type AccessCountAggregateInputType = {
     id?: true
-    accountId?: true
     memberId?: true
     memberAccountId?: true
     assetId?: true
@@ -29947,7 +29904,6 @@ export namespace Prisma {
 
   export type AccessGroupByOutputType = {
     id: string
-    accountId: string
     memberId: string
     memberAccountId: string
     assetId: string
@@ -29981,7 +29937,6 @@ export namespace Prisma {
 
   export type AccessSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    accountId?: boolean
     memberId?: boolean
     memberAccountId?: boolean
     assetId?: boolean
@@ -29994,7 +29949,6 @@ export namespace Prisma {
     roleId?: boolean
     status?: boolean
     assignedOn?: boolean
-    membership?: boolean | MemberDefaultArgs<ExtArgs>
     member?: boolean | MemberDefaultArgs<ExtArgs>
     memberAccountScope?: boolean | MemberDefaultArgs<ExtArgs>
     memberAccount?: boolean | AccountDefaultArgs<ExtArgs>
@@ -30009,7 +29963,6 @@ export namespace Prisma {
 
   export type AccessSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    accountId?: boolean
     memberId?: boolean
     memberAccountId?: boolean
     assetId?: boolean
@@ -30022,7 +29975,6 @@ export namespace Prisma {
     roleId?: boolean
     status?: boolean
     assignedOn?: boolean
-    membership?: boolean | MemberDefaultArgs<ExtArgs>
     member?: boolean | MemberDefaultArgs<ExtArgs>
     memberAccountScope?: boolean | MemberDefaultArgs<ExtArgs>
     memberAccount?: boolean | AccountDefaultArgs<ExtArgs>
@@ -30037,7 +29989,6 @@ export namespace Prisma {
 
   export type AccessSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    accountId?: boolean
     memberId?: boolean
     memberAccountId?: boolean
     assetId?: boolean
@@ -30050,7 +30001,6 @@ export namespace Prisma {
     roleId?: boolean
     status?: boolean
     assignedOn?: boolean
-    membership?: boolean | MemberDefaultArgs<ExtArgs>
     member?: boolean | MemberDefaultArgs<ExtArgs>
     memberAccountScope?: boolean | MemberDefaultArgs<ExtArgs>
     memberAccount?: boolean | AccountDefaultArgs<ExtArgs>
@@ -30065,7 +30015,6 @@ export namespace Prisma {
 
   export type AccessSelectScalar = {
     id?: boolean
-    accountId?: boolean
     memberId?: boolean
     memberAccountId?: boolean
     assetId?: boolean
@@ -30080,9 +30029,8 @@ export namespace Prisma {
     assignedOn?: boolean
   }
 
-  export type AccessOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "accountId" | "memberId" | "memberAccountId" | "assetId" | "assetApplicationId" | "assetAccountId" | "assetConnectionId" | "accessApplicationId" | "isTemporary" | "parentAccountId" | "roleId" | "status" | "assignedOn", ExtArgs["result"]["access"]>
+  export type AccessOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "memberId" | "memberAccountId" | "assetId" | "assetApplicationId" | "assetAccountId" | "assetConnectionId" | "accessApplicationId" | "isTemporary" | "parentAccountId" | "roleId" | "status" | "assignedOn", ExtArgs["result"]["access"]>
   export type AccessInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    membership?: boolean | MemberDefaultArgs<ExtArgs>
     member?: boolean | MemberDefaultArgs<ExtArgs>
     memberAccountScope?: boolean | MemberDefaultArgs<ExtArgs>
     memberAccount?: boolean | AccountDefaultArgs<ExtArgs>
@@ -30095,7 +30043,6 @@ export namespace Prisma {
     accessApplication?: boolean | Access$accessApplicationArgs<ExtArgs>
   }
   export type AccessIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    membership?: boolean | MemberDefaultArgs<ExtArgs>
     member?: boolean | MemberDefaultArgs<ExtArgs>
     memberAccountScope?: boolean | MemberDefaultArgs<ExtArgs>
     memberAccount?: boolean | AccountDefaultArgs<ExtArgs>
@@ -30108,7 +30055,6 @@ export namespace Prisma {
     accessApplication?: boolean | Access$accessApplicationArgs<ExtArgs>
   }
   export type AccessIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    membership?: boolean | MemberDefaultArgs<ExtArgs>
     member?: boolean | MemberDefaultArgs<ExtArgs>
     memberAccountScope?: boolean | MemberDefaultArgs<ExtArgs>
     memberAccount?: boolean | AccountDefaultArgs<ExtArgs>
@@ -30124,7 +30070,6 @@ export namespace Prisma {
   export type $AccessPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Access"
     objects: {
-      membership: Prisma.$MemberPayload<ExtArgs>
       member: Prisma.$MemberPayload<ExtArgs>
       memberAccountScope: Prisma.$MemberPayload<ExtArgs>
       memberAccount: Prisma.$AccountPayload<ExtArgs>
@@ -30138,7 +30083,6 @@ export namespace Prisma {
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      accountId: string
       memberId: string
       memberAccountId: string
       assetId: string
@@ -30545,7 +30489,6 @@ export namespace Prisma {
    */
   export interface Prisma__AccessClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    membership<T extends MemberDefaultArgs<ExtArgs> = {}>(args?: Subset<T, MemberDefaultArgs<ExtArgs>>): Prisma__MemberClient<$Result.GetResult<Prisma.$MemberPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     member<T extends MemberDefaultArgs<ExtArgs> = {}>(args?: Subset<T, MemberDefaultArgs<ExtArgs>>): Prisma__MemberClient<$Result.GetResult<Prisma.$MemberPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     memberAccountScope<T extends MemberDefaultArgs<ExtArgs> = {}>(args?: Subset<T, MemberDefaultArgs<ExtArgs>>): Prisma__MemberClient<$Result.GetResult<Prisma.$MemberPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     memberAccount<T extends AccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AccountDefaultArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
@@ -30586,7 +30529,6 @@ export namespace Prisma {
    */
   interface AccessFieldRefs {
     readonly id: FieldRef<"Access", 'String'>
-    readonly accountId: FieldRef<"Access", 'String'>
     readonly memberId: FieldRef<"Access", 'String'>
     readonly memberAccountId: FieldRef<"Access", 'String'>
     readonly assetId: FieldRef<"Access", 'String'>
@@ -39250,7 +39192,6 @@ export namespace Prisma {
 
   export const AccessScalarFieldEnum: {
     id: 'id',
-    accountId: 'accountId',
     memberId: 'memberId',
     memberAccountId: 'memberAccountId',
     assetId: 'assetId',
@@ -39851,7 +39792,6 @@ export namespace Prisma {
     addedOn?: DateTimeFilter<"Member"> | Date | string
     parentAccount?: XOR<AccountScalarRelationFilter, AccountWhereInput>
     account?: XOR<AccountScalarRelationFilter, AccountWhereInput>
-    accessRows?: AccessListRelationFilter
     accountAccessRows?: AccessListRelationFilter
     memberAccessRows?: AccessListRelationFilter
   }
@@ -39866,7 +39806,6 @@ export namespace Prisma {
     addedOn?: SortOrder
     parentAccount?: AccountOrderByWithRelationInput
     account?: AccountOrderByWithRelationInput
-    accessRows?: AccessOrderByRelationAggregateInput
     accountAccessRows?: AccessOrderByRelationAggregateInput
     memberAccessRows?: AccessOrderByRelationAggregateInput
   }
@@ -39886,7 +39825,6 @@ export namespace Prisma {
     addedOn?: DateTimeFilter<"Member"> | Date | string
     parentAccount?: XOR<AccountScalarRelationFilter, AccountWhereInput>
     account?: XOR<AccountScalarRelationFilter, AccountWhereInput>
-    accessRows?: AccessListRelationFilter
     accountAccessRows?: AccessListRelationFilter
     memberAccessRows?: AccessListRelationFilter
   }, "id" | "parentAccountId_id" | "parentAccountId_accountId" | "parentAccountId">
@@ -41208,7 +41146,6 @@ export namespace Prisma {
     OR?: AccessWhereInput[]
     NOT?: AccessWhereInput | AccessWhereInput[]
     id?: UuidFilter<"Access"> | string
-    accountId?: StringFilter<"Access"> | string
     memberId?: StringFilter<"Access"> | string
     memberAccountId?: StringFilter<"Access"> | string
     assetId?: StringFilter<"Access"> | string
@@ -41221,7 +41158,6 @@ export namespace Prisma {
     roleId?: StringFilter<"Access"> | string
     status?: StringFilter<"Access"> | string
     assignedOn?: DateTimeFilter<"Access"> | Date | string
-    membership?: XOR<MemberScalarRelationFilter, MemberWhereInput>
     member?: XOR<MemberScalarRelationFilter, MemberWhereInput>
     memberAccountScope?: XOR<MemberScalarRelationFilter, MemberWhereInput>
     memberAccount?: XOR<AccountScalarRelationFilter, AccountWhereInput>
@@ -41236,7 +41172,6 @@ export namespace Prisma {
 
   export type AccessOrderByWithRelationInput = {
     id?: SortOrder
-    accountId?: SortOrder
     memberId?: SortOrder
     memberAccountId?: SortOrder
     assetId?: SortOrder
@@ -41249,7 +41184,6 @@ export namespace Prisma {
     roleId?: SortOrder
     status?: SortOrder
     assignedOn?: SortOrder
-    membership?: MemberOrderByWithRelationInput
     member?: MemberOrderByWithRelationInput
     memberAccountScope?: MemberOrderByWithRelationInput
     memberAccount?: AccountOrderByWithRelationInput
@@ -41267,7 +41201,6 @@ export namespace Prisma {
     AND?: AccessWhereInput | AccessWhereInput[]
     OR?: AccessWhereInput[]
     NOT?: AccessWhereInput | AccessWhereInput[]
-    accountId?: StringFilter<"Access"> | string
     memberId?: StringFilter<"Access"> | string
     memberAccountId?: StringFilter<"Access"> | string
     assetId?: StringFilter<"Access"> | string
@@ -41280,7 +41213,6 @@ export namespace Prisma {
     roleId?: StringFilter<"Access"> | string
     status?: StringFilter<"Access"> | string
     assignedOn?: DateTimeFilter<"Access"> | Date | string
-    membership?: XOR<MemberScalarRelationFilter, MemberWhereInput>
     member?: XOR<MemberScalarRelationFilter, MemberWhereInput>
     memberAccountScope?: XOR<MemberScalarRelationFilter, MemberWhereInput>
     memberAccount?: XOR<AccountScalarRelationFilter, AccountWhereInput>
@@ -41295,7 +41227,6 @@ export namespace Prisma {
 
   export type AccessOrderByWithAggregationInput = {
     id?: SortOrder
-    accountId?: SortOrder
     memberId?: SortOrder
     memberAccountId?: SortOrder
     assetId?: SortOrder
@@ -41318,7 +41249,6 @@ export namespace Prisma {
     OR?: AccessScalarWhereWithAggregatesInput[]
     NOT?: AccessScalarWhereWithAggregatesInput | AccessScalarWhereWithAggregatesInput[]
     id?: UuidWithAggregatesFilter<"Access"> | string
-    accountId?: StringWithAggregatesFilter<"Access"> | string
     memberId?: StringWithAggregatesFilter<"Access"> | string
     memberAccountId?: StringWithAggregatesFilter<"Access"> | string
     assetId?: StringWithAggregatesFilter<"Access"> | string
@@ -42185,7 +42115,6 @@ export namespace Prisma {
     addedOn: Date | string
     parentAccount: AccountCreateNestedOneWithoutParentMemberAccountsInput
     account: AccountCreateNestedOneWithoutMemberAccountsInput
-    accessRows?: AccessCreateNestedManyWithoutMembershipInput
     accountAccessRows?: AccessCreateNestedManyWithoutMemberAccountScopeInput
     memberAccessRows?: AccessCreateNestedManyWithoutMemberInput
   }
@@ -42198,7 +42127,6 @@ export namespace Prisma {
     details: JsonNullValueInput | InputJsonValue
     role: $Enums.MemberRole
     addedOn: Date | string
-    accessRows?: AccessUncheckedCreateNestedManyWithoutMembershipInput
     accountAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberAccountScopeInput
     memberAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberInput
   }
@@ -42211,7 +42139,6 @@ export namespace Prisma {
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     parentAccount?: AccountUpdateOneRequiredWithoutParentMemberAccountsNestedInput
     account?: AccountUpdateOneRequiredWithoutMemberAccountsNestedInput
-    accessRows?: AccessUpdateManyWithoutMembershipNestedInput
     accountAccessRows?: AccessUpdateManyWithoutMemberAccountScopeNestedInput
     memberAccessRows?: AccessUpdateManyWithoutMemberNestedInput
   }
@@ -42224,7 +42151,6 @@ export namespace Prisma {
     details?: JsonNullValueInput | InputJsonValue
     role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    accessRows?: AccessUncheckedUpdateManyWithoutMembershipNestedInput
     accountAccessRows?: AccessUncheckedUpdateManyWithoutMemberAccountScopeNestedInput
     memberAccessRows?: AccessUncheckedUpdateManyWithoutMemberNestedInput
   }
@@ -43640,7 +43566,6 @@ export namespace Prisma {
     isTemporary?: Date | string | null
     status?: string
     assignedOn?: Date | string
-    membership: MemberCreateNestedOneWithoutAccessRowsInput
     member: MemberCreateNestedOneWithoutMemberAccessRowsInput
     memberAccountScope: MemberCreateNestedOneWithoutAccountAccessRowsInput
     memberAccount: AccountCreateNestedOneWithoutAccessAsMemberInput
@@ -43655,7 +43580,6 @@ export namespace Prisma {
 
   export type AccessUncheckedCreateInput = {
     id?: string
-    accountId: string
     memberId: string
     memberAccountId: string
     assetId: string
@@ -43675,7 +43599,6 @@ export namespace Prisma {
     isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
     assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    membership?: MemberUpdateOneRequiredWithoutAccessRowsNestedInput
     member?: MemberUpdateOneRequiredWithoutMemberAccessRowsNestedInput
     memberAccountScope?: MemberUpdateOneRequiredWithoutAccountAccessRowsNestedInput
     memberAccount?: AccountUpdateOneRequiredWithoutAccessAsMemberNestedInput
@@ -43690,7 +43613,6 @@ export namespace Prisma {
 
   export type AccessUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    accountId?: StringFieldUpdateOperationsInput | string
     memberId?: StringFieldUpdateOperationsInput | string
     memberAccountId?: StringFieldUpdateOperationsInput | string
     assetId?: StringFieldUpdateOperationsInput | string
@@ -43707,7 +43629,6 @@ export namespace Prisma {
 
   export type AccessCreateManyInput = {
     id?: string
-    accountId: string
     memberId: string
     memberAccountId: string
     assetId: string
@@ -43731,7 +43652,6 @@ export namespace Prisma {
 
   export type AccessUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    accountId?: StringFieldUpdateOperationsInput | string
     memberId?: StringFieldUpdateOperationsInput | string
     memberAccountId?: StringFieldUpdateOperationsInput | string
     assetId?: StringFieldUpdateOperationsInput | string
@@ -45602,7 +45522,6 @@ export namespace Prisma {
 
   export type AccessCountOrderByAggregateInput = {
     id?: SortOrder
-    accountId?: SortOrder
     memberId?: SortOrder
     memberAccountId?: SortOrder
     assetId?: SortOrder
@@ -45619,7 +45538,6 @@ export namespace Prisma {
 
   export type AccessMaxOrderByAggregateInput = {
     id?: SortOrder
-    accountId?: SortOrder
     memberId?: SortOrder
     memberAccountId?: SortOrder
     assetId?: SortOrder
@@ -45636,7 +45554,6 @@ export namespace Prisma {
 
   export type AccessMinOrderByAggregateInput = {
     id?: SortOrder
-    accountId?: SortOrder
     memberId?: SortOrder
     memberAccountId?: SortOrder
     assetId?: SortOrder
@@ -47319,13 +47236,6 @@ export namespace Prisma {
     connect?: AccountWhereUniqueInput
   }
 
-  export type AccessCreateNestedManyWithoutMembershipInput = {
-    create?: XOR<AccessCreateWithoutMembershipInput, AccessUncheckedCreateWithoutMembershipInput> | AccessCreateWithoutMembershipInput[] | AccessUncheckedCreateWithoutMembershipInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutMembershipInput | AccessCreateOrConnectWithoutMembershipInput[]
-    createMany?: AccessCreateManyMembershipInputEnvelope
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-  }
-
   export type AccessCreateNestedManyWithoutMemberAccountScopeInput = {
     create?: XOR<AccessCreateWithoutMemberAccountScopeInput, AccessUncheckedCreateWithoutMemberAccountScopeInput> | AccessCreateWithoutMemberAccountScopeInput[] | AccessUncheckedCreateWithoutMemberAccountScopeInput[]
     connectOrCreate?: AccessCreateOrConnectWithoutMemberAccountScopeInput | AccessCreateOrConnectWithoutMemberAccountScopeInput[]
@@ -47337,13 +47247,6 @@ export namespace Prisma {
     create?: XOR<AccessCreateWithoutMemberInput, AccessUncheckedCreateWithoutMemberInput> | AccessCreateWithoutMemberInput[] | AccessUncheckedCreateWithoutMemberInput[]
     connectOrCreate?: AccessCreateOrConnectWithoutMemberInput | AccessCreateOrConnectWithoutMemberInput[]
     createMany?: AccessCreateManyMemberInputEnvelope
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-  }
-
-  export type AccessUncheckedCreateNestedManyWithoutMembershipInput = {
-    create?: XOR<AccessCreateWithoutMembershipInput, AccessUncheckedCreateWithoutMembershipInput> | AccessCreateWithoutMembershipInput[] | AccessUncheckedCreateWithoutMembershipInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutMembershipInput | AccessCreateOrConnectWithoutMembershipInput[]
-    createMany?: AccessCreateManyMembershipInputEnvelope
     connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
   }
 
@@ -47385,20 +47288,6 @@ export namespace Prisma {
     update?: XOR<XOR<AccountUpdateToOneWithWhereWithoutMemberAccountsInput, AccountUpdateWithoutMemberAccountsInput>, AccountUncheckedUpdateWithoutMemberAccountsInput>
   }
 
-  export type AccessUpdateManyWithoutMembershipNestedInput = {
-    create?: XOR<AccessCreateWithoutMembershipInput, AccessUncheckedCreateWithoutMembershipInput> | AccessCreateWithoutMembershipInput[] | AccessUncheckedCreateWithoutMembershipInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutMembershipInput | AccessCreateOrConnectWithoutMembershipInput[]
-    upsert?: AccessUpsertWithWhereUniqueWithoutMembershipInput | AccessUpsertWithWhereUniqueWithoutMembershipInput[]
-    createMany?: AccessCreateManyMembershipInputEnvelope
-    set?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    disconnect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    delete?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    update?: AccessUpdateWithWhereUniqueWithoutMembershipInput | AccessUpdateWithWhereUniqueWithoutMembershipInput[]
-    updateMany?: AccessUpdateManyWithWhereWithoutMembershipInput | AccessUpdateManyWithWhereWithoutMembershipInput[]
-    deleteMany?: AccessScalarWhereInput | AccessScalarWhereInput[]
-  }
-
   export type AccessUpdateManyWithoutMemberAccountScopeNestedInput = {
     create?: XOR<AccessCreateWithoutMemberAccountScopeInput, AccessUncheckedCreateWithoutMemberAccountScopeInput> | AccessCreateWithoutMemberAccountScopeInput[] | AccessUncheckedCreateWithoutMemberAccountScopeInput[]
     connectOrCreate?: AccessCreateOrConnectWithoutMemberAccountScopeInput | AccessCreateOrConnectWithoutMemberAccountScopeInput[]
@@ -47424,20 +47313,6 @@ export namespace Prisma {
     connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
     update?: AccessUpdateWithWhereUniqueWithoutMemberInput | AccessUpdateWithWhereUniqueWithoutMemberInput[]
     updateMany?: AccessUpdateManyWithWhereWithoutMemberInput | AccessUpdateManyWithWhereWithoutMemberInput[]
-    deleteMany?: AccessScalarWhereInput | AccessScalarWhereInput[]
-  }
-
-  export type AccessUncheckedUpdateManyWithoutMembershipNestedInput = {
-    create?: XOR<AccessCreateWithoutMembershipInput, AccessUncheckedCreateWithoutMembershipInput> | AccessCreateWithoutMembershipInput[] | AccessUncheckedCreateWithoutMembershipInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutMembershipInput | AccessCreateOrConnectWithoutMembershipInput[]
-    upsert?: AccessUpsertWithWhereUniqueWithoutMembershipInput | AccessUpsertWithWhereUniqueWithoutMembershipInput[]
-    createMany?: AccessCreateManyMembershipInputEnvelope
-    set?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    disconnect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    delete?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    update?: AccessUpdateWithWhereUniqueWithoutMembershipInput | AccessUpdateWithWhereUniqueWithoutMembershipInput[]
-    updateMany?: AccessUpdateManyWithWhereWithoutMembershipInput | AccessUpdateManyWithWhereWithoutMembershipInput[]
     deleteMany?: AccessScalarWhereInput | AccessScalarWhereInput[]
   }
 
@@ -48311,12 +48186,6 @@ export namespace Prisma {
     update?: XOR<XOR<ApplicationUpdateToOneWithWhereWithoutDevLogsInput, ApplicationUpdateWithoutDevLogsInput>, ApplicationUncheckedUpdateWithoutDevLogsInput>
   }
 
-  export type MemberCreateNestedOneWithoutAccessRowsInput = {
-    create?: XOR<MemberCreateWithoutAccessRowsInput, MemberUncheckedCreateWithoutAccessRowsInput>
-    connectOrCreate?: MemberCreateOrConnectWithoutAccessRowsInput
-    connect?: MemberWhereUniqueInput
-  }
-
   export type MemberCreateNestedOneWithoutMemberAccessRowsInput = {
     create?: XOR<MemberCreateWithoutMemberAccessRowsInput, MemberUncheckedCreateWithoutMemberAccessRowsInput>
     connectOrCreate?: MemberCreateOrConnectWithoutMemberAccessRowsInput
@@ -48375,14 +48244,6 @@ export namespace Prisma {
     create?: XOR<ApplicationCreateWithoutAccessRowsInput, ApplicationUncheckedCreateWithoutAccessRowsInput>
     connectOrCreate?: ApplicationCreateOrConnectWithoutAccessRowsInput
     connect?: ApplicationWhereUniqueInput
-  }
-
-  export type MemberUpdateOneRequiredWithoutAccessRowsNestedInput = {
-    create?: XOR<MemberCreateWithoutAccessRowsInput, MemberUncheckedCreateWithoutAccessRowsInput>
-    connectOrCreate?: MemberCreateOrConnectWithoutAccessRowsInput
-    upsert?: MemberUpsertWithoutAccessRowsInput
-    connect?: MemberWhereUniqueInput
-    update?: XOR<XOR<MemberUpdateToOneWithWhereWithoutAccessRowsInput, MemberUpdateWithoutAccessRowsInput>, MemberUncheckedUpdateWithoutAccessRowsInput>
   }
 
   export type MemberUpdateOneRequiredWithoutMemberAccessRowsNestedInput = {
@@ -49203,7 +49064,6 @@ export namespace Prisma {
     role: $Enums.MemberRole
     addedOn: Date | string
     parentAccount: AccountCreateNestedOneWithoutParentMemberAccountsInput
-    accessRows?: AccessCreateNestedManyWithoutMembershipInput
     accountAccessRows?: AccessCreateNestedManyWithoutMemberAccountScopeInput
     memberAccessRows?: AccessCreateNestedManyWithoutMemberInput
   }
@@ -49215,7 +49075,6 @@ export namespace Prisma {
     details: JsonNullValueInput | InputJsonValue
     role: $Enums.MemberRole
     addedOn: Date | string
-    accessRows?: AccessUncheckedCreateNestedManyWithoutMembershipInput
     accountAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberAccountScopeInput
     memberAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberInput
   }
@@ -49237,7 +49096,6 @@ export namespace Prisma {
     role: $Enums.MemberRole
     addedOn: Date | string
     account: AccountCreateNestedOneWithoutMemberAccountsInput
-    accessRows?: AccessCreateNestedManyWithoutMembershipInput
     accountAccessRows?: AccessCreateNestedManyWithoutMemberAccountScopeInput
     memberAccessRows?: AccessCreateNestedManyWithoutMemberInput
   }
@@ -49249,7 +49107,6 @@ export namespace Prisma {
     details: JsonNullValueInput | InputJsonValue
     role: $Enums.MemberRole
     addedOn: Date | string
-    accessRows?: AccessUncheckedCreateNestedManyWithoutMembershipInput
     accountAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberAccountScopeInput
     memberAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberInput
   }
@@ -49269,7 +49126,6 @@ export namespace Prisma {
     isTemporary?: Date | string | null
     status?: string
     assignedOn?: Date | string
-    membership: MemberCreateNestedOneWithoutAccessRowsInput
     member: MemberCreateNestedOneWithoutMemberAccessRowsInput
     memberAccountScope: MemberCreateNestedOneWithoutAccountAccessRowsInput
     asset: AssetCreateNestedOneWithoutAccessRowsInput
@@ -49283,7 +49139,6 @@ export namespace Prisma {
 
   export type AccessUncheckedCreateWithoutMemberAccountInput = {
     id?: string
-    accountId: string
     memberId: string
     assetId: string
     assetApplicationId?: string | null
@@ -49312,7 +49167,6 @@ export namespace Prisma {
     isTemporary?: Date | string | null
     status?: string
     assignedOn?: Date | string
-    membership: MemberCreateNestedOneWithoutAccessRowsInput
     member: MemberCreateNestedOneWithoutMemberAccessRowsInput
     memberAccountScope: MemberCreateNestedOneWithoutAccountAccessRowsInput
     memberAccount: AccountCreateNestedOneWithoutAccessAsMemberInput
@@ -49326,7 +49180,6 @@ export namespace Prisma {
 
   export type AccessUncheckedCreateWithoutParentAccountInput = {
     id?: string
-    accountId: string
     memberId: string
     memberAccountId: string
     assetId: string
@@ -50242,7 +50095,6 @@ export namespace Prisma {
     OR?: AccessScalarWhereInput[]
     NOT?: AccessScalarWhereInput | AccessScalarWhereInput[]
     id?: UuidFilter<"Access"> | string
-    accountId?: StringFilter<"Access"> | string
     memberId?: StringFilter<"Access"> | string
     memberAccountId?: StringFilter<"Access"> | string
     assetId?: StringFilter<"Access"> | string
@@ -51511,7 +51363,6 @@ export namespace Prisma {
     isTemporary?: Date | string | null
     status?: string
     assignedOn?: Date | string
-    membership: MemberCreateNestedOneWithoutAccessRowsInput
     member: MemberCreateNestedOneWithoutMemberAccessRowsInput
     memberAccountScope: MemberCreateNestedOneWithoutAccountAccessRowsInput
     memberAccount: AccountCreateNestedOneWithoutAccessAsMemberInput
@@ -51525,7 +51376,6 @@ export namespace Prisma {
 
   export type AccessUncheckedCreateWithoutAssetInput = {
     id?: string
-    accountId: string
     memberId: string
     memberAccountId: string
     assetApplicationId?: string | null
@@ -51553,7 +51403,6 @@ export namespace Prisma {
     isTemporary?: Date | string | null
     status?: string
     assignedOn?: Date | string
-    membership: MemberCreateNestedOneWithoutAccessRowsInput
     member: MemberCreateNestedOneWithoutMemberAccessRowsInput
     memberAccountScope: MemberCreateNestedOneWithoutAccountAccessRowsInput
     memberAccount: AccountCreateNestedOneWithoutAccessAsMemberInput
@@ -51567,7 +51416,6 @@ export namespace Prisma {
 
   export type AccessUncheckedCreateWithoutAssetAccountInput = {
     id?: string
-    accountId: string
     memberId: string
     memberAccountId: string
     assetApplicationId?: string | null
@@ -51594,7 +51442,6 @@ export namespace Prisma {
     isTemporary?: Date | string | null
     status?: string
     assignedOn?: Date | string
-    membership: MemberCreateNestedOneWithoutAccessRowsInput
     member: MemberCreateNestedOneWithoutMemberAccessRowsInput
     memberAccountScope: MemberCreateNestedOneWithoutAccountAccessRowsInput
     memberAccount: AccountCreateNestedOneWithoutAccessAsMemberInput
@@ -51608,7 +51455,6 @@ export namespace Prisma {
 
   export type AccessUncheckedCreateWithoutAssetApplicationInput = {
     id?: string
-    accountId: string
     memberId: string
     memberAccountId: string
     assetAccountId?: string | null
@@ -51635,7 +51481,6 @@ export namespace Prisma {
     isTemporary?: Date | string | null
     status?: string
     assignedOn?: Date | string
-    membership: MemberCreateNestedOneWithoutAccessRowsInput
     member: MemberCreateNestedOneWithoutMemberAccessRowsInput
     memberAccountScope: MemberCreateNestedOneWithoutAccountAccessRowsInput
     memberAccount: AccountCreateNestedOneWithoutAccessAsMemberInput
@@ -51649,7 +51494,6 @@ export namespace Prisma {
 
   export type AccessUncheckedCreateWithoutAssetConnectionInput = {
     id?: string
-    accountId: string
     memberId: string
     memberAccountId: string
     assetApplicationId?: string | null
@@ -52171,54 +52015,11 @@ export namespace Prisma {
     create: XOR<AccountCreateWithoutMemberAccountsInput, AccountUncheckedCreateWithoutMemberAccountsInput>
   }
 
-  export type AccessCreateWithoutMembershipInput = {
-    id?: string
-    isTemporary?: Date | string | null
-    status?: string
-    assignedOn?: Date | string
-    member: MemberCreateNestedOneWithoutMemberAccessRowsInput
-    memberAccountScope: MemberCreateNestedOneWithoutAccountAccessRowsInput
-    memberAccount: AccountCreateNestedOneWithoutAccessAsMemberInput
-    asset: AssetCreateNestedOneWithoutAccessRowsInput
-    assetApplication?: AssetCreateNestedOneWithoutApplicationAccessRowsInput
-    assetAccount?: AssetCreateNestedOneWithoutAccountAccessRowsInput
-    assetConnection?: AssetCreateNestedOneWithoutConnectionAccessRowsInput
-    parentAccount: AccountCreateNestedOneWithoutAccessAsParentAccountInput
-    role: RoleCreateNestedOneWithoutAccessRowsInput
-    accessApplication?: ApplicationCreateNestedOneWithoutAccessRowsInput
-  }
-
-  export type AccessUncheckedCreateWithoutMembershipInput = {
-    id?: string
-    memberId: string
-    memberAccountId: string
-    assetId: string
-    assetApplicationId?: string | null
-    assetAccountId?: string | null
-    assetConnectionId?: string | null
-    accessApplicationId?: string | null
-    isTemporary?: Date | string | null
-    roleId: string
-    status?: string
-    assignedOn?: Date | string
-  }
-
-  export type AccessCreateOrConnectWithoutMembershipInput = {
-    where: AccessWhereUniqueInput
-    create: XOR<AccessCreateWithoutMembershipInput, AccessUncheckedCreateWithoutMembershipInput>
-  }
-
-  export type AccessCreateManyMembershipInputEnvelope = {
-    data: AccessCreateManyMembershipInput | AccessCreateManyMembershipInput[]
-    skipDuplicates?: boolean
-  }
-
   export type AccessCreateWithoutMemberAccountScopeInput = {
     id?: string
     isTemporary?: Date | string | null
     status?: string
     assignedOn?: Date | string
-    membership: MemberCreateNestedOneWithoutAccessRowsInput
     member: MemberCreateNestedOneWithoutMemberAccessRowsInput
     memberAccount: AccountCreateNestedOneWithoutAccessAsMemberInput
     asset: AssetCreateNestedOneWithoutAccessRowsInput
@@ -52232,7 +52033,6 @@ export namespace Prisma {
 
   export type AccessUncheckedCreateWithoutMemberAccountScopeInput = {
     id?: string
-    accountId: string
     memberId: string
     assetId: string
     assetApplicationId?: string | null
@@ -52260,7 +52060,6 @@ export namespace Prisma {
     isTemporary?: Date | string | null
     status?: string
     assignedOn?: Date | string
-    membership: MemberCreateNestedOneWithoutAccessRowsInput
     memberAccountScope: MemberCreateNestedOneWithoutAccountAccessRowsInput
     memberAccount: AccountCreateNestedOneWithoutAccessAsMemberInput
     asset: AssetCreateNestedOneWithoutAccessRowsInput
@@ -52274,7 +52073,6 @@ export namespace Prisma {
 
   export type AccessUncheckedCreateWithoutMemberInput = {
     id?: string
-    accountId: string
     memberAccountId: string
     assetId: string
     assetApplicationId?: string | null
@@ -52469,22 +52267,6 @@ export namespace Prisma {
     receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
     sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
     verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
-  }
-
-  export type AccessUpsertWithWhereUniqueWithoutMembershipInput = {
-    where: AccessWhereUniqueInput
-    update: XOR<AccessUpdateWithoutMembershipInput, AccessUncheckedUpdateWithoutMembershipInput>
-    create: XOR<AccessCreateWithoutMembershipInput, AccessUncheckedCreateWithoutMembershipInput>
-  }
-
-  export type AccessUpdateWithWhereUniqueWithoutMembershipInput = {
-    where: AccessWhereUniqueInput
-    data: XOR<AccessUpdateWithoutMembershipInput, AccessUncheckedUpdateWithoutMembershipInput>
-  }
-
-  export type AccessUpdateManyWithWhereWithoutMembershipInput = {
-    where: AccessScalarWhereInput
-    data: XOR<AccessUpdateManyMutationInput, AccessUncheckedUpdateManyWithoutMembershipInput>
   }
 
   export type AccessUpsertWithWhereUniqueWithoutMemberAccountScopeInput = {
@@ -55512,7 +55294,6 @@ export namespace Prisma {
     isTemporary?: Date | string | null
     status?: string
     assignedOn?: Date | string
-    membership: MemberCreateNestedOneWithoutAccessRowsInput
     member: MemberCreateNestedOneWithoutMemberAccessRowsInput
     memberAccountScope: MemberCreateNestedOneWithoutAccountAccessRowsInput
     memberAccount: AccountCreateNestedOneWithoutAccessAsMemberInput
@@ -55526,7 +55307,6 @@ export namespace Prisma {
 
   export type AccessUncheckedCreateWithoutAccessApplicationInput = {
     id?: string
-    accountId: string
     memberId: string
     memberAccountId: string
     assetId: string
@@ -56359,35 +56139,6 @@ export namespace Prisma {
     notifications?: NotificationUncheckedUpdateManyWithoutApplicationNestedInput
   }
 
-  export type MemberCreateWithoutAccessRowsInput = {
-    id?: string
-    status: $Enums.MemberStatus
-    details: JsonNullValueInput | InputJsonValue
-    role: $Enums.MemberRole
-    addedOn: Date | string
-    parentAccount: AccountCreateNestedOneWithoutParentMemberAccountsInput
-    account: AccountCreateNestedOneWithoutMemberAccountsInput
-    accountAccessRows?: AccessCreateNestedManyWithoutMemberAccountScopeInput
-    memberAccessRows?: AccessCreateNestedManyWithoutMemberInput
-  }
-
-  export type MemberUncheckedCreateWithoutAccessRowsInput = {
-    id?: string
-    parentAccountId: string
-    accountId: string
-    status: $Enums.MemberStatus
-    details: JsonNullValueInput | InputJsonValue
-    role: $Enums.MemberRole
-    addedOn: Date | string
-    accountAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberAccountScopeInput
-    memberAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberInput
-  }
-
-  export type MemberCreateOrConnectWithoutAccessRowsInput = {
-    where: MemberWhereUniqueInput
-    create: XOR<MemberCreateWithoutAccessRowsInput, MemberUncheckedCreateWithoutAccessRowsInput>
-  }
-
   export type MemberCreateWithoutMemberAccessRowsInput = {
     id?: string
     status: $Enums.MemberStatus
@@ -56396,7 +56147,6 @@ export namespace Prisma {
     addedOn: Date | string
     parentAccount: AccountCreateNestedOneWithoutParentMemberAccountsInput
     account: AccountCreateNestedOneWithoutMemberAccountsInput
-    accessRows?: AccessCreateNestedManyWithoutMembershipInput
     accountAccessRows?: AccessCreateNestedManyWithoutMemberAccountScopeInput
   }
 
@@ -56408,7 +56158,6 @@ export namespace Prisma {
     details: JsonNullValueInput | InputJsonValue
     role: $Enums.MemberRole
     addedOn: Date | string
-    accessRows?: AccessUncheckedCreateNestedManyWithoutMembershipInput
     accountAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberAccountScopeInput
   }
 
@@ -56425,7 +56174,6 @@ export namespace Prisma {
     addedOn: Date | string
     parentAccount: AccountCreateNestedOneWithoutParentMemberAccountsInput
     account: AccountCreateNestedOneWithoutMemberAccountsInput
-    accessRows?: AccessCreateNestedManyWithoutMembershipInput
     memberAccessRows?: AccessCreateNestedManyWithoutMemberInput
   }
 
@@ -56437,7 +56185,6 @@ export namespace Prisma {
     details: JsonNullValueInput | InputJsonValue
     role: $Enums.MemberRole
     addedOn: Date | string
-    accessRows?: AccessUncheckedCreateNestedManyWithoutMembershipInput
     memberAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberInput
   }
 
@@ -56834,41 +56581,6 @@ export namespace Prisma {
     create: XOR<ApplicationCreateWithoutAccessRowsInput, ApplicationUncheckedCreateWithoutAccessRowsInput>
   }
 
-  export type MemberUpsertWithoutAccessRowsInput = {
-    update: XOR<MemberUpdateWithoutAccessRowsInput, MemberUncheckedUpdateWithoutAccessRowsInput>
-    create: XOR<MemberCreateWithoutAccessRowsInput, MemberUncheckedCreateWithoutAccessRowsInput>
-    where?: MemberWhereInput
-  }
-
-  export type MemberUpdateToOneWithWhereWithoutAccessRowsInput = {
-    where?: MemberWhereInput
-    data: XOR<MemberUpdateWithoutAccessRowsInput, MemberUncheckedUpdateWithoutAccessRowsInput>
-  }
-
-  export type MemberUpdateWithoutAccessRowsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    status?: EnumMemberStatusFieldUpdateOperationsInput | $Enums.MemberStatus
-    details?: JsonNullValueInput | InputJsonValue
-    role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
-    addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    parentAccount?: AccountUpdateOneRequiredWithoutParentMemberAccountsNestedInput
-    account?: AccountUpdateOneRequiredWithoutMemberAccountsNestedInput
-    accountAccessRows?: AccessUpdateManyWithoutMemberAccountScopeNestedInput
-    memberAccessRows?: AccessUpdateManyWithoutMemberNestedInput
-  }
-
-  export type MemberUncheckedUpdateWithoutAccessRowsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    parentAccountId?: StringFieldUpdateOperationsInput | string
-    accountId?: StringFieldUpdateOperationsInput | string
-    status?: EnumMemberStatusFieldUpdateOperationsInput | $Enums.MemberStatus
-    details?: JsonNullValueInput | InputJsonValue
-    role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
-    addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    accountAccessRows?: AccessUncheckedUpdateManyWithoutMemberAccountScopeNestedInput
-    memberAccessRows?: AccessUncheckedUpdateManyWithoutMemberNestedInput
-  }
-
   export type MemberUpsertWithoutMemberAccessRowsInput = {
     update: XOR<MemberUpdateWithoutMemberAccessRowsInput, MemberUncheckedUpdateWithoutMemberAccessRowsInput>
     create: XOR<MemberCreateWithoutMemberAccessRowsInput, MemberUncheckedCreateWithoutMemberAccessRowsInput>
@@ -56888,7 +56600,6 @@ export namespace Prisma {
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     parentAccount?: AccountUpdateOneRequiredWithoutParentMemberAccountsNestedInput
     account?: AccountUpdateOneRequiredWithoutMemberAccountsNestedInput
-    accessRows?: AccessUpdateManyWithoutMembershipNestedInput
     accountAccessRows?: AccessUpdateManyWithoutMemberAccountScopeNestedInput
   }
 
@@ -56900,7 +56611,6 @@ export namespace Prisma {
     details?: JsonNullValueInput | InputJsonValue
     role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    accessRows?: AccessUncheckedUpdateManyWithoutMembershipNestedInput
     accountAccessRows?: AccessUncheckedUpdateManyWithoutMemberAccountScopeNestedInput
   }
 
@@ -56923,7 +56633,6 @@ export namespace Prisma {
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     parentAccount?: AccountUpdateOneRequiredWithoutParentMemberAccountsNestedInput
     account?: AccountUpdateOneRequiredWithoutMemberAccountsNestedInput
-    accessRows?: AccessUpdateManyWithoutMembershipNestedInput
     memberAccessRows?: AccessUpdateManyWithoutMemberNestedInput
   }
 
@@ -56935,7 +56644,6 @@ export namespace Prisma {
     details?: JsonNullValueInput | InputJsonValue
     role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    accessRows?: AccessUncheckedUpdateManyWithoutMembershipNestedInput
     memberAccessRows?: AccessUncheckedUpdateManyWithoutMemberNestedInput
   }
 
@@ -58289,7 +57997,6 @@ export namespace Prisma {
     isTemporary?: Date | string | null
     status?: string
     assignedOn?: Date | string
-    membership: MemberCreateNestedOneWithoutAccessRowsInput
     member: MemberCreateNestedOneWithoutMemberAccessRowsInput
     memberAccountScope: MemberCreateNestedOneWithoutAccountAccessRowsInput
     memberAccount: AccountCreateNestedOneWithoutAccessAsMemberInput
@@ -58303,7 +58010,6 @@ export namespace Prisma {
 
   export type AccessUncheckedCreateWithoutRoleInput = {
     id?: string
-    accountId: string
     memberId: string
     memberAccountId: string
     assetId: string
@@ -59038,7 +58744,6 @@ export namespace Prisma {
 
   export type AccessCreateManyMemberAccountInput = {
     id?: string
-    accountId: string
     memberId: string
     assetId: string
     assetApplicationId?: string | null
@@ -59054,7 +58759,6 @@ export namespace Prisma {
 
   export type AccessCreateManyParentAccountInput = {
     id?: string
-    accountId: string
     memberId: string
     memberAccountId: string
     assetId: string
@@ -59340,7 +59044,6 @@ export namespace Prisma {
     role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     parentAccount?: AccountUpdateOneRequiredWithoutParentMemberAccountsNestedInput
-    accessRows?: AccessUpdateManyWithoutMembershipNestedInput
     accountAccessRows?: AccessUpdateManyWithoutMemberAccountScopeNestedInput
     memberAccessRows?: AccessUpdateManyWithoutMemberNestedInput
   }
@@ -59352,7 +59055,6 @@ export namespace Prisma {
     details?: JsonNullValueInput | InputJsonValue
     role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    accessRows?: AccessUncheckedUpdateManyWithoutMembershipNestedInput
     accountAccessRows?: AccessUncheckedUpdateManyWithoutMemberAccountScopeNestedInput
     memberAccessRows?: AccessUncheckedUpdateManyWithoutMemberNestedInput
   }
@@ -59373,7 +59075,6 @@ export namespace Prisma {
     role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     account?: AccountUpdateOneRequiredWithoutMemberAccountsNestedInput
-    accessRows?: AccessUpdateManyWithoutMembershipNestedInput
     accountAccessRows?: AccessUpdateManyWithoutMemberAccountScopeNestedInput
     memberAccessRows?: AccessUpdateManyWithoutMemberNestedInput
   }
@@ -59385,7 +59086,6 @@ export namespace Prisma {
     details?: JsonNullValueInput | InputJsonValue
     role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    accessRows?: AccessUncheckedUpdateManyWithoutMembershipNestedInput
     accountAccessRows?: AccessUncheckedUpdateManyWithoutMemberAccountScopeNestedInput
     memberAccessRows?: AccessUncheckedUpdateManyWithoutMemberNestedInput
   }
@@ -59404,7 +59104,6 @@ export namespace Prisma {
     isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
     assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    membership?: MemberUpdateOneRequiredWithoutAccessRowsNestedInput
     member?: MemberUpdateOneRequiredWithoutMemberAccessRowsNestedInput
     memberAccountScope?: MemberUpdateOneRequiredWithoutAccountAccessRowsNestedInput
     asset?: AssetUpdateOneRequiredWithoutAccessRowsNestedInput
@@ -59418,7 +59117,6 @@ export namespace Prisma {
 
   export type AccessUncheckedUpdateWithoutMemberAccountInput = {
     id?: StringFieldUpdateOperationsInput | string
-    accountId?: StringFieldUpdateOperationsInput | string
     memberId?: StringFieldUpdateOperationsInput | string
     assetId?: StringFieldUpdateOperationsInput | string
     assetApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -59434,7 +59132,6 @@ export namespace Prisma {
 
   export type AccessUncheckedUpdateManyWithoutMemberAccountInput = {
     id?: StringFieldUpdateOperationsInput | string
-    accountId?: StringFieldUpdateOperationsInput | string
     memberId?: StringFieldUpdateOperationsInput | string
     assetId?: StringFieldUpdateOperationsInput | string
     assetApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -59453,7 +59150,6 @@ export namespace Prisma {
     isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
     assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    membership?: MemberUpdateOneRequiredWithoutAccessRowsNestedInput
     member?: MemberUpdateOneRequiredWithoutMemberAccessRowsNestedInput
     memberAccountScope?: MemberUpdateOneRequiredWithoutAccountAccessRowsNestedInput
     memberAccount?: AccountUpdateOneRequiredWithoutAccessAsMemberNestedInput
@@ -59467,7 +59163,6 @@ export namespace Prisma {
 
   export type AccessUncheckedUpdateWithoutParentAccountInput = {
     id?: StringFieldUpdateOperationsInput | string
-    accountId?: StringFieldUpdateOperationsInput | string
     memberId?: StringFieldUpdateOperationsInput | string
     memberAccountId?: StringFieldUpdateOperationsInput | string
     assetId?: StringFieldUpdateOperationsInput | string
@@ -59483,7 +59178,6 @@ export namespace Prisma {
 
   export type AccessUncheckedUpdateManyWithoutParentAccountInput = {
     id?: StringFieldUpdateOperationsInput | string
-    accountId?: StringFieldUpdateOperationsInput | string
     memberId?: StringFieldUpdateOperationsInput | string
     memberAccountId?: StringFieldUpdateOperationsInput | string
     assetId?: StringFieldUpdateOperationsInput | string
@@ -60160,7 +59854,6 @@ export namespace Prisma {
 
   export type AccessCreateManyAssetInput = {
     id?: string
-    accountId: string
     memberId: string
     memberAccountId: string
     assetApplicationId?: string | null
@@ -60175,7 +59868,6 @@ export namespace Prisma {
 
   export type AccessCreateManyAssetAccountInput = {
     id?: string
-    accountId: string
     memberId: string
     memberAccountId: string
     assetApplicationId?: string | null
@@ -60189,7 +59881,6 @@ export namespace Prisma {
 
   export type AccessCreateManyAssetApplicationInput = {
     id?: string
-    accountId: string
     memberId: string
     memberAccountId: string
     assetAccountId?: string | null
@@ -60203,7 +59894,6 @@ export namespace Prisma {
 
   export type AccessCreateManyAssetConnectionInput = {
     id?: string
-    accountId: string
     memberId: string
     memberAccountId: string
     assetApplicationId?: string | null
@@ -60220,7 +59910,6 @@ export namespace Prisma {
     isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
     assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    membership?: MemberUpdateOneRequiredWithoutAccessRowsNestedInput
     member?: MemberUpdateOneRequiredWithoutMemberAccessRowsNestedInput
     memberAccountScope?: MemberUpdateOneRequiredWithoutAccountAccessRowsNestedInput
     memberAccount?: AccountUpdateOneRequiredWithoutAccessAsMemberNestedInput
@@ -60234,7 +59923,6 @@ export namespace Prisma {
 
   export type AccessUncheckedUpdateWithoutAssetInput = {
     id?: StringFieldUpdateOperationsInput | string
-    accountId?: StringFieldUpdateOperationsInput | string
     memberId?: StringFieldUpdateOperationsInput | string
     memberAccountId?: StringFieldUpdateOperationsInput | string
     assetApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -60249,7 +59937,6 @@ export namespace Prisma {
 
   export type AccessUncheckedUpdateManyWithoutAssetInput = {
     id?: StringFieldUpdateOperationsInput | string
-    accountId?: StringFieldUpdateOperationsInput | string
     memberId?: StringFieldUpdateOperationsInput | string
     memberAccountId?: StringFieldUpdateOperationsInput | string
     assetApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -60267,7 +59954,6 @@ export namespace Prisma {
     isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
     assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    membership?: MemberUpdateOneRequiredWithoutAccessRowsNestedInput
     member?: MemberUpdateOneRequiredWithoutMemberAccessRowsNestedInput
     memberAccountScope?: MemberUpdateOneRequiredWithoutAccountAccessRowsNestedInput
     memberAccount?: AccountUpdateOneRequiredWithoutAccessAsMemberNestedInput
@@ -60281,7 +59967,6 @@ export namespace Prisma {
 
   export type AccessUncheckedUpdateWithoutAssetAccountInput = {
     id?: StringFieldUpdateOperationsInput | string
-    accountId?: StringFieldUpdateOperationsInput | string
     memberId?: StringFieldUpdateOperationsInput | string
     memberAccountId?: StringFieldUpdateOperationsInput | string
     assetApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -60295,7 +59980,6 @@ export namespace Prisma {
 
   export type AccessUncheckedUpdateManyWithoutAssetAccountInput = {
     id?: StringFieldUpdateOperationsInput | string
-    accountId?: StringFieldUpdateOperationsInput | string
     memberId?: StringFieldUpdateOperationsInput | string
     memberAccountId?: StringFieldUpdateOperationsInput | string
     assetApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -60312,7 +59996,6 @@ export namespace Prisma {
     isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
     assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    membership?: MemberUpdateOneRequiredWithoutAccessRowsNestedInput
     member?: MemberUpdateOneRequiredWithoutMemberAccessRowsNestedInput
     memberAccountScope?: MemberUpdateOneRequiredWithoutAccountAccessRowsNestedInput
     memberAccount?: AccountUpdateOneRequiredWithoutAccessAsMemberNestedInput
@@ -60326,7 +60009,6 @@ export namespace Prisma {
 
   export type AccessUncheckedUpdateWithoutAssetApplicationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    accountId?: StringFieldUpdateOperationsInput | string
     memberId?: StringFieldUpdateOperationsInput | string
     memberAccountId?: StringFieldUpdateOperationsInput | string
     assetAccountId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -60340,7 +60022,6 @@ export namespace Prisma {
 
   export type AccessUncheckedUpdateManyWithoutAssetApplicationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    accountId?: StringFieldUpdateOperationsInput | string
     memberId?: StringFieldUpdateOperationsInput | string
     memberAccountId?: StringFieldUpdateOperationsInput | string
     assetAccountId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -60357,7 +60038,6 @@ export namespace Prisma {
     isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
     assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    membership?: MemberUpdateOneRequiredWithoutAccessRowsNestedInput
     member?: MemberUpdateOneRequiredWithoutMemberAccessRowsNestedInput
     memberAccountScope?: MemberUpdateOneRequiredWithoutAccountAccessRowsNestedInput
     memberAccount?: AccountUpdateOneRequiredWithoutAccessAsMemberNestedInput
@@ -60371,7 +60051,6 @@ export namespace Prisma {
 
   export type AccessUncheckedUpdateWithoutAssetConnectionInput = {
     id?: StringFieldUpdateOperationsInput | string
-    accountId?: StringFieldUpdateOperationsInput | string
     memberId?: StringFieldUpdateOperationsInput | string
     memberAccountId?: StringFieldUpdateOperationsInput | string
     assetApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -60385,7 +60064,6 @@ export namespace Prisma {
 
   export type AccessUncheckedUpdateManyWithoutAssetConnectionInput = {
     id?: StringFieldUpdateOperationsInput | string
-    accountId?: StringFieldUpdateOperationsInput | string
     memberId?: StringFieldUpdateOperationsInput | string
     memberAccountId?: StringFieldUpdateOperationsInput | string
     assetApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -60397,24 +60075,8 @@ export namespace Prisma {
     assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type AccessCreateManyMembershipInput = {
-    id?: string
-    memberId: string
-    memberAccountId: string
-    assetId: string
-    assetApplicationId?: string | null
-    assetAccountId?: string | null
-    assetConnectionId?: string | null
-    accessApplicationId?: string | null
-    isTemporary?: Date | string | null
-    roleId: string
-    status?: string
-    assignedOn?: Date | string
-  }
-
   export type AccessCreateManyMemberAccountScopeInput = {
     id?: string
-    accountId: string
     memberId: string
     assetId: string
     assetApplicationId?: string | null
@@ -60429,7 +60091,6 @@ export namespace Prisma {
 
   export type AccessCreateManyMemberInput = {
     id?: string
-    accountId: string
     memberAccountId: string
     assetId: string
     assetApplicationId?: string | null
@@ -60442,59 +60103,11 @@ export namespace Prisma {
     assignedOn?: Date | string
   }
 
-  export type AccessUpdateWithoutMembershipInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    status?: StringFieldUpdateOperationsInput | string
-    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    member?: MemberUpdateOneRequiredWithoutMemberAccessRowsNestedInput
-    memberAccountScope?: MemberUpdateOneRequiredWithoutAccountAccessRowsNestedInput
-    memberAccount?: AccountUpdateOneRequiredWithoutAccessAsMemberNestedInput
-    asset?: AssetUpdateOneRequiredWithoutAccessRowsNestedInput
-    assetApplication?: AssetUpdateOneWithoutApplicationAccessRowsNestedInput
-    assetAccount?: AssetUpdateOneWithoutAccountAccessRowsNestedInput
-    assetConnection?: AssetUpdateOneWithoutConnectionAccessRowsNestedInput
-    parentAccount?: AccountUpdateOneRequiredWithoutAccessAsParentAccountNestedInput
-    role?: RoleUpdateOneRequiredWithoutAccessRowsNestedInput
-    accessApplication?: ApplicationUpdateOneWithoutAccessRowsNestedInput
-  }
-
-  export type AccessUncheckedUpdateWithoutMembershipInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    memberId?: StringFieldUpdateOperationsInput | string
-    memberAccountId?: StringFieldUpdateOperationsInput | string
-    assetId?: StringFieldUpdateOperationsInput | string
-    assetApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
-    assetAccountId?: NullableStringFieldUpdateOperationsInput | string | null
-    assetConnectionId?: NullableStringFieldUpdateOperationsInput | string | null
-    accessApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
-    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    roleId?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
-    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type AccessUncheckedUpdateManyWithoutMembershipInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    memberId?: StringFieldUpdateOperationsInput | string
-    memberAccountId?: StringFieldUpdateOperationsInput | string
-    assetId?: StringFieldUpdateOperationsInput | string
-    assetApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
-    assetAccountId?: NullableStringFieldUpdateOperationsInput | string | null
-    assetConnectionId?: NullableStringFieldUpdateOperationsInput | string | null
-    accessApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
-    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    roleId?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
-    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
   export type AccessUpdateWithoutMemberAccountScopeInput = {
     id?: StringFieldUpdateOperationsInput | string
     isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
     assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    membership?: MemberUpdateOneRequiredWithoutAccessRowsNestedInput
     member?: MemberUpdateOneRequiredWithoutMemberAccessRowsNestedInput
     memberAccount?: AccountUpdateOneRequiredWithoutAccessAsMemberNestedInput
     asset?: AssetUpdateOneRequiredWithoutAccessRowsNestedInput
@@ -60508,7 +60121,6 @@ export namespace Prisma {
 
   export type AccessUncheckedUpdateWithoutMemberAccountScopeInput = {
     id?: StringFieldUpdateOperationsInput | string
-    accountId?: StringFieldUpdateOperationsInput | string
     memberId?: StringFieldUpdateOperationsInput | string
     assetId?: StringFieldUpdateOperationsInput | string
     assetApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -60523,7 +60135,6 @@ export namespace Prisma {
 
   export type AccessUncheckedUpdateManyWithoutMemberAccountScopeInput = {
     id?: StringFieldUpdateOperationsInput | string
-    accountId?: StringFieldUpdateOperationsInput | string
     memberId?: StringFieldUpdateOperationsInput | string
     assetId?: StringFieldUpdateOperationsInput | string
     assetApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -60541,7 +60152,6 @@ export namespace Prisma {
     isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
     assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    membership?: MemberUpdateOneRequiredWithoutAccessRowsNestedInput
     memberAccountScope?: MemberUpdateOneRequiredWithoutAccountAccessRowsNestedInput
     memberAccount?: AccountUpdateOneRequiredWithoutAccessAsMemberNestedInput
     asset?: AssetUpdateOneRequiredWithoutAccessRowsNestedInput
@@ -60555,7 +60165,6 @@ export namespace Prisma {
 
   export type AccessUncheckedUpdateWithoutMemberInput = {
     id?: StringFieldUpdateOperationsInput | string
-    accountId?: StringFieldUpdateOperationsInput | string
     memberAccountId?: StringFieldUpdateOperationsInput | string
     assetId?: StringFieldUpdateOperationsInput | string
     assetApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -60570,7 +60179,6 @@ export namespace Prisma {
 
   export type AccessUncheckedUpdateManyWithoutMemberInput = {
     id?: StringFieldUpdateOperationsInput | string
-    accountId?: StringFieldUpdateOperationsInput | string
     memberAccountId?: StringFieldUpdateOperationsInput | string
     assetId?: StringFieldUpdateOperationsInput | string
     assetApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -60746,7 +60354,6 @@ export namespace Prisma {
 
   export type AccessCreateManyAccessApplicationInput = {
     id?: string
-    accountId: string
     memberId: string
     memberAccountId: string
     assetId: string
@@ -60977,7 +60584,6 @@ export namespace Prisma {
     isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
     assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    membership?: MemberUpdateOneRequiredWithoutAccessRowsNestedInput
     member?: MemberUpdateOneRequiredWithoutMemberAccessRowsNestedInput
     memberAccountScope?: MemberUpdateOneRequiredWithoutAccountAccessRowsNestedInput
     memberAccount?: AccountUpdateOneRequiredWithoutAccessAsMemberNestedInput
@@ -60991,7 +60597,6 @@ export namespace Prisma {
 
   export type AccessUncheckedUpdateWithoutAccessApplicationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    accountId?: StringFieldUpdateOperationsInput | string
     memberId?: StringFieldUpdateOperationsInput | string
     memberAccountId?: StringFieldUpdateOperationsInput | string
     assetId?: StringFieldUpdateOperationsInput | string
@@ -61007,7 +60612,6 @@ export namespace Prisma {
 
   export type AccessUncheckedUpdateManyWithoutAccessApplicationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    accountId?: StringFieldUpdateOperationsInput | string
     memberId?: StringFieldUpdateOperationsInput | string
     memberAccountId?: StringFieldUpdateOperationsInput | string
     assetId?: StringFieldUpdateOperationsInput | string
@@ -61328,7 +60932,6 @@ export namespace Prisma {
 
   export type AccessCreateManyRoleInput = {
     id?: string
-    accountId: string
     memberId: string
     memberAccountId: string
     assetId: string
@@ -61391,7 +60994,6 @@ export namespace Prisma {
     isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
     assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    membership?: MemberUpdateOneRequiredWithoutAccessRowsNestedInput
     member?: MemberUpdateOneRequiredWithoutMemberAccessRowsNestedInput
     memberAccountScope?: MemberUpdateOneRequiredWithoutAccountAccessRowsNestedInput
     memberAccount?: AccountUpdateOneRequiredWithoutAccessAsMemberNestedInput
@@ -61405,7 +61007,6 @@ export namespace Prisma {
 
   export type AccessUncheckedUpdateWithoutRoleInput = {
     id?: StringFieldUpdateOperationsInput | string
-    accountId?: StringFieldUpdateOperationsInput | string
     memberId?: StringFieldUpdateOperationsInput | string
     memberAccountId?: StringFieldUpdateOperationsInput | string
     assetId?: StringFieldUpdateOperationsInput | string
@@ -61421,7 +61022,6 @@ export namespace Prisma {
 
   export type AccessUncheckedUpdateManyWithoutRoleInput = {
     id?: StringFieldUpdateOperationsInput | string
-    accountId?: StringFieldUpdateOperationsInput | string
     memberId?: StringFieldUpdateOperationsInput | string
     memberAccountId?: StringFieldUpdateOperationsInput | string
     assetId?: StringFieldUpdateOperationsInput | string

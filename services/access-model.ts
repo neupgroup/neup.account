@@ -202,7 +202,6 @@ export async function ensureAccessGrant(tx: Tx, input: AccessGrantInput) {
   const asset = await ensureAccessAsset(tx, input);
   const existing = await tx.access.findFirst({
     where: {
-      accountId: member.id,
       memberId: member.id,
       memberAccountId: input.memberAccountId,
       parentAccountId: input.parentAccountId,
@@ -217,7 +216,6 @@ export async function ensureAccessGrant(tx: Tx, input: AccessGrantInput) {
 
   return tx.access.create({
     data: {
-      accountId: member.id,
       memberId: member.id,
       memberAccountId: input.memberAccountId,
       assetId: asset.id,

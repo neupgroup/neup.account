@@ -209,7 +209,6 @@ export async function createBrandAccount(
 
             await tx.access.create({
                 data: {
-                    accountId: member.id,
                     memberId: member.id,
                     memberAccountId: ownerAccountId,
                     assetId: asset.id,

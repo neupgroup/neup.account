@@ -94,7 +94,7 @@ export async function getDirectMembers(
           id: true,
           accountId: true,
           role: true,
-          accessRows: {
+          memberAccessRows: {
             where: { status: 'active' },
             select: { id: true },
           },
@@ -122,7 +122,7 @@ export async function getDirectMembers(
           displayName: basics?.name ?? membership.accountId,
           accountPhoto: basics?.image ?? undefined,
           neupId: basics?.neupid ?? null,
-          roleCount: membership.accessRows.length,
+          roleCount: membership.memberAccessRows.length,
           isPermanent: true,
           status: 'active',
         };

@@ -109,7 +109,6 @@ model Member {
 
   parentAccount     Account  @relation("MemberParentAccount", fields: [parentAccountId], references: [id], onDelete: Cascade, map: "members_parent_id_fkey")
   account           Account  @relation("MemberAccount", fields: [accountId], references: [id], onDelete: Cascade, map: "members_account_id_fkey")
-  accessRows        Access[] @relation("AccessMembership")
   accountAccessRows Access[] @relation("AccessMemberAccountScope")
   memberAccessRows  Access[] @relation("AccessMember")
 
@@ -398,7 +397,6 @@ model ApplicationDevlog {
 
 model Access {
   id                  String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  accountId           String    @map("account_id")
   memberId            String    @map("member_id")
   memberAccountId     String    @map("member_account_id")
   assetId             String    @map("asset_id")
@@ -412,7 +410,6 @@ model Access {
   status              String    @default("active")
   assignedOn          DateTime  @default(now()) @map("assigned_on")
 
-  membership         Member       @relation("AccessMembership", fields: [parentAccountId, accountId], references: [parentAccountId, id], onDelete: Cascade, map: "access_parent_id_account_id_fkey")
   member             Member       @relation("AccessMember", fields: [parentAccountId, memberId], references: [parentAccountId, id], onDelete: Cascade, map: "access_parent_id_member_id_fkey")
   memberAccountScope Member       @relation("AccessMemberAccountScope", fields: [parentAccountId, memberAccountId], references: [parentAccountId, accountId], onDelete: Cascade, map: "access_parent_id_member_account_id_fkey")
   memberAccount      Account      @relation("AccessMemberAccount", fields: [memberAccountId], references: [id], onDelete: Cascade, map: "access_member_account_id_fkey")
@@ -424,7 +421,6 @@ model Access {
   role               Role         @relation(fields: [roleId], references: [id], onDelete: Cascade, map: "access_role_id_fkey")
   accessApplication  Application? @relation("AccessApplication", fields: [accessApplicationId], references: [id], onDelete: SetNull, map: "access_access_application_id_fkey")
 
-  @@index([accountId], map: "access_account_id_idx")
   @@index([memberId], map: "access_member_id_idx")
   @@index([memberAccountId], map: "access_member_account_id_idx")
   @@index([assetId], map: "access_asset_id_idx")

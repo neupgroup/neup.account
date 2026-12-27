@@ -238,7 +238,6 @@ Fields:
 Table: access, Model: Access
 Fields:
 > id: UUID, primary key, default: gen_random_uuid();
-> account_id: String, not nullable, references members.id; -> full index
 > member_id: String, not nullable, references members.id; -> full index
 > member_account_id: String, not nullable, references accounts.id; -> full index
 > asset_id: String, not nullable, references assets.id; -> full index
@@ -249,7 +248,6 @@ Fields:
 > role_id: String, not nullable, references roles.id; -> full index
 > status: String, default: active;
 > assigned_on: DateTime, default: now();
-.. (parent_id, account_id) references members(parent_id, id);
 .. (parent_id, member_id) references members(parent_id, id);
 .. (parent_id, member_account_id) references members(parent_id, account_id);
 .. (parent_id, asset_id) references assets(parent_id, id);

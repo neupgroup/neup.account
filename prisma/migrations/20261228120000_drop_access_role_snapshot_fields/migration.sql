@@ -24,4 +24,3 @@ ALTER TABLE "access"
   DROP COLUMN IF EXISTS "details",
   DROP COLUMN IF EXISTS "parent_portfolio_id";
 
-DROP TABLE IF EXISTS "access_legacy";

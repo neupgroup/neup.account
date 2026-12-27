@@ -12,8 +12,9 @@ import { AssignAppAccessForm } from '../connections/assign-app-access-form';
 import { getDirectMemberAccountId, getDirectMemberDetail, getDirectMemberRoleAssignments, getDirectMembers } from '@/services/manage/access';
 import { getDirectAccountAsset, getDirectAccountAssetByChildAccount, getDirectAccountAssets } from '@/services/manage/account-assets';
 import { InviteButton } from '../_components/invite-button';
-import { getDirectAccessAssignmentOptions, inviteDirectMember } from '@/services/manage/access/ui-actions';
+import { canManageDirectTeamMembers, getDirectAccessAssignmentOptions, inviteDirectMember } from '@/services/manage/access/ui-actions';
 import { AddUserForm } from '../add-user-form';
+import { InviteTeamCard } from '../team/invite-team-card';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
 import {
   ACCESS_TEAM_ADD_PERMISSIONS,
@@ -34,6 +35,7 @@ type PageProps = {
     member_id?: string;
     member?: string;
     mode?: string;
+    invite?: string;
     workingProfile?: string;
     selectedProfile?: string;
     selectedAccount?: string;
@@ -67,7 +69,7 @@ function InvitedBanner({ message }: { message: string }) {
 
 /** Shows direct account role assignments or connection app role assignments. */
 export default async function AssignmentPage({ searchParams }: PageProps) {
-  const { connection: connectionId, account, asset_id: assetId, asset_account: legacyAssetAccountId, member_id: memberId, member, mode, workingProfile, selectedProfile, selectedAccount } = await searchParams;
+  const { connection: connectionId, account, asset_id: assetId, asset_account: legacyAssetAccountId, member_id: memberId, member, mode, invite, workingProfile, selectedProfile, selectedAccount } = await searchParams;
   const accountId = account || member;
   const selectedProfileParam = selectedProfile ?? selectedAccount;
   const accessContext = { selectedProfile: selectedProfileParam, mode, workingProfile };
@@ -77,6 +79,7 @@ export default async function AssignmentPage({ searchParams }: PageProps) {
     selectedProfile: selectedProfileParam,
     workingProfile,
     allowManagedAccountGrant: true,
+    allowTeamManagementRole: true,
   });
   if (!viewContext) notFound();
 
@@ -85,6 +88,16 @@ export default async function AssignmentPage({ searchParams }: PageProps) {
     workingProfile,
     requiredPermissions: ACCESS_TEAM_ADD_PERMISSIONS,
   }));
+  const canInvite = await canManageDirectTeamMembers(selectedProfileParam, workingProfile);
+
+  if (invite === 'team') {
+    if (!canInvite) notFound();
+    return <main className="grid gap-6">
+      <AssignmentBackLink href={backToTeam} />
+      <PageHeader displayName="Invite to team" description="Find someone by their NeupID to invite them to this team." />
+      <InviteTeamCard canInvite />
+    </main>;
+  }
 
   if (assetId || legacyAssetAccountId) {
     const [asset, team, assignmentOptions, accountAssets, existingAssignments, ownerProfile] = await Promise.all([
@@ -215,7 +228,7 @@ export default async function AssignmentPage({ searchParams }: PageProps) {
       initialAssetAccountIds={[ownerId]}
       canAssign={canAssign}
     />}
-    {!isOwnerAccount && canAssign && hasNoAccess && <div className="flex justify-start"><InviteButton displayName={detail.displayName} confirmDescription={`This will send an access invitation to ${detail.displayName}. They will be able to accept or decline it.`} action={inviteDirectMember.bind(null, selectedMemberAccountId, ownerId)} redirectTo={backToTeam} /></div>}
+    {!isOwnerAccount && canInvite && hasNoAccess && <div className="flex justify-start"><InviteButton displayName={detail.displayName} confirmDescription={`This will send an access invitation to ${detail.displayName}. They will be able to accept or decline it.`} action={inviteDirectMember.bind(null, selectedMemberAccountId, ownerId)} redirectTo={backToTeam} /></div>}
   </div>;
 }
 

@@ -50,6 +50,7 @@ type ResolveAccessProfileContextInput = {
   workingProfile?: string | null;
   requiredPermissions?: readonly string[];
   allowManagedAccountGrant?: boolean;
+  allowTeamManagementRole?: boolean;
 };
 
 function normalizeProfileId(profileId?: string | null): string | null {
@@ -179,8 +180,19 @@ export async function resolveAccessProfileContext(
   const hasManagedAccountGrant = input.allowManagedAccountGrant
     ? await hasActiveAccountManagementGrant(signedInProfile, selectedProfile)
     : false;
+  const hasTeamManagementRole = input.allowTeamManagementRole
+    ? Boolean(await prisma.member.findFirst({
+        where: {
+          parentAccountId: selectedProfile,
+          accountId: signedInProfile,
+          status: 'active',
+          role: { in: ['manager', 'owner'] },
+        },
+        select: { id: true },
+      }))
+    : false;
 
-  if (!hasManagedAccess && !hasRootAccess && !hasManagedAccountGrant) {
+  if (!hasManagedAccess && !hasRootAccess && !hasManagedAccountGrant && !hasTeamManagementRole) {
     return null;
   }
 
@@ -191,6 +203,6 @@ export async function resolveAccessProfileContext(
     permissions: hasManagedAccess ? managedPermissions : signedInPermissions,
     isSelf: false,
     isWorkingAsSignedIn: workingProfile === signedInProfile,
-    accessMode: hasManagedAccess || hasManagedAccountGrant ? 'managed' : 'root',
+    accessMode: hasManagedAccess || hasManagedAccountGrant || hasTeamManagementRole ? 'managed' : 'root',
   };
 }

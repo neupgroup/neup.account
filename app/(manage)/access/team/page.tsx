@@ -10,6 +10,8 @@ import { formMetadata } from '@neup/core/metadata';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
 import { logActivity } from '@/services/log-actions';
 import { activityAction } from '@/services/activity-action';
+import { canManageDirectTeamMembers } from '@/services/manage/access/ui-actions';
+import { InviteTeamCard } from './invite-team-card';
 
 type PageProps = {
   searchParams: Promise<{ mode?: string; workingProfile?: string; selectedProfile?: string }>;
@@ -58,7 +60,7 @@ function MembersCards({ rows }: { rows: MemberCardRow[] }) {
   };
 
   return (
-    <CardGroup>
+    <>
       {rows.map((row) => (
         <CardGroupItem
           key={row.id}
@@ -81,19 +83,21 @@ function MembersCards({ rows }: { rows: MemberCardRow[] }) {
           ) : undefined}
         />
       ))}
-    </CardGroup>
+    </>
   );
 }
 
 function MembersLayout({
   backHref,
   description,
-  addForm,
+  canInvite,
+  inviteHref,
   content,
 }: {
   backHref: string;
   description: string;
-  addForm: React.ReactNode;
+  canInvite: boolean;
+  inviteHref: string;
   content: React.ReactNode;
 }) {
   return (
@@ -108,8 +112,10 @@ function MembersLayout({
       />
 
       <div className="grid gap-3">
-        {addForm}
-        {content}
+        <CardGroup>
+          <InviteTeamCard canInvite={canInvite} href={inviteHref} />
+          {content}
+        </CardGroup>
       </div>
     </div>
   );
@@ -140,11 +146,13 @@ async function DirectAccountPage({
   mode,
   workingProfile,
   skipPermissionCheck,
+  canInvite,
 }: {
   accountId: string;
   mode?: string;
   workingProfile?: string;
   skipPermissionCheck: boolean;
+  canInvite: boolean;
 }) {
   const { accountName, ownerPhoto, ownerMemberId, teamAccountId, members } = await getDirectMembers(accountId, {
     skipPermissionCheck,
@@ -156,7 +164,8 @@ async function DirectAccountPage({
     <MembersLayout
       backHref={appendAccessContext('/access', hrefContext)}
       description={`Members with access to profile "${accountName}"`}
-      addForm={null}
+      canInvite={canInvite}
+      inviteHref={appendAccessContext('/access/assignment?invite=team', hrefContext)}
         content={
           <MembersCards
             rows={[
@@ -205,9 +214,12 @@ export default async function TeamPage({ searchParams }: PageProps) {
     workingProfile,
     requiredPermissions: [],
     allowManagedAccountGrant: true,
+    allowTeamManagementRole: true,
   });
 
   if (!accessContext) notFound();
+
+  const canInvite = await canManageDirectTeamMembers(accessContext.selectedProfile, workingProfile);
 
   await logActivity(
     accessContext.selectedProfile,
@@ -225,6 +237,7 @@ export default async function TeamPage({ searchParams }: PageProps) {
       mode={mode}
       workingProfile={workingProfile}
       skipPermissionCheck
+      canInvite={canInvite}
     />
   );
 }

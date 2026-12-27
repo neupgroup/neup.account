@@ -61,6 +61,67 @@ export type ResolvedAccount = {
   displayName: string;
 };
 
+export type DirectMemberNeupIdSuggestion = {
+  accountId: string;
+  neupId: string;
+  displayName: string;
+  image?: string;
+};
+
+/** Returns the five closest individual-account NeupID matches for the typed fragment. */
+export async function suggestDirectMemberNeupIds(query: string): Promise<DirectMemberNeupIdSuggestion[]> {
+  const normalized = query.trim().toLowerCase();
+  if (normalized.length < 3) return [];
+
+  try {
+    const matches = await prisma.neupId.findMany({
+      where: {
+        id: { contains: normalized, mode: 'insensitive' },
+        account: { accountType: 'individual' },
+      },
+      select: {
+        id: true,
+        account: {
+          select: {
+            id: true,
+            displayName: true,
+            displayImage: true,
+            individualProfile: { select: { firstName: true, lastName: true } },
+          },
+        },
+      },
+      orderBy: { id: 'asc' },
+    });
+
+    const closestMatches = matches
+      .sort((left, right) => {
+        const leftId = left.id.toLowerCase();
+        const rightId = right.id.toLowerCase();
+        const leftStartsWithQuery = leftId.startsWith(normalized);
+        const rightStartsWithQuery = rightId.startsWith(normalized);
+        if (leftStartsWithQuery !== rightStartsWithQuery) return leftStartsWithQuery ? -1 : 1;
+
+        const leftIndex = leftId.indexOf(normalized);
+        const rightIndex = rightId.indexOf(normalized);
+        if (leftIndex !== rightIndex) return leftIndex - rightIndex;
+        return leftId.length - rightId.length || leftId.localeCompare(rightId);
+      })
+      .slice(0, 5);
+
+    return closestMatches.map((match) => ({
+      accountId: match.account.id,
+      neupId: match.id,
+      displayName: match.account.displayName ||
+        [match.account.individualProfile?.firstName, match.account.individualProfile?.lastName].filter(Boolean).join(' ') ||
+        match.id,
+      image: match.account.displayImage ?? undefined,
+    }));
+  } catch (error) {
+    await logError('database', error, `suggestDirectMemberNeupIds:${normalized}`);
+    return [];
+  }
+}
+
 export async function resolveNeupId(
   neupId: string,
 ): Promise<{ success: true; account: ResolvedAccount } | { success: false; error: string }> {
@@ -342,6 +403,24 @@ export type DirectAccessAssignableRole = {
   name: string;
   description?: string;
 };
+
+/** Allows team invitations for accounts with the add permission or an owner/manager membership. */
+export async function canManageDirectTeamMembers(selectedAccountId?: string | null, workingProfile?: string | null): Promise<boolean> {
+  const permissionContext = await resolveAccessProfileContext({
+    selectedProfile: selectedAccountId,
+    workingProfile,
+    requiredPermissions: ACCESS_TEAM_ADD_PERMISSIONS,
+  });
+  if (permissionContext) return true;
+
+  const context = await resolveAccessProfileContext({
+    selectedProfile: selectedAccountId,
+    workingProfile,
+    allowManagedAccountGrant: true,
+    allowTeamManagementRole: true,
+  });
+  return Boolean(context);
+}
 
 type RawDirectAssignableRoleRow = {
   id: string;
@@ -864,6 +943,8 @@ export async function inviteDirectMember(
   const accessContext = await resolveAccessProfileContext({
     selectedProfile: selectedAccountId,
     requiredPermissions: ACCESS_TEAM_ADD_PERMISSIONS,
+    allowManagedAccountGrant: true,
+    allowTeamManagementRole: true,
   });
   if (!accessContext) return { success: false, error: 'Permission denied.' };
 

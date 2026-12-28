@@ -6,14 +6,13 @@ import { Button } from '@neup/components/ui/button';
 import { buttonVariants } from '@neup/components/styles/button';
 import { Badge } from '@neup/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@neup/components/ui/card';
-import { getApplicationDetailsForViewerV2 } from '@/services/applications/manage';
-import { deleteManagedApplicationFromDetailsPage } from '@/services/applications/form-actions';
-import { getSilentSsoOrigins } from '@/services/applications/manage';
+import { getConnectedApplicationDetails } from '@/services/applications/connections-view';
 import { AppWindow, Building, BarChart, Share2, ExternalLink, ChevronRight, type LucideIcon } from '@/components/icons';
 import { LinkButton } from '@neup/components/ui/link-button';
 type ApplicationDetailPageProps = {
   params: Promise<{ id: string }>;
   workingProfile: string;
+  accountId: string;
 };
 
 function iconFor(appIcon?: string): LucideIcon {
@@ -61,18 +60,16 @@ const statusVariant: Record<string, 'default' | 'secondary' | 'destructive' | 'o
   blocked: 'destructive',
 };
 
-export default async function ApplicationDetailPage({ params, workingProfile }: ApplicationDetailPageProps) {
+export default async function ApplicationDetailPage({ params, workingProfile, accountId }: ApplicationDetailPageProps) {
   const { id } = await params;
-  const details = await getApplicationDetailsForViewerV2(id);
+  const details = await getConnectedApplicationDetails(accountId, id);
 
   if (!details) {
     notFound();
   }
 
   const Icon = iconFor(details.icon);
-  const deleteAction = deleteManagedApplicationFromDetailsPage.bind(null, id, '/application');
-
-  const silentSsoOrigins = details.canDelete ? await getSilentSsoOrigins(id) : [];
+  const silentSsoOrigins: Array<{ id: string; value: string }> = [];
 
   const accessItems = details.hasUsedApp ? details.accessedData : details.configuredAccess;
   const termsTitle = details.hasUsedApp ? 'Terms agreed by user' : 'Terms to agree before using app';
@@ -339,11 +336,7 @@ export default async function ApplicationDetailPage({ params, workingProfile }: 
               <CardDescription className="text-sm leading-6">Only the owner of this app can delete it.</CardDescription>
             </CardHeader>
             <CardContent>
-              <form action={deleteAction}>
-                <Button htmlType="submit" type="solid" variant="danger">
-                  Delete Application
-                </Button>
-              </form>
+              <p className="text-sm text-muted-foreground">Application management is unavailable from this account.</p>
             </CardContent>
           </Card>
         </>

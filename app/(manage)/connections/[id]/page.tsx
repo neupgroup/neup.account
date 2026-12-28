@@ -1,13 +1,8 @@
-import { requireAnyPermission404 } from '@/services/account/permission-guards';
-import { DATA_PRIVACY_PERMISSION_GROUPS } from '@/inapp/permissions/data-permissions';
 import ApplicationDetailPage from './page.client';
-import { permission } from '@neup/logica/permission';
-import { getWorkingProfile } from '@/services/account/access-profile-context';
 import { notFound } from 'next/navigation';
-
-const pagePermissions = [
-  permission('access.connection.view.self', 'for_individual', 'page'),
-];
+import { getPersonalAccountId } from '@/services/account/verify';
+import { getConnectionsViewContext } from '@/services/applications/connections-view';
+import { logActivity } from '@/services/log-actions';
 
 type ApplicationDetailPageProps = {
   params: Promise<{ id: string }>;
@@ -16,8 +11,10 @@ type ApplicationDetailPageProps = {
 
 export default async function ApplicationConnectionsDetailDataPage({ params, searchParams }: ApplicationDetailPageProps) {
   const { workingProfile } = await searchParams;
-  const accountId = await getWorkingProfile(workingProfile);
-  if (!accountId) notFound();
-  await requireAnyPermission404(DATA_PRIVACY_PERMISSION_GROUPS.appConnections, accountId);
-  return <ApplicationDetailPage params={params} workingProfile={workingProfile || accountId} />;
+  const actorAccountId = await getPersonalAccountId();
+  if (!actorAccountId) notFound();
+  const context = await getConnectionsViewContext(actorAccountId, workingProfile);
+  if (!context) notFound();
+  await logActivity(context.selectedAccountId, 'connections.view', 'Success', undefined, actorAccountId);
+  return <ApplicationDetailPage params={params} workingProfile={context.selectedAccountId} accountId={context.selectedAccountId} />;
 }

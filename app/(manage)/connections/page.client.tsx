@@ -1,9 +1,10 @@
 import { withWorkingProfile } from '@/app/(manage)/manage/working-profile-href';
-import { getConnectedApplicationsPageData } from '@/services/applications/form-actions';
+import { getConnectionsForAccount } from '@/services/applications/connections-view';
 import { Alert, AlertDescription, AlertTitle } from '@neup/components/ui/alert';
 import { AlertTriangle } from '@/components/icons';
 import { FlowLink } from '@/components/flow-link';
 import { AppWindow, Building, BarChart, Share2, ChevronRight, type LucideIcon } from '@/components/icons';
+import type { FlatAppItem } from '@/services/applications/types';
 
 function iconFor(appIcon?: string): LucideIcon {
   const map: Record<string, LucideIcon> = {
@@ -15,8 +16,14 @@ function iconFor(appIcon?: string): LucideIcon {
   return appIcon ? (map[appIcon] || AppWindow) : AppWindow;
 }
 
-export default async function ApplicationsPage({ workingProfile }: { workingProfile: string }) {
-  const { apps, error } = await getConnectedApplicationsPageData();
+export default async function ApplicationsPage({ workingProfile, accountId }: { workingProfile: string; accountId: string }) {
+  let apps: FlatAppItem[] = [];
+  let error = false;
+  try {
+    apps = await getConnectionsForAccount(accountId);
+  } catch {
+    error = true;
+  }
 
   return (
     <div className="grid gap-6">

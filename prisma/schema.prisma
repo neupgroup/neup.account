@@ -361,9 +361,9 @@ model Application {
   details             Json?
   party               Int                  @default(1)
   developer           String?
-  groupId             String?              @map("group_id") @db.Uuid
+  groupId             String               @map("group_id") @db.Uuid
   developerAccount    Account?             @relation("ApplicationDeveloper", fields: [developer], references: [id], onDelete: SetNull, onUpdate: Cascade)
-  group               Group?               @relation(fields: [groupId], references: [id], onDelete: SetNull, onUpdate: Cascade, map: "application_group_id_fkey")
+  group               Group                @relation(fields: [groupId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "application_group_id_fkey")
   usePermissionFrom   String?
   permissionSource    Application?         @relation("ApplicationPermissionSource", fields: [usePermissionFrom], references: [id], onDelete: Restrict, onUpdate: Cascade)
   permissionConsumers Application[]        @relation("ApplicationPermissionSource")

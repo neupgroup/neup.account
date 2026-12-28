@@ -162,13 +162,14 @@ model AccountTypeBrand {
 }
 
 model Group {
-  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  id            String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   type          GroupType
-  accountId     String    @map("account_id")
-  account       Account   @relation(fields: [accountId], references: [id], onDelete: Cascade)
-  parentAssets  Asset[]   @relation("AssetParentGroup")
-  parentMembers Member[]  @relation("MemberParentGroup")
-  parentAccess  Access[]  @relation("AccessParentGroup")
+  accountId     String        @map("account_id")
+  account       Account       @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  parentAssets  Asset[]       @relation("AssetParentGroup")
+  parentMembers Member[]      @relation("MemberParentGroup")
+  parentAccess  Access[]      @relation("AccessParentGroup")
+  applications  Application[]
 
   @@unique([accountId], map: "groups_account_id_key")
   @@map("groups")
@@ -360,7 +361,9 @@ model Application {
   details             Json?
   party               Int                  @default(1)
   developer           String?
+  groupId             String               @map("group_id") @db.Uuid
   developerAccount    Account?             @relation("ApplicationDeveloper", fields: [developer], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  group               Group                @relation(fields: [groupId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "application_group_id_fkey")
   usePermissionFrom   String?
   permissionSource    Application?         @relation("ApplicationPermissionSource", fields: [usePermissionFrom], references: [id], onDelete: Restrict, onUpdate: Cascade)
   permissionConsumers Application[]        @relation("ApplicationPermissionSource")
@@ -379,6 +382,7 @@ model Application {
   devLogs             ApplicationDevlog[]
 
   @@index([developer])
+  @@index([groupId], map: "application_group_id_idx")
   @@index([usePermissionFrom])
   @@map("application")
 }

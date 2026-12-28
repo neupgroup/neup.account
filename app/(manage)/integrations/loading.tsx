@@ -1,23 +1,15 @@
+import { Suspense } from 'react';
 import { Card } from '@neup/components/ui/card';
-import { BackButton } from '@neup/components/elements/backButton';
 import { TitleSet } from '@neup/components/elements/titleset';
+import { IntegrationsLoadingBackButton } from './integrations-loading-back-button';
 
 /** Shows the integrations heading while connected account cards load. */
-export default async function IntegrationsLoading({
-  searchParams,
-}: {
-  searchParams: Promise<{ selectedProfile?: string; mode?: string; workingProfile?: string }>;
-}) {
-  const { selectedProfile, mode, workingProfile } = await searchParams;
-  const params = new URLSearchParams();
-  if (selectedProfile) params.set('selectedProfile', selectedProfile);
-  if (mode) params.set('mode', mode);
-  if (workingProfile) params.set('workingProfile', workingProfile);
-  const query = params.toString();
-
+export default function IntegrationsLoading() {
   return (
     <main className="grid gap-8" aria-busy="true" aria-label="Loading integrations">
-      <BackButton backsTo={`/access${query ? `?${query}` : ''}`} />
+      <Suspense fallback={null}>
+        <IntegrationsLoadingBackButton />
+      </Suspense>
       <TitleSet
         level={1}
         title="Integrations"

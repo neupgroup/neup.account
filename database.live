@@ -297,6 +297,7 @@ Fields:
 > name: String;
 > description: String, nullable;
 > app_id: String, nullable;
+> target_type: enum(account, application), default: application;
 > scope_for: Json, nullable, default: [];
 > scope_level: Json, nullable, default: [];
 > approval_policy: String, nullable, default: none;
@@ -311,6 +312,7 @@ Fields:
 > name: String;
 > description: String, nullable;
 > app_id: String, nullable;
+> target_type: enum(account, application), default: application;
 > scope_for: Json, default: [];
 > scope_level: String, default: assignable.byTeam;
 > acquisition_type: String, default: assignment;
@@ -327,6 +329,7 @@ Fields:
 > permission_id: String;
 > scope_for: String;
 > scope_level: String;
+> target_type: enum(account, application), default: application;
 > created_at: DateTime, default: now();
 .. role_id references roles.id;
 .. permission_id references permissions.id;

@@ -193,11 +193,10 @@ export async function getApplicationAccess(params: {
           id: true,
           roleId: true,
           status: true,
-          parentAccount: {
+          parentGroup: {
             select: {
               id: true,
-              displayName: true,
-              accountType: true,
+              account: { select: { displayName: true, accountType: true } },
             },
           },
           memberAccount: {
@@ -245,9 +244,9 @@ export async function getApplicationAccess(params: {
       grantId: g.id,
       status: g.status,
       pushed: false,
-      accessTo: g.parentAccount?.id ?? null,
-      ownerDisplayName: g.parentAccount?.displayName ?? null,
-      ownerAccountType: g.parentAccount?.accountType ?? null,
+      accessTo: g.parentGroup?.account.id ?? null,
+      ownerDisplayName: g.parentGroup?.account.displayName ?? null,
+      ownerAccountType: g.parentGroup?.account.accountType ?? null,
       memberId: g.memberAccount?.id ?? null,
       targetDisplayName: g.memberAccount?.displayName ?? null,
       targetAccountType: g.memberAccount?.accountType ?? null,

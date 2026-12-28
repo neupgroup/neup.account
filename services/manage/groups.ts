@@ -39,13 +39,13 @@ export async function getJoinedGroups(): Promise<JoinedGroup[]> {
       parentAccountId: true,
       role: true,
       addedOn: true,
-      parentAccount: { select: { displayName: true, displayImage: true, brandProfile: { select: { brandName: true } } } },
+      parentGroup: { select: { account: { select: { displayName: true, displayImage: true, brandProfile: { select: { brandName: true } } } } } },
     },
   });
   return memberships.map((membership) => ({
     id: membership.parentAccountId,
-    name: membership.parentAccount.displayName || membership.parentAccount.brandProfile?.brandName || 'Unnamed group',
-    image: membership.parentAccount.displayImage,
+    name: membership.parentGroup.account.displayName || membership.parentGroup.account.brandProfile?.brandName || 'Unnamed group',
+    image: membership.parentGroup.account.displayImage,
     role: membership.role,
     joinedAt: membership.addedOn,
   }));

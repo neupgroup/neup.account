@@ -161,7 +161,7 @@ async function main() {
     const legacyBrandAccessRows = await tx.access.findMany({
       where: {
         roleId: LEGACY_ROLE_ID,
-        parentAccount: { accountType: 'brand' },
+        parentGroup: { account: { accountType: 'brand' } },
         role: { appId: APP_ID },
       },
       select: { id: true },

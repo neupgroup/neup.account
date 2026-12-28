@@ -47,7 +47,7 @@ export async function getBrandAccounts(): Promise<BrandAccount[]> {
                 memberAccountId: personalAccountId,
                 roleId: BRAND_OWNER_ROLE_ID,
                 assetAccountId: { not: null },
-                parentAccount: { accountType: 'brand' },
+                parentGroup: { account: { accountType: 'brand' } },
                 ...activeAccessWhere(),
             },
             select: { parentAccountId: true },

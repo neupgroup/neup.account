@@ -368,15 +368,19 @@ export async function getAppOwnershipData(appId: string): Promise<AppOwnershipDa
       },
       select: {
         roleId: true,
-        parentAccount: {
+        parentGroup: {
           select: {
-            id: true,
-            displayName: true,
-            accountType: true,
-            isVerified: true,
-            neupIds: { where: { isPrimary: true }, select: { neupId: true }, take: 1 },
-            individualProfile: { select: { firstName: true, lastName: true } },
-            brandProfile: { select: { brandName: true } },
+            account: {
+              select: {
+                id: true,
+                displayName: true,
+                accountType: true,
+                isVerified: true,
+                neupIds: { where: { isPrimary: true }, select: { neupId: true }, take: 1 },
+                individualProfile: { select: { firstName: true, lastName: true } },
+                brandProfile: { select: { brandName: true } },
+              },
+            },
           },
         },
       },
@@ -401,7 +405,7 @@ export async function getAppOwnershipData(appId: string): Promise<AppOwnershipDa
     const accessMap = new Map<string, AppAccessEntry>();
 
     for (const g of grants) {
-      const t = g.parentAccount;
+      const t = g.parentGroup.account;
       if (!t) continue;
       const displayName = resolveDisplayName(t);
       const neupId = t.neupIds[0]?.neupId;

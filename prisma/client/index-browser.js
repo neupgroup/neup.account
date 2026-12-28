@@ -191,6 +191,12 @@ exports.Prisma.AccountTypeBrandScalarFieldEnum = {
   details: 'details'
 };
 
+exports.Prisma.GroupScalarFieldEnum = {
+  id: 'id',
+  type: 'type',
+  accountId: 'accountId'
+};
+
 exports.Prisma.SystemConfigScalarFieldEnum = {
   key: 'key',
   data: 'data',
@@ -490,6 +496,12 @@ exports.MemberRole = exports.$Enums.MemberRole = {
   dependent: 'dependent'
 };
 
+exports.GroupType = exports.$Enums.GroupType = {
+  individual: 'individual',
+  brand: 'brand',
+  dependent: 'dependent'
+};
+
 exports.Prisma.ModelName = {
   Account: 'Account',
   Integration: 'Integration',
@@ -498,6 +510,7 @@ exports.Prisma.ModelName = {
   Resource: 'Resource',
   AccountTypeIndividual: 'AccountTypeIndividual',
   AccountTypeBrand: 'AccountTypeBrand',
+  Group: 'Group',
   SystemConfig: 'SystemConfig',
   AuthnRequest: 'AuthnRequest',
   Activity: 'Activity',

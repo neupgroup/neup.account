@@ -244,7 +244,8 @@ Fields:
 > asset_application_id: String, nullable; -> partial index (where not null)
 > asset_account_id: String, nullable; -> partial index (where not null)
 > asset_connection_id: String, nullable; -> partial index (where not null)
-> parent_id: String, not nullable, references accounts.id; -> full index
+> is_temporary: DateTime, nullable;
+> parent_id: UUID, not nullable, references groups.id; -> full index
 > role_id: String, not nullable, references roles.id; -> full index
 > status: String, default: active;
 > assigned_on: DateTime, default: now();
@@ -255,7 +256,7 @@ Fields:
 .. (parent_id, asset_id, asset_account_id) references assets(parent_id, id, asset_account_id);
 .. (parent_id, asset_id, asset_connection_id) references assets(parent_id, id, asset_connection_id);
 .. member_account_id references accounts.id;
-.. parent_id references accounts.id;
+.. parent_id references groups.id;
 .. role_id references roles.id;
 
 Table: connection, Model: Connection
@@ -345,13 +346,13 @@ Fields:
 Table: assets, Model: Asset
 Fields:
 > id: String, primary key, default: gen_random_uuid();
-> parent_id: String, references accounts.id;
+> parent_id: UUID, not nullable, references groups.id;
 > asset_account_id: String, nullable;
 > asset_application_id: String, nullable;
 > asset_connection_id: String, nullable;
 > status: String, default: active;
 > added_on: DateTime, default: now();
-.. parent_id references accounts.id;
+.. parent_id references groups.id;
 .. asset_account_id references accounts.id;
 .. asset_application_id references application.id;
 .. asset_connection_id references connection.id;
@@ -368,14 +369,14 @@ Fields:
 Table: members, Model: Member
 Fields:
 > id: String, primary key, default: gen_random_uuid();
-> parent_id: String;
-> account_id: String, references accounts.id;
+> parent_id: UUID, not nullable, references groups.id;
+> account_id: String, not nullable, references accounts.id;
 > status: MemberStatus(invited, active, inactive, paused);
 > details: Json;
 > role: MemberRole(self, owner, guardian, manager, assistant, dependent);
 .. at most one owner membership per brand parent and one guardian membership per dependent parent; individual self is derived from the authenticated account;
 > added_on: DateTime;
-.. parent_id references accounts.id;
+.. parent_id references groups.id;
 .. account_id references accounts.id;
 .. id has a full unique index as the primary key;
 .. unique (parent_id, id);
@@ -386,6 +387,6 @@ Table: groups, Model: Group
 Fields:
 > id: UUID, primary key, default: gen_random_uuid();
 > type: enum(individual, brand, dependent);
-> account_id: String, references accounts.id;
+> account_id: String, not nullable, references accounts.id;
 .. account_id references accounts.id;
-.. index on account_id;
+.. unique account_id;

@@ -9,22 +9,19 @@ datasource db {
 }
 
 model Account {
-  id                    String   @id(map: "accounts_pkey") @default(uuid())
-  displayName           String?
-  accountType           String   @default("individual")
-  displayImage          String?
-  status                String?
-  isVerified            Boolean  @default(false)
-  details               Json?
-  createdAt             DateTime @default(now())
-  linkedAccountId       String?
-  assets                Asset[]  @relation("AssetChildAccount")
-  parentAssets          Asset[]  @relation("AssetParentAccount")
-  memberAccounts        Member[] @relation("MemberAccount")
-  parentMemberAccounts  Member[] @relation("MemberParentAccount")
-  groups                Group[]
-  accessAsMember        Access[] @relation("AccessMemberAccount")
-  accessAsParentAccount Access[] @relation("AccessParentAccount")
+  id              String   @id(map: "accounts_pkey") @default(uuid())
+  displayName     String?
+  accountType     String   @default("individual")
+  displayImage    String?
+  status          String?
+  isVerified      Boolean  @default(false)
+  details         Json?
+  createdAt       DateTime @default(now())
+  linkedAccountId String?
+  assets          Asset[]  @relation("AssetChildAccount")
+  memberAccounts  Member[] @relation("MemberAccount")
+  groups          Group[]
+  accessAsMember  Access[] @relation("AccessMemberAccount")
 
   developedApplications   Application[]          @relation("ApplicationDeveloper")
   brandProfile            AccountTypeBrand?
@@ -73,14 +70,14 @@ model Integration {
 
 model Asset {
   id                 String   @id(map: "assets_unified_pkey") @default(uuid())
-  parentAccountId    String   @map("parent_id")
+  parentAccountId    String   @map("parent_id") @db.Uuid
   childAccountId     String?  @map("asset_account_id")
   childApplicationId String?  @map("asset_application_id")
   childConnectionId  String?  @map("asset_connection_id")
   status             String   @default("active")
   addedOn            DateTime @default(now()) @map("added_on")
 
-  parentAccount         Account      @relation("AssetParentAccount", fields: [parentAccountId], references: [id], onDelete: Cascade, map: "assets_parent_id_fkey")
+  parentGroup           Group        @relation("AssetParentGroup", fields: [parentAccountId], references: [id], onDelete: Cascade, map: "assets_parent_id_fkey")
   childAccount          Account?     @relation("AssetChildAccount", fields: [childAccountId], references: [id], onDelete: Cascade, map: "assets_asset_account_id_fkey")
   childApplication      Application? @relation(fields: [childApplicationId], references: [id], onDelete: Cascade, map: "assets_asset_application_id_fkey")
   childConnection       Connection?  @relation(fields: [childConnectionId], references: [id], onDelete: Cascade, map: "assets_asset_connection_id_fkey")
@@ -101,17 +98,17 @@ model Asset {
 
 model Member {
   id              String       @id @default(dbgenerated("gen_random_uuid()"))
-  parentAccountId String       @map("parent_id")
+  parentAccountId String       @map("parent_id") @db.Uuid
   accountId       String       @map("account_id")
   status          MemberStatus
   details         Json
   role            MemberRole
   addedOn         DateTime     @map("added_on")
 
-  parentAccount      Account  @relation("MemberParentAccount", fields: [parentAccountId], references: [id], onDelete: Cascade, map: "members_parent_id_fkey")
-  account            Account  @relation("MemberAccount", fields: [accountId], references: [id], onDelete: Cascade, map: "members_account_id_fkey")
-  accountAccessRows  Access[] @relation("AccessMemberAccountScope")
-  memberAccessRows   Access[] @relation("AccessMember")
+  parentGroup       Group    @relation("MemberParentGroup", fields: [parentAccountId], references: [id], onDelete: Cascade, map: "members_parent_id_fkey")
+  account           Account  @relation("MemberAccount", fields: [accountId], references: [id], onDelete: Cascade, map: "members_account_id_fkey")
+  accountAccessRows Access[] @relation("AccessMemberAccountScope")
+  memberAccessRows  Access[] @relation("AccessMember")
 
   @@unique([parentAccountId, id], map: "members_parent_id_id_key")
   @@unique([parentAccountId, accountId], map: "members_parent_id_account_id_key")
@@ -165,12 +162,15 @@ model AccountTypeBrand {
 }
 
 model Group {
-  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  type      GroupType
-  accountId String    @map("account_id")
-  account   Account   @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  type          GroupType
+  accountId     String    @map("account_id")
+  account       Account   @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  parentAssets  Asset[]   @relation("AssetParentGroup")
+  parentMembers Member[]  @relation("MemberParentGroup")
+  parentAccess  Access[]  @relation("AccessParentGroup")
 
-  @@index([accountId], map: "groups_account_id_idx")
+  @@unique([accountId], map: "groups_account_id_key")
   @@map("groups")
 }
 
@@ -416,7 +416,7 @@ model Access {
   assetConnectionId   String?   @map("asset_connection_id")
   accessApplicationId String?   @map("access_application_id")
   isTemporary         DateTime? @map("is_temporary")
-  parentAccountId     String    @map("parent_id")
+  parentAccountId     String    @map("parent_id") @db.Uuid
   roleId              String    @map("role_id")
   status              String    @default("active")
   assignedOn          DateTime  @default(now()) @map("assigned_on")
@@ -428,7 +428,7 @@ model Access {
   assetApplication   Asset?       @relation("AccessAssetApplication", fields: [parentAccountId, assetId, assetApplicationId], references: [parentAccountId, id, childApplicationId], onDelete: Cascade, map: "access_parent_id_asset_id_application_id_fkey")
   assetAccount       Asset?       @relation("AccessAssetAccount", fields: [parentAccountId, assetId, assetAccountId], references: [parentAccountId, id, childAccountId], onDelete: Cascade, map: "access_parent_id_asset_id_account_id_fkey")
   assetConnection    Asset?       @relation("AccessAssetConnection", fields: [parentAccountId, assetId, assetConnectionId], references: [parentAccountId, id, childConnectionId], onDelete: Cascade, map: "access_parent_id_asset_id_connection_id_fkey")
-  parentAccount      Account      @relation("AccessParentAccount", fields: [parentAccountId], references: [id], onDelete: Cascade, map: "access_parent_id_fkey")
+  parentGroup        Group        @relation("AccessParentGroup", fields: [parentAccountId], references: [id], onDelete: Cascade, map: "access_parent_id_fkey")
   role               Role         @relation(fields: [roleId], references: [id], onDelete: Cascade, map: "access_role_id_fkey")
   accessApplication  Application? @relation("AccessApplication", fields: [accessApplicationId], references: [id], onDelete: SetNull, map: "access_access_application_id_fkey")
 

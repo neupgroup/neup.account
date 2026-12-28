@@ -4,6 +4,7 @@ import { BackButton } from '@neup/components/elements/backButton';
 import { TitleSet } from '@neup/components/elements/titleset';
 import { Card, CardContent } from '@neup/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@neup/components/ui/avatar';
+import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { formMetadata } from '@neup/core/metadata';
 import { getJoinedGroupDetail } from '@/services/manage/groups';
 import { getDirectAccountAssets } from '@/services/manage/account-assets';
@@ -34,17 +35,23 @@ export default async function JoinedGroupPage({ params }: PageProps) {
       </Card>
       <section className="grid gap-3">
         <TitleSet level={2} title="Group team" subtitle="Owners, managers, and members of this group." titleClassName="text-lg leading-7" subtitleClassName="text-sm leading-6" />
-        <Card>
-          <CardContent className="divide-y p-0">
-            {group.members.map((member) => (
-              <div key={member.accountId} className="flex items-center gap-4 px-4 py-4">
-                <Avatar><AvatarImage src={member.image ?? undefined} alt={member.name} /><AvatarFallback>{member.name.slice(0, 1).toUpperCase()}</AvatarFallback></Avatar>
-                <div className="min-w-0 flex-1"><p className="font-medium">{member.name}</p><p className="text-sm text-muted-foreground capitalize">{member.isCurrentUser && member.role === 'self' ? 'Your Group' : member.role} · Joined {member.joinedAt.toLocaleDateString()}</p></div>
-              </div>
-            ))}
-            {group.members.length === 0 && <p className="p-6 text-sm text-muted-foreground">No active team members are listed.</p>}
-          </CardContent>
-        </Card>
+        <CardGroup>
+          {group.members.length ? group.members.map((member) => (
+            <CardGroupItem
+              key={member.accountId}
+              title={member.name}
+              description={`${member.isCurrentUser && member.role === 'self' ? 'Your Group' : member.role} · Joined ${member.joinedAt.toLocaleDateString()}`}
+              leading={(
+                <Avatar>
+                  <AvatarImage src={member.image ?? undefined} alt={member.name} />
+                  <AvatarFallback>{member.name.slice(0, 1).toUpperCase()}</AvatarFallback>
+                </Avatar>
+              )}
+            />
+          )) : (
+            <CardGroupItem title="No active team members" description="No active team members are listed for this group." />
+          )}
+        </CardGroup>
       </section>
       {canViewAssets && (
         <section className="grid gap-3">

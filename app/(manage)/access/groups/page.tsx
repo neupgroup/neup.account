@@ -22,7 +22,7 @@ export default async function JoinedGroupsPage() {
               key={group.id}
               href={`/access/groups/${encodeURIComponent(group.id)}`}
               title={group.name}
-              description={`${group.role.charAt(0).toUpperCase()}${group.role.slice(1)} · Joined ${group.joinedAt.toLocaleDateString()}`}
+              description={`${group.isOwnGroup ? 'Your Group' : `${group.role.charAt(0).toUpperCase()}${group.role.slice(1)}`} · Joined ${group.joinedAt.toLocaleDateString()}`}
               leading={
                 <LetterDisplayImage
                   src={group.image?.includes('/_plain_') ? null : group.image}

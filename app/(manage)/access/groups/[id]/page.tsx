@@ -28,7 +28,7 @@ export default async function JoinedGroupPage({ params }: PageProps) {
       <TitleSet level={1} title={group.group.name} subtitle="Group membership and team." titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" />
       <Card>
         <CardContent className="grid gap-3 p-6 sm:grid-cols-2">
-          <div><p className="text-sm text-muted-foreground">Your role</p><p className="font-medium capitalize">{group.group.role}</p></div>
+          <div><p className="text-sm text-muted-foreground">Your role</p><p className="font-medium capitalize">{group.group.isOwnGroup ? 'Your Group' : group.group.role}</p></div>
           <div><p className="text-sm text-muted-foreground">Joined</p><p className="font-medium">{group.group.joinedAt.toLocaleDateString()}</p></div>
         </CardContent>
       </Card>
@@ -39,7 +39,7 @@ export default async function JoinedGroupPage({ params }: PageProps) {
             {group.members.map((member) => (
               <div key={member.accountId} className="flex items-center gap-4 px-4 py-4">
                 <Avatar><AvatarImage src={member.image ?? undefined} alt={member.name} /><AvatarFallback>{member.name.slice(0, 1).toUpperCase()}</AvatarFallback></Avatar>
-                <div className="min-w-0 flex-1"><p className="font-medium">{member.name}</p><p className="text-sm text-muted-foreground capitalize">{member.role} · Joined {member.joinedAt.toLocaleDateString()}</p></div>
+                <div className="min-w-0 flex-1"><p className="font-medium">{member.name}</p><p className="text-sm text-muted-foreground capitalize">{member.isCurrentUser && member.role === 'self' ? 'Your Group' : member.role} · Joined {member.joinedAt.toLocaleDateString()}</p></div>
               </div>
             ))}
             {group.members.length === 0 && <p className="p-6 text-sm text-muted-foreground">No active team members are listed.</p>}

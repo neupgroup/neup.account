@@ -12,6 +12,7 @@ export type JoinedGroup = {
   image: string | null;
   role: string;
   joinedAt: Date;
+  isOwnGroup: boolean;
 };
 
 export type GroupRosterMember = {
@@ -20,6 +21,7 @@ export type GroupRosterMember = {
   image: string | null;
   role: string;
   joinedAt: Date;
+  isCurrentUser: boolean;
 };
 
 export type JoinedGroupDetail = {
@@ -42,13 +44,16 @@ export async function getJoinedGroups(): Promise<JoinedGroup[]> {
       parentGroup: { select: { account: { select: { displayName: true, displayImage: true, brandProfile: { select: { brandName: true } } } } } },
     },
   });
-  return memberships.map((membership) => ({
-    id: membership.parentAccountId,
-    name: membership.parentGroup.account.displayName || membership.parentGroup.account.brandProfile?.brandName || 'Unnamed group',
-    image: membership.parentGroup.account.displayImage,
-    role: membership.role,
-    joinedAt: membership.addedOn,
-  }));
+  return memberships
+    .map((membership) => ({
+      id: membership.parentAccountId,
+      name: membership.parentGroup.account.displayName || membership.parentGroup.account.brandProfile?.brandName || 'Unnamed group',
+      image: membership.parentGroup.account.displayImage,
+      role: membership.role,
+      joinedAt: membership.addedOn,
+      isOwnGroup: membership.parentAccountId === accountId,
+    }))
+    .sort((left, right) => Number(right.isOwnGroup) - Number(left.isOwnGroup) || right.joinedAt.getTime() - left.joinedAt.getTime());
 }
 
 /** Returns a group roster only when the signed-in account has an active direct membership. */
@@ -79,6 +84,7 @@ export async function getJoinedGroupDetail(groupId: string): Promise<JoinedGroup
       image: profile?.accountPhoto ?? null,
       role: member.role,
       joinedAt: member.addedOn,
+      isCurrentUser: member.accountId === accountId,
     };
   }));
   return {
@@ -88,6 +94,7 @@ export async function getJoinedGroupDetail(groupId: string): Promise<JoinedGroup
       image: groupProfile.accountPhoto ?? null,
       role: membership.role,
       joinedAt: membership.addedOn,
+      isOwnGroup: groupId === accountId,
     },
     members: roster,
     currentMemberCanLeave:

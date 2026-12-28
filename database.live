@@ -216,6 +216,49 @@ Fields:
 .. provider_id references application_providers.id;
 .. def_role_id references roles.id;
 
+Table: application_permissions, Model: ApplicationPermissions
+Fields:
+> id: String, primary key, default: uuid();
+> name: String;
+> description: String, nullable;
+> app_id: String, nullable, references application.id;
+> scope_for: Json, nullable, default: [];
+> scope_level: Json, nullable, default: [];
+> approval_policy: String, nullable, default: none;
+> rules: String, nullable;
+> status: String, nullable;
+> tag: Json, nullable;
+.. app_id references application.id;
+
+Table: application_roles, Model: ApplicationRole
+Fields:
+> id: String, primary key, default: uuid();
+> name: String;
+> description: String, nullable;
+> app_id: String, nullable, references application.id;
+> scope_for: Json, default: [];
+> scope_level: String, default: assignable.byTeam;
+> acquisition_type: String, default: assignment;
+> approval_policy: String, default: none;
+> pushed: Boolean, default: false;
+> applicable_for: Json, default: [];
+> permissions: Json, default: [];
+.. app_id references application.id;
+
+Table: application_role_permissions, Model: ApplicationRolePermission
+Fields:
+> id: String, primary key, default: uuid();
+> role_id: String;
+> permission_id: String;
+> scope_for: String;
+> scope_level: String;
+> created_at: DateTime, default: now();
+.. role_id references application_roles.id;
+.. permission_id references application_permissions.id;
+.. unique (role_id, permission_id, scope_for, scope_level);
+.. full index on role_id;
+.. full index on permission_id;
+
 Table: application_devlogs, Model: ApplicationDevlog
 Fields:
 > id: String, primary key, default: uuid();

@@ -378,7 +378,7 @@ async function handleAccountAccessGrant(operation: Operation, body: WebhookBody)
       if (typeof body.id !== 'string') return err('Missing required field: `id` (string).', 400);
       if (!body.data || Array.isArray(body.data)) return err('Missing required field: `data` (object).', 400);
       const d = body.data;
-      await prisma.accessApplication.update({
+      await prisma.applicationAccess.update({
         where: { id: body.id },
         data: {
           ...(d.roleId !== undefined && { roleId: d.roleId as string }),
@@ -404,18 +404,18 @@ async function handleAccountAccessGrant(operation: Operation, body: WebhookBody)
 
     case 'deleteOne': {
       if (typeof body.id !== 'string') return err('Missing required field: `id` (string).', 400);
-      await prisma.accessApplication.delete({ where: { id: body.id } });
+      await prisma.applicationAccess.delete({ where: { id: body.id } });
       return ok({ ok: true });
     }
 
     case 'delete': {
       if (!Array.isArray(body.id)) return err('Missing required field: `id` (array of strings).', 400);
-      const result = await prisma.accessApplication.deleteMany({ where: { id: { in: body.id as string[] } } });
+      const result = await prisma.applicationAccess.deleteMany({ where: { id: { in: body.id as string[] } } });
       return ok({ ok: true, count: result.count });
     }
 
     case 'deleteAll': {
-      const result = await prisma.accessApplication.deleteMany();
+      const result = await prisma.applicationAccess.deleteMany();
       return ok({ ok: true, count: result.count });
     }
   }

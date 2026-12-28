@@ -205,7 +205,7 @@ export async function ensureAccessGrant(tx: Tx, input: AccessGrantInput) {
       role: input.memberRole,
     });
 
-    return tx.accessApplication.upsert({
+    return tx.applicationAccess.upsert({
       where: {
         applicationId_memberId_parentId_roleId: {
           applicationId,

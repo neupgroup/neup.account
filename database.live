@@ -348,7 +348,15 @@ Fields:
 .. account_id references accounts.id;
 .. target_account_id references accounts.id;
 
-Table: access_applications, Model: AccessApplication
+Table: application_roles, Model: ApplicationRole
+Fields:
+> id: UUID, primary key, default: gen_random_uuid();
+> name: String;
+> description: String, nullable;
+> permissions: JsonB;
+> assignable_by: JsonB;
+
+Table: application_access, Model: ApplicationAccess
 Fields:
 > id: UUID, primary key, default: gen_random_uuid();
 > application_id: String, not nullable, references application.id;

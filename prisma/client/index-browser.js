@@ -376,7 +376,7 @@ exports.Prisma.AccessScalarFieldEnum = {
   assignedOn: 'assignedOn'
 };
 
-exports.Prisma.AccessApplicationScalarFieldEnum = {
+exports.Prisma.ApplicationAccessScalarFieldEnum = {
   id: 'id',
   applicationId: 'applicationId',
   memberId: 'memberId',
@@ -415,6 +415,7 @@ exports.Prisma.PermissionScalarFieldEnum = {
   name: 'name',
   description: 'description',
   appId: 'appId',
+  targetType: 'targetType',
   scopeFor: 'scopeFor',
   scopeLevel: 'scopeLevel',
   approvalPolicy: 'approvalPolicy',
@@ -428,6 +429,7 @@ exports.Prisma.RoleScalarFieldEnum = {
   name: 'name',
   description: 'description',
   appId: 'appId',
+  targetType: 'targetType',
   scopeFor: 'scopeFor',
   scopeLevel: 'scopeLevel',
   acquisitionType: 'acquisitionType',
@@ -443,7 +445,16 @@ exports.Prisma.RolePermissionScalarFieldEnum = {
   permissionId: 'permissionId',
   scopeFor: 'scopeFor',
   scopeLevel: 'scopeLevel',
+  targetType: 'targetType',
   createdAt: 'createdAt'
+};
+
+exports.Prisma.ApplicationRoleScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  permissions: 'permissions',
+  assignableBy: 'assignableBy'
 };
 
 exports.Prisma.PermitScalarFieldEnum = {
@@ -509,6 +520,11 @@ exports.GroupType = exports.$Enums.GroupType = {
   dependent: 'dependent'
 };
 
+exports.TargetType = exports.$Enums.TargetType = {
+  account: 'account',
+  application: 'application'
+};
+
 exports.Prisma.ModelName = {
   Account: 'Account',
   Integration: 'Integration',
@@ -534,13 +550,14 @@ exports.Prisma.ModelName = {
   Application: 'Application',
   ApplicationDevlog: 'ApplicationDevlog',
   Access: 'Access',
-  AccessApplication: 'AccessApplication',
+  ApplicationAccess: 'ApplicationAccess',
   Connection: 'Connection',
   ApplicationBridge: 'ApplicationBridge',
   ApplicationPolicy: 'ApplicationPolicy',
   Permission: 'Permission',
   Role: 'Role',
   RolePermission: 'RolePermission',
+  ApplicationRole: 'ApplicationRole',
   Permit: 'Permit'
 };
 

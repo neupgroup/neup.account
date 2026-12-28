@@ -1322,7 +1322,7 @@ export async function getAppRoleAccountCount(appId: string, roleId: string): Pro
         select: { memberAccountId: true },
         distinct: ['memberAccountId'],
       }),
-      prisma.accessApplication.findMany({
+      prisma.applicationAccess.findMany({
         where: { roleId, applicationId: appId },
         select: { member: { select: { accountId: true } } },
       }),

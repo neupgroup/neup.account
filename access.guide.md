@@ -50,7 +50,7 @@ Composite foreign keys enforce that the member and asset both belong to `parent_
 
 ## Application access
 
-`access_applications` stores application role assignments directly, without an `assets` row.
+`application_access` stores application role assignments directly, without an `assets` row.
 
 - `id`: UUID primary key.
 - `application_id`: application receiving the grant.
@@ -65,5 +65,5 @@ The `(application_id, member_id, parent_id, role_id)` tuple is unique. Applicati
 1. Ensure a `members` row exists for the member account under the owning account.
 2. For account or connection access, ensure an `assets` row exists under that same group.
 3. Create an `access` row containing the membership ID, member account ID, asset ID, typed asset reference, parent group ID, and role ID.
-4. For application access, create an `access_applications` row with the application, member, group, and role IDs.
+4. For application access, create an `application_access` row with the application, member, group, and role IDs.
 5. Read each grant through its group-scoped member and resource relationships.

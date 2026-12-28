@@ -278,7 +278,7 @@ async function getApplicationAssets(): Promise<SelectableAsset[]> {
     const accountId = await getActiveAccountId();
     if (!accountId) return [];
 
-    const grants = await prisma.accessApplication.findMany({
+    const grants = await prisma.applicationAccess.findMany({
       where: {
         roleId: 'application.owner',
         member: { accountId },
@@ -582,7 +582,7 @@ export async function updateApplicationMemberAccess(input: {
       for (const assignment of assignments) {
         const member = membersByAccountId.get(assignment.memberAccountId);
         if (!member) continue;
-        await tx.accessApplication.deleteMany({
+        await tx.applicationAccess.deleteMany({
           where: {
             applicationId: application.id,
             parentId: parentGroup.id,
@@ -590,7 +590,7 @@ export async function updateApplicationMemberAccess(input: {
           },
         });
         if (assignment.roleIds.length > 0) {
-          await tx.accessApplication.createMany({
+          await tx.applicationAccess.createMany({
             data: assignment.roleIds.map((roleId) => ({
               applicationId: application.id,
               parentId: parentGroup.id,

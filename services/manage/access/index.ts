@@ -273,7 +273,7 @@ export async function getDirectMemberDetail(
       }),
       assetId
         ? Promise.resolve([])
-        : prisma.accessApplication.findMany({
+        : prisma.applicationAccess.findMany({
             where: {
               parentId: parentGroupId,
               member: { accountId: memberAccountId },

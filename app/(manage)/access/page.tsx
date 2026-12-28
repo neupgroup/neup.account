@@ -177,22 +177,22 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
       {canViewManageAccounts && accessContext.isSelf && accessContext.isWorkingAsSignedIn && (
         <div className="space-y-2">
           <TitleSet level={2}
-            title="Manage Accounts"
-            subtitle="Switch to an account you can access or manage as a manager, owner, or guardian."
+            title="Accounts and Groups"
+            subtitle="Create accounts, manage accounts you can access, and view your groups."
             titleClassName="text-lg leading-7"
             subtitleClassName="text-sm leading-6"
           />
           <AccessibleAccountsList
             accounts={accountsToShow}
-            leadingItems={canCreateBrand ? [
-              <>
+            leadingItems={accessContext.isSelf ? [
+              ...(canCreateBrand ? [
                 <CardGroupItem
                   key="create-brand-account"
                   href={buildAccessHref('/access/createAccount?type=brand', childHrefContext)}
                   iconKey="building"
                   title="Create Brand Account"
                   description="Set up a new profile for a business or organization."
-                />
+                />,
                 <CardGroupItem
                   key="create-dependent-account"
                   href={buildAccessHref('/access/createAccount?type=dependent', childHrefContext)}
@@ -200,7 +200,14 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
                   title="Create Dependent Account"
                   description="Create and manage an account for a family member."
                 />
-              </>
+              ] : []),
+                <CardGroupItem
+                  key="groups-and-team"
+                  href={buildAccessHref('/access/groups', childHrefContext)}
+                  iconKey="access"
+                  title="Groups and Team"
+                  description="View the groups you have joined and their teams."
+                />
             ] : []}
             emptyItem={<CardGroupItem title="No other accounts found" description="There are no additional accounts available to your profile." />}
           />
@@ -267,17 +274,17 @@ export function AccessControlPageSkeleton() {
           titleClassName="text-lg leading-7"
           subtitleClassName="text-sm leading-6"
         />
-        <CardGroupSkeleton count={3} />
+        <CardGroupSkeleton count={4} />
       </section>
       <section className="grid gap-2">
         <TitleSet
           level={2}
-          title="Manage Accounts"
-          subtitle="Switch to an account you can access or manage as a manager, owner, or guardian."
+          title="Accounts and Groups"
+          subtitle="Create accounts, manage accounts you can access, and view your groups."
           titleClassName="text-lg leading-7"
           subtitleClassName="text-sm leading-6"
         />
-        <CardGroupSkeleton count={1} />
+        <CardGroupSkeleton count={3} />
       </section>
       <section className="grid gap-2">
         <TitleSet

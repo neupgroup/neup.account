@@ -55,7 +55,7 @@ export default async function ApplicationsPage({ workingProfile }: { workingProf
             return (
               <FlowLink
                 key={app.id}
-                href={withWorkingProfile(`/data/appconnection/${app.id}`, workingProfile)}
+                href={withWorkingProfile(`/connections/${app.id}`, workingProfile)}
                 className="group flex items-center justify-between gap-4 border-b px-4 py-4 transition-colors hover:bg-muted/40 last:border-b-0 sm:px-5"
               >
                 <div className="flex min-w-0 items-center gap-3">

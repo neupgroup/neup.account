@@ -79,7 +79,7 @@ export default async function DataAndPrivacyPage({ permissions, workingProfile }
             iconKey: 'appWindow',
             title: "Application Connections",
             description: "Manage your applications and connected application access.",
-            href: "/data/appconnection",
+            href: "/connections",
             allowed: canViewAppConnections,
         },
     ] satisfies { iconKey: 'activity' | 'delete' | 'deactivate' | 'schedule' | 'appWindow'; title: string; description: string; href: string; allowed: boolean; }[];
@@ -125,7 +125,7 @@ export default async function DataAndPrivacyPage({ permissions, workingProfile }
                                 iconKey={app.icon && appIconMap[app.icon] ? appIconMap[app.icon] : 'appWindow'}
                                 title={app.name}
                                 description={app.description}
-                                href={withWorkingProfile(`/data/appconnection/${encodeURIComponent(app.id)}`, workingProfile)}
+                                href={withWorkingProfile(`/connections/${encodeURIComponent(app.id)}`, workingProfile)}
                             />
                         ))}
                     </CardGroup>
@@ -147,7 +147,7 @@ export default async function DataAndPrivacyPage({ permissions, workingProfile }
                                 iconKey={app.icon && appIconMap[app.icon] ? appIconMap[app.icon] : 'share'}
                                 title={app.name}
                                 description={app.description}
-                                href={withWorkingProfile(`/data/appconnection/${encodeURIComponent(app.id)}`, workingProfile)}
+                                href={withWorkingProfile(`/connections/${encodeURIComponent(app.id)}`, workingProfile)}
                             />
                         ))}
                     </CardGroup>

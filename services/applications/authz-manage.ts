@@ -1166,7 +1166,7 @@ export async function createAppPermission(input: {
       select: getAppPermissionSelect(columnSupport),
     }) as any;
 
-    revalidatePath(`/data/appconnection/${input.appId}`);
+    revalidatePath(`/connections/${input.appId}`);
     revalidatePath('/application', 'layout');
     return {
       success: true,
@@ -1262,7 +1262,7 @@ export async function updateAppPermission(input: {
       return updated;
     });
 
-    revalidatePath(`/data/appconnection/${input.appId}`);
+    revalidatePath(`/connections/${input.appId}`);
     revalidatePath('/application', 'layout');
     return {
       success: true,
@@ -1302,7 +1302,7 @@ export async function deleteAppPermission(input: {
 
 
 
-    revalidatePath(`/data/appconnection/${input.appId}`);
+    revalidatePath(`/connections/${input.appId}`);
     revalidatePath('/application', 'layout');
     return { success: true };
   } catch (error) {
@@ -1541,7 +1541,7 @@ export async function createAppRole(input: {
       },
     });
 
-    revalidatePath(`/data/appconnection/${input.appId}`);
+    revalidatePath(`/connections/${input.appId}`);
     return { success: true, role: fullRole };
   } catch (error) {
     const message = error instanceof Error ? error.message : '';
@@ -1600,7 +1600,7 @@ export async function updateAppRolePermissions(input: {
       });
     }
 
-    revalidatePath(`/data/appconnection/${input.appId}`);
+    revalidatePath(`/connections/${input.appId}`);
     return { success: true };
   } catch (error) {
     const message = error instanceof Error ? error.message : '';
@@ -1700,7 +1700,7 @@ export async function updateAppRole(input: {
     }
 
     const role = await getAppRoles(input.appId).then((roles) => roles.find((item) => item.id === input.roleId));
-    revalidatePath(`/data/appconnection/${input.appId}`);
+    revalidatePath(`/connections/${input.appId}`);
     return role ? { success: true, role } : { success: true };
   } catch (error) {
     const message = error instanceof Error ? error.message : '';
@@ -1777,7 +1777,7 @@ export async function deleteAppRole(input: {
       });
     }
 
-    revalidatePath(`/data/appconnection/${input.appId}`);
+    revalidatePath(`/connections/${input.appId}`);
     return { success: true };
   } catch (error) {
     await logError('database', error, `deleteAppRole:${input.appId}`);
@@ -1903,7 +1903,7 @@ export async function clearAuthzPushStatus(appId: string): Promise<{
     ]);
 
     revalidateApplicationRoleRoutes(appId);
-    revalidatePath(`/data/appconnection/${appId}`);
+    revalidatePath(`/connections/${appId}`);
 
     return { success: true, cleared: { roles: rolesResult.count, access: 0 } };
   } catch (error) {

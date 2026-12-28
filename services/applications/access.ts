@@ -200,8 +200,8 @@ export async function assignOwnApplicationRole(input: {
       return { connectionId: connection.id, requestId: request.id };
     });
 
-    revalidatePath('/data/appconnection');
-    revalidatePath(`/data/appconnection/${appId}`);
+    revalidatePath('/connections');
+    revalidatePath(`/connections/${appId}`);
     revalidateApplicationRequestsRoutes(appId);
 
     if (canAssignImmediately) {
@@ -451,9 +451,9 @@ export async function addUserApplicationAccess(input: { appId: string; permissio
       }
     });
 
-    revalidatePath('/data/appconnection');
-    revalidatePath(`/data/appconnection/${appId}`);
-    revalidatePath(`/data/appconnection/${appId}/edit`);
+    revalidatePath('/connections');
+    revalidatePath(`/connections/${appId}`);
+    revalidatePath(`/connections/${appId}/edit`);
 
     return { success: true, appId };
   } catch (error) {
@@ -613,9 +613,9 @@ export async function updateUserApplicationPermissions(input: { appId: string; p
       }
     });
 
-    revalidatePath('/data/appconnection');
-    revalidatePath(`/data/appconnection/${appId}`);
-    revalidatePath(`/data/appconnection/${appId}/edit`);
+    revalidatePath('/connections');
+    revalidatePath(`/connections/${appId}`);
+    revalidatePath(`/connections/${appId}/edit`);
 
     return { success: true, appId };
   } catch (error) {

@@ -98,7 +98,7 @@ export async function saveAuthzWebhookUrl(input: {
       }
     }
 
-    revalidatePath(`/data/appconnection/${input.appId}`);
+    revalidatePath(`/connections/${input.appId}`);
     return { success: true };
   } catch (error) {
     await logError('database', error, `saveAuthzWebhookUrl:${input.appId}`);

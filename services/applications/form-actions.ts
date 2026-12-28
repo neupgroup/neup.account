@@ -285,14 +285,14 @@ export async function updateApplicationInfo(
 }
 
 // ---------------------------------------------------------------------------
-// Connected-only loader (for /data/appconnection)
+// Connected-only loader (for /connections)
 // ---------------------------------------------------------------------------
 
 /**
  * Function getConnectedApplicationsPageData.
  *
  * Returns only the "Using" section — ApplicationConnections for the personal account.
- * Used by /data/appconnection which now shows only connected apps.
+ * Used by /connections which now shows only connected apps.
  */
 export async function getConnectedApplicationsPageData(): Promise<{
   apps: FlatAppItem[];

@@ -119,7 +119,7 @@ export default async function ApplicationDetailPage({ params, workingProfile }: 
           </div>
         </div>
         <BackButton
-          backsTo={withWorkingProfile("/data/appconnection", workingProfile)}
+          backsTo={withWorkingProfile("/connections", workingProfile)}
           className={buttonVariants({ type: 'outlined', variant: 'primary', className: 'shrink-0' })}
         />
       </div>
@@ -251,7 +251,7 @@ export default async function ApplicationDetailPage({ params, workingProfile }: 
             <h2 className="font-semibold tracking-tight text-lg leading-7">Manage Application</h2>
             <div className="overflow-hidden rounded-2xl border bg-card">
               <FlowLink
-                href={withWorkingProfile(`/data/appconnection/${id}/meta`, workingProfile)}
+                href={withWorkingProfile(`/connections/${id}/meta`, workingProfile)}
                 className="group flex items-center justify-between gap-4 border-b px-4 py-4 transition-colors hover:bg-muted/40 last:border-b-0 sm:px-5"
               >
                 <div className="min-w-0">
@@ -262,7 +262,7 @@ export default async function ApplicationDetailPage({ params, workingProfile }: 
               </FlowLink>
 
               <FlowLink
-                href={withWorkingProfile(`/data/appconnection/${id}/status`, workingProfile)}
+                href={withWorkingProfile(`/connections/${id}/status`, workingProfile)}
                 className="group flex items-center justify-between gap-4 border-b px-4 py-4 transition-colors hover:bg-muted/40 last:border-b-0 sm:px-5"
               >
                 <div className="min-w-0">
@@ -273,7 +273,7 @@ export default async function ApplicationDetailPage({ params, workingProfile }: 
               </FlowLink>
 
               <FlowLink
-                href={withWorkingProfile(`/data/appconnection/${id}/permission`, workingProfile)}
+                href={withWorkingProfile(`/connections/${id}/permission`, workingProfile)}
                 className="group flex items-center justify-between gap-4 border-b px-4 py-4 transition-colors hover:bg-muted/40 last:border-b-0 sm:px-5"
               >
                 <div className="min-w-0">
@@ -284,7 +284,7 @@ export default async function ApplicationDetailPage({ params, workingProfile }: 
               </FlowLink>
 
               <FlowLink
-                href={withWorkingProfile(`/data/appconnection/${id}/roles`, workingProfile)}
+                href={withWorkingProfile(`/connections/${id}/roles`, workingProfile)}
                 className="group flex items-center justify-between gap-4 border-b px-4 py-4 transition-colors hover:bg-muted/40 last:border-b-0 sm:px-5"
               >
                 <div className="min-w-0">
@@ -295,7 +295,7 @@ export default async function ApplicationDetailPage({ params, workingProfile }: 
               </FlowLink>
 
               <FlowLink
-                href={withWorkingProfile(`/data/appconnection/${id}/access`, workingProfile)}
+                href={withWorkingProfile(`/connections/${id}/access`, workingProfile)}
                 className="group flex items-center justify-between gap-4 border-b px-4 py-4 transition-colors hover:bg-muted/40 last:border-b-0 sm:px-5"
               >
                 <div className="min-w-0">
@@ -306,7 +306,7 @@ export default async function ApplicationDetailPage({ params, workingProfile }: 
               </FlowLink>
 
               <FlowLink
-                href={withWorkingProfile(`/data/appconnection/${id}/ownership`, workingProfile)}
+                href={withWorkingProfile(`/connections/${id}/ownership`, workingProfile)}
                 className="group flex items-center justify-between gap-4 border-b px-4 py-4 transition-colors hover:bg-muted/40 last:border-b-0 sm:px-5"
               >
                 <div className="min-w-0">
@@ -317,7 +317,7 @@ export default async function ApplicationDetailPage({ params, workingProfile }: 
               </FlowLink>
 
               <FlowLink
-                href={withWorkingProfile(`/data/appconnection/${id}/silent-sso-origins`, workingProfile)}
+                href={withWorkingProfile(`/connections/${id}/silent-sso-origins`, workingProfile)}
                 className="group flex items-center justify-between gap-4 px-4 py-4 transition-colors hover:bg-muted/40 sm:px-5"
               >
                 <div className="min-w-0">
@@ -353,7 +353,7 @@ export default async function ApplicationDetailPage({ params, workingProfile }: 
       {!details.canDelete && (
         <div className="overflow-hidden rounded-2xl border bg-card">
           <FlowLink
-            href={withWorkingProfile(`/data/appconnection/${id}/access`, workingProfile)}
+            href={withWorkingProfile(`/connections/${id}/access`, workingProfile)}
             className="group flex items-center justify-between gap-4 px-4 py-4 transition-colors hover:bg-muted/40 sm:px-5"
           >
             <div className="min-w-0">

@@ -381,3 +381,11 @@ Fields:
 .. unique (parent_id, id);
 .. unique (parent_id, account_id);
 .. full index on account_id;
+
+Table: groups, Model: Group
+Fields:
+> id: UUID, primary key, default: gen_random_uuid();
+> type: enum(individual, brand, dependent);
+> account_id: String, references accounts.id;
+.. account_id references accounts.id;
+.. index on account_id;

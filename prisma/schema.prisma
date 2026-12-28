@@ -22,6 +22,7 @@ model Account {
   parentAssets          Asset[]  @relation("AssetParentAccount")
   memberAccounts        Member[] @relation("MemberAccount")
   parentMemberAccounts  Member[] @relation("MemberParentAccount")
+  groups                Group[]
   accessAsMember        Access[] @relation("AccessMemberAccount")
   accessAsParentAccount Access[] @relation("AccessParentAccount")
 
@@ -161,6 +162,16 @@ model AccountTypeBrand {
   account       Account @relation(fields: [accountId], references: [id], onDelete: Cascade, map: "account_type__brand_accountId_fkey")
 
   @@map("account_brand")
+}
+
+model Group {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  type      GroupType
+  accountId String    @map("account_id")
+  account   Account   @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@index([accountId], map: "groups_account_id_idx")
+  @@map("groups")
 }
 
 model SystemConfig {
@@ -506,6 +517,14 @@ enum MemberAccessFor {
   account
   application
   connection
+}
+
+enum GroupType {
+  individual
+  brand
+  dependent
+
+  @@map("group_type")
 }
 
 /**

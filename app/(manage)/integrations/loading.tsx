@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { Card } from '@neup/components/ui/card';
+import { CardGroupSkeleton } from '@/components/ui/card-group';
 import { TitleSet } from '@neup/components/elements/titleset';
 import { IntegrationsLoadingBackButton } from './integrations-loading-back-button';
 
@@ -17,18 +17,7 @@ export default function IntegrationsLoading() {
         titleClassName="text-2xl leading-8"
         subtitleClassName="text-sm leading-6"
       />
-      <Card className="animate-pulse divide-y">
-        {[0, 1].map((item) => (
-          <div key={item} className="flex min-h-20 items-center gap-4 px-4 py-4">
-            <div className="h-5 w-5 flex-shrink-0 rounded bg-muted" />
-            <div className="flex-1 space-y-2">
-              <div className="h-4 w-40 rounded bg-muted" />
-              <div className="h-3 w-64 max-w-full rounded bg-muted/60" />
-            </div>
-            <div className="h-5 w-5 rounded bg-muted" />
-          </div>
-        ))}
-      </Card>
+      <CardGroupSkeleton count={2} />
     </main>
   );
 }

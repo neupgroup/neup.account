@@ -6,12 +6,14 @@ import {
   AtSign,
   AppWindow,
   BarChart,
+  Bot,
   Building,
   ChevronRight,
   Contact,
   FileText,
   CreditCard,
   Gem,
+  Github,
   HeartHandshake,
   History,
   PowerOff,
@@ -70,6 +72,8 @@ const CARD_GROUP_ICONS = {
   access: UserCircle,
   logs: History,
   developmentLogs: FileText,
+  github: Github,
+  bot: Bot,
 } as const;
 
 type CardGroupProps = {

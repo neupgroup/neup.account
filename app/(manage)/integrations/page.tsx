@@ -1,13 +1,9 @@
 import type { Metadata } from 'next';
-import { Card, CardContent } from "@neup/components/ui/card";
 import { BackButton } from "@neup/components/elements/backButton";
 import { TitleSet } from '@neup/components/elements/titleset';
-import { ListItem } from "@/components/ui/ListItem";
-import { Bot, Github } from "@/components/icons";
+import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { formMetadata } from '@neup/core/metadata';
 import { Badge } from '@neup/components/ui/badge';
-import { FlowLink } from '@/components/flow-link';
-import { ChevronRight } from '@/components/icons';
 import { formatReadableDateTime } from '@neup/core/helpers/date';
 import { getLatestLinkedAccount } from '@/services/bridge/linked-accounts';
 import { getActiveAccountId } from '@/services/account/verify';
@@ -31,23 +27,13 @@ function ConnectedGitHubListItem({
         ? `Connected to ${accountLabel}`
         : 'Connected to GitHub account';
 
-    return (
-        <FlowLink href={href} className="block transition-colors hover:bg-muted/50">
-            <div className="flex items-center gap-4 px-4 py-4">
-                <Github className="h-5 w-5 flex-shrink-0 text-muted-foreground" />
-                <div className="min-w-0 flex-grow">
-                    <div className="flex items-center gap-2">
-                        <p className="font-medium text-foreground">{title}</p>
-                        <Badge variant="outline" className="text-[10px] uppercase tracking-wide">Connected</Badge>
-                    </div>
-                    <p className="text-sm text-muted-foreground">
-                        Linked on {formatReadableDateTime(connectedOn)}. Select to reconnect or refresh this link.
-                    </p>
-                </div>
-                <ChevronRight className="h-5 w-5 flex-shrink-0 text-muted-foreground" />
-            </div>
-        </FlowLink>
-    );
+    return <CardGroupItem
+        href={href}
+        iconKey="github"
+        title={title}
+        description={`Linked on ${formatReadableDateTime(connectedOn)}. Select to reconnect or refresh this link.`}
+        trailing={<Badge variant="outline" className="text-[10px] uppercase tracking-wide">Connected</Badge>}
+    />;
 }
 
 function buildAccessHref(pathname: string, context: { selectedProfile?: string; mode?: string; workingProfile?: string }) {
@@ -80,8 +66,7 @@ export default async function LinkAccountsPage({ searchParams }: PageProps) {
                 titleClassName="text-2xl leading-8"
                 subtitleClassName="text-sm leading-6"
             />
-            <Card>
-                <CardContent className="p-0 divide-y">
+            <CardGroup>
                     {githubLinkedAccount ? (
                         <ConnectedGitHubListItem
                             href={githubLinkHref}
@@ -89,21 +74,20 @@ export default async function LinkAccountsPage({ searchParams }: PageProps) {
                             connectedOn={githubLinkedAccount.createdOn}
                         />
                     ) : (
-                        <ListItem
-                            icon={Github}
+                        <CardGroupItem
+                            iconKey="github"
                             title="Link GitHub Account"
                             description="Connect to GitHub now."
                             href={githubLinkHref}
                         />
                     )}
-                    <ListItem
-                        icon={Bot}
+                    <CardGroupItem
+                        iconKey="bot"
                         title="Link WhatsApp Account"
                         description="Connect your WhatsApp for notifications and services."
                         href={buildAccessHref('/integrations/whatsapp', hrefContext)}
                     />
-                </CardContent>
-            </Card>
+            </CardGroup>
         </div>
     );
 }

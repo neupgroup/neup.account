@@ -80,6 +80,7 @@ async function main() {
           name: BRAND_OWNER_ROLE_NAME,
           description: 'Brand ownership role for brand accounts.',
           appId: APP_ID,
+          targetType: 'account',
           scopeFor: ['for_brand'],
           scopeLevel: 'assignable.byTeam',
           permissions: BRAND_OWNER_PERMISSION_NAMES,
@@ -101,6 +102,7 @@ async function main() {
           id: permissionId,
           name: permissionName,
           appId: APP_ID,
+          targetType: 'account',
           scopeFor: ['for_brand'],
         },
         select: { id: true },
@@ -153,6 +155,7 @@ async function main() {
           id: permissionId,
           name: permissionName,
           appId: APP_ID,
+          targetType: 'account',
           scopeFor: ['for_brand'],
         },
       });

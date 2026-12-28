@@ -289,6 +289,7 @@ export function getApplicationPermissionDefinitions(
 
   for (const audience of audiences) {
     for (const base of Object.keys(APPLICATION_PERMISSION_DEFINITION_MAP) as ApplicationPermissionBase[]) {
+      if (base === 'create' || base === 'delete') continue;
       const name = permissionName(base, audience);
       const policy = permissionPolicyDefinition(base, audience);
       const existing = definitions.get(name);

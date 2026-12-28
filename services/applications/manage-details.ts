@@ -150,7 +150,6 @@ export async function getApplicationDetailsForViewerV2(
   if (!activeAccountId) return null;
 
   const personalAccountId = await getPersonalAccountId();
-  const deletePermissionNames = await getCurrentScopedApplicationPermissionNames(activeAccountId, ['delete']);
 
   try {
     const application = await prisma.application.findUnique({
@@ -193,7 +192,7 @@ export async function getApplicationDetailsForViewerV2(
       : null;
 
     const [canDelete, accessForAccount] = await Promise.all([
-      hasApplicationPermission(activeAccountId, appId, deletePermissionNames),
+      canCurrentAccountDeleteApplication(appId),
       resolveApplicationAccessForAccount(activeAccountId, appId),
     ]);
 

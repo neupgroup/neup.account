@@ -169,7 +169,7 @@ export async function bridgeCreateAuthAccess(input: Record<string, any>): Promis
     await prisma.role.upsert({
       where: { id: 'access.member' },
       update: { name: 'access.member', scopeFor: ['for_individual'], scopeLevel: 'assignable.byTeam', appId: 'neup.account' },
-      create: { id: 'access.member', name: 'access.member', scopeFor: ['for_individual'], scopeLevel: 'assignable.byTeam', appId: 'neup.account' },
+      create: { id: 'access.member', name: 'access.member', scopeFor: ['for_individual'], scopeLevel: 'assignable.byTeam', appId: 'neup.account', targetType: 'application' },
     });
 
     await prisma.$transaction(async (tx) => {

@@ -42,6 +42,7 @@ export const activityAction = {
   verificationApplied: () => "verification.applied",
   verificationApproved: (category: string) => `verification.approved(${quote(category)})`,
   applicationCreated: (applicationId: string) => `application.create(${quote(applicationId)})`,
+  applicationDeleted: (applicationId: string) => `application.delete(${quote(applicationId)})`,
   accountBrandCreate: (brandAccountId: string) =>
     `account.brand.create(${quote(brandAccountId)})`,
   accountConnectionCreate: (connectionId: string, applicationId: string) =>
@@ -63,6 +64,8 @@ export function compileActivityAction(rawAction: string, storedDetails?: unknown
   if (raw === "access.view") {
     return { raw, title: "Viewed account access settings." };
   }
+  if (/^application\.create\(/.test(raw)) return { raw, title: "Created an application." };
+  if (/^application\.delete\(/.test(raw)) return { raw, title: "Deleted an application." };
   if (raw === "security.password.changed") {
     return { raw, title: "You changed your password." };
   }

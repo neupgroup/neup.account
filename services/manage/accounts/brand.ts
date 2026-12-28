@@ -190,6 +190,7 @@ export async function createBrandAccount(
                     name: BRAND_OWNER_ROLE_NAME,
                     description: 'Brand ownership role for brand accounts.',
                     appId: 'neup.account',
+                    targetType: 'account',
                     scopeFor: ['for_brand'],
                     scopeLevel: 'assignable.byTeam',
                     permissions: BRAND_OWNER_PERMISSION_NAMES,

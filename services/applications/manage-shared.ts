@@ -17,11 +17,9 @@ import { activeAccessWhere, cleanupExpiredAccessModel, ensureAccessGrant } from 
 import {
   APPLICATION_PUBLIC_MANAGED_AND_ROOT_PERMISSION_DEFINITIONS,
   APPLICATION_SYSTEM_OWNER_PERMISSION_DEFINITIONS,
-  APPLICATION_CREATE_PERMISSION,
   ROOT_APPLICATION_BASICS_EDIT_PERMISSION,
   ROOT_APPLICATION_CONFIG_UPDATE_PERMISSION,
   ROOT_APPLICATION_CONFIG_VIEW_PERMISSION,
-  ROOT_APPLICATION_DELETE_PERMISSION,
   ROOT_APPLICATION_DEVLOGS_CLEAR_PERMISSION,
   ROOT_APPLICATION_DEVLOGS_VIEW_PERMISSION,
   ROOT_APPLICATION_LOGS_VIEW_PERMISSION,
@@ -84,12 +82,9 @@ import { extractGenderFromDetails, resolveDisplayImage } from '@/inapp/display-i
 
 export const servicePermissions = [
   permission('application.view.root', 'for_individual', 'service'),
-  permission('application.create', 'for_individual', 'service'),
-  permission('application.create', 'for_dependent', 'service'),
   permission('application.basics.edit.root', 'for_individual', 'service'),
   permission('application.config.view.root', 'for_individual', 'service'),
   permission('application.config.update.root', 'for_individual', 'service'),
-  permission('application.delete.root', 'for_individual', 'service'),
   permission('application.logs.view.root', 'for_individual', 'service'),
   permission('application.devlogs.clear.root', 'for_individual', 'service'),
   permission('application.roles.view.root', 'for_individual', 'service'),
@@ -164,7 +159,6 @@ export const APPLICATION_VIEW_BASES: ApplicationPermissionBase[] = [
   'basics.edit',
   'config.view',
   'config.update',
-  'delete',
   'logs.view',
   'devlogs.view',
   'devlogs.clear',
@@ -184,7 +178,6 @@ export const APPLICATION_VIEW_BASES: ApplicationPermissionBase[] = [
 export const APPLICATION_MUTATION_BASES: ApplicationPermissionBase[] = [
   'basics.edit',
   'config.update',
-  'delete',
   'devlogs.clear',
   'roles.manage',
   'roles.resetPush',
@@ -217,7 +210,35 @@ export async function hasAnyRootApplicationPermission(permissionNames: readonly 
 }
 
 export async function canCurrentAccountCreateApplication(): Promise<boolean> {
-  return checkPermissions([APPLICATION_CREATE_PERMISSION]);
+  const activeAccountId = await getActiveAccountId();
+  return activeAccountId ? canActorManageGroupAccount(activeAccountId, ['self', 'owner', 'guardian', 'manager']) : false;
+}
+
+/** Checks whether the signed-in account has one of the allowed roles in the target account's group. */
+export async function canActorManageGroupAccount(
+  targetAccountId: string,
+  allowedRoles: readonly ('self' | 'owner' | 'guardian' | 'manager')[],
+): Promise<boolean> {
+  const actorAccountId = await getPersonalAccountId();
+  if (!actorAccountId) return false;
+
+  const group = await prisma.group.findUnique({
+    where: { accountId: targetAccountId },
+    select: { id: true },
+  });
+  if (!group) return false;
+  if (actorAccountId === targetAccountId && allowedRoles.includes('self')) return true;
+
+  const membership = await prisma.member.findFirst({
+    where: {
+      parentAccountId: group.id,
+      accountId: actorAccountId,
+      status: 'active',
+      role: { in: allowedRoles.filter((role): role is 'owner' | 'guardian' | 'manager' => role !== 'self') },
+    },
+    select: { id: true },
+  });
+  return Boolean(membership);
 }
 
 export async function resolveApplicationCreateOwnerAccountId(
@@ -231,13 +252,13 @@ export async function resolveApplicationCreateOwnerAccountId(
   const requested = requestedOwnerAccountId?.trim();
   let ownerAccountId = activeAccountId;
   if (requested && requested !== activeAccountId) {
-    const canCreateForOtherAccount = await hasRootApplicationPermission(APPLICATION_CREATE_PERMISSION);
+    const canCreateForOtherAccount = await canActorManageGroupAccount(requested, ['self', 'owner', 'guardian', 'manager']);
     if (!canCreateForOtherAccount) {
       return { success: false, error: 'Permission denied.' };
     }
     ownerAccountId = requested;
   } else {
-    const canCreateForActiveAccount = await canCurrentAccountCreateApplication();
+    const canCreateForActiveAccount = await canActorManageGroupAccount(activeAccountId, ['self', 'owner', 'guardian', 'manager']);
     if (!canCreateForActiveAccount) {
       return { success: false, error: 'Permission denied.' };
     }

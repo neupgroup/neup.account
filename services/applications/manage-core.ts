@@ -20,7 +20,6 @@ import {
   ROOT_APPLICATION_BASICS_EDIT_PERMISSION,
   ROOT_APPLICATION_CONFIG_UPDATE_PERMISSION,
   ROOT_APPLICATION_CONFIG_VIEW_PERMISSION,
-  ROOT_APPLICATION_DELETE_PERMISSION,
   ROOT_APPLICATION_DEVLOGS_CLEAR_PERMISSION,
   ROOT_APPLICATION_DEVLOGS_VIEW_PERMISSION,
   ROOT_APPLICATION_LOGS_VIEW_PERMISSION,
@@ -84,6 +83,7 @@ import {
   canCurrentAccountAccessApplicationByBase,
   canAccountViewApplicationThroughGroup,
   getApplicationViewGroupIdsForAccount,
+  canActorManageGroupAccount,
   createApplicationSchema,
   extractPermissionNames,
   getApplicationAuthorization,
@@ -91,7 +91,6 @@ import {
   getCurrentScopedApplicationPermissionNames,
   hasAnyRootApplicationPermission,
   hasAnyPermissionName,
-  hasApplicationPermission,
   hasRootApplicationPermission,
   normalizeAccess,
   normalizeEndpoints,
@@ -147,7 +146,6 @@ export async function getApplicationDetailsForViewer(appId: string): Promise<App
   if (!activeAccountId) return null;
 
   const personalAccountId = await getPersonalAccountId();
-  const deletePermissionNames = await getCurrentScopedApplicationPermissionNames(activeAccountId, ['delete']);
 
   try {
     const [authorization, canViewThroughGroup] = await Promise.all([
@@ -172,7 +170,8 @@ export async function getApplicationDetailsForViewer(appId: string): Promise<App
       personalAccountId
         ? getApplicationRoleGrantsForAccount(personalAccountId, appId)
         : [],
-      hasApplicationPermission(activeAccountId, appId, deletePermissionNames),
+      prisma.application.findUnique({ where: { id: appId }, select: { group: { select: { accountId: true } } } })
+        .then((application) => application ? canActorManageGroupAccount(application.group.accountId, ['self', 'owner', 'guardian']) : false),
     ]);
 
     if (!application) return null;
@@ -215,11 +214,13 @@ export async function deleteManagedApplication(appId: string): Promise<{ success
   }
 
   try {
-    const [deletePermissionNames, isRootDeleter] = await Promise.all([
-      getCurrentScopedApplicationPermissionNames(activeAccountId, ['delete']),
-      hasRootApplicationPermission(ROOT_APPLICATION_DELETE_PERMISSION),
-    ]);
-    const canDelete = isRootDeleter || await hasApplicationPermission(activeAccountId, appId, deletePermissionNames);
+    const application = await prisma.application.findUnique({
+      where: { id: appId },
+      select: { group: { select: { accountId: true } } },
+    });
+    const canDelete = application
+      ? await canActorManageGroupAccount(application.group.accountId, ['self', 'owner', 'guardian'])
+      : false;
     if (!canDelete) {
       return { success: false, error: 'You do not have permission to delete this application.' };
     }
@@ -227,6 +228,9 @@ export async function deleteManagedApplication(appId: string): Promise<{ success
     await prisma.application.delete({
       where: { id: appId },
     });
+
+    const actorAccountId = await getPersonalAccountId();
+    await logActivity(activeAccountId, activityAction.applicationDeleted(appId), 'Success', undefined, actorAccountId ?? undefined);
 
     revalidatePath('/application');
     return { success: true };
@@ -282,6 +286,7 @@ export async function createManagedApplication(input: { name: string; appId: str
             name: cap.name,
             description: cap.description,
             appId: 'neup.account',
+            targetType: 'application',
             scopeFor: cap.scopeFor,
             scopeLevel: cap.scopeLevel,
             approvalPolicy: cap.approvalPolicy,
@@ -304,6 +309,7 @@ export async function createManagedApplication(input: { name: string; appId: str
           name: 'application.owner',
           description: 'Full ownership of an application.',
           appId: 'neup.account',
+          targetType: 'application',
           scopeFor: ['for_individual'],
           scopeLevel: 'assignable.byTeam',
         },
@@ -317,6 +323,7 @@ export async function createManagedApplication(input: { name: string; appId: str
           permissionId: cap.id,
           scopeFor: 'for_individual',
           scopeLevel: 'assignable.byTeam',
+          targetType: 'application',
         })),
         skipDuplicates: true,
       });

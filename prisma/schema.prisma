@@ -375,8 +375,6 @@ model Application {
   policies            ApplicationPolicy[]
   permissions         Permission[]
   roles               Role[]
-  applicationPermissions ApplicationPermissions[]
-  applicationRoles    ApplicationRole[]
   notifications       Notification[]
   devLogs             ApplicationDevlog[]
 
@@ -594,57 +592,6 @@ model RolePermission {
   @@index([roleId], map: "role_permissions_role_id_idx")
   @@index([permissionId], map: "role_permissions_permission_id_idx")
   @@map("role_permissions")
-}
-
-model ApplicationPermissions {
-  id             String          @id @default(uuid())
-  name           String
-  description    String?
-  appId          String?         @map("app_id")
-  scopeFor       Json?           @default("[]") @map("scope_for")
-  scopeLevel     Json?           @default("[]") @map("scope_level")
-  approvalPolicy String?         @default("none") @map("approval_policy")
-  rules          String?
-  status         String?
-  tag            Json?
-  application    Application?    @relation(fields: [appId], references: [id], onDelete: Cascade, map: "application_permissions_app_id_fkey")
-  roleMappings   ApplicationRolePermission[]
-
-  @@map("application_permissions")
-}
-
-model ApplicationRole {
-  id              String                      @id @default(uuid())
-  name            String
-  description     String?
-  appId           String?                     @map("app_id")
-  scopeFor        Json                        @default("[]") @map("scope_for")
-  scopeLevel      String                      @default("assignable.byTeam") @map("scope_level")
-  acquisitionType String                      @default("assignment") @map("acquisition_type")
-  approvalPolicy  String                      @default("none") @map("approval_policy")
-  pushed          Boolean                     @default(false)
-  applicableFor   Json                        @default("[]") @map("applicable_for")
-  permissions     Json                        @default("[]")
-  application     Application?                @relation(fields: [appId], references: [id], onDelete: Cascade, map: "application_roles_app_id_fkey")
-  permissionMappings ApplicationRolePermission[]
-
-  @@map("application_roles")
-}
-
-model ApplicationRolePermission {
-  id             String                @id @default(uuid())
-  roleId         String                @map("role_id")
-  permissionId   String                @map("permission_id")
-  scopeFor       String                @map("scope_for")
-  scopeLevel     String                @map("scope_level")
-  createdAt      DateTime              @default(now()) @map("created_at")
-  role           ApplicationRole       @relation(fields: [roleId], references: [id], onDelete: Cascade, map: "application_role_permissions_role_id_fkey")
-  permission     ApplicationPermissions @relation(fields: [permissionId], references: [id], onDelete: Cascade, map: "application_role_permissions_permission_id_fkey")
-
-  @@unique([roleId, permissionId, scopeFor, scopeLevel], map: "application_role_permissions_role_permission_scope_key")
-  @@index([roleId], map: "application_role_permissions_role_id_idx")
-  @@index([permissionId], map: "application_role_permissions_permission_id_idx")
-  @@map("application_role_permissions")
 }
 
 model Permit {

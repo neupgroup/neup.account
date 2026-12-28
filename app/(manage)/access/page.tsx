@@ -252,20 +252,41 @@ export default async function AccessControlPage({ searchParams }: PageProps) {
 export function AccessControlPageSkeleton() {
   return (
     <main className="grid gap-8" aria-busy="true" aria-label="Loading access and controls">
-      <div className="grid gap-2">
-        <div className="h-8 w-56 rounded bg-muted" />
-        <div className="h-5 w-96 max-w-full rounded bg-muted/60" />
-      </div>
+      <TitleSet
+        level={1}
+        title="Access and Controls"
+        subtitle="Manage the access and controls of your account."
+        titleClassName="text-2xl leading-8"
+        subtitleClassName="text-sm leading-6"
+      />
       <section className="grid gap-2">
-        <div className="h-7 w-40 rounded bg-muted" />
+        <TitleSet
+          level={2}
+          title="Assets and Team"
+          subtitle="View the accounts, applications, connections, and team members in this group."
+          titleClassName="text-lg leading-7"
+          subtitleClassName="text-sm leading-6"
+        />
         <CardGroupSkeleton count={3} />
       </section>
       <section className="grid gap-2">
-        <div className="h-7 w-24 rounded bg-muted" />
+        <TitleSet
+          level={2}
+          title="Manage Accounts"
+          subtitle="Switch to an account you can access or manage as a manager, owner, or guardian."
+          titleClassName="text-lg leading-7"
+          subtitleClassName="text-sm leading-6"
+        />
         <CardGroupSkeleton count={1} />
       </section>
       <section className="grid gap-2">
-        <div className="h-7 w-32 rounded bg-muted" />
+        <TitleSet
+          level={2}
+          title="People & Sharing"
+          subtitle="Manage your requests, family, and blocked users."
+          titleClassName="text-lg leading-7"
+          subtitleClassName="text-sm leading-6"
+        />
         <CardGroupSkeleton count={3} />
       </section>
     </main>

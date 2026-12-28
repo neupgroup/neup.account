@@ -3,7 +3,7 @@
 import { AppWindow, ChevronRight, Plus, type LucideIcon } from '@/components/icons';
 import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { Badge } from '@neup/components/ui/badge';
-import type { FlatAppItem } from '@/services/applications/types';
+import type { ApplicationSection, FlatAppItem } from '@/services/applications/types';
 import { applicationHref } from '@/app/(manage)/application/_lib/query-param';
 
 function iconFor(appIcon?: string): LucideIcon {
@@ -57,7 +57,7 @@ function CreateAppRow({ workingProfile }: { workingProfile?: string }) {
 }
 
 type Props = {
-  sections: Array<{ label: 'Development'; apps: FlatAppItem[]; error?: boolean }>;
+  sections: ApplicationSection[];
   canCreateApplication: boolean;
   workingProfile?: string;
 };

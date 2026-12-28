@@ -196,7 +196,7 @@ export async function getApplicationAccess(params: {
           parentGroup: {
             select: {
               id: true,
-              account: { select: { displayName: true, accountType: true } },
+              account: { select: { id: true, displayName: true, accountType: true } },
             },
           },
           memberAccount: {

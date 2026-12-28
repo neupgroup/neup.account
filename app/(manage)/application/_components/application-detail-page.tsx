@@ -54,8 +54,8 @@ function getManagementCardIcon(key: string): 'configuration' | 'application' | '
 }
 
 export async function ApplicationDetailPage({ applicationId, workingProfile }: Props) {
-  const queryContext = workingProfile ? { workingProfile } : {};
-  const listParams = new URLSearchParams(queryContext);
+  const queryContext = workingProfile ? { workingProfile } : undefined;
+  const listParams = new URLSearchParams(workingProfile ? { workingProfile } : undefined);
   const applicationListHref = listParams.size ? `/application?${listParams.toString()}` : '/application';
   const pageData = await getApplicationDetailPageData(applicationId);
   if (!pageData) notFound();

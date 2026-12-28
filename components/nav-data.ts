@@ -132,7 +132,7 @@ export const navItems = {
     managementNav: [
         { href: "/manage", label: "Dashboard", description: "Admin dashboard — accounts, apps, and system overview.", icon: Home },
         { href: "/manage/requests", label: "Requests", description: "Review and act on pending user requests.", icon: List },
-        { href: "/connections?mode=root", label: "Applications", description: "Approve, reject, block, or activate applications.", icon: AppWindow },
+        { href: "/application", label: "Applications", description: "Develop and manage your applications.", icon: AppWindow },
         { href: "/cleanup", label: "Cleanup", description: "Delete expired guest accounts and their associated data.", icon: Trash2 },
         { href: "/site/config", label: "Configurations", description: "Manage payment settings and footer social accounts.", icon: Terminal },
     ],

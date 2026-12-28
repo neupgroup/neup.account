@@ -2,11 +2,11 @@ import { RoleDetailsPage } from '@/app/(manage)/application/_route-impl/roles/[r
 
 type Props = {
   params: Promise<{ appid: string; roleId: string }>;
-  searchParams: Promise<{ mode?: string; workingProfile?: string }>;
+  searchParams: Promise<{ workingProfile?: string }>;
 };
 
 export default async function RoleInfoEditCanonicalPage({ params, searchParams }: Props) {
   const { appid, roleId } = await params;
-  const { mode, workingProfile } = await searchParams;
-  return RoleDetailsPage({ applicationId: appid, roleId, mode, workingProfile, editingInfo: true });
+  const { workingProfile } = await searchParams;
+  return RoleDetailsPage({ applicationId: appid, roleId, workingProfile, editingInfo: true });
 }

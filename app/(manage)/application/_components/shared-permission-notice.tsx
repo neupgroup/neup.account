@@ -4,16 +4,14 @@ import { Card, CardDescription, CardHeader, CardTitle, CardContent } from '@neup
 import { FlowLink } from '@/components/flow-link';
 import { applicationHref } from '@/app/(manage)/application/_lib/query-param';
 
-export async function SharedPermissionNotice({ appId, sourceId, mode }: {
+export async function SharedPermissionNotice({ appId, sourceId }: {
   appId: string;
   sourceId: string;
-  mode?: string;
 }) {
   const sourceName = await getSharedPermissionSourceName(sourceId);
-  const query = mode ? { mode } : undefined;
   return (
     <div className="grid gap-8">
-      <BackButton backsTo={applicationHref('/application', appId, query)} />
+      <BackButton backsTo={applicationHref('/application', appId)} />
       <Card>
         <CardHeader>
           <CardTitle className="text-lg leading-7">Permissions managed by another application</CardTitle>
@@ -23,13 +21,13 @@ export async function SharedPermissionNotice({ appId, sourceId, mode }: {
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-wrap gap-4 text-sm">
-          <FlowLink className="font-medium underline underline-offset-4" href={applicationHref('/application/roles', sourceId, query)}>
+          <FlowLink className="font-medium underline underline-offset-4" href={applicationHref('/application/roles', sourceId)}>
             Open source application roles
           </FlowLink>
-          <FlowLink className="font-medium underline underline-offset-4" href={applicationHref('/application/permissions', sourceId, query)}>
+          <FlowLink className="font-medium underline underline-offset-4" href={applicationHref('/application/permissions', sourceId)}>
             Open source application permissions
           </FlowLink>
-          <FlowLink className="underline underline-offset-4" href={applicationHref('/application/config', appId, query)}>
+          <FlowLink className="underline underline-offset-4" href={applicationHref('/application/config', appId)}>
             Change permission source
           </FlowLink>
         </CardContent>

@@ -268,7 +268,7 @@ export default async function RequestDetailPage({ params, searchParams }: Props)
               {isApplicationChange && appId ? (
                 <>
                   <Link
-                    href={applicationHref('/application', appId, { mode: 'root' })}
+                    href={applicationHref('/application', appId, workingProfile ? { workingProfile } : undefined)}
                     className="no-underline hover:underline underline-offset-4"
                   >
                     {appName}

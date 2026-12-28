@@ -17,7 +17,6 @@ import {
   canCurrentAccountViewApplicationRoles,
   getApplicationAuthzConfig,
   getApplicationDetailsForViewerV2,
-  logRootApplicationActivity,
 } from '@/services/applications/manage';
 import {
   getAppDefaultRoleId,
@@ -35,12 +34,12 @@ import { toApplicationAuthzDefinitionOptions } from '@/services/applications/aut
 
 type Props = {
   params: Promise<{ roleId: string }>;
-  searchParams: Promise<{ application?: string | string[]; mode?: string; workingProfile?: string }>;
+  searchParams: Promise<{ application?: string | string[]; workingProfile?: string }>;
 };
 
 export default async function RoleDetailsQueryPage({ params, searchParams }: Props) {
   const { roleId } = await params;
-  const { application, mode, workingProfile } = await searchParams;
+  const { application, workingProfile } = await searchParams;
   const applicationId = getQueryParam(application);
 
   if (applicationId) notFound();
@@ -50,25 +49,22 @@ export default async function RoleDetailsQueryPage({ params, searchParams }: Pro
 export async function RoleDetailsPage({
   applicationId,
   roleId,
-  mode,
   workingProfile,
   editingInfo,
 }: {
   applicationId: string;
   roleId: string;
-  mode?: string;
   workingProfile?: string;
   editingInfo?: boolean;
 }) {
   const isEditingInfo = editingInfo === true;
-  const routeContext = { ...(mode ? { mode } : {}), ...(workingProfile ? { workingProfile } : {}) };
-  const details = await getApplicationDetailsForViewerV2(applicationId, { rootMode: mode === 'root' });
+  const routeContext = workingProfile ? { workingProfile } : {};
+  const details = await getApplicationDetailsForViewerV2(applicationId);
   if (!details) notFound();
-  if (mode === 'root') await logRootApplicationActivity(applicationId, `roles/${roleId}`);
 
   const [canViewRoles, canManageRoles] = await Promise.all([
-    canCurrentAccountViewApplicationRoles(applicationId, { rootMode: mode === 'root' }),
-    canCurrentAccountManageApplicationRoles(applicationId, { rootMode: mode === 'root' }),
+    canCurrentAccountViewApplicationRoles(applicationId),
+    canCurrentAccountManageApplicationRoles(applicationId),
   ]);
   if (!canViewRoles) {
     return (
@@ -87,7 +83,7 @@ export async function RoleDetailsPage({
   }
 
   if (details.usePermissionFrom) {
-    return <SharedPermissionNotice appId={applicationId} sourceId={details.usePermissionFrom} mode={mode} />;
+    return <SharedPermissionNotice appId={applicationId} sourceId={details.usePermissionFrom} />;
   }
 
   const [roles, permissions, defaultRoleId, authzConfig] = await Promise.all([
@@ -131,7 +127,6 @@ export async function RoleDetailsPage({
         defaultRoleId={defaultRoleId}
         canManage={canManageRoles}
         applicableForOptions={toApplicationAuthzDefinitionOptions(authzConfig?.applicableForDefinitions ?? [])}
-        mode={mode}
         workingProfile={workingProfile}
         editingInfo={isEditingInfo}
       />

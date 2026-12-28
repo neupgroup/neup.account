@@ -92,12 +92,10 @@ import {
   APPLICATION_MUTATION_BASES,
   APPLICATION_VIEW_BASES,
   applicationAuthzDefinitionTupleSchema,
-  canAccessRootApplicationMode,
   canCurrentAccountAccessApplicationByBase,
   getApplicationAuthorization,
   getApplicationRoleGrantsForAccount,
   getCurrentScopedApplicationPermissionNames,
-  hasAnyRootApplicationPermission,
   hasAnyPermissionName,
   hasApplicationPermission,
   hasRootApplicationPermission,
@@ -110,7 +108,6 @@ import {
   resolveApplicationAccessForAccount,
   responseAccessSet,
   tokenFieldSet,
-  type ApplicationRootModeOption,
 } from '@/services/applications/manage-shared';
 import {
   canCurrentAccountClearApplicationDevLogs,
@@ -138,12 +135,11 @@ export type ApplicationUserStats = {
 
 export async function getApplicationUserStats(
   appId: string,
-  options?: ApplicationRootModeOption,
 ): Promise<ApplicationUserStats | null> {
   const accountId = await getActiveAccountId();
   if (!accountId) return null;
 
-  const canViewUsers = await canCurrentAccountViewApplicationUsers(appId, options);
+  const canViewUsers = await canCurrentAccountViewApplicationUsers(appId);
   if (!canViewUsers) return null;
 
   try {
@@ -332,41 +328,19 @@ const APPLICATION_USER_ROLE_ASSIGN_SCOPE_LEVELS_BY_PERMISSION = [
   },
 ] as const satisfies ReadonlyArray<{ permissionName: string; scopeLevels: readonly AuthzScopeLevel[] }>;
 
-async function getCurrentApplicationRoleAssignmentScopeLevels(
-  appId: string,
-  options?: ApplicationRootModeOption,
-): Promise<Set<AuthzScopeLevel>> {
+async function getCurrentApplicationRoleAssignmentScopeLevels(appId: string): Promise<Set<AuthzScopeLevel>> {
   const accountId = await getActiveAccountId();
   if (!accountId) return new Set();
-
   const permissionEntries = APPLICATION_USER_ROLE_ASSIGN_SCOPE_LEVELS_BY_PERMISSION;
-  const roleUpdatePermissionNames = getApplicationPermissionNames(
-    ['account.role.update', 'user.updateRole'],
-    ['public', 'managed'],
-  );
-  const [appPermissionResults, rootPermissionResults, canUpdateRoles, canUpdateRolesAsRoot] = await Promise.all([
+  const roleUpdatePermissionNames = getApplicationPermissionNames(['account.role.update', 'user.updateRole'], ['public', 'managed']);
+  const [appPermissionResults, canUpdateRoles] = await Promise.all([
     Promise.all(permissionEntries.map(({ permissionName }) => hasApplicationPermission(accountId, appId, [permissionName]))),
-    options?.rootMode === true
-      ? Promise.all(permissionEntries.map(({ permissionName }) => hasRootApplicationPermission(permissionName)))
-      : Promise.resolve(permissionEntries.map(() => false)),
     hasApplicationPermission(accountId, appId, roleUpdatePermissionNames),
-    options?.rootMode === true
-      ? hasAnyRootApplicationPermission([
-          ROOT_APPLICATION_ACCOUNT_ROLE_UPDATE_PERMISSION,
-          ROOT_APPLICATION_USER_UPDATE_ROLE_PERMISSION,
-        ])
-      : Promise.resolve(false),
   ]);
-
-  return new Set(
-    [
-      ...(canUpdateRoles ? APPLICATION_USER_ROLE_UPDATE_SCOPE_LEVELS : []),
-      ...(canUpdateRolesAsRoot ? APPLICATION_USER_ROLE_ASSIGNABLE_SCOPE_LEVELS : []),
-      ...permissionEntries.flatMap(({ scopeLevels }, index) =>
-        appPermissionResults[index] || rootPermissionResults[index] ? scopeLevels : [],
-      ),
-    ],
-  );
+  return new Set([
+    ...(canUpdateRoles ? APPLICATION_USER_ROLE_UPDATE_SCOPE_LEVELS : []),
+    ...permissionEntries.flatMap(({ scopeLevels }, index) => appPermissionResults[index] ? scopeLevels : []),
+  ]);
 }
 
 function canAssignRoleForApplicationUser(input: {
@@ -476,7 +450,6 @@ export async function getApplicationUsersPaginated(params: {
   status?: AppUserStatus;
   activeSince?: '1d' | '7d' | '30d';
   sort?: AppUserSortKey;
-  rootMode?: boolean;
 }): Promise<AppUsersPage> {
   const appId = params.appId.trim();
   if (!appId) return { users: [], total: 0, page: 1, pageSize: 10, totalPages: 0 };
@@ -484,7 +457,7 @@ export async function getApplicationUsersPaginated(params: {
   const accountId = await getActiveAccountId();
   if (!accountId) return { users: [], total: 0, page: 1, pageSize: 10, totalPages: 0 };
 
-  const canView = await canCurrentAccountViewApplicationUsers(appId, { rootMode: params.rootMode });
+  const canView = await canCurrentAccountViewApplicationUsers(appId);
   if (!canView) return { users: [], total: 0, page: 1, pageSize: 10, totalPages: 0 };
 
   const page = Number.isFinite(params.page) ? Math.max(1, Math.floor(params.page)) : 1;
@@ -728,12 +701,11 @@ export async function getApplicationUsersPaginated(params: {
 export async function getApplicationUserConnectionDetails(params: {
   appId: string;
   connectionId: string;
-  rootMode?: boolean;
 }): Promise<AppUserConnectionDetails | null> {
   const accountId = await getActiveAccountId();
   if (!accountId) return null;
 
-  const canView = await canCurrentAccountViewApplicationUsers(params.appId, { rootMode: params.rootMode });
+  const canView = await canCurrentAccountViewApplicationUsers(params.appId);
   if (!canView) return null;
 
   try {
@@ -873,14 +845,14 @@ export async function getApplicationUserConnectionDetails(params: {
 export async function getApplicationRoleOptions(
   appId: string,
   targetAccountType?: string | null,
-  options?: ApplicationRootModeOption & { includeRoleIds?: string[] },
+  options?: { includeRoleIds?: string[] },
 ): Promise<AppRoleOption[]> {
   const accountId = await getActiveAccountId();
   if (!accountId) return [];
 
   const [canView, allowedScopeLevels] = await Promise.all([
-    canCurrentAccountViewApplicationUsers(appId, options),
-    getCurrentApplicationRoleAssignmentScopeLevels(appId, options),
+    canCurrentAccountViewApplicationUsers(appId),
+    getCurrentApplicationRoleAssignmentScopeLevels(appId),
   ]);
   if (!canView || allowedScopeLevels.size === 0) return [];
 
@@ -931,13 +903,12 @@ export async function assignApplicationConnectionRole(input: {
   appId: string;
   connectionId: string;
   roleIds: string[];
-  rootMode?: boolean;
 }): Promise<{ success: boolean; error?: string; pendingApproval?: boolean; roleIds?: string[]; pendingRoleIds?: string[] }> {
   const accountId = await getActiveAccountId();
   if (!accountId) return { success: false, error: 'Not signed in.' };
 
-  const canManageRoles = await canCurrentAccountUpdateApplicationUserRole(input.appId, { rootMode: input.rootMode === true });
-  const allowedScopeLevels = await getCurrentApplicationRoleAssignmentScopeLevels(input.appId, { rootMode: input.rootMode === true });
+  const canManageRoles = await canCurrentAccountUpdateApplicationUserRole(input.appId);
+  const allowedScopeLevels = await getCurrentApplicationRoleAssignmentScopeLevels(input.appId);
   if (!canManageRoles || allowedScopeLevels.size === 0) {
     return { success: false, error: 'Permission denied.' };
   }

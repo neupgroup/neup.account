@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { canCurrentAccountEditApplicationBasics, getApplicationDetailsForViewerV2, logRootApplicationActivity } from '@/services/applications/manage';
+import { canCurrentAccountEditApplicationBasics, getApplicationDetailsForViewerV2 } from '@/services/applications/manage';
 import { BackButton } from '@neup/components/elements/backButton';
 import { TitleSet } from '@neup/components/elements/titleset';
 import { Alert, AlertDescription, AlertTitle } from '@neup/components/ui/alert';
@@ -10,24 +10,23 @@ import { getActiveAccountId } from '@/services/account/verify';
 import { applicationHref, getQueryParam } from '@/app/(manage)/application/_lib/query-param';
 
 type Props = {
-  searchParams: Promise<{ application?: string | string[]; mode?: string; workingProfile?: string }>;
+  searchParams: Promise<{ application?: string | string[]; workingProfile?: string }>;
 };
 
 export default async function ApplicationEditQueryPage({ searchParams }: Props) {
-  const { application, mode, workingProfile } = await searchParams;
+  const { application, workingProfile } = await searchParams;
   const applicationId = getQueryParam(application);
 
   if (applicationId) notFound();
   notFound();
 }
 
-export async function ApplicationEditPage({ applicationId, mode, workingProfile }: { applicationId: string; mode?: string; workingProfile?: string }) {
-  const routeContext = { ...(mode ? { mode } : {}), ...(workingProfile ? { workingProfile } : {}) };
-  const details = await getApplicationDetailsForViewerV2(applicationId, { rootMode: mode === 'root' });
+export async function ApplicationEditPage({ applicationId, workingProfile }: { applicationId: string; workingProfile?: string }) {
+  const routeContext = workingProfile ? { workingProfile } : {};
+  const details = await getApplicationDetailsForViewerV2(applicationId);
   if (!details) notFound();
-  if (mode === 'root') await logRootApplicationActivity(applicationId, 'edit');
 
-  const canEditBasics = await canCurrentAccountEditApplicationBasics(applicationId, { rootMode: mode === 'root' });
+  const canEditBasics = await canCurrentAccountEditApplicationBasics(applicationId);
   if (!canEditBasics) {
     return (
       <div className="grid gap-8">

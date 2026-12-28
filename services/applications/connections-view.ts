@@ -117,7 +117,6 @@ export async function getConnectedApplicationDetails(
     policies: normalizePolicies(application.policies),
     endpoints: normalizeEndpoints(application.endpoints),
     canEdit: false,
-    isRootViewer: false,
     canDelete: false,
   };
 }

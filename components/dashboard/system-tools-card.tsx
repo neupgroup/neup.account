@@ -20,7 +20,7 @@ const managementItems = [
         permission: 'requests.root_approval.view',
     },
     {
-        href: '/connections?mode=root',
+        href: '/application',
         label: 'Applications',
         description: 'Approve, reject, block, or activate applications.',
         icon: AppWindow,

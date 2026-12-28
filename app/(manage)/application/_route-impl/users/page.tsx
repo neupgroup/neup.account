@@ -2,44 +2,35 @@ import type { Metadata } from 'next';
 import { forbidden, notFound } from 'next/navigation';
 import { BackButton } from '@neup/components/elements/backButton';
 import {
-  canCurrentAccountUseRootApplicationMode,
   canCurrentAccountViewApplicationUsers,
   getApplicationDetailsForViewerV2,
   getApplicationUserStats,
-  logRootApplicationActivity,
 } from '@/services/applications/manage';
-import {
-  ROOT_APPLICATION_ACCOUNT_VIEW_PERMISSION,
-  ROOT_APPLICATION_USER_VIEW_PERMISSION,
-} from '@/services/applications/permission-definitions';
 import { applicationHref, getQueryParam } from '@/app/(manage)/application/_lib/query-param';
 import { UsersList } from './_components/users-list';
 import { formMetadata } from '@neup/core/metadata';
 import { FlowLink } from '@/components/flow-link';
 
 type Props = {
-  searchParams: Promise<{ application?: string | string[]; mode?: string; role?: string | string[]; workingProfile?: string }>;
+  searchParams: Promise<{ application?: string | string[]; role?: string | string[]; workingProfile?: string }>;
 };
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const { application, mode } = await searchParams;
+  const { application } = await searchParams;
   const applicationId = getQueryParam(application);
 
   if (!applicationId) {
     return formMetadata({ title: 'Users, Application Management' });
   }
 
-  const details = await getApplicationDetailsForViewerV2(applicationId, {
-    rootMode: mode === 'root',
-    rootPermissionNames: [ROOT_APPLICATION_ACCOUNT_VIEW_PERMISSION, ROOT_APPLICATION_USER_VIEW_PERMISSION],
-  });
+  const details = await getApplicationDetailsForViewerV2(applicationId);
   return formMetadata({
     title: details?.name ? `Users, ${details.name} Management` : 'Users, Application Management',
   });
 }
 
 export default async function ApplicationUsersQueryPage({ searchParams }: Props) {
-  const { application, mode } = await searchParams;
+  const { application } = await searchParams;
   const applicationId = getQueryParam(application);
 
   if (applicationId) notFound();
@@ -48,35 +39,19 @@ export default async function ApplicationUsersQueryPage({ searchParams }: Props)
 
 export async function ApplicationUsersPage({
   applicationId,
-  mode,
   role,
   workingProfile,
 }: {
   applicationId: string;
-  mode?: string;
   role?: string;
   workingProfile?: string;
 }) {
-  const routeContext = { ...(mode ? { mode } : {}), ...(workingProfile ? { workingProfile } : {}) };
-  if (
-    mode === 'root' &&
-    !(await canCurrentAccountUseRootApplicationMode([
-      ROOT_APPLICATION_ACCOUNT_VIEW_PERMISSION,
-      ROOT_APPLICATION_USER_VIEW_PERMISSION,
-    ]))
-  ) {
-    forbidden();
-  }
-
-  const details = await getApplicationDetailsForViewerV2(applicationId, {
-    rootMode: mode === 'root',
-    rootPermissionNames: [ROOT_APPLICATION_ACCOUNT_VIEW_PERMISSION, ROOT_APPLICATION_USER_VIEW_PERMISSION],
-  });
+  const routeContext = workingProfile ? { workingProfile } : {};
+  const details = await getApplicationDetailsForViewerV2(applicationId);
   if (!details) notFound();
-  if (mode === 'root') await logRootApplicationActivity(applicationId, 'users');
-  const canViewUsers = await canCurrentAccountViewApplicationUsers(applicationId, { rootMode: mode === 'root' });
+  const canViewUsers = await canCurrentAccountViewApplicationUsers(applicationId);
   if (!canViewUsers) forbidden();
-  const userStats = await getApplicationUserStats(applicationId, { rootMode: mode === 'root' });
+  const userStats = await getApplicationUserStats(applicationId);
   const userCount = userStats?.total ?? 0;
 
   return (

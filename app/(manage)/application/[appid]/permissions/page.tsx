@@ -7,13 +7,12 @@ import { getApplicationDetailsForViewerV2 } from '@/services/applications/manage
 
 type Props = {
   params: Promise<{ appid: string }>;
-  searchParams: Promise<{ mode?: string; permission?: string | string[]; workingProfile?: string }>;
+  searchParams: Promise<{ permission?: string | string[]; workingProfile?: string }>;
 };
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { appid } = await params;
-  const { mode } = await searchParams;
-  const details = await getApplicationDetailsForViewerV2(appid, { rootMode: mode === 'root' });
+  const details = await getApplicationDetailsForViewerV2(appid);
 
   return formMetadata({
     title: details?.name ? `Permissions, ${details.name} Management` : 'Permissions, Application Management',
@@ -22,12 +21,11 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
 
 export default async function ApplicationPermissionsCanonicalPage({ params, searchParams }: Props) {
   const { appid } = await params;
-  const { mode, permission, workingProfile } = await searchParams;
+  const { permission, workingProfile } = await searchParams;
   const permissionId = getQueryParam(permission);
 
   if (permissionId) {
     const queryParams = new URLSearchParams();
-    if (mode) queryParams.set('mode', mode);
     if (workingProfile) queryParams.set('workingProfile', workingProfile);
     const query = queryParams.size ? `?${queryParams.toString()}` : '';
     redirect(`/application/${encodeURIComponent(appid)}/permissions/${encodeURIComponent(permissionId)}${query}`);
@@ -35,7 +33,6 @@ export default async function ApplicationPermissionsCanonicalPage({ params, sear
 
   return ApplicationPermissionsPage({
     applicationId: appid,
-    mode,
     workingProfile,
   });
 }

@@ -168,7 +168,6 @@ function UserListSkeleton() {
 function UsersListInner({ appId, roleId, workingProfile }: { appId: string; roleId?: string; workingProfile?: string }) {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const mode = searchParams.get('mode');
   const currentRoleId = roleId || searchParams.get('role') || undefined;
   const currentQuery = searchParams.get('query') || '';
   const currentStatus = searchParams.get('status') as AppUserStatus | null;
@@ -202,7 +201,6 @@ function UsersListInner({ appId, roleId, workingProfile }: { appId: string; role
 
   const syncUrl = useCallback((query: string, status: string, since: string, nextSort: AppUserSortKey) => {
     const params: Record<string, string | undefined> = {};
-    if (mode) params.mode = mode;
     if (workingProfile) params.workingProfile = workingProfile;
     if (currentRoleId) params.role = currentRoleId;
     if (query.trim()) params.query = query.trim();
@@ -214,7 +212,7 @@ function UsersListInner({ appId, roleId, workingProfile }: { appId: string; role
     const currentHref = `${window.location.pathname}${window.location.search}`;
     if (href === currentHref || `${APP_BASE_PATH}${href}` === currentHref) return;
     redirectInApp(router, href, { replace: true, scroll: false });
-  }, [appId, currentRoleId, mode, router, workingProfile]);
+  }, [appId, currentRoleId, router, workingProfile]);
 
   useEffect(() => {
     const t = setTimeout(() => { setDebouncedSearch(search); setPage(1); }, 300);
@@ -238,18 +236,16 @@ function UsersListInner({ appId, roleId, workingProfile }: { appId: string; role
         activeSince: activeSince === 'all' ? undefined : activeSince,
         role: currentRoleId,
         sort,
-        rootMode: mode === 'root',
       });
       setUsers(result.users);
       setTotal(result.total);
       setTotalPages(result.totalPages);
     });
-  }, [appId, page, debouncedSearch, activeStatus, activeSince, currentRoleId, mode, sort]);
+  }, [appId, page, debouncedSearch, activeStatus, activeSince, currentRoleId, sort]);
 
   useEffect(() => { fetchPage(); }, [fetchPage]);
 
   const detailLinkParams = {
-    mode: mode ?? undefined,
     workingProfile,
     role: currentRoleId,
     query: debouncedSearch.trim() || undefined,

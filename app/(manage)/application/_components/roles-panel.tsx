@@ -83,7 +83,7 @@ export function RolesPanel({ appId, canManage, canResetPush, initialRoles, hasWe
       <CardGroup>
         {canManage ? (
           <CardGroupItem
-            href={applicationHref('/application/roles/add', appId, { mode: 'root', ...(workingProfile ? { workingProfile } : {}) })}
+            href={applicationHref('/application/roles/add', appId, { ...(workingProfile ? { workingProfile } : {}) })}
             iconKey="roles"
             title="Create a role"
             description="Define the role title, description, and scope policy."
@@ -94,7 +94,7 @@ export function RolesPanel({ appId, canManage, canResetPush, initialRoles, hasWe
           initialRoles.map((role) => (
             <CardGroupItem
               key={role.id}
-              href={applicationHref(`/application/roles/${role.id}`, appId, { mode: 'root', ...(workingProfile ? { workingProfile } : {}) })}
+              href={applicationHref(`/application/roles/${role.id}`, appId, { ...(workingProfile ? { workingProfile } : {}) })}
               className="items-start"
             >
               <ShieldCheck className="h-5 w-5 shrink-0 text-muted-foreground" />

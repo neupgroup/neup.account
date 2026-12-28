@@ -4,28 +4,27 @@ import { Badge } from '@neup/components/ui/badge';
 import { BackButton } from '@neup/components/elements/backButton';
 import { Card, CardContent } from '@neup/components/ui/card';
 import { FlowLink } from '@/components/flow-link';
-import { canCurrentAccountViewApplicationRoles, getApplicationDetailsForViewerV2, logRootApplicationActivity } from '@/services/applications/manage';
+import { canCurrentAccountViewApplicationRoles, getApplicationDetailsForViewerV2 } from '@/services/applications/manage';
 import { getAllRequests } from '@/services/manage/requests/all';
 import { applicationHref, getQueryParam } from '@/app/(manage)/application/_lib/query-param';
 
 type Props = {
-  searchParams: Promise<{ application?: string | string[]; mode?: string }>;
+  searchParams: Promise<{ application?: string | string[] }>;
 };
 
 export default async function ApplicationRequestsQueryPage({ searchParams }: Props) {
-  const { application, mode } = await searchParams;
+  const { application } = await searchParams;
   const applicationId = getQueryParam(application);
 
   if (applicationId) notFound();
   notFound();
 }
 
-export async function ApplicationRequestsPage({ applicationId, mode, workingProfile }: { applicationId: string; mode?: string; workingProfile?: string }) {
-  const routeContext = { ...(mode ? { mode } : {}), ...(workingProfile ? { workingProfile } : {}) };
-  const details = await getApplicationDetailsForViewerV2(applicationId, { rootMode: mode === 'root' });
+export async function ApplicationRequestsPage({ applicationId, workingProfile }: { applicationId: string; workingProfile?: string }) {
+  const routeContext = workingProfile ? { workingProfile } : {};
+  const details = await getApplicationDetailsForViewerV2(applicationId);
   if (!details) notFound();
-  if (mode === 'root') await logRootApplicationActivity(applicationId, 'requests');
-  const canViewRequests = await canCurrentAccountViewApplicationRoles(applicationId, { rootMode: mode === 'root' });
+  const canViewRequests = await canCurrentAccountViewApplicationRoles(applicationId);
   if (!canViewRequests) notFound();
 
   const requests = await getAllRequests({ type: 'applicationRoleRequest', application: applicationId });

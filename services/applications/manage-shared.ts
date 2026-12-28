@@ -297,23 +297,6 @@ export async function resolveAvailableApplicationId(input: {
   }
 }
 
-export async function canCurrentAccountUseRootApplicationMode(
-  additionalPermissionNames: readonly string[] = [],
-): Promise<boolean> {
-  return hasAnyRootApplicationPermission([
-    ROOT_APPLICATION_VIEW_PERMISSION,
-    ...additionalPermissionNames,
-  ]);
-}
-
-export async function canAccessRootApplicationMode(
-  rootMode?: boolean,
-  additionalPermissionNames: readonly string[] = [],
-): Promise<boolean> {
-  if (!rootMode) return true;
-  return canCurrentAccountUseRootApplicationMode(additionalPermissionNames);
-}
-
 export function extractPermissionNames(raw: unknown): string[] {
   if (!Array.isArray(raw)) return [];
   const out: string[] = [];
@@ -355,26 +338,10 @@ export async function getCurrentScopedApplicationPermissionNames(
 export async function canCurrentAccountAccessApplicationByBase(
   appId: string,
   appBases: readonly ApplicationPermissionBase[],
-  rootPermissionName: string,
-  fallbackRootPermissionName?: string,
-  options?: { rootMode?: boolean },
 ): Promise<boolean> {
   const accountId = await getActiveAccountId();
   if (!accountId) return false;
-
-  const [hasRootPermission, permissionNames] = await Promise.all([
-    options?.rootMode === true && fallbackRootPermissionName
-      ? Promise.all([
-          hasRootApplicationPermission(rootPermissionName),
-          hasRootApplicationPermission(fallbackRootPermissionName),
-        ]).then((results) => results.some(Boolean))
-      : options?.rootMode === true
-        ? hasRootApplicationPermission(rootPermissionName)
-        : Promise.resolve(false),
-    getCurrentScopedApplicationPermissionNames(accountId, appBases),
-  ]);
-
-  if (hasRootPermission) return true;
+  const permissionNames = await getCurrentScopedApplicationPermissionNames(accountId, appBases);
   return hasApplicationPermission(accountId, appId, permissionNames);
 }
 
@@ -552,5 +519,3 @@ export async function isApplicationOwnerForAccount(accountId: string, appId: str
 
   return ownerRoleRows.some((row) => ownerRoleKeys.has(row.roleId.trim().toLowerCase()));
 }
-
-export type ApplicationRootModeOption = { rootMode?: boolean };

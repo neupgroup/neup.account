@@ -3,8 +3,7 @@
 
 Server-rendered application detail page for the `/application` route.
 
-Back-navigation and management links preserve `mode=root` so direct root-mode
-entry stays in the same server-rendered context.
+Back-navigation and management links preserve the selected working profile.
 
 ::end
 */
@@ -40,7 +39,6 @@ const statusVariant: Record<string, 'default' | 'secondary' | 'destructive' | 'o
 
 type Props = {
   applicationId: string;
-  mode?: string;
   workingProfile?: string;
 };
 
@@ -55,11 +53,11 @@ function getManagementCardIcon(key: string): 'configuration' | 'application' | '
   return 'developmentLogs';
 }
 
-export async function ApplicationDetailPage({ applicationId, mode, workingProfile }: Props) {
-  const queryContext = { ...(mode ? { mode } : {}), ...(workingProfile ? { workingProfile } : {}) };
+export async function ApplicationDetailPage({ applicationId, workingProfile }: Props) {
+  const queryContext = workingProfile ? { workingProfile } : {};
   const listParams = new URLSearchParams(queryContext);
   const applicationListHref = listParams.size ? `/application?${listParams.toString()}` : '/application';
-  const pageData = await getApplicationDetailPageData(applicationId, { rootMode: mode === 'root' });
+  const pageData = await getApplicationDetailPageData(applicationId);
   if (!pageData) notFound();
   const { details, userStats, logPermissions, permissions } = pageData;
 
@@ -190,7 +188,6 @@ export async function ApplicationDetailPage({ applicationId, mode, workingProfil
               <CardGroupItem
                 key={label}
                 href={applicationHref('/application/users', applicationId, {
-                  ...(mode ? { mode } : {}),
                   ...(activeSince ? { activeSince } : {}),
                 })}
                 className="min-h-32 items-start"

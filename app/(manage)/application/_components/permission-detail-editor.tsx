@@ -35,14 +35,12 @@ type Props = {
   appId: string;
   permission: AppPermission;
   canManage: boolean;
-  mode?: string;
 };
 
 export function PermissionDetailEditor({
   appId,
   permission,
   canManage,
-  mode,
 }: Props) {
   const router = useRouter();
   const workingProfile = useSearchParams().get('workingProfile')?.trim();
@@ -88,7 +86,7 @@ export function PermissionDetailEditor({
     }
 
     toast({ title: 'Permission removed' });
-    router.push(applicationHref('/application/permissions', appId, { ...(mode ? { mode } : {}), ...(workingProfile ? { workingProfile } : {}) }));
+    router.push(applicationHref('/application/permissions', appId, { ...(workingProfile ? { workingProfile } : {}) }));
   };
 
   return (
@@ -155,7 +153,7 @@ export function PermissionDetailEditor({
         ) : null}
 
         <div className="flex justify-end gap-2">
-        <BackButton backsTo={applicationHref('/application/permissions', appId, { mode, ...(workingProfile ? { workingProfile } : {}) })} className="mr-auto" />
+        <BackButton backsTo={applicationHref('/application/permissions', appId, { ...(workingProfile ? { workingProfile } : {}) })} className="mr-auto" />
           <Button
             htmlType="button"
             type="outlined" variant="danger"

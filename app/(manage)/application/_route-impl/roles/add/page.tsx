@@ -4,7 +4,6 @@ import {
   canCurrentAccountManageApplicationRoles,
   getApplicationAuthzConfig,
   getApplicationDetailsForViewerV2,
-  logRootApplicationActivity,
 } from '@/services/applications/manage';
 import { BackButton } from '@neup/components/elements/backButton';
 import { TitleSet } from '@neup/components/elements/titleset';
@@ -15,24 +14,23 @@ import { applicationHref, getQueryParam } from '@/app/(manage)/application/_lib/
 import { toApplicationAuthzDefinitionOptions } from '@/services/applications/authz-config';
 
 type Props = {
-  searchParams: Promise<{ application?: string | string[]; mode?: string; workingProfile?: string }>;
+  searchParams: Promise<{ application?: string | string[]; workingProfile?: string }>;
 };
 
 export default async function AddRoleQueryPage({ searchParams }: Props) {
-  const { application, mode, workingProfile } = await searchParams;
+  const { application, workingProfile } = await searchParams;
   const applicationId = getQueryParam(application);
 
   if (applicationId) notFound();
   notFound();
 }
 
-export async function AddRolePage({ applicationId, mode, workingProfile }: { applicationId: string; mode?: string; workingProfile?: string }) {
-  const routeContext = { ...(mode ? { mode } : {}), ...(workingProfile ? { workingProfile } : {}) };
-  const details = await getApplicationDetailsForViewerV2(applicationId, { rootMode: mode === 'root' });
+export async function AddRolePage({ applicationId, workingProfile }: { applicationId: string; workingProfile?: string }) {
+  const routeContext = workingProfile ? { workingProfile } : {};
+  const details = await getApplicationDetailsForViewerV2(applicationId);
   if (!details) notFound();
-  if (mode === 'root') await logRootApplicationActivity(applicationId, 'roles/add');
 
-  const canManageRoles = await canCurrentAccountManageApplicationRoles(applicationId, { rootMode: mode === 'root' });
+  const canManageRoles = await canCurrentAccountManageApplicationRoles(applicationId);
   if (!canManageRoles) {
     return (
       <div className="grid gap-8">
@@ -50,7 +48,7 @@ export async function AddRolePage({ applicationId, mode, workingProfile }: { app
   }
 
   if (details.usePermissionFrom) {
-    return <SharedPermissionNotice appId={applicationId} sourceId={details.usePermissionFrom} mode={mode} />;
+    return <SharedPermissionNotice appId={applicationId} sourceId={details.usePermissionFrom} />;
   }
 
   const authzConfig = await getApplicationAuthzConfig(applicationId);

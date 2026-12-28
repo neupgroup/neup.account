@@ -45,7 +45,6 @@ type Props = {
   appId: string;
   initialPermissions: AppPermission[];
   canManage: boolean;
-  mode?: string;
 };
 
 type PermissionSearchFilters = {
@@ -109,7 +108,6 @@ export function PermissionPanel({
   appId,
   initialPermissions,
   canManage,
-  mode,
 }: Props) {
   const router = useRouter();
   const workingProfile = useSearchParams().get('workingProfile')?.trim();
@@ -178,7 +176,7 @@ export function PermissionPanel({
     const createdPermission = result.permission;
     if (result.existing) {
       setAddOpen(false);
-      redirectInApp(router, applicationHref(permissionDetailPath(createdPermission.id), appId, { mode, ...(workingProfile ? { workingProfile } : {}) }));
+      redirectInApp(router, applicationHref(permissionDetailPath(createdPermission.id), appId, { ...(workingProfile ? { workingProfile } : {}) }));
       return;
     }
 
@@ -191,7 +189,7 @@ export function PermissionPanel({
     setAddStatus('');
     setAddOpen(false);
     toast({ title: 'Permission created' });
-    redirectInApp(router, applicationHref(permissionDetailPath(createdPermission.id), appId, { mode, ...(workingProfile ? { workingProfile } : {}) }));
+    redirectInApp(router, applicationHref(permissionDetailPath(createdPermission.id), appId, { ...(workingProfile ? { workingProfile } : {}) }));
   };
 
   return (
@@ -224,7 +222,7 @@ export function PermissionPanel({
             return (
               <CardGroupItem
                 key={permission.id}
-                href={applicationHref(permissionDetailPath(permission.id), appId, { mode, ...(workingProfile ? { workingProfile } : {}) })}
+                href={applicationHref(permissionDetailPath(permission.id), appId, { ...(workingProfile ? { workingProfile } : {}) })}
                 className="items-start"
               >
                 <div className="flex w-full min-w-0 items-start gap-4">

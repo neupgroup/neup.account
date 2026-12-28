@@ -81,7 +81,6 @@ import {
   APPLICATION_MUTATION_BASES,
   APPLICATION_VIEW_BASES,
   applicationAuthzDefinitionTupleSchema,
-  canAccessRootApplicationMode,
   canCurrentAccountAccessApplicationByBase,
   createApplicationSchema,
   extractPermissionNames,
@@ -107,7 +106,6 @@ import {
   saveSecretSchema,
   tokenFieldSet,
   updateApplicationStatusSchema,
-  type ApplicationRootModeOption,
 } from '@/services/applications/manage-shared';
 import {
   canCurrentAccountClearApplicationDevLogs,

@@ -6,7 +6,6 @@ import {
   canCurrentAccountResetApplicationRolePush,
   canCurrentAccountViewApplicationRoles,
   getApplicationDetailsForViewerV2,
-  logRootApplicationActivity,
 } from '@/services/applications/manage';
 import { getAppDefaultRoleId, getAppRoles } from '@/services/applications/authz-manage';
 import { getAuthzWebhookUrl } from '@/services/applications/authz-webhook';
@@ -19,7 +18,7 @@ import { applicationHref, getQueryParam } from '@/app/(manage)/application/_lib/
 import { formMetadata } from '@neup/core/metadata';
 
 type Props = {
-  searchParams: Promise<{ application?: string | string[]; mode?: string; workingProfile?: string }>;
+  searchParams: Promise<{ application?: string | string[]; workingProfile?: string }>;
 };
 
 /**
@@ -43,14 +42,14 @@ type Props = {
  * ::end
  */
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const { application, mode, workingProfile } = await searchParams;
+  const { application, workingProfile } = await searchParams;
   const applicationId = getQueryParam(application);
 
   if (!applicationId) {
     return formMetadata({ title: 'Roles & Permissions, Application Management' });
   }
 
-  const details = await getApplicationDetailsForViewerV2(applicationId, { rootMode: mode === 'root' });
+  const details = await getApplicationDetailsForViewerV2(applicationId);
   return formMetadata({
     title: details?.name
       ? `Roles & Permissions, ${details.name} Management`
@@ -66,16 +65,15 @@ export default async function ApplicationRolesQueryPage({ searchParams }: Props)
   notFound();
 }
 
-export async function ApplicationRolesPage({ applicationId, mode, workingProfile }: { applicationId: string; mode?: string; workingProfile?: string }) {
-  const routeContext = { ...(mode ? { mode } : {}), ...(workingProfile ? { workingProfile } : {}) };
-  const details = await getApplicationDetailsForViewerV2(applicationId, { rootMode: mode === 'root' });
+export async function ApplicationRolesPage({ applicationId, workingProfile }: { applicationId: string; workingProfile?: string }) {
+  const routeContext = workingProfile ? { workingProfile } : {};
+  const details = await getApplicationDetailsForViewerV2(applicationId);
   if (!details) notFound();
-  if (mode === 'root') await logRootApplicationActivity(applicationId, 'roles');
 
   const [canViewRoles, canManageRoles, canResetPush] = await Promise.all([
-    canCurrentAccountViewApplicationRoles(applicationId, { rootMode: mode === 'root' }),
-    canCurrentAccountManageApplicationRoles(applicationId, { rootMode: mode === 'root' }),
-    canCurrentAccountResetApplicationRolePush(applicationId, { rootMode: mode === 'root' }),
+    canCurrentAccountViewApplicationRoles(applicationId),
+    canCurrentAccountManageApplicationRoles(applicationId),
+    canCurrentAccountResetApplicationRolePush(applicationId),
   ]);
   if (!canViewRoles) {
     return (
@@ -99,7 +97,7 @@ export async function ApplicationRolesPage({ applicationId, mode, workingProfile
   }
 
   if (details.usePermissionFrom) {
-    return <SharedPermissionNotice appId={applicationId} sourceId={details.usePermissionFrom} mode={mode} />;
+    return <SharedPermissionNotice appId={applicationId} sourceId={details.usePermissionFrom} />;
   }
 
   const [roles, webhookUrl, defaultRoleId] = await Promise.all([

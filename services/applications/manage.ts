@@ -1,7 +1,6 @@
 'use server';
 
 import {
-  canCurrentAccountUseRootApplicationMode as canCurrentAccountUseRootApplicationModeImpl,
   canCurrentAccountCreateApplication as canCurrentAccountCreateApplicationImpl,
   hasRootApplicationPermission as hasRootApplicationPermissionImpl,
   isApplicationOwnerForAccount as isApplicationOwnerForAccountImpl,
@@ -77,7 +76,6 @@ import {
   getApplicationDevLogsPaginated as getApplicationDevLogsPaginatedImpl,
   clearApplicationDevLogs as clearApplicationDevLogsImpl,
   getApplicationLogPermissions as getApplicationLogPermissionsImpl,
-  logRootApplicationActivity as logRootApplicationActivityImpl,
 } from '@/services/applications/manage-logs';
 
 export type { ApplicationDetailsForViewer } from '@/services/applications/manage-core';
@@ -86,9 +84,6 @@ export type { AppAccessEntry, AppOwnerEntry, AppOwnershipData, AppStatusLogEntry
 export type { ApplicationDevLogEntry, ApplicationDevLogsPage } from '@/services/applications/manage-logs';
 export type { ApplicationUserStats, AppRoleOption, AppUserConnectionDetails, AppUserEntry, AppUsersPage, AppUserSortKey, AppUserStatus } from '@/services/applications/manage-users';
 
-export async function canCurrentAccountUseRootApplicationMode(...args: Parameters<typeof canCurrentAccountUseRootApplicationModeImpl>): Promise<Awaited<ReturnType<typeof canCurrentAccountUseRootApplicationModeImpl>>> {
-  return canCurrentAccountUseRootApplicationModeImpl(...args);
-}
 
 export async function canCurrentAccountCreateApplication(...args: Parameters<typeof canCurrentAccountCreateApplicationImpl>): Promise<Awaited<ReturnType<typeof canCurrentAccountCreateApplicationImpl>>> {
   return canCurrentAccountCreateApplicationImpl(...args);
@@ -316,8 +311,4 @@ export async function clearApplicationDevLogs(...args: Parameters<typeof clearAp
 
 export async function getApplicationLogPermissions(...args: Parameters<typeof getApplicationLogPermissionsImpl>): Promise<Awaited<ReturnType<typeof getApplicationLogPermissionsImpl>>> {
   return getApplicationLogPermissionsImpl(...args);
-}
-
-export async function logRootApplicationActivity(...args: Parameters<typeof logRootApplicationActivityImpl>): Promise<Awaited<ReturnType<typeof logRootApplicationActivityImpl>>> {
-  return logRootApplicationActivityImpl(...args);
 }

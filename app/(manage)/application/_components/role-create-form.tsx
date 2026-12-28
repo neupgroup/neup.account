@@ -67,7 +67,7 @@ export function RoleCreateForm({ appId, applicableForOptions }: Props) {
     }
 
     toast({ title: 'Role created' });
-    redirectInApp(router, applicationHref(`/application/roles/${result.role.id}`, appId, { mode: 'root', ...(workingProfile ? { workingProfile } : {}) }));
+    redirectInApp(router, applicationHref(`/application/roles/${result.role.id}`, appId, { ...(workingProfile ? { workingProfile } : {}) }));
     router.refresh();
   };
 
@@ -89,7 +89,7 @@ export function RoleCreateForm({ appId, applicableForOptions }: Props) {
       />
 
       <div className="flex justify-end gap-2">
-        <Button type="outlined" variant="primary" onClick={() => redirectInApp(router, applicationHref('/application/roles', appId, { mode: 'root', ...(workingProfile ? { workingProfile } : {}) }))} htmlType="button">
+        <Button type="outlined" variant="primary" onClick={() => redirectInApp(router, applicationHref('/application/roles', appId, { ...(workingProfile ? { workingProfile } : {}) }))} htmlType="button">
           Cancel
         </Button>
         <Button variant="primary" type="solid" onClick={handleSubmit} disabled={pending || !name.trim()} htmlType="button">

@@ -5,7 +5,6 @@ import { useSearchParams } from 'next/navigation';
 import type { ComponentProps } from 'react';
 import { Suspense } from 'react';
 import { appendFlowParamsObject, getFlowParams } from '@/inapp/auth/callbacks';
-import { appendApplicationRootMode } from '@/app/(manage)/application/_lib/application-mode';
 import { appendStickyQueryParams } from '@neup/core/helpers/link/navigation';
 
 type FlowLinkProps = ComponentProps<typeof Link>;
@@ -13,15 +12,12 @@ type FlowLinkProps = ComponentProps<typeof Link>;
 function FlowLinkInner({ href, ...props }: FlowLinkProps) {
   const searchParams = useSearchParams();
   const flowParams = getFlowParams(searchParams);
-  const mode = searchParams.get('mode');
-
   const hrefString = typeof href === 'string' ? href : href.toString();
-  const finalHref = appendApplicationRootMode(
-    appendStickyQueryParams(
-      appendFlowParamsObject(hrefString, flowParams),
-      searchParams,
-    ),
-    mode,
+  const stickyParams = new URLSearchParams(searchParams.toString());
+  if (stickyParams.get('mode') === 'root') stickyParams.delete('mode');
+  const finalHref = appendStickyQueryParams(
+    appendFlowParamsObject(hrefString, flowParams),
+    stickyParams,
   );
 
   return <Link href={finalHref} {...props} />;

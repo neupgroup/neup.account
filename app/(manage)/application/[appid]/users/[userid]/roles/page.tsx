@@ -8,7 +8,6 @@ type Props = {
 
 export default async function ApplicationUserRolesCanonicalPage({ params, searchParams }: Props) {
   const { appid, userid } = await params;
-  const { mode } = await searchParams;
   const { workingProfile } = await searchParams;
-  return ApplicationUserRolesPage({ applicationId: appid, connId: userid, mode: getQueryParam(mode), workingProfile: getQueryParam(workingProfile) });
+  return ApplicationUserRolesPage({ applicationId: appid, connId: userid, workingProfile: getQueryParam(workingProfile) });
 }

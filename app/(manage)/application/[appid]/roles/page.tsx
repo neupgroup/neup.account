@@ -5,13 +5,12 @@ import { getApplicationDetailsForViewerV2 } from '@/services/applications/manage
 
 type Props = {
   params: Promise<{ appid: string }>;
-  searchParams: Promise<{ mode?: string; workingProfile?: string }>;
+  searchParams: Promise<{ workingProfile?: string }>;
 };
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { appid } = await params;
-  const { mode } = await searchParams;
-  const details = await getApplicationDetailsForViewerV2(appid, { rootMode: mode === 'root' });
+  const details = await getApplicationDetailsForViewerV2(appid);
   return formMetadata({
     title: details?.name
       ? `Roles & Permissions, ${details.name} Management`
@@ -21,6 +20,6 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
 
 export default async function ApplicationRolesCanonicalPage({ params, searchParams }: Props) {
   const { appid } = await params;
-  const { mode, workingProfile } = await searchParams;
-  return ApplicationRolesPage({ applicationId: appid, mode, workingProfile });
+  const { workingProfile } = await searchParams;
+  return ApplicationRolesPage({ applicationId: appid, workingProfile });
 }

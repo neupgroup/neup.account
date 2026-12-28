@@ -1,12 +1,10 @@
-import { forbidden, notFound } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import {
-  canCurrentAccountUseRootApplicationMode,
   canCurrentAccountManageApplicationRoles,
   canCurrentAccountUpdateApplicationConfig,
   canCurrentAccountViewApplicationConfig,
   getApplicationDetailsForViewerV2,
   getAppConfigData,
-  logRootApplicationActivity,
 } from '@/services/applications/manage';
 import { BackButton } from '@neup/components/elements/backButton';
 import { TitleSet } from '@neup/components/elements/titleset';
@@ -18,37 +16,29 @@ import { getAppPermissionSourceSettings } from '@/services/applications/authz-ma
 import { getQueryParam } from '@/app/(manage)/application/_lib/query-param';
 
 type Props = {
-  searchParams: Promise<{ application?: string | string[]; mode?: string }>;
+  searchParams: Promise<{ application?: string | string[] }>;
 };
 
 export default async function ApplicationConfigQueryPage({ searchParams }: Props) {
-  const { application, mode } = await searchParams;
+  const { application } = await searchParams;
   const applicationId = getQueryParam(application);
 
   if (applicationId) notFound();
   notFound();
 }
 
-export async function ApplicationConfigPage({ applicationId, mode, workingProfile }: { applicationId: string; mode?: string; workingProfile?: string }) {
-  const rootMode = mode === 'root';
+export async function ApplicationConfigPage({ applicationId, workingProfile }: { applicationId: string; workingProfile?: string }) {
   const returnParams = new URLSearchParams();
-  if (mode) returnParams.set('mode', mode);
   if (workingProfile) returnParams.set('workingProfile', workingProfile);
   const applicationHrefQuery = returnParams.toString();
   const applicationListHref = applicationHrefQuery ? `/application?${applicationHrefQuery}` : '/application';
 
-  if (rootMode) {
-    const canUseRootMode = await canCurrentAccountUseRootApplicationMode();
-    if (!canUseRootMode) forbidden();
-  }
-
-  const details = await getApplicationDetailsForViewerV2(applicationId, { rootMode });
+  const details = await getApplicationDetailsForViewerV2(applicationId);
   if (!details) notFound();
-  if (rootMode) await logRootApplicationActivity(applicationId, 'config');
 
   const [canViewConfig, canUpdateConfig] = await Promise.all([
-    canCurrentAccountViewApplicationConfig(applicationId, { rootMode }),
-    canCurrentAccountUpdateApplicationConfig(applicationId, { rootMode }),
+    canCurrentAccountViewApplicationConfig(applicationId),
+    canCurrentAccountUpdateApplicationConfig(applicationId),
   ]);
 
   if (!canViewConfig) {
@@ -68,9 +58,9 @@ export async function ApplicationConfigPage({ applicationId, mode, workingProfil
   }
 
   const [config, permissionSource, canManagePermissions] = await Promise.all([
-    getAppConfigData(applicationId, { rootMode }),
+    getAppConfigData(applicationId),
     getAppPermissionSourceSettings(applicationId),
-    canCurrentAccountManageApplicationRoles(applicationId, { rootMode }),
+    canCurrentAccountManageApplicationRoles(applicationId),
   ]);
   if (!config) notFound();
 

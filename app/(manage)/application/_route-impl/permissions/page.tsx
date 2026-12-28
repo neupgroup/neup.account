@@ -5,7 +5,6 @@ import {
   canCurrentAccountManageApplicationRoles,
   canCurrentAccountViewApplicationRoles,
   getApplicationDetailsForViewerV2,
-  logRootApplicationActivity,
 } from '@/services/applications/manage';
 import { PermissionSourceForm } from '@/app/(manage)/application/_components/permission-source-form';
 import { getAppPermissions, getAppPermissionSourceSettings } from '@/services/applications/authz-manage';
@@ -34,7 +33,7 @@ This page loads the target application, checks permission-management access, and
 */
 
 type Props = {
-  searchParams: Promise<{ application?: string | string[]; permission?: string | string[]; mode?: string }>;
+  searchParams: Promise<{ application?: string | string[]; permission?: string | string[] }>;
 };
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
@@ -46,7 +45,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     return formMetadata({ title: 'Permissions, Application Management' });
   }
 
-  const details = await getApplicationDetailsForViewerV2(applicationId, { rootMode: resolvedSearchParams.mode === 'root' });
+  const details = await getApplicationDetailsForViewerV2(applicationId);
   if (!permissionId) {
     return formMetadata({
       title: details?.name ? `Permissions, ${details.name} Management` : 'Permissions, Application Management',
@@ -76,22 +75,19 @@ export default async function ApplicationPermissionsQueryPage({ searchParams }: 
 export async function ApplicationPermissionsPage({
   applicationId,
   permissionId,
-  mode,
   workingProfile,
 }: {
   applicationId: string;
   permissionId?: string;
-  mode?: string;
   workingProfile?: string;
 }) {
-  const routeContext = { ...(mode ? { mode } : {}), ...(workingProfile ? { workingProfile } : {}) };
-  const details = await getApplicationDetailsForViewerV2(applicationId, { rootMode: mode === 'root' });
+  const routeContext = workingProfile ? { workingProfile } : {};
+  const details = await getApplicationDetailsForViewerV2(applicationId);
   if (!details) notFound();
-  if (mode === 'root') await logRootApplicationActivity(applicationId, 'permissions');
 
   const [canViewPermissions, canManagePermissions] = await Promise.all([
-    canCurrentAccountViewApplicationRoles(applicationId, { rootMode: mode === 'root' }),
-    canCurrentAccountManageApplicationRoles(applicationId, { rootMode: mode === 'root' }),
+    canCurrentAccountViewApplicationRoles(applicationId),
+    canCurrentAccountManageApplicationRoles(applicationId),
   ]);
 
   if (!canViewPermissions) {
@@ -116,7 +112,7 @@ export async function ApplicationPermissionsPage({
   }
 
   if (details.usePermissionFrom) {
-    return <SharedPermissionNotice appId={applicationId} sourceId={details.usePermissionFrom} mode={mode} />;
+    return <SharedPermissionNotice appId={applicationId} sourceId={details.usePermissionFrom} />;
   }
 
   const permissions = await getAppPermissions(applicationId);
@@ -142,7 +138,6 @@ export async function ApplicationPermissionsPage({
           appId={applicationId}
           permission={permission}
           canManage={canManagePermissions && !source?.usePermissionFrom}
-          mode={mode}
         />
       </div>
     );
@@ -166,7 +161,6 @@ export async function ApplicationPermissionsPage({
         appId={applicationId}
         initialPermissions={permissions}
         canManage={canManagePermissions && !source?.usePermissionFrom}
-        mode={mode}
       />
     </div>
   );

@@ -3,7 +3,6 @@ import { withWorkingProfile } from '@/app/(manage)/manage/working-profile-href';
 import { FlowLink } from '@/components/flow-link';
 import { notFound } from 'next/navigation';
 import { Button } from '@neup/components/ui/button';
-import { Badge } from '@neup/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@neup/components/ui/card';
 import { getConnectedApplicationDetails } from '@/services/applications/connections-view';
 import { AppWindow, Building, BarChart, Share2, ExternalLink, ChevronRight, type LucideIcon } from '@/components/icons';
@@ -52,13 +51,6 @@ function LinkOrDisabledButton({
   );
 }
 
-const statusVariant: Record<string, 'default' | 'secondary' | 'destructive' | 'outline'> = {
-  active: 'default',
-  development: 'secondary',
-  rejected: 'destructive',
-  blocked: 'destructive',
-};
-
 export default async function ApplicationDetailPage({ params, workingProfile, accountId }: ApplicationDetailPageProps) {
   const { id } = await params;
   const details = await getConnectedApplicationDetails(accountId, id);
@@ -93,14 +85,6 @@ export default async function ApplicationDetailPage({ params, workingProfile, ac
           <div>
             <div className="flex items-center gap-2 flex-wrap">
               <h1 className="font-bold tracking-tight text-2xl leading-8">{details.name}</h1>
-              {details.isRootViewer && details.status && (
-                <Badge variant={statusVariant[details.status] ?? 'outline'} className="capitalize">
-                  {details.status}
-                </Badge>
-              )}
-              {details.isRootViewer && details.isInternal && (
-                <Badge variant="outline">Internal</Badge>
-              )}
             </div>
             <p className="text-sm leading-6 text-muted-foreground">{details.description || 'No description available.'}</p>
             {details.website && (

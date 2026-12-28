@@ -89,7 +89,6 @@ import {
   APPLICATION_MUTATION_BASES,
   APPLICATION_VIEW_BASES,
   applicationAuthzDefinitionTupleSchema,
-  canAccessRootApplicationMode,
   canCurrentAccountAccessApplicationByBase,
   getApplicationAuthorization,
   getApplicationRoleGrantsForAccount,
@@ -107,7 +106,6 @@ import {
   resolveApplicationAccessForAccount,
   responseAccessSet,
   tokenFieldSet,
-  type ApplicationRootModeOption,
 } from '@/services/applications/manage-shared';
 import {
   canCurrentAccountClearApplicationDevLogs,
@@ -310,7 +308,7 @@ export async function saveAppConfig(
  *
  * Returns the data needed to render the config page.
  */
-export async function getAppConfigData(appId: string, options?: { rootMode?: boolean }): Promise<{
+export async function getAppConfigData(appId: string): Promise<{
   hasSecretKey: boolean;
   access: ApplicationAccessField[];
   tokenFields: ApplicationAccessField[];
@@ -328,9 +326,8 @@ export async function getAppConfigData(appId: string, options?: { rootMode?: boo
 } | null> {
   const accountId = await getActiveAccountId();
   if (!accountId) return null;
-  if (!(await canAccessRootApplicationMode(options?.rootMode))) return null;
 
-  const canEdit = await canCurrentAccountViewApplicationConfig(appId, options);
+  const canEdit = await canCurrentAccountViewApplicationConfig(appId);
   if (!canEdit) return null;
 
   try {

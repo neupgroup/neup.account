@@ -9,7 +9,6 @@ import {
   clearApplicationDevLogs,
   getApplicationDetailsForViewerV2,
   getApplicationDevLogsPaginated,
-  logRootApplicationActivity,
 } from '@/services/applications/manage';
 import { applicationHref, getQueryParam } from '@/app/(manage)/application/_lib/query-param';
 import { LogsAccordion } from './logs-accordion';
@@ -20,7 +19,6 @@ type Props = {
     application?: string | string[];
     page?: string;
     pageSize?: string;
-    mode?: string;
     workingProfile?: string;
   }>;
 };
@@ -41,7 +39,6 @@ export async function ApplicationLogsPage({
   searchParams: {
     page?: string;
     pageSize?: string;
-    mode?: string;
     workingProfile?: string;
   };
 }) {
@@ -62,12 +59,10 @@ export async function ApplicationLogsPage({
   };
   const page = normalizePositiveInt(searchParams.page, DEFAULT_PAGE);
   const pageSize = normalizePageSize(searchParams.pageSize);
-  const mode = searchParams.mode?.trim();
   const workingProfile = searchParams.workingProfile?.trim();
-  const routeContext = { ...(mode ? { mode } : {}), ...(workingProfile ? { workingProfile } : {}) };
+  const routeContext = workingProfile ? { workingProfile } : {};
 
   const canonical = new URLSearchParams();
-  if (mode) canonical.set('mode', mode);
   if (workingProfile) canonical.set('workingProfile', workingProfile);
   canonical.set('page', String(page));
   canonical.set('pageSize', String(pageSize));
@@ -80,10 +75,9 @@ export async function ApplicationLogsPage({
     redirect(applicationHref('/application/logs', applicationId, Object.fromEntries(canonical.entries())));
   }
 
-  const details = await getApplicationDetailsForViewerV2(applicationId, { rootMode: mode === 'root' });
+  const details = await getApplicationDetailsForViewerV2(applicationId);
   if (!details) notFound();
-  if (mode === 'root') await logRootApplicationActivity(applicationId, 'logs');
-  const canClearDevLogs = await canCurrentAccountClearApplicationDevLogs(applicationId, { rootMode: mode === 'root' });
+  const canClearDevLogs = await canCurrentAccountClearApplicationDevLogs(applicationId);
 
   const logPage = await getApplicationDevLogsPaginated({ appId: applicationId, page, pageSize });
   if (logPage === null) notFound();

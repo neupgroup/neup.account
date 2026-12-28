@@ -7,16 +7,10 @@ import { Avatar, AvatarFallback, AvatarImage } from '@neup/components/ui/avatar'
 import {
   canCurrentAccountRemoveApplicationUser,
   canCurrentAccountUpdateApplicationUserRole,
-  canCurrentAccountUseRootApplicationMode,
   canCurrentAccountViewApplicationUsers,
   getApplicationDetailsForViewerV2,
   getApplicationUserConnectionDetails,
-  logRootApplicationActivity,
 } from '@/services/applications/manage';
-import {
-  ROOT_APPLICATION_ACCOUNT_VIEW_PERMISSION,
-  ROOT_APPLICATION_USER_VIEW_PERMISSION,
-} from '@/services/applications/permission-definitions';
 import { applicationHref, getQueryParam } from '@/app/(manage)/application/_lib/query-param';
 import { FlowLink } from '@/components/flow-link';
 
@@ -24,7 +18,6 @@ type Props = {
   params: Promise<{ connId: string }>;
   searchParams: Promise<{
     application?: string | string[];
-    mode?: string;
     query?: string;
     role?: string;
     status?: string;
@@ -46,7 +39,6 @@ export default async function ApplicationUserDetailsQueryPage({ params, searchPa
 export async function ApplicationUserDetailsPage({
   appId,
   connId,
-  mode,
   query,
   role,
   status,
@@ -56,7 +48,6 @@ export async function ApplicationUserDetailsPage({
 }: {
   appId: string;
   connId: string;
-  mode?: string;
   query?: string;
   role?: string;
   status?: string;
@@ -64,31 +55,18 @@ export async function ApplicationUserDetailsPage({
   sort?: string;
   workingProfile?: string;
 }) {
-  const routeContext = { ...(mode ? { mode } : {}), ...(workingProfile ? { workingProfile } : {}) };
-  if (
-    mode === 'root' &&
-    !(await canCurrentAccountUseRootApplicationMode([
-      ROOT_APPLICATION_ACCOUNT_VIEW_PERMISSION,
-      ROOT_APPLICATION_USER_VIEW_PERMISSION,
-    ]))
-  ) {
-    forbidden();
-  }
+  const routeContext = workingProfile ? { workingProfile } : {};
 
   const [applicationDetails, details] = await Promise.all([
-    getApplicationDetailsForViewerV2(appId, {
-      rootMode: mode === 'root',
-      rootPermissionNames: [ROOT_APPLICATION_ACCOUNT_VIEW_PERMISSION, ROOT_APPLICATION_USER_VIEW_PERMISSION],
-    }),
-    getApplicationUserConnectionDetails({ appId, connectionId: connId, rootMode: mode === 'root' }),
+    getApplicationDetailsForViewerV2(appId),
+    getApplicationUserConnectionDetails({ appId, connectionId: connId }),
   ]);
 
   if (!applicationDetails || !details) notFound();
-  if (mode === 'root') await logRootApplicationActivity(appId, `users/${connId}`);
   const [canViewUsers, canUpdateUserRole, canRemoveUser] = await Promise.all([
-    canCurrentAccountViewApplicationUsers(appId, { rootMode: mode === 'root' }),
-    canCurrentAccountUpdateApplicationUserRole(appId, { rootMode: mode === 'root' }),
-    canCurrentAccountRemoveApplicationUser(appId, { rootMode: mode === 'root' }),
+    canCurrentAccountViewApplicationUsers(appId),
+    canCurrentAccountUpdateApplicationUserRole(appId),
+    canCurrentAccountRemoveApplicationUser(appId),
   ]);
   if (!canViewUsers) forbidden();
 

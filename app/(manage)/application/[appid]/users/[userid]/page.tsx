@@ -3,7 +3,6 @@ import { ApplicationUserDetailsPage } from '@/app/(manage)/application/_route-im
 type Props = {
   params: Promise<{ appid: string; userid: string }>;
   searchParams: Promise<{
-    mode?: string;
     query?: string;
     role?: string;
     status?: string;
@@ -15,11 +14,10 @@ type Props = {
 
 export default async function ApplicationUserDetailsCanonicalPage({ params, searchParams }: Props) {
   const { appid, userid } = await params;
-  const { mode, query, role, status, activeSince, sort, workingProfile } = await searchParams;
+  const { query, role, status, activeSince, sort, workingProfile } = await searchParams;
   return ApplicationUserDetailsPage({
     appId: appid,
     connId: userid,
-    mode,
     query,
     role,
     status,

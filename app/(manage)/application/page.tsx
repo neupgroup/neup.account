@@ -1,16 +1,11 @@
 import type { Metadata } from 'next';
-import { forbidden, notFound } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import { getApplicationsManagePageData } from '@/services/applications/form-actions';
 import { Alert, AlertDescription, AlertTitle } from '@neup/components/ui/alert';
 import { AlertTriangle } from '@/components/icons';
 import { Suspense } from 'react';
 import { ApplicationsPillView } from '@/app/(manage)/application/_components/applications-pill-view';
-import {
-  getApplicationMode,
-  getApplicationOverviewTab,
-  getQueryParam,
-} from '@/app/(manage)/application/_lib/query-param';
-import { canCurrentAccountUseRootApplicationMode } from '@/services/applications/manage';
+import { getQueryParam } from '@/app/(manage)/application/_lib/query-param';
 import { formMetadata } from '@neup/core/metadata';
 import { CardGroupSkeleton } from '@/components/ui/card-group';
 
@@ -19,68 +14,37 @@ import { CardGroupSkeleton } from '@/components/ui/card-group';
 
 Server entry for the `/application` route.
 
-The page treats `mode=root` as a server-side access mode only. Overview tab
-selection uses the separate `tab` query parameter so direct URL loads do not
-depend on client-only search-param state. The application list suspense
-fallback renders a stable skeleton instead of `null` so deep links never show
-a blank content area while client query-param helpers hydrate.
+The application list suspense fallback renders a stable skeleton while the
+development applications load.
 
 ::end
 */
 
 type Props = {
-  searchParams: Promise<{ application?: string | string[]; mode?: string; tab?: string; workingProfile?: string }>;
+  searchParams: Promise<{ application?: string | string[]; workingProfile?: string }>;
 };
 
 function ApplicationsPillViewSkeleton() {
   return (
     <div className="grid gap-6" aria-busy="true" aria-label="Loading applications">
-      <div className="flex flex-wrap items-center gap-2">
-        {['Using', 'Development', 'Root'].map((label, index) => (
-          <div
-            key={label}
-            className={[
-              'h-8 rounded-full border px-4',
-              index === 0 ? 'w-20 bg-muted' : 'w-28 bg-muted/50',
-            ].join(' ')}
-          />
-        ))}
-      </div>
       <CardGroupSkeleton count={3} />
     </div>
   );
 }
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const resolvedSearchParams = await searchParams;
-  const rootMode = getApplicationMode(resolvedSearchParams.mode) === 'root';
-
-  if (rootMode) {
-    const canUseRootMode = await canCurrentAccountUseRootApplicationMode();
-    if (!canUseRootMode) {
-      return formMetadata({ title: 'Application Management' });
-    }
-  }
-
+  await searchParams;
   return formMetadata({ title: 'Application Management' });
 }
 
 export default async function ApplicationsManagePage({ searchParams }: Props) {
   const resolvedSearchParams = await searchParams;
   const applicationId = getQueryParam(resolvedSearchParams.application);
-  const mode = getApplicationMode(resolvedSearchParams.mode);
-  const rootMode = mode === 'root';
-  const initialTab = getApplicationOverviewTab(resolvedSearchParams.tab, resolvedSearchParams.mode);
   const workingProfile = resolvedSearchParams.workingProfile?.trim() || undefined;
-
-  if (rootMode) {
-    const canUseRootMode = await canCurrentAccountUseRootApplicationMode();
-    if (!canUseRootMode) forbidden();
-  }
 
   if (applicationId) notFound();
 
-  const pageData = await getApplicationsManagePageData({ rootMode });
+  const pageData = await getApplicationsManagePageData();
   if (!pageData) notFound();
 
   const { sections, canCreateApplication, hasPartialError } = pageData;
@@ -115,7 +79,6 @@ export default async function ApplicationsManagePage({ searchParams }: Props) {
           <ApplicationsPillView
             sections={sections}
             canCreateApplication={canCreateApplication}
-            initialTab={initialTab}
             workingProfile={workingProfile}
           />
         </Suspense>

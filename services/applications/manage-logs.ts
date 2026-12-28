@@ -89,7 +89,6 @@ import {
   APPLICATION_MUTATION_BASES,
   APPLICATION_VIEW_BASES,
   applicationAuthzDefinitionTupleSchema,
-  canAccessRootApplicationMode,
   canCurrentAccountAccessApplicationByBase,
   getApplicationAuthorization,
   getApplicationRoleGrantsForAccount,
@@ -107,7 +106,6 @@ import {
   resolveApplicationAccessForAccount,
   responseAccessSet,
   tokenFieldSet,
-  type ApplicationRootModeOption,
 } from '@/services/applications/manage-shared';
 import {
   canCurrentAccountClearApplicationDevLogs,
@@ -246,23 +244,12 @@ export async function clearApplicationDevLogs(appId: string): Promise<{ success:
   }
 }
 
-export async function getApplicationLogPermissions(appId: string, options?: ApplicationRootModeOption): Promise<{
+export async function getApplicationLogPermissions(appId: string): Promise<{
   canViewLogs: boolean;
   canViewDevLogs: boolean;
 }> {
   return {
-    canViewLogs: await canCurrentAccountViewApplicationLogs(appId, options),
-    canViewDevLogs: await canCurrentAccountViewApplicationDevLogs(appId, options),
+    canViewLogs: await canCurrentAccountViewApplicationLogs(appId),
+    canViewDevLogs: await canCurrentAccountViewApplicationDevLogs(appId),
   };
-}
-
-export async function logRootApplicationActivity(appId: string, page: string): Promise<void> {
-  const accountId = await getActiveAccountId();
-  if (!accountId) return;
-  if (!(await hasRootApplicationPermission(ROOT_APPLICATION_VIEW_PERMISSION))) return;
-
-  const normalizedPage = page.trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 80);
-  if (!normalizedPage) return;
-
-  await logActivity(appId, `Root application access: ${normalizedPage}`, 'Success', undefined, accountId);
 }

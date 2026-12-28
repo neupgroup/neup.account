@@ -13,13 +13,12 @@ type RoleSelectorProps = {
   roles: AppRoleOption[];
   currentRoleIds: string[];
   pendingRoleIds: string[];
-  rootMode?: boolean;
 };
 
 const INITIAL_VISIBLE = 10;
 const LOAD_MORE_COUNT = 10;
 
-export function RoleSelector({ appId, connectionId, roles, currentRoleIds, pendingRoleIds, rootMode }: RoleSelectorProps) {
+export function RoleSelector({ appId, connectionId, roles, currentRoleIds, pendingRoleIds }: RoleSelectorProps) {
   const manageableRoleIdSet = useMemo(() => new Set(roles.map((role) => role.id)), [roles]);
   const assignableRoleIdSet = useMemo(() => new Set(roles.filter((role) => role.assignable).map((role) => role.id)), [roles]);
   const [query, setQuery] = useState('');
@@ -78,7 +77,7 @@ export function RoleSelector({ appId, connectionId, roles, currentRoleIds, pendi
     const nextAssignableRoleIds = nextSelectedRoleIds.filter((id) => assignableRoleIdSet.has(id));
 
     startTransition(async () => {
-      const result = await assignApplicationConnectionRole({ appId, connectionId, roleIds: nextAssignableRoleIds, rootMode });
+      const result = await assignApplicationConnectionRole({ appId, connectionId, roleIds: nextAssignableRoleIds });
       if (!result.success) {
         setMessage(result.error || 'Could not update roles.');
         return;

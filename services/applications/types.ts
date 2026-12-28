@@ -119,14 +119,14 @@ export type FlatAppItem = {
   name: string;
   slug?: string;
   icon?: string;
-  source: 'managed' | 'connected' | 'root';
-  status?: string;      // populated for Root section entries
+  source: 'managed' | 'connected';
+  status?: string;
   connectedAt?: string; // ISO string, populated for Using section entries
 };
 
 // ApplicationSection — one named group on the list page.
 export type ApplicationSection = {
-  label: 'Using' | 'Development' | 'Root';
+  label: 'Using' | 'Development';
   apps: FlatAppItem[];
   error?: boolean; // true when this section failed to load
 };
@@ -149,6 +149,5 @@ export type ApplicationDetailsV2 = {
   policies: ApplicationPolicyEntry[];
   endpoints: ApplicationEndpointConfig;
   canEdit: boolean;           // true for app owner/developer
-  isRootViewer: boolean;      // true when scoped root application view permission is held
   canDelete: boolean;         // true for app owner
 };

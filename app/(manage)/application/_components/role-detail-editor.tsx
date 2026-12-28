@@ -51,7 +51,6 @@ type Props = {
   defaultRoleId: string | null;
   canManage: boolean;
   applicableForOptions: ApplicationAuthzDefinitionOption[];
-  mode?: string;
   workingProfile?: string;
   editingInfo?: boolean;
 };
@@ -63,7 +62,6 @@ export function RoleDetailEditor({
   defaultRoleId: initialDefaultRoleId,
   canManage,
   applicableForOptions,
-  mode,
   workingProfile: initialWorkingProfile,
   editingInfo = false,
 }: Props) {
@@ -155,7 +153,7 @@ export function RoleDetailEditor({
     toast({ title: 'Role updated' });
     redirectInApp(
       router,
-      applicationHref(`/application/roles/${role.id}`, appId, { ...(mode ? { mode } : {}), ...(workingProfile ? { workingProfile } : {}) }),
+      applicationHref(`/application/roles/${role.id}`, appId, { ...(workingProfile ? { workingProfile } : {}) }),
     );
   };
 
@@ -188,7 +186,7 @@ export function RoleDetailEditor({
     }
 
     toast({ title: 'Role deleted' });
-    redirectInApp(router, applicationHref('/application/roles', appId, { ...(mode ? { mode } : { mode: 'root' }), ...(workingProfile ? { workingProfile } : {}) }));
+    redirectInApp(router, applicationHref('/application/roles', appId, { ...(workingProfile ? { workingProfile } : {}) }));
   };
 
   if (editingInfo) {
@@ -228,7 +226,7 @@ export function RoleDetailEditor({
         <div className="flex justify-end gap-2">
           <Button
             type="outlined" variant="primary"
-            onClick={() => redirectInApp(router, applicationHref(`/application/roles/${role.id}`, appId, { ...(mode ? { mode } : {}), ...(workingProfile ? { workingProfile } : {}) }))}
+            onClick={() => redirectInApp(router, applicationHref(`/application/roles/${role.id}`, appId, { ...(workingProfile ? { workingProfile } : {}) }))}
            htmlType="button">
             Cancel
           </Button>
@@ -370,11 +368,11 @@ export function RoleDetailEditor({
       </CardGroup>
 
       <div className="flex justify-end gap-2">
-        <BackButton backsTo={applicationHref('/application/roles', appId, { ...(mode ? { mode } : { mode: 'root' }), ...(workingProfile ? { workingProfile } : {}) })} className="mr-auto" />
+        <BackButton backsTo={applicationHref('/application/roles', appId, { ...(workingProfile ? { workingProfile } : {}) })} className="mr-auto" />
         <Button
           htmlType="button"
           type="outlined" variant="primary"
-          onClick={() => redirectInApp(router, applicationHref(`/application/roles/${role.id}/edit`, appId, { ...(mode ? { mode } : {}), ...(workingProfile ? { workingProfile } : {}) }))}
+          onClick={() => redirectInApp(router, applicationHref(`/application/roles/${role.id}/edit`, appId, { ...(workingProfile ? { workingProfile } : {}) }))}
         >
           Edit info
         </Button>

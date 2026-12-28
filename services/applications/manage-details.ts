@@ -89,15 +89,12 @@ import {
   APPLICATION_MUTATION_BASES,
   APPLICATION_VIEW_BASES,
   applicationAuthzDefinitionTupleSchema,
-  canAccessRootApplicationMode,
   canCurrentAccountAccessApplicationByBase,
   getApplicationAuthorization,
   getApplicationRoleGrantsForAccount,
   getCurrentScopedApplicationPermissionNames,
-  hasAnyRootApplicationPermission,
   hasAnyPermissionName,
   hasApplicationPermission,
-  hasRootApplicationPermission,
   normalizeAccess,
   normalizeEndpoints,
   normalizePolicies,
@@ -107,7 +104,6 @@ import {
   resolveApplicationAccessForAccount,
   responseAccessSet,
   tokenFieldSet,
-  type ApplicationRootModeOption,
 } from '@/services/applications/manage-shared';
 import {
   canCurrentAccountClearApplicationDevLogs,
@@ -147,16 +143,7 @@ export type ApplicationDetailPageData = {
 
 export async function getApplicationDetailsForViewerV2(
   appId: string,
-  options?: { rootMode?: boolean; rootPermissionNames?: readonly string[] },
 ): Promise<ApplicationDetailsV2 | null> {
-  const rootPermissionNames = options?.rootPermissionNames ?? [];
-  const [isRootViewer, canUseRootMode] = await Promise.all([
-    options?.rootMode === true
-      ? hasAnyRootApplicationPermission([ROOT_APPLICATION_VIEW_PERMISSION, ...rootPermissionNames])
-      : Promise.resolve(false),
-    canAccessRootApplicationMode(options?.rootMode, rootPermissionNames),
-  ]);
-  if (!canUseRootMode) return null;
 
   const activeAccountId = await getActiveAccountId();
   if (!activeAccountId) return null;
@@ -184,18 +171,14 @@ export async function getApplicationDetailsForViewerV2(
 
     if (!application) return null;
 
-    // Non-root users must have explicit access
-    if (!isRootViewer) {
-      const access = await resolveApplicationAccessForAccount(activeAccountId, appId);
-      // Also allow if they have an ApplicationConnection
-      const connection = personalAccountId
-        ? await prisma.connection.findUnique({
-            where: { accountId_appId: { accountId: personalAccountId, appId } },
-            select: { accountId: true },
-          })
-        : null;
-      if (!access.canView && !connection) return null;
-    }
+    const access = await resolveApplicationAccessForAccount(activeAccountId, appId);
+    const connection = personalAccountId
+      ? await prisma.connection.findUnique({
+          where: { accountId_appId: { accountId: personalAccountId, appId } },
+          select: { accountId: true },
+        })
+      : null;
+    if (!access.canView && !connection) return null;
 
     // Fetch connection info for the personal account
     const connectionRow = personalAccountId
@@ -206,13 +189,7 @@ export async function getApplicationDetailsForViewerV2(
       : null;
 
     const [canDelete, accessForAccount] = await Promise.all([
-      (async () => {
-        const isRootDeleter = options?.rootMode === true
-          ? await hasRootApplicationPermission(ROOT_APPLICATION_DELETE_PERMISSION)
-          : false;
-        if (isRootDeleter) return true;
-        return hasApplicationPermission(activeAccountId, appId, deletePermissionNames);
-      })(),
+      hasApplicationPermission(activeAccountId, appId, deletePermissionNames),
       resolveApplicationAccessForAccount(activeAccountId, appId),
     ]);
 
@@ -247,7 +224,6 @@ export async function getApplicationDetailsForViewerV2(
       policies,
       endpoints,
       canEdit: accessForAccount.canEdit,
-      isRootViewer,
       canDelete,
     };
   } catch (error) {
@@ -258,9 +234,8 @@ export async function getApplicationDetailsForViewerV2(
 
 export async function getApplicationDetailPageData(
   appId: string,
-  options?: { rootMode?: boolean },
 ): Promise<ApplicationDetailPageData | null> {
-  const details = await getApplicationDetailsForViewerV2(appId, options);
+  const details = await getApplicationDetailsForViewerV2(appId);
   if (!details) return null;
 
   const [
@@ -272,16 +247,16 @@ export async function getApplicationDetailPageData(
     canViewApplicationAccess,
     logPermissions,
   ] = await Promise.all([
-    canCurrentAccountEditApplicationBasics(appId, options),
-    canCurrentAccountViewApplicationConfig(appId, options),
-    canCurrentAccountViewApplicationRoles(appId, options),
-    canCurrentAccountViewApplicationUsers(appId, options),
-    canCurrentAccountDeleteApplication(appId, options),
+    canCurrentAccountEditApplicationBasics(appId),
+    canCurrentAccountViewApplicationConfig(appId),
+    canCurrentAccountViewApplicationRoles(appId),
+    canCurrentAccountViewApplicationUsers(appId),
+    canCurrentAccountDeleteApplication(appId),
     checkPermissions([...ACCESS_APPLICATION_VIEW_PERMISSIONS]),
-    getApplicationLogPermissions(appId, options),
+    getApplicationLogPermissions(appId),
   ]);
 
-  const userStats = canViewUsers ? await getApplicationUserStats(appId, options) : null;
+  const userStats = canViewUsers ? await getApplicationUserStats(appId) : null;
 
   return {
     details,

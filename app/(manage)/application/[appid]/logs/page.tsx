@@ -3,7 +3,6 @@ import { ApplicationLogsPage } from '@/app/(manage)/application/_route-impl/logs
 type Props = {
   params: Promise<{ appid: string }>;
   searchParams: Promise<{
-    mode?: string;
     endpoint?: string;
     status?: string;
     q?: string;

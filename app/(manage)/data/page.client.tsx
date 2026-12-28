@@ -75,13 +75,6 @@ export default async function DataAndPrivacyPage({ permissions, workingProfile }
             href: "/data/materialization",
             allowed: canManageMaterialization,
         },
-        {
-            iconKey: 'appWindow',
-            title: "Application Connections",
-            description: "Manage your applications and connected application access.",
-            href: "/connections",
-            allowed: canViewAppConnections,
-        },
     ] satisfies { iconKey: 'activity' | 'delete' | 'deactivate' | 'schedule' | 'appWindow'; title: string; description: string; href: string; allowed: boolean; }[];
     const visiblePrivacyFeatures = privacyFeatures.filter((feature) => feature.allowed);
 
@@ -96,7 +89,7 @@ export default async function DataAndPrivacyPage({ permissions, workingProfile }
     return (
         <div className="grid gap-8">
             <div>
-                <h1 className="font-bold tracking-tight text-2xl leading-8">Your Data</h1>
+                <h1 className="font-bold tracking-tight text-2xl leading-8">Your Data with us</h1>
                 <p className="text-muted-foreground text-sm leading-6">
                     Manage and understand how your data is used across Neup services.
                 </p>
@@ -132,16 +125,16 @@ export default async function DataAndPrivacyPage({ permissions, workingProfile }
                 </div>
             )}
 
-            {thirdParty.length > 0 && (
+            {(thirdParty.length > 0 || canViewAppConnections) && (
                 <div className="grid gap-2">
                     <TitleSet level={2}
-                        title="Third-party Access"
-                        subtitle="Control how your data is accessed by other applications and services."
+                        title="Data Access"
+                        subtitle="View and manage how your data is managed by our applications and others."
                         titleClassName="text-lg leading-7"
                         subtitleClassName="text-sm leading-6"
                     />
                     <CardGroup>
-                        {thirdParty.map((app) => (
+                        {thirdParty.slice(0, 5).map((app) => (
                             <CardGroupItem
                                 key={app.id}
                                 iconKey={app.icon && appIconMap[app.icon] ? appIconMap[app.icon] : 'share'}
@@ -150,6 +143,14 @@ export default async function DataAndPrivacyPage({ permissions, workingProfile }
                                 href={withWorkingProfile(`/connections/${encodeURIComponent(app.id)}`, workingProfile)}
                             />
                         ))}
+                        {canViewAppConnections && (
+                            <CardGroupItem
+                                iconKey="appWindow"
+                                title="View all your connections."
+                                description="Manage all applications and sites using your data."
+                                href={withWorkingProfile('/connections', workingProfile)}
+                            />
+                        )}
                     </CardGroup>
                 </div>
             )}

@@ -66,7 +66,7 @@ export default async function ApplicationsPage({ workingProfile, accountId }: { 
                 className="group flex items-center justify-between gap-4 border-b px-4 py-4 transition-colors hover:bg-muted/40 last:border-b-0 sm:px-5"
               >
                 <div className="flex min-w-0 items-center gap-3">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border bg-muted/40">
+                  <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border ${app.icon ? 'bg-muted/40' : 'bg-white'}`}>
                     <Icon className="h-5 w-5 text-muted-foreground" />
                   </div>
                   <div className="min-w-0">

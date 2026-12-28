@@ -3,7 +3,6 @@ import { withWorkingProfile } from '@/app/(manage)/manage/working-profile-href';
 import { FlowLink } from '@/components/flow-link';
 import { notFound } from 'next/navigation';
 import { Button } from '@neup/components/ui/button';
-import { buttonVariants } from '@neup/components/styles/button';
 import { Badge } from '@neup/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@neup/components/ui/card';
 import { getConnectedApplicationDetails } from '@/services/applications/connections-view';
@@ -83,10 +82,12 @@ export default async function ApplicationDetailPage({ params, workingProfile, ac
 
   return (
     <div className="grid gap-6">
+      <BackButton backsTo={withWorkingProfile('/connections', workingProfile)} />
+
       {/* Header */}
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex items-start gap-4">
         <div className="flex items-center gap-3">
-          <span className="flex h-12 w-12 items-center justify-center rounded-xl border bg-muted/40 shrink-0">
+          <span className={`flex h-12 w-12 items-center justify-center rounded-xl border shrink-0 ${details.icon ? 'bg-muted/40' : 'bg-white'}`}>
             <Icon className="h-5 w-5 text-muted-foreground" />
           </span>
           <div>
@@ -115,10 +116,6 @@ export default async function ApplicationDetailPage({ params, workingProfile, ac
             )}
           </div>
         </div>
-        <BackButton
-          backsTo={withWorkingProfile("/connections", workingProfile)}
-          className={buttonVariants({ type: 'outlined', variant: 'primary', className: 'shrink-0' })}
-        />
       </div>
 
       {/* Connection info — shown when user has an ApplicationConnection */}

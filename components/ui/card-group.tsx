@@ -298,6 +298,21 @@ export function CardGroupItem({
     return <a id={id} ref={itemRef as Ref<HTMLAnchorElement>} href={href} target="_blank" rel="noopener noreferrer" style={style} className={itemClassName}>{contentWithActionIndicator}</a>;
   }
 
+  if (href && onClick) {
+    return <FlowLink
+      id={id}
+      ref={itemRef as Ref<HTMLAnchorElement>}
+      href={href}
+      onClick={(event) => {
+        event.preventDefault();
+        onClick();
+      }}
+      aria-label={ariaLabel}
+      style={style}
+      className={itemClassName}
+    >{contentWithActionIndicator}</FlowLink>;
+  }
+
   if (onClick) {
     return <button id={id} ref={itemRef as Ref<HTMLButtonElement>} type="button" onClick={onClick} aria-label={ariaLabel} style={style} className={cn(itemClassName, 'text-left')}>{contentWithActionIndicator}</button>;
   }

@@ -227,8 +227,10 @@ export function AccountListItem({
         Boolean(isActive);
 
     if (switchAccount) {
+        const targetHref = `/home?workingProfile=${encodeURIComponent(currentAccountId)}`;
         return (
             <CardGroupItem
+                href={targetHref}
                 onClick={() => {
                     if (!interactive || isSwitching) return;
                     startSwitchTransition(() => handleAccessAccountSwitch(currentAccountId));
@@ -243,9 +245,7 @@ export function AccountListItem({
                         <span className="block truncate text-sm text-muted-foreground">@{finalAccount.nid}</span>
                     </div>
                 </div>
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted-foreground">
-                    {isSwitching ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-r-transparent" /> : <ChevronRight className="h-5 w-5" />}
-                </span>
+                {isSwitching && <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted-foreground" aria-hidden="true"><span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-r-transparent" /></span>}
             </CardGroupItem>
         );
     }

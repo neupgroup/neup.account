@@ -4,7 +4,6 @@ import { permission } from '@neup/logica/permission';
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState, useTransition } from "react";
 import { NavLink } from "@neup/components/ui/nav-link"
-import { Button } from "@neup/components/ui/button"
 import { type NavSection, navItems, allPermissionsMap, withWorkingProfile } from "./nav-data"
 import { Skeleton } from "@neup/components/ui/skeleton";
 import { useSession } from "@/inapp/auth/session-context";
@@ -12,6 +11,7 @@ import { switchToPersonal } from "@/services/auth/switch";
 import { hasAnyPermission, PROFILE_NAV_PERMISSIONS } from "@/inapp/permissions/profile-permissions";
 import { DATA_PRIVACY_NAV_PERMISSIONS } from "@/inapp/permissions/data-permissions";
 import { RefreshCw } from '@/components/icons';
+import { FlowLink } from '@/components/flow-link';
 
 const componentPermissions = [
     permission('neup_account.notifications.list', 'for_individual', 'component'),
@@ -148,17 +148,19 @@ export function DashboardNav({ activeProfile, activePermissions, activeAccountLo
                         {section.items.map((item) => {
                             if (item.href === '__switch_back__') {
                                 return (
-                                    <Button
-                                        type="ghost" variant="tertiary"
+                                    <FlowLink
+                                        href="/home"
                                         key="switch-back"
-                                        onClick={handleSwitchBack}
-                                        disabled={isSwitching}
-                                        className="w-full rounded-full px-3 py-2 text-sm tracking-normal text-muted-foreground transition-colors duration-600 hover:bg-primary/10 hover:text-primary-hover active:bg-primary/20 active:text-primary-active"
-                                        alignment="left"
-                                        preIcon={item.icon ? <item.icon className="h-4 w-4 shrink-0" aria-hidden="true" /> : undefined}
-                                     htmlType="button">
+                                        onClick={(event) => {
+                                            event.preventDefault();
+                                            if (!isSwitching) handleSwitchBack();
+                                        }}
+                                        aria-disabled={isSwitching}
+                                        className="flex w-full items-center gap-2 rounded-full px-3 py-2 text-left text-sm tracking-normal text-muted-foreground transition-colors duration-600 hover:bg-primary/10 hover:text-primary-hover active:bg-primary/20 active:text-primary-active aria-disabled:pointer-events-none aria-disabled:opacity-60"
+                                    >
+                                        {item.icon && <item.icon className="h-4 w-4 shrink-0" aria-hidden="true" />}
                                         {isSwitching ? 'Switching…' : item.label}
-                                    </Button>
+                                    </FlowLink>
                                 );
                             }
                             const isActive = item.href === activeHref;

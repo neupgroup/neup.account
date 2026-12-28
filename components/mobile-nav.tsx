@@ -17,6 +17,7 @@ import { switchToPersonal } from "@/services/auth/switch";
 import { hasAnyPermission, PROFILE_NAV_PERMISSIONS } from "@/inapp/permissions/profile-permissions";
 import { redirectInApp } from "@neup/core/helpers/link/navigation";
 import { DATA_PRIVACY_NAV_PERMISSIONS } from "@/inapp/permissions/data-permissions";
+import { FlowLink } from '@/components/flow-link';
 
 const componentPermissions = [
     permission("neup_account.notifications.list", "for_individual", "component"),
@@ -160,18 +161,22 @@ export function MobileNav() {
                            {section.items.map((item, index) => {
                                if (item.href === '__switch_back__') {
                                    return (
-                                       <button
+                                       <FlowLink
+                                           href="/home"
                                            key="switch-back"
-                                           onClick={handleSwitchBack}
-                                           disabled={isSwitching}
-                                           className="flex items-center gap-4 py-4 px-4 w-full text-left hover:bg-muted/50 transition-colors"
+                                           onClick={(event) => {
+                                               event.preventDefault();
+                                               if (!isSwitching) handleSwitchBack();
+                                           }}
+                                           aria-disabled={isSwitching}
+                                           className="flex items-center gap-4 py-4 px-4 w-full text-left hover:bg-muted/50 transition-colors aria-disabled:pointer-events-none aria-disabled:opacity-60"
                                        >
                                            {item.icon && <item.icon className="h-5 w-5 text-muted-foreground shrink-0" aria-hidden="true" />}
                                            <div className="flex-grow">
                                                <p className="text-sm font-medium">{isSwitching ? 'Switching…' : item.label}</p>
                                                <p className="text-xs text-muted-foreground">{item.description}</p>
                                            </div>
-                                       </button>
+                                       </FlowLink>
                                    );
                                }
                                return (

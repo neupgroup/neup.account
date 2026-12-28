@@ -29,5 +29,5 @@ export async function getAssetPageMembershipRole(
 
 /** Determines whether the member can see the complete group asset and team lists. */
 export function canViewFullAssetGroup(role: AssetPageMembershipRole, selectedAccountId: string, memberAccountId: string) {
-  return role === 'owner' || role === 'manager' || (role === 'self' && selectedAccountId === memberAccountId);
+  return selectedAccountId === memberAccountId || role === 'owner' || role === 'manager';
 }

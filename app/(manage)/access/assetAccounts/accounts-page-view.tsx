@@ -4,6 +4,7 @@ import { LetterDisplayImage } from '@/components/elements/letterDisplayImage';
 import { extractGenderFromDetails, resolveDisplayImage } from '@/inapp/display-image';
 import { getDirectAccountAssets } from '@/services/manage/account-assets';
 import { formatAccountType } from '@/lib/format-account-type';
+import { AddOwnAccountAssetButton } from './add-own-account-asset-button';
 
 type DirectAccountAsset = Awaited<ReturnType<typeof getDirectAccountAssets>>[number];
 export type AccountAssetListItem = Pick<DirectAccountAsset, 'id' | 'status' | 'childAccount'>;
@@ -14,14 +15,17 @@ export function AccountAssetsList({
   hrefForAsset,
   emptyTitle = 'No account assets',
   emptyDescription = 'Accounts attached directly to this account will appear here.',
+  addOwnAccountId,
 }: {
   assets: AccountAssetListItem[];
   hrefForAsset: (assetId: string) => string;
   emptyTitle?: string;
   emptyDescription?: string;
+  addOwnAccountId?: string;
 }) {
-  return assets.length ? (
+  return assets.length || addOwnAccountId ? (
     <CardGroup>
+      {addOwnAccountId && <AddOwnAccountAssetButton accountId={addOwnAccountId} />}
       {assets.map((asset) => {
         const account = asset.childAccount;
         if (!account) return null;
@@ -55,6 +59,7 @@ export function AccountAssetsList({
           />
         );
       })}
+      {assets.length === 0 && <CardGroupItem title={emptyTitle} description={emptyDescription} />}
     </CardGroup>
   ) : (
     <Card>

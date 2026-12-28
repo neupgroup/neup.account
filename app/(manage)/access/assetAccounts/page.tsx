@@ -5,6 +5,7 @@ import { TitleSet } from '@neup/components/elements/titleset';
 import { formMetadata } from '@neup/core/metadata';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
 import { getDirectAccountAssets } from '@/services/manage/account-assets';
+import { getUserProfile } from '@/services/user';
 import { AccountAssetsList } from './accounts-page-view';
 import { canViewFullAssetGroup, getAssetPageMembershipRole } from '@/services/manage/access/asset-page-visibility';
 
@@ -44,6 +45,10 @@ export default async function AccountAssetsPage({ searchParams }: PageProps) {
   const accountAssets = await getDirectAccountAssets(accessContext.selectedProfile, {
     memberAccountId: canViewAllAssets ? undefined : accessContext.signedInProfile,
   });
+  const selectedAccountProfile = await getUserProfile(accessContext.selectedProfile);
+  const canAddOwnAccountAsAsset = accessContext.selectedProfile === accessContext.signedInProfile
+    && selectedAccountProfile?.accountType === 'individual'
+    && !accountAssets.some((asset) => asset.childAccount?.id === accessContext.selectedProfile);
   const hrefContext = {
     selectedProfile: accessContext.selectedProfile,
     mode,
@@ -62,6 +67,7 @@ export default async function AccountAssetsPage({ searchParams }: PageProps) {
       />
       <AccountAssetsList
         assets={accountAssets}
+        addOwnAccountId={canAddOwnAccountAsAsset ? accessContext.selectedProfile : undefined}
         hrefForAsset={(assetId) => buildAccessHref(`/access/assetAccounts/${encodeURIComponent(assetId)}`, hrefContext)}
       />
     </main>

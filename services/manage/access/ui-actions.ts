@@ -369,9 +369,47 @@ export async function getSelectableAssets(
 
 import { revalidatePath } from 'next/cache';
 import { logActivity } from '@/services/log-actions';
-import { ensureAccessGrant, extractRolePermissionNames } from '@/services/access-model';
+import { ensureAccessAsset, ensureAccessGrant, ensureAccessMember, extractRolePermissionNames } from '@/services/access-model';
 
 const DIRECT_CUSTOM_ROLE_PREFIX = 'account.access.';
+
+/** Adds the signed-in individual's account to its own asset group for later delegation. */
+export async function addOwnAccountAsAsset(selectedAccountId: string): Promise<{ success: boolean; error?: string }> {
+  const authenticatedAccountId = await getPersonalAccountId();
+  if (!authenticatedAccountId || authenticatedAccountId !== selectedAccountId) {
+    return { success: false, error: 'Only the signed-in account can add itself as an asset.' };
+  }
+
+  try {
+    await prisma.$transaction(async (tx) => {
+      const account = await tx.account.findUnique({
+        where: { id: authenticatedAccountId },
+        select: { accountType: true },
+      });
+      if (account?.accountType !== 'individual') {
+        throw new Error('Only an individual account can add itself as an asset.');
+      }
+
+      await ensureAccessMember(tx, {
+        parentAccountId: authenticatedAccountId,
+        childAccountId: authenticatedAccountId,
+        role: 'self',
+      });
+      await ensureAccessAsset(tx, {
+        parentAccountId: authenticatedAccountId,
+        childAccountId: authenticatedAccountId,
+      });
+    });
+
+    await logActivity(authenticatedAccountId, 'Added own account as an asset', 'Success');
+    revalidatePath('/access/assetAccounts');
+    revalidatePath('/access/memberTeam');
+    return { success: true };
+  } catch (error) {
+    await logError('database', error, `addOwnAccountAsAsset:${authenticatedAccountId}`);
+    return { success: false, error: error instanceof Error ? error.message : 'Could not add your account as an asset.' };
+  }
+}
 
 function normalizeStringList(values: string[]): string[] {
   return Array.from(new Set(values.map((value) => value.trim()).filter(Boolean)));
@@ -630,6 +668,9 @@ export async function updateDirectMemberAccess(input: {
   if (!accessContext) return { success: false, error: 'Permission denied.' };
 
   const accountId = accessContext.selectedProfile;
+  if (input.memberAccountId === accountId) {
+    return { success: false, error: 'The account owner cannot be changed through an access assignment.' };
+  }
 
   const roleIds = normalizeStringList(input.roleIds);
 
@@ -811,6 +852,9 @@ export async function removeDirectMemberRole(input: {
     requiredPermissions: ACCESS_TEAM_ADD_PERMISSIONS,
   });
   if (!accessContext) return { success: false, error: 'Permission denied.' };
+  if (input.memberAccountId === accessContext.selectedProfile) {
+    return { success: false, error: 'The account owner role cannot be removed.' };
+  }
 
   try {
     const removed = await prisma.access.deleteMany({
@@ -896,6 +940,9 @@ export async function removeDirectAccountAsset(input: {
         select: { parentAccountId: true, childAccountId: true },
       });
       if (!asset?.childAccountId) throw new Error('Account asset not found.');
+      if (asset.parentAccountId === asset.childAccountId) {
+        throw new Error('Your own account must remain attached as an asset.');
+      }
 
       const allowed = asset.parentAccountId === authenticatedAccountId || Boolean(await tx.member.findFirst({
         where: {

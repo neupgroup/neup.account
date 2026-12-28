@@ -211,10 +211,12 @@ Fields:
 > party: Int, default: 1;
 > provider_id: String, nullable;
 > def_role_id: String, nullable;
+> group_id: UUID, nullable, references groups.id;
 > usePermissionFrom: String, nullable, references application.id;
 > developer: String, nullable, references accounts.id;
 .. provider_id references application_providers.id;
 .. def_role_id references roles.id;
+.. group_id references groups.id;
 
 Table: application_devlogs, Model: ApplicationDevlog
 Fields:

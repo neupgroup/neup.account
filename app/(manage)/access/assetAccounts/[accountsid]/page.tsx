@@ -24,7 +24,14 @@ type AccountAssetRecord = Omit<DirectAccountAsset, 'accessRows'> & { accessRows?
 /** Shows one account asset owned by the selected account. */
 export default async function AccountAssetDetailPage({ params, searchParams }: PageProps) {
   const [{ accountsid: assetId }, { selectedProfile, mode, workingProfile }] = await Promise.all([params, searchParams]);
-  const accessContext = await resolveAccessProfileContext({ selectedProfile, workingProfile, requiredPermissions: [], allowManagedAccountGrant: true });
+  const accessContext = await resolveAccessProfileContext({
+    selectedProfile,
+    workingProfile,
+    requiredPermissions: [],
+    allowManagedAccountGrant: true,
+    allowTeamManagementRole: true,
+    allowAssistantTeamRole: true,
+  });
   if (!accessContext) notFound();
   const asset: AccountAssetRecord | null = await getDirectAccountAsset(accessContext.selectedProfile, assetId);
   const account = asset?.childAccount;

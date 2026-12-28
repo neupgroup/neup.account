@@ -7,6 +7,7 @@ import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { formMetadata } from '@neup/core/metadata';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
 import { getDirectAccountApplication } from '@/services/manage/account-assets';
+import { getApplicationAssignmentPolicy } from '@/services/manage/access/ui-actions';
 import { AssetAccessSection } from '../../_components/asset-access-section';
 import { formatAccountType } from '@/lib/format-account-type';
 
@@ -42,6 +43,7 @@ export default async function AccountApplicationPage({ params, searchParams }: P
   if (!asset?.childApplication) notFound();
   const application = asset.childApplication;
   const hrefContext = { selectedProfile: accessContext.selectedProfile, mode, workingProfile };
+  const assignmentPolicy = await getApplicationAssignmentPolicy(accessContext.selectedProfile, asset.id);
   const members = new Map<string, { name: string; accountType: string; roles: Set<string> }>();
 
   for (const grant of asset.accessRows) {
@@ -85,8 +87,8 @@ export default async function AccountApplicationPage({ params, searchParams }: P
           href: buildAccessHref(`/access/assignment?account=${encodeURIComponent(id)}`, hrefContext),
         }))}
         description="Accounts with an active grant for this application."
-        canManage
-        manageHref={buildAccessHref(`/access/memberTeam?asset=${encodeURIComponent(asset.id)}`, hrefContext)}
+        canManage={Boolean(assignmentPolicy.actorRole)}
+        manageHref={buildAccessHref(`/access/assignment?assetApplication=${encodeURIComponent(asset.id)}`, hrefContext)}
       />
     </main>
   );

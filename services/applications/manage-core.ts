@@ -82,6 +82,8 @@ import {
   APPLICATION_VIEW_BASES,
   applicationAuthzDefinitionTupleSchema,
   canCurrentAccountAccessApplicationByBase,
+  canAccountViewApplicationThroughGroup,
+  getApplicationViewGroupIdsForAccount,
   createApplicationSchema,
   extractPermissionNames,
   getApplicationAuthorization,
@@ -148,8 +150,11 @@ export async function getApplicationDetailsForViewer(appId: string): Promise<App
   const deletePermissionNames = await getCurrentScopedApplicationPermissionNames(activeAccountId, ['delete']);
 
   try {
-    const authorization = await getApplicationAuthorization(activeAccountId, appId);
-    if (!authorization.exists || !authorization.canView) return null;
+    const [authorization, canViewThroughGroup] = await Promise.all([
+      getApplicationAuthorization(activeAccountId, appId),
+      canAccountViewApplicationThroughGroup(activeAccountId, appId),
+    ]);
+    if (!authorization.exists || (!authorization.canView && !canViewThroughGroup)) return null;
 
     const [application, appSessions, canDelete] = await Promise.all([
       prisma.application.findUnique({
@@ -381,6 +386,7 @@ export async function getManagedApplications(): Promise<Array<{ id: string; name
   }
 
   const permissionNames = await getCurrentScopedApplicationPermissionNames(accountId, APPLICATION_VIEW_BASES);
+  const managedGroupIds = await getApplicationViewGroupIdsForAccount(accountId);
 
   try {
     const accessRows = await prisma.$queryRaw<Array<{
@@ -449,7 +455,27 @@ export async function getManagedApplications(): Promise<Array<{ id: string; name
       applicationsById.set(row.id, { ...row, isOwner, canView });
     }
 
-    return Array.from(applicationsById.values()).map((application) => ({
+    const visibleApplications = Array.from(applicationsById.values());
+    if (managedGroupIds.length > 0) {
+      const groupApplications = await prisma.application.findMany({
+        where: { groupId: { in: managedGroupIds } },
+        select: {
+          id: true,
+          name: true,
+          icon: true,
+          createdAt: true,
+          appSecret: true,
+          status: true,
+        },
+      });
+      const existingIds = new Set(visibleApplications.map((application) => application.id));
+      for (const application of groupApplications) {
+        if (existingIds.has(application.id)) continue;
+        visibleApplications.push({ ...application, isOwner: false, canView: true });
+      }
+    }
+
+    return visibleApplications.map((application) => ({
       id: application.id,
       name: application.name,
       icon: application.icon || undefined,

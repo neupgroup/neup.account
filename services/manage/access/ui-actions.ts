@@ -438,6 +438,185 @@ export type DirectAccessAssignableRole = {
   description?: string;
 };
 
+export type ApplicationAccessAssignableRole = {
+  id: string;
+  name: string;
+  description?: string;
+};
+
+export type ApplicationAssignmentPolicy = {
+  actorAccountId: string | null;
+  actorRole: 'owner' | 'manager' | null;
+};
+
+/** Resolves the active owner or manager who may assign roles for one group application. */
+export async function getApplicationAssignmentPolicy(
+  selectedAccountId: string | null | undefined,
+  applicationId: string,
+): Promise<ApplicationAssignmentPolicy> {
+  const actorAccountId = await getPersonalAccountId();
+  if (!actorAccountId || !selectedAccountId) return { actorAccountId: null, actorRole: null };
+
+  const isManagingOwnGroup = actorAccountId === selectedAccountId;
+
+  const group = await prisma.group.findUnique({
+    where: { accountId: selectedAccountId },
+    select: { id: true, type: true },
+  });
+  if (!group) return { actorAccountId, actorRole: null };
+
+  const application = await prisma.application.findFirst({
+    where: { id: applicationId, groupId: group.id },
+    select: { id: true },
+  });
+  if (!application) return { actorAccountId, actorRole: null };
+
+  if (isManagingOwnGroup) return { actorAccountId, actorRole: 'owner' };
+
+  const membership = await prisma.member.findFirst({
+    where: {
+      parentAccountId: group.id,
+      accountId: actorAccountId,
+      status: 'active',
+      role: { in: ['owner', 'manager'] },
+    },
+    select: { role: true },
+  });
+
+  return {
+    actorAccountId,
+    actorRole: membership?.role === 'owner' || membership?.role === 'manager' ? membership.role : null,
+  };
+}
+
+/** Lists assignable roles defined by one application under the selected group. */
+export async function getApplicationAccessAssignmentOptions(
+  selectedAccountId: string | null | undefined,
+  applicationId: string,
+): Promise<{ roles: ApplicationAccessAssignableRole[] }> {
+  const policy = await getApplicationAssignmentPolicy(selectedAccountId, applicationId);
+  if (!policy.actorRole || !selectedAccountId) return { roles: [] };
+  const application = await prisma.application.findFirst({
+    where: { id: applicationId, group: { accountId: selectedAccountId } },
+    select: { id: true },
+  });
+  if (!application) return { roles: [] };
+
+  const roles = await prisma.role.findMany({
+    where: { appId: application.id },
+    select: { id: true, name: true, description: true },
+    orderBy: [{ name: 'asc' }],
+  });
+
+  return {
+    roles: roles.map((role) => ({ id: role.id, name: role.name, description: role.description ?? undefined })),
+  };
+}
+
+/** Replaces application-role assignments for active group members. */
+export async function updateApplicationMemberAccess(input: {
+  applicationId: string;
+  assignments: Array<{ memberAccountId: string; roleIds: string[] }>;
+  selectedAccountId?: string | null;
+}): Promise<{ success: boolean; error?: string }> {
+  const policy = await getApplicationAssignmentPolicy(input.selectedAccountId, input.applicationId);
+  if (!policy.actorRole || !policy.actorAccountId || !input.selectedAccountId) return { success: false, error: 'Only this group’s owner or manager can assign application roles.' };
+
+  const assignments = input.assignments.map((assignment) => ({
+    memberAccountId: assignment.memberAccountId,
+    roleIds: Array.from(new Set(assignment.roleIds)),
+  }));
+  const memberAccountIds = Array.from(new Set(assignments.map((assignment) => assignment.memberAccountId)));
+  const roleIds = Array.from(new Set(assignments.flatMap((assignment) => assignment.roleIds)));
+  if (memberAccountIds.length === 0) return { success: false, error: 'No active group members were provided.' };
+
+  try {
+    const parentGroup = await prisma.group.findUnique({
+      where: { accountId: input.selectedAccountId },
+      select: { id: true },
+    });
+    if (!parentGroup) return { success: false, error: 'Group not found.' };
+
+    const application = await prisma.application.findFirst({
+      where: { id: input.applicationId, groupId: parentGroup.id },
+      select: { id: true },
+    });
+    if (!application) return { success: false, error: 'Application not found for this group.' };
+
+    const [members, roles] = await Promise.all([
+      prisma.member.findMany({
+        where: {
+          parentAccountId: parentGroup.id,
+          accountId: { in: memberAccountIds },
+          status: 'active',
+        },
+        select: { id: true, accountId: true },
+      }),
+      prisma.role.findMany({
+        where: { id: { in: roleIds }, appId: application.id },
+        select: { id: true },
+      }),
+    ]);
+    if (members.length !== memberAccountIds.length) return { success: false, error: 'One or more selected members are no longer active in this group.' };
+    if (roles.length !== roleIds.length) return { success: false, error: 'One or more selected roles do not belong to this application.' };
+
+    const membersByAccountId = new Map(members.map((member) => [member.accountId, member]));
+    const targetMemberships = await prisma.member.findMany({
+      where: {
+        parentAccountId: parentGroup.id,
+        accountId: { in: memberAccountIds },
+        status: 'active',
+      },
+      select: { accountId: true, role: true },
+    });
+    const canAssignTarget = (target: (typeof targetMemberships)[number]) => {
+      if (target.accountId === policy.actorAccountId) return true;
+      if (policy.actorRole === 'owner') return ['manager', 'assistant', 'dependent'].includes(target.role);
+      return ['assistant', 'dependent'].includes(target.role);
+    };
+    if (targetMemberships.length !== memberAccountIds.length || targetMemberships.some((target) => !canAssignTarget(target))) {
+      return { success: false, error: 'Your group role does not allow assigning application access to one or more selected members.' };
+    }
+
+    await prisma.$transaction(async (tx) => {
+      for (const assignment of assignments) {
+        const member = membersByAccountId.get(assignment.memberAccountId);
+        if (!member) continue;
+        await tx.accessApplication.deleteMany({
+          where: {
+            applicationId: application.id,
+            parentId: parentGroup.id,
+            memberId: member.id,
+          },
+        });
+        if (assignment.roleIds.length > 0) {
+          await tx.accessApplication.createMany({
+            data: assignment.roleIds.map((roleId) => ({
+              applicationId: application.id,
+              parentId: parentGroup.id,
+              memberId: member.id,
+              roleId,
+            })),
+            skipDuplicates: true,
+          });
+        }
+      }
+    });
+
+    await logActivity(
+      input.selectedAccountId,
+      `Updated application access for ${application.id}: [${memberAccountIds.join(', ')}]`,
+      'Success',
+    );
+    revalidatePath('/access/assetApplications');
+    revalidatePath('/access/assignment');
+    return { success: true };
+  } catch (error) {
+    await logError('database', error, `updateApplicationMemberAccess:${input.applicationId}`);
+    return { success: false, error: 'Failed to update application access.' };
+  }
+}
+
 /** Checks whether the signed-in account can invite assistant members to the selected account. */
 export async function canManageDirectTeamMembers(selectedAccountId?: string | null, _workingProfile?: string | null): Promise<boolean> {
   const authenticatedAccountId = await getPersonalAccountId();

@@ -105,11 +105,13 @@ export async function getDirectAccountAssetByChildAccount(accountId: string, chi
 
 /** Lists application assets attached directly to an account. */
 export async function getDirectAccountApplications(accountId: string, options: { memberAccountId?: string } = {}) {
+  const parentGroup = await prisma.group.findUnique({ where: { accountId }, select: { id: true } });
+  const parentGroupId = parentGroup?.id ?? accountId;
   const applications = await prisma.application.findMany({
     where: {
-      groupId: accountId,
+      groupId: parentGroupId,
       ...(options.memberAccountId ? {
-        accessAssignments: { some: { parentId: accountId, member: { accountId: options.memberAccountId } } },
+        accessAssignments: { some: { parentId: parentGroupId, member: { accountId: options.memberAccountId } } },
       } : {}),
     },
     orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
@@ -120,6 +122,15 @@ export async function getDirectAccountApplications(accountId: string, options: {
       description: true,
       icon: true,
       createdAt: true,
+      accessAssignments: {
+        where: { parentId: parentGroupId },
+        select: {
+          id: true,
+          roleId: true,
+          role: { select: { name: true } },
+          member: { select: { account: { select: { id: true, displayName: true } } } },
+        },
+      },
     },
   });
   return applications.map((application) => ({
@@ -127,27 +138,38 @@ export async function getDirectAccountApplications(accountId: string, options: {
     status: 'active',
     addedOn: application.createdAt,
     childApplication: application,
+    accessRows: application.accessAssignments.map((assignment) => ({
+      id: assignment.id,
+      roleId: assignment.roleId,
+      role: assignment.role,
+      memberAccount: assignment.member.account,
+    })),
   }));
 }
 
 /** Reads one application asset attached directly to an account and its active grants. */
 export async function getDirectAccountApplication(accountId: string, assetId: string) {
+  const parentGroup = await prisma.group.findUnique({ where: { accountId }, select: { id: true } });
+  const parentGroupId = parentGroup?.id ?? accountId;
   const application = await prisma.application.findFirst({
     where: {
       id: assetId,
-      groupId: accountId,
+      groupId: parentGroupId,
     },
     select: {
       id: true,
+      groupId: true,
       status: true,
       name: true,
       description: true,
       icon: true,
       createdAt: true,
       accessAssignments: {
-        where: { parentId: accountId },
+        where: { parentId: parentGroupId },
         select: {
           id: true,
+          memberId: true,
+          roleId: true,
           role: { select: { name: true } },
           member: {
             select: {
@@ -166,8 +188,45 @@ export async function getDirectAccountApplication(accountId: string, assetId: st
     childApplication: application,
     accessRows: application.accessAssignments.map((assignment) => ({
       id: assignment.id,
+      memberId: assignment.memberId,
+      roleId: assignment.roleId,
       role: assignment.role,
       memberAccount: assignment.member.account,
     })),
   };
+}
+
+/** Loads active members from the exact group that owns an application. */
+export async function getApplicationGroupMembers(applicationId: string) {
+  const application = await prisma.application.findUnique({
+    where: { id: applicationId },
+    select: { groupId: true },
+  });
+  if (!application) return [];
+
+  const members = await prisma.member.findMany({
+    where: { parentAccountId: application.groupId, status: 'active' },
+    orderBy: [{ addedOn: 'asc' }, { id: 'asc' }],
+    select: {
+      accountId: true,
+      role: true,
+      account: {
+        select: {
+          displayName: true,
+          displayImage: true,
+          brandProfile: { select: { brandName: true } },
+          individualProfile: { select: { firstName: true, lastName: true } },
+        },
+      },
+    },
+  });
+
+  return members.map((member) => ({
+    accountId: member.accountId,
+    role: member.role,
+    displayName: member.account.displayName || member.account.brandProfile?.brandName ||
+      [member.account.individualProfile?.firstName, member.account.individualProfile?.lastName].filter(Boolean).join(' ') ||
+      member.accountId,
+    accountPhoto: member.account.displayImage ?? undefined,
+  }));
 }

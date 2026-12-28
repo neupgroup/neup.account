@@ -10,9 +10,9 @@ import { hasPendingDirectAccessInvitation } from '@/services/manage/access/page-
 import { getConnectionDetail } from '@/services/manage/access/connection-actions';
 import { AssignAppAccessForm } from '../assetConnections/assign-app-access-form';
 import { getDirectMemberAccountId, getDirectMemberDetail, getDirectMemberRoleAssignments, getDirectMembers } from '@/services/manage/access';
-import { getDirectAccountAsset, getDirectAccountAssetByChildAccount, getDirectAccountAssets } from '@/services/manage/account-assets';
+import { getApplicationGroupMembers, getDirectAccountApplication, getDirectAccountApplications, getDirectAccountAsset, getDirectAccountAssetByChildAccount, getDirectAccountAssets } from '@/services/manage/account-assets';
 import { InviteButton } from '../_components/invite-button';
-import { canManageDirectTeamMembers, getDirectAccessAssignmentOptions, inviteDirectMember } from '@/services/manage/access/ui-actions';
+import { canManageDirectTeamMembers, getApplicationAssignmentPolicy, getDirectAccessAssignmentOptions, inviteDirectMember } from '@/services/manage/access/ui-actions';
 import { AddUserForm } from '../add-user-form';
 import { InviteTeamCard } from '../memberTeam/invite-team-card';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
@@ -23,6 +23,8 @@ import { formMetadata } from '@neup/core/metadata';
 import { formatAccountType } from '@/lib/format-account-type';
 import { canUpdateDirectMemberRole } from '@/services/manage/access/ui-actions';
 import { MemberRoleEditor } from '../_components/member-role-editor';
+import { ApplicationAssignmentWorkflow } from '../assetApplications/application-assignment-workflow';
+import { getApplicationAccessAssignmentOptions } from '@/services/manage/access/ui-actions';
 
 export const metadata: Metadata = formMetadata({ title: 'Access Assignment' });
 
@@ -34,6 +36,7 @@ type PageProps = {
     account?: string;
     asset_id?: string;
     asset_account?: string;
+    assetApplication?: string;
     member_id?: string;
     member?: string;
     mode?: string;
@@ -71,7 +74,7 @@ function InvitedBanner({ message }: { message: string }) {
 
 /** Shows direct account role assignments or connection app role assignments. */
 export default async function AssignmentPage({ searchParams }: PageProps) {
-  const { connection: connectionId, account, asset_id: assetId, asset_account: legacyAssetAccountId, member_id: memberId, member, mode, invite, workingProfile, selectedProfile, selectedAccount } = await searchParams;
+  const { connection: connectionId, account, asset_id: assetId, asset_account: legacyAssetAccountId, assetApplication: assetApplicationId, member_id: memberId, member, mode, invite, workingProfile, selectedProfile, selectedAccount } = await searchParams;
   const accountId = account || member;
   const selectedProfileParam = selectedProfile ?? selectedAccount;
   const accessContext = { selectedProfile: selectedProfileParam, mode, workingProfile };
@@ -98,6 +101,58 @@ export default async function AssignmentPage({ searchParams }: PageProps) {
       <AssignmentBackLink href={backToTeam} />
       <PageHeader displayName="Invite to team" description="Find someone by their NeupID to invite them to this team." />
       <InviteTeamCard canInvite />
+    </main>;
+  }
+
+  if (assetApplicationId) {
+    const [applicationAsset, groupMembers, groupApplications, assignmentPolicy] = await Promise.all([
+      getDirectAccountApplication(viewContext.selectedProfile, assetApplicationId),
+      getApplicationGroupMembers(assetApplicationId),
+      getDirectAccountApplications(viewContext.selectedProfile),
+      getApplicationAssignmentPolicy(viewContext.selectedProfile, assetApplicationId),
+    ]);
+    if (!applicationAsset?.childApplication) notFound();
+
+    const assignableMembers = groupMembers.filter((teamMember) => {
+      if (!assignmentPolicy.actorRole || !assignmentPolicy.actorAccountId) return false;
+      if (teamMember.accountId === assignmentPolicy.actorAccountId) return true;
+      if (assignmentPolicy.actorRole === 'owner') return ['manager', 'assistant', 'dependent'].includes(teamMember.role);
+      return ['assistant', 'dependent'].includes(teamMember.role);
+    });
+    const assignableMemberIds = new Set(assignableMembers.map((teamMember) => teamMember.accountId));
+
+    const applications = await Promise.all(groupApplications.flatMap((groupApplication) => {
+      const application = groupApplication.childApplication;
+      if (!application) return [];
+      return [getApplicationAccessAssignmentOptions(viewContext.selectedProfile, application.id).then((assignmentOptions) => ({
+        id: application.id,
+        name: application.name,
+        description: application.description ?? undefined,
+        icon: application.icon ?? undefined,
+        roles: assignmentOptions.roles,
+        existingAssignments: groupApplication.accessRows
+          .filter((assignment) => assignableMemberIds.has(assignment.memberAccount.id))
+          .map((assignment) => ({ memberAccountId: assignment.memberAccount.id, roleId: assignment.roleId })),
+      }))];
+    }));
+
+    return <main className="grid gap-6">
+      <AssignmentBackLink href={appendAccessContext(`/access/assetApplications/${encodeURIComponent(assetApplicationId)}`, accessContext)} />
+      <PageHeader
+        displayName="Application role assignment"
+        description="Choose group accounts, applications, and the roles to assign."
+      />
+      <ApplicationAssignmentWorkflow
+        applications={applications}
+        members={assignableMembers.map((teamMember) => ({
+          accountId: teamMember.accountId,
+          displayName: teamMember.displayName,
+          accountPhoto: teamMember.accountPhoto,
+        }))}
+        initialApplicationIds={[applicationAsset.childApplication.id]}
+        selectedAccountId={viewContext.selectedProfile}
+        canAssign={Boolean(assignmentPolicy.actorRole)}
+      />
     </main>;
   }
 

@@ -89,6 +89,7 @@ import {
   APPLICATION_MUTATION_BASES,
   APPLICATION_VIEW_BASES,
   applicationAuthzDefinitionTupleSchema,
+  canAccountViewApplicationThroughGroup,
   canCurrentAccountAccessApplicationByBase,
   getApplicationAuthorization,
   getApplicationRoleGrantsForAccount,
@@ -171,14 +172,17 @@ export async function getApplicationDetailsForViewerV2(
 
     if (!application) return null;
 
-    const access = await resolveApplicationAccessForAccount(activeAccountId, appId);
+    const [access, canViewThroughGroup] = await Promise.all([
+      resolveApplicationAccessForAccount(activeAccountId, appId),
+      canAccountViewApplicationThroughGroup(activeAccountId, appId),
+    ]);
     const connection = personalAccountId
       ? await prisma.connection.findUnique({
           where: { accountId_appId: { accountId: personalAccountId, appId } },
           select: { accountId: true },
         })
       : null;
-    if (!access.canView && !connection) return null;
+    if (!access.canView && !connection && !canViewThroughGroup) return null;
 
     // Fetch connection info for the personal account
     const connectionRow = personalAccountId

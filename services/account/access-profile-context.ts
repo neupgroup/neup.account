@@ -84,12 +84,16 @@ async function hasActiveTeamManagementRole(
   targetProfile: string,
   allowAssistant = false,
 ): Promise<boolean> {
-  const assets = await prisma.asset.findMany({
-    where: { childAccountId: targetProfile, status: 'active' },
-    select: { parentAccountId: true },
-  });
+  const [group, assets] = await Promise.all([
+    prisma.group.findUnique({ where: { accountId: targetProfile }, select: { id: true } }),
+    prisma.asset.findMany({
+      where: { childAccountId: targetProfile, status: 'active' },
+      select: { parentAccountId: true },
+    }),
+  ]);
   const parentAccountIds = Array.from(new Set([
     targetProfile,
+    ...(group ? [group.id] : []),
     ...assets.map((asset) => asset.parentAccountId),
   ]));
   const membership = await prisma.member.findFirst({

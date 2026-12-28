@@ -345,6 +345,41 @@ export async function canCurrentAccountAccessApplicationByBase(
   return hasApplicationPermission(accountId, appId, permissionNames);
 }
 
+/** Returns groups where the account has an active application-viewing leadership role. */
+export async function getApplicationViewGroupIdsForAccount(accountId: string): Promise<string[]> {
+  const memberships = await prisma.member.findMany({
+    where: {
+      accountId,
+      status: 'active',
+      role: { in: ['owner', 'guardian', 'manager'] },
+    },
+    select: { parentAccountId: true },
+  });
+
+  return Array.from(new Set(memberships.map((membership) => membership.parentAccountId)));
+}
+
+/** Checks whether an account can view an application's details through its group role. */
+export async function canAccountViewApplicationThroughGroup(accountId: string, appId: string): Promise<boolean> {
+  const application = await prisma.application.findUnique({
+    where: { id: appId },
+    select: { groupId: true },
+  });
+  if (!application) return false;
+
+  const membership = await prisma.member.findFirst({
+    where: {
+      accountId,
+      parentAccountId: application.groupId,
+      status: 'active',
+      role: { in: ['owner', 'guardian', 'manager'] },
+    },
+    select: { id: true },
+  });
+
+  return Boolean(membership);
+}
+
 /**
  * Function normalizeText.
  */

@@ -190,36 +190,59 @@ async function queryAccessRoleRows(input: {
     roleScopeLevel: string | null;
     rolePermissions: Prisma.JsonValue | null;
   }>>`
+    WITH matching_access AS (
+      SELECT
+        access_row.id,
+        access_row.status,
+        access_row.role_id,
+        access_row.parent_id,
+        access_row.member_id
+      FROM access AS access_row
+      JOIN members AS access_member
+        ON access_member.id = access_row.member_id
+        AND access_member.parent_id = access_row.parent_id
+        AND access_member.account_id = access_row.member_account_id
+        AND access_member.status = 'active'
+      JOIN assets AS asset
+        ON asset.id = access_row.asset_id
+        AND asset.parent_id = access_row.parent_id
+      WHERE ${isAccountPermission}
+        AND access_row.member_account_id = ${input.memberAccountId}
+        AND access_row.status = 'active'
+        AND asset.asset_account_id = ${targetAccountId}
+        AND asset.parent_id = ${targetAccountId}
+
+      UNION ALL
+
+      SELECT
+        access_row.id,
+        'active'::text AS status,
+        access_row.role_id,
+        access_row.parent_id,
+        access_row.member_id
+      FROM access_applications AS access_row
+      JOIN members AS access_member
+        ON access_member.id = access_row.member_id
+        AND access_member.parent_id = access_row.parent_id
+        AND access_member.account_id = ${input.memberAccountId}
+        AND access_member.status = 'active'
+      WHERE NOT ${isAccountPermission}
+        AND access_row.application_id = ${input.appId}
+        AND (${input.parentAccountId ?? null}::text IS NULL OR access_row.parent_id::text = ${input.parentAccountId ?? null})
+    )
     SELECT
-      access_row.id::text AS "accessId",
-      access_row.status::text AS "status",
-      access_row.role_id::text AS "roleId",
+      matching_access.id::text AS "accessId",
+      matching_access.status::text AS "status",
+      matching_access.role_id::text AS "roleId",
       roles.name AS "roleName",
       roles.scope_for::text AS "roleScopeForText",
       roles.scope_level AS "roleScopeLevel",
       roles.permissions AS "rolePermissions"
-    FROM access AS access_row
-    JOIN members AS access_member
-      ON access_member.id = access_row.member_id
-      AND access_member.parent_id = access_row.parent_id
-      AND access_member.account_id = access_row.member_account_id
-      AND access_member.status = 'active'
-    JOIN assets AS asset
-      ON asset.id = access_row.asset_id
-      AND asset.parent_id = access_row.parent_id
+    FROM matching_access
     JOIN roles
-      ON roles.id = access_row.role_id
-    WHERE access_row.member_account_id = ${input.memberAccountId}
-      AND access_row.status = 'active'
-      AND roles.app_id = ${input.appId}
-      AND (
-        (${isAccountPermission} AND asset.asset_account_id = ${targetAccountId}
-          AND asset.parent_id = ${targetAccountId})
-        OR
-        (NOT ${isAccountPermission} AND asset.asset_application_id = ${input.appId}
-          AND (${input.parentAccountId ?? null}::text IS NULL OR asset.parent_id = ${input.parentAccountId ?? null}))
-      )
-    ORDER BY access_row.role_id ASC, access_row.id ASC
+      ON roles.id = matching_access.role_id
+    WHERE roles.app_id = ${input.appId}
+    ORDER BY matching_access.role_id ASC, matching_access.id ASC
   `;
 
   return accessRows.flatMap((access) => {

@@ -1316,23 +1316,21 @@ export async function getAppRoleAccountCount(appId: string, roleId: string): Pro
   if ('error' in auth) return 0;
 
   try {
-    const grantedRoleAccessRows = await prisma.access.findMany({
-      where: {
-        roleId,
-        AND: [
-          { OR: [
-            { accessApplicationId: appId },
-            { assetApplicationId: appId },
-          ] },
-          activeAccessWhere(),
-        ],
-      },
-      select: { memberAccountId: true },
-      distinct: ['memberAccountId'],
-    });
-    const grantedAccountIds = grantedRoleAccessRows
-      .map((row) => (typeof row.memberAccountId === 'string' ? row.memberAccountId.trim() : ''))
-      .filter(Boolean);
+    const [legacyGrantedRows, applicationGrantedRows] = await Promise.all([
+      prisma.access.findMany({
+        where: { roleId, accessApplicationId: appId, ...activeAccessWhere() },
+        select: { memberAccountId: true },
+        distinct: ['memberAccountId'],
+      }),
+      prisma.accessApplication.findMany({
+        where: { roleId, applicationId: appId },
+        select: { member: { select: { accountId: true } } },
+      }),
+    ]);
+    const grantedAccountIds = Array.from(new Set([
+      ...legacyGrantedRows.map((row) => row.memberAccountId),
+      ...applicationGrantedRows.map((row) => row.member.accountId),
+    ].map((value) => value.trim()).filter(Boolean)));
 
     return await prisma.connection.count({
       where: {

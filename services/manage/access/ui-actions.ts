@@ -278,24 +278,20 @@ async function getApplicationAssets(): Promise<SelectableAsset[]> {
     const accountId = await getActiveAccountId();
     if (!accountId) return [];
 
-    const grants = await prisma.access.findMany({
+    const grants = await prisma.accessApplication.findMany({
       where: {
         roleId: 'application.owner',
-        memberAccountId: accountId,
-        parentAccountId: accountId,
-        assetApplicationId: { not: null },
-        status: 'active',
+        member: { accountId },
       },
       select: {
-        assetApplicationId: true,
+        applicationId: true,
       },
     });
 
     const appIds = Array.from(
       new Set(
         grants
-          .map((g) => g.assetApplicationId)
-          .filter((id): id is string => Boolean(id)),
+          .map((g) => g.applicationId),
       ),
     );
 
@@ -904,12 +900,12 @@ export async function canRemoveAssetFromGroup(asset_id: string, member_id: strin
 
 /** Checks whether an account can remove an application from its parent group. */
 export async function canRemoveApplicationFromGroup(application_id: string, account_id: string): Promise<boolean> {
-  const assets = await prisma.asset.findMany({
-    where: { childApplicationId: application_id },
-    select: { parentAccountId: true },
+  const application = await prisma.application.findUnique({
+    where: { id: application_id },
+    select: { groupId: true },
   });
-  return (await Promise.all(assets.map((asset) => canRemoveFromParentGroup(asset.parentAccountId, account_id))))
-    .some(Boolean);
+  if (!application) return false;
+  return canRemoveFromParentGroup(application.groupId, account_id);
 }
 
 /** Checks whether an account can remove an account asset from its parent group. */

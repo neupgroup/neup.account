@@ -139,11 +139,10 @@ export async function assignOwnApplicationRole(input: {
         const publicScopes = expectedRoleScopesForAccount(account.accountType, 'public');
         if (publicScopes.length > 0) {
           const publicRoleIds = await findRoleIdsForScopes(tx, appId, publicScopes);
-          await tx.access.deleteMany({
+          await tx.accessApplication.deleteMany({
             where: {
-              memberAccountId: accountId,
-              parentAccountId: accountId,
-              assetApplicationId: appId,
+              applicationId: appId,
+              member: { accountId },
               ...(publicRoleIds.length > 0 ? { roleId: { in: publicRoleIds } } : { roleId: '__none__' }),
             },
           });
@@ -161,20 +160,19 @@ export async function assignOwnApplicationRole(input: {
       }
 
       const ownerGrant = requestTarget === 'owner'
-        ? await tx.access.findFirst({
+        ? await tx.accessApplication.findFirst({
             where: {
-              assetApplicationId: appId,
+              applicationId: appId,
               roleId: 'application.owner',
-              status: 'active',
             },
-            select: { memberAccountId: true },
+            select: { member: { select: { accountId: true } } },
           })
         : null;
 
       const request = await tx.request.create({
         data: {
           senderId: accountId,
-          recipientId: requestTarget === 'owner' ? ownerGrant?.memberAccountId ?? accountId : accountId,
+          recipientId: requestTarget === 'owner' ? ownerGrant?.member.accountId ?? accountId : accountId,
           action: 'applicationRoleRequest',
           type: 'applicationRoleRequest',
           data: {
@@ -252,13 +250,10 @@ export async function getUserApplicationAccess(appId: string): Promise<UserAppli
         },
         select: { connectedAt: true },
       }),
-      prisma.access.findMany({
+      prisma.accessApplication.findMany({
         where: {
-          memberAccountId: accountId,
-          parentAccountId: accountId,
-          assetApplicationId: appId,
-          status: 'active',
-          OR: [{ isTemporary: null }, { isTemporary: { gt: new Date() } }],
+          member: { accountId },
+          applicationId: appId,
         },
         select: { roleId: true },
       }),
@@ -363,11 +358,10 @@ export async function addUserApplicationAccess(input: { appId: string; permissio
       const publicScopes = expectedRoleScopesForAccount(account.accountType, 'public');
       if (publicScopes.length > 0) {
         const publicRoleIds = await findRoleIdsForScopes(tx, appId, publicScopes);
-        await tx.access.deleteMany({
+        await tx.accessApplication.deleteMany({
           where: {
-            memberAccountId: accountId,
-            parentAccountId: accountId,
-            assetApplicationId: appId,
+            applicationId: appId,
+            member: { accountId },
             ...(publicRoleIds.length > 0 ? { roleId: { in: publicRoleIds } } : { roleId: '__none__' }),
           },
         });
@@ -389,13 +383,12 @@ export async function addUserApplicationAccess(input: { appId: string; permissio
         const ownerRequestedRoles = approvalRoles.filter((role) => roleRequestTarget(role.acquisitionType, role.approvalPolicy) === 'owner');
         const adminRequestedRoles = approvalRoles.filter((role) => roleRequestTarget(role.acquisitionType, role.approvalPolicy) === 'admin');
         const ownerGrant = ownerRequestedRoles.length > 0
-          ? await tx.access.findFirst({
+          ? await tx.accessApplication.findFirst({
               where: {
-                assetApplicationId: appId,
+                applicationId: appId,
                 roleId: 'application.owner',
-                status: 'active',
               },
-              select: { memberAccountId: true },
+              select: { member: { select: { accountId: true } } },
             })
           : null;
 
@@ -403,7 +396,7 @@ export async function addUserApplicationAccess(input: { appId: string; permissio
           await tx.request.create({
             data: {
               senderId: accountId,
-              recipientId: ownerGrant?.memberAccountId ?? accountId,
+              recipientId: ownerGrant?.member.accountId ?? accountId,
               action: 'applicationRoleRequest',
               type: 'applicationRoleRequest',
               data: {
@@ -516,11 +509,10 @@ export async function updateUserApplicationPermissions(input: { appId: string; p
       const publicScopes = expectedRoleScopesForAccount(account.accountType, 'public');
       if (publicScopes.length > 0) {
         const publicRoleIds = await findRoleIdsForScopes(tx, appId, publicScopes);
-        await tx.access.deleteMany({
+        await tx.accessApplication.deleteMany({
           where: {
-            memberAccountId: accountId,
-            parentAccountId: accountId,
-            assetApplicationId: appId,
+            applicationId: appId,
+            member: { accountId },
             ...(publicRoleIds.length > 0 ? { roleId: { in: publicRoleIds } } : { roleId: '__none__' }),
           },
         });
@@ -551,13 +543,12 @@ export async function updateUserApplicationPermissions(input: { appId: string; p
         const ownerRequestedRoles = approvalRoles.filter((role) => roleRequestTarget(role.acquisitionType, role.approvalPolicy) === 'owner');
         const adminRequestedRoles = approvalRoles.filter((role) => roleRequestTarget(role.acquisitionType, role.approvalPolicy) === 'admin');
         const ownerGrant = ownerRequestedRoles.length > 0
-          ? await tx.access.findFirst({
+          ? await tx.accessApplication.findFirst({
               where: {
-                assetApplicationId: appId,
+                applicationId: appId,
                 roleId: 'application.owner',
-                status: 'active',
               },
-              select: { memberAccountId: true },
+              select: { member: { select: { accountId: true } } },
             })
           : null;
 
@@ -565,7 +556,7 @@ export async function updateUserApplicationPermissions(input: { appId: string; p
           await tx.request.create({
             data: {
               senderId: accountId,
-              recipientId: ownerGrant?.memberAccountId ?? accountId,
+              recipientId: ownerGrant?.member.accountId ?? accountId,
               action: 'applicationRoleRequest',
               type: 'applicationRoleRequest',
               data: {

@@ -105,49 +105,69 @@ export async function getDirectAccountAssetByChildAccount(accountId: string, chi
 
 /** Lists application assets attached directly to an account. */
 export async function getDirectAccountApplications(accountId: string, options: { memberAccountId?: string } = {}) {
-  return prisma.asset.findMany({
+  const applications = await prisma.application.findMany({
     where: {
-      parentAccountId: accountId,
-      childApplicationId: { not: null },
+      groupId: accountId,
       ...(options.memberAccountId ? {
-        accessRows: { some: { memberAccountId: options.memberAccountId, status: 'active', assetApplicationId: { not: null } } },
+        accessAssignments: { some: { parentId: accountId, member: { accountId: options.memberAccountId } } },
       } : {}),
     },
-    orderBy: [{ addedOn: 'desc' }, { id: 'asc' }],
+    orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
     select: {
       id: true,
       status: true,
-      addedOn: true,
-      childApplication: {
-        select: { id: true, name: true, description: true, icon: true, status: true },
-      },
+      name: true,
+      description: true,
+      icon: true,
+      createdAt: true,
     },
   });
+  return applications.map((application) => ({
+    id: application.id,
+    status: 'active',
+    addedOn: application.createdAt,
+    childApplication: application,
+  }));
 }
 
 /** Reads one application asset attached directly to an account and its active grants. */
 export async function getDirectAccountApplication(accountId: string, assetId: string) {
-  return prisma.asset.findFirst({
+  const application = await prisma.application.findFirst({
     where: {
       id: assetId,
-      parentAccountId: accountId,
-      childApplicationId: { not: null },
+      groupId: accountId,
     },
     select: {
       id: true,
       status: true,
-      childApplication: {
-        select: { id: true, name: true, description: true, icon: true, status: true },
-      },
-      accessRows: {
-        where: { status: 'active' },
-        orderBy: [{ assignedOn: 'asc' }, { id: 'asc' }],
+      name: true,
+      description: true,
+      icon: true,
+      createdAt: true,
+      accessAssignments: {
+        where: { parentId: accountId },
         select: {
           id: true,
           role: { select: { name: true } },
-          memberAccount: { select: { id: true, displayName: true, accountType: true } },
+          member: {
+            select: {
+              account: { select: { id: true, displayName: true, accountType: true } },
+            },
+          },
         },
       },
     },
   });
+  if (!application) return null;
+  return {
+    id: application.id,
+    status: 'active',
+    addedOn: application.createdAt,
+    childApplication: application,
+    accessRows: application.accessAssignments.map((assignment) => ({
+      id: assignment.id,
+      role: assignment.role,
+      memberAccount: assignment.member.account,
+    })),
+  };
 }

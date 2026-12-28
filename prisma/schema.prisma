@@ -69,29 +69,24 @@ model Integration {
 }
 
 model Asset {
-  id                 String   @id(map: "assets_unified_pkey") @default(uuid())
-  parentAccountId    String   @map("parent_id") @db.Uuid
-  childAccountId     String?  @map("asset_account_id")
-  childApplicationId String?  @map("asset_application_id")
-  childConnectionId  String?  @map("asset_connection_id")
-  status             String   @default("active")
-  addedOn            DateTime @default(now()) @map("added_on")
+  id                String   @id(map: "assets_unified_pkey") @default(uuid())
+  parentAccountId   String   @map("parent_id") @db.Uuid
+  childAccountId    String?  @map("asset_account_id")
+  childConnectionId String?  @map("asset_connection_id")
+  status            String   @default("active")
+  addedOn           DateTime @default(now()) @map("added_on")
 
-  parentGroup           Group        @relation("AssetParentGroup", fields: [parentAccountId], references: [id], onDelete: Cascade, map: "assets_parent_id_fkey")
-  childAccount          Account?     @relation("AssetChildAccount", fields: [childAccountId], references: [id], onDelete: Cascade, map: "assets_asset_account_id_fkey")
-  childApplication      Application? @relation(fields: [childApplicationId], references: [id], onDelete: Cascade, map: "assets_asset_application_id_fkey")
-  childConnection       Connection?  @relation(fields: [childConnectionId], references: [id], onDelete: Cascade, map: "assets_asset_connection_id_fkey")
-  accessRows            Access[]     @relation("AccessAsset")
-  accountAccessRows     Access[]     @relation("AccessAssetAccount")
-  applicationAccessRows Access[]     @relation("AccessAssetApplication")
-  connectionAccessRows  Access[]     @relation("AccessAssetConnection")
+  parentGroup          Group       @relation("AssetParentGroup", fields: [parentAccountId], references: [id], onDelete: Cascade, map: "assets_parent_id_fkey")
+  childAccount         Account?    @relation("AssetChildAccount", fields: [childAccountId], references: [id], onDelete: Cascade, map: "assets_asset_account_id_fkey")
+  childConnection      Connection? @relation(fields: [childConnectionId], references: [id], onDelete: Cascade, map: "assets_asset_connection_id_fkey")
+  accessRows           Access[]    @relation("AccessAsset")
+  accountAccessRows    Access[]    @relation("AccessAssetAccount")
+  connectionAccessRows Access[]    @relation("AccessAssetConnection")
 
   @@unique([parentAccountId, id], map: "assets_parent_id_id_key")
   @@unique([parentAccountId, id, childAccountId], map: "assets_parent_id_id_asset_account_id_key")
-  @@unique([parentAccountId, id, childApplicationId], map: "assets_parent_id_id_asset_application_id_key")
   @@unique([parentAccountId, id, childConnectionId], map: "assets_parent_id_id_asset_connection_id_key")
   @@index([childAccountId], map: "assets_asset_account_id_idx", where: raw("asset_account_id IS NOT NULL"))
-  @@index([childApplicationId], map: "assets_asset_application_id_idx", where: raw("asset_application_id IS NOT NULL"))
   @@index([childConnectionId], map: "assets_asset_connection_id_idx", where: raw("asset_connection_id IS NOT NULL"))
   @@map("assets")
 }
@@ -105,10 +100,11 @@ model Member {
   role            MemberRole
   addedOn         DateTime     @map("added_on")
 
-  parentGroup       Group    @relation("MemberParentGroup", fields: [parentAccountId], references: [id], onDelete: Cascade, map: "members_parent_id_fkey")
-  account           Account  @relation("MemberAccount", fields: [accountId], references: [id], onDelete: Cascade, map: "members_account_id_fkey")
-  accountAccessRows Access[] @relation("AccessMemberAccountScope")
-  memberAccessRows  Access[] @relation("AccessMember")
+  parentGroup           Group               @relation("MemberParentGroup", fields: [parentAccountId], references: [id], onDelete: Cascade, map: "members_parent_id_fkey")
+  account               Account             @relation("MemberAccount", fields: [accountId], references: [id], onDelete: Cascade, map: "members_account_id_fkey")
+  accountAccessRows     Access[]            @relation("AccessMemberAccountScope")
+  memberAccessRows      Access[]            @relation("AccessMember")
+  applicationAccessRows AccessApplication[]
 
   @@unique([parentAccountId, id], map: "members_parent_id_id_key")
   @@unique([parentAccountId, accountId], map: "members_parent_id_account_id_key")
@@ -162,14 +158,15 @@ model AccountTypeBrand {
 }
 
 model Group {
-  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  type          GroupType
-  accountId     String    @map("account_id")
-  account       Account   @relation(fields: [accountId], references: [id], onDelete: Cascade)
-  parentAssets  Asset[]   @relation("AssetParentGroup")
-  parentMembers Member[]  @relation("MemberParentGroup")
-  parentAccess  Access[]  @relation("AccessParentGroup")
-  applications  Application[]
+  id                    String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  type                  GroupType
+  accountId             String              @map("account_id")
+  account               Account             @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  parentAssets          Asset[]             @relation("AssetParentGroup")
+  parentMembers         Member[]            @relation("MemberParentGroup")
+  parentAccess          Access[]            @relation("AccessParentGroup")
+  applicationAccessRows AccessApplication[]
+  applications          Application[]
 
   @@unique([accountId], map: "groups_account_id_key")
   @@map("groups")
@@ -372,8 +369,8 @@ model Application {
   provider            ApplicationProvider? @relation(fields: [providerId], references: [id], map: "application_providers_id_fkey")
   defaultRole         Role?                @relation("ApplicationDefaultRole", fields: [defaultRoleId], references: [id], map: "application_def_role_id_fkey")
   connections         Connection[]
-  assets              Asset[]
   accessRows          Access[]             @relation("AccessApplication")
+  accessAssignments   AccessApplication[]
   bridge              ApplicationBridge[]
   policies            ApplicationPolicy[]
   permissions         Permission[]
@@ -415,7 +412,6 @@ model Access {
   memberId            String    @map("member_id")
   memberAccountId     String    @map("member_account_id")
   assetId             String    @map("asset_id")
-  assetApplicationId  String?   @map("asset_application_id")
   assetAccountId      String?   @map("asset_account_id")
   assetConnectionId   String?   @map("asset_connection_id")
   accessApplicationId String?   @map("access_application_id")
@@ -429,7 +425,6 @@ model Access {
   memberAccountScope Member       @relation("AccessMemberAccountScope", fields: [parentAccountId, memberAccountId], references: [parentAccountId, accountId], onDelete: Cascade, map: "access_parent_id_member_account_id_fkey")
   memberAccount      Account      @relation("AccessMemberAccount", fields: [memberAccountId], references: [id], onDelete: Cascade, map: "access_member_account_id_fkey")
   asset              Asset        @relation("AccessAsset", fields: [parentAccountId, assetId], references: [parentAccountId, id], onDelete: Cascade, map: "access_parent_id_asset_id_fkey")
-  assetApplication   Asset?       @relation("AccessAssetApplication", fields: [parentAccountId, assetId, assetApplicationId], references: [parentAccountId, id, childApplicationId], onDelete: Cascade, map: "access_parent_id_asset_id_application_id_fkey")
   assetAccount       Asset?       @relation("AccessAssetAccount", fields: [parentAccountId, assetId, assetAccountId], references: [parentAccountId, id, childAccountId], onDelete: Cascade, map: "access_parent_id_asset_id_account_id_fkey")
   assetConnection    Asset?       @relation("AccessAssetConnection", fields: [parentAccountId, assetId, assetConnectionId], references: [parentAccountId, id, childConnectionId], onDelete: Cascade, map: "access_parent_id_asset_id_connection_id_fkey")
   parentGroup        Group        @relation("AccessParentGroup", fields: [parentAccountId], references: [id], onDelete: Cascade, map: "access_parent_id_fkey")
@@ -439,7 +434,6 @@ model Access {
   @@index([memberId], map: "access_member_id_idx")
   @@index([memberAccountId], map: "access_member_account_id_idx")
   @@index([assetId], map: "access_asset_id_idx")
-  @@index([assetApplicationId], map: "access_asset_application_id_idx", where: raw("asset_application_id IS NOT NULL"))
   @@index([assetAccountId], map: "access_asset_account_id_idx", where: raw("asset_account_id IS NOT NULL"))
   @@index([assetConnectionId], map: "access_asset_connection_id_idx", where: raw("asset_connection_id IS NOT NULL"))
   @@index([accessApplicationId], map: "access_access_application_id_idx")
@@ -447,6 +441,26 @@ model Access {
   @@index([parentAccountId], map: "access_parent_id_idx")
   @@index([roleId], map: "access_role_id_idx")
   @@map("access")
+}
+
+model AccessApplication {
+  id            String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  applicationId String @map("application_id")
+  memberId      String @map("member_id")
+  parentId      String @map("parent_id") @db.Uuid
+  roleId        String @map("role_id")
+
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade, map: "access_applications_application_id_fkey")
+  member      Member      @relation(fields: [parentId, memberId], references: [parentAccountId, id], onDelete: Cascade, map: "access_applications_parent_id_member_id_fkey")
+  parentGroup Group       @relation(fields: [parentId], references: [id], onDelete: Cascade, map: "access_applications_parent_id_fkey")
+  role        Role        @relation(fields: [roleId], references: [id], onDelete: Cascade, map: "access_applications_role_id_fkey")
+
+  @@unique([applicationId, memberId, parentId, roleId], map: "access_applications_application_member_parent_role_key")
+  @@index([applicationId], map: "access_applications_application_id_idx")
+  @@index([memberId], map: "access_applications_member_id_idx")
+  @@index([parentId], map: "access_applications_parent_id_idx")
+  @@index([roleId], map: "access_applications_role_id_idx")
+  @@map("access_applications")
 }
 
 model Connection {
@@ -562,21 +576,22 @@ model Permission {
 }
 
 model Role {
-  id                     String           @id @default(uuid())
+  id                     String              @id @default(uuid())
   name                   String
   description            String?
-  appId                  String?          @map("app_id")
-  scopeFor               Json             @default("[]") @map("scope_for")
-  scopeLevel             String           @default("assignable.byTeam") @map("scope_level")
-  acquisitionType        String           @default("assignment") @map("acquisition_type")
-  approvalPolicy         String           @default("none") @map("approval_policy")
-  pushed                 Boolean          @default(false)
-  applicableFor          Json             @default("[]") @map("applicable_for")
-  permissions            Json             @default("[]")
-  application            Application?     @relation(fields: [appId], references: [id])
+  appId                  String?             @map("app_id")
+  scopeFor               Json                @default("[]") @map("scope_for")
+  scopeLevel             String              @default("assignable.byTeam") @map("scope_level")
+  acquisitionType        String              @default("assignment") @map("acquisition_type")
+  approvalPolicy         String              @default("none") @map("approval_policy")
+  pushed                 Boolean             @default(false)
+  applicableFor          Json                @default("[]") @map("applicable_for")
+  permissions            Json                @default("[]")
+  application            Application?        @relation(fields: [appId], references: [id])
   permissionMappings     RolePermission[]
   accessRows             Access[]
-  defaultForApplications Application[]    @relation("ApplicationDefaultRole")
+  applicationAccessRows  AccessApplication[]
+  defaultForApplications Application[]       @relation("ApplicationDefaultRole")
 
   @@unique([name, appId], map: "roles_name_app_id_key")
   @@map("roles")

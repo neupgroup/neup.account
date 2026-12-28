@@ -140,11 +140,17 @@ async function getDirectTeamMembershipStatus(
   ownerAccountId: string,
   memberAccountId: string,
 ): Promise<'active' | 'invited' | 'none'> {
+  const ownerGroup = await prisma.group.findUnique({
+    where: { accountId: ownerAccountId },
+    select: { id: true },
+  });
+  if (!ownerGroup) return 'none';
+
   const [membership, pendingInvitation] = await Promise.all([
     prisma.member.findFirst({
       where: {
         accountId: memberAccountId,
-        parentAccountId: ownerAccountId,
+        parentAccountId: ownerGroup.id,
         status: 'active',
       },
       select: { id: true },
@@ -184,7 +190,7 @@ export async function getApplicationAccessPageData(
       select: {
         connectedAt: true,
         application: {
-          select: { id: true, name: true, description: true, icon: true, status: true },
+          select: { id: true, groupId: true, name: true, description: true, icon: true, status: true },
         },
       },
       orderBy: { connectedAt: 'desc' },
@@ -195,11 +201,11 @@ export async function getApplicationAccessPageData(
         const app = conn.application;
 
         // Current user's own grants on this app
-        const myGrants = await prisma.access.findMany({
+        const myGrants = await prisma.accessApplication.findMany({
           where: {
-            memberAccountId: personalAccountId,
-            assetApplicationId: app.id,
-            status: 'active',
+            parentId: app.groupId,
+            applicationId: app.id,
+            member: { accountId: personalAccountId },
           },
           select: {
             roleId: true,
@@ -208,15 +214,14 @@ export async function getApplicationAccessPageData(
 
         // Grants the current user has issued to others on this app
         // (accessTo = current user, memberId != current user)
-        const outboundGrants = await prisma.access.findMany({
+        const outboundGrants = await prisma.accessApplication.findMany({
           where: {
-            parentAccountId: personalAccountId,
-            NOT: { memberAccountId: personalAccountId },
-            assetApplicationId: app.id,
-            status: 'active',
+            parentId: app.groupId,
+            applicationId: app.id,
+            member: { accountId: { not: personalAccountId } },
           },
           select: {
-            memberAccountId: true,
+            member: { select: { accountId: true } },
             roleId: true,
           },
         });
@@ -224,9 +229,9 @@ export async function getApplicationAccessPageData(
         // Group outbound grants by target account
         const granteeMap = new Map<string, string[]>();
         for (const g of outboundGrants) {
-          if (!g.memberAccountId) continue;
-          if (!granteeMap.has(g.memberAccountId)) granteeMap.set(g.memberAccountId, []);
-          granteeMap.get(g.memberAccountId)!.push(g.roleId);
+          const granteeAccountId = g.member.accountId;
+          if (!granteeMap.has(granteeAccountId)) granteeMap.set(granteeAccountId, []);
+          granteeMap.get(granteeAccountId)!.push(g.roleId);
         }
 
         // Resolve display names for grantees
@@ -316,6 +321,7 @@ export async function getConnectionPageData(
         application: {
           select: {
             id: true,
+            groupId: true,
             name: true,
             description: true,
             icon: true,
@@ -328,26 +334,26 @@ export async function getConnectionPageData(
 
     const applicationIds = connections.map((connection) => connection.application.id);
     const accessRows = applicationIds.length
-      ? await prisma.access.findMany({
+      ? await prisma.accessApplication.findMany({
           where: {
-            parentAccountId: accountId,
-            status: 'active',
-            assetApplicationId: { in: applicationIds },
-            memberAccountId: { not: accountId },
+            OR: connections.map(({ application }) => ({
+              parentId: application.groupId,
+              applicationId: application.id,
+            })),
+            member: { accountId: { not: accountId } },
           },
           select: {
-            memberAccountId: true,
-            assetApplicationId: true,
+            member: { select: { accountId: true } },
+            applicationId: true,
           },
         })
       : [];
 
     const memberIdsByApplication = new Map<string, Set<string>>();
     for (const row of accessRows) {
-      const appId = row.assetApplicationId;
-      if (!appId) continue;
+      const appId = row.applicationId;
       const memberIds = memberIdsByApplication.get(appId) ?? new Set<string>();
-      memberIds.add(row.memberAccountId);
+      memberIds.add(row.member.accountId);
       memberIdsByApplication.set(appId, memberIds);
     }
 
@@ -404,6 +410,7 @@ export async function getConnectionDetail(
         application: {
           select: {
             id: true,
+            groupId: true,
             name: true,
             description: true,
             icon: true,
@@ -418,19 +425,18 @@ export async function getConnectionDetail(
     if (!connection) return null;
 
     const [accessRows, availableRoles] = await Promise.all([
-      prisma.access.findMany({
+      prisma.accessApplication.findMany({
       where: {
-        parentAccountId: accountId,
-        assetApplicationId: connection.application.id,
-        status: 'active',
+        parentId: connection.application.groupId,
+        applicationId: connection.application.id,
       },
       select: {
-        memberAccountId: true,
-        memberAccount: {
+        member: {
           select: {
-            id: true,
-            displayName: true,
-            displayImage: true,
+            accountId: true,
+            account: {
+              select: { id: true, displayName: true, displayImage: true },
+            },
           },
         },
         role: {
@@ -441,7 +447,6 @@ export async function getConnectionDetail(
           },
         },
       },
-      orderBy: { memberAccountId: 'asc' },
       }),
       prisma.role.findMany({
         where: { appId: connection.application.id },
@@ -452,11 +457,11 @@ export async function getConnectionDetail(
 
     const memberMap = new Map<string, ConnectionAccessMember>();
     for (const row of accessRows) {
-      const memberAccountId = row.memberAccountId;
+      const memberAccountId = row.member.accountId;
       if (!memberAccountId) continue;
 
       const displayName =
-        row.memberAccount?.displayName ||
+        row.member.account?.displayName ||
         memberAccountId;
 
       const existing = memberMap.get(memberAccountId);
@@ -474,7 +479,7 @@ export async function getConnectionDetail(
         memberMap.set(memberAccountId, {
           accountId: memberAccountId,
           displayName,
-          accountPhoto: row.memberAccount?.displayImage ?? undefined,
+          accountPhoto: row.member.account?.displayImage ?? undefined,
           roles,
         });
       }
@@ -545,7 +550,7 @@ export async function resolveNeupIdForApp(
     const [app, record] = await Promise.all([
       prisma.application.findUnique({
         where: { id: appId },
-        select: { id: true, name: true },
+        select: { id: true, name: true, groupId: true },
       }),
       prisma.neupId.findUnique({
       where: { id: normalized },
@@ -647,7 +652,7 @@ export async function assignAppAccessToAccount(input: {
     const [app, existingConnection, roles, teamMembershipStatus] = await Promise.all([
       prisma.application.findUnique({
         where: { id: appId },
-        select: { id: true, name: true },
+        select: { id: true, name: true, groupId: true },
       }),
       prisma.connection.findUnique({
         where: { accountId_appId: { accountId: memberId, appId } },
@@ -660,6 +665,9 @@ export async function assignAppAccessToAccount(input: {
       getDirectTeamMembershipStatus(accessTo, memberId),
     ]);
     if (!app) return { success: false, error: 'Application not found.' };
+    if (!(await prisma.group.findFirst({ where: { id: app.groupId, accountId: accessTo }, select: { id: true } }))) {
+      return { success: false, error: 'Application is not owned by the active account.' };
+    }
     if (!existingConnection) {
       return { success: false, error: 'This account has not connected this application yet.' };
     }
@@ -676,11 +684,10 @@ export async function assignAppAccessToAccount(input: {
     await prisma.$transaction(async (tx) => {
       await cleanupExpiredAccessModel(tx);
 
-      await tx.access.deleteMany({
+      await tx.accessApplication.deleteMany({
         where: {
-          memberAccountId: memberId,
-          parentAccountId: accessTo,
-          assetApplicationId: appId,
+          member: { accountId: memberId },
+          applicationId: appId,
         },
       });
 
@@ -688,7 +695,8 @@ export async function assignAppAccessToAccount(input: {
         await ensureAccessGrant(tx, {
           memberAccountId: memberId,
           parentAccountId: accessTo,
-          childConnectionId: existingConnection.id,
+          childApplicationId: appId,
+          accessApplicationId: appId,
           roleId,
         });
       }
@@ -725,11 +733,10 @@ export async function revokeAppAccessFromAccount(input: {
 
     try {
     await prisma.$transaction(async (tx) => {
-      await tx.access.deleteMany({
+      await tx.accessApplication.deleteMany({
         where: {
-          memberAccountId: input.memberId,
-          parentAccountId: accessTo,
-          assetApplicationId: input.appId,
+          member: { accountId: input.memberId },
+          applicationId: input.appId,
         },
       });
     });

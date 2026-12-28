@@ -571,20 +571,14 @@ export async function getApplicationUsersPaginated(params: {
       const [directRoleConnections, grantedRoleAccessRows] = await Promise.all([
         prisma.access.findMany({
           where: {
-            OR: [{ accessApplicationId: appId }, { assetApplicationId: appId }],
+            accessApplicationId: appId,
             role: { appId, OR: [{ id: { equals: roleFilter, mode: 'insensitive' } }, { name: { equals: roleFilter, mode: 'insensitive' } }] },
           },
           select: { memberAccountId: true },
         }),
-        prisma.access.findMany({
+        prisma.accessApplication.findMany({
           where: {
-            AND: [
-              { OR: [
-                { accessApplicationId: appId },
-                { assetApplicationId: appId },
-              ] },
-              activeAccessWhere(),
-            ],
+            applicationId: appId,
             role: {
               appId,
               OR: [
@@ -603,14 +597,13 @@ export async function getApplicationUsersPaginated(params: {
               ],
             },
           },
-          select: { memberAccountId: true },
-          distinct: ['memberAccountId'],
+          select: { member: { select: { accountId: true } } },
         }),
       ]);
 
       const matchingAccountIds = Array.from(new Set([
         ...directRoleConnections.map((row) => row.memberAccountId),
-        ...grantedRoleAccessRows.map((row) => row.memberAccountId).filter((value): value is string => typeof value === 'string' && value.length > 0),
+        ...grantedRoleAccessRows.map((row) => row.member.accountId),
       ]));
 
       if (!applyAccountIdFilter(matchingAccountIds)) {
@@ -759,29 +752,22 @@ export async function getApplicationUserConnectionDetails(params: {
 
     if (!row) return null;
 
-    const accessRows = await prisma.access.findMany({
-      where: {
-        memberAccountId: row.accountId,
-        parentAccountId: row.accountId,
-        AND: [
-          { OR: [
-            { accessApplicationId: params.appId },
-            { assetApplicationId: params.appId },
-          ] },
-          activeAccessWhere(),
-        ],
-      },
-      select: {
-        roleId: true,
-        role: {
-          select: {
-            appId: true,
-            scopeFor: true,
-            scopeLevel: true,
-          },
+    const [connectionAccessRows, applicationAccessRows] = await Promise.all([
+      prisma.access.findMany({
+        where: {
+          memberAccountId: row.accountId,
+          parentAccountId: row.accountId,
+          accessApplicationId: params.appId,
+          ...activeAccessWhere(),
         },
-      },
-    });
+        select: { roleId: true, role: { select: { appId: true, scopeFor: true, scopeLevel: true } } },
+      }),
+      prisma.accessApplication.findMany({
+        where: { applicationId: params.appId, member: { accountId: row.accountId } },
+        select: { roleId: true, role: { select: { appId: true, scopeFor: true, scopeLevel: true } } },
+      }),
+    ]);
+    const accessRows = [...connectionAccessRows, ...applicationAccessRows];
 
     const roleIds = Array.from(
       new Set(
@@ -960,31 +946,22 @@ export async function assignApplicationConnectionRole(input: {
       return { success: false, error: 'One or more selected roles cannot be assigned from this page.' };
     }
 
-    const existingAssignedRows = await prisma.access.findMany({
-      where: {
-        memberAccountId: connection.accountId,
-        parentAccountId: connection.accountId,
-        AND: [
-          { OR: [
-            { accessApplicationId: input.appId },
-            { assetApplicationId: input.appId },
-          ] },
-          activeAccessWhere(),
-        ],
-      },
-      select: {
-        roleId: true,
-        role: {
-          select: {
-            scopeFor: true,
-            scopeLevel: true,
-            appId: true,
-            acquisitionType: true,
-            approvalPolicy: true,
-          },
+    const [connectionAssignedRows, applicationAssignedRows] = await Promise.all([
+      prisma.access.findMany({
+        where: {
+          memberAccountId: connection.accountId,
+          parentAccountId: connection.accountId,
+          accessApplicationId: input.appId,
+          ...activeAccessWhere(),
         },
-      },
-    });
+        select: { roleId: true, role: { select: { scopeFor: true, scopeLevel: true, appId: true, acquisitionType: true, approvalPolicy: true } } },
+      }),
+      prisma.accessApplication.findMany({
+        where: { applicationId: input.appId, member: { accountId: connection.accountId } },
+        select: { roleId: true, role: { select: { scopeFor: true, scopeLevel: true, appId: true, acquisitionType: true, approvalPolicy: true } } },
+      }),
+    ]);
+    const existingAssignedRows = [...connectionAssignedRows, ...applicationAssignedRows];
 
     const currentAssignableRoleIds = Array.from(
       new Set(
@@ -1030,13 +1007,15 @@ export async function assignApplicationConnectionRole(input: {
           where: {
             memberAccountId: connection.accountId,
             parentAccountId: connection.accountId,
-            AND: [
-              { OR: [
-                { accessApplicationId: input.appId },
-                { assetApplicationId: input.appId },
-              ] },
-              activeAccessWhere(),
-            ],
+            accessApplicationId: input.appId,
+            ...activeAccessWhere(),
+            roleId: { in: roleIdsToRemove },
+          },
+        });
+        await tx.accessApplication.deleteMany({
+          where: {
+            applicationId: input.appId,
+            member: { accountId: connection.accountId },
             roleId: { in: roleIdsToRemove },
           },
         });

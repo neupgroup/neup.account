@@ -28,10 +28,10 @@ type ParentRef = { parentAccountId: string };
 
 type AssetChildRef =
   | { childAccountId: string; childConnectionId?: never; childApplicationId?: never }
-  | { childConnectionId: string; childAccountId?: never; childApplicationId?: never }
-  | { childApplicationId: string; childAccountId?: never; childConnectionId?: never };
+  | { childConnectionId: string; childAccountId?: never; childApplicationId?: never };
+type AccessGrantChildRef = AssetChildRef | { childApplicationId: string; childAccountId?: never; childConnectionId?: never };
 
-export type AccessGrantInput = ParentRef & AssetChildRef & {
+export type AccessGrantInput = ParentRef & AccessGrantChildRef & {
   memberAccountId: string;
   roleId: string;
   memberRole?: TeamMemberRole;
@@ -44,10 +44,9 @@ function activeWhere() {
   return {};
 }
 
-export function assetTypeForRefs(_parent: ParentRef, child: AssetChildRef): 'account' | 'connection' | 'application' {
+export function assetTypeForRefs(_parent: ParentRef, child: AssetChildRef): 'account' | 'connection' {
   if ('childAccountId' in child) return 'account';
-  if ('childConnectionId' in child) return 'connection';
-  return 'application';
+  return 'connection';
 }
 
 export function getLogicalAssetId(asset: {
@@ -148,13 +147,11 @@ export async function ensureAccessAsset(tx: Tx, input: ParentRef & AssetChildRef
   details?: Prisma.InputJsonValue;
 }) {
   const childAccountId = 'childAccountId' in input ? input.childAccountId : null;
-  const childApplicationId = 'childApplicationId' in input ? input.childApplicationId : null;
   const childConnectionId = 'childConnectionId' in input ? input.childConnectionId : null;
   const existing = await tx.asset.findFirst({
     where: {
       parentAccountId: input.parentAccountId,
       childAccountId,
-      childApplicationId,
       childConnectionId,
     },
     select: { id: true, parentAccountId: true },
@@ -167,7 +164,6 @@ export async function ensureAccessAsset(tx: Tx, input: ParentRef & AssetChildRef
       parentAccountId: input.parentAccountId,
       childAccountId,
       childConnectionId,
-      childApplicationId,
       status: input.status ?? 'active',
     },
     select: { id: true, parentAccountId: true },
@@ -195,12 +191,46 @@ export async function ensureAccessGrant(tx: Tx, input: AccessGrantInput) {
    *
    * ::end
    */
+  if ('childApplicationId' in input && input.childApplicationId) {
+    const applicationId = input.childApplicationId;
+    const application = await tx.application.findUnique({
+      where: { id: applicationId },
+      select: { groupId: true },
+    });
+    if (!application) throw new Error('Application must exist before assigning access.');
+
+    const member = await ensureAccessMember(tx, {
+      childAccountId: input.memberAccountId,
+      parentAccountId: application.groupId,
+      role: input.memberRole,
+    });
+
+    return tx.accessApplication.upsert({
+      where: {
+        applicationId_memberId_parentId_roleId: {
+          applicationId,
+          memberId: member.id,
+          parentId: application.groupId,
+          roleId: input.roleId,
+        },
+      },
+      update: {},
+      create: {
+        applicationId,
+        memberId: member.id,
+        parentId: application.groupId,
+        roleId: input.roleId,
+      },
+      select: { id: true },
+    });
+  }
+
   const member = await ensureAccessMember(tx, {
     childAccountId: input.memberAccountId,
     parentAccountId: input.parentAccountId,
     role: input.memberRole,
   });
-  const asset = await ensureAccessAsset(tx, input);
+  const asset = await ensureAccessAsset(tx, input as ParentRef & AssetChildRef);
   const existing = await tx.access.findFirst({
     where: {
       memberId: member.id,
@@ -220,7 +250,6 @@ export async function ensureAccessGrant(tx: Tx, input: AccessGrantInput) {
       memberId: member.id,
       memberAccountId: input.memberAccountId,
       assetId: asset.id,
-      assetApplicationId: input.childApplicationId ?? null,
       assetAccountId: input.childAccountId ?? null,
       assetConnectionId: input.childConnectionId ?? null,
       parentAccountId: input.parentAccountId,

@@ -10,6 +10,12 @@ export type MemberBasics = {
   neupid: string | null;
 };
 
+/** Resolves an account's owning group ID for access and membership queries. */
+async function getParentGroupId(accountId: string): Promise<string> {
+  const group = await prisma.group.findUnique({ where: { accountId }, select: { id: true } });
+  return group?.id ?? accountId;
+}
+
 /** Looks up account basics using a members.id value. */
 export async function lookupMemberBasics(memberId: string): Promise<MemberBasics | null> {
   try {
@@ -46,8 +52,9 @@ export async function lookupMemberBasics(memberId: string): Promise<MemberBasics
 
 /** Resolves a member row ID to its account ID inside one parent account. */
 export async function getDirectMemberAccountId(parentAccountId: string, memberId: string): Promise<string | null> {
+  const parentGroupId = await getParentGroupId(parentAccountId);
   const member = await prisma.member.findFirst({
-    where: { id: memberId, parentAccountId, status: 'active' },
+    where: { id: memberId, parentAccountId: parentGroupId, status: 'active' },
     select: { accountId: true },
   });
   return member?.accountId ?? null;
@@ -84,12 +91,14 @@ export async function getDirectMembers(
           select: { parentAccountId: true },
         })
       : null;
-    const teamAccountId = workingAsset?.parentAccountId ?? accountId;
+    const parentGroupId = workingAsset?.parentAccountId ?? await getParentGroupId(accountId);
+    const parentGroup = await prisma.group.findUnique({ where: { id: parentGroupId }, select: { accountId: true } });
+    const teamAccountId = parentGroup?.accountId ?? accountId;
     const [accountProfile, targetAccount, memberships, invitations] = await Promise.all([
       getUserProfile(teamAccountId),
       prisma.account.findUnique({ where: { id: teamAccountId }, select: { accountType: true } }),
       prisma.member.findMany({
-        where: { parentAccountId: teamAccountId, status: 'active' },
+        where: { parentAccountId: parentGroupId, status: 'active' },
         select: {
           id: true,
           accountId: true,
@@ -98,6 +107,7 @@ export async function getDirectMembers(
             where: { status: 'active' },
             select: { id: true },
           },
+          applicationAccessRows: { select: { id: true } },
         },
       }),
       prisma.request.findMany({
@@ -122,7 +132,7 @@ export async function getDirectMembers(
           displayName: basics?.name ?? membership.accountId,
           accountPhoto: basics?.image ?? undefined,
           neupId: basics?.neupid ?? null,
-          roleCount: membership.memberAccessRows.length,
+          roleCount: membership.memberAccessRows.length + membership.applicationAccessRows.length,
           isPermanent: true,
           status: 'active',
         };
@@ -190,7 +200,6 @@ type DirectAccessRoleAssetContext = {
     brandProfile: { brandName: string | null } | null;
     individualProfile: { firstName: string | null; lastName: string | null } | null;
   } | null;
-  childApplication: { name: string; icon: string | null } | null;
   childConnection: {
     account: { displayName: string | null; displayImage: string | null };
     application: { name: string; icon: string | null };
@@ -206,15 +215,6 @@ function getDirectAccessRoleAssetContext(asset: DirectAccessRoleAssetContext) {
       resourceName: asset.childConnection.application.name,
       resourceImage: asset.childConnection.application.icon ?? asset.childConnection.account.displayImage ?? undefined,
       resourceDetail: `Connection to ${asset.childConnection.application.name} for ${accountName}`,
-    };
-  }
-
-  if (asset.childApplication) {
-    return {
-      resourceType: 'application' as const,
-      resourceName: asset.childApplication.name,
-      resourceImage: asset.childApplication.icon ?? undefined,
-      resourceDetail: `Application access for ${asset.childApplication.name}`,
     };
   }
 
@@ -240,12 +240,13 @@ export async function getDirectMemberDetail(
 ): Promise<DirectMemberDetail | null> {
   const activeAccountId = await getActiveAccountId();
   if (!activeAccountId || activeAccountId !== accessTo) return null;
+  const parentGroupId = await getParentGroupId(accessTo);
 
   try {
-    const [profile, grants, membership, pendingInvitation] = await Promise.all([
+    const [profile, grants, applicationGrants, membership, pendingInvitation] = await Promise.all([
       getUserProfile(memberAccountId),
       prisma.access.findMany({
-        where: { parentAccountId: accessTo, memberAccountId, ...(assetId ? { assetId } : {}), ...activeAccessWhere() },
+        where: { parentAccountId: parentGroupId, memberAccountId, ...(assetId ? { assetId } : {}), ...activeAccessWhere() },
         select: {
           id: true,
           roleId: true,
@@ -260,7 +261,6 @@ export async function getDirectMemberDetail(
                   individualProfile: { select: { firstName: true, lastName: true } },
                 },
               },
-              childApplication: { select: { name: true, icon: true } },
               childConnection: {
                 select: {
                   account: { select: { displayName: true, displayImage: true } },
@@ -271,8 +271,22 @@ export async function getDirectMemberDetail(
           },
         },
       }),
+      assetId
+        ? Promise.resolve([])
+        : prisma.accessApplication.findMany({
+            where: {
+              parentId: parentGroupId,
+              member: { accountId: memberAccountId },
+            },
+            select: {
+              id: true,
+              roleId: true,
+              role: { select: { name: true, description: true } },
+              application: { select: { name: true, icon: true } },
+            },
+          }),
       prisma.member.findFirst({
-        where: { parentAccountId: accessTo, accountId: memberAccountId, status: 'active' },
+        where: { parentAccountId: parentGroupId, accountId: memberAccountId, status: 'active' },
         select: { id: true },
       }),
       prisma.request.findFirst({
@@ -295,13 +309,25 @@ export async function getDirectMemberDetail(
         memberAccountId,
       accountPhoto: profile.accountPhoto,
       membershipStatus: membership ? 'active' : pendingInvitation ? 'invited' : 'none',
-      roles: grants.map((grant) => ({
-        accessId: grant.id,
-        roleId: grant.roleId,
-        roleName: grant.role?.name ?? grant.roleId,
-        roleDescription: grant.role?.description ?? undefined,
-        ...getDirectAccessRoleAssetContext(grant.asset),
-      })),
+      roles: [
+        ...grants.map((grant) => ({
+          accessId: grant.id,
+          roleId: grant.roleId,
+          roleName: grant.role?.name ?? grant.roleId,
+          roleDescription: grant.role?.description ?? undefined,
+          ...getDirectAccessRoleAssetContext(grant.asset),
+        })),
+        ...applicationGrants.map((grant) => ({
+          accessId: grant.id,
+          roleId: grant.roleId,
+          roleName: grant.role?.name ?? grant.roleId,
+          roleDescription: grant.role?.description ?? undefined,
+          resourceType: 'application' as const,
+          resourceName: grant.application.name,
+          resourceImage: grant.application.icon ?? undefined,
+          resourceDetail: `Application access for ${grant.application.name}`,
+        })),
+      ],
     };
   } catch (error) {
     await logError('database', error, `getDirectMemberDetail:${accessTo}:${memberAccountId}`);
@@ -311,8 +337,9 @@ export async function getDirectMemberDetail(
 
 /** Returns direct account-asset role IDs keyed by member and child account scope. */
 export async function getDirectMemberRoleAssignments(parentAccountId: string) {
+  const parentGroupId = await getParentGroupId(parentAccountId);
   const grants = await prisma.access.findMany({
-    where: { parentAccountId, status: 'active' },
+    where: { parentAccountId: parentGroupId, status: 'active' },
     select: {
       memberAccountId: true,
       roleId: true,
@@ -345,12 +372,13 @@ export async function getMyDirectRoles(
   try {
     const myAccountId = await getActiveAccountId();
     if (!myAccountId) return null;
+    const parentGroupId = await getParentGroupId(accessTo);
 
     const [ownerProfile, myProfile, grants] = await Promise.all([
       getUserProfile(accessTo),
       getUserProfile(myAccountId),
       prisma.access.findMany({
-        where: { parentAccountId: accessTo, memberAccountId: myAccountId, ...activeAccessWhere() },
+        where: { parentAccountId: parentGroupId, memberAccountId: myAccountId, ...activeAccessWhere() },
         select: {
           roleId: true,
           role: { select: { name: true, description: true } },

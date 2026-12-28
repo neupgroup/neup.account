@@ -243,9 +243,9 @@ Fields:
 > member_id: String, not nullable, references members.id; -> full index
 > member_account_id: String, not nullable, references accounts.id; -> full index
 > asset_id: String, not nullable, references assets.id; -> full index
-> asset_application_id: String, nullable; -> partial index (where not null)
 > asset_account_id: String, nullable; -> partial index (where not null)
 > asset_connection_id: String, nullable; -> partial index (where not null)
+> access_application_id: String, nullable, references application.id; -> full index
 > is_temporary: DateTime, nullable;
 > parent_id: UUID, not nullable, references groups.id; -> full index
 > role_id: String, not nullable, references roles.id; -> full index
@@ -254,9 +254,9 @@ Fields:
 .. (parent_id, member_id) references members(parent_id, id);
 .. (parent_id, member_account_id) references members(parent_id, account_id);
 .. (parent_id, asset_id) references assets(parent_id, id);
-.. (parent_id, asset_id, asset_application_id) references assets(parent_id, id, asset_application_id);
 .. (parent_id, asset_id, asset_account_id) references assets(parent_id, id, asset_account_id);
 .. (parent_id, asset_id, asset_connection_id) references assets(parent_id, id, asset_connection_id);
+.. access_application_id references application.id on delete set null;
 .. member_account_id references accounts.id;
 .. parent_id references groups.id;
 .. role_id references roles.id;
@@ -345,27 +345,34 @@ Fields:
 .. account_id references accounts.id;
 .. target_account_id references accounts.id;
 
+Table: access_applications, Model: AccessApplication
+Fields:
+> id: UUID, primary key, default: gen_random_uuid();
+> application_id: String, not nullable, references application.id;
+> member_id: String, not nullable, references members.id;
+> parent_id: UUID, not nullable, references groups.id;
+> role_id: String, not nullable, references roles.id;
+.. (parent_id, member_id) references members(parent_id, id);
+.. unique (application_id, member_id, parent_id, role_id);
+.. full indexes on application_id, member_id, parent_id, and role_id;
+
 Table: assets, Model: Asset
 Fields:
 > id: String, primary key, default: gen_random_uuid();
 > parent_id: UUID, not nullable, references groups.id;
 > asset_account_id: String, nullable;
-> asset_application_id: String, nullable;
 > asset_connection_id: String, nullable;
 > status: String, default: active;
 > added_on: DateTime, default: now();
 .. parent_id references groups.id;
 .. asset_account_id references accounts.id;
-.. asset_application_id references application.id;
 .. asset_connection_id references connection.id;
 .. check exactly one child field is set;
 .. id has a full unique index as the primary key;
 .. unique (parent_id, id);
 .. unique (parent_id, id, asset_account_id);
-.. unique (parent_id, id, asset_application_id);
 .. unique (parent_id, id, asset_connection_id);
 .. partial index on asset_account_id where asset_account_id is not null;
-.. partial index on asset_application_id where asset_application_id is not null;
 .. partial index on asset_connection_id where asset_connection_id is not null;
 
 Table: members, Model: Member

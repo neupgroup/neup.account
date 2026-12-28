@@ -146,7 +146,6 @@ exports.Prisma.AssetScalarFieldEnum = {
   id: 'id',
   parentAccountId: 'parentAccountId',
   childAccountId: 'childAccountId',
-  childApplicationId: 'childApplicationId',
   childConnectionId: 'childConnectionId',
   status: 'status',
   addedOn: 'addedOn'
@@ -338,6 +337,7 @@ exports.Prisma.ApplicationScalarFieldEnum = {
   details: 'details',
   party: 'party',
   developer: 'developer',
+  groupId: 'groupId',
   usePermissionFrom: 'usePermissionFrom',
   providerId: 'providerId',
   defaultRoleId: 'defaultRoleId'
@@ -366,7 +366,6 @@ exports.Prisma.AccessScalarFieldEnum = {
   memberId: 'memberId',
   memberAccountId: 'memberAccountId',
   assetId: 'assetId',
-  assetApplicationId: 'assetApplicationId',
   assetAccountId: 'assetAccountId',
   assetConnectionId: 'assetConnectionId',
   accessApplicationId: 'accessApplicationId',
@@ -375,6 +374,14 @@ exports.Prisma.AccessScalarFieldEnum = {
   roleId: 'roleId',
   status: 'status',
   assignedOn: 'assignedOn'
+};
+
+exports.Prisma.AccessApplicationScalarFieldEnum = {
+  id: 'id',
+  applicationId: 'applicationId',
+  memberId: 'memberId',
+  parentId: 'parentId',
+  roleId: 'roleId'
 };
 
 exports.Prisma.ConnectionScalarFieldEnum = {
@@ -527,6 +534,7 @@ exports.Prisma.ModelName = {
   Application: 'Application',
   ApplicationDevlog: 'ApplicationDevlog',
   Access: 'Access',
+  AccessApplication: 'AccessApplication',
   Connection: 'Connection',
   ApplicationBridge: 'ApplicationBridge',
   ApplicationPolicy: 'ApplicationPolicy',

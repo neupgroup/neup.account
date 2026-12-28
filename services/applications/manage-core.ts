@@ -323,11 +323,17 @@ export async function createManagedApplication(input: { name: string; appId: str
       });
       const reservedId = await reserveAvailableApplicationId(tx, normalizedAppId);
       const applicationId = reservedId.appId;
+      const applicationGroup = await tx.group.findUnique({
+        where: { accountId },
+        select: { id: true },
+      });
+      if (!applicationGroup) throw new Error('Application owner group was not found.');
 
       const createdApp = await tx.application.create({
         data: {
           id: applicationId,
           developer: accountId,
+          groupId: applicationGroup.id,
           name: parsed.data.name,
           status: 'development',
         },
@@ -398,22 +404,17 @@ export async function getManagedApplications(): Promise<Array<{ id: string; name
         access_row.role_id AS "roleId",
         roles.name AS "roleName",
         roles.permissions AS "rolePermissions"
-      FROM access AS access_row
+      FROM access_applications AS access_row
       JOIN members AS access_member
         ON access_member.id = access_row.member_id
         AND access_member.parent_id = access_row.parent_id
-        AND access_member.account_id = access_row.member_account_id
         AND access_member.status = 'active'
-      JOIN assets AS asset
-        ON asset.id = access_row.asset_id
-        AND asset.parent_id = access_row.parent_id
       JOIN application
-        ON application.id = asset.asset_application_id
+        ON application.id = access_row.application_id
       JOIN roles
         ON roles.id = access_row.role_id
-      WHERE access_row.member_account_id = ${accountId}
-        AND access_row.status = 'active'
-      ORDER BY application.created_at DESC, access_row.assigned_on DESC
+      WHERE access_member.account_id = ${accountId}
+      ORDER BY application.created_at DESC, access_row.id DESC
     `);
 
     const applicationsById = new Map<string, {

@@ -85,10 +85,10 @@ export async function getActivities({ startAfter, forCurrentUser = false, target
       ['requests.root_approval.view'],
     );
     const where = normalizedTargetId
-      ? { memberId: normalizedTargetId }
+      ? { targetAccountId: normalizedTargetId }
       : forCurrentUser
         ? { actorAccountId: accountId }
-        : { memberId: accountId };
+        : { targetAccountId: accountId };
     const pageDocs = await prisma.activity.findMany({
       where,
       ...(startAfter?.trim() ? { cursor: { id: startAfter.trim() }, skip: 1 } : {}),

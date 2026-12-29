@@ -5,9 +5,9 @@ import { logError } from '@/services/error-logger';
 
 export type ActivityDetail = Record<string, string>;
 
-/** Persist one activity entry for an account or application. */
+/** Persist one activity entry for an account. */
 export async function logActivity(
-  memberId: string,
+  targetAccountId: string,
   action: string,
   status: 'Success' | 'Failed' | 'Pending' | 'Alert',
   ipAddress?: string,
@@ -15,15 +15,15 @@ export async function logActivity(
   geolocation?: string,
   details?: ActivityDetail[],
 ): Promise<void> {
-  const normalizedMemberId = memberId.trim();
+  const normalizedTargetAccountId = targetAccountId.trim();
   const normalizedAction = action.trim().slice(0, 500);
-  if (!normalizedMemberId || !normalizedAction) return;
+  if (!normalizedTargetAccountId || !normalizedAction) return;
 
   try {
     await prisma.activity.create({
       data: {
-        memberId: normalizedMemberId,
-        actorAccountId: actorAccountId?.trim() || normalizedMemberId,
+        targetAccountId: normalizedTargetAccountId,
+        actorAccountId: actorAccountId?.trim() || normalizedTargetAccountId,
         action: normalizedAction,
         details,
         status,

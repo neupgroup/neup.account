@@ -96,7 +96,7 @@ export async function resetPasswordWithToken(input: { token: string; password: s
     });
     await tx.activity.create({
       data: {
-        memberId: request.accountId!,
+        targetAccountId: request.accountId!,
         actorAccountId: activityActorAccountId,
         action: activityAction.passwordReset(),
         status: 'Success',

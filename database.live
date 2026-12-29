@@ -73,11 +73,13 @@ Fields:
 > createdAt: DateTime, default: now();
 > expiresAt: DateTime;
 
-Table: activity, Model: Activity
+Table: activities, Model: Activity
 Fields:
 > id: String, primary key, default: uuid();
 > targetAccountId: String;
 > actorAccountId: String;
+.. targetAccountId references accounts.id on delete cascade;
+.. actorAccountId references accounts.id on delete cascade;
 > action: String;
 > details: Json, nullable;
 > status: String;

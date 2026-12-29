@@ -54,7 +54,7 @@ async function deleteGuestAccountsByIds(accountIds: string[]): Promise<number> {
         await tx.authnSession.deleteMany({ where: { accountId: { in: accountIds } } });
         await tx.activity.deleteMany({
             where: {
-                OR: [{ memberId: { in: accountIds } }, { actorAccountId: { in: accountIds } }],
+                OR: [{ targetAccountId: { in: accountIds } }, { actorAccountId: { in: accountIds } }],
             },
         });
         await tx.notification.deleteMany({ where: { accountId: { in: accountIds } } });

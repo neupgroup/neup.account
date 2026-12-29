@@ -136,7 +136,7 @@ deviceType: `String`, nullable.
 
 
 =======>
-table: `activity`
+table: `activities`
 purpose: Security and auth audit log for actions performed by one account against another target.
 
 id: `String`, not nullable, primary key, default `uuid()`.
@@ -546,15 +546,15 @@ Auth requests are single-flow state. They should not become long-term grants.
 
 Activity data answers "what happened, who did it, and from where?"
 
-### `activity`
+### `activities`
 
-The `activity` table stores security and auth activity events.
+The `activities` table stores security and auth activity events.
 
 Important fields:
 
 | Field | Purpose |
 | --- | --- |
-| `memberId` | Target account or member affected by the activity. |
+| `targetAccountId` | Account affected by the activity. |
 | `actorAccountId` | Account that performed the action. |
 | `action` | Action name. |
 | `status` | Result status. |
@@ -796,14 +796,14 @@ When granting access:
 3. Select an `authz_role` that is valid for the asset type and application context.
 4. Create an `access` row linking the member, asset, and role.
 5. Optionally create or refresh a denormalized `role` row and app-specific grant index.
-6. Write an `activity` row describing the grant.
+6. Write an `activities` row describing the grant.
 
 When revoking access:
 
 1. Update `access.status` to removed, expired, or held.
 2. Update related `role` assignment rows when they are used as read models.
 3. Update bridge/index rows if present.
-4. Write an `activity` row describing the revocation.
+4. Write an `activities` row describing the revocation.
 
 ## Source Of Truth Rules
 
@@ -820,7 +820,7 @@ When revoking access:
 | Protected resources | `assets` |
 | Runtime grants | `access` |
 | Denormalized assignments | `role` |
-| Audit events | `activity` |
+| Audit events | `activities` |
 
 ## Migration Direction
 

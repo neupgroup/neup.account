@@ -112,7 +112,7 @@ export async function getActivity(accountId: string): Promise<UserActivityLog[]>
     const rows = await prisma.activity.findMany({
         where: {
             OR: [
-                { memberId: accountId },
+                { targetAccountId: accountId },
                 {
                     actorAccountId: accountId,
                     action: { in: ['security.password.reset', 'Admin generated password reset link'] },
@@ -153,7 +153,7 @@ export async function getActivity(accountId: string): Promise<UserActivityLog[]>
 export async function getUserDashboardStats(accountId: string): Promise<UserDashboardStats> {
     if (!(await checkPermissions(['root.account.view']))) return { lastIpAddress: 'N/A', lastLocation: 'N/A', lastActive: 'N/A' };
     const last = await prisma.activity.findFirst({
-        where: { memberId: accountId },
+        where: { targetAccountId: accountId },
         orderBy: { timestamp: 'desc' },
     });
     if (!last) return { lastIpAddress: 'N/A', lastLocation: 'N/A', lastActive: 'N/A' };
@@ -770,7 +770,7 @@ export async function blockServiceAccess(userId: string, data: z.infer<typeof bl
             }),
             prisma.activity.create({
                 data: {
-                    memberId: userId, actorAccountId: adminId,
+                    targetAccountId: userId, actorAccountId: adminId,
                     action: `Account status changed to blocked. Reason: ${reason}. ${remarks}`,
                     status: 'Alert', ip: 'system', timestamp: new Date(),
                     geolocation: `Request by admin: ${adminId}.`,
@@ -808,7 +808,7 @@ export async function unblockServiceAccess(userId: string): Promise<{ success: b
             prisma.account.update({ where: { id: userId }, data: { details: nextDetails, status: 'active' } }),
             prisma.activity.create({
                 data: {
-                    memberId: userId, actorAccountId: adminId,
+                    targetAccountId: userId, actorAccountId: adminId,
                     action: 'Account status changed to active. Service access restored by admin.',
                     status: 'Success', ip: 'system', timestamp: new Date(),
                     geolocation: `Request by admin: ${adminId}.`,
@@ -889,7 +889,7 @@ export async function deleteUserAccount(userId: string): Promise<{ success: bool
             prisma.contact.deleteMany({ where: { accountId: userId } }),
             prisma.permit.deleteMany({ where: { OR: [{ accountId: userId }, { memberId: userId }] } }),
             prisma.authnSession.deleteMany({ where: { accountId: userId } }),
-            prisma.activity.deleteMany({ where: { OR: [{ memberId: userId }, { actorAccountId: userId }] } }),
+            prisma.activity.deleteMany({ where: { OR: [{ targetAccountId: userId }, { actorAccountId: userId }] } }),
             prisma.notification.deleteMany({ where: { accountId: userId } }),
             prisma.verification.deleteMany({ where: { accountId: userId } }),
             prisma.authnMethod.deleteMany({ where: { accountId: userId } }),

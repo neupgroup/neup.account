@@ -305,16 +305,16 @@ export async function getAllRequests(options: GetRequestsOptions = {}): Promise<
       const accountIds = accounts.map((a) => a.id);
       const deletionActivityByAccount = accountIds.length
         ? await prisma.activity.groupBy({
-            by: ['memberId'],
+            by: ['targetAccountId'],
             where: {
-              memberId: { in: accountIds },
+              targetAccountId: { in: accountIds },
               action: { in: ['Account Deletion Requested', 'Account Deletion Requested by Admin'] },
             },
             _max: { timestamp: true },
           })
         : [];
       const deletionAtMap = new Map(
-        deletionActivityByAccount.map((row) => [row.memberId, row._max.timestamp?.toLocaleString() || ''])
+        deletionActivityByAccount.map((row) => [row.targetAccountId, row._max.timestamp?.toLocaleString() || ''])
       );
 
       for (const acc of accounts) {

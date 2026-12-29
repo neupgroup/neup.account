@@ -73,7 +73,7 @@ export async function requestAccountDeletion(data: z.infer<typeof formSchema>, g
         }),
         prisma.activity.create({
             data: {
-                memberId: accountId,
+                targetAccountId: accountId,
                 actorAccountId: accountId,
                 action: 'Account status changed to deletion_requested. User initiated deletion request.',
                 status: 'Pending',

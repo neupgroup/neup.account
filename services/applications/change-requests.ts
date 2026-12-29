@@ -237,7 +237,7 @@ export async function submitApplicationChangeRequest(
       });
     });
 
-    await logActivity(appId, `Application change request submitted by owner`, 'Pending', undefined, accountId);
+    await logActivity(accountId, `Application ${appId} change request submitted by owner`, 'Pending', undefined, accountId);
 
     revalidateApplicationEditRoutes(appId);
     revalidatePath('/requests/application-changes');
@@ -440,7 +440,7 @@ export async function approveApplicationChangeRequest(
       });
     });
 
-    await logActivity(appId, `Application change request approved`, 'Success', undefined, actorAccountId);
+    await logActivity(req.senderId, `Application ${appId} change request approved`, 'Success', undefined, actorAccountId);
 
     revalidatePath('/application');
     revalidateApplicationEditRoutes(appId);
@@ -496,7 +496,7 @@ export async function denyApplicationChangeRequest(
       });
     });
 
-    await logActivity(appId, `Application change request denied`, 'Failed', undefined, actorAccountId);
+    await logActivity(req.senderId, `Application ${appId} change request denied`, 'Failed', undefined, actorAccountId);
 
     revalidatePath('/requests/application-changes');
 

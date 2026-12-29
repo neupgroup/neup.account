@@ -213,7 +213,8 @@ export async function getAppStatusLog(appId: string): Promise<AppStatusLogEntry[
   try {
     const rows = await prisma.activity.findMany({
       where: {
-        memberId: appId,
+        targetAccountId: accountId,
+        action: { contains: `Application ${appId}:` },
       },
       orderBy: { timestamp: 'desc' },
       take: 50,
@@ -276,12 +277,12 @@ export async function requestAppPublication(
         data: { appId, type: 'publicationRequest', value: 'pending' },
       });
 
-      // Log the event against the app ID as the target
+      // Keep account activity scoped to the requesting account and include the app reference in the action.
       await tx.activity.create({
         data: {
-          memberId: appId,
+          targetAccountId: accountId,
           actorAccountId: accountId,
-          action: 'Publication requested by owner.',
+          action: `Application ${appId}: Publication requested by owner.`,
           status: 'Pending',
           ip: 'system',
           timestamp: new Date(),

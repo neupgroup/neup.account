@@ -613,11 +613,11 @@ export async function getApplicationUsersPaginated(params: {
 
     if (parsedSearch.activeSince) {
       const activeAccounts = await prisma.activity.groupBy({
-        by: ['memberId'],
+        by: ['targetAccountId'],
         where: { timestamp: { gte: parsedSearch.activeSince } },
       });
 
-      const activeAccountIds = activeAccounts.map((entry) => entry.memberId);
+      const activeAccountIds = activeAccounts.map((entry) => entry.targetAccountId);
       if (!applyAccountIdFilter(activeAccountIds)) {
         return { users: [], total: 0, page, pageSize, totalPages: 0 };
       }

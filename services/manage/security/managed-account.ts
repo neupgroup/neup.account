@@ -25,7 +25,7 @@ export async function getManagedAccountSecurityOverview(accountId: string) {
   const [authMethods, latestActivity] = await Promise.all([
     prisma.authnMethod.findMany({ where: { accountId, status: 'active' }, select: { type: true } }),
     prisma.activity.findMany({
-      where: { memberId: accountId },
+      where: { targetAccountId: accountId },
       orderBy: { timestamp: 'desc' },
       take: 5,
       select: { id: true, action: true, status: true, timestamp: true, ip: true, geolocation: true },
@@ -49,7 +49,7 @@ export async function getManagedPasswordResetRequestStatus(accountId: string): P
   const hourAgo = new Date(now.getTime() - 60 * 60_000);
   const dayAgo = new Date(now.getTime() - 24 * 60 * 60_000);
   const requests = await prisma.activity.findMany({
-    where: { memberId: accountId, action: PASSWORD_RESET_ACTIVITY, timestamp: { gte: dayAgo } },
+    where: { targetAccountId: accountId, action: PASSWORD_RESET_ACTIVITY, timestamp: { gte: dayAgo } },
     orderBy: { timestamp: 'desc' },
     select: { id: true, timestamp: true, status: true },
   });
@@ -124,7 +124,7 @@ export async function generateManagedPasswordResetLink(accountId: string) {
     }),
     prisma.activity.create({
       data: {
-        memberId: accountId,
+        targetAccountId: accountId,
         actorAccountId: adminAccountId,
         action: PASSWORD_RESET_ACTIVITY,
         status: 'Success',
@@ -157,7 +157,7 @@ export async function expireManagedAccountSessions(accountId: string) {
   });
   await prisma.activity.create({
     data: {
-      memberId: accountId,
+      targetAccountId: accountId,
       actorAccountId: adminAccountId,
       action: 'Admin expired all authenticated sessions',
       status: 'Success',
@@ -198,7 +198,7 @@ export async function requirePasswordChangeAtNextSignIn(accountId: string) {
     }),
     prisma.activity.create({
       data: {
-        memberId: accountId,
+        targetAccountId: accountId,
         actorAccountId: adminAccountId,
         action: 'Password change required at next sign-in',
         status: 'Success',
@@ -230,7 +230,7 @@ export async function disableManagedAccountAuthenticator(accountId: string) {
     prisma.authnMethod.deleteMany({ where: { accountId, type: 'totpToken' } }),
     prisma.activity.create({
       data: {
-        memberId: accountId,
+        targetAccountId: accountId,
         actorAccountId: adminAccountId,
         action: 'security.totp.disabled',
         status: 'Success',

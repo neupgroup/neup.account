@@ -519,11 +519,11 @@ export async function getAllAccountsPaginated(params: {
 
         if (parsedSearch.activeSince) {
             const activeAccounts = await prisma.activity.groupBy({
-                by: ['memberId'],
+                by: ['targetAccountId'],
                 where: { timestamp: { gte: parsedSearch.activeSince } },
             });
 
-            const activeAccountIds = activeAccounts.map((entry) => entry.memberId);
+            const activeAccountIds = activeAccounts.map((entry) => entry.targetAccountId);
             if (activeAccountIds.length === 0) {
                 return { accounts: [], total: 0, page, pageSize, totalPages: 0 };
             }
@@ -583,14 +583,14 @@ export async function getAllAccountsPaginated(params: {
         const accountIds = rows.map((r) => r.id);
         const latestActivities = accountIds.length > 0
             ? await prisma.activity.groupBy({
-                by: ['memberId'],
-                where: { memberId: { in: accountIds } },
+                by: ['targetAccountId'],
+                where: { targetAccountId: { in: accountIds } },
                 _max: { timestamp: true },
             })
             : [];
 
         const activityMap = new Map<string, Date | null>(
-            latestActivities.map((a) => [a.memberId, a._max?.timestamp ?? null]),
+            latestActivities.map((a) => [a.targetAccountId, a._max?.timestamp ?? null]),
         );
 
         let accounts = rows.map((a) => {

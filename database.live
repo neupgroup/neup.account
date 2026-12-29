@@ -185,7 +185,7 @@ Fields:
 > loginType: String;
 > geolocation: String, nullable;
 > deviceType: String, nullable;
-.. accountId references accounts.id;
+.. accountId references accounts.id on delete cascade;
 
 Table: application_providers, Model: ApplicationProvider
 Fields:
@@ -271,7 +271,7 @@ Fields:
 > status: String, default: active;
 > connected_at: DateTime, default: now();
 > details: Json, nullable;
-.. account_id references accounts.id;
+.. account_id references accounts.id on delete cascade;
 .. app_id references application.id;
 .. group_id references groups.id on delete set null;
 

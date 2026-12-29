@@ -329,7 +329,7 @@ model AuthnSession {
   loginType    String
   geolocation  String?
   deviceType   String?
-  account      Account   @relation(fields: [accountId], references: [id], map: "sessions_accountId_fkey")
+  account      Account   @relation(fields: [accountId], references: [id], onDelete: Cascade, map: "sessions_accountId_fkey")
 
   @@map("authn_session")
 }

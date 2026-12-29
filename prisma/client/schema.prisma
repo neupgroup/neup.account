@@ -167,6 +167,7 @@ model Group {
   parentAccess          Access[]            @relation("AccessParentGroup")
   applicationAccessRows ApplicationAccess[]
   applications          Application[]
+  connections           Connection[]
 
   @@unique([accountId], map: "groups_account_id_key")
   @@map("groups")
@@ -467,15 +468,18 @@ model Connection {
   id          String      @id(map: "user_app_connections_pkey") @default(uuid())
   accountId   String      @map("account_id")
   appId       String      @map("app_id")
+  groupId     String?     @map("group_id") @db.Uuid
   status      String      @default("active")
   connectedAt DateTime    @default(now()) @map("connected_at")
   details     Json?
   account     Account     @relation(fields: [accountId], references: [id], onDelete: Cascade, map: "user_app_connections_accountId_fkey")
   application Application @relation(fields: [appId], references: [id], map: "user_app_connections_appId_fkey")
+  group       Group?      @relation(fields: [groupId], references: [id], onDelete: SetNull, map: "connections_group_id_fkey")
   assets      Asset[]
 
   @@unique([accountId, appId], map: "user_app_connections_accountId_appId_key")
-  @@map("connection")
+  @@index([groupId], map: "connections_group_id_idx")
+  @@map("connections")
 }
 
 model ApplicationBridge {

@@ -4235,6 +4235,7 @@ export namespace Prisma {
     parentAccess: number
     applicationAccessRows: number
     applications: number
+    connections: number
   }
 
   export type GroupCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4243,6 +4244,7 @@ export namespace Prisma {
     parentAccess?: boolean | GroupCountOutputTypeCountParentAccessArgs
     applicationAccessRows?: boolean | GroupCountOutputTypeCountApplicationAccessRowsArgs
     applications?: boolean | GroupCountOutputTypeCountApplicationsArgs
+    connections?: boolean | GroupCountOutputTypeCountConnectionsArgs
   }
 
   // Custom InputTypes
@@ -4289,6 +4291,13 @@ export namespace Prisma {
    */
   export type GroupCountOutputTypeCountApplicationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ApplicationWhereInput
+  }
+
+  /**
+   * GroupCountOutputType without action
+   */
+  export type GroupCountOutputTypeCountConnectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ConnectionWhereInput
   }
 
 
@@ -13319,6 +13328,7 @@ export namespace Prisma {
     parentAccess?: boolean | Group$parentAccessArgs<ExtArgs>
     applicationAccessRows?: boolean | Group$applicationAccessRowsArgs<ExtArgs>
     applications?: boolean | Group$applicationsArgs<ExtArgs>
+    connections?: boolean | Group$connectionsArgs<ExtArgs>
     _count?: boolean | GroupCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["group"]>
 
@@ -13350,6 +13360,7 @@ export namespace Prisma {
     parentAccess?: boolean | Group$parentAccessArgs<ExtArgs>
     applicationAccessRows?: boolean | Group$applicationAccessRowsArgs<ExtArgs>
     applications?: boolean | Group$applicationsArgs<ExtArgs>
+    connections?: boolean | Group$connectionsArgs<ExtArgs>
     _count?: boolean | GroupCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type GroupIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -13368,6 +13379,7 @@ export namespace Prisma {
       parentAccess: Prisma.$AccessPayload<ExtArgs>[]
       applicationAccessRows: Prisma.$ApplicationAccessPayload<ExtArgs>[]
       applications: Prisma.$ApplicationPayload<ExtArgs>[]
+      connections: Prisma.$ConnectionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -13773,6 +13785,7 @@ export namespace Prisma {
     parentAccess<T extends Group$parentAccessArgs<ExtArgs> = {}>(args?: Subset<T, Group$parentAccessArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     applicationAccessRows<T extends Group$applicationAccessRowsArgs<ExtArgs> = {}>(args?: Subset<T, Group$applicationAccessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationAccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     applications<T extends Group$applicationsArgs<ExtArgs> = {}>(args?: Subset<T, Group$applicationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    connections<T extends Group$connectionsArgs<ExtArgs> = {}>(args?: Subset<T, Group$connectionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConnectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -14323,6 +14336,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ApplicationScalarFieldEnum | ApplicationScalarFieldEnum[]
+  }
+
+  /**
+   * Group.connections
+   */
+  export type Group$connectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Connection
+     */
+    select?: ConnectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Connection
+     */
+    omit?: ConnectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConnectionInclude<ExtArgs> | null
+    where?: ConnectionWhereInput
+    orderBy?: ConnectionOrderByWithRelationInput | ConnectionOrderByWithRelationInput[]
+    cursor?: ConnectionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ConnectionScalarFieldEnum | ConnectionScalarFieldEnum[]
   }
 
   /**
@@ -33557,6 +33594,7 @@ export namespace Prisma {
     id: string | null
     accountId: string | null
     appId: string | null
+    groupId: string | null
     status: string | null
     connectedAt: Date | null
   }
@@ -33565,6 +33603,7 @@ export namespace Prisma {
     id: string | null
     accountId: string | null
     appId: string | null
+    groupId: string | null
     status: string | null
     connectedAt: Date | null
   }
@@ -33573,6 +33612,7 @@ export namespace Prisma {
     id: number
     accountId: number
     appId: number
+    groupId: number
     status: number
     connectedAt: number
     details: number
@@ -33584,6 +33624,7 @@ export namespace Prisma {
     id?: true
     accountId?: true
     appId?: true
+    groupId?: true
     status?: true
     connectedAt?: true
   }
@@ -33592,6 +33633,7 @@ export namespace Prisma {
     id?: true
     accountId?: true
     appId?: true
+    groupId?: true
     status?: true
     connectedAt?: true
   }
@@ -33600,6 +33642,7 @@ export namespace Prisma {
     id?: true
     accountId?: true
     appId?: true
+    groupId?: true
     status?: true
     connectedAt?: true
     details?: true
@@ -33682,6 +33725,7 @@ export namespace Prisma {
     id: string
     accountId: string
     appId: string
+    groupId: string | null
     status: string
     connectedAt: Date
     details: JsonValue | null
@@ -33708,11 +33752,13 @@ export namespace Prisma {
     id?: boolean
     accountId?: boolean
     appId?: boolean
+    groupId?: boolean
     status?: boolean
     connectedAt?: boolean
     details?: boolean
     account?: boolean | AccountDefaultArgs<ExtArgs>
     application?: boolean | ApplicationDefaultArgs<ExtArgs>
+    group?: boolean | Connection$groupArgs<ExtArgs>
     assets?: boolean | Connection$assetsArgs<ExtArgs>
     _count?: boolean | ConnectionCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["connection"]>
@@ -33721,47 +33767,55 @@ export namespace Prisma {
     id?: boolean
     accountId?: boolean
     appId?: boolean
+    groupId?: boolean
     status?: boolean
     connectedAt?: boolean
     details?: boolean
     account?: boolean | AccountDefaultArgs<ExtArgs>
     application?: boolean | ApplicationDefaultArgs<ExtArgs>
+    group?: boolean | Connection$groupArgs<ExtArgs>
   }, ExtArgs["result"]["connection"]>
 
   export type ConnectionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     accountId?: boolean
     appId?: boolean
+    groupId?: boolean
     status?: boolean
     connectedAt?: boolean
     details?: boolean
     account?: boolean | AccountDefaultArgs<ExtArgs>
     application?: boolean | ApplicationDefaultArgs<ExtArgs>
+    group?: boolean | Connection$groupArgs<ExtArgs>
   }, ExtArgs["result"]["connection"]>
 
   export type ConnectionSelectScalar = {
     id?: boolean
     accountId?: boolean
     appId?: boolean
+    groupId?: boolean
     status?: boolean
     connectedAt?: boolean
     details?: boolean
   }
 
-  export type ConnectionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "accountId" | "appId" | "status" | "connectedAt" | "details", ExtArgs["result"]["connection"]>
+  export type ConnectionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "accountId" | "appId" | "groupId" | "status" | "connectedAt" | "details", ExtArgs["result"]["connection"]>
   export type ConnectionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     account?: boolean | AccountDefaultArgs<ExtArgs>
     application?: boolean | ApplicationDefaultArgs<ExtArgs>
+    group?: boolean | Connection$groupArgs<ExtArgs>
     assets?: boolean | Connection$assetsArgs<ExtArgs>
     _count?: boolean | ConnectionCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ConnectionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     account?: boolean | AccountDefaultArgs<ExtArgs>
     application?: boolean | ApplicationDefaultArgs<ExtArgs>
+    group?: boolean | Connection$groupArgs<ExtArgs>
   }
   export type ConnectionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     account?: boolean | AccountDefaultArgs<ExtArgs>
     application?: boolean | ApplicationDefaultArgs<ExtArgs>
+    group?: boolean | Connection$groupArgs<ExtArgs>
   }
 
   export type $ConnectionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -33769,12 +33823,14 @@ export namespace Prisma {
     objects: {
       account: Prisma.$AccountPayload<ExtArgs>
       application: Prisma.$ApplicationPayload<ExtArgs>
+      group: Prisma.$GroupPayload<ExtArgs> | null
       assets: Prisma.$AssetPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       accountId: string
       appId: string
+      groupId: string | null
       status: string
       connectedAt: Date
       details: Prisma.JsonValue | null
@@ -34174,6 +34230,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     account<T extends AccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AccountDefaultArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     application<T extends ApplicationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ApplicationDefaultArgs<ExtArgs>>): Prisma__ApplicationClient<$Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    group<T extends Connection$groupArgs<ExtArgs> = {}>(args?: Subset<T, Connection$groupArgs<ExtArgs>>): Prisma__GroupClient<$Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     assets<T extends Connection$assetsArgs<ExtArgs> = {}>(args?: Subset<T, Connection$assetsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -34207,6 +34264,7 @@ export namespace Prisma {
     readonly id: FieldRef<"Connection", 'String'>
     readonly accountId: FieldRef<"Connection", 'String'>
     readonly appId: FieldRef<"Connection", 'String'>
+    readonly groupId: FieldRef<"Connection", 'String'>
     readonly status: FieldRef<"Connection", 'String'>
     readonly connectedAt: FieldRef<"Connection", 'DateTime'>
     readonly details: FieldRef<"Connection", 'Json'>
@@ -34608,6 +34666,25 @@ export namespace Prisma {
      * Limit how many Connections to delete.
      */
     limit?: number
+  }
+
+  /**
+   * Connection.group
+   */
+  export type Connection$groupArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Group
+     */
+    select?: GroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Group
+     */
+    omit?: GroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GroupInclude<ExtArgs> | null
+    where?: GroupWhereInput
   }
 
   /**
@@ -42798,6 +42875,7 @@ export namespace Prisma {
     id: 'id',
     accountId: 'accountId',
     appId: 'appId',
+    groupId: 'groupId',
     status: 'status',
     connectedAt: 'connectedAt',
     details: 'details'
@@ -43673,6 +43751,7 @@ export namespace Prisma {
     parentAccess?: AccessListRelationFilter
     applicationAccessRows?: ApplicationAccessListRelationFilter
     applications?: ApplicationListRelationFilter
+    connections?: ConnectionListRelationFilter
   }
 
   export type GroupOrderByWithRelationInput = {
@@ -43685,6 +43764,7 @@ export namespace Prisma {
     parentAccess?: AccessOrderByRelationAggregateInput
     applicationAccessRows?: ApplicationAccessOrderByRelationAggregateInput
     applications?: ApplicationOrderByRelationAggregateInput
+    connections?: ConnectionOrderByRelationAggregateInput
   }
 
   export type GroupWhereUniqueInput = Prisma.AtLeast<{
@@ -43700,6 +43780,7 @@ export namespace Prisma {
     parentAccess?: AccessListRelationFilter
     applicationAccessRows?: ApplicationAccessListRelationFilter
     applications?: ApplicationListRelationFilter
+    connections?: ConnectionListRelationFilter
   }, "id" | "accountId">
 
   export type GroupOrderByWithAggregationInput = {
@@ -45007,11 +45088,13 @@ export namespace Prisma {
     id?: StringFilter<"Connection"> | string
     accountId?: StringFilter<"Connection"> | string
     appId?: StringFilter<"Connection"> | string
+    groupId?: UuidNullableFilter<"Connection"> | string | null
     status?: StringFilter<"Connection"> | string
     connectedAt?: DateTimeFilter<"Connection"> | Date | string
     details?: JsonNullableFilter<"Connection">
     account?: XOR<AccountScalarRelationFilter, AccountWhereInput>
     application?: XOR<ApplicationScalarRelationFilter, ApplicationWhereInput>
+    group?: XOR<GroupNullableScalarRelationFilter, GroupWhereInput> | null
     assets?: AssetListRelationFilter
   }
 
@@ -45019,11 +45102,13 @@ export namespace Prisma {
     id?: SortOrder
     accountId?: SortOrder
     appId?: SortOrder
+    groupId?: SortOrderInput | SortOrder
     status?: SortOrder
     connectedAt?: SortOrder
     details?: SortOrderInput | SortOrder
     account?: AccountOrderByWithRelationInput
     application?: ApplicationOrderByWithRelationInput
+    group?: GroupOrderByWithRelationInput
     assets?: AssetOrderByRelationAggregateInput
   }
 
@@ -45035,11 +45120,13 @@ export namespace Prisma {
     NOT?: ConnectionWhereInput | ConnectionWhereInput[]
     accountId?: StringFilter<"Connection"> | string
     appId?: StringFilter<"Connection"> | string
+    groupId?: UuidNullableFilter<"Connection"> | string | null
     status?: StringFilter<"Connection"> | string
     connectedAt?: DateTimeFilter<"Connection"> | Date | string
     details?: JsonNullableFilter<"Connection">
     account?: XOR<AccountScalarRelationFilter, AccountWhereInput>
     application?: XOR<ApplicationScalarRelationFilter, ApplicationWhereInput>
+    group?: XOR<GroupNullableScalarRelationFilter, GroupWhereInput> | null
     assets?: AssetListRelationFilter
   }, "id" | "accountId_appId">
 
@@ -45047,6 +45134,7 @@ export namespace Prisma {
     id?: SortOrder
     accountId?: SortOrder
     appId?: SortOrder
+    groupId?: SortOrderInput | SortOrder
     status?: SortOrder
     connectedAt?: SortOrder
     details?: SortOrderInput | SortOrder
@@ -45062,6 +45150,7 @@ export namespace Prisma {
     id?: StringWithAggregatesFilter<"Connection"> | string
     accountId?: StringWithAggregatesFilter<"Connection"> | string
     appId?: StringWithAggregatesFilter<"Connection"> | string
+    groupId?: UuidNullableWithAggregatesFilter<"Connection"> | string | null
     status?: StringWithAggregatesFilter<"Connection"> | string
     connectedAt?: DateTimeWithAggregatesFilter<"Connection"> | Date | string
     details?: JsonNullableWithAggregatesFilter<"Connection">
@@ -46184,6 +46273,7 @@ export namespace Prisma {
     parentAccess?: AccessCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: ApplicationAccessCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationCreateNestedManyWithoutGroupInput
+    connections?: ConnectionCreateNestedManyWithoutGroupInput
   }
 
   export type GroupUncheckedCreateInput = {
@@ -46195,6 +46285,7 @@ export namespace Prisma {
     parentAccess?: AccessUncheckedCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: ApplicationAccessUncheckedCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationUncheckedCreateNestedManyWithoutGroupInput
+    connections?: ConnectionUncheckedCreateNestedManyWithoutGroupInput
   }
 
   export type GroupUpdateInput = {
@@ -46206,6 +46297,7 @@ export namespace Prisma {
     parentAccess?: AccessUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: ApplicationAccessUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUpdateManyWithoutGroupNestedInput
+    connections?: ConnectionUpdateManyWithoutGroupNestedInput
   }
 
   export type GroupUncheckedUpdateInput = {
@@ -46217,6 +46309,7 @@ export namespace Prisma {
     parentAccess?: AccessUncheckedUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: ApplicationAccessUncheckedUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUncheckedUpdateManyWithoutGroupNestedInput
+    connections?: ConnectionUncheckedUpdateManyWithoutGroupNestedInput
   }
 
   export type GroupCreateManyInput = {
@@ -47579,6 +47672,7 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     account: AccountCreateNestedOneWithoutConnectionsInput
     application: ApplicationCreateNestedOneWithoutConnectionsInput
+    group?: GroupCreateNestedOneWithoutConnectionsInput
     assets?: AssetCreateNestedManyWithoutChildConnectionInput
   }
 
@@ -47586,6 +47680,7 @@ export namespace Prisma {
     id?: string
     accountId: string
     appId: string
+    groupId?: string | null
     status?: string
     connectedAt?: Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -47599,6 +47694,7 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     account?: AccountUpdateOneRequiredWithoutConnectionsNestedInput
     application?: ApplicationUpdateOneRequiredWithoutConnectionsNestedInput
+    group?: GroupUpdateOneWithoutConnectionsNestedInput
     assets?: AssetUpdateManyWithoutChildConnectionNestedInput
   }
 
@@ -47606,6 +47702,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     accountId?: StringFieldUpdateOperationsInput | string
     appId?: StringFieldUpdateOperationsInput | string
+    groupId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
     connectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -47616,6 +47713,7 @@ export namespace Prisma {
     id?: string
     accountId: string
     appId: string
+    groupId?: string | null
     status?: string
     connectedAt?: Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -47632,6 +47730,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     accountId?: StringFieldUpdateOperationsInput | string
     appId?: StringFieldUpdateOperationsInput | string
+    groupId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
     connectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -49652,6 +49751,23 @@ export namespace Prisma {
     roleId?: SortOrder
   }
 
+  export type UuidNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedUuidNullableFilter<$PrismaModel> | string | null
+  }
+
+  export type GroupNullableScalarRelationFilter = {
+    is?: GroupWhereInput | null
+    isNot?: GroupWhereInput | null
+  }
+
   export type ConnectionAccountIdAppIdCompoundUniqueInput = {
     accountId: string
     appId: string
@@ -49661,6 +49777,7 @@ export namespace Prisma {
     id?: SortOrder
     accountId?: SortOrder
     appId?: SortOrder
+    groupId?: SortOrder
     status?: SortOrder
     connectedAt?: SortOrder
     details?: SortOrder
@@ -49670,6 +49787,7 @@ export namespace Prisma {
     id?: SortOrder
     accountId?: SortOrder
     appId?: SortOrder
+    groupId?: SortOrder
     status?: SortOrder
     connectedAt?: SortOrder
   }
@@ -49678,8 +49796,24 @@ export namespace Prisma {
     id?: SortOrder
     accountId?: SortOrder
     appId?: SortOrder
+    groupId?: SortOrder
     status?: SortOrder
     connectedAt?: SortOrder
+  }
+
+  export type UuidNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedUuidNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
   export type ApplicationBridgeCountOrderByAggregateInput = {
@@ -51462,6 +51596,13 @@ export namespace Prisma {
     connect?: ApplicationWhereUniqueInput | ApplicationWhereUniqueInput[]
   }
 
+  export type ConnectionCreateNestedManyWithoutGroupInput = {
+    create?: XOR<ConnectionCreateWithoutGroupInput, ConnectionUncheckedCreateWithoutGroupInput> | ConnectionCreateWithoutGroupInput[] | ConnectionUncheckedCreateWithoutGroupInput[]
+    connectOrCreate?: ConnectionCreateOrConnectWithoutGroupInput | ConnectionCreateOrConnectWithoutGroupInput[]
+    createMany?: ConnectionCreateManyGroupInputEnvelope
+    connect?: ConnectionWhereUniqueInput | ConnectionWhereUniqueInput[]
+  }
+
   export type AssetUncheckedCreateNestedManyWithoutParentGroupInput = {
     create?: XOR<AssetCreateWithoutParentGroupInput, AssetUncheckedCreateWithoutParentGroupInput> | AssetCreateWithoutParentGroupInput[] | AssetUncheckedCreateWithoutParentGroupInput[]
     connectOrCreate?: AssetCreateOrConnectWithoutParentGroupInput | AssetCreateOrConnectWithoutParentGroupInput[]
@@ -51495,6 +51636,13 @@ export namespace Prisma {
     connectOrCreate?: ApplicationCreateOrConnectWithoutGroupInput | ApplicationCreateOrConnectWithoutGroupInput[]
     createMany?: ApplicationCreateManyGroupInputEnvelope
     connect?: ApplicationWhereUniqueInput | ApplicationWhereUniqueInput[]
+  }
+
+  export type ConnectionUncheckedCreateNestedManyWithoutGroupInput = {
+    create?: XOR<ConnectionCreateWithoutGroupInput, ConnectionUncheckedCreateWithoutGroupInput> | ConnectionCreateWithoutGroupInput[] | ConnectionUncheckedCreateWithoutGroupInput[]
+    connectOrCreate?: ConnectionCreateOrConnectWithoutGroupInput | ConnectionCreateOrConnectWithoutGroupInput[]
+    createMany?: ConnectionCreateManyGroupInputEnvelope
+    connect?: ConnectionWhereUniqueInput | ConnectionWhereUniqueInput[]
   }
 
   export type EnumGroupTypeFieldUpdateOperationsInput = {
@@ -51579,6 +51727,20 @@ export namespace Prisma {
     deleteMany?: ApplicationScalarWhereInput | ApplicationScalarWhereInput[]
   }
 
+  export type ConnectionUpdateManyWithoutGroupNestedInput = {
+    create?: XOR<ConnectionCreateWithoutGroupInput, ConnectionUncheckedCreateWithoutGroupInput> | ConnectionCreateWithoutGroupInput[] | ConnectionUncheckedCreateWithoutGroupInput[]
+    connectOrCreate?: ConnectionCreateOrConnectWithoutGroupInput | ConnectionCreateOrConnectWithoutGroupInput[]
+    upsert?: ConnectionUpsertWithWhereUniqueWithoutGroupInput | ConnectionUpsertWithWhereUniqueWithoutGroupInput[]
+    createMany?: ConnectionCreateManyGroupInputEnvelope
+    set?: ConnectionWhereUniqueInput | ConnectionWhereUniqueInput[]
+    disconnect?: ConnectionWhereUniqueInput | ConnectionWhereUniqueInput[]
+    delete?: ConnectionWhereUniqueInput | ConnectionWhereUniqueInput[]
+    connect?: ConnectionWhereUniqueInput | ConnectionWhereUniqueInput[]
+    update?: ConnectionUpdateWithWhereUniqueWithoutGroupInput | ConnectionUpdateWithWhereUniqueWithoutGroupInput[]
+    updateMany?: ConnectionUpdateManyWithWhereWithoutGroupInput | ConnectionUpdateManyWithWhereWithoutGroupInput[]
+    deleteMany?: ConnectionScalarWhereInput | ConnectionScalarWhereInput[]
+  }
+
   export type AssetUncheckedUpdateManyWithoutParentGroupNestedInput = {
     create?: XOR<AssetCreateWithoutParentGroupInput, AssetUncheckedCreateWithoutParentGroupInput> | AssetCreateWithoutParentGroupInput[] | AssetUncheckedCreateWithoutParentGroupInput[]
     connectOrCreate?: AssetCreateOrConnectWithoutParentGroupInput | AssetCreateOrConnectWithoutParentGroupInput[]
@@ -51647,6 +51809,20 @@ export namespace Prisma {
     update?: ApplicationUpdateWithWhereUniqueWithoutGroupInput | ApplicationUpdateWithWhereUniqueWithoutGroupInput[]
     updateMany?: ApplicationUpdateManyWithWhereWithoutGroupInput | ApplicationUpdateManyWithWhereWithoutGroupInput[]
     deleteMany?: ApplicationScalarWhereInput | ApplicationScalarWhereInput[]
+  }
+
+  export type ConnectionUncheckedUpdateManyWithoutGroupNestedInput = {
+    create?: XOR<ConnectionCreateWithoutGroupInput, ConnectionUncheckedCreateWithoutGroupInput> | ConnectionCreateWithoutGroupInput[] | ConnectionUncheckedCreateWithoutGroupInput[]
+    connectOrCreate?: ConnectionCreateOrConnectWithoutGroupInput | ConnectionCreateOrConnectWithoutGroupInput[]
+    upsert?: ConnectionUpsertWithWhereUniqueWithoutGroupInput | ConnectionUpsertWithWhereUniqueWithoutGroupInput[]
+    createMany?: ConnectionCreateManyGroupInputEnvelope
+    set?: ConnectionWhereUniqueInput | ConnectionWhereUniqueInput[]
+    disconnect?: ConnectionWhereUniqueInput | ConnectionWhereUniqueInput[]
+    delete?: ConnectionWhereUniqueInput | ConnectionWhereUniqueInput[]
+    connect?: ConnectionWhereUniqueInput | ConnectionWhereUniqueInput[]
+    update?: ConnectionUpdateWithWhereUniqueWithoutGroupInput | ConnectionUpdateWithWhereUniqueWithoutGroupInput[]
+    updateMany?: ConnectionUpdateManyWithWhereWithoutGroupInput | ConnectionUpdateManyWithWhereWithoutGroupInput[]
+    deleteMany?: ConnectionScalarWhereInput | ConnectionScalarWhereInput[]
   }
 
   export type AccountCreateNestedOneWithoutNotificationsInput = {
@@ -52643,6 +52819,12 @@ export namespace Prisma {
     connect?: ApplicationWhereUniqueInput
   }
 
+  export type GroupCreateNestedOneWithoutConnectionsInput = {
+    create?: XOR<GroupCreateWithoutConnectionsInput, GroupUncheckedCreateWithoutConnectionsInput>
+    connectOrCreate?: GroupCreateOrConnectWithoutConnectionsInput
+    connect?: GroupWhereUniqueInput
+  }
+
   export type AssetCreateNestedManyWithoutChildConnectionInput = {
     create?: XOR<AssetCreateWithoutChildConnectionInput, AssetUncheckedCreateWithoutChildConnectionInput> | AssetCreateWithoutChildConnectionInput[] | AssetUncheckedCreateWithoutChildConnectionInput[]
     connectOrCreate?: AssetCreateOrConnectWithoutChildConnectionInput | AssetCreateOrConnectWithoutChildConnectionInput[]
@@ -52671,6 +52853,16 @@ export namespace Prisma {
     upsert?: ApplicationUpsertWithoutConnectionsInput
     connect?: ApplicationWhereUniqueInput
     update?: XOR<XOR<ApplicationUpdateToOneWithWhereWithoutConnectionsInput, ApplicationUpdateWithoutConnectionsInput>, ApplicationUncheckedUpdateWithoutConnectionsInput>
+  }
+
+  export type GroupUpdateOneWithoutConnectionsNestedInput = {
+    create?: XOR<GroupCreateWithoutConnectionsInput, GroupUncheckedCreateWithoutConnectionsInput>
+    connectOrCreate?: GroupCreateOrConnectWithoutConnectionsInput
+    upsert?: GroupUpsertWithoutConnectionsInput
+    disconnect?: GroupWhereInput | boolean
+    delete?: GroupWhereInput | boolean
+    connect?: GroupWhereUniqueInput
+    update?: XOR<XOR<GroupUpdateToOneWithWhereWithoutConnectionsInput, GroupUpdateWithoutConnectionsInput>, GroupUncheckedUpdateWithoutConnectionsInput>
   }
 
   export type AssetUpdateManyWithoutChildConnectionNestedInput = {
@@ -53345,6 +53537,31 @@ export namespace Prisma {
     not?: NestedFloatFilter<$PrismaModel> | number
   }
 
+  export type NestedUuidNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedUuidNullableFilter<$PrismaModel> | string | null
+  }
+
+  export type NestedUuidNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedUuidNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
   export type NestedEnumTargetTypeFilter<$PrismaModel = never> = {
     equals?: $Enums.TargetType | EnumTargetTypeFieldRefInput<$PrismaModel>
     in?: $Enums.TargetType[] | ListEnumTargetTypeFieldRefInput<$PrismaModel>
@@ -53436,6 +53653,7 @@ export namespace Prisma {
     parentAccess?: AccessCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: ApplicationAccessCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationCreateNestedManyWithoutGroupInput
+    connections?: ConnectionCreateNestedManyWithoutGroupInput
   }
 
   export type GroupUncheckedCreateWithoutAccountInput = {
@@ -53446,6 +53664,7 @@ export namespace Prisma {
     parentAccess?: AccessUncheckedCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: ApplicationAccessUncheckedCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationUncheckedCreateNestedManyWithoutGroupInput
+    connections?: ConnectionUncheckedCreateNestedManyWithoutGroupInput
   }
 
   export type GroupCreateOrConnectWithoutAccountInput = {
@@ -53619,12 +53838,14 @@ export namespace Prisma {
     connectedAt?: Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
     application: ApplicationCreateNestedOneWithoutConnectionsInput
+    group?: GroupCreateNestedOneWithoutConnectionsInput
     assets?: AssetCreateNestedManyWithoutChildConnectionInput
   }
 
   export type ConnectionUncheckedCreateWithoutAccountInput = {
     id?: string
     appId: string
+    groupId?: string | null
     status?: string
     connectedAt?: Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -54508,6 +54729,7 @@ export namespace Prisma {
     id?: StringFilter<"Connection"> | string
     accountId?: StringFilter<"Connection"> | string
     appId?: StringFilter<"Connection"> | string
+    groupId?: UuidNullableFilter<"Connection"> | string | null
     status?: StringFilter<"Connection"> | string
     connectedAt?: DateTimeFilter<"Connection"> | Date | string
     details?: JsonNullableFilter<"Connection">
@@ -55360,6 +55582,7 @@ export namespace Prisma {
     parentAccess?: AccessCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: ApplicationAccessCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationCreateNestedManyWithoutGroupInput
+    connections?: ConnectionCreateNestedManyWithoutGroupInput
   }
 
   export type GroupUncheckedCreateWithoutParentAssetsInput = {
@@ -55370,6 +55593,7 @@ export namespace Prisma {
     parentAccess?: AccessUncheckedCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: ApplicationAccessUncheckedCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationUncheckedCreateNestedManyWithoutGroupInput
+    connections?: ConnectionUncheckedCreateNestedManyWithoutGroupInput
   }
 
   export type GroupCreateOrConnectWithoutParentAssetsInput = {
@@ -55461,12 +55685,14 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     account: AccountCreateNestedOneWithoutConnectionsInput
     application: ApplicationCreateNestedOneWithoutConnectionsInput
+    group?: GroupCreateNestedOneWithoutConnectionsInput
   }
 
   export type ConnectionUncheckedCreateWithoutAssetsInput = {
     id?: string
     accountId: string
     appId: string
+    groupId?: string | null
     status?: string
     connectedAt?: Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -55608,6 +55834,7 @@ export namespace Prisma {
     parentAccess?: AccessUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: ApplicationAccessUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUpdateManyWithoutGroupNestedInput
+    connections?: ConnectionUpdateManyWithoutGroupNestedInput
   }
 
   export type GroupUncheckedUpdateWithoutParentAssetsInput = {
@@ -55618,6 +55845,7 @@ export namespace Prisma {
     parentAccess?: AccessUncheckedUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: ApplicationAccessUncheckedUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUncheckedUpdateManyWithoutGroupNestedInput
+    connections?: ConnectionUncheckedUpdateManyWithoutGroupNestedInput
   }
 
   export type AccountUpsertWithoutAssetsInput = {
@@ -55721,12 +55949,14 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     account?: AccountUpdateOneRequiredWithoutConnectionsNestedInput
     application?: ApplicationUpdateOneRequiredWithoutConnectionsNestedInput
+    group?: GroupUpdateOneWithoutConnectionsNestedInput
   }
 
   export type ConnectionUncheckedUpdateWithoutAssetsInput = {
     id?: StringFieldUpdateOperationsInput | string
     accountId?: StringFieldUpdateOperationsInput | string
     appId?: StringFieldUpdateOperationsInput | string
+    groupId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
     connectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -55788,6 +56018,7 @@ export namespace Prisma {
     parentAccess?: AccessCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: ApplicationAccessCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationCreateNestedManyWithoutGroupInput
+    connections?: ConnectionCreateNestedManyWithoutGroupInput
   }
 
   export type GroupUncheckedCreateWithoutParentMembersInput = {
@@ -55798,6 +56029,7 @@ export namespace Prisma {
     parentAccess?: AccessUncheckedCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: ApplicationAccessUncheckedCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationUncheckedCreateNestedManyWithoutGroupInput
+    connections?: ConnectionUncheckedCreateNestedManyWithoutGroupInput
   }
 
   export type GroupCreateOrConnectWithoutParentMembersInput = {
@@ -56000,6 +56232,7 @@ export namespace Prisma {
     parentAccess?: AccessUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: ApplicationAccessUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUpdateManyWithoutGroupNestedInput
+    connections?: ConnectionUpdateManyWithoutGroupNestedInput
   }
 
   export type GroupUncheckedUpdateWithoutParentMembersInput = {
@@ -56010,6 +56243,7 @@ export namespace Prisma {
     parentAccess?: AccessUncheckedUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: ApplicationAccessUncheckedUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUncheckedUpdateManyWithoutGroupNestedInput
+    connections?: ConnectionUncheckedUpdateManyWithoutGroupNestedInput
   }
 
   export type AccountUpsertWithoutMemberAccountsInput = {
@@ -57072,6 +57306,36 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ConnectionCreateWithoutGroupInput = {
+    id?: string
+    status?: string
+    connectedAt?: Date | string
+    details?: NullableJsonNullValueInput | InputJsonValue
+    account: AccountCreateNestedOneWithoutConnectionsInput
+    application: ApplicationCreateNestedOneWithoutConnectionsInput
+    assets?: AssetCreateNestedManyWithoutChildConnectionInput
+  }
+
+  export type ConnectionUncheckedCreateWithoutGroupInput = {
+    id?: string
+    accountId: string
+    appId: string
+    status?: string
+    connectedAt?: Date | string
+    details?: NullableJsonNullValueInput | InputJsonValue
+    assets?: AssetUncheckedCreateNestedManyWithoutChildConnectionInput
+  }
+
+  export type ConnectionCreateOrConnectWithoutGroupInput = {
+    where: ConnectionWhereUniqueInput
+    create: XOR<ConnectionCreateWithoutGroupInput, ConnectionUncheckedCreateWithoutGroupInput>
+  }
+
+  export type ConnectionCreateManyGroupInputEnvelope = {
+    data: ConnectionCreateManyGroupInput | ConnectionCreateManyGroupInput[]
+    skipDuplicates?: boolean
+  }
+
   export type AccountUpsertWithoutGroupsInput = {
     update: XOR<AccountUpdateWithoutGroupsInput, AccountUncheckedUpdateWithoutGroupsInput>
     create: XOR<AccountCreateWithoutGroupsInput, AccountUncheckedCreateWithoutGroupsInput>
@@ -57233,6 +57497,22 @@ export namespace Prisma {
   export type ApplicationUpdateManyWithWhereWithoutGroupInput = {
     where: ApplicationScalarWhereInput
     data: XOR<ApplicationUpdateManyMutationInput, ApplicationUncheckedUpdateManyWithoutGroupInput>
+  }
+
+  export type ConnectionUpsertWithWhereUniqueWithoutGroupInput = {
+    where: ConnectionWhereUniqueInput
+    update: XOR<ConnectionUpdateWithoutGroupInput, ConnectionUncheckedUpdateWithoutGroupInput>
+    create: XOR<ConnectionCreateWithoutGroupInput, ConnectionUncheckedCreateWithoutGroupInput>
+  }
+
+  export type ConnectionUpdateWithWhereUniqueWithoutGroupInput = {
+    where: ConnectionWhereUniqueInput
+    data: XOR<ConnectionUpdateWithoutGroupInput, ConnectionUncheckedUpdateWithoutGroupInput>
+  }
+
+  export type ConnectionUpdateManyWithWhereWithoutGroupInput = {
+    where: ConnectionScalarWhereInput
+    data: XOR<ConnectionUpdateManyMutationInput, ConnectionUncheckedUpdateManyWithoutGroupInput>
   }
 
   export type AccountCreateWithoutNotificationsInput = {
@@ -59226,6 +59506,7 @@ export namespace Prisma {
     parentMembers?: MemberCreateNestedManyWithoutParentGroupInput
     parentAccess?: AccessCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: ApplicationAccessCreateNestedManyWithoutParentGroupInput
+    connections?: ConnectionCreateNestedManyWithoutGroupInput
   }
 
   export type GroupUncheckedCreateWithoutApplicationsInput = {
@@ -59236,6 +59517,7 @@ export namespace Prisma {
     parentMembers?: MemberUncheckedCreateNestedManyWithoutParentGroupInput
     parentAccess?: AccessUncheckedCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: ApplicationAccessUncheckedCreateNestedManyWithoutParentGroupInput
+    connections?: ConnectionUncheckedCreateNestedManyWithoutGroupInput
   }
 
   export type GroupCreateOrConnectWithoutApplicationsInput = {
@@ -59448,12 +59730,14 @@ export namespace Prisma {
     connectedAt?: Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
     account: AccountCreateNestedOneWithoutConnectionsInput
+    group?: GroupCreateNestedOneWithoutConnectionsInput
     assets?: AssetCreateNestedManyWithoutChildConnectionInput
   }
 
   export type ConnectionUncheckedCreateWithoutApplicationInput = {
     id?: string
     accountId: string
+    groupId?: string | null
     status?: string
     connectedAt?: Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -59851,6 +60135,7 @@ export namespace Prisma {
     parentMembers?: MemberUpdateManyWithoutParentGroupNestedInput
     parentAccess?: AccessUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: ApplicationAccessUpdateManyWithoutParentGroupNestedInput
+    connections?: ConnectionUpdateManyWithoutGroupNestedInput
   }
 
   export type GroupUncheckedUpdateWithoutApplicationsInput = {
@@ -59861,6 +60146,7 @@ export namespace Prisma {
     parentMembers?: MemberUncheckedUpdateManyWithoutParentGroupNestedInput
     parentAccess?: AccessUncheckedUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: ApplicationAccessUncheckedUpdateManyWithoutParentGroupNestedInput
+    connections?: ConnectionUncheckedUpdateManyWithoutGroupNestedInput
   }
 
   export type ApplicationUpsertWithoutPermissionConsumersInput = {
@@ -60611,6 +60897,7 @@ export namespace Prisma {
     parentMembers?: MemberCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: ApplicationAccessCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationCreateNestedManyWithoutGroupInput
+    connections?: ConnectionCreateNestedManyWithoutGroupInput
   }
 
   export type GroupUncheckedCreateWithoutParentAccessInput = {
@@ -60621,6 +60908,7 @@ export namespace Prisma {
     parentMembers?: MemberUncheckedCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: ApplicationAccessUncheckedCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationUncheckedCreateNestedManyWithoutGroupInput
+    connections?: ConnectionUncheckedCreateNestedManyWithoutGroupInput
   }
 
   export type GroupCreateOrConnectWithoutParentAccessInput = {
@@ -61007,6 +61295,7 @@ export namespace Prisma {
     parentMembers?: MemberUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: ApplicationAccessUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUpdateManyWithoutGroupNestedInput
+    connections?: ConnectionUpdateManyWithoutGroupNestedInput
   }
 
   export type GroupUncheckedUpdateWithoutParentAccessInput = {
@@ -61017,6 +61306,7 @@ export namespace Prisma {
     parentMembers?: MemberUncheckedUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: ApplicationAccessUncheckedUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUncheckedUpdateManyWithoutGroupNestedInput
+    connections?: ConnectionUncheckedUpdateManyWithoutGroupNestedInput
   }
 
   export type RoleUpsertWithoutAccessRowsInput = {
@@ -61243,6 +61533,7 @@ export namespace Prisma {
     parentMembers?: MemberCreateNestedManyWithoutParentGroupInput
     parentAccess?: AccessCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationCreateNestedManyWithoutGroupInput
+    connections?: ConnectionCreateNestedManyWithoutGroupInput
   }
 
   export type GroupUncheckedCreateWithoutApplicationAccessRowsInput = {
@@ -61253,6 +61544,7 @@ export namespace Prisma {
     parentMembers?: MemberUncheckedCreateNestedManyWithoutParentGroupInput
     parentAccess?: AccessUncheckedCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationUncheckedCreateNestedManyWithoutGroupInput
+    connections?: ConnectionUncheckedCreateNestedManyWithoutGroupInput
   }
 
   export type GroupCreateOrConnectWithoutApplicationAccessRowsInput = {
@@ -61428,6 +61720,7 @@ export namespace Prisma {
     parentMembers?: MemberUpdateManyWithoutParentGroupNestedInput
     parentAccess?: AccessUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUpdateManyWithoutGroupNestedInput
+    connections?: ConnectionUpdateManyWithoutGroupNestedInput
   }
 
   export type GroupUncheckedUpdateWithoutApplicationAccessRowsInput = {
@@ -61438,6 +61731,7 @@ export namespace Prisma {
     parentMembers?: MemberUncheckedUpdateManyWithoutParentGroupNestedInput
     parentAccess?: AccessUncheckedUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUncheckedUpdateManyWithoutGroupNestedInput
+    connections?: ConnectionUncheckedUpdateManyWithoutGroupNestedInput
   }
 
   export type RoleUpsertWithoutApplicationAccessRowsInput = {
@@ -61631,6 +61925,33 @@ export namespace Prisma {
     create: XOR<ApplicationCreateWithoutConnectionsInput, ApplicationUncheckedCreateWithoutConnectionsInput>
   }
 
+  export type GroupCreateWithoutConnectionsInput = {
+    id?: string
+    type: $Enums.GroupType
+    account: AccountCreateNestedOneWithoutGroupsInput
+    parentAssets?: AssetCreateNestedManyWithoutParentGroupInput
+    parentMembers?: MemberCreateNestedManyWithoutParentGroupInput
+    parentAccess?: AccessCreateNestedManyWithoutParentGroupInput
+    applicationAccessRows?: ApplicationAccessCreateNestedManyWithoutParentGroupInput
+    applications?: ApplicationCreateNestedManyWithoutGroupInput
+  }
+
+  export type GroupUncheckedCreateWithoutConnectionsInput = {
+    id?: string
+    type: $Enums.GroupType
+    accountId: string
+    parentAssets?: AssetUncheckedCreateNestedManyWithoutParentGroupInput
+    parentMembers?: MemberUncheckedCreateNestedManyWithoutParentGroupInput
+    parentAccess?: AccessUncheckedCreateNestedManyWithoutParentGroupInput
+    applicationAccessRows?: ApplicationAccessUncheckedCreateNestedManyWithoutParentGroupInput
+    applications?: ApplicationUncheckedCreateNestedManyWithoutGroupInput
+  }
+
+  export type GroupCreateOrConnectWithoutConnectionsInput = {
+    where: GroupWhereUniqueInput
+    create: XOR<GroupCreateWithoutConnectionsInput, GroupUncheckedCreateWithoutConnectionsInput>
+  }
+
   export type AssetCreateWithoutChildConnectionInput = {
     id?: string
     status?: string
@@ -61817,6 +62138,39 @@ export namespace Prisma {
     roles?: RoleUncheckedUpdateManyWithoutApplicationNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutApplicationNestedInput
     devLogs?: ApplicationDevlogUncheckedUpdateManyWithoutApplicationNestedInput
+  }
+
+  export type GroupUpsertWithoutConnectionsInput = {
+    update: XOR<GroupUpdateWithoutConnectionsInput, GroupUncheckedUpdateWithoutConnectionsInput>
+    create: XOR<GroupCreateWithoutConnectionsInput, GroupUncheckedCreateWithoutConnectionsInput>
+    where?: GroupWhereInput
+  }
+
+  export type GroupUpdateToOneWithWhereWithoutConnectionsInput = {
+    where?: GroupWhereInput
+    data: XOR<GroupUpdateWithoutConnectionsInput, GroupUncheckedUpdateWithoutConnectionsInput>
+  }
+
+  export type GroupUpdateWithoutConnectionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumGroupTypeFieldUpdateOperationsInput | $Enums.GroupType
+    account?: AccountUpdateOneRequiredWithoutGroupsNestedInput
+    parentAssets?: AssetUpdateManyWithoutParentGroupNestedInput
+    parentMembers?: MemberUpdateManyWithoutParentGroupNestedInput
+    parentAccess?: AccessUpdateManyWithoutParentGroupNestedInput
+    applicationAccessRows?: ApplicationAccessUpdateManyWithoutParentGroupNestedInput
+    applications?: ApplicationUpdateManyWithoutGroupNestedInput
+  }
+
+  export type GroupUncheckedUpdateWithoutConnectionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumGroupTypeFieldUpdateOperationsInput | $Enums.GroupType
+    accountId?: StringFieldUpdateOperationsInput | string
+    parentAssets?: AssetUncheckedUpdateManyWithoutParentGroupNestedInput
+    parentMembers?: MemberUncheckedUpdateManyWithoutParentGroupNestedInput
+    parentAccess?: AccessUncheckedUpdateManyWithoutParentGroupNestedInput
+    applicationAccessRows?: ApplicationAccessUncheckedUpdateManyWithoutParentGroupNestedInput
+    applications?: ApplicationUncheckedUpdateManyWithoutGroupNestedInput
   }
 
   export type AssetUpsertWithWhereUniqueWithoutChildConnectionInput = {
@@ -63219,6 +63573,7 @@ export namespace Prisma {
   export type ConnectionCreateManyAccountInput = {
     id?: string
     appId: string
+    groupId?: string | null
     status?: string
     connectedAt?: Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -63462,6 +63817,7 @@ export namespace Prisma {
     parentAccess?: AccessUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: ApplicationAccessUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUpdateManyWithoutGroupNestedInput
+    connections?: ConnectionUpdateManyWithoutGroupNestedInput
   }
 
   export type GroupUncheckedUpdateWithoutAccountInput = {
@@ -63472,6 +63828,7 @@ export namespace Prisma {
     parentAccess?: AccessUncheckedUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: ApplicationAccessUncheckedUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUncheckedUpdateManyWithoutGroupNestedInput
+    connections?: ConnectionUncheckedUpdateManyWithoutGroupNestedInput
   }
 
   export type GroupUncheckedUpdateManyWithoutAccountInput = {
@@ -63611,12 +63968,14 @@ export namespace Prisma {
     connectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
     application?: ApplicationUpdateOneRequiredWithoutConnectionsNestedInput
+    group?: GroupUpdateOneWithoutConnectionsNestedInput
     assets?: AssetUpdateManyWithoutChildConnectionNestedInput
   }
 
   export type ConnectionUncheckedUpdateWithoutAccountInput = {
     id?: StringFieldUpdateOperationsInput | string
     appId?: StringFieldUpdateOperationsInput | string
+    groupId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
     connectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -63626,6 +63985,7 @@ export namespace Prisma {
   export type ConnectionUncheckedUpdateManyWithoutAccountInput = {
     id?: StringFieldUpdateOperationsInput | string
     appId?: StringFieldUpdateOperationsInput | string
+    groupId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
     connectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -64530,6 +64890,15 @@ export namespace Prisma {
     defaultRoleId?: string | null
   }
 
+  export type ConnectionCreateManyGroupInput = {
+    id?: string
+    accountId: string
+    appId: string
+    status?: string
+    connectedAt?: Date | string
+    details?: NullableJsonNullValueInput | InputJsonValue
+  }
+
   export type AssetUpdateWithoutParentGroupInput = {
     id?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
@@ -64740,6 +65109,35 @@ export namespace Prisma {
     defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
+  export type ConnectionUpdateWithoutGroupInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    connectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    details?: NullableJsonNullValueInput | InputJsonValue
+    account?: AccountUpdateOneRequiredWithoutConnectionsNestedInput
+    application?: ApplicationUpdateOneRequiredWithoutConnectionsNestedInput
+    assets?: AssetUpdateManyWithoutChildConnectionNestedInput
+  }
+
+  export type ConnectionUncheckedUpdateWithoutGroupInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    appId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    connectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    details?: NullableJsonNullValueInput | InputJsonValue
+    assets?: AssetUncheckedUpdateManyWithoutChildConnectionNestedInput
+  }
+
+  export type ConnectionUncheckedUpdateManyWithoutGroupInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    appId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    connectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    details?: NullableJsonNullValueInput | InputJsonValue
+  }
+
   export type FamilyMemberCreateManyFamilyInput = {
     id?: string
     memberId: string
@@ -64892,6 +65290,7 @@ export namespace Prisma {
   export type ConnectionCreateManyApplicationInput = {
     id?: string
     accountId: string
+    groupId?: string | null
     status?: string
     connectedAt?: Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -65080,12 +65479,14 @@ export namespace Prisma {
     connectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
     account?: AccountUpdateOneRequiredWithoutConnectionsNestedInput
+    group?: GroupUpdateOneWithoutConnectionsNestedInput
     assets?: AssetUpdateManyWithoutChildConnectionNestedInput
   }
 
   export type ConnectionUncheckedUpdateWithoutApplicationInput = {
     id?: StringFieldUpdateOperationsInput | string
     accountId?: StringFieldUpdateOperationsInput | string
+    groupId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
     connectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -65095,6 +65496,7 @@ export namespace Prisma {
   export type ConnectionUncheckedUpdateManyWithoutApplicationInput = {
     id?: StringFieldUpdateOperationsInput | string
     accountId?: StringFieldUpdateOperationsInput | string
+    groupId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
     connectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     details?: NullableJsonNullValueInput | InputJsonValue

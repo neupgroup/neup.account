@@ -388,6 +388,7 @@ exports.Prisma.ConnectionScalarFieldEnum = {
   id: 'id',
   accountId: 'accountId',
   appId: 'appId',
+  groupId: 'groupId',
   status: 'status',
   connectedAt: 'connectedAt',
   details: 'details'

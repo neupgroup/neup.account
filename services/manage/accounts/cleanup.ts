@@ -61,9 +61,24 @@ async function deleteGuestAccountsByIds(accountIds: string[]): Promise<number> {
         await tx.authnMethod.deleteMany({ where: { accountId: { in: accountIds } } });
 
         return tx.account.deleteMany({ where: { id: { in: accountIds } } });
-    });
+    }, { maxWait: 10_000, timeout: 60_000 });
 
     return deleteResult.count;
+}
+
+/** Delete the next guest account in its own transaction for the public cleanup page. */
+export async function deleteNextTemporaryAccount(): Promise<{ id: string | null; remaining: number }> {
+    const account = await prisma.account.findFirst({
+        where: { accountType: 'guest' },
+        select: { id: true },
+        orderBy: { createdAt: 'asc' },
+    });
+
+    if (!account) return { id: null, remaining: 0 };
+
+    const deletedCount = await deleteGuestAccountsByIds([account.id]);
+    const remaining = await prisma.account.count({ where: { accountType: 'guest' } });
+    return { id: deletedCount === 1 ? account.id : null, remaining };
 }
 
 /**

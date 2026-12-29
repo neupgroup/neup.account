@@ -261,16 +261,18 @@ Fields:
 .. parent_id references groups.id;
 .. role_id references roles.id;
 
-Table: connection, Model: Connection
+Table: connections, Model: Connection
 Fields:
 > id: String, primary key, default: uuid();
 > account_id: String;
 > app_id: String;
+> group_id: UUID, nullable, references groups.id;
 > status: String, default: active;
 > connected_at: DateTime, default: now();
 > details: Json, nullable;
 .. account_id references accounts.id;
 .. app_id references application.id;
+.. group_id references groups.id on delete set null;
 
 Table: application_bridge, Model: ApplicationBridge
 Fields:

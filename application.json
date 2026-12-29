@@ -1,0 +1,37 @@
+{
+    "viewer": [
+        "application.view"
+    ],
+    "manager": [
+        "application.view",
+        "application.basics.edit",
+        "application.user.view",
+        "application.user.updateBasics",
+        "application.user.updateRole",
+        "application.account.profile.update"
+    ],
+    "developer": [
+        "application.view",
+        "application.basics.edit"
+    ],
+    "owner" : [
+        "application.view",
+        "application.basics.edit",
+        "application.config.view",
+        "application.config.update",
+        "application.logs.view",
+        "application.devlogs.view",
+        "application.roles.view",
+        "application.roles.manage",
+        "application.roles.resetpush",
+        "application.view",
+        "application.delete",
+        "application.account.role.update",
+        "application.account.profile.update",
+        "application.connection.assign",
+        "application.user.view",
+        "user.remove",
+        "application.user.updateBasics",
+        "application.user.updateRole"
+    ]
+}

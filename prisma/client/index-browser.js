@@ -129,6 +129,7 @@ exports.Prisma.AccountScalarFieldEnum = {
   isVerified: 'isVerified',
   details: 'details',
   createdAt: 'createdAt',
+  lastActive: 'lastActive',
   linkedAccountId: 'linkedAccountId'
 };
 
@@ -214,7 +215,7 @@ exports.Prisma.AuthnRequestScalarFieldEnum = {
 
 exports.Prisma.ActivityScalarFieldEnum = {
   id: 'id',
-  memberId: 'memberId',
+  targetAccountId: 'targetAccountId',
   actorAccountId: 'actorAccountId',
   action: 'action',
   details: 'details',

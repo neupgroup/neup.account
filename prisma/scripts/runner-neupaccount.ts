@@ -606,6 +606,7 @@ async function createMasterAccount(): Promise<{ skipped: boolean; reason?: strin
       displayName,
       accountType: 'individual',
       status: 'active',
+      lastActive: new Date(),
       isVerified: true,
       details: { role: 'master' } as Prisma.InputJsonValue,
       individualProfile: {

@@ -30,6 +30,8 @@ model Account {
   connections             Connection[]
   authMethods             AuthnMethod[]
   sessions                AuthnSession[]
+  activitiesAsTarget      Activity[]             @relation("ActivityTargetAccount")
+  activitiesAsActor       Activity[]             @relation("ActivityActorAccount")
   contacts                Contact[]
   neupIds                 NeupId[]
   notifications           Notification[]
@@ -195,17 +197,19 @@ model AuthnRequest {
 }
 
 model Activity {
-  id             String   @id(map: "activity_logs_pkey") @default(uuid())
-  memberId       String   @map("targetAccountId")
-  actorAccountId String
-  action         String
-  details        Json?
-  status         String
-  ip             String
-  timestamp      DateTime @default(now())
-  geolocation    String?
+  id              String   @id(map: "activity_logs_pkey") @default(uuid())
+  targetAccountId String   @map("targetAccountId")
+  actorAccountId  String
+  action          String
+  details         Json?
+  status          String
+  ip              String
+  timestamp       DateTime @default(now())
+  geolocation     String?
+  targetAccount   Account  @relation("ActivityTargetAccount", fields: [targetAccountId], references: [id], onDelete: Cascade, map: "activities_targetAccountId_fkey")
+  actorAccount    Account  @relation("ActivityActorAccount", fields: [actorAccountId], references: [id], onDelete: Cascade, map: "activities_actorAccountId_fkey")
 
-  @@map("activity")
+  @@map("activities")
 }
 
 model Notification {
@@ -329,7 +333,7 @@ model AuthnSession {
   loginType    String
   geolocation  String?
   deviceType   String?
-  account      Account   @relation(fields: [accountId], references: [id], map: "sessions_accountId_fkey")
+  account      Account   @relation(fields: [accountId], references: [id], onDelete: Cascade, map: "sessions_accountId_fkey")
 
   @@map("authn_session")
 }

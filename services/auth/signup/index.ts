@@ -458,6 +458,7 @@ export async function submitTermsStep(authRequestId: string, data: z.infer<typeo
         data: {
           accountType: 'individual',
           status: 'active',
+          lastActive: new Date(),
           isVerified: false,
           displayName: nameDisplay,
           displayImage: null,

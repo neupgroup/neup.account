@@ -94,7 +94,7 @@ async function createGuestAccountWithSession(
 
   const result = await prisma.$transaction(async (tx) => {
     const account = await tx.account.create({
-      data: { accountType: 'guest', linkedAccountId },
+      data: { accountType: 'guest', linkedAccountId, lastActive: new Date() },
       select: { id: true },
     });
 

@@ -133,6 +133,7 @@ export async function createBrandAccount(
                 data: {
                     accountType: 'brand',
                     status: 'active',
+                    lastActive: new Date(),
                     isVerified: false,
                     displayName: nameBrand,
                     displayImage: null,

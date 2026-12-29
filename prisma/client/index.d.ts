@@ -3911,6 +3911,8 @@ export namespace Prisma {
     connections: number
     authMethods: number
     sessions: number
+    activitiesAsTarget: number
+    activitiesAsActor: number
     contacts: number
     neupIds: number
     notifications: number
@@ -3937,6 +3939,8 @@ export namespace Prisma {
     connections?: boolean | AccountCountOutputTypeCountConnectionsArgs
     authMethods?: boolean | AccountCountOutputTypeCountAuthMethodsArgs
     sessions?: boolean | AccountCountOutputTypeCountSessionsArgs
+    activitiesAsTarget?: boolean | AccountCountOutputTypeCountActivitiesAsTargetArgs
+    activitiesAsActor?: boolean | AccountCountOutputTypeCountActivitiesAsActorArgs
     contacts?: boolean | AccountCountOutputTypeCountContactsArgs
     neupIds?: boolean | AccountCountOutputTypeCountNeupIdsArgs
     notifications?: boolean | AccountCountOutputTypeCountNotificationsArgs
@@ -4019,6 +4023,20 @@ export namespace Prisma {
    */
   export type AccountCountOutputTypeCountSessionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: AuthnSessionWhereInput
+  }
+
+  /**
+   * AccountCountOutputType without action
+   */
+  export type AccountCountOutputTypeCountActivitiesAsTargetArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ActivityWhereInput
+  }
+
+  /**
+   * AccountCountOutputType without action
+   */
+  export type AccountCountOutputTypeCountActivitiesAsActorArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ActivityWhereInput
   }
 
   /**
@@ -4617,6 +4635,7 @@ export namespace Prisma {
     status: string | null
     isVerified: boolean | null
     createdAt: Date | null
+    lastActive: Date | null
     linkedAccountId: string | null
   }
 
@@ -4628,6 +4647,7 @@ export namespace Prisma {
     status: string | null
     isVerified: boolean | null
     createdAt: Date | null
+    lastActive: Date | null
     linkedAccountId: string | null
   }
 
@@ -4640,6 +4660,7 @@ export namespace Prisma {
     isVerified: number
     details: number
     createdAt: number
+    lastActive: number
     linkedAccountId: number
     _all: number
   }
@@ -4653,6 +4674,7 @@ export namespace Prisma {
     status?: true
     isVerified?: true
     createdAt?: true
+    lastActive?: true
     linkedAccountId?: true
   }
 
@@ -4664,6 +4686,7 @@ export namespace Prisma {
     status?: true
     isVerified?: true
     createdAt?: true
+    lastActive?: true
     linkedAccountId?: true
   }
 
@@ -4676,6 +4699,7 @@ export namespace Prisma {
     isVerified?: true
     details?: true
     createdAt?: true
+    lastActive?: true
     linkedAccountId?: true
     _all?: true
   }
@@ -4761,6 +4785,7 @@ export namespace Prisma {
     isVerified: boolean
     details: JsonValue | null
     createdAt: Date
+    lastActive: Date
     linkedAccountId: string | null
     _count: AccountCountAggregateOutputType | null
     _min: AccountMinAggregateOutputType | null
@@ -4790,6 +4815,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: boolean
     createdAt?: boolean
+    lastActive?: boolean
     linkedAccountId?: boolean
     assets?: boolean | Account$assetsArgs<ExtArgs>
     memberAccounts?: boolean | Account$memberAccountsArgs<ExtArgs>
@@ -4801,6 +4827,8 @@ export namespace Prisma {
     connections?: boolean | Account$connectionsArgs<ExtArgs>
     authMethods?: boolean | Account$authMethodsArgs<ExtArgs>
     sessions?: boolean | Account$sessionsArgs<ExtArgs>
+    activitiesAsTarget?: boolean | Account$activitiesAsTargetArgs<ExtArgs>
+    activitiesAsActor?: boolean | Account$activitiesAsActorArgs<ExtArgs>
     contacts?: boolean | Account$contactsArgs<ExtArgs>
     neupIds?: boolean | Account$neupIdsArgs<ExtArgs>
     notifications?: boolean | Account$notificationsArgs<ExtArgs>
@@ -4829,6 +4857,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: boolean
     createdAt?: boolean
+    lastActive?: boolean
     linkedAccountId?: boolean
     linkedAccount?: boolean | Account$linkedAccountArgs<ExtArgs>
   }, ExtArgs["result"]["account"]>
@@ -4842,6 +4871,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: boolean
     createdAt?: boolean
+    lastActive?: boolean
     linkedAccountId?: boolean
     linkedAccount?: boolean | Account$linkedAccountArgs<ExtArgs>
   }, ExtArgs["result"]["account"]>
@@ -4855,10 +4885,11 @@ export namespace Prisma {
     isVerified?: boolean
     details?: boolean
     createdAt?: boolean
+    lastActive?: boolean
     linkedAccountId?: boolean
   }
 
-  export type AccountOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "displayName" | "accountType" | "displayImage" | "status" | "isVerified" | "details" | "createdAt" | "linkedAccountId", ExtArgs["result"]["account"]>
+  export type AccountOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "displayName" | "accountType" | "displayImage" | "status" | "isVerified" | "details" | "createdAt" | "lastActive" | "linkedAccountId", ExtArgs["result"]["account"]>
   export type AccountInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     assets?: boolean | Account$assetsArgs<ExtArgs>
     memberAccounts?: boolean | Account$memberAccountsArgs<ExtArgs>
@@ -4870,6 +4901,8 @@ export namespace Prisma {
     connections?: boolean | Account$connectionsArgs<ExtArgs>
     authMethods?: boolean | Account$authMethodsArgs<ExtArgs>
     sessions?: boolean | Account$sessionsArgs<ExtArgs>
+    activitiesAsTarget?: boolean | Account$activitiesAsTargetArgs<ExtArgs>
+    activitiesAsActor?: boolean | Account$activitiesAsActorArgs<ExtArgs>
     contacts?: boolean | Account$contactsArgs<ExtArgs>
     neupIds?: boolean | Account$neupIdsArgs<ExtArgs>
     notifications?: boolean | Account$notificationsArgs<ExtArgs>
@@ -4908,6 +4941,8 @@ export namespace Prisma {
       connections: Prisma.$ConnectionPayload<ExtArgs>[]
       authMethods: Prisma.$AuthnMethodPayload<ExtArgs>[]
       sessions: Prisma.$AuthnSessionPayload<ExtArgs>[]
+      activitiesAsTarget: Prisma.$ActivityPayload<ExtArgs>[]
+      activitiesAsActor: Prisma.$ActivityPayload<ExtArgs>[]
       contacts: Prisma.$ContactPayload<ExtArgs>[]
       neupIds: Prisma.$NeupIdPayload<ExtArgs>[]
       notifications: Prisma.$NotificationPayload<ExtArgs>[]
@@ -4934,6 +4969,7 @@ export namespace Prisma {
       isVerified: boolean
       details: Prisma.JsonValue | null
       createdAt: Date
+      lastActive: Date
       linkedAccountId: string | null
     }, ExtArgs["result"]["account"]>
     composites: {}
@@ -5339,6 +5375,8 @@ export namespace Prisma {
     connections<T extends Account$connectionsArgs<ExtArgs> = {}>(args?: Subset<T, Account$connectionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConnectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     authMethods<T extends Account$authMethodsArgs<ExtArgs> = {}>(args?: Subset<T, Account$authMethodsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthnMethodPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     sessions<T extends Account$sessionsArgs<ExtArgs> = {}>(args?: Subset<T, Account$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthnSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    activitiesAsTarget<T extends Account$activitiesAsTargetArgs<ExtArgs> = {}>(args?: Subset<T, Account$activitiesAsTargetArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    activitiesAsActor<T extends Account$activitiesAsActorArgs<ExtArgs> = {}>(args?: Subset<T, Account$activitiesAsActorArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     contacts<T extends Account$contactsArgs<ExtArgs> = {}>(args?: Subset<T, Account$contactsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ContactPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     neupIds<T extends Account$neupIdsArgs<ExtArgs> = {}>(args?: Subset<T, Account$neupIdsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NeupIdPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     notifications<T extends Account$notificationsArgs<ExtArgs> = {}>(args?: Subset<T, Account$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5392,6 +5430,7 @@ export namespace Prisma {
     readonly isVerified: FieldRef<"Account", 'Boolean'>
     readonly details: FieldRef<"Account", 'Json'>
     readonly createdAt: FieldRef<"Account", 'DateTime'>
+    readonly lastActive: FieldRef<"Account", 'DateTime'>
     readonly linkedAccountId: FieldRef<"Account", 'String'>
   }
     
@@ -5616,7 +5655,7 @@ export namespace Prisma {
     /**
      * The data needed to create a Account.
      */
-    data?: XOR<AccountCreateInput, AccountUncheckedCreateInput>
+    data: XOR<AccountCreateInput, AccountUncheckedCreateInput>
   }
 
   /**
@@ -6021,6 +6060,54 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: AuthnSessionScalarFieldEnum | AuthnSessionScalarFieldEnum[]
+  }
+
+  /**
+   * Account.activitiesAsTarget
+   */
+  export type Account$activitiesAsTargetArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Activity
+     */
+    select?: ActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Activity
+     */
+    omit?: ActivityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ActivityInclude<ExtArgs> | null
+    where?: ActivityWhereInput
+    orderBy?: ActivityOrderByWithRelationInput | ActivityOrderByWithRelationInput[]
+    cursor?: ActivityWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ActivityScalarFieldEnum | ActivityScalarFieldEnum[]
+  }
+
+  /**
+   * Account.activitiesAsActor
+   */
+  export type Account$activitiesAsActorArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Activity
+     */
+    select?: ActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Activity
+     */
+    omit?: ActivityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ActivityInclude<ExtArgs> | null
+    where?: ActivityWhereInput
+    orderBy?: ActivityOrderByWithRelationInput | ActivityOrderByWithRelationInput[]
+    cursor?: ActivityWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ActivityScalarFieldEnum | ActivityScalarFieldEnum[]
   }
 
   /**
@@ -16385,7 +16472,7 @@ export namespace Prisma {
 
   export type ActivityMinAggregateOutputType = {
     id: string | null
-    memberId: string | null
+    targetAccountId: string | null
     actorAccountId: string | null
     action: string | null
     status: string | null
@@ -16396,7 +16483,7 @@ export namespace Prisma {
 
   export type ActivityMaxAggregateOutputType = {
     id: string | null
-    memberId: string | null
+    targetAccountId: string | null
     actorAccountId: string | null
     action: string | null
     status: string | null
@@ -16407,7 +16494,7 @@ export namespace Prisma {
 
   export type ActivityCountAggregateOutputType = {
     id: number
-    memberId: number
+    targetAccountId: number
     actorAccountId: number
     action: number
     details: number
@@ -16421,7 +16508,7 @@ export namespace Prisma {
 
   export type ActivityMinAggregateInputType = {
     id?: true
-    memberId?: true
+    targetAccountId?: true
     actorAccountId?: true
     action?: true
     status?: true
@@ -16432,7 +16519,7 @@ export namespace Prisma {
 
   export type ActivityMaxAggregateInputType = {
     id?: true
-    memberId?: true
+    targetAccountId?: true
     actorAccountId?: true
     action?: true
     status?: true
@@ -16443,7 +16530,7 @@ export namespace Prisma {
 
   export type ActivityCountAggregateInputType = {
     id?: true
-    memberId?: true
+    targetAccountId?: true
     actorAccountId?: true
     action?: true
     details?: true
@@ -16528,7 +16615,7 @@ export namespace Prisma {
 
   export type ActivityGroupByOutputType = {
     id: string
-    memberId: string
+    targetAccountId: string
     actorAccountId: string
     action: string
     details: JsonValue | null
@@ -16557,7 +16644,7 @@ export namespace Prisma {
 
   export type ActivitySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    memberId?: boolean
+    targetAccountId?: boolean
     actorAccountId?: boolean
     action?: boolean
     details?: boolean
@@ -16565,11 +16652,13 @@ export namespace Prisma {
     ip?: boolean
     timestamp?: boolean
     geolocation?: boolean
+    targetAccount?: boolean | AccountDefaultArgs<ExtArgs>
+    actorAccount?: boolean | AccountDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["activity"]>
 
   export type ActivitySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    memberId?: boolean
+    targetAccountId?: boolean
     actorAccountId?: boolean
     action?: boolean
     details?: boolean
@@ -16577,11 +16666,13 @@ export namespace Prisma {
     ip?: boolean
     timestamp?: boolean
     geolocation?: boolean
+    targetAccount?: boolean | AccountDefaultArgs<ExtArgs>
+    actorAccount?: boolean | AccountDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["activity"]>
 
   export type ActivitySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    memberId?: boolean
+    targetAccountId?: boolean
     actorAccountId?: boolean
     action?: boolean
     details?: boolean
@@ -16589,11 +16680,13 @@ export namespace Prisma {
     ip?: boolean
     timestamp?: boolean
     geolocation?: boolean
+    targetAccount?: boolean | AccountDefaultArgs<ExtArgs>
+    actorAccount?: boolean | AccountDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["activity"]>
 
   export type ActivitySelectScalar = {
     id?: boolean
-    memberId?: boolean
+    targetAccountId?: boolean
     actorAccountId?: boolean
     action?: boolean
     details?: boolean
@@ -16603,14 +16696,29 @@ export namespace Prisma {
     geolocation?: boolean
   }
 
-  export type ActivityOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "memberId" | "actorAccountId" | "action" | "details" | "status" | "ip" | "timestamp" | "geolocation", ExtArgs["result"]["activity"]>
+  export type ActivityOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "targetAccountId" | "actorAccountId" | "action" | "details" | "status" | "ip" | "timestamp" | "geolocation", ExtArgs["result"]["activity"]>
+  export type ActivityInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    targetAccount?: boolean | AccountDefaultArgs<ExtArgs>
+    actorAccount?: boolean | AccountDefaultArgs<ExtArgs>
+  }
+  export type ActivityIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    targetAccount?: boolean | AccountDefaultArgs<ExtArgs>
+    actorAccount?: boolean | AccountDefaultArgs<ExtArgs>
+  }
+  export type ActivityIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    targetAccount?: boolean | AccountDefaultArgs<ExtArgs>
+    actorAccount?: boolean | AccountDefaultArgs<ExtArgs>
+  }
 
   export type $ActivityPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Activity"
-    objects: {}
+    objects: {
+      targetAccount: Prisma.$AccountPayload<ExtArgs>
+      actorAccount: Prisma.$AccountPayload<ExtArgs>
+    }
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      memberId: string
+      targetAccountId: string
       actorAccountId: string
       action: string
       details: Prisma.JsonValue | null
@@ -17012,6 +17120,8 @@ export namespace Prisma {
    */
   export interface Prisma__ActivityClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    targetAccount<T extends AccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AccountDefaultArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    actorAccount<T extends AccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AccountDefaultArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -17042,7 +17152,7 @@ export namespace Prisma {
    */
   interface ActivityFieldRefs {
     readonly id: FieldRef<"Activity", 'String'>
-    readonly memberId: FieldRef<"Activity", 'String'>
+    readonly targetAccountId: FieldRef<"Activity", 'String'>
     readonly actorAccountId: FieldRef<"Activity", 'String'>
     readonly action: FieldRef<"Activity", 'String'>
     readonly details: FieldRef<"Activity", 'Json'>
@@ -17067,6 +17177,10 @@ export namespace Prisma {
      */
     omit?: ActivityOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ActivityInclude<ExtArgs> | null
+    /**
      * Filter, which Activity to fetch.
      */
     where: ActivityWhereUniqueInput
@@ -17085,6 +17199,10 @@ export namespace Prisma {
      */
     omit?: ActivityOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ActivityInclude<ExtArgs> | null
+    /**
      * Filter, which Activity to fetch.
      */
     where: ActivityWhereUniqueInput
@@ -17102,6 +17220,10 @@ export namespace Prisma {
      * Omit specific fields from the Activity
      */
     omit?: ActivityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ActivityInclude<ExtArgs> | null
     /**
      * Filter, which Activity to fetch.
      */
@@ -17151,6 +17273,10 @@ export namespace Prisma {
      */
     omit?: ActivityOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ActivityInclude<ExtArgs> | null
+    /**
      * Filter, which Activity to fetch.
      */
     where?: ActivityWhereInput
@@ -17198,6 +17324,10 @@ export namespace Prisma {
      * Omit specific fields from the Activity
      */
     omit?: ActivityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ActivityInclude<ExtArgs> | null
     /**
      * Filter, which Activities to fetch.
      */
@@ -17247,6 +17377,10 @@ export namespace Prisma {
      */
     omit?: ActivityOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ActivityInclude<ExtArgs> | null
+    /**
      * The data needed to create a Activity.
      */
     data: XOR<ActivityCreateInput, ActivityUncheckedCreateInput>
@@ -17280,6 +17414,10 @@ export namespace Prisma {
      */
     data: ActivityCreateManyInput | ActivityCreateManyInput[]
     skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ActivityIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -17294,6 +17432,10 @@ export namespace Prisma {
      * Omit specific fields from the Activity
      */
     omit?: ActivityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ActivityInclude<ExtArgs> | null
     /**
      * The data needed to update a Activity.
      */
@@ -17346,6 +17488,10 @@ export namespace Prisma {
      * Limit how many Activities to update.
      */
     limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ActivityIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -17360,6 +17506,10 @@ export namespace Prisma {
      * Omit specific fields from the Activity
      */
     omit?: ActivityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ActivityInclude<ExtArgs> | null
     /**
      * The filter to search for the Activity to update in case it exists.
      */
@@ -17386,6 +17536,10 @@ export namespace Prisma {
      * Omit specific fields from the Activity
      */
     omit?: ActivityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ActivityInclude<ExtArgs> | null
     /**
      * Filter which Activity to delete.
      */
@@ -17418,6 +17572,10 @@ export namespace Prisma {
      * Omit specific fields from the Activity
      */
     omit?: ActivityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ActivityInclude<ExtArgs> | null
   }
 
 
@@ -42541,6 +42699,7 @@ export namespace Prisma {
     isVerified: 'isVerified',
     details: 'details',
     createdAt: 'createdAt',
+    lastActive: 'lastActive',
     linkedAccountId: 'linkedAccountId'
   };
 
@@ -42656,7 +42815,7 @@ export namespace Prisma {
 
   export const ActivityScalarFieldEnum: {
     id: 'id',
-    memberId: 'memberId',
+    targetAccountId: 'targetAccountId',
     actorAccountId: 'actorAccountId',
     action: 'action',
     details: 'details',
@@ -43182,6 +43341,7 @@ export namespace Prisma {
     isVerified?: BoolFilter<"Account"> | boolean
     details?: JsonNullableFilter<"Account">
     createdAt?: DateTimeFilter<"Account"> | Date | string
+    lastActive?: DateTimeFilter<"Account"> | Date | string
     linkedAccountId?: StringNullableFilter<"Account"> | string | null
     assets?: AssetListRelationFilter
     memberAccounts?: MemberListRelationFilter
@@ -43193,6 +43353,8 @@ export namespace Prisma {
     connections?: ConnectionListRelationFilter
     authMethods?: AuthnMethodListRelationFilter
     sessions?: AuthnSessionListRelationFilter
+    activitiesAsTarget?: ActivityListRelationFilter
+    activitiesAsActor?: ActivityListRelationFilter
     contacts?: ContactListRelationFilter
     neupIds?: NeupIdListRelationFilter
     notifications?: NotificationListRelationFilter
@@ -43220,6 +43382,7 @@ export namespace Prisma {
     isVerified?: SortOrder
     details?: SortOrderInput | SortOrder
     createdAt?: SortOrder
+    lastActive?: SortOrder
     linkedAccountId?: SortOrderInput | SortOrder
     assets?: AssetOrderByRelationAggregateInput
     memberAccounts?: MemberOrderByRelationAggregateInput
@@ -43231,6 +43394,8 @@ export namespace Prisma {
     connections?: ConnectionOrderByRelationAggregateInput
     authMethods?: AuthnMethodOrderByRelationAggregateInput
     sessions?: AuthnSessionOrderByRelationAggregateInput
+    activitiesAsTarget?: ActivityOrderByRelationAggregateInput
+    activitiesAsActor?: ActivityOrderByRelationAggregateInput
     contacts?: ContactOrderByRelationAggregateInput
     neupIds?: NeupIdOrderByRelationAggregateInput
     notifications?: NotificationOrderByRelationAggregateInput
@@ -43261,6 +43426,7 @@ export namespace Prisma {
     isVerified?: BoolFilter<"Account"> | boolean
     details?: JsonNullableFilter<"Account">
     createdAt?: DateTimeFilter<"Account"> | Date | string
+    lastActive?: DateTimeFilter<"Account"> | Date | string
     linkedAccountId?: StringNullableFilter<"Account"> | string | null
     assets?: AssetListRelationFilter
     memberAccounts?: MemberListRelationFilter
@@ -43272,6 +43438,8 @@ export namespace Prisma {
     connections?: ConnectionListRelationFilter
     authMethods?: AuthnMethodListRelationFilter
     sessions?: AuthnSessionListRelationFilter
+    activitiesAsTarget?: ActivityListRelationFilter
+    activitiesAsActor?: ActivityListRelationFilter
     contacts?: ContactListRelationFilter
     neupIds?: NeupIdListRelationFilter
     notifications?: NotificationListRelationFilter
@@ -43299,6 +43467,7 @@ export namespace Prisma {
     isVerified?: SortOrder
     details?: SortOrderInput | SortOrder
     createdAt?: SortOrder
+    lastActive?: SortOrder
     linkedAccountId?: SortOrderInput | SortOrder
     _count?: AccountCountOrderByAggregateInput
     _max?: AccountMaxOrderByAggregateInput
@@ -43317,6 +43486,7 @@ export namespace Prisma {
     isVerified?: BoolWithAggregatesFilter<"Account"> | boolean
     details?: JsonNullableWithAggregatesFilter<"Account">
     createdAt?: DateTimeWithAggregatesFilter<"Account"> | Date | string
+    lastActive?: DateTimeWithAggregatesFilter<"Account"> | Date | string
     linkedAccountId?: StringNullableWithAggregatesFilter<"Account"> | string | null
   }
 
@@ -43910,7 +44080,7 @@ export namespace Prisma {
     OR?: ActivityWhereInput[]
     NOT?: ActivityWhereInput | ActivityWhereInput[]
     id?: StringFilter<"Activity"> | string
-    memberId?: StringFilter<"Activity"> | string
+    targetAccountId?: StringFilter<"Activity"> | string
     actorAccountId?: StringFilter<"Activity"> | string
     action?: StringFilter<"Activity"> | string
     details?: JsonNullableFilter<"Activity">
@@ -43918,11 +44088,13 @@ export namespace Prisma {
     ip?: StringFilter<"Activity"> | string
     timestamp?: DateTimeFilter<"Activity"> | Date | string
     geolocation?: StringNullableFilter<"Activity"> | string | null
+    targetAccount?: XOR<AccountScalarRelationFilter, AccountWhereInput>
+    actorAccount?: XOR<AccountScalarRelationFilter, AccountWhereInput>
   }
 
   export type ActivityOrderByWithRelationInput = {
     id?: SortOrder
-    memberId?: SortOrder
+    targetAccountId?: SortOrder
     actorAccountId?: SortOrder
     action?: SortOrder
     details?: SortOrderInput | SortOrder
@@ -43930,6 +44102,8 @@ export namespace Prisma {
     ip?: SortOrder
     timestamp?: SortOrder
     geolocation?: SortOrderInput | SortOrder
+    targetAccount?: AccountOrderByWithRelationInput
+    actorAccount?: AccountOrderByWithRelationInput
   }
 
   export type ActivityWhereUniqueInput = Prisma.AtLeast<{
@@ -43937,7 +44111,7 @@ export namespace Prisma {
     AND?: ActivityWhereInput | ActivityWhereInput[]
     OR?: ActivityWhereInput[]
     NOT?: ActivityWhereInput | ActivityWhereInput[]
-    memberId?: StringFilter<"Activity"> | string
+    targetAccountId?: StringFilter<"Activity"> | string
     actorAccountId?: StringFilter<"Activity"> | string
     action?: StringFilter<"Activity"> | string
     details?: JsonNullableFilter<"Activity">
@@ -43945,11 +44119,13 @@ export namespace Prisma {
     ip?: StringFilter<"Activity"> | string
     timestamp?: DateTimeFilter<"Activity"> | Date | string
     geolocation?: StringNullableFilter<"Activity"> | string | null
+    targetAccount?: XOR<AccountScalarRelationFilter, AccountWhereInput>
+    actorAccount?: XOR<AccountScalarRelationFilter, AccountWhereInput>
   }, "id">
 
   export type ActivityOrderByWithAggregationInput = {
     id?: SortOrder
-    memberId?: SortOrder
+    targetAccountId?: SortOrder
     actorAccountId?: SortOrder
     action?: SortOrder
     details?: SortOrderInput | SortOrder
@@ -43967,7 +44143,7 @@ export namespace Prisma {
     OR?: ActivityScalarWhereWithAggregatesInput[]
     NOT?: ActivityScalarWhereWithAggregatesInput | ActivityScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Activity"> | string
-    memberId?: StringWithAggregatesFilter<"Activity"> | string
+    targetAccountId?: StringWithAggregatesFilter<"Activity"> | string
     actorAccountId?: StringWithAggregatesFilter<"Activity"> | string
     action?: StringWithAggregatesFilter<"Activity"> | string
     details?: JsonNullableWithAggregatesFilter<"Activity">
@@ -45671,6 +45847,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberCreateNestedManyWithoutAccountInput
     groups?: GroupCreateNestedManyWithoutAccountInput
@@ -45681,6 +45858,8 @@ export namespace Prisma {
     connections?: ConnectionCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityCreateNestedManyWithoutActorAccountInput
     contacts?: ContactCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdCreateNestedManyWithoutAccountInput
     notifications?: NotificationCreateNestedManyWithoutAccountInput
@@ -45708,6 +45887,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberUncheckedCreateNestedManyWithoutAccountInput
@@ -45719,6 +45899,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityUncheckedCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityUncheckedCreateNestedManyWithoutActorAccountInput
     contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
@@ -45745,6 +45927,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUpdateManyWithoutAccountNestedInput
     groups?: GroupUpdateManyWithoutAccountNestedInput
@@ -45755,6 +45938,8 @@ export namespace Prisma {
     connections?: ConnectionUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
@@ -45782,6 +45967,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUncheckedUpdateManyWithoutAccountNestedInput
@@ -45793,6 +45979,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUncheckedUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUncheckedUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
@@ -45819,6 +46007,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     linkedAccountId?: string | null
   }
 
@@ -45831,6 +46020,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AccountUncheckedUpdateManyInput = {
@@ -45842,6 +46032,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
@@ -46443,19 +46634,19 @@ export namespace Prisma {
 
   export type ActivityCreateInput = {
     id?: string
-    memberId: string
-    actorAccountId: string
     action: string
     details?: NullableJsonNullValueInput | InputJsonValue
     status: string
     ip: string
     timestamp?: Date | string
     geolocation?: string | null
+    targetAccount: AccountCreateNestedOneWithoutActivitiesAsTargetInput
+    actorAccount: AccountCreateNestedOneWithoutActivitiesAsActorInput
   }
 
   export type ActivityUncheckedCreateInput = {
     id?: string
-    memberId: string
+    targetAccountId: string
     actorAccountId: string
     action: string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -46467,19 +46658,19 @@ export namespace Prisma {
 
   export type ActivityUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    memberId?: StringFieldUpdateOperationsInput | string
-    actorAccountId?: StringFieldUpdateOperationsInput | string
     action?: StringFieldUpdateOperationsInput | string
     details?: NullableJsonNullValueInput | InputJsonValue
     status?: StringFieldUpdateOperationsInput | string
     ip?: StringFieldUpdateOperationsInput | string
     timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
     geolocation?: NullableStringFieldUpdateOperationsInput | string | null
+    targetAccount?: AccountUpdateOneRequiredWithoutActivitiesAsTargetNestedInput
+    actorAccount?: AccountUpdateOneRequiredWithoutActivitiesAsActorNestedInput
   }
 
   export type ActivityUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    memberId?: StringFieldUpdateOperationsInput | string
+    targetAccountId?: StringFieldUpdateOperationsInput | string
     actorAccountId?: StringFieldUpdateOperationsInput | string
     action?: StringFieldUpdateOperationsInput | string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -46491,7 +46682,7 @@ export namespace Prisma {
 
   export type ActivityCreateManyInput = {
     id?: string
-    memberId: string
+    targetAccountId: string
     actorAccountId: string
     action: string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -46503,8 +46694,6 @@ export namespace Prisma {
 
   export type ActivityUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    memberId?: StringFieldUpdateOperationsInput | string
-    actorAccountId?: StringFieldUpdateOperationsInput | string
     action?: StringFieldUpdateOperationsInput | string
     details?: NullableJsonNullValueInput | InputJsonValue
     status?: StringFieldUpdateOperationsInput | string
@@ -46515,7 +46704,7 @@ export namespace Prisma {
 
   export type ActivityUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    memberId?: StringFieldUpdateOperationsInput | string
+    targetAccountId?: StringFieldUpdateOperationsInput | string
     actorAccountId?: StringFieldUpdateOperationsInput | string
     action?: StringFieldUpdateOperationsInput | string
     details?: NullableJsonNullValueInput | InputJsonValue
@@ -48407,6 +48596,12 @@ export namespace Prisma {
     none?: AuthnSessionWhereInput
   }
 
+  export type ActivityListRelationFilter = {
+    every?: ActivityWhereInput
+    some?: ActivityWhereInput
+    none?: ActivityWhereInput
+  }
+
   export type ContactListRelationFilter = {
     every?: ContactWhereInput
     some?: ContactWhereInput
@@ -48509,6 +48704,10 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type ActivityOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type ContactOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -48558,6 +48757,7 @@ export namespace Prisma {
     isVerified?: SortOrder
     details?: SortOrder
     createdAt?: SortOrder
+    lastActive?: SortOrder
     linkedAccountId?: SortOrder
   }
 
@@ -48569,6 +48769,7 @@ export namespace Prisma {
     status?: SortOrder
     isVerified?: SortOrder
     createdAt?: SortOrder
+    lastActive?: SortOrder
     linkedAccountId?: SortOrder
   }
 
@@ -48580,6 +48781,7 @@ export namespace Prisma {
     status?: SortOrder
     isVerified?: SortOrder
     createdAt?: SortOrder
+    lastActive?: SortOrder
     linkedAccountId?: SortOrder
   }
 
@@ -49097,7 +49299,7 @@ export namespace Prisma {
 
   export type ActivityCountOrderByAggregateInput = {
     id?: SortOrder
-    memberId?: SortOrder
+    targetAccountId?: SortOrder
     actorAccountId?: SortOrder
     action?: SortOrder
     details?: SortOrder
@@ -49109,7 +49311,7 @@ export namespace Prisma {
 
   export type ActivityMaxOrderByAggregateInput = {
     id?: SortOrder
-    memberId?: SortOrder
+    targetAccountId?: SortOrder
     actorAccountId?: SortOrder
     action?: SortOrder
     status?: SortOrder
@@ -49120,7 +49322,7 @@ export namespace Prisma {
 
   export type ActivityMinOrderByAggregateInput = {
     id?: SortOrder
-    memberId?: SortOrder
+    targetAccountId?: SortOrder
     actorAccountId?: SortOrder
     action?: SortOrder
     status?: SortOrder
@@ -50137,6 +50339,20 @@ export namespace Prisma {
     connect?: AuthnSessionWhereUniqueInput | AuthnSessionWhereUniqueInput[]
   }
 
+  export type ActivityCreateNestedManyWithoutTargetAccountInput = {
+    create?: XOR<ActivityCreateWithoutTargetAccountInput, ActivityUncheckedCreateWithoutTargetAccountInput> | ActivityCreateWithoutTargetAccountInput[] | ActivityUncheckedCreateWithoutTargetAccountInput[]
+    connectOrCreate?: ActivityCreateOrConnectWithoutTargetAccountInput | ActivityCreateOrConnectWithoutTargetAccountInput[]
+    createMany?: ActivityCreateManyTargetAccountInputEnvelope
+    connect?: ActivityWhereUniqueInput | ActivityWhereUniqueInput[]
+  }
+
+  export type ActivityCreateNestedManyWithoutActorAccountInput = {
+    create?: XOR<ActivityCreateWithoutActorAccountInput, ActivityUncheckedCreateWithoutActorAccountInput> | ActivityCreateWithoutActorAccountInput[] | ActivityUncheckedCreateWithoutActorAccountInput[]
+    connectOrCreate?: ActivityCreateOrConnectWithoutActorAccountInput | ActivityCreateOrConnectWithoutActorAccountInput[]
+    createMany?: ActivityCreateManyActorAccountInputEnvelope
+    connect?: ActivityWhereUniqueInput | ActivityWhereUniqueInput[]
+  }
+
   export type ContactCreateNestedManyWithoutAccountInput = {
     create?: XOR<ContactCreateWithoutAccountInput, ContactUncheckedCreateWithoutAccountInput> | ContactCreateWithoutAccountInput[] | ContactUncheckedCreateWithoutAccountInput[]
     connectOrCreate?: ContactCreateOrConnectWithoutAccountInput | ContactCreateOrConnectWithoutAccountInput[]
@@ -50314,6 +50530,20 @@ export namespace Prisma {
     connectOrCreate?: AuthnSessionCreateOrConnectWithoutAccountInput | AuthnSessionCreateOrConnectWithoutAccountInput[]
     createMany?: AuthnSessionCreateManyAccountInputEnvelope
     connect?: AuthnSessionWhereUniqueInput | AuthnSessionWhereUniqueInput[]
+  }
+
+  export type ActivityUncheckedCreateNestedManyWithoutTargetAccountInput = {
+    create?: XOR<ActivityCreateWithoutTargetAccountInput, ActivityUncheckedCreateWithoutTargetAccountInput> | ActivityCreateWithoutTargetAccountInput[] | ActivityUncheckedCreateWithoutTargetAccountInput[]
+    connectOrCreate?: ActivityCreateOrConnectWithoutTargetAccountInput | ActivityCreateOrConnectWithoutTargetAccountInput[]
+    createMany?: ActivityCreateManyTargetAccountInputEnvelope
+    connect?: ActivityWhereUniqueInput | ActivityWhereUniqueInput[]
+  }
+
+  export type ActivityUncheckedCreateNestedManyWithoutActorAccountInput = {
+    create?: XOR<ActivityCreateWithoutActorAccountInput, ActivityUncheckedCreateWithoutActorAccountInput> | ActivityCreateWithoutActorAccountInput[] | ActivityUncheckedCreateWithoutActorAccountInput[]
+    connectOrCreate?: ActivityCreateOrConnectWithoutActorAccountInput | ActivityCreateOrConnectWithoutActorAccountInput[]
+    createMany?: ActivityCreateManyActorAccountInputEnvelope
+    connect?: ActivityWhereUniqueInput | ActivityWhereUniqueInput[]
   }
 
   export type ContactUncheckedCreateNestedManyWithoutAccountInput = {
@@ -50567,6 +50797,34 @@ export namespace Prisma {
     update?: AuthnSessionUpdateWithWhereUniqueWithoutAccountInput | AuthnSessionUpdateWithWhereUniqueWithoutAccountInput[]
     updateMany?: AuthnSessionUpdateManyWithWhereWithoutAccountInput | AuthnSessionUpdateManyWithWhereWithoutAccountInput[]
     deleteMany?: AuthnSessionScalarWhereInput | AuthnSessionScalarWhereInput[]
+  }
+
+  export type ActivityUpdateManyWithoutTargetAccountNestedInput = {
+    create?: XOR<ActivityCreateWithoutTargetAccountInput, ActivityUncheckedCreateWithoutTargetAccountInput> | ActivityCreateWithoutTargetAccountInput[] | ActivityUncheckedCreateWithoutTargetAccountInput[]
+    connectOrCreate?: ActivityCreateOrConnectWithoutTargetAccountInput | ActivityCreateOrConnectWithoutTargetAccountInput[]
+    upsert?: ActivityUpsertWithWhereUniqueWithoutTargetAccountInput | ActivityUpsertWithWhereUniqueWithoutTargetAccountInput[]
+    createMany?: ActivityCreateManyTargetAccountInputEnvelope
+    set?: ActivityWhereUniqueInput | ActivityWhereUniqueInput[]
+    disconnect?: ActivityWhereUniqueInput | ActivityWhereUniqueInput[]
+    delete?: ActivityWhereUniqueInput | ActivityWhereUniqueInput[]
+    connect?: ActivityWhereUniqueInput | ActivityWhereUniqueInput[]
+    update?: ActivityUpdateWithWhereUniqueWithoutTargetAccountInput | ActivityUpdateWithWhereUniqueWithoutTargetAccountInput[]
+    updateMany?: ActivityUpdateManyWithWhereWithoutTargetAccountInput | ActivityUpdateManyWithWhereWithoutTargetAccountInput[]
+    deleteMany?: ActivityScalarWhereInput | ActivityScalarWhereInput[]
+  }
+
+  export type ActivityUpdateManyWithoutActorAccountNestedInput = {
+    create?: XOR<ActivityCreateWithoutActorAccountInput, ActivityUncheckedCreateWithoutActorAccountInput> | ActivityCreateWithoutActorAccountInput[] | ActivityUncheckedCreateWithoutActorAccountInput[]
+    connectOrCreate?: ActivityCreateOrConnectWithoutActorAccountInput | ActivityCreateOrConnectWithoutActorAccountInput[]
+    upsert?: ActivityUpsertWithWhereUniqueWithoutActorAccountInput | ActivityUpsertWithWhereUniqueWithoutActorAccountInput[]
+    createMany?: ActivityCreateManyActorAccountInputEnvelope
+    set?: ActivityWhereUniqueInput | ActivityWhereUniqueInput[]
+    disconnect?: ActivityWhereUniqueInput | ActivityWhereUniqueInput[]
+    delete?: ActivityWhereUniqueInput | ActivityWhereUniqueInput[]
+    connect?: ActivityWhereUniqueInput | ActivityWhereUniqueInput[]
+    update?: ActivityUpdateWithWhereUniqueWithoutActorAccountInput | ActivityUpdateWithWhereUniqueWithoutActorAccountInput[]
+    updateMany?: ActivityUpdateManyWithWhereWithoutActorAccountInput | ActivityUpdateManyWithWhereWithoutActorAccountInput[]
+    deleteMany?: ActivityScalarWhereInput | ActivityScalarWhereInput[]
   }
 
   export type ContactUpdateManyWithoutAccountNestedInput = {
@@ -50919,6 +51177,34 @@ export namespace Prisma {
     update?: AuthnSessionUpdateWithWhereUniqueWithoutAccountInput | AuthnSessionUpdateWithWhereUniqueWithoutAccountInput[]
     updateMany?: AuthnSessionUpdateManyWithWhereWithoutAccountInput | AuthnSessionUpdateManyWithWhereWithoutAccountInput[]
     deleteMany?: AuthnSessionScalarWhereInput | AuthnSessionScalarWhereInput[]
+  }
+
+  export type ActivityUncheckedUpdateManyWithoutTargetAccountNestedInput = {
+    create?: XOR<ActivityCreateWithoutTargetAccountInput, ActivityUncheckedCreateWithoutTargetAccountInput> | ActivityCreateWithoutTargetAccountInput[] | ActivityUncheckedCreateWithoutTargetAccountInput[]
+    connectOrCreate?: ActivityCreateOrConnectWithoutTargetAccountInput | ActivityCreateOrConnectWithoutTargetAccountInput[]
+    upsert?: ActivityUpsertWithWhereUniqueWithoutTargetAccountInput | ActivityUpsertWithWhereUniqueWithoutTargetAccountInput[]
+    createMany?: ActivityCreateManyTargetAccountInputEnvelope
+    set?: ActivityWhereUniqueInput | ActivityWhereUniqueInput[]
+    disconnect?: ActivityWhereUniqueInput | ActivityWhereUniqueInput[]
+    delete?: ActivityWhereUniqueInput | ActivityWhereUniqueInput[]
+    connect?: ActivityWhereUniqueInput | ActivityWhereUniqueInput[]
+    update?: ActivityUpdateWithWhereUniqueWithoutTargetAccountInput | ActivityUpdateWithWhereUniqueWithoutTargetAccountInput[]
+    updateMany?: ActivityUpdateManyWithWhereWithoutTargetAccountInput | ActivityUpdateManyWithWhereWithoutTargetAccountInput[]
+    deleteMany?: ActivityScalarWhereInput | ActivityScalarWhereInput[]
+  }
+
+  export type ActivityUncheckedUpdateManyWithoutActorAccountNestedInput = {
+    create?: XOR<ActivityCreateWithoutActorAccountInput, ActivityUncheckedCreateWithoutActorAccountInput> | ActivityCreateWithoutActorAccountInput[] | ActivityUncheckedCreateWithoutActorAccountInput[]
+    connectOrCreate?: ActivityCreateOrConnectWithoutActorAccountInput | ActivityCreateOrConnectWithoutActorAccountInput[]
+    upsert?: ActivityUpsertWithWhereUniqueWithoutActorAccountInput | ActivityUpsertWithWhereUniqueWithoutActorAccountInput[]
+    createMany?: ActivityCreateManyActorAccountInputEnvelope
+    set?: ActivityWhereUniqueInput | ActivityWhereUniqueInput[]
+    disconnect?: ActivityWhereUniqueInput | ActivityWhereUniqueInput[]
+    delete?: ActivityWhereUniqueInput | ActivityWhereUniqueInput[]
+    connect?: ActivityWhereUniqueInput | ActivityWhereUniqueInput[]
+    update?: ActivityUpdateWithWhereUniqueWithoutActorAccountInput | ActivityUpdateWithWhereUniqueWithoutActorAccountInput[]
+    updateMany?: ActivityUpdateManyWithWhereWithoutActorAccountInput | ActivityUpdateManyWithWhereWithoutActorAccountInput[]
+    deleteMany?: ActivityScalarWhereInput | ActivityScalarWhereInput[]
   }
 
   export type ContactUncheckedUpdateManyWithoutAccountNestedInput = {
@@ -51823,6 +52109,34 @@ export namespace Prisma {
     update?: ConnectionUpdateWithWhereUniqueWithoutGroupInput | ConnectionUpdateWithWhereUniqueWithoutGroupInput[]
     updateMany?: ConnectionUpdateManyWithWhereWithoutGroupInput | ConnectionUpdateManyWithWhereWithoutGroupInput[]
     deleteMany?: ConnectionScalarWhereInput | ConnectionScalarWhereInput[]
+  }
+
+  export type AccountCreateNestedOneWithoutActivitiesAsTargetInput = {
+    create?: XOR<AccountCreateWithoutActivitiesAsTargetInput, AccountUncheckedCreateWithoutActivitiesAsTargetInput>
+    connectOrCreate?: AccountCreateOrConnectWithoutActivitiesAsTargetInput
+    connect?: AccountWhereUniqueInput
+  }
+
+  export type AccountCreateNestedOneWithoutActivitiesAsActorInput = {
+    create?: XOR<AccountCreateWithoutActivitiesAsActorInput, AccountUncheckedCreateWithoutActivitiesAsActorInput>
+    connectOrCreate?: AccountCreateOrConnectWithoutActivitiesAsActorInput
+    connect?: AccountWhereUniqueInput
+  }
+
+  export type AccountUpdateOneRequiredWithoutActivitiesAsTargetNestedInput = {
+    create?: XOR<AccountCreateWithoutActivitiesAsTargetInput, AccountUncheckedCreateWithoutActivitiesAsTargetInput>
+    connectOrCreate?: AccountCreateOrConnectWithoutActivitiesAsTargetInput
+    upsert?: AccountUpsertWithoutActivitiesAsTargetInput
+    connect?: AccountWhereUniqueInput
+    update?: XOR<XOR<AccountUpdateToOneWithWhereWithoutActivitiesAsTargetInput, AccountUpdateWithoutActivitiesAsTargetInput>, AccountUncheckedUpdateWithoutActivitiesAsTargetInput>
+  }
+
+  export type AccountUpdateOneRequiredWithoutActivitiesAsActorNestedInput = {
+    create?: XOR<AccountCreateWithoutActivitiesAsActorInput, AccountUncheckedCreateWithoutActivitiesAsActorInput>
+    connectOrCreate?: AccountCreateOrConnectWithoutActivitiesAsActorInput
+    upsert?: AccountUpsertWithoutActivitiesAsActorInput
+    connect?: AccountWhereUniqueInput
+    update?: XOR<XOR<AccountUpdateToOneWithWhereWithoutActivitiesAsActorInput, AccountUpdateWithoutActivitiesAsActorInput>, AccountUncheckedUpdateWithoutActivitiesAsActorInput>
   }
 
   export type AccountCreateNestedOneWithoutNotificationsInput = {
@@ -53924,6 +54238,70 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ActivityCreateWithoutTargetAccountInput = {
+    id?: string
+    action: string
+    details?: NullableJsonNullValueInput | InputJsonValue
+    status: string
+    ip: string
+    timestamp?: Date | string
+    geolocation?: string | null
+    actorAccount: AccountCreateNestedOneWithoutActivitiesAsActorInput
+  }
+
+  export type ActivityUncheckedCreateWithoutTargetAccountInput = {
+    id?: string
+    actorAccountId: string
+    action: string
+    details?: NullableJsonNullValueInput | InputJsonValue
+    status: string
+    ip: string
+    timestamp?: Date | string
+    geolocation?: string | null
+  }
+
+  export type ActivityCreateOrConnectWithoutTargetAccountInput = {
+    where: ActivityWhereUniqueInput
+    create: XOR<ActivityCreateWithoutTargetAccountInput, ActivityUncheckedCreateWithoutTargetAccountInput>
+  }
+
+  export type ActivityCreateManyTargetAccountInputEnvelope = {
+    data: ActivityCreateManyTargetAccountInput | ActivityCreateManyTargetAccountInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ActivityCreateWithoutActorAccountInput = {
+    id?: string
+    action: string
+    details?: NullableJsonNullValueInput | InputJsonValue
+    status: string
+    ip: string
+    timestamp?: Date | string
+    geolocation?: string | null
+    targetAccount: AccountCreateNestedOneWithoutActivitiesAsTargetInput
+  }
+
+  export type ActivityUncheckedCreateWithoutActorAccountInput = {
+    id?: string
+    targetAccountId: string
+    action: string
+    details?: NullableJsonNullValueInput | InputJsonValue
+    status: string
+    ip: string
+    timestamp?: Date | string
+    geolocation?: string | null
+  }
+
+  export type ActivityCreateOrConnectWithoutActorAccountInput = {
+    where: ActivityWhereUniqueInput
+    create: XOR<ActivityCreateWithoutActorAccountInput, ActivityUncheckedCreateWithoutActorAccountInput>
+  }
+
+  export type ActivityCreateManyActorAccountInputEnvelope = {
+    data: ActivityCreateManyActorAccountInput | ActivityCreateManyActorAccountInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ContactCreateWithoutAccountInput = {
     id?: string
     contactType: string
@@ -54135,6 +54513,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberCreateNestedManyWithoutAccountInput
     groups?: GroupCreateNestedManyWithoutAccountInput
@@ -54145,6 +54524,8 @@ export namespace Prisma {
     connections?: ConnectionCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityCreateNestedManyWithoutActorAccountInput
     contacts?: ContactCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdCreateNestedManyWithoutAccountInput
     notifications?: NotificationCreateNestedManyWithoutAccountInput
@@ -54171,6 +54552,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberUncheckedCreateNestedManyWithoutAccountInput
@@ -54182,6 +54564,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityUncheckedCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityUncheckedCreateNestedManyWithoutActorAccountInput
     contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
@@ -54212,6 +54596,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberCreateNestedManyWithoutAccountInput
     groups?: GroupCreateNestedManyWithoutAccountInput
@@ -54222,6 +54607,8 @@ export namespace Prisma {
     connections?: ConnectionCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityCreateNestedManyWithoutActorAccountInput
     contacts?: ContactCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdCreateNestedManyWithoutAccountInput
     notifications?: NotificationCreateNestedManyWithoutAccountInput
@@ -54248,6 +54635,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberUncheckedCreateNestedManyWithoutAccountInput
     groups?: GroupUncheckedCreateNestedManyWithoutAccountInput
@@ -54258,6 +54646,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityUncheckedCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityUncheckedCreateNestedManyWithoutActorAccountInput
     contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
@@ -54796,6 +55186,53 @@ export namespace Prisma {
     deviceType?: StringNullableFilter<"AuthnSession"> | string | null
   }
 
+  export type ActivityUpsertWithWhereUniqueWithoutTargetAccountInput = {
+    where: ActivityWhereUniqueInput
+    update: XOR<ActivityUpdateWithoutTargetAccountInput, ActivityUncheckedUpdateWithoutTargetAccountInput>
+    create: XOR<ActivityCreateWithoutTargetAccountInput, ActivityUncheckedCreateWithoutTargetAccountInput>
+  }
+
+  export type ActivityUpdateWithWhereUniqueWithoutTargetAccountInput = {
+    where: ActivityWhereUniqueInput
+    data: XOR<ActivityUpdateWithoutTargetAccountInput, ActivityUncheckedUpdateWithoutTargetAccountInput>
+  }
+
+  export type ActivityUpdateManyWithWhereWithoutTargetAccountInput = {
+    where: ActivityScalarWhereInput
+    data: XOR<ActivityUpdateManyMutationInput, ActivityUncheckedUpdateManyWithoutTargetAccountInput>
+  }
+
+  export type ActivityScalarWhereInput = {
+    AND?: ActivityScalarWhereInput | ActivityScalarWhereInput[]
+    OR?: ActivityScalarWhereInput[]
+    NOT?: ActivityScalarWhereInput | ActivityScalarWhereInput[]
+    id?: StringFilter<"Activity"> | string
+    targetAccountId?: StringFilter<"Activity"> | string
+    actorAccountId?: StringFilter<"Activity"> | string
+    action?: StringFilter<"Activity"> | string
+    details?: JsonNullableFilter<"Activity">
+    status?: StringFilter<"Activity"> | string
+    ip?: StringFilter<"Activity"> | string
+    timestamp?: DateTimeFilter<"Activity"> | Date | string
+    geolocation?: StringNullableFilter<"Activity"> | string | null
+  }
+
+  export type ActivityUpsertWithWhereUniqueWithoutActorAccountInput = {
+    where: ActivityWhereUniqueInput
+    update: XOR<ActivityUpdateWithoutActorAccountInput, ActivityUncheckedUpdateWithoutActorAccountInput>
+    create: XOR<ActivityCreateWithoutActorAccountInput, ActivityUncheckedCreateWithoutActorAccountInput>
+  }
+
+  export type ActivityUpdateWithWhereUniqueWithoutActorAccountInput = {
+    where: ActivityWhereUniqueInput
+    data: XOR<ActivityUpdateWithoutActorAccountInput, ActivityUncheckedUpdateWithoutActorAccountInput>
+  }
+
+  export type ActivityUpdateManyWithWhereWithoutActorAccountInput = {
+    where: ActivityScalarWhereInput
+    data: XOR<ActivityUpdateManyMutationInput, ActivityUncheckedUpdateManyWithoutActorAccountInput>
+  }
+
   export type ContactUpsertWithWhereUniqueWithoutAccountInput = {
     where: ContactWhereUniqueInput
     update: XOR<ContactUpdateWithoutAccountInput, ContactUncheckedUpdateWithoutAccountInput>
@@ -55007,6 +55444,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUpdateManyWithoutAccountNestedInput
     groups?: GroupUpdateManyWithoutAccountNestedInput
@@ -55017,6 +55455,8 @@ export namespace Prisma {
     connections?: ConnectionUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
@@ -55043,6 +55483,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUncheckedUpdateManyWithoutAccountNestedInput
@@ -55054,6 +55495,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUncheckedUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUncheckedUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
@@ -55098,6 +55541,7 @@ export namespace Prisma {
     isVerified?: BoolFilter<"Account"> | boolean
     details?: JsonNullableFilter<"Account">
     createdAt?: DateTimeFilter<"Account"> | Date | string
+    lastActive?: DateTimeFilter<"Account"> | Date | string
     linkedAccountId?: StringNullableFilter<"Account"> | string | null
   }
 
@@ -55263,6 +55707,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberCreateNestedManyWithoutAccountInput
     groups?: GroupCreateNestedManyWithoutAccountInput
@@ -55273,6 +55718,8 @@ export namespace Prisma {
     connections?: ConnectionCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityCreateNestedManyWithoutActorAccountInput
     contacts?: ContactCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdCreateNestedManyWithoutAccountInput
     notifications?: NotificationCreateNestedManyWithoutAccountInput
@@ -55299,6 +55746,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberUncheckedCreateNestedManyWithoutAccountInput
@@ -55310,6 +55758,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityUncheckedCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityUncheckedCreateNestedManyWithoutActorAccountInput
     contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
@@ -55340,6 +55790,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberCreateNestedManyWithoutAccountInput
     groups?: GroupCreateNestedManyWithoutAccountInput
@@ -55350,6 +55801,8 @@ export namespace Prisma {
     connections?: ConnectionCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityCreateNestedManyWithoutActorAccountInput
     contacts?: ContactCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdCreateNestedManyWithoutAccountInput
     notifications?: NotificationCreateNestedManyWithoutAccountInput
@@ -55376,6 +55829,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberUncheckedCreateNestedManyWithoutAccountInput
@@ -55387,6 +55841,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityUncheckedCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityUncheckedCreateNestedManyWithoutActorAccountInput
     contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
@@ -55428,6 +55884,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUpdateManyWithoutAccountNestedInput
     groups?: GroupUpdateManyWithoutAccountNestedInput
@@ -55438,6 +55895,8 @@ export namespace Prisma {
     connections?: ConnectionUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
@@ -55464,6 +55923,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUncheckedUpdateManyWithoutAccountNestedInput
@@ -55475,6 +55935,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUncheckedUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUncheckedUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
@@ -55511,6 +55973,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUpdateManyWithoutAccountNestedInput
     groups?: GroupUpdateManyWithoutAccountNestedInput
@@ -55521,6 +55984,8 @@ export namespace Prisma {
     connections?: ConnectionUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
@@ -55547,6 +56012,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUncheckedUpdateManyWithoutAccountNestedInput
@@ -55558,6 +56024,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUncheckedUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUncheckedUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
@@ -55610,6 +56078,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     memberAccounts?: MemberCreateNestedManyWithoutAccountInput
     groups?: GroupCreateNestedManyWithoutAccountInput
     accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
@@ -55619,6 +56088,8 @@ export namespace Prisma {
     connections?: ConnectionCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityCreateNestedManyWithoutActorAccountInput
     contacts?: ContactCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdCreateNestedManyWithoutAccountInput
     notifications?: NotificationCreateNestedManyWithoutAccountInput
@@ -55646,6 +56117,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     linkedAccountId?: string | null
     memberAccounts?: MemberUncheckedCreateNestedManyWithoutAccountInput
     groups?: GroupUncheckedCreateNestedManyWithoutAccountInput
@@ -55656,6 +56128,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityUncheckedCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityUncheckedCreateNestedManyWithoutActorAccountInput
     contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
@@ -55868,6 +56342,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     memberAccounts?: MemberUpdateManyWithoutAccountNestedInput
     groups?: GroupUpdateManyWithoutAccountNestedInput
     accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
@@ -55877,6 +56352,8 @@ export namespace Prisma {
     connections?: ConnectionUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
@@ -55904,6 +56381,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     memberAccounts?: MemberUncheckedUpdateManyWithoutAccountNestedInput
     groups?: GroupUncheckedUpdateManyWithoutAccountNestedInput
@@ -55914,6 +56392,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUncheckedUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUncheckedUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
@@ -56046,6 +56526,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
     groups?: GroupCreateNestedManyWithoutAccountInput
     accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
@@ -56055,6 +56536,8 @@ export namespace Prisma {
     connections?: ConnectionCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityCreateNestedManyWithoutActorAccountInput
     contacts?: ContactCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdCreateNestedManyWithoutAccountInput
     notifications?: NotificationCreateNestedManyWithoutAccountInput
@@ -56082,6 +56565,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
     groups?: GroupUncheckedCreateNestedManyWithoutAccountInput
@@ -56092,6 +56576,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityUncheckedCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityUncheckedCreateNestedManyWithoutActorAccountInput
     contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
@@ -56266,6 +56752,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
     groups?: GroupUpdateManyWithoutAccountNestedInput
     accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
@@ -56275,6 +56762,8 @@ export namespace Prisma {
     connections?: ConnectionUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
@@ -56302,6 +56791,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
     groups?: GroupUncheckedUpdateManyWithoutAccountNestedInput
@@ -56312,6 +56802,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUncheckedUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUncheckedUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
@@ -56397,6 +56889,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberCreateNestedManyWithoutAccountInput
     groups?: GroupCreateNestedManyWithoutAccountInput
@@ -56407,6 +56900,8 @@ export namespace Prisma {
     connections?: ConnectionCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityCreateNestedManyWithoutActorAccountInput
     contacts?: ContactCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdCreateNestedManyWithoutAccountInput
     notifications?: NotificationCreateNestedManyWithoutAccountInput
@@ -56433,6 +56928,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberUncheckedCreateNestedManyWithoutAccountInput
@@ -56444,6 +56940,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityUncheckedCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityUncheckedCreateNestedManyWithoutActorAccountInput
     contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
@@ -56474,6 +56972,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberCreateNestedManyWithoutAccountInput
     groups?: GroupCreateNestedManyWithoutAccountInput
@@ -56484,6 +56983,8 @@ export namespace Prisma {
     connections?: ConnectionCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityCreateNestedManyWithoutActorAccountInput
     contacts?: ContactCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdCreateNestedManyWithoutAccountInput
     notifications?: NotificationCreateNestedManyWithoutAccountInput
@@ -56510,6 +57011,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberUncheckedCreateNestedManyWithoutAccountInput
@@ -56521,6 +57023,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityUncheckedCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityUncheckedCreateNestedManyWithoutActorAccountInput
     contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
@@ -56562,6 +57066,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUpdateManyWithoutAccountNestedInput
     groups?: GroupUpdateManyWithoutAccountNestedInput
@@ -56572,6 +57077,8 @@ export namespace Prisma {
     connections?: ConnectionUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
@@ -56598,6 +57105,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUncheckedUpdateManyWithoutAccountNestedInput
@@ -56609,6 +57117,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUncheckedUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUncheckedUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
@@ -56645,6 +57155,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUpdateManyWithoutAccountNestedInput
     groups?: GroupUpdateManyWithoutAccountNestedInput
@@ -56655,6 +57166,8 @@ export namespace Prisma {
     connections?: ConnectionUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
@@ -56681,6 +57194,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUncheckedUpdateManyWithoutAccountNestedInput
@@ -56692,6 +57206,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUncheckedUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUncheckedUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
@@ -56717,6 +57233,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberCreateNestedManyWithoutAccountInput
     groups?: GroupCreateNestedManyWithoutAccountInput
@@ -56726,6 +57243,8 @@ export namespace Prisma {
     connections?: ConnectionCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityCreateNestedManyWithoutActorAccountInput
     contacts?: ContactCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdCreateNestedManyWithoutAccountInput
     notifications?: NotificationCreateNestedManyWithoutAccountInput
@@ -56753,6 +57272,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberUncheckedCreateNestedManyWithoutAccountInput
@@ -56763,6 +57283,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityUncheckedCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityUncheckedCreateNestedManyWithoutActorAccountInput
     contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
@@ -56805,6 +57327,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUpdateManyWithoutAccountNestedInput
     groups?: GroupUpdateManyWithoutAccountNestedInput
@@ -56814,6 +57337,8 @@ export namespace Prisma {
     connections?: ConnectionUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
@@ -56841,6 +57366,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUncheckedUpdateManyWithoutAccountNestedInput
@@ -56851,6 +57377,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUncheckedUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUncheckedUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
@@ -56877,6 +57405,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberCreateNestedManyWithoutAccountInput
     groups?: GroupCreateNestedManyWithoutAccountInput
@@ -56886,6 +57415,8 @@ export namespace Prisma {
     connections?: ConnectionCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityCreateNestedManyWithoutActorAccountInput
     contacts?: ContactCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdCreateNestedManyWithoutAccountInput
     notifications?: NotificationCreateNestedManyWithoutAccountInput
@@ -56913,6 +57444,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberUncheckedCreateNestedManyWithoutAccountInput
@@ -56923,6 +57455,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityUncheckedCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityUncheckedCreateNestedManyWithoutActorAccountInput
     contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
@@ -56965,6 +57499,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUpdateManyWithoutAccountNestedInput
     groups?: GroupUpdateManyWithoutAccountNestedInput
@@ -56974,6 +57509,8 @@ export namespace Prisma {
     connections?: ConnectionUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
@@ -57001,6 +57538,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUncheckedUpdateManyWithoutAccountNestedInput
@@ -57011,6 +57549,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUncheckedUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUncheckedUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
@@ -57037,6 +57577,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberCreateNestedManyWithoutAccountInput
     accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
@@ -57046,6 +57587,8 @@ export namespace Prisma {
     connections?: ConnectionCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityCreateNestedManyWithoutActorAccountInput
     contacts?: ContactCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdCreateNestedManyWithoutAccountInput
     notifications?: NotificationCreateNestedManyWithoutAccountInput
@@ -57073,6 +57616,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberUncheckedCreateNestedManyWithoutAccountInput
@@ -57083,6 +57627,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityUncheckedCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityUncheckedCreateNestedManyWithoutActorAccountInput
     contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
@@ -57356,6 +57902,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUpdateManyWithoutAccountNestedInput
     accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
@@ -57365,6 +57912,8 @@ export namespace Prisma {
     connections?: ConnectionUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
@@ -57392,6 +57941,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUncheckedUpdateManyWithoutAccountNestedInput
@@ -57402,6 +57952,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUncheckedUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUncheckedUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
@@ -57515,7 +58067,7 @@ export namespace Prisma {
     data: XOR<ConnectionUpdateManyMutationInput, ConnectionUncheckedUpdateManyWithoutGroupInput>
   }
 
-  export type AccountCreateWithoutNotificationsInput = {
+  export type AccountCreateWithoutActivitiesAsTargetInput = {
     id?: string
     displayName?: string | null
     accountType?: string
@@ -57524,6 +58076,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberCreateNestedManyWithoutAccountInput
     groups?: GroupCreateNestedManyWithoutAccountInput
@@ -57534,6 +58087,352 @@ export namespace Prisma {
     connections?: ConnectionCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
+    activitiesAsActor?: ActivityCreateNestedManyWithoutActorAccountInput
+    contacts?: ContactCreateNestedManyWithoutAccountInput
+    neupIds?: NeupIdCreateNestedManyWithoutAccountInput
+    notifications?: NotificationCreateNestedManyWithoutAccountInput
+    familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
+    verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
+    permits?: PermitCreateNestedManyWithoutAccountInput
+    permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
+    linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
+    linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
+    resources?: ResourceCreateNestedManyWithoutAccountInput
+    uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
+    receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
+    sentRequests?: RequestCreateNestedManyWithoutSenderInput
+    verifications?: VerificationCreateNestedManyWithoutAccountInput
+  }
+
+  export type AccountUncheckedCreateWithoutActivitiesAsTargetInput = {
+    id?: string
+    displayName?: string | null
+    accountType?: string
+    displayImage?: string | null
+    status?: string | null
+    isVerified?: boolean
+    details?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    lastActive: Date | string
+    linkedAccountId?: string | null
+    assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
+    memberAccounts?: MemberUncheckedCreateNestedManyWithoutAccountInput
+    groups?: GroupUncheckedCreateNestedManyWithoutAccountInput
+    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
+    developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
+    brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
+    individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
+    connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
+    authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
+    sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
+    activitiesAsActor?: ActivityUncheckedCreateNestedManyWithoutActorAccountInput
+    contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
+    neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
+    familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
+    verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
+    permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
+    permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
+    linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
+    resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
+    uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
+    receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
+    sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
+    verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
+  }
+
+  export type AccountCreateOrConnectWithoutActivitiesAsTargetInput = {
+    where: AccountWhereUniqueInput
+    create: XOR<AccountCreateWithoutActivitiesAsTargetInput, AccountUncheckedCreateWithoutActivitiesAsTargetInput>
+  }
+
+  export type AccountCreateWithoutActivitiesAsActorInput = {
+    id?: string
+    displayName?: string | null
+    accountType?: string
+    displayImage?: string | null
+    status?: string | null
+    isVerified?: boolean
+    details?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    lastActive: Date | string
+    assets?: AssetCreateNestedManyWithoutChildAccountInput
+    memberAccounts?: MemberCreateNestedManyWithoutAccountInput
+    groups?: GroupCreateNestedManyWithoutAccountInput
+    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
+    developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
+    brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
+    individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
+    connections?: ConnectionCreateNestedManyWithoutAccountInput
+    authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
+    sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityCreateNestedManyWithoutTargetAccountInput
+    contacts?: ContactCreateNestedManyWithoutAccountInput
+    neupIds?: NeupIdCreateNestedManyWithoutAccountInput
+    notifications?: NotificationCreateNestedManyWithoutAccountInput
+    familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
+    verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
+    permits?: PermitCreateNestedManyWithoutAccountInput
+    permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
+    linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
+    linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
+    resources?: ResourceCreateNestedManyWithoutAccountInput
+    uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
+    receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
+    sentRequests?: RequestCreateNestedManyWithoutSenderInput
+    verifications?: VerificationCreateNestedManyWithoutAccountInput
+  }
+
+  export type AccountUncheckedCreateWithoutActivitiesAsActorInput = {
+    id?: string
+    displayName?: string | null
+    accountType?: string
+    displayImage?: string | null
+    status?: string | null
+    isVerified?: boolean
+    details?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    lastActive: Date | string
+    linkedAccountId?: string | null
+    assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
+    memberAccounts?: MemberUncheckedCreateNestedManyWithoutAccountInput
+    groups?: GroupUncheckedCreateNestedManyWithoutAccountInput
+    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
+    developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
+    brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
+    individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
+    connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
+    authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
+    sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityUncheckedCreateNestedManyWithoutTargetAccountInput
+    contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
+    neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
+    familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
+    verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
+    permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
+    permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
+    linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
+    resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
+    uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
+    receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
+    sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
+    verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
+  }
+
+  export type AccountCreateOrConnectWithoutActivitiesAsActorInput = {
+    where: AccountWhereUniqueInput
+    create: XOR<AccountCreateWithoutActivitiesAsActorInput, AccountUncheckedCreateWithoutActivitiesAsActorInput>
+  }
+
+  export type AccountUpsertWithoutActivitiesAsTargetInput = {
+    update: XOR<AccountUpdateWithoutActivitiesAsTargetInput, AccountUncheckedUpdateWithoutActivitiesAsTargetInput>
+    create: XOR<AccountCreateWithoutActivitiesAsTargetInput, AccountUncheckedCreateWithoutActivitiesAsTargetInput>
+    where?: AccountWhereInput
+  }
+
+  export type AccountUpdateToOneWithWhereWithoutActivitiesAsTargetInput = {
+    where?: AccountWhereInput
+    data: XOR<AccountUpdateWithoutActivitiesAsTargetInput, AccountUncheckedUpdateWithoutActivitiesAsTargetInput>
+  }
+
+  export type AccountUpdateWithoutActivitiesAsTargetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: NullableStringFieldUpdateOperationsInput | string | null
+    accountType?: StringFieldUpdateOperationsInput | string
+    displayImage?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    details?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
+    assets?: AssetUpdateManyWithoutChildAccountNestedInput
+    memberAccounts?: MemberUpdateManyWithoutAccountNestedInput
+    groups?: GroupUpdateManyWithoutAccountNestedInput
+    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
+    developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
+    brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
+    individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
+    connections?: ConnectionUpdateManyWithoutAccountNestedInput
+    authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
+    sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
+    activitiesAsActor?: ActivityUpdateManyWithoutActorAccountNestedInput
+    contacts?: ContactUpdateManyWithoutAccountNestedInput
+    neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
+    notifications?: NotificationUpdateManyWithoutAccountNestedInput
+    familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
+    verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
+    permits?: PermitUpdateManyWithoutAccountNestedInput
+    permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
+    linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
+    linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
+    resources?: ResourceUpdateManyWithoutAccountNestedInput
+    uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
+    receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
+    sentRequests?: RequestUpdateManyWithoutSenderNestedInput
+    verifications?: VerificationUpdateManyWithoutAccountNestedInput
+  }
+
+  export type AccountUncheckedUpdateWithoutActivitiesAsTargetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: NullableStringFieldUpdateOperationsInput | string | null
+    accountType?: StringFieldUpdateOperationsInput | string
+    displayImage?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    details?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
+    linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
+    assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
+    memberAccounts?: MemberUncheckedUpdateManyWithoutAccountNestedInput
+    groups?: GroupUncheckedUpdateManyWithoutAccountNestedInput
+    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
+    developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
+    brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
+    individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
+    connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
+    authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
+    sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
+    activitiesAsActor?: ActivityUncheckedUpdateManyWithoutActorAccountNestedInput
+    contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
+    neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
+    familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
+    verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
+    permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
+    permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
+    linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
+    uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
+    receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
+    sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
+    verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
+  }
+
+  export type AccountUpsertWithoutActivitiesAsActorInput = {
+    update: XOR<AccountUpdateWithoutActivitiesAsActorInput, AccountUncheckedUpdateWithoutActivitiesAsActorInput>
+    create: XOR<AccountCreateWithoutActivitiesAsActorInput, AccountUncheckedCreateWithoutActivitiesAsActorInput>
+    where?: AccountWhereInput
+  }
+
+  export type AccountUpdateToOneWithWhereWithoutActivitiesAsActorInput = {
+    where?: AccountWhereInput
+    data: XOR<AccountUpdateWithoutActivitiesAsActorInput, AccountUncheckedUpdateWithoutActivitiesAsActorInput>
+  }
+
+  export type AccountUpdateWithoutActivitiesAsActorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: NullableStringFieldUpdateOperationsInput | string | null
+    accountType?: StringFieldUpdateOperationsInput | string
+    displayImage?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    details?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
+    assets?: AssetUpdateManyWithoutChildAccountNestedInput
+    memberAccounts?: MemberUpdateManyWithoutAccountNestedInput
+    groups?: GroupUpdateManyWithoutAccountNestedInput
+    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
+    developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
+    brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
+    individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
+    connections?: ConnectionUpdateManyWithoutAccountNestedInput
+    authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
+    sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUpdateManyWithoutTargetAccountNestedInput
+    contacts?: ContactUpdateManyWithoutAccountNestedInput
+    neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
+    notifications?: NotificationUpdateManyWithoutAccountNestedInput
+    familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
+    verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
+    permits?: PermitUpdateManyWithoutAccountNestedInput
+    permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
+    linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
+    linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
+    resources?: ResourceUpdateManyWithoutAccountNestedInput
+    uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
+    receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
+    sentRequests?: RequestUpdateManyWithoutSenderNestedInput
+    verifications?: VerificationUpdateManyWithoutAccountNestedInput
+  }
+
+  export type AccountUncheckedUpdateWithoutActivitiesAsActorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: NullableStringFieldUpdateOperationsInput | string | null
+    accountType?: StringFieldUpdateOperationsInput | string
+    displayImage?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    details?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
+    linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
+    assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
+    memberAccounts?: MemberUncheckedUpdateManyWithoutAccountNestedInput
+    groups?: GroupUncheckedUpdateManyWithoutAccountNestedInput
+    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
+    developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
+    brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
+    individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
+    connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
+    authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
+    sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUncheckedUpdateManyWithoutTargetAccountNestedInput
+    contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
+    neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
+    familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
+    verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
+    permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
+    permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
+    linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
+    uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
+    receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
+    sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
+    verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
+  }
+
+  export type AccountCreateWithoutNotificationsInput = {
+    id?: string
+    displayName?: string | null
+    accountType?: string
+    displayImage?: string | null
+    status?: string | null
+    isVerified?: boolean
+    details?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    lastActive: Date | string
+    assets?: AssetCreateNestedManyWithoutChildAccountInput
+    memberAccounts?: MemberCreateNestedManyWithoutAccountInput
+    groups?: GroupCreateNestedManyWithoutAccountInput
+    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
+    developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
+    brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
+    individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
+    connections?: ConnectionCreateNestedManyWithoutAccountInput
+    authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
+    sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityCreateNestedManyWithoutActorAccountInput
     contacts?: ContactCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
@@ -57560,6 +58459,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberUncheckedCreateNestedManyWithoutAccountInput
@@ -57571,6 +58471,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityUncheckedCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityUncheckedCreateNestedManyWithoutActorAccountInput
     contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
@@ -57679,6 +58581,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUpdateManyWithoutAccountNestedInput
     groups?: GroupUpdateManyWithoutAccountNestedInput
@@ -57689,6 +58592,8 @@ export namespace Prisma {
     connections?: ConnectionUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
@@ -57715,6 +58620,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUncheckedUpdateManyWithoutAccountNestedInput
@@ -57726,6 +58632,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUncheckedUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUncheckedUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
@@ -57824,6 +58732,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberCreateNestedManyWithoutAccountInput
     groups?: GroupCreateNestedManyWithoutAccountInput
@@ -57834,6 +58743,8 @@ export namespace Prisma {
     connections?: ConnectionCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityCreateNestedManyWithoutActorAccountInput
     contacts?: ContactCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdCreateNestedManyWithoutAccountInput
     notifications?: NotificationCreateNestedManyWithoutAccountInput
@@ -57860,6 +58771,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberUncheckedCreateNestedManyWithoutAccountInput
@@ -57871,6 +58783,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityUncheckedCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityUncheckedCreateNestedManyWithoutActorAccountInput
     contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
@@ -57901,6 +58815,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberCreateNestedManyWithoutAccountInput
     groups?: GroupCreateNestedManyWithoutAccountInput
@@ -57911,6 +58826,8 @@ export namespace Prisma {
     connections?: ConnectionCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityCreateNestedManyWithoutActorAccountInput
     contacts?: ContactCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdCreateNestedManyWithoutAccountInput
     notifications?: NotificationCreateNestedManyWithoutAccountInput
@@ -57937,6 +58854,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberUncheckedCreateNestedManyWithoutAccountInput
@@ -57948,6 +58866,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityUncheckedCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityUncheckedCreateNestedManyWithoutActorAccountInput
     contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
@@ -57989,6 +58909,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUpdateManyWithoutAccountNestedInput
     groups?: GroupUpdateManyWithoutAccountNestedInput
@@ -57999,6 +58920,8 @@ export namespace Prisma {
     connections?: ConnectionUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
@@ -58025,6 +58948,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUncheckedUpdateManyWithoutAccountNestedInput
@@ -58036,6 +58960,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUncheckedUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUncheckedUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
@@ -58072,6 +58998,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUpdateManyWithoutAccountNestedInput
     groups?: GroupUpdateManyWithoutAccountNestedInput
@@ -58082,6 +59009,8 @@ export namespace Prisma {
     connections?: ConnectionUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
@@ -58108,6 +59037,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUncheckedUpdateManyWithoutAccountNestedInput
@@ -58119,6 +59049,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUncheckedUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUncheckedUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
@@ -58199,6 +59131,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberCreateNestedManyWithoutAccountInput
     groups?: GroupCreateNestedManyWithoutAccountInput
@@ -58209,6 +59142,8 @@ export namespace Prisma {
     connections?: ConnectionCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityCreateNestedManyWithoutActorAccountInput
     contacts?: ContactCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdCreateNestedManyWithoutAccountInput
     notifications?: NotificationCreateNestedManyWithoutAccountInput
@@ -58235,6 +59170,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberUncheckedCreateNestedManyWithoutAccountInput
@@ -58246,6 +59182,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityUncheckedCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityUncheckedCreateNestedManyWithoutActorAccountInput
     contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
@@ -58310,6 +59248,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUpdateManyWithoutAccountNestedInput
     groups?: GroupUpdateManyWithoutAccountNestedInput
@@ -58320,6 +59259,8 @@ export namespace Prisma {
     connections?: ConnectionUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
@@ -58346,6 +59287,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUncheckedUpdateManyWithoutAccountNestedInput
@@ -58357,6 +59299,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUncheckedUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUncheckedUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
@@ -58382,6 +59326,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberCreateNestedManyWithoutAccountInput
     groups?: GroupCreateNestedManyWithoutAccountInput
@@ -58392,6 +59337,8 @@ export namespace Prisma {
     connections?: ConnectionCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityCreateNestedManyWithoutActorAccountInput
     contacts?: ContactCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdCreateNestedManyWithoutAccountInput
     notifications?: NotificationCreateNestedManyWithoutAccountInput
@@ -58418,6 +59365,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberUncheckedCreateNestedManyWithoutAccountInput
@@ -58429,6 +59377,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityUncheckedCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityUncheckedCreateNestedManyWithoutActorAccountInput
     contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
@@ -58459,6 +59409,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberCreateNestedManyWithoutAccountInput
     groups?: GroupCreateNestedManyWithoutAccountInput
@@ -58469,6 +59420,8 @@ export namespace Prisma {
     connections?: ConnectionCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityCreateNestedManyWithoutActorAccountInput
     contacts?: ContactCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdCreateNestedManyWithoutAccountInput
     notifications?: NotificationCreateNestedManyWithoutAccountInput
@@ -58495,6 +59448,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberUncheckedCreateNestedManyWithoutAccountInput
@@ -58506,6 +59460,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityUncheckedCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityUncheckedCreateNestedManyWithoutActorAccountInput
     contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
@@ -58547,6 +59503,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUpdateManyWithoutAccountNestedInput
     groups?: GroupUpdateManyWithoutAccountNestedInput
@@ -58557,6 +59514,8 @@ export namespace Prisma {
     connections?: ConnectionUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
@@ -58583,6 +59542,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUncheckedUpdateManyWithoutAccountNestedInput
@@ -58594,6 +59554,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUncheckedUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUncheckedUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
@@ -58630,6 +59592,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUpdateManyWithoutAccountNestedInput
     groups?: GroupUpdateManyWithoutAccountNestedInput
@@ -58640,6 +59603,8 @@ export namespace Prisma {
     connections?: ConnectionUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
@@ -58666,6 +59631,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUncheckedUpdateManyWithoutAccountNestedInput
@@ -58677,6 +59643,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUncheckedUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUncheckedUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
@@ -58702,6 +59670,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberCreateNestedManyWithoutAccountInput
     groups?: GroupCreateNestedManyWithoutAccountInput
@@ -58712,6 +59681,8 @@ export namespace Prisma {
     connections?: ConnectionCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityCreateNestedManyWithoutActorAccountInput
     neupIds?: NeupIdCreateNestedManyWithoutAccountInput
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
@@ -58738,6 +59709,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberUncheckedCreateNestedManyWithoutAccountInput
@@ -58749,6 +59721,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityUncheckedCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityUncheckedCreateNestedManyWithoutActorAccountInput
     neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
@@ -58790,6 +59764,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUpdateManyWithoutAccountNestedInput
     groups?: GroupUpdateManyWithoutAccountNestedInput
@@ -58800,6 +59775,8 @@ export namespace Prisma {
     connections?: ConnectionUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUpdateManyWithoutActorAccountNestedInput
     neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
@@ -58826,6 +59803,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUncheckedUpdateManyWithoutAccountNestedInput
@@ -58837,6 +59815,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUncheckedUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUncheckedUpdateManyWithoutActorAccountNestedInput
     neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
@@ -58862,6 +59842,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberCreateNestedManyWithoutAccountInput
     groups?: GroupCreateNestedManyWithoutAccountInput
@@ -58872,6 +59853,8 @@ export namespace Prisma {
     connections?: ConnectionCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityCreateNestedManyWithoutActorAccountInput
     contacts?: ContactCreateNestedManyWithoutAccountInput
     notifications?: NotificationCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
@@ -58898,6 +59881,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberUncheckedCreateNestedManyWithoutAccountInput
@@ -58909,6 +59893,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityUncheckedCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityUncheckedCreateNestedManyWithoutActorAccountInput
     contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
     familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
@@ -58950,6 +59936,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUpdateManyWithoutAccountNestedInput
     groups?: GroupUpdateManyWithoutAccountNestedInput
@@ -58960,6 +59947,8 @@ export namespace Prisma {
     connections?: ConnectionUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
@@ -58986,6 +59975,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUncheckedUpdateManyWithoutAccountNestedInput
@@ -58997,6 +59987,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUncheckedUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUncheckedUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
     familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
@@ -59022,6 +60014,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberCreateNestedManyWithoutAccountInput
     groups?: GroupCreateNestedManyWithoutAccountInput
@@ -59031,6 +60024,8 @@ export namespace Prisma {
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
     connections?: ConnectionCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityCreateNestedManyWithoutActorAccountInput
     contacts?: ContactCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdCreateNestedManyWithoutAccountInput
     notifications?: NotificationCreateNestedManyWithoutAccountInput
@@ -59058,6 +60053,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberUncheckedCreateNestedManyWithoutAccountInput
@@ -59068,6 +60064,8 @@ export namespace Prisma {
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityUncheckedCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityUncheckedCreateNestedManyWithoutActorAccountInput
     contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
@@ -59110,6 +60108,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUpdateManyWithoutAccountNestedInput
     groups?: GroupUpdateManyWithoutAccountNestedInput
@@ -59119,6 +60118,8 @@ export namespace Prisma {
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
     connections?: ConnectionUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
@@ -59146,6 +60147,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUncheckedUpdateManyWithoutAccountNestedInput
@@ -59156,6 +60158,8 @@ export namespace Prisma {
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUncheckedUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUncheckedUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
@@ -59182,6 +60186,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberCreateNestedManyWithoutAccountInput
     groups?: GroupCreateNestedManyWithoutAccountInput
@@ -59191,6 +60196,8 @@ export namespace Prisma {
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
     connections?: ConnectionCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityCreateNestedManyWithoutActorAccountInput
     contacts?: ContactCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdCreateNestedManyWithoutAccountInput
     notifications?: NotificationCreateNestedManyWithoutAccountInput
@@ -59218,6 +60225,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberUncheckedCreateNestedManyWithoutAccountInput
@@ -59228,6 +60236,8 @@ export namespace Prisma {
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityUncheckedCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityUncheckedCreateNestedManyWithoutActorAccountInput
     contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
@@ -59270,6 +60280,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUpdateManyWithoutAccountNestedInput
     groups?: GroupUpdateManyWithoutAccountNestedInput
@@ -59279,6 +60290,8 @@ export namespace Prisma {
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
     connections?: ConnectionUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
@@ -59306,6 +60319,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUncheckedUpdateManyWithoutAccountNestedInput
@@ -59316,6 +60330,8 @@ export namespace Prisma {
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUncheckedUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUncheckedUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
@@ -59430,6 +60446,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberCreateNestedManyWithoutAccountInput
     groups?: GroupCreateNestedManyWithoutAccountInput
@@ -59439,6 +60456,8 @@ export namespace Prisma {
     connections?: ConnectionCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityCreateNestedManyWithoutActorAccountInput
     contacts?: ContactCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdCreateNestedManyWithoutAccountInput
     notifications?: NotificationCreateNestedManyWithoutAccountInput
@@ -59466,6 +60485,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberUncheckedCreateNestedManyWithoutAccountInput
@@ -59476,6 +60496,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityUncheckedCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityUncheckedCreateNestedManyWithoutActorAccountInput
     contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
@@ -60053,6 +61075,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUpdateManyWithoutAccountNestedInput
     groups?: GroupUpdateManyWithoutAccountNestedInput
@@ -60062,6 +61085,8 @@ export namespace Prisma {
     connections?: ConnectionUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
@@ -60089,6 +61114,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUncheckedUpdateManyWithoutAccountNestedInput
@@ -60099,6 +61125,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUncheckedUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUncheckedUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
@@ -60740,6 +61768,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberCreateNestedManyWithoutAccountInput
     groups?: GroupCreateNestedManyWithoutAccountInput
@@ -60749,6 +61778,8 @@ export namespace Prisma {
     connections?: ConnectionCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityCreateNestedManyWithoutActorAccountInput
     contacts?: ContactCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdCreateNestedManyWithoutAccountInput
     notifications?: NotificationCreateNestedManyWithoutAccountInput
@@ -60776,6 +61807,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberUncheckedCreateNestedManyWithoutAccountInput
@@ -60786,6 +61818,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityUncheckedCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityUncheckedCreateNestedManyWithoutActorAccountInput
     contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
@@ -61114,6 +62148,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUpdateManyWithoutAccountNestedInput
     groups?: GroupUpdateManyWithoutAccountNestedInput
@@ -61123,6 +62158,8 @@ export namespace Prisma {
     connections?: ConnectionUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
@@ -61150,6 +62187,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUncheckedUpdateManyWithoutAccountNestedInput
@@ -61160,6 +62198,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUncheckedUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUncheckedUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
@@ -61790,6 +62830,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberCreateNestedManyWithoutAccountInput
     groups?: GroupCreateNestedManyWithoutAccountInput
@@ -61799,6 +62840,8 @@ export namespace Prisma {
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
     authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityCreateNestedManyWithoutActorAccountInput
     contacts?: ContactCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdCreateNestedManyWithoutAccountInput
     notifications?: NotificationCreateNestedManyWithoutAccountInput
@@ -61826,6 +62869,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberUncheckedCreateNestedManyWithoutAccountInput
@@ -61836,6 +62880,8 @@ export namespace Prisma {
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
     authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityUncheckedCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityUncheckedCreateNestedManyWithoutActorAccountInput
     contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
@@ -62004,6 +63050,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUpdateManyWithoutAccountNestedInput
     groups?: GroupUpdateManyWithoutAccountNestedInput
@@ -62013,6 +63060,8 @@ export namespace Prisma {
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
     authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
@@ -62040,6 +63089,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUncheckedUpdateManyWithoutAccountNestedInput
@@ -62050,6 +63100,8 @@ export namespace Prisma {
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
     authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUncheckedUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUncheckedUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
@@ -63202,6 +64254,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberCreateNestedManyWithoutAccountInput
     groups?: GroupCreateNestedManyWithoutAccountInput
@@ -63212,6 +64265,8 @@ export namespace Prisma {
     connections?: ConnectionCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityCreateNestedManyWithoutActorAccountInput
     contacts?: ContactCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdCreateNestedManyWithoutAccountInput
     notifications?: NotificationCreateNestedManyWithoutAccountInput
@@ -63238,6 +64293,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberUncheckedCreateNestedManyWithoutAccountInput
@@ -63249,6 +64305,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityUncheckedCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityUncheckedCreateNestedManyWithoutActorAccountInput
     contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
@@ -63279,6 +64337,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberCreateNestedManyWithoutAccountInput
     groups?: GroupCreateNestedManyWithoutAccountInput
@@ -63289,6 +64348,8 @@ export namespace Prisma {
     connections?: ConnectionCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityCreateNestedManyWithoutActorAccountInput
     contacts?: ContactCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdCreateNestedManyWithoutAccountInput
     notifications?: NotificationCreateNestedManyWithoutAccountInput
@@ -63315,6 +64376,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
     memberAccounts?: MemberUncheckedCreateNestedManyWithoutAccountInput
@@ -63326,6 +64388,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
     authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
     sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityUncheckedCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityUncheckedCreateNestedManyWithoutActorAccountInput
     contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
     neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
@@ -63367,6 +64431,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUpdateManyWithoutAccountNestedInput
     groups?: GroupUpdateManyWithoutAccountNestedInput
@@ -63377,6 +64442,8 @@ export namespace Prisma {
     connections?: ConnectionUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
@@ -63403,6 +64470,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUncheckedUpdateManyWithoutAccountNestedInput
@@ -63414,6 +64482,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUncheckedUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUncheckedUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
@@ -63450,6 +64520,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUpdateManyWithoutAccountNestedInput
     groups?: GroupUpdateManyWithoutAccountNestedInput
@@ -63460,6 +64531,8 @@ export namespace Prisma {
     connections?: ConnectionUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
@@ -63486,6 +64559,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUncheckedUpdateManyWithoutAccountNestedInput
@@ -63497,6 +64571,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUncheckedUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUncheckedUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
@@ -63600,6 +64676,28 @@ export namespace Prisma {
     deviceType?: string | null
   }
 
+  export type ActivityCreateManyTargetAccountInput = {
+    id?: string
+    actorAccountId: string
+    action: string
+    details?: NullableJsonNullValueInput | InputJsonValue
+    status: string
+    ip: string
+    timestamp?: Date | string
+    geolocation?: string | null
+  }
+
+  export type ActivityCreateManyActorAccountInput = {
+    id?: string
+    targetAccountId: string
+    action: string
+    details?: NullableJsonNullValueInput | InputJsonValue
+    status: string
+    ip: string
+    timestamp?: Date | string
+    geolocation?: string | null
+  }
+
   export type ContactCreateManyAccountInput = {
     id?: string
     contactType: string
@@ -63675,6 +64773,7 @@ export namespace Prisma {
     isVerified?: boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    lastActive: Date | string
   }
 
   export type IntegrationCreateManyConnectedByAccountInput = {
@@ -64054,6 +65153,72 @@ export namespace Prisma {
     deviceType?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
+  export type ActivityUpdateWithoutTargetAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    details?: NullableJsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    ip?: StringFieldUpdateOperationsInput | string
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+    geolocation?: NullableStringFieldUpdateOperationsInput | string | null
+    actorAccount?: AccountUpdateOneRequiredWithoutActivitiesAsActorNestedInput
+  }
+
+  export type ActivityUncheckedUpdateWithoutTargetAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    actorAccountId?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    details?: NullableJsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    ip?: StringFieldUpdateOperationsInput | string
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+    geolocation?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type ActivityUncheckedUpdateManyWithoutTargetAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    actorAccountId?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    details?: NullableJsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    ip?: StringFieldUpdateOperationsInput | string
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+    geolocation?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type ActivityUpdateWithoutActorAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    details?: NullableJsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    ip?: StringFieldUpdateOperationsInput | string
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+    geolocation?: NullableStringFieldUpdateOperationsInput | string | null
+    targetAccount?: AccountUpdateOneRequiredWithoutActivitiesAsTargetNestedInput
+  }
+
+  export type ActivityUncheckedUpdateWithoutActorAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    targetAccountId?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    details?: NullableJsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    ip?: StringFieldUpdateOperationsInput | string
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+    geolocation?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type ActivityUncheckedUpdateManyWithoutActorAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    targetAccountId?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    details?: NullableJsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    ip?: StringFieldUpdateOperationsInput | string
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+    geolocation?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
   export type ContactUpdateWithoutAccountInput = {
     id?: StringFieldUpdateOperationsInput | string
     contactType?: StringFieldUpdateOperationsInput | string
@@ -64261,6 +65426,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUpdateManyWithoutAccountNestedInput
     groups?: GroupUpdateManyWithoutAccountNestedInput
@@ -64271,6 +65437,8 @@ export namespace Prisma {
     connections?: ConnectionUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUpdateManyWithoutAccountNestedInput
@@ -64297,6 +65465,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
     memberAccounts?: MemberUncheckedUpdateManyWithoutAccountNestedInput
     groups?: GroupUncheckedUpdateManyWithoutAccountNestedInput
@@ -64307,6 +65476,8 @@ export namespace Prisma {
     connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
     authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
     sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUncheckedUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUncheckedUpdateManyWithoutActorAccountNestedInput
     contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
     neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
@@ -64333,6 +65504,7 @@ export namespace Prisma {
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type IntegrationUpdateWithoutConnectedByAccountInput = {

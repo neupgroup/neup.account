@@ -26,7 +26,6 @@
     "cleanup:application-assets": "tsx prisma/scripts/delete-application-assets.ts",
     "backfill:application-group-id": "tsx prisma/scripts/backfill-application-group-id.ts",
     "backfill:connection-group-id": "tsx prisma/scripts/backfill-connection-group-id.ts",
-    "delete:temporary-accounts": "tsx prisma/scripts/delete-temporary-accounts.ts",
 
     "neup": "tsx neup.logica/core/neup.ts",
     

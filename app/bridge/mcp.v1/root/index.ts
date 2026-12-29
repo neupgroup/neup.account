@@ -45,7 +45,7 @@ async function executeGetPendingRequests() {
   return createMcpToolResult({ success: true, total: allPendingRequests.length, requests: allPendingRequests.slice(0, 100) });
 }
 
-/** Counts expired guest accounts without returning the full account list. */
+/** Counts expired guest accounts that have passed the configured retention period. */
 async function executeGetTemporaryCleanupAccountCount() {
   if (!(await checkPermissions(['root.account.view']))) {
     return createMcpToolResult({ success: false, error: 'Permission denied.' }, true);
@@ -55,10 +55,10 @@ async function executeGetTemporaryCleanupAccountCount() {
   return createMcpToolResult({ success: true, total: result.accounts.length });
 }
 
-/** Deletes all expired guest accounts only after an explicit confirmation argument. */
+/** Deletes expired guest accounts past the configured retention period after explicit confirmation. */
 async function executeCleanupTemporaryAccounts(args: Record<string, unknown>) {
   if (args.confirm !== true) {
-    return createMcpToolResult({ success: false, error: 'Set confirm to true to delete all expired guest accounts.' }, true);
+    return createMcpToolResult({ success: false, error: 'Set confirm to true to delete expired guest accounts past the configured retention period.' }, true);
   }
   const result = await deleteAllExpiredGuestAccounts();
   return createMcpToolResult(result, !result.success);
@@ -130,7 +130,7 @@ export const rootTools: McpToolModule[] = [
   {
     definition: {
       name: 'cleanup_temporary_accounts',
-      description: 'Permanently delete all expired guest accounts and their associated records. Requires root account delete access and confirm=true.',
+      description: 'Permanently delete expired guest accounts older than delete_after days in @base/custom/account.guest.json and their associated records. Requires root account delete access and confirm=true.',
       annotations: { destructiveHint: true },
       inputSchema: {
         type: 'object',

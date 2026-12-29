@@ -20,7 +20,7 @@ export default async function AccountCleanupPage({ searchParams }: { searchParam
                 <BackButton backsTo={withWorkingProfile('/manage/accounts', workingProfile)} />
                 <TitleSet level={1}
                     title="Account Cleanup"
-                    subtitle="Permanently delete expired guest accounts and all their associated data."
+                    subtitle="Permanently delete expired guest accounts older than the delete_after day count in @base/custom/account.guest.json."
                     titleClassName="text-2xl leading-8"
                     subtitleClassName="text-sm leading-6"
                 />

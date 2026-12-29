@@ -8,6 +8,7 @@ import { logError } from '@/services/error-logger';
 import { logActivity } from '@/services/log-actions';
 import { revalidatePath } from 'next/cache';
 import { permission } from '@neup/logica/permission';
+import { getGuestDeletionCutoff } from '@/services/manage/accounts/guest-retention';
 
 export type ExpiredGuestAccount = {
     id: string;
@@ -75,10 +76,12 @@ export async function getExpiredGuestAccounts(): Promise<{ accounts: ExpiredGues
     if (!canView) return { accounts: [], error: 'Permission denied.' };
 
     try {
+        const deleteBefore = getGuestDeletionCutoff();
         const accounts = await prisma.account.findMany({
             where: {
                 accountType: 'guest',
                 status: 'expired',
+                createdAt: { lte: deleteBefore },
             },
             select: {
                 id: true,
@@ -124,12 +127,15 @@ export async function deleteExpiredGuestAccount(
         // Verify it is actually an expired guest before deleting
         const account = await prisma.account.findUnique({
             where: { id: accountId },
-            select: { accountType: true, status: true },
+            select: { accountType: true, status: true, createdAt: true },
         });
 
         if (!account) return { success: false, error: 'Account not found.' };
         if (account.accountType !== 'guest') return { success: false, error: 'Account is not a guest account.' };
         if (account.status !== 'expired') return { success: false, error: 'Account is not expired.' };
+        if (account.createdAt > getGuestDeletionCutoff()) {
+            return { success: false, error: 'Account has not reached the configured guest retention period.' };
+        }
 
         const deletedCount = await deleteGuestAccountsByIds([accountId]);
         if (deletedCount !== 1) {
@@ -169,7 +175,7 @@ export async function deleteAllExpiredGuestAccounts(): Promise<{
 
     try {
         const expiredGuests = await prisma.account.findMany({
-            where: { accountType: 'guest', status: 'expired' },
+            where: { accountType: 'guest', status: 'expired', createdAt: { lte: getGuestDeletionCutoff() } },
             select: { id: true },
         });
 

@@ -17,6 +17,7 @@ model Account {
   isVerified      Boolean  @default(false)
   details         Json?
   createdAt       DateTime @default(now())
+  lastActive      DateTime
   linkedAccountId String?
   assets          Asset[]  @relation("AssetChildAccount")
   memberAccounts  Member[] @relation("MemberAccount")

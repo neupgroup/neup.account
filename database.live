@@ -8,6 +8,7 @@ Fields:
 > isVerified: Boolean, default: false;
 > details: Json, nullable;
 > createdAt: DateTime, default: now();
+> lastActive: DateTime;
 > linkedAccountId: String, nullable;
 .. linkedAccountId references accounts.id;
 

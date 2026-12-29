@@ -1,0 +1,1 @@
+-- Intentionally left empty. Guest account deletion was canceled and skipped.

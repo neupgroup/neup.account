@@ -139,7 +139,7 @@ export async function assignOwnApplicationRole(input: {
         const publicScopes = expectedRoleScopesForAccount(account.accountType, 'public');
         if (publicScopes.length > 0) {
           const publicRoleIds = await findRoleIdsForScopes(tx, appId, publicScopes);
-          await tx.applicationAccess.deleteMany({
+          await tx.accessApplication.deleteMany({
             where: {
               applicationId: appId,
               member: { accountId },
@@ -160,7 +160,7 @@ export async function assignOwnApplicationRole(input: {
       }
 
       const ownerGrant = requestTarget === 'owner'
-        ? await tx.applicationAccess.findFirst({
+        ? await tx.accessApplication.findFirst({
             where: {
               applicationId: appId,
               roleId: 'application.owner',
@@ -250,7 +250,7 @@ export async function getUserApplicationAccess(appId: string): Promise<UserAppli
         },
         select: { connectedAt: true },
       }),
-      prisma.applicationAccess.findMany({
+      prisma.accessApplication.findMany({
         where: {
           member: { accountId },
           applicationId: appId,
@@ -358,7 +358,7 @@ export async function addUserApplicationAccess(input: { appId: string; permissio
       const publicScopes = expectedRoleScopesForAccount(account.accountType, 'public');
       if (publicScopes.length > 0) {
         const publicRoleIds = await findRoleIdsForScopes(tx, appId, publicScopes);
-        await tx.applicationAccess.deleteMany({
+        await tx.accessApplication.deleteMany({
           where: {
             applicationId: appId,
             member: { accountId },
@@ -383,7 +383,7 @@ export async function addUserApplicationAccess(input: { appId: string; permissio
         const ownerRequestedRoles = approvalRoles.filter((role) => roleRequestTarget(role.acquisitionType, role.approvalPolicy) === 'owner');
         const adminRequestedRoles = approvalRoles.filter((role) => roleRequestTarget(role.acquisitionType, role.approvalPolicy) === 'admin');
         const ownerGrant = ownerRequestedRoles.length > 0
-          ? await tx.applicationAccess.findFirst({
+          ? await tx.accessApplication.findFirst({
               where: {
                 applicationId: appId,
                 roleId: 'application.owner',
@@ -509,7 +509,7 @@ export async function updateUserApplicationPermissions(input: { appId: string; p
       const publicScopes = expectedRoleScopesForAccount(account.accountType, 'public');
       if (publicScopes.length > 0) {
         const publicRoleIds = await findRoleIdsForScopes(tx, appId, publicScopes);
-        await tx.applicationAccess.deleteMany({
+        await tx.accessApplication.deleteMany({
           where: {
             applicationId: appId,
             member: { accountId },
@@ -543,7 +543,7 @@ export async function updateUserApplicationPermissions(input: { appId: string; p
         const ownerRequestedRoles = approvalRoles.filter((role) => roleRequestTarget(role.acquisitionType, role.approvalPolicy) === 'owner');
         const adminRequestedRoles = approvalRoles.filter((role) => roleRequestTarget(role.acquisitionType, role.approvalPolicy) === 'admin');
         const ownerGrant = ownerRequestedRoles.length > 0
-          ? await tx.applicationAccess.findFirst({
+          ? await tx.accessApplication.findFirst({
               where: {
                 applicationId: appId,
                 roleId: 'application.owner',

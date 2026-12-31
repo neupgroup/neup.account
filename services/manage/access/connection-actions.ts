@@ -199,7 +199,7 @@ export async function getApplicationAccessPageData(
         const app = conn.application;
 
         // Current user's own grants on this app
-        const myGrants = await prisma.applicationAccess.findMany({
+        const myGrants = await prisma.accessApplication.findMany({
           where: {
             parentId: app.groupId,
             applicationId: app.id,
@@ -212,7 +212,7 @@ export async function getApplicationAccessPageData(
 
         // Grants the current user has issued to others on this app
         // (accessTo = current user, memberId != current user)
-        const outboundGrants = await prisma.applicationAccess.findMany({
+        const outboundGrants = await prisma.accessApplication.findMany({
           where: {
             parentId: app.groupId,
             applicationId: app.id,
@@ -332,7 +332,7 @@ export async function getConnectionPageData(
 
     const applicationIds = connections.map((connection) => connection.application.id);
     const accessRows = applicationIds.length
-      ? await prisma.applicationAccess.findMany({
+      ? await prisma.accessApplication.findMany({
           where: {
             OR: connections.map(({ application }) => ({
               parentId: application.groupId,
@@ -423,7 +423,7 @@ export async function getConnectionDetail(
     if (!connection) return null;
 
     const [accessRows, availableRoles] = await Promise.all([
-      prisma.applicationAccess.findMany({
+      prisma.accessApplication.findMany({
       where: {
         parentId: connection.application.groupId,
         applicationId: connection.application.id,
@@ -680,7 +680,7 @@ export async function assignAppAccessToAccount(input: {
     await prisma.$transaction(async (tx) => {
       await cleanupExpiredAccessModel(tx);
 
-      await tx.applicationAccess.deleteMany({
+      await tx.accessApplication.deleteMany({
         where: {
           member: { accountId: memberId },
           applicationId: appId,
@@ -729,7 +729,7 @@ export async function revokeAppAccessFromAccount(input: {
 
     try {
     await prisma.$transaction(async (tx) => {
-      await tx.applicationAccess.deleteMany({
+      await tx.accessApplication.deleteMany({
         where: {
           member: { accountId: input.memberId },
           applicationId: input.appId,

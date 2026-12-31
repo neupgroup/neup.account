@@ -388,7 +388,7 @@ exports.Prisma.AccessAccountScalarFieldEnum = {
   assignedOn: 'assignedOn'
 };
 
-exports.Prisma.ApplicationAccessScalarFieldEnum = {
+exports.Prisma.AccessApplicationScalarFieldEnum = {
   id: 'id',
   applicationId: 'applicationId',
   memberId: 'memberId',
@@ -570,7 +570,7 @@ exports.Prisma.ModelName = {
   ApplicationDevlog: 'ApplicationDevlog',
   Access: 'Access',
   AccessAccount: 'AccessAccount',
-  ApplicationAccess: 'ApplicationAccess',
+  AccessApplication: 'AccessApplication',
   Connection: 'Connection',
   ApplicationBridge: 'ApplicationBridge',
   ApplicationPolicy: 'ApplicationPolicy',

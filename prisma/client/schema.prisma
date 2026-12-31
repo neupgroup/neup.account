@@ -107,7 +107,7 @@ model Member {
   individualProfile         AccountTypeIndividual @relation("MemberIndividualProfile", fields: [accountId], references: [accountId], onDelete: Cascade, map: "members_account_id_fkey")
   accountAccessRows         Access[]              @relation("AccessMemberAccountScope")
   memberAccessRows          Access[]              @relation("AccessMember")
-  applicationAccessRows     ApplicationAccess[]
+  applicationAccessRows     AccessApplication[]
   accountSpecificAccessRows AccessAccount[]
 
   @@unique([parentAccountId, id], map: "members_parent_id_id_key")
@@ -172,7 +172,7 @@ model Group {
   parentMembers         Member[]            @relation("MemberParentGroup")
   parentAccess          Access[]            @relation("AccessParentGroup")
   accountAccessRows     AccessAccount[]
-  applicationAccessRows ApplicationAccess[]
+  applicationAccessRows AccessApplication[]
   applications          Application[]
   connections           Connection[]
 
@@ -379,7 +379,7 @@ model Application {
   defaultRole         Role?                @relation("ApplicationDefaultRole", fields: [defaultRoleId], references: [id], map: "application_def_role_id_fkey")
   connections         Connection[]
   accessRows          Access[]             @relation("AccessApplication")
-  accessAssignments   ApplicationAccess[]
+  accessAssignments   AccessApplication[]
   bridge              ApplicationBridge[]
   policies            ApplicationPolicy[]
   permissions         Permission[]
@@ -474,24 +474,24 @@ model AccessAccount {
   @@map("access_account")
 }
 
-model ApplicationAccess {
+model AccessApplication {
   id            String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   applicationId String @map("application_id")
   memberId      String @map("member_id")
   parentId      String @map("parent_id") @db.Uuid
   roleId        String @map("role_id")
 
-  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade, map: "application_access_application_id_fkey")
-  member      Member      @relation(fields: [parentId, memberId], references: [parentAccountId, id], onDelete: Cascade, map: "application_access_parent_id_member_id_fkey")
-  parentGroup Group       @relation(fields: [parentId], references: [id], onDelete: Cascade, map: "application_access_parent_id_fkey")
-  role        Role        @relation(fields: [roleId], references: [id], onDelete: Cascade, map: "application_access_role_id_fkey")
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade, map: "access_application_application_id_fkey")
+  member      Member      @relation(fields: [parentId, memberId], references: [parentAccountId, id], onDelete: Cascade, map: "access_application_parent_id_member_id_fkey")
+  parentGroup Group       @relation(fields: [parentId], references: [id], onDelete: Cascade, map: "access_application_parent_id_fkey")
+  role        Role        @relation(fields: [roleId], references: [id], onDelete: Cascade, map: "access_application_role_id_fkey")
 
-  @@unique([applicationId, memberId, parentId, roleId], map: "application_access_application_member_parent_role_key")
-  @@index([applicationId], map: "application_access_application_id_idx")
-  @@index([memberId], map: "application_access_member_id_idx")
-  @@index([parentId], map: "application_access_parent_id_idx")
-  @@index([roleId], map: "application_access_role_id_idx")
-  @@map("application_access")
+  @@unique([applicationId, memberId, parentId, roleId], map: "access_application_application_member_parent_role_key")
+  @@index([applicationId], map: "access_application_application_id_idx")
+  @@index([memberId], map: "access_application_member_id_idx")
+  @@index([parentId], map: "access_application_parent_id_idx")
+  @@index([roleId], map: "access_application_role_id_idx")
+  @@map("access_application")
 }
 
 model Connection {
@@ -641,7 +641,7 @@ model Role {
   application            Application?        @relation(fields: [appId], references: [id])
   permissionMappings     RolePermission[]
   accessRows             Access[]
-  applicationAccessRows  ApplicationAccess[]
+  applicationAccessRows  AccessApplication[]
   defaultForApplications Application[]       @relation("ApplicationDefaultRole")
 
   @@unique([name, appId], map: "roles_name_app_id_key")

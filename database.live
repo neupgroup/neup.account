@@ -373,7 +373,7 @@ Fields:
 > permissions: JsonB;
 > assignable_by: JsonB;
 
-Table: application_access, Model: ApplicationAccess
+Table: access_application, Model: AccessApplication
 Fields:
 > id: UUID, primary key, default: gen_random_uuid();
 > application_id: String, not nullable, references application.id;

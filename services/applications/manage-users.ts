@@ -576,7 +576,7 @@ export async function getApplicationUsersPaginated(params: {
           },
           select: { memberAccountId: true },
         }),
-        prisma.applicationAccess.findMany({
+        prisma.accessApplication.findMany({
           where: {
             applicationId: appId,
             role: {
@@ -762,7 +762,7 @@ export async function getApplicationUserConnectionDetails(params: {
         },
         select: { roleId: true, role: { select: { appId: true, scopeFor: true, scopeLevel: true } } },
       }),
-      prisma.applicationAccess.findMany({
+      prisma.accessApplication.findMany({
         where: { applicationId: params.appId, member: { accountId: row.accountId } },
         select: { roleId: true, role: { select: { appId: true, scopeFor: true, scopeLevel: true } } },
       }),
@@ -956,7 +956,7 @@ export async function assignApplicationConnectionRole(input: {
         },
         select: { roleId: true, role: { select: { scopeFor: true, scopeLevel: true, appId: true, acquisitionType: true, approvalPolicy: true } } },
       }),
-      prisma.applicationAccess.findMany({
+      prisma.accessApplication.findMany({
         where: { applicationId: input.appId, member: { accountId: connection.accountId } },
         select: { roleId: true, role: { select: { scopeFor: true, scopeLevel: true, appId: true, acquisitionType: true, approvalPolicy: true } } },
       }),
@@ -1012,7 +1012,7 @@ export async function assignApplicationConnectionRole(input: {
             roleId: { in: roleIdsToRemove },
           },
         });
-        await tx.applicationAccess.deleteMany({
+        await tx.accessApplication.deleteMany({
           where: {
             applicationId: input.appId,
             member: { accountId: connection.accountId },

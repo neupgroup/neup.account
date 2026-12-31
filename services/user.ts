@@ -216,7 +216,7 @@ async function queryAccessRoleRows(input: {
         access_row.role_id,
         access_row.parent_id,
         access_row.member_id
-      FROM application_access AS access_row
+      FROM access_application AS access_row
       JOIN members AS access_member
         ON access_member.id = access_row.member_id
         AND access_member.parent_id = access_row.parent_id

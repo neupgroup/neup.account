@@ -91,7 +91,7 @@ export async function bridgeGetAuthAccess(input: {
 
     await cleanupExpiredAccessModel();
 
-    const accessRows = await prisma.applicationAccess.findMany({
+    const accessRows = await prisma.accessApplication.findMany({
       where: {
         applicationId: resolvedAppId,
         member: { accountId: aid },
@@ -227,7 +227,7 @@ export async function bridgeUpdateAuthAccess(input: Record<string, any>): Promis
       await cleanupExpiredAccessModel(tx);
 
       if (removeRoles.length > 0) {
-        await tx.applicationAccess.deleteMany({
+        await tx.accessApplication.deleteMany({
           where: {
             roleId: { in: removeRoles },
             applicationId: appId,

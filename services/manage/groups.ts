@@ -49,44 +49,31 @@ export async function getJoinedGroups(requestedWorkingProfile?: string | null): 
   const memberships = await prisma.member.findMany({
     where: { accountId, status: 'active' },
     orderBy: { addedOn: 'desc' },
-    select: {
-      parentAccountId: true,
-      role: true,
-      addedOn: true,
-      parentGroup: {
-        select: {
-          type: true,
-          madeForAccount: { select: { accountId: true, displayName: true, displayImage: true, brandProfile: { select: { brandName: true } } } },
-          parentMembers: {
-            where: { role: { in: ['self', 'owner', 'ownerDependent', 'guardian', 'dependent'] } },
-            orderBy: { addedOn: 'asc' },
-            take: 1,
-            select: { individualProfile: { select: { account: { select: { displayName: true, displayImage: true, brandProfile: { select: { brandName: true } } } } } } },
-          },
-          parentAssets: {
-            where: { childAccount: { is: { accountType: { in: ['brand', 'subbrand'] } } } },
-            orderBy: { addedOn: 'asc' },
-            take: 1,
-            select: { childAccount: { select: { displayName: true, displayImage: true, brandProfile: { select: { brandName: true } } } } },
-          },
-        },
-      },
-    },
+    select: { parentAccountId: true, role: true, addedOn: true },
   });
-  return memberships
-    .map((membership) => {
-      const madeForIdentity = getMadeForAccountIdentity(membership.parentGroup.madeForAccount);
-      const linkedBrandAccount = membership.parentGroup.parentAssets[0]?.childAccount;
-      const memberAccount = membership.parentGroup.parentMembers[0]?.individualProfile.account;
+  const groups = await Promise.all(memberships.map(async (membership) => {
+    const group = await prisma.group.findUnique({
+      where: { id: membership.parentAccountId },
+      select: {
+        accountId: true,
+        madeForAccount: { select: { displayName: true, displayImage: true, brandProfile: { select: { brandName: true } } } },
+        parentMembers: { where: { role: { in: ['self', 'owner', 'ownerDependent', 'guardian', 'dependent'] } }, orderBy: { addedOn: 'asc' }, take: 1, select: { individualProfile: { select: { account: { select: { displayName: true, displayImage: true, brandProfile: { select: { brandName: true } } } } } } } },
+        parentAssets: { where: { childAccount: { is: { accountType: { in: ['brand', 'subbrand'] } } } }, orderBy: { addedOn: 'asc' }, take: 1, select: { childAccount: { select: { displayName: true, displayImage: true, brandProfile: { select: { brandName: true } } } } } },
+      },
+    });
+    const madeForIdentity = getMadeForAccountIdentity(group?.madeForAccount ?? null);
+    const linkedBrandAccount = group?.parentAssets[0]?.childAccount;
+    const memberAccount = group?.parentMembers[0]?.individualProfile.account;
       return {
         id: membership.parentAccountId,
         name: madeForIdentity.name || linkedBrandAccount?.brandProfile?.brandName || linkedBrandAccount?.displayName || memberAccount?.displayName || 'Unnamed group',
         image: madeForIdentity.image ?? linkedBrandAccount?.displayImage ?? memberAccount?.displayImage ?? null,
         role: membership.role,
         joinedAt: membership.addedOn,
-        isOwnGroup: Boolean(membership.parentGroup.madeForAccount && identityAccountIds.has(membership.parentGroup.madeForAccount.accountId)),
+        isOwnGroup: Boolean(group?.accountId && identityAccountIds.has(group.accountId)),
       };
-    })
+  }));
+  return groups
     .sort((left, right) => Number(right.isOwnGroup) - Number(left.isOwnGroup) || right.joinedAt.getTime() - left.joinedAt.getTime());
 }
 
@@ -107,7 +94,8 @@ export async function getJoinedGroupDetail(groupId: string, requestedWorkingProf
       where: { id: groupId },
       select: {
         type: true,
-        madeForAccount: { select: { accountId: true, displayName: true, displayImage: true, brandProfile: { select: { brandName: true } } } },
+        accountId: true,
+        madeForAccount: { select: { displayName: true, displayImage: true, brandProfile: { select: { brandName: true } } } },
         parentMembers: {
           where: { role: { in: ['self', 'owner', 'ownerDependent', 'guardian', 'dependent'] } },
           orderBy: { addedOn: 'asc' },
@@ -152,7 +140,7 @@ export async function getJoinedGroupDetail(groupId: string, requestedWorkingProf
       image: madeForIdentity.image ?? brandAccount?.displayImage ?? groupProfile?.accountPhoto ?? null,
       role: membership.role,
       joinedAt: membership.addedOn,
-      isOwnGroup: Boolean(groupRecord.madeForAccount && identityAccountIds.has(groupRecord.madeForAccount.accountId)),
+      isOwnGroup: Boolean(groupRecord.accountId && identityAccountIds.has(groupRecord.accountId)),
     },
     members: roster,
     currentMemberCanLeave:

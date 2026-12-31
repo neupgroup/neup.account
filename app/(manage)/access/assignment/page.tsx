@@ -131,8 +131,8 @@ export default async function AssignmentPage({ searchParams }: PageProps) {
         icon: application.icon ?? undefined,
         roles: assignmentOptions.roles,
         existingAssignments: groupApplication.accessRows
-          .filter((assignment) => assignableMemberIds.has(assignment.memberAccount.id))
-          .map((assignment) => ({ memberAccountId: assignment.memberAccount.id, roleId: assignment.roleId })),
+          .filter((assignment: { memberAccount: { id: string } }) => assignableMemberIds.has(assignment.memberAccount.id))
+          .map((assignment: { memberAccount: { id: string }; roleId: string }) => ({ memberAccountId: assignment.memberAccount.id, roleId: assignment.roleId })),
       }))];
     }));
 

@@ -103,8 +103,7 @@ export async function getDirectAccountAssetByChildAccount(accountId: string, chi
         select: {
           id: true,
           memberAccountId: true,
-          roleId: true,
-          role: { select: { name: true } },
+          role: true,
           memberAccount: { select: { id: true, displayName: true, accountType: true } },
         },
       },
@@ -123,19 +122,13 @@ export async function getDirectAccountApplications(accountId: string, options: {
       } : {}),
     },
     orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
-    select: {
-      id: true,
-      status: true,
-      name: true,
-      description: true,
-      icon: true,
-      createdAt: true,
+    include: {
+      group: false,
       accessAssignments: {
         where: { parentId: parentGroupId },
         select: {
           id: true,
-          roleId: true,
-          role: { select: { name: true } },
+          role: true,
           member: { select: { individualProfile: { select: { account: { select: { id: true, displayName: true } } } } } },
         },
       },
@@ -148,7 +141,7 @@ export async function getDirectAccountApplications(accountId: string, options: {
     childApplication: application,
     accessRows: application.accessAssignments.map((assignment) => ({
       id: assignment.id,
-      roleId: assignment.roleId,
+      roleId: assignment.role,
       role: { name: assignment.role },
       memberAccount: assignment.member.individualProfile.account,
     })),

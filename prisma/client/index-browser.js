@@ -193,8 +193,7 @@ exports.Prisma.AccountTypeBrandScalarFieldEnum = {
 
 exports.Prisma.GroupScalarFieldEnum = {
   id: 'id',
-  type: 'type',
-  accountId: 'accountId'
+  type: 'type'
 };
 
 exports.Prisma.SystemConfigScalarFieldEnum = {

@@ -101,10 +101,10 @@ model Member {
   role            MemberRole
   addedOn         DateTime     @map("added_on")
 
-  parentGroup           Group               @relation("MemberParentGroup", fields: [parentAccountId], references: [id], onDelete: Cascade, map: "members_parent_id_fkey")
+  parentGroup           Group                 @relation("MemberParentGroup", fields: [parentAccountId], references: [id], onDelete: Cascade, map: "members_parent_id_fkey")
   individualProfile     AccountTypeIndividual @relation("MemberIndividualProfile", fields: [accountId], references: [accountId], onDelete: Cascade, map: "members_account_id_fkey")
-  accountAccessRows     Access[]            @relation("AccessMemberAccountScope")
-  memberAccessRows      Access[]            @relation("AccessMember")
+  accountAccessRows     Access[]              @relation("AccessMemberAccountScope")
+  memberAccessRows      Access[]              @relation("AccessMember")
   applicationAccessRows ApplicationAccess[]
 
   @@unique([parentAccountId, id], map: "members_parent_id_id_key")

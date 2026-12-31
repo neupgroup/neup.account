@@ -367,7 +367,6 @@ exports.Prisma.AccessScalarFieldEnum = {
   memberId: 'memberId',
   memberAccountId: 'memberAccountId',
   assetId: 'assetId',
-  assetAccountId: 'assetAccountId',
   assetConnectionId: 'assetConnectionId',
   accessApplicationId: 'accessApplicationId',
   isTemporary: 'isTemporary',

@@ -246,7 +246,6 @@ Fields:
 > member_id: String, not nullable, references members.id; -> full index
 > member_account_id: String, not nullable, references accounts.id; -> full index
 > asset_id: String, not nullable, references assets.id; -> full index
-> asset_account_id: String, nullable; -> partial index (where not null)
 > asset_connection_id: String, nullable; -> partial index (where not null)
 > access_application_id: String, nullable, references application.id; -> full index
 > is_temporary: DateTime, nullable;
@@ -257,7 +256,6 @@ Fields:
 .. (parent_id, member_id) references members(parent_id, id);
 .. (parent_id, member_account_id) references members(parent_id, account_id);
 .. (parent_id, asset_id) references assets(parent_id, id);
-.. (parent_id, asset_id, asset_account_id) references assets(parent_id, id, asset_account_id);
 .. (parent_id, asset_id, asset_connection_id) references assets(parent_id, id, asset_connection_id);
 .. access_application_id references application.id on delete set null;
 .. member_account_id references accounts.id;

@@ -14,7 +14,7 @@ import { z } from 'zod';
 import { createNotification } from '../notifications';
 import { warningReasons } from '@/app/(manage)/manage/[id]/forms';
 import type { UserProfile } from '@/services/user';
-import { cleanupExpiredAccessModel, extractRolePermissionNames, ensureAccessGrant } from '@/services/access-model';
+import { cleanupExpiredAccessModel } from '@/services/access-model';
 import { ACCOUNT_ACCESS_PERMISSION_GROUPS } from '@/inapp/permissions/account-access-permissions';
 import { getGroupIdForAccount } from '@/services/group-lookup';
 
@@ -184,26 +184,17 @@ export async function getPermissions(accountId: string): Promise<UserPermissions
 export async function getAccountRoles(accountId: string): Promise<{ id: string; name: string; description: string | null }[]> {
     if (!(await checkPermissions(['root.permission.view']))) return [];
     try {
-        const grants = await prisma.access.findMany({
-            where: {
-                memberAccountId: accountId,
-                parentAccountId: accountId,
-                accessApplicationId: 'neup.account',
-                status: 'active',
-                role: { appId: 'neup.account' },
-            },
-            select: {
-                role: { select: { id: true, name: true, description: true } },
-            },
+        const parentId = await getGroupIdForAccount(accountId);
+        if (!parentId) return [];
+        const grants = await prisma.accessAccount.findMany({
+            where: { parentId, memberAccountId: accountId, assetAccountId: accountId },
+            select: { role: true },
         });
-        const seen = new Set<string>();
-        return grants
-            .map((g) => g.role)
-            .filter((r) => {
-                if (seen.has(r.id)) return false;
-                seen.add(r.id);
-                return true;
-            });
+        return Array.from(new Set(grants.map(({ role }) => role))).map((role) => ({
+            id: role,
+            name: role.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, (letter) => letter.toUpperCase()),
+            description: null,
+        }));
     } catch (error) {
         await logError('database', error, `getAccountRoles:${accountId}`);
         return [];
@@ -213,20 +204,11 @@ export async function getAccountRoles(accountId: string): Promise<{ id: string; 
 // Returns all roles available for assignment (scoped to neup.account, excluding per-account custom roles).
 export async function getAvailableRoles(): Promise<{ id: string; name: string; description: string | null }[]> {
     if (!(await checkPermissions(['root.permission.view']))) return [];
-    try {
-        const roles = await prisma.role.findMany({
-            where: {
-                appId: 'neup.account',
-                NOT: { id: { startsWith: 'account.custom.' } },
-            },
-            select: { id: true, name: true, description: true },
-            orderBy: { name: 'asc' },
-        });
-        return roles;
-    } catch (error) {
-        await logError('database', error, 'getAvailableRoles');
-        return [];
-    }
+    return [
+        { id: 'member', name: 'Member', description: 'Can view the account.' },
+        { id: 'manager', name: 'Manager', description: 'Can manage the account.' },
+        { id: 'administrator', name: 'Administrator', description: 'Can administer the account.' },
+    ];
 }
 
 export type ManagedAccountAccessAssignableRole = { role: 'member' | 'manager' | 'administrator'; name: string; description: string };
@@ -490,8 +472,7 @@ export async function revokeManagedAccountAccess(input: {
   }
 }
 
-// Replaces the role assignments for an account with the given set of role IDs.
-// Removes all existing self-grants and creates new ones for each selected role.
+// Replaces assignable account access roles for an account's own account asset.
 export async function updateAccountRoles(accountId: string, roleIds: string[]): Promise<{ success: boolean; error?: string }> {
     const canUpdate = await checkPermissions(['root.permission.edit']);
     if (!canUpdate) return { success: false, error: 'Permission denied.' };
@@ -499,28 +480,48 @@ export async function updateAccountRoles(accountId: string, roleIds: string[]): 
     const adminId = await getPersonalAccountId();
     if (!adminId) return { success: false, error: 'Administrator not authenticated.' };
 
+    const roles = Array.from(new Set(roleIds)).filter((role): role is 'member' | 'manager' | 'administrator' =>
+        role === 'member' || role === 'manager' || role === 'administrator');
+    if (roles.length !== roleIds.length) return { success: false, error: 'One or more account access roles are invalid.' };
+
     try {
         await prisma.$transaction(async (tx) => {
-            // Remove all existing self-grants for this account
-            await tx.access.deleteMany({
+            const parentId = await getGroupIdForAccount(accountId);
+            if (!parentId) throw new Error('Group not found for account.');
+            const [member, asset] = await Promise.all([
+                tx.member.findUnique({
+                    where: { parentAccountId_accountId: { parentAccountId: parentId, accountId } },
+                    select: { id: true, status: true },
+                }),
+                tx.asset.findFirst({
+                    where: { parentAccountId: parentId, childAccountId: accountId },
+                    select: { id: true },
+                }),
+            ]);
+            if (!member || member.status !== 'active') throw new Error('Active account membership not found.');
+            if (!asset) throw new Error('Account asset not found.');
+            const individual = await tx.accountTypeIndividual.findUnique({ where: { accountId }, select: { accountId: true } });
+            if (!individual) throw new Error('Only individual accounts can receive account access roles.');
+
+            await tx.accessAccount.deleteMany({
                 where: {
+                    parentId,
                     memberAccountId: accountId,
-                    parentAccountId: accountId,
-                    accessApplicationId: 'neup.account',
+                    assetId: asset.id,
+                    role: { in: ['member', 'manager', 'administrator'] },
                 },
             });
-
-            // Create new grants for each selected role
-            if (roleIds.length > 0) {
-                for (const roleId of roleIds) {
-                    await ensureAccessGrant(tx, {
+            if (roles.length > 0) {
+                await tx.accessAccount.createMany({
+                    data: roles.map((role) => ({
+                        parentId,
+                        memberId: member.id,
                         memberAccountId: accountId,
-                        parentAccountId: accountId,
-                        childAccountId: accountId,
-                        accessApplicationId: 'neup.account',
-                        roleId,
-                    });
-                }
+                        assetId: asset.id,
+                        assetAccountId: accountId,
+                        role,
+                    })),
+                });
             }
         });
 
@@ -536,56 +537,14 @@ export async function updateAccountRoles(accountId: string, roleIds: string[]): 
 
 // --- Write ---
 
-// Updates the permission set for an account by writing to authzAccountAccessGrant + authzRolePermission.
-// Uses a per-account custom role so the result is immediately visible to checkPermissions().
+// Rejects obsolete custom permission updates that no longer fit the account access role model.
 export async function updateUserPermissions(accountId: string, newPermissionIds: string[], newRestrictionIds: string[]): Promise<{ success: boolean; error?: string }> {
     const canUpdate = await checkPermissions(['root.permission.edit']);
     if (!canUpdate) return { success: false, error: 'Permission denied.' };
-
-    try {
-        const roleId = `account.custom.${accountId}`;
-
-        // Upsert the custom role
-        await prisma.role.upsert({
-            where: { id: roleId },
-            update: { name: roleId, scope: 'account', appId: 'neup.account' },
-            create: { id: roleId, name: roleId, scope: 'account', appId: 'neup.account' },
-        });
-
-        // Effective permissions = assigned minus restricted
-        const effectivePermissions = newPermissionIds.filter(p => !newRestrictionIds.includes(p));
-        await prisma.role.update({
-            where: { id: roleId },
-            data: { permissions: effectivePermissions },
-        });
-
-        // Upsert the grant linking the account to its custom role
-        const existingGrant = await prisma.access.findFirst({
-            where: {
-                memberAccountId: accountId,
-                parentAccountId: accountId,
-                roleId,
-                accessApplicationId: 'neup.account',
-            },
-        });
-        if (!existingGrant) {
-            await ensureAccessGrant(prisma, {
-                memberAccountId: accountId,
-                parentAccountId: accountId,
-                childAccountId: accountId,
-                accessApplicationId: 'neup.account',
-                roleId,
-            });
-        }
-
-        const adminId = await getPersonalAccountId() ?? '';
-        await logActivity(accountId, `Permissions updated by root user ${adminId}`, 'Success', undefined, adminId);
-        revalidatePath(`/manage/${accountId}/permissions`);
-        return { success: true };
-    } catch (e) {
-        await logError('database', e, `updateUserPermissions: ${accountId}`);
-        return { success: false, error: 'An unexpected error occurred.' };
-    }
+    void accountId;
+    void newPermissionIds;
+    void newRestrictionIds;
+    return { success: false, error: 'Custom per-account permissions are no longer supported. Assign an account access role instead.' };
 }
 
 

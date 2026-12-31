@@ -165,16 +165,35 @@ export async function leaveJoinedGroup(groupId: string): Promise<{ success: bool
   const accountId = await getPersonalAccountId();
   if (!accountId) return { success: false, error: 'Sign in to leave this group.' };
   try {
-    const removed = await prisma.member.deleteMany({
-      where: {
-        parentAccountId: groupId,
-        accountId,
-        status: 'active',
-        role: { notIn: ['self', 'owner', 'ownerDependent', 'guardian', 'dependent'] },
-      },
+    const removed = await prisma.$transaction(async (tx) => {
+      const membership = await tx.member.findFirst({
+        where: {
+          parentAccountId: groupId,
+          accountId,
+          status: 'active',
+          role: { notIn: ['self', 'owner', 'ownerDependent', 'guardian', 'dependent'] },
+        },
+        select: { id: true },
+      });
+      if (!membership) return false;
+
+      await tx.accessAccount.deleteMany({
+        where: { parentId: groupId, memberId: membership.id, memberAccountId: accountId },
+      });
+      await tx.accessApplication.deleteMany({
+        where: { parentId: groupId, memberId: membership.id },
+      });
+      await tx.accessConnection.deleteMany({
+        where: {
+          memberAccountId: accountId,
+          asset: { parentAccountId: groupId },
+        },
+      });
+
+      const deleted = await tx.member.deleteMany({ where: { id: membership.id } });
+      return deleted.count === 1;
     });
-    if (removed.count !== 1) return { success: false, error: 'This group membership cannot be removed.' };
-    await prisma.access.deleteMany({ where: { parentAccountId: groupId, memberAccountId: accountId } });
+    if (!removed) return { success: false, error: 'This group membership cannot be removed.' };
     revalidatePath('/access/groups');
     revalidatePath(`/access/groups/${groupId}`);
     revalidatePath('/access');

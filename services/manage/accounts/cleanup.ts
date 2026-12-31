@@ -38,10 +38,25 @@ async function deleteGuestAccountsByIds(accountIds: string[]): Promise<number> {
             data: { doneBy: null },
         });
 
-        await tx.access.deleteMany({ where: { OR: [
-            { memberAccountId: { in: accountIds } },
-            { parentAccountId: { in: accountIds } },
-          ] } });
+        await tx.accessAccount.deleteMany({
+            where: {
+                OR: [
+                    { memberAccountId: { in: accountIds } },
+                    { assetAccountId: { in: accountIds } },
+                ],
+            },
+        });
+        await tx.accessApplication.deleteMany({
+            where: { member: { accountId: { in: accountIds } } },
+        });
+        await tx.accessConnection.deleteMany({
+            where: {
+                OR: [
+                    { memberId: { in: accountIds } },
+                    { memberAccountId: { in: accountIds } },
+                ],
+            },
+        });
         await tx.request.deleteMany({
             where: {
                 OR: [{ senderId: { in: accountIds } }, { recipientId: { in: accountIds } }],

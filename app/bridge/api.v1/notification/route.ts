@@ -1,11 +1,13 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { constants, privateDecrypt } from 'crypto';
 import {
-  bridgeCreateNotification,
-  bridgeDeleteNotification,
-  bridgeGetNotifications,
-  bridgeMarkNotificationRead,
-} from '@/services/notifications/bridge';
+  countNotificationRows,
+  createNotificationRow,
+  deleteNotificationRow,
+  listNotificationRows,
+  markNotificationRowRead,
+  resolveNotificationTarget,
+} from '@/services/notifications/operations';
 import { writeApplicationDevLog } from '@/services/applications/dev-logs';
 
 export const dynamic = 'force-dynamic';
@@ -215,6 +217,149 @@ function readCredentialHeaders(request: NextRequest): BodyObject {
   };
 }
 
+type RouteResult = { status: number; body: Record<string, unknown> };
+
+/** Formats database notification rows for this endpoint's wire contract. */
+function serializeNotification(row: {
+  id: string;
+  accountId: string;
+  applicationId: string | null;
+  action: string | null;
+  title: string | null;
+  message: string | null;
+  type: string;
+  read: boolean;
+  createdAt: Date;
+  deletableOn: Date | null;
+  persistence: string | null;
+  detail: unknown;
+}) {
+  return {
+    id: row.id,
+    accountId: row.accountId,
+    applicationId: row.applicationId,
+    action: row.action,
+    title: row.title,
+    message: row.message,
+    type: row.type,
+    read: row.read,
+    createdAt: row.createdAt.toISOString(),
+    deletableOn: row.deletableOn?.toISOString() ?? null,
+    persistence: row.persistence,
+    detail: row.detail,
+  };
+}
+
+/** Maps domain target failures to the endpoint's HTTP response contract. */
+function targetFailure(reason: string): RouteResult {
+  switch (reason) {
+    case 'target_conflict': return { status: 400, body: { success: false, error: 'exactly_one_target_required' } };
+    case 'credentials_required': return { status: 400, body: { success: false, error: 'invalid_request', error_description: 'applicationId and appSecret headers are required.' } };
+    case 'connection_missing': return { status: 404, body: { success: false, error: 'connection_not_found' } };
+    case 'application_inactive': return { status: 403, body: { success: false, error: 'application_not_active' } };
+    case 'target_mismatch': return { status: 409, body: { success: false, error: 'account_connection_mismatch', error_description: 'accountId does not match the supplied connectionId.' } };
+    default: return { status: 401, body: { success: false, error: 'invalid_app_credentials' } };
+  }
+}
+
+/** Resolves the normalized route credentials and target through the shared domain service. */
+type ResolvedNotificationRouteTarget =
+  | { target: { applicationId: string; accountId: string | null; party: number } }
+  | { failure: RouteResult };
+
+async function resolveRouteTarget(input: ReturnType<typeof buildServiceInput>): Promise<ResolvedNotificationRouteTarget> {
+  const target = await resolveNotificationTarget({
+    applicationId: input.applicationId,
+    appSecret: input.appSecret,
+    accountId: input.accountId,
+    connectionId: input.connectionId,
+  });
+  return target.ok ? { target } : { failure: targetFailure(target.reason) };
+}
+
+/** Handles a normalized list request and shapes its endpoint response. */
+async function getNotificationList(input: ReturnType<typeof buildServiceInput>): Promise<RouteResult> {
+  try {
+    const resolved = await resolveRouteTarget(input);
+    if ('failure' in resolved) return resolved.failure;
+    const { target } = resolved;
+    const wildcard = input.mode === 'wildcard';
+    if (wildcard && target.party !== 0) {
+      return { status: 403, body: { success: false, error: 'wildcard_requires_internal_application', error_description: 'Wildcard notification access is limited to applications with party 0 (internal).' } };
+    }
+    const limitValue = typeof input.limit === 'number' ? input.limit : Number.parseInt(String(input.limit ?? ''), 10);
+    const offsetValue = typeof input.offset === 'number' ? input.offset : Number.parseInt(String(input.offset ?? ''), 10);
+    const limit = Number.isFinite(limitValue) && limitValue > 0 ? Math.min(Math.max(Math.floor(limitValue), 10), 100) : 15;
+    const offset = Number.isFinite(offsetValue) && offsetValue >= 0 ? Math.floor(offsetValue) : 0;
+    const scope = { applicationId: target.applicationId, accountId: target.accountId, wildcard };
+    const [total, rows] = await Promise.all([
+      countNotificationRows(scope),
+      listNotificationRows({ ...scope, offset, limit }),
+    ]);
+    return { status: 200, body: { success: true, data: rows.map(serializeNotification), meta: { total, returned: rows.length, offset, limit, maxLimit: 100, applicationId: target.applicationId, accountId: target.accountId, mode: wildcard ? 'wildcard' : 'scoped' } } };
+  } catch (error) {
+    console.error('notification list failed', error);
+    return { status: 500, body: { success: false, error: 'notification_fetch_failed' } };
+  }
+}
+
+/** Handles a normalized create request and shapes its endpoint response. */
+async function createNotification(input: ReturnType<typeof buildServiceInput>): Promise<RouteResult> {
+  try {
+    const resolved = await resolveRouteTarget(input);
+    if ('failure' in resolved) return resolved.failure;
+    const { target } = resolved;
+    if (!target.accountId) return { status: 400, body: { success: false, error: 'invalid_request', error_description: 'accountId or connectionId is required to create a notification.' } };
+    const action = input.action?.trim() ?? '';
+    if (!action || /\s/.test(action)) return { status: 400, body: { success: false, error: 'invalid_action', error_description: 'action must be a non-empty string without spaces.' } };
+    const title = input.title?.trim() ?? '';
+    if (!title) return { status: 400, body: { success: false, error: 'invalid_title' } };
+    const type = input.type?.trim() ?? '';
+    if (!['warning', 'error', 'informative', 'success'].includes(type)) return { status: 400, body: { success: false, error: 'invalid_type' } };
+    if (typeof input.persistence !== 'boolean') return { status: 400, body: { success: false, error: 'invalid_persistence' } };
+    const deletableOn = input.deletableOn ? new Date(input.deletableOn) : null;
+    if (deletableOn && Number.isNaN(deletableOn.getTime())) return { status: 400, body: { success: false, error: 'invalid_deletableOn' } };
+    const row = await createNotificationRow({
+      accountId: target.accountId,
+      applicationId: target.applicationId,
+      action,
+      title,
+      message: input.message?.trim() || null,
+      type,
+      persistence: input.persistence ? 'permanent' : null,
+      deletableOn,
+      detail: input.detail === undefined ? undefined : input.detail as import('@/prisma/client').Prisma.InputJsonValue,
+      read: input.read ?? false,
+    });
+    return { status: 201, body: { success: true, notification: serializeNotification(row) } };
+  } catch (error) {
+    console.error('notification create failed', error);
+    return { status: 500, body: { success: false, error: 'notification_create_failed' } };
+  }
+}
+
+/** Handles a normalized read or dismiss request and shapes its endpoint response. */
+async function updateNotification(input: ReturnType<typeof buildServiceInput>): Promise<RouteResult> {
+  try {
+    const resolved = await resolveRouteTarget(input);
+    if ('failure' in resolved) return resolved.failure;
+    const { target } = resolved;
+    if (!target.accountId) return { status: 400, body: { success: false, error: 'invalid_request', error_description: 'accountId or connectionId is required.' } };
+    const notificationId = input.notificationId?.trim();
+    if (!notificationId) return { status: 400, body: { success: false, error: 'notificationId is required.' } };
+    if (input.patchAction !== 'read' && input.patchAction !== 'dismiss') return { status: 400, body: { success: false, error: 'invalid_action', error_description: 'action must be read or dismiss.' } };
+    const result = input.patchAction === 'dismiss'
+      ? await deleteNotificationRow({ id: notificationId, accountId: target.accountId, applicationId: target.applicationId })
+      : await markNotificationRowRead({ id: notificationId, accountId: target.accountId, applicationId: target.applicationId });
+    return result.count > 0
+      ? { status: 200, body: { success: true } }
+      : { status: 404, body: { success: false, error: 'notification_not_found' } };
+  } catch (error) {
+    console.error('notification update failed', error);
+    return { status: 500, body: { success: false, error: 'notification_update_failed' } };
+  }
+}
+
 async function respond(
   request: NextRequest,
   method: string,
@@ -281,7 +426,7 @@ async function readMutationInput(request: NextRequest): Promise<BodyObject> {
  *
  * ::private
  *
- * Credentials are normalized in the route and authorization/data semantics live in `services/notifications.ts`.
+ * The route converts the bridge contract into normalized inputs and formats HTTP responses. Notification persistence is shared with the signed-in application through `services/notifications/operations.ts`.
  *
  * ::private end
  *
@@ -289,18 +434,18 @@ async function readMutationInput(request: NextRequest): Promise<BodyObject> {
  */
 export async function GET(request: NextRequest) {
   const input = { ...readQueryInput(request), ...readCredentialHeaders(request) };
-  const result = await bridgeGetNotifications(buildServiceInput(input));
+  const result = await getNotificationList(buildServiceInput(input));
   return respond(request, 'GET', input, result);
 }
 
 export async function POST(request: NextRequest) {
   const input = { ...(await readMutationInput(request)), ...readCredentialHeaders(request) };
-  const result = await bridgeCreateNotification(buildServiceInput(input));
+  const result = await createNotification(buildServiceInput(input));
   return respond(request, 'POST', input, result);
 }
 
 export async function PATCH(request: NextRequest) {
   const input = { ...(await readMutationInput(request)), ...readCredentialHeaders(request) };
-  const result = await bridgeMarkNotificationRead(buildServiceInput(input));
+  const result = await updateNotification(buildServiceInput(input));
   return respond(request, 'PATCH', input, result);
 }

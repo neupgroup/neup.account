@@ -1,6 +1,49 @@
 import prisma from '@neup/core/database/prisma';
 import type { Prisma } from '@/prisma/client';
 
+export type NotificationTargetResolution =
+  | { ok: true; applicationId: string; accountId: string | null; party: number }
+  | { ok: false; reason: 'target_conflict' | 'credentials_required' | 'connection_missing' | 'invalid_credentials' | 'application_inactive' | 'target_mismatch' };
+
+/** Resolves an application credential and optional account/connection target. */
+export async function resolveNotificationTarget(input: {
+  applicationId: string | null;
+  appSecret: string | null;
+  accountId: string | null;
+  connectionId: string | null;
+}): Promise<NotificationTargetResolution> {
+  if (input.accountId && input.connectionId) return { ok: false, reason: 'target_conflict' };
+  if (!input.applicationId || !input.appSecret) return { ok: false, reason: 'credentials_required' };
+
+  if (input.connectionId) {
+    const connection = await prisma.connection.findUnique({
+      where: { id: input.connectionId },
+      select: {
+        accountId: true,
+        appId: true,
+        application: { select: { appSecret: true, status: true, party: true } },
+      },
+    });
+    if (!connection) return { ok: false, reason: 'connection_missing' };
+    if (connection.appId !== input.applicationId || connection.application.appSecret !== input.appSecret) {
+      return { ok: false, reason: 'invalid_credentials' };
+    }
+    if (connection.application.status === 'blocked' || connection.application.status === 'rejected') {
+      return { ok: false, reason: 'application_inactive' };
+    }
+    if (input.accountId && input.accountId !== connection.accountId) return { ok: false, reason: 'target_mismatch' };
+    return { ok: true, applicationId: connection.appId, accountId: connection.accountId, party: connection.application.party };
+  }
+
+  const application = await prisma.application.findUnique({
+    where: { id: input.applicationId },
+    select: { id: true, appSecret: true, status: true, party: true },
+  });
+  if (!application || application.appSecret !== input.appSecret) return { ok: false, reason: 'invalid_credentials' };
+  if (application.status === 'blocked' || application.status === 'rejected') return { ok: false, reason: 'application_inactive' };
+  return { ok: true, applicationId: application.id, accountId: input.accountId, party: application.party };
+}
+
 /** Shared persistence operations for user and application notification flows. */
 export async function listNotificationRows(input: {
   accountId?: string | null;

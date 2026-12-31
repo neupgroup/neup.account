@@ -13,19 +13,19 @@ import { LeaveGroupButton } from './leave-group-button';
 
 export const metadata: Metadata = formMetadata({ title: 'Group Details' });
 
-type PageProps = { params: Promise<{ id: string }> };
+type PageProps = { params: Promise<{ id: string }>; searchParams: Promise<{ workingProfile?: string }> };
 
 /** Displays membership details and the active owners, managers, and members. */
-export default async function JoinedGroupPage({ params }: PageProps) {
-  const { id } = await params;
-  const group = await getJoinedGroupDetail(decodeURIComponent(id));
+export default async function JoinedGroupPage({ params, searchParams }: PageProps) {
+  const [{ id }, { workingProfile }] = await Promise.all([params, searchParams]);
+  const group = await getJoinedGroupDetail(decodeURIComponent(id), workingProfile);
   if (!group) notFound();
   const canViewAssets = ['owner', 'guardian', 'dependent', 'self'].includes(group.group.role);
   const assets = canViewAssets ? await getDirectAccountAssets(group.group.id) : [];
 
   return (
     <main className="grid gap-8">
-      <BackButton backsTo="/access/groups" />
+      <BackButton backsTo={workingProfile ? `/access/groups?workingProfile=${encodeURIComponent(workingProfile)}` : '/access/groups'} />
       <TitleSet level={1} title={group.group.name} subtitle="Group membership and team." titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" />
       <Card>
         <CardContent className="grid gap-3 p-6 sm:grid-cols-2">
@@ -40,7 +40,7 @@ export default async function JoinedGroupPage({ params }: PageProps) {
             <CardGroupItem
               key={member.accountId}
               title={member.name}
-              description={`${member.isCurrentUser && member.role === 'self' ? 'Your Group' : member.role} · Joined ${member.joinedAt.toLocaleDateString()}`}
+              description={`${member.role} · Joined ${member.joinedAt.toLocaleDateString()}`}
               leading={(
                 <Avatar>
                   <AvatarImage src={member.image ?? undefined} alt={member.name} />

@@ -2,6 +2,7 @@
 
 import prisma from '@neup/core/database/prisma';
 import { getPersonalAccountId } from '@/services/account/verify';
+import { getWorkingProfile } from '@/services/account/access-profile-context';
 import { getUserProfile } from '@/services/user';
 import { logError } from '@/services/error-logger';
 import { revalidatePath } from 'next/cache';
@@ -40,9 +41,11 @@ function getMadeForAccountIdentity(account: { displayName: string | null; displa
 }
 
 /** Returns every active group membership held directly by the signed-in account. */
-export async function getJoinedGroups(): Promise<JoinedGroup[]> {
+export async function getJoinedGroups(requestedWorkingProfile?: string | null): Promise<JoinedGroup[]> {
   const accountId = await getPersonalAccountId();
   if (!accountId) return [];
+  const workingProfileId = await getWorkingProfile(requestedWorkingProfile, accountId);
+  const identityAccountIds = new Set([accountId, workingProfileId].filter((id): id is string => Boolean(id)));
   const memberships = await prisma.member.findMany({
     where: { accountId, status: 'active' },
     orderBy: { addedOn: 'desc' },
@@ -53,7 +56,7 @@ export async function getJoinedGroups(): Promise<JoinedGroup[]> {
       parentGroup: {
         select: {
           type: true,
-          madeForAccount: { select: { displayName: true, displayImage: true, brandProfile: { select: { brandName: true } } } },
+          madeForAccount: { select: { accountId: true, displayName: true, displayImage: true, brandProfile: { select: { brandName: true } } } },
           parentMembers: {
             where: { role: { in: ['self', 'owner', 'guardian', 'dependent'] } },
             orderBy: { addedOn: 'asc' },
@@ -81,16 +84,18 @@ export async function getJoinedGroups(): Promise<JoinedGroup[]> {
         image: madeForIdentity.image ?? linkedBrandAccount?.displayImage ?? memberAccount?.displayImage ?? null,
         role: membership.role,
         joinedAt: membership.addedOn,
-        isOwnGroup: ['self', 'owner', 'dependent'].includes(membership.role),
+        isOwnGroup: Boolean(membership.parentGroup.madeForAccount && identityAccountIds.has(membership.parentGroup.madeForAccount.accountId)),
       };
     })
     .sort((left, right) => Number(right.isOwnGroup) - Number(left.isOwnGroup) || right.joinedAt.getTime() - left.joinedAt.getTime());
 }
 
 /** Returns a group roster only when the signed-in account has an active direct membership. */
-export async function getJoinedGroupDetail(groupId: string): Promise<JoinedGroupDetail | null> {
+export async function getJoinedGroupDetail(groupId: string, requestedWorkingProfile?: string | null): Promise<JoinedGroupDetail | null> {
   const accountId = await getPersonalAccountId();
   if (!accountId) return null;
+  const workingProfileId = await getWorkingProfile(requestedWorkingProfile, accountId);
+  const identityAccountIds = new Set([accountId, workingProfileId].filter((id): id is string => Boolean(id)));
   const membership = await prisma.member.findFirst({
     where: { parentAccountId: groupId, accountId, status: 'active' },
     select: { role: true, addedOn: true },
@@ -102,7 +107,7 @@ export async function getJoinedGroupDetail(groupId: string): Promise<JoinedGroup
       where: { id: groupId },
       select: {
         type: true,
-        madeForAccount: { select: { displayName: true, displayImage: true, brandProfile: { select: { brandName: true } } } },
+        madeForAccount: { select: { accountId: true, displayName: true, displayImage: true, brandProfile: { select: { brandName: true } } } },
         parentMembers: {
           where: { role: { in: ['self', 'owner', 'guardian', 'dependent'] } },
           orderBy: { addedOn: 'asc' },
@@ -147,7 +152,7 @@ export async function getJoinedGroupDetail(groupId: string): Promise<JoinedGroup
       image: madeForIdentity.image ?? brandAccount?.displayImage ?? groupProfile?.accountPhoto ?? null,
       role: membership.role,
       joinedAt: membership.addedOn,
-      isOwnGroup: ['self', 'owner', 'dependent'].includes(membership.role),
+      isOwnGroup: Boolean(groupRecord.madeForAccount && identityAccountIds.has(groupRecord.madeForAccount.accountId)),
     },
     members: roster,
     currentMemberCanLeave:

@@ -9,8 +9,9 @@ import { LetterDisplayImage } from '@/components/elements/letterDisplayImage';
 export const metadata: Metadata = formMetadata({ title: 'My Groups' });
 
 /** Lists groups where the signed-in account currently has an active membership. */
-export default async function JoinedGroupsPage() {
-  const groups = await getJoinedGroups();
+export default async function JoinedGroupsPage({ searchParams }: { searchParams: Promise<{ workingProfile?: string }> }) {
+  const { workingProfile } = await searchParams;
+  const groups = await getJoinedGroups(workingProfile);
   return (
     <main className="grid gap-8">
       <BackButton backsTo="/access" />
@@ -20,7 +21,7 @@ export default async function JoinedGroupsPage() {
           {groups.map((group) => (
             <CardGroupItem
               key={group.id}
-              href={`/access/groups/${encodeURIComponent(group.id)}`}
+              href={`/access/groups/${encodeURIComponent(group.id)}${workingProfile ? `?workingProfile=${encodeURIComponent(workingProfile)}` : ''}`}
               title={group.name}
               description={`${group.isOwnGroup ? 'Your Group' : `${group.role.charAt(0).toUpperCase()}${group.role.slice(1)}`} · Joined ${group.joinedAt.toLocaleDateString()}`}
               leading={

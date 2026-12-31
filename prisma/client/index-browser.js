@@ -396,6 +396,20 @@ exports.Prisma.AccessApplicationScalarFieldEnum = {
   roleId: 'roleId'
 };
 
+exports.Prisma.AccessConnectionScalarFieldEnum = {
+  id: 'id',
+  memberId: 'memberId',
+  memberAccountId: 'memberAccountId',
+  memberConnectionId: 'memberConnectionId',
+  applicationId: 'applicationId',
+  assetId: 'assetId',
+  assetConnectionId: 'assetConnectionId',
+  isTemporary: 'isTemporary',
+  roleId: 'roleId',
+  assignedOn: 'assignedOn',
+  status: 'status'
+};
+
 exports.Prisma.ConnectionScalarFieldEnum = {
   id: 'id',
   accountId: 'accountId',
@@ -571,6 +585,7 @@ exports.Prisma.ModelName = {
   Access: 'Access',
   AccessAccount: 'AccessAccount',
   AccessApplication: 'AccessApplication',
+  AccessConnection: 'AccessConnection',
   Connection: 'Connection',
   ApplicationBridge: 'ApplicationBridge',
   ApplicationPolicy: 'ApplicationPolicy',

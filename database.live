@@ -384,6 +384,21 @@ Fields:
 .. unique (application_id, member_id, parent_id, role_id);
 .. full indexes on application_id, member_id, parent_id, and role_id;
 
+Table: access_connections, Model: AccessConnection
+Fields:
+> id: UUID, primary key, default: gen_random_uuid();
+> member_id: String, not nullable, references accounts.id;
+> member_account_id: String, not nullable, references accounts.id;
+> member_connection_id: String, not nullable, references connections.id;
+> application_id: String, not nullable, references application.id;
+> asset_id: String, not nullable, references assets.id;
+> asset_connection_id: String, not nullable, references connections.id;
+> is_temporary: DateTime, nullable, default: null;
+> role_id: String, not nullable, references roles.id;
+> assigned_on: DateTime, default: now();
+> status: String, default: active;
+.. full index on each foreign key; full index on is_temporary and status;
+
 Table: assets, Model: Asset
 Fields:
 > id: String, primary key, default: gen_random_uuid();

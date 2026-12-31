@@ -21,6 +21,8 @@ model Account {
   linkedAccountId     String?
   assets              Asset[]         @relation("AssetChildAccount")
   accountAccessAssets AccessAccount[] @relation("AccessAccountAssetAccount")
+  connectionAccessAsMember        AccessConnection[] @relation("AccessConnectionMember")
+  connectionAccessAsMemberAccount AccessConnection[] @relation("AccessConnectionMemberAccount")
   groupsMadeFor       Group[]         @relation("GroupMadeForAccount")
   accessAsMember      Access[]        @relation("AccessMemberAccount")
 
@@ -85,6 +87,7 @@ model Asset {
   accountSpecificAccessRows AccessAccount[] @relation("AccessAccountAsset")
   accessRows                Access[]        @relation("AccessAsset")
   connectionAccessRows      Access[]        @relation("AccessAssetConnection")
+  resourceAccessConnections AccessConnection[] @relation("AccessConnectionAsset")
 
   @@unique([parentAccountId, id], map: "assets_parent_id_id_key")
   @@unique([parentAccountId, id, childAccountId], map: "assets_parent_id_id_asset_account_id_key")
@@ -380,6 +383,7 @@ model Application {
   connections         Connection[]
   accessRows          Access[]             @relation("AccessApplication")
   accessAssignments   AccessApplication[]
+  connectionAccessRows AccessConnection[]
   bridge              ApplicationBridge[]
   policies            ApplicationPolicy[]
   permissions         Permission[]
@@ -494,6 +498,39 @@ model AccessApplication {
   @@map("access_application")
 }
 
+model AccessConnection {
+  id                 String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  memberId           String    @map("member_id")
+  memberAccountId    String    @map("member_account_id")
+  memberConnectionId String    @map("member_connection_id")
+  applicationId      String    @map("application_id")
+  assetId            String    @map("asset_id")
+  assetConnectionId  String    @map("asset_connection_id")
+  isTemporary        DateTime? @map("is_temporary")
+  roleId             String    @map("role_id")
+  assignedOn         DateTime  @default(now()) @map("assigned_on")
+  status             String    @default("active")
+
+  member            Account     @relation("AccessConnectionMember", fields: [memberId], references: [id], onDelete: Cascade, map: "access_connections_member_id_fkey")
+  memberAccount     Account     @relation("AccessConnectionMemberAccount", fields: [memberAccountId], references: [id], onDelete: Cascade, map: "access_connections_member_account_id_fkey")
+  memberConnection  Connection  @relation("AccessConnectionMemberConnection", fields: [memberConnectionId], references: [id], onDelete: Cascade, map: "access_connections_member_connection_id_fkey")
+  application       Application @relation(fields: [applicationId], references: [id], onDelete: Cascade, map: "access_connections_application_id_fkey")
+  asset             Asset       @relation("AccessConnectionAsset", fields: [assetId], references: [id], onDelete: Cascade, map: "access_connections_asset_id_fkey")
+  assetConnection   Connection  @relation("AccessConnectionAssetConnection", fields: [assetConnectionId], references: [id], onDelete: Cascade, map: "access_connections_asset_connection_id_fkey")
+  role              Role        @relation(fields: [roleId], references: [id], onDelete: Cascade, map: "access_connections_role_id_fkey")
+
+  @@index([memberId], map: "access_connections_member_id_idx")
+  @@index([memberAccountId], map: "access_connections_member_account_id_idx")
+  @@index([memberConnectionId], map: "access_connections_member_connection_id_idx")
+  @@index([applicationId], map: "access_connections_application_id_idx")
+  @@index([assetId], map: "access_connections_asset_id_idx")
+  @@index([assetConnectionId], map: "access_connections_asset_connection_id_idx")
+  @@index([roleId], map: "access_connections_role_id_idx")
+  @@index([isTemporary], map: "access_connections_is_temporary_idx")
+  @@index([status], map: "access_connections_status_idx")
+  @@map("access_connections")
+}
+
 model Connection {
   id          String      @id(map: "user_app_connections_pkey") @default(uuid())
   accountId   String      @map("account_id")
@@ -506,6 +543,8 @@ model Connection {
   application Application @relation(fields: [appId], references: [id], map: "user_app_connections_appId_fkey")
   group       Group?      @relation(fields: [groupId], references: [id], onDelete: SetNull, map: "connections_group_id_fkey")
   assets      Asset[]
+  memberAccessRows AccessConnection[] @relation("AccessConnectionMemberConnection")
+  assetAccessRows  AccessConnection[] @relation("AccessConnectionAssetConnection")
 
   @@unique([accountId, appId], map: "user_app_connections_accountId_appId_key")
   @@index([groupId], map: "connections_group_id_idx")
@@ -642,6 +681,7 @@ model Role {
   permissionMappings     RolePermission[]
   accessRows             Access[]
   applicationAccessRows  AccessApplication[]
+  connectionAccessRows   AccessConnection[]
   defaultForApplications Application[]       @relation("ApplicationDefaultRole")
 
   @@unique([name, appId], map: "roles_name_app_id_key")

@@ -236,9 +236,12 @@ export type MemberRole = (typeof MemberRole)[keyof typeof MemberRole]
 
 
 export const AccessAccountRole: {
-  viewer: 'viewer',
+  member: 'member',
   manager: 'manager',
-  administrator: 'administrator'
+  administrator: 'administrator',
+  ownerSelf: 'ownerSelf',
+  ownerDependent: 'ownerDependent',
+  guardian: 'guardian'
 };
 
 export type AccessAccountRole = (typeof AccessAccountRole)[keyof typeof AccessAccountRole]

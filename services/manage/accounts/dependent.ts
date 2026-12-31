@@ -196,9 +196,30 @@ export async function createDependentAccount(
             });
 
             const accountId = account.id;
-            const group = await tx.group.create({ data: { id: accountId, type: 'dependent' }, select: { id: true } });
-            await ensureAccessMember(tx, { parentAccountId: group.id, childAccountId: guardianAccountId, role: 'guardian' });
-            await ensureAccessMember(tx, { parentAccountId: group.id, childAccountId: accountId, role: 'dependent' });
+            const group = await tx.group.create({ data: { type: 'dependent', accountId }, select: { id: true } });
+            const guardianMember = await ensureAccessMember(tx, { parentAccountId: group.id, childAccountId: guardianAccountId, role: 'guardian' });
+            const dependentMember = await ensureAccessMember(tx, { parentAccountId: group.id, childAccountId: accountId, role: 'dependent' });
+            const dependentAsset = await ensureAccessAsset(tx, { parentAccountId: group.id, childAccountId: accountId });
+            await tx.accessAccount.createMany({
+                data: [
+                    {
+                        memberId: guardianMember.id,
+                        memberAccountId: guardianAccountId,
+                        assetId: dependentAsset.id,
+                        assetAccountId: accountId,
+                        parentId: group.id,
+                        role: 'guardian',
+                    },
+                    {
+                        memberId: dependentMember.id,
+                        memberAccountId: accountId,
+                        assetId: dependentAsset.id,
+                        assetAccountId: accountId,
+                        parentId: group.id,
+                        role: 'ownerDependent',
+                    },
+                ],
+            });
 
             // Ensure delegation roles exist
             await tx.role.upsert({

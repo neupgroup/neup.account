@@ -229,7 +229,7 @@ export async function getAvailableRoles(): Promise<{ id: string; name: string; d
     }
 }
 
-export type ManagedAccountAccessAssignableRole = { role: 'viewer' | 'manager' | 'administrator'; name: string; description: string };
+export type ManagedAccountAccessAssignableRole = { role: 'member' | 'manager' | 'administrator'; name: string; description: string };
 
 export type ManagedAccountAccessRole = {
   id: string;
@@ -249,7 +249,7 @@ export type ManagedAccountAccessMember = {
 export async function getManagedAccountAccessAssignableRoles(): Promise<ManagedAccountAccessAssignableRole[]> {
   if (!(await checkPermissions(ACCOUNT_ACCESS_PERMISSION_GROUPS.edit))) return [];
   return [
-    { role: 'viewer', name: 'Viewer', description: 'Can view the account.' },
+    { role: 'member', name: 'Member', description: 'Can view the account.' },
     { role: 'manager', name: 'Manager', description: 'Can manage the account.' },
     { role: 'administrator', name: 'Administrator', description: 'Can administer the account.' },
   ];
@@ -337,7 +337,7 @@ export async function getAccountByNeupId(neupId: string): Promise<{ accountId: s
 export async function updateManagedAccountAccess(input: {
   accountId: string;
   memberId: string;
-  roles: Array<'viewer' | 'manager' | 'administrator'>;
+  roles: Array<'member' | 'manager' | 'administrator'>;
 }): Promise<{ success: boolean; error?: string }> {
   const canEdit = await checkPermissions(ACCOUNT_ACCESS_PERMISSION_GROUPS.edit);
   if (!canEdit) {
@@ -349,8 +349,8 @@ export async function updateManagedAccountAccess(input: {
     return { success: false, error: 'Administrator not authenticated.' };
   }
 
-  const roles = Array.from(new Set(input.roles)).filter((role): role is 'viewer' | 'manager' | 'administrator' =>
-    role === 'viewer' || role === 'manager' || role === 'administrator');
+  const roles = Array.from(new Set(input.roles)).filter((role): role is 'member' | 'manager' | 'administrator' =>
+    role === 'member' || role === 'manager' || role === 'administrator');
   if (roles.length === 0) {
     return { success: false, error: 'Select at least one role.' };
   }

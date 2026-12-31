@@ -605,9 +605,12 @@ enum MemberRole {
 }
 
 enum AccessAccountRole {
-  viewer
+  member
   manager
   administrator
+  ownerSelf
+  ownerDependent
+  guardian
 
   @@map("access_account_role")
 }

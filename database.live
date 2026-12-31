@@ -270,7 +270,7 @@ Fields:
 > asset_account_id: String, not nullable, references accounts.id;
 > member_id: String, not nullable, references members.id;
 > member_account_id: String, not nullable, references account_individual.accountId;
-> role: enum(viewer, manager, administrator);
+> role: enum(member, manager, administrator, ownerSelf, ownerDependent, guardian);
 > is_temporary: DateTime, nullable, default: null;
 > parent_id: UUID, not nullable, references groups.id;
 > assigned_on: DateTime, default: now();

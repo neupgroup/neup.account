@@ -191,7 +191,7 @@ export type DirectMemberDetail = {
   roles: {
     accessId: string;
     roleId?: string;
-    role?: 'viewer' | 'manager' | 'administrator';
+    role?: 'member' | 'manager' | 'administrator' | 'ownerSelf' | 'ownerDependent' | 'guardian';
     roleName: string;
     roleDescription?: string;
     resourceType: 'account' | 'application' | 'connection';

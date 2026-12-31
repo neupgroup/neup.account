@@ -163,8 +163,8 @@ export function RoleAssignmentWorkflow({
         for (const assetAccountId of selectedAssetIds) {
           const result = await updateDirectMemberAccess({
             memberAccountId,
-            roles: (roleIdsByAsset[assetAccountId] ?? []).filter((role): role is 'viewer' | 'manager' | 'administrator' =>
-              role === 'viewer' || role === 'manager' || role === 'administrator'),
+            roles: (roleIdsByAsset[assetAccountId] ?? []).filter((role): role is 'member' | 'manager' | 'administrator' =>
+              role === 'member' || role === 'manager' || role === 'administrator'),
             ...(assetAccountId === ownerAccountId ? {} : { assetAccountId }),
             selectedAccountId,
           });

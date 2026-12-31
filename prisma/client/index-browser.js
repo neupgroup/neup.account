@@ -548,9 +548,12 @@ exports.GroupType = exports.$Enums.GroupType = {
 };
 
 exports.AccessAccountRole = exports.$Enums.AccessAccountRole = {
-  viewer: 'viewer',
+  member: 'member',
   manager: 'manager',
-  administrator: 'administrator'
+  administrator: 'administrator',
+  ownerSelf: 'ownerSelf',
+  ownerDependent: 'ownerDependent',
+  guardian: 'guardian'
 };
 
 exports.TargetType = exports.$Enums.TargetType = {

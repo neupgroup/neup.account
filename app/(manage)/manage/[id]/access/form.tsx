@@ -82,8 +82,8 @@ export function ManagedAccountAccessForm({
       const result = await updateManagedAccountAccess({
         accountId,
         memberId: resolvedMember.accountId,
-        roles: Array.from(selectedRoleIds).filter((role): role is 'viewer' | 'manager' | 'administrator' =>
-          role === 'viewer' || role === 'manager' || role === 'administrator'),
+        roles: Array.from(selectedRoleIds).filter((role): role is 'member' | 'manager' | 'administrator' =>
+          role === 'member' || role === 'manager' || role === 'administrator'),
       });
 
       if (result.success) {

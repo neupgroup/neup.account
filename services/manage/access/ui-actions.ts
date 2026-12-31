@@ -387,15 +387,31 @@ export async function addOwnAccountAsAsset(selectedAccountId: string): Promise<{
         throw new Error('Only an individual account can add itself as an asset.');
       }
 
-      await ensureAccessMember(tx, {
+      const member = await ensureAccessMember(tx, {
         parentAccountId: authenticatedAccountId,
         childAccountId: authenticatedAccountId,
         role: 'self',
       });
-      await ensureAccessAsset(tx, {
+      const asset = await ensureAccessAsset(tx, {
         parentAccountId: authenticatedAccountId,
         childAccountId: authenticatedAccountId,
       });
+      const ownerSelfGrant = await tx.accessAccount.findFirst({
+        where: { parentId: authenticatedAccountId, assetId: asset.id, memberAccountId: authenticatedAccountId, role: 'ownerSelf' },
+        select: { id: true },
+      });
+      if (!ownerSelfGrant) {
+        await tx.accessAccount.create({
+          data: {
+            memberId: member.id,
+            memberAccountId: authenticatedAccountId,
+            assetId: asset.id,
+            assetAccountId: authenticatedAccountId,
+            parentId: authenticatedAccountId,
+            role: 'ownerSelf',
+          },
+        });
+      }
     });
 
     await logActivity(authenticatedAccountId, 'Added own account as an asset', 'Success');
@@ -434,7 +450,7 @@ async function rolePermissionNames(roleIds: string[]): Promise<Map<string, strin
 }
 
 export type DirectAccessAssignableRole = {
-  role: 'viewer' | 'manager' | 'administrator';
+  role: 'member' | 'manager' | 'administrator';
   name: string;
   description?: string;
 };
@@ -739,7 +755,7 @@ export async function getDirectAccessAssignmentOptions(selectedAccountId?: strin
 
   return {
     roles: [
-      { role: 'viewer', name: 'Viewer', description: 'Can view the account.' },
+      { role: 'member', name: 'Member', description: 'Can view the account.' },
       { role: 'manager', name: 'Manager', description: 'Can manage the account.' },
       { role: 'administrator', name: 'Administrator', description: 'Can administer the account.' },
     ],
@@ -768,7 +784,7 @@ export async function getDirectAccessAssignmentOptions(selectedAccountId?: strin
  */
 export async function updateDirectMemberAccess(input: {
   memberAccountId: string;
-  roles: Array<'viewer' | 'manager' | 'administrator'>;
+  roles: Array<'member' | 'manager' | 'administrator'>;
   assetAccountId?: string;
   selectedAccountId?: string | null;
 }): Promise<{ success: boolean; error?: string }> {
@@ -783,8 +799,8 @@ export async function updateDirectMemberAccess(input: {
     return { success: false, error: 'The account owner cannot be changed through an access assignment.' };
   }
 
-  const roles = Array.from(new Set(input.roles)).filter((role): role is 'viewer' | 'manager' | 'administrator' =>
-    role === 'viewer' || role === 'manager' || role === 'administrator');
+  const roles = Array.from(new Set(input.roles)).filter((role): role is 'member' | 'manager' | 'administrator' =>
+    role === 'member' || role === 'manager' || role === 'administrator');
 
   if (!input.memberAccountId) {
     return { success: false, error: 'Missing member account.' };

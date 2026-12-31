@@ -8,7 +8,7 @@ const db = vi.hoisted(() => ({
 }));
 vi.mock('@neup/core/database/prisma', () => ({ default: db, Prisma: { JsonNull: null } }));
 vi.mock('@/services/error-logger', () => ({ logError: vi.fn() }));
-import { getSyncedAppPermissions, postSyncedAppPermissions, postSyncedAppRoles } from '@/services/bridge/app-authz-sync';
+import { getSyncedAppPermissions, postSyncedAppPermissions, postSyncedAppRoles } from '@/services/applications/authz-sync';
 const credentials = { neupAppId: 'consumer', neupAppSecret: 'secret' };
 
 beforeEach(() => {

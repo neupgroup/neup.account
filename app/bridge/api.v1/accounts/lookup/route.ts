@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { getBridgeApplicationCredentials, getBridgeLookupAccount, getBridgeLookupConnection, getBridgeLookupLastActive } from '@/services/bridge/accounts';
+import { getBridgeApplicationCredentials, getBridgeLookupAccount, getBridgeLookupConnection, getBridgeLookupLastActive } from '@/services/account/integrations';
 import { logError } from '@/services/error-logger';
-import { writeApplicationDevLog } from '@/services/bridge/dev-logs';
+import { writeApplicationDevLog } from '@/services/applications/dev-logs';
 import { resolveDisplayImage } from '@/inapp/display-image';
 import { normalizeApplicationId } from '@/services/applications/identifiers';
 import { getActiveSession } from '@/services/account/verify';

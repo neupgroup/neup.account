@@ -4,7 +4,8 @@ import { permission } from '@neup/logica/permission';
 import prisma from '@neup/core/database/prisma';
 import { verifyAccountToken } from '@/services/auth/account-token';
 import { logError } from '@/services/error-logger';
-import { cleanupExpiredAccessModel } from '@/services/access-model';
+import { listApplicationConnectionGrants } from '@/services/applications/connection-grants';
+import { getGroupIdForAccount } from '@/services/group-lookup';
 import { validateAuthSession } from '@/services/auth/session';
 import { checkGrantedPermissions, checkPermissions, getUserNeupIds, getUserProfile } from '@/services/user';
 import { ACCESS_CONNECTION_VIEW_PERMISSIONS } from '@/inapp/permissions/access-view-permissions';
@@ -251,8 +252,6 @@ export async function getConnectionMembers(input: {
       };
     }
 
-    await cleanupExpiredAccessModel();
-
     const connection = await prisma.connection.findFirst({
       where: {
         id: connectionId,
@@ -287,28 +286,17 @@ export async function getConnectionMembers(input: {
       };
     }
 
-    const accessRows = await prisma.access.findMany({
-      where: {
-        parentAccountId: profileAccountId,
-        accessApplicationId: connection.application.id,
-        status: 'active',
-        OR: [{ isTemporary: null }, { isTemporary: { gt: new Date() } }],
-      },
-      select: {
-        id: true,
-        memberAccountId: true,
-        roleId: true,
-      },
-      orderBy: [
-        { memberAccountId: 'asc' },
-        { roleId: 'asc' },
-        { id: 'asc' },
-      ],
-    });
+    const parentId = await getGroupIdForAccount(profileAccountId);
+    const accessRows = parentId
+      ? await listApplicationConnectionGrants({
+          parentId,
+          applicationId: connection.application.id,
+          assetConnectionId: connection.id,
+        })
+      : [];
 
     const grouped = new Map<string, typeof accessRows>();
     for (const row of accessRows) {
-      if (!row.memberAccountId) continue;
       const existing = grouped.get(row.memberAccountId);
       if (existing) {
         existing.push(row);

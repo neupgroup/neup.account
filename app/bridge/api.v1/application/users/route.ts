@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { permission } from '@neup/logica/permission';
-import { getApplicationUsers, validateApplicationUsersCaller } from '@/services/bridge/application-users';
-import { writeApplicationDevLog } from '@/services/bridge/dev-logs';
+import { getApplicationUsers, validateApplicationUsersCaller } from '@/services/applications/application-users';
+import { writeApplicationDevLog } from '@/services/applications/dev-logs';
 import { normalizeApplicationId } from '@/services/applications/identifiers';
 
 const routePermissions = [
@@ -53,7 +53,7 @@ export async function OPTIONS(request: NextRequest) {
  *
  * ::private
  *
- * The HTTP contract lives here. Row shaping, pagination semantics, and filters are implemented in `services/bridge/application-users.ts`.
+ * The HTTP contract lives here. Row shaping, pagination semantics, and filters are implemented in `services/applications/application-users.ts`.
  *
  * ::private end
  *

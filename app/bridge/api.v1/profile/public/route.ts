@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { permission } from '@neup/logica/permission';
 import { getUserProfile } from '@/services/user';
 import { notFound } from 'next/navigation';
-import { canReadPublicProfile, getSignedProfileAccess } from '@/services/bridge/profile-access';
+import { canReadPublicProfile, getSignedProfileAccess } from '@/services/profile/access';
 import { PROFILE_READ_PERMISSION } from '@/inapp/permissions/profile-permissions';
 
 const routePermissions = [

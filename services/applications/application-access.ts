@@ -1,14 +1,14 @@
 /**
- * services/bridge/application-access.ts
+ * services/applications/application-access.ts
  *
- * Returns AuthzAppAccessGrant rows for the given app — i.e. who has been
+ * Returns normalized AccessApplication rows for the given app — i.e. who has been
  * granted what role by whom, within this application's scope.
  *
  * Pagination:
  *   Offset mode  — ?start=0&end=100
  *   Cursor mode  — ?startFrom=<grantId>&limit=100
  *
- * Date filtering: not applicable (AuthzAppAccessGrant has no timestamp).
+ * Date filtering: not applicable (AccessApplication has no timestamp).
  * fromDate/toDate are accepted but silently ignored.
  *
  * Auth: appId + appSecret as query params.
@@ -16,9 +16,10 @@
 
 import prisma from '@neup/core/database/prisma';
 import { logError } from '@/services/error-logger';
-import { cleanupExpiredAccessModel, extractRolePermissionNames } from '@/services/access-model';
 import { deriveLegacyRoleScopesFromPolicy, normalizeAuthzScopeFor, normalizeSingleAuthzScopeLevel } from '@/services/applications/authz-scope-policy';
 import { normalizeApplicationId } from '@/services/applications/identifiers';
+import { listApplicationAccessGrants } from '@/services/applications/access-grants';
+import { getGroupIdForAccount } from '@/services/group-lookup';
 
 /*
 ::neup.documentation::application-access-service
@@ -28,7 +29,7 @@ Builds the paginated access-grant export for an application.
 
 ::public
 
-This file owns active-grant filtering, relationship narrowing, pagination, and denormalized permission shaping for access export.
+This file owns bridge credentials and pagination; shared application-access services own grant lookup and role permission resolution.
 
 ::public end
 
@@ -94,7 +95,7 @@ The function can return the full app-wide export or a narrowed relationship expo
 
 ::private
 
-Only active and nonexpired grants are included. Expired access-model rows are cleaned up before the export query runs.
+Application grants come from `AccessApplication` and use the same normalized role data as the application management services.
 
 ::private end
 
@@ -151,82 +152,63 @@ export async function getApplicationAccess(params: {
       take = Number.isFinite(endIdx) && endIdx > skip ? Math.min(endIdx - skip, PAGE_LIMIT) : PAGE_LIMIT;
     }
 
-    const where: any = {
-      accessApplicationId: appId,
-      status: 'active',
-      AND: [{ OR: [{ isTemporary: null }, { isTemporary: { gt: new Date() } }] }],
-    };
-
+    const anyOf: Array<{ parentId?: string; memberAccountId?: string }> = [];
     if (accountId && forAccount) {
-      where.AND.push({
-        OR: [
-          { memberAccountId: accountId, parentAccountId: forAccount },
-          { parentAccountId: accountId, memberAccountId: forAccount },
-        ],
-      });
+      const [accountParentId, forAccountParentId] = await Promise.all([
+        getGroupIdForAccount(accountId),
+        getGroupIdForAccount(forAccount),
+      ]);
+      if (forAccountParentId) anyOf.push({ memberAccountId: accountId, parentId: forAccountParentId });
+      if (accountParentId) anyOf.push({ memberAccountId: forAccount, parentId: accountParentId });
     } else if (accountId) {
-      where.AND.push({
-        OR: [
-          { memberAccountId: accountId },
-          { parentAccountId: accountId },
-        ],
-      });
+      const parentId = await getGroupIdForAccount(accountId);
+      anyOf.push({ memberAccountId: accountId });
+      if (parentId) anyOf.push({ parentId });
     } else if (forAccount) {
-      where.parentAccountId = forAccount;
+      const parentId = await getGroupIdForAccount(forAccount);
+      if (parentId) anyOf.push({ parentId });
     }
 
-    const { total, grants } = await prisma.$transaction(async (tx) => {
-      await cleanupExpiredAccessModel(tx);
-
-      // 3. Count total
-      const total = await tx.access.count({ where });
-
-      // 4. Fetch grants with related data
-      const grants = await tx.access.findMany({
-        where,
-        ...(cursorId
-          ? { cursor: { id: cursorId }, skip: 1 }
-          : { skip }),
-        take,
-        orderBy: { id: 'asc' },
+    const hasRelationshipFilter = Boolean(accountId || forAccount);
+    const allGrants = hasRelationshipFilter && anyOf.length === 0
+      ? []
+      : await listApplicationAccessGrants({
+          applicationId: appId,
+          ...(anyOf.length ? { anyOf } : {}),
+        });
+    const total = allGrants.length;
+    let pageStart = skip ?? 0;
+    if (cursorId) {
+      const cursorIndex = allGrants.findIndex((grant) => grant.id === cursorId);
+      pageStart = cursorIndex >= 0 ? cursorIndex + 1 : total;
+    }
+    const grants = allGrants.slice(pageStart, pageStart + take);
+    const [groups, accounts, roles] = await Promise.all([
+      prisma.group.findMany({
+        where: { id: { in: Array.from(new Set(grants.map((grant) => grant.parentId))) } },
         select: {
           id: true,
-          roleId: true,
-          status: true,
-          parentGroup: {
-            select: {
-              id: true,
-              type: true,
-              parentMembers: {
-                where: { role: { in: ['self', 'owner', 'ownerDependent', 'guardian'] } },
-                orderBy: { addedOn: 'asc' },
-                take: 1,
-                select: { individualProfile: { select: { account: { select: { id: true, displayName: true } } } } },
-              },
-            },
-          },
-          memberAccount: {
-            select: {
-              id: true,
-              displayName: true,
-              accountType: true,
-            },
-          },
-          role: {
-            select: {
-              id: true,
-              name: true,
-              description: true,
-              scopeFor: true,
-              scopeLevel: true,
-              permissions: true,
-            },
+          type: true,
+          parentMembers: {
+            where: { role: { in: ['self', 'owner', 'ownerDependent', 'guardian'] } },
+            orderBy: { addedOn: 'asc' },
+            take: 1,
+            select: { accountId: true, individualProfile: { select: { account: { select: { displayName: true } } } } },
           },
         },
-      });
-
-      return { total, grants };
-    });
+      }),
+      prisma.account.findMany({
+        where: { id: { in: Array.from(new Set(grants.map((grant) => grant.memberAccountId))) } },
+        select: { id: true, displayName: true, accountType: true },
+      }),
+      prisma.role.findMany({
+        where: { appId, OR: [{ id: { in: grants.map((grant) => grant.roleId) } }, { name: { in: grants.map((grant) => grant.roleName) } }] },
+        select: { id: true, name: true, description: true, scopeFor: true, scopeLevel: true },
+      }),
+    ]);
+    const groupById = new Map(groups.map((group) => [group.id, group]));
+    const accountById = new Map(accounts.map((account) => [account.id, account]));
+    const roleByKey = new Map(roles.flatMap((role) => [[role.id, role] as const, [role.name, role] as const]));
 
     // 5. Shape rows
     const columns = [
@@ -246,32 +228,37 @@ export async function getApplicationAccess(params: {
       'permissions',
     ];
 
-    const data = grants.map((g) => ({
-      grantId: g.id,
-      status: g.status,
-      pushed: false,
-      accessTo: g.parentGroup?.parentMembers[0]?.individualProfile.account.id ?? null,
-      ownerDisplayName: g.parentGroup?.parentMembers[0]?.individualProfile.account.displayName ?? null,
-      ownerAccountType: g.parentGroup?.type ?? null,
-      memberId: g.memberAccount?.id ?? null,
-      targetDisplayName: g.memberAccount?.displayName ?? null,
-      targetAccountType: g.memberAccount?.accountType ?? null,
-      roleId: g.role?.id ?? g.roleId,
-      roleName: g.role?.name ?? g.roleId,
-      roleDescription: g.role?.description ?? null,
-      roleScope: g.role
-        ? deriveLegacyRoleScopesFromPolicy(
-            normalizeAuthzScopeFor(g.role.scopeFor),
-            normalizeSingleAuthzScopeLevel(g.role.scopeLevel),
-          )
-        : null,
-      permissions: extractRolePermissionNames(g.role?.permissions).map((name) => ({
-        permissionId: null,
-        permissionName: name,
-        permissionTag: null,
-        denormalized: [name],
-      })),
-    }));
+    const data = grants.map((g) => {
+      const group = groupById.get(g.parentId);
+      const memberAccount = accountById.get(g.memberAccountId);
+      const role = roleByKey.get(g.roleId);
+      return {
+        grantId: g.id,
+        status: 'active',
+        pushed: false,
+        accessTo: group?.parentMembers[0]?.accountId ?? null,
+        ownerDisplayName: group?.parentMembers[0]?.individualProfile.account.displayName ?? null,
+        ownerAccountType: group?.type ?? null,
+        memberId: memberAccount?.id ?? null,
+        targetDisplayName: memberAccount?.displayName ?? null,
+        targetAccountType: memberAccount?.accountType ?? null,
+        roleId: role?.id ?? g.roleId,
+        roleName: role?.name ?? g.roleName,
+        roleDescription: role?.description ?? null,
+        roleScope: role
+          ? deriveLegacyRoleScopesFromPolicy(
+              normalizeAuthzScopeFor(role.scopeFor),
+              normalizeSingleAuthzScopeLevel(role.scopeLevel),
+            )
+          : [],
+        permissions: g.permissions.map((name) => ({
+          permissionId: null,
+          permissionName: name,
+          permissionTag: null,
+          denormalized: [name],
+        })),
+      };
+    });
 
     const startedAt = grants.length > 0 ? grants[0].id : null;
     const endedAt = grants.length > 0 ? grants[grants.length - 1].id : null;

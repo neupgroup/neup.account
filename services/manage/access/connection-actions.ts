@@ -10,6 +10,8 @@ import { logError } from '@/services/error-logger';
 import { cleanupExpiredAccessModel, ensureAccessGrant } from '@/services/access-model';
 import { checkPermissions } from '@/services/user';
 import { getGroupIdForAccount } from '@/services/group-lookup';
+import { listApplicationConnectionGrants } from '@/services/applications/connection-grants';
+import { listApplicationAccessGrants } from '@/services/applications/access-grants';
 import {
   ACCESS_APPLICATION_ADD_PERMISSIONS,
   ACCESS_APPLICATION_REMOVE_PERMISSIONS,
@@ -291,17 +293,13 @@ export async function getConnectionPageData(
   if (!accountId) return [];
 
   try {
-    const grantedConnectionIds = options.memberAccountId
-      ? await prisma.access.findMany({
-          where: {
-            parentAccountId: accountId,
-            memberAccountId: options.memberAccountId,
-            status: 'active',
-            assetConnectionId: { not: null },
-          },
-          select: { assetConnectionId: true },
-        }).then((rows) => rows.map((row) => row.assetConnectionId).filter((id): id is string => Boolean(id)))
-      : null;
+    const parentId = options.memberAccountId ? await getGroupIdForAccount(accountId) : null;
+    const grantedConnectionIds = options.memberAccountId && parentId
+      ? await listApplicationConnectionGrants({ parentId, memberAccountId: options.memberAccountId })
+          .then((rows) => rows.map((row) => row.assetConnectionId))
+      : options.memberAccountId
+        ? []
+        : null;
     const connections = await prisma.connection.findMany({
       where: {
         accountId,
@@ -326,28 +324,17 @@ export async function getConnectionPageData(
       orderBy: { connectedAt: 'desc' },
     });
 
-    const applicationIds = connections.map((connection) => connection.application.id);
-    const accessRows = applicationIds.length
-      ? await prisma.accessApplication.findMany({
-          where: {
-            OR: connections.map(({ application }) => ({
-              parentId: application.groupId,
-              applicationId: application.id,
-            })),
-            member: { individualProfile: { accountId: { not: accountId } } },
-          },
-          select: {
-            member: { select: { individualProfile: { select: { accountId: true } } } },
-            applicationId: true,
-          },
-        })
+    const accessRows = connections.length
+      ? (await Promise.all(connections.map(({ application }) =>
+          listApplicationAccessGrants({ applicationId: application.id, parentId: application.groupId }),
+        ))).flat()
       : [];
 
     const memberIdsByApplication = new Map<string, Set<string>>();
     for (const row of accessRows) {
       const appId = row.applicationId;
       const memberIds = memberIdsByApplication.get(appId) ?? new Set<string>();
-      memberIds.add(row.member.individualProfile.accountId);
+      if (row.memberAccountId !== accountId) memberIds.add(row.memberAccountId);
       memberIdsByApplication.set(appId, memberIds);
     }
 

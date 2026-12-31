@@ -5,7 +5,7 @@ import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { formMetadata } from '@neup/core/metadata';
 import { Badge } from '@neup/components/ui/badge';
 import { formatReadableDateTime } from '@neup/core/helpers/date';
-import { getLatestLinkedAccount } from '@/services/bridge/linked-accounts';
+import { getLatestLinkedAccount } from '@/services/account/linked-accounts';
 import { getActiveAccountId } from '@/services/account/verify';
 
 export const metadata: Metadata = formMetadata({ title: 'Integrations' });

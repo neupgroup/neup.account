@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { permission } from '@neup/logica/permission';
-import { getApplicationTeamMembers } from '@/services/bridge/application-team';
+import { getApplicationTeamMembers } from '@/services/applications/application-team';
 import { normalizeApplicationId } from '@/services/applications/identifiers';
 import { getRequestAuthToken } from '@/services/auth/request-auth';
 
@@ -25,7 +25,7 @@ export const dynamic = 'force-dynamic';
  *
  * ::private
  *
- * The route owns request-shape validation and alias handling only. Authentication, permission checks, and member aggregation live in `services/bridge/application-team.ts`.
+ * The route owns request-shape validation and alias handling only. Authentication, permission checks, and member aggregation live in `services/applications/application-team.ts`.
  *
  * ::private end
  *

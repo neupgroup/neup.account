@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { permission } from '@neup/logica/permission';
-import { getConnectionMembers } from '@/services/bridge/connection-members';
+import { getConnectionMembers } from '@/services/connections/members';
 import { getRequestAuthToken } from '@/services/auth/request-auth';
 
 const routePermissions = [
@@ -160,7 +160,7 @@ async function handle(request: NextRequest, body?: Record<string, unknown>) {
  *
  * ::private
  *
- * The HTTP contract lives here. Authentication, permission checks, connection ownership checks, and member shaping are implemented in `services/bridge/connection-members.ts`.
+ * The HTTP contract lives here. Authentication, permission checks, connection ownership checks, and member shaping are implemented in `services/connections/members.ts`.
  *
  * ::private end
  *

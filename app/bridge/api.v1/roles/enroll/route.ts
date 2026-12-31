@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { bridgeEnrollPublicRole } from '@/services/bridge/roles-enroll';
+import { bridgeEnrollPublicRole } from '@/services/roles/enroll';
 
 export const dynamic = 'force-dynamic';
 
@@ -17,7 +17,7 @@ export const dynamic = 'force-dynamic';
  *
  * ::private
  *
- * The route only owns JSON parsing and HTTP response shaping. Application-secret validation, target resolution, and enrollment logic live in `services/bridge/roles-enroll.ts`.
+ * The route only owns JSON parsing and HTTP response shaping. Application-secret validation, target resolution, and enrollment logic live in `services/roles/enroll.ts`.
  *
  * ::private end
  *

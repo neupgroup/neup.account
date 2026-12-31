@@ -1,5 +1,5 @@
 /**
- * services/bridge/application-users.ts
+ * services/applications/application-users.ts
  *
  * Returns accounts (users) that have an ApplicationConnection to the given app.
  *

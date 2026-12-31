@@ -80,7 +80,7 @@ import {
   type ApplicationAuthzConfig,
 } from '@/services/applications/authz-config';
 import { extractGenderFromDetails, resolveDisplayImage } from '@/inapp/display-image';
-import { applicationRolePermissions } from '@/services/applications/access-roles';
+import { listApplicationAccessGrants, type ApplicationAccessGrant } from '@/services/applications/access-grants';
 
 export const servicePermissions = [
   permission('application.view.root', 'for_individual', 'service'),
@@ -490,22 +490,8 @@ export function normalizeEndpoints(value: unknown): ApplicationEndpointConfig {
   };
 }
 
-export async function getApplicationRoleGrantsForAccount(accountId: string, appId: string): Promise<Array<{ roleId: string; roleName: string | null; permissions: unknown }>> {
-  const accessRows = await prisma.accessApplication.findMany({
-    where: {
-      applicationId: appId,
-      member: { individualProfile: { accountId } },
-    },
-    select: {
-      role: true,
-    },
-  });
-
-  return accessRows.map((row) => ({
-    roleId: row.role,
-    roleName: row.role,
-    permissions: applicationRolePermissions(row.role),
-  }));
+export async function getApplicationRoleGrantsForAccount(accountId: string, appId: string): Promise<ApplicationAccessGrant[]> {
+  return listApplicationAccessGrants({ applicationId: appId, memberAccountId: accountId });
 }
 
 /** Resolves fixed application access roles to the application permission names they grant. */

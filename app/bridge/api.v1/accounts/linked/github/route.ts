@@ -4,7 +4,7 @@ import { constants, publicEncrypt } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { getActiveSession } from '@/services/account/verify';
 import { getRequestAuthToken } from '@/services/auth/request-auth';
-import { getLatestLinkedAccountOauthToken } from '@/services/bridge/linked-accounts';
+import { getLatestLinkedAccountOauthToken } from '@/services/account/linked-accounts';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';

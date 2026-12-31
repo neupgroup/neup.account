@@ -7,9 +7,9 @@ Chapter index for application-scoped export endpoints.
 - [`/bridge/api.v1/application/users`](users/route.ts)
 - [`/bridge/api.v1/application/roles`](roles/route.ts)
 - [`/bridge/api.v1/application/access`](access/route.ts)
-- [`services/bridge/application-users.ts`](../../../services/bridge/application-users.ts)
-- [`services/bridge/application-roles.ts`](../../../services/bridge/application-roles.ts)
-- [`services/bridge/application-access.ts`](../../../services/bridge/application-access.ts)
+- [`services/applications/application-users.ts`](../../../services/applications/application-users.ts)
+- [`services/applications/application-roles.ts`](../../../services/applications/application-roles.ts)
+- [`services/applications/application-access.ts`](../../../services/applications/application-access.ts)
 
 ## Shared Rules
 

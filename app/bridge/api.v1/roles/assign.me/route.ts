@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { bridgeAssignRoleToCurrentAccount } from '@/services/bridge/roles-assign-me';
+import { bridgeAssignRoleToCurrentAccount } from '@/services/roles/assign-me';
 
 export const dynamic = 'force-dynamic';
 

@@ -6,7 +6,7 @@ import { getEnvVariable } from '@neup/core/helpers/env';
 import { getActiveSession } from '@/services/account/verify';
 import { getRequestAuthToken } from '@/services/auth/request-auth';
 import { runWithAuthToken } from '@/services/auth/request-auth-context';
-import { storeLinkedAccount } from '@/services/bridge/linked-accounts';
+import { storeLinkedAccount } from '@/services/account/linked-accounts';
 
 export const dynamic = 'force-dynamic';
 

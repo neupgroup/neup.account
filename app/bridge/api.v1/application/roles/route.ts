@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { permission } from '@neup/logica/permission';
-import { getApplicationRoles } from '@/services/bridge/application-roles';
+import { getApplicationRoles } from '@/services/applications/application-roles';
 
 const routePermissions = [
   permission('application.roles.view', 'for_individual', 'application'),
@@ -22,7 +22,7 @@ export const dynamic = 'force-dynamic';
  *
  * ::private
  *
- * This route owns the query contract. Pagination and denormalized permission shaping are delegated to `services/bridge/application-roles.ts`.
+ * This route owns the query contract. Pagination and denormalized permission shaping are delegated to `services/applications/application-roles.ts`.
  *
  * ::private end
  *

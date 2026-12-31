@@ -1,5 +1,5 @@
 /**
- * services/bridge/application-roles.ts
+ * services/applications/application-roles.ts
  *
  * Returns roles for the given app, with permissions denormalized inline.
  *
@@ -15,7 +15,7 @@
 
 import prisma from '@neup/core/database/prisma';
 import { logError } from '@/services/error-logger';
-import { activeAccessWhere } from '@/services/access-model';
+import { listApplicationRolesForAccount } from '@/services/applications/access-grants';
 import { getRoleAccessFlags } from '@/services/role-scopes';
 import { deriveLegacyRoleScopesFromPolicy, normalizeAuthzScopeFor, normalizeSingleAuthzScopeLevel } from '@/services/applications/authz-scope-policy';
 import { normalizeApplicationId } from '@/services/applications/identifiers';
@@ -153,16 +153,7 @@ export async function getApplicationRoles(params: {
     // 3. If account filter is provided, restrict roles to those granted to that account in this app.
     let allowedRoleIds: string[] | null = null;
     if (account) {
-      const grantRoleRows = await prisma.access.findMany({
-        where: {
-          memberAccountId: account,
-          accessApplicationId: appId,
-          ...activeAccessWhere(),
-        },
-        select: { roleId: true },
-        distinct: ['roleId'],
-      });
-      allowedRoleIds = grantRoleRows.map((r) => r.roleId);
+      allowedRoleIds = await listApplicationRolesForAccount(account, appId);
     }
 
     if (allowedRoleIds && allowedRoleIds.length === 0) {
@@ -181,7 +172,7 @@ export async function getApplicationRoles(params: {
       const where = {
         appId,
         pushed: false,
-        ...(allowedRoleIds ? { id: { in: allowedRoleIds } } : {}),
+        ...(allowedRoleIds ? { OR: [{ id: { in: allowedRoleIds } }, { name: { in: allowedRoleIds } }] } : {}),
       };
 
       // 4. Count total (unpushed only)

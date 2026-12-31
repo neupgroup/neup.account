@@ -2,9 +2,9 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { getActiveSession } from '@/services/account/verify';
 import { getRequestAuthToken } from '@/services/auth/request-auth';
 import { resolveAppTokenAuth } from '@/services/auth/appTokenAuth';
-import { getBridgeApplicationCredentials, ensureBridgeAccountConnection } from '@/services/bridge/accounts';
+import { getBridgeApplicationCredentials, ensureBridgeAccountConnection } from '@/services/account/integrations';
 import { getApplicationDefaultRoleId } from '@/services/applications/default-role';
-import { canCreateConnectionForAccount, getCreatableConnectionAccounts } from '@/services/bridge/creatable-connections';
+import { canCreateConnectionForAccount, getCreatableConnectionAccounts } from '@/services/connections/creatable';
 import { getAccessableAccountsWithPermissions } from '@/services/manage/accounts';
 import { normalizeApplicationId } from '@/services/applications/identifiers';
 

@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { permission } from '@neup/logica/permission';
-import { getSyncedAppRoles, postSyncedAppRoles } from '@/services/bridge/app-authz-sync';
+import { getSyncedAppRoles, postSyncedAppRoles } from '@/services/applications/authz-sync';
 
 const routePermissions = [
   permission('application.roles.view', 'for_individual', 'application'),

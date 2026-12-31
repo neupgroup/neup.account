@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { permission } from '@neup/logica/permission';
-import { getSyncedAppPermissions, postSyncedAppPermissions } from '@/services/bridge/app-authz-sync';
+import { getSyncedAppPermissions, postSyncedAppPermissions } from '@/services/applications/authz-sync';
 
 const routePermissions = [
   permission('application.roles.view', 'for_individual', 'application'),
@@ -24,7 +24,7 @@ Callers must provide `neup_app_id` and `neup_app_secret`. `GET` accepts them in 
 
 ::private
 
-The route delegates validation and persistence to `services/bridge/app-authz-sync.ts`.
+The route delegates validation and persistence to `services/applications/authz-sync.ts`.
 
 ::private end
 

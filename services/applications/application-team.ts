@@ -4,7 +4,8 @@ import { permission } from '@neup/logica/permission';
 import prisma from '@neup/core/database/prisma';
 import { verifyAccountToken } from '@/services/auth/account-token';
 import { logError } from '@/services/error-logger';
-import { cleanupExpiredAccessModel, extractRolePermissionNames } from '@/services/access-model';
+import { listApplicationAccessGrants } from '@/services/applications/access-grants';
+import { getGroupIdForAccount } from '@/services/group-lookup';
 import { validateAuthSession } from '@/services/auth/session';
 import { deriveLegacyRoleScopesFromPolicy, normalizeAuthzScopeFor, normalizeSingleAuthzScopeLevel } from '@/services/applications/authz-scope-policy';
 import { checkGrantedPermissions, getUserNeupIds, getUserProfile } from '@/services/user';
@@ -159,7 +160,7 @@ export async function getApplicationTeamMembers(input: {
    *
    * ::private
    *
-   * Only active `access` rows with a non-expired temporary window and a role tied to the requested application are included in the result.
+ * Grants are read from the shared application-access service, which reads `AccessApplication` rows and resolves their fixed application roles.
    *
    * ::private end
    *
@@ -265,31 +266,13 @@ export async function getApplicationTeamMembers(input: {
       }
     }
 
-    await cleanupExpiredAccessModel();
-
-    const accessRows = await prisma.access.findMany({
-      where: {
-        parentAccountId: profileAccountId,
-        accessApplicationId: appId,
-        status: 'active',
-        OR: [{ isTemporary: null }, { isTemporary: { gt: new Date() } }],
-      },
-      select: {
-        id: true,
-        memberAccountId: true,
-        roleId: true,
-        role: { select: { permissions: true } },
-      },
-      orderBy: [
-        { memberAccountId: 'asc' },
-        { roleId: 'asc' },
-        { id: 'asc' },
-      ],
-    });
+    const parentId = await getGroupIdForAccount(profileAccountId);
+    const accessRows = parentId
+      ? await listApplicationAccessGrants({ applicationId: appId, parentId })
+      : [];
 
     const grouped = new Map<string, typeof accessRows>();
     for (const row of accessRows) {
-      if (!row.memberAccountId) continue;
       const existing = grouped.get(row.memberAccountId);
       if (existing) {
         existing.push(row);
@@ -297,6 +280,15 @@ export async function getApplicationTeamMembers(input: {
         grouped.set(row.memberAccountId, [row]);
       }
     }
+
+    const roleIds = Array.from(new Set(accessRows.map((row) => row.roleId)));
+    const roleRecords = roleIds.length
+      ? await prisma.role.findMany({
+          where: { appId, OR: [{ id: { in: roleIds } }, { name: { in: roleIds } }] },
+          select: { id: true, name: true, description: true, scopeFor: true, scopeLevel: true },
+        })
+      : [];
+    const roleByKey = new Map(roleRecords.flatMap((role) => [[role.id, role] as const, [role.name, role] as const]));
 
     const members = await Promise.all(
       Array.from(grouped.entries()).map(async ([memberAccountId, rows]) => {
@@ -308,11 +300,8 @@ export async function getApplicationTeamMembers(input: {
         const roleMap = new Map<string, ApplicationTeamMemberRole>();
         for (const row of rows) {
           const existing = roleMap.get(row.roleId);
-          const [role, permissionNames] = await Promise.all([
-            prisma.role.findUnique({ where: { id: row.roleId }, select: { id: true, name: true, description: true, scopeFor: true, scopeLevel: true, permissions: true } }),
-            Promise.resolve(extractRolePermissionNames(row.role.permissions)),
-          ]);
-          if (!role) continue;
+          const role = roleByKey.get(row.roleId);
+          const permissionNames = row.permissions;
 
           if (existing) {
             existing.permissions = Array.from(new Set([...existing.permissions, ...permissionNames]));
@@ -321,13 +310,15 @@ export async function getApplicationTeamMembers(input: {
           }
 
           roleMap.set(row.roleId, {
-            roleId: role.id,
-            roleName: role.name,
-            roleDescription: role.description ?? null,
-            roleScope: deriveLegacyRoleScopesFromPolicy(
-              normalizeAuthzScopeFor(role.scopeFor),
-              normalizeSingleAuthzScopeLevel(role.scopeLevel),
-            ),
+            roleId: row.roleId,
+            roleName: role?.name ?? row.roleName,
+            roleDescription: role?.description ?? null,
+            roleScope: role
+              ? deriveLegacyRoleScopesFromPolicy(
+                  normalizeAuthzScopeFor(role.scopeFor),
+                  normalizeSingleAuthzScopeLevel(role.scopeLevel),
+                )
+              : [],
             permissions: Array.from(new Set(permissionNames)),
             grantCount: 1,
           });

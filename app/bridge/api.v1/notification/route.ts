@@ -5,8 +5,8 @@ import {
   bridgeDeleteNotification,
   bridgeGetNotifications,
   bridgeMarkNotificationRead,
-} from '@/services/bridge/notifications';
-import { writeApplicationDevLog } from '@/services/bridge/dev-logs';
+} from '@/services/notifications/bridge';
+import { writeApplicationDevLog } from '@/services/applications/dev-logs';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -281,7 +281,7 @@ async function readMutationInput(request: NextRequest): Promise<BodyObject> {
  *
  * ::private
  *
- * Credentials are normalized in the route and authorization/data semantics live in `services/bridge/notifications.ts`.
+ * Credentials are normalized in the route and authorization/data semantics live in `services/notifications.ts`.
  *
  * ::private end
  *

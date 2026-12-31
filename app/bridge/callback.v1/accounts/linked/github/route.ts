@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server';
-import { handleGithubCallback } from '@/services/bridge/github-callback';
+import { handleGithubCallback } from '@/services/auth/github-callback';
 
 export const dynamic = 'force-dynamic';
 

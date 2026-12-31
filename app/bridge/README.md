@@ -30,7 +30,7 @@ The bridge exposes the documented integration routes used by browser redirects, 
 
 ::private
 
-Most bridge handlers are request parsers plus response shaping. Business logic belongs in `services/auth`, `services/applications`, `services/bridge`, and `core/auth`.
+Most bridge handlers are request parsers plus response shaping. Business logic belongs in the relevant domain service under `services/` (account, applications, auth, authz, connections, notifications, profile, and roles), with bridge routes handling transport concerns.
 
 ::private end
 

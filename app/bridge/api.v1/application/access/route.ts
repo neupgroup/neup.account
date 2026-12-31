@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { permission } from '@neup/logica/permission';
-import { getApplicationAccess } from '@/services/bridge/application-access';
+import { getApplicationAccess } from '@/services/applications/application-access';
 
 const routePermissions = [
   permission('application.account.view', 'for_individual'),
@@ -22,7 +22,7 @@ export const dynamic = 'force-dynamic';
  *
  * ::private
  *
- * The route rejects the legacy `appId` name and the query-level `account` filter. Filtering behavior is documented in the POST variant and implemented in `services/bridge/application-access.ts`.
+ * The route rejects the legacy `appId` name and the query-level `account` filter. Filtering behavior is documented in the POST variant and implemented in `services/applications/application-access.ts`.
  *
  * ::private end
  *
@@ -130,7 +130,7 @@ export async function GET(request: NextRequest) {
  *
  * ::private
  *
- * This route keeps the filter contract at the HTTP layer while leaving grant-query semantics in `services/bridge/application-access.ts`.
+ * This route keeps the filter contract at the HTTP layer while leaving grant-query semantics in `services/applications/application-access.ts`.
  *
  * ::private end
  *

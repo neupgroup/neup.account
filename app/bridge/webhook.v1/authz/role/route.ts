@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { handleAuthzRoleWebhook } from '@/services/bridge/authz-role-webhook';
+import { handleAuthzRoleWebhook } from '@/services/authz/role-webhook';
 
 export const dynamic = 'force-dynamic';
 

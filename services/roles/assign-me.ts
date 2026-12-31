@@ -1,27 +1,11 @@
 'use server';
 
 import jwt from 'jsonwebtoken';
-import type { NextRequest } from 'next/server';
 import prisma from '@neup/core/database/prisma';
 import { verifyAccountToken } from '@/services/auth/account-token';
 import { validateAuthSession } from '@/services/auth/session';
 import { logError } from '@/services/error-logger';
 import { assignOwnApplicationRole } from '@/services/applications/access';
-import { getRequestAuthToken } from '@/services/auth/request-auth';
-
-function getHeaderToken(request: NextRequest): string | null {
-  const authToken = request.headers.get('x-auth')?.trim();
-  if (authToken) return authToken;
-
-  const authorization = request.headers.get('authorization') || '';
-  const [scheme, token] = authorization.split(' ');
-  if (scheme?.toLowerCase() === 'bearer' && token?.trim()) {
-    return token.trim();
-  }
-
-  const tokenKey = request.headers.get('x-token-key')?.trim();
-  return tokenKey || null;
-}
 
 async function resolveAccountFromToken(token: string, appId: string): Promise<string | null> {
   const accountPayload = await verifyAccountToken(token);
@@ -64,26 +48,12 @@ async function resolveAccountFromToken(token: string, appId: string): Promise<st
   return connection.accountId;
 }
 
-async function resolveTargetAccountId(request: NextRequest, appId: string): Promise<string | null> {
-  const headerToken = getHeaderToken(request);
-  if (headerToken) {
-    const accountId = await resolveAccountFromToken(headerToken, appId);
-    if (accountId) return accountId;
-  }
-
-  const cookieToken = getRequestAuthToken(request);
-  if (!cookieToken) return null;
-
-  return resolveAccountFromToken(cookieToken, appId);
-}
-
-export async function bridgeAssignRoleToCurrentAccount(request: NextRequest): Promise<{
+export async function assignRoleToAccount(input: { appId: string; roleReference: string; authToken: string | null }): Promise<{
   status: number;
   body: Record<string, unknown>;
 }> {
-  const searchParams = request.nextUrl.searchParams;
-  const appId = (searchParams.get('application') || '').trim();
-  const roleReference = (searchParams.get('role') || '').trim();
+  const appId = input.appId.trim();
+  const roleReference = input.roleReference.trim();
 
   if (!appId || !roleReference) {
     return {
@@ -97,7 +67,7 @@ export async function bridgeAssignRoleToCurrentAccount(request: NextRequest): Pr
   }
 
   try {
-    const accountId = await resolveTargetAccountId(request, appId);
+    const accountId = input.authToken ? await resolveAccountFromToken(input.authToken, appId) : null;
     if (!accountId) {
       return {
         status: 401,

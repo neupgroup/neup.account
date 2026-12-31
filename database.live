@@ -240,29 +240,6 @@ Fields:
 > created_at: DateTime, default: now();
 .. app_id references application.id;
 
-Table: access, Model: Access
-Fields:
-> id: UUID, primary key, default: gen_random_uuid();
-> member_id: String, not nullable, references members.id; -> full index
-> member_account_id: String, not nullable, references accounts.id; -> full index
-> asset_id: String, not nullable, references assets.id; -> full index
-> asset_connection_id: String, nullable; -> partial index (where not null)
-> access_application_id: String, nullable, references application.id; -> full index
-> is_temporary: DateTime, nullable;
-> parent_id: UUID, not nullable, references groups.id; -> full index
-> role_id: String, not nullable, references roles.id; -> full index
-> status: String, default: active;
-> assigned_on: DateTime, default: now();
-.. (parent_id, member_id) references members(parent_id, id);
-.. (parent_id, member_account_id) references members(parent_id, account_id);
-.. (parent_id, asset_id) references assets(parent_id, id);
-.. (parent_id, asset_id, asset_connection_id) references assets(parent_id, id, asset_connection_id);
-.. access_application_id references application.id on delete set null;
-.. member_account_id references accounts.id;
-.. parent_id references groups.id;
-.. role_id references roles.id;
-
-
 Table: access_accounts, Model: AccessAccount
 Fields:
 > id: UUID, primary key, default: gen_random_uuid();

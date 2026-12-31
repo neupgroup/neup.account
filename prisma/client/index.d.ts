@@ -129,11 +129,6 @@ export type Application = $Result.DefaultSelection<Prisma.$ApplicationPayload>
  */
 export type ApplicationDevlog = $Result.DefaultSelection<Prisma.$ApplicationDevlogPayload>
 /**
- * Model Access
- * 
- */
-export type Access = $Result.DefaultSelection<Prisma.$AccessPayload>
-/**
  * Model AccessAccount
  * 
  */
@@ -670,16 +665,6 @@ export class PrismaClient<
     * ```
     */
   get applicationDevlog(): Prisma.ApplicationDevlogDelegate<ExtArgs, ClientOptions>;
-
-  /**
-   * `prisma.access`: Exposes CRUD operations for the **Access** model.
-    * Example usage:
-    * ```ts
-    * // Fetch zero or more Accesses
-    * const accesses = await prisma.access.findMany()
-    * ```
-    */
-  get access(): Prisma.AccessDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.accessAccount`: Exposes CRUD operations for the **AccessAccount** model.
@@ -1260,7 +1245,6 @@ export namespace Prisma {
     ApplicationProvider: 'ApplicationProvider',
     Application: 'Application',
     ApplicationDevlog: 'ApplicationDevlog',
-    Access: 'Access',
     AccessAccount: 'AccessAccount',
     AccessApplication: 'AccessApplication',
     AccessConnection: 'AccessConnection',
@@ -1287,7 +1271,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "account" | "integration" | "asset" | "member" | "resource" | "accountTypeIndividual" | "accountTypeBrand" | "group" | "systemConfig" | "authnRequest" | "activity" | "notification" | "request" | "family" | "familyMember" | "verification" | "contact" | "neupId" | "authnMethod" | "authnSession" | "applicationProvider" | "application" | "applicationDevlog" | "access" | "accessAccount" | "accessApplication" | "accessConnection" | "connection" | "applicationBridge" | "applicationPolicy" | "permission" | "role" | "rolePermission" | "applicationRole" | "permit"
+      modelProps: "account" | "integration" | "asset" | "member" | "resource" | "accountTypeIndividual" | "accountTypeBrand" | "group" | "systemConfig" | "authnRequest" | "activity" | "notification" | "request" | "family" | "familyMember" | "verification" | "contact" | "neupId" | "authnMethod" | "authnSession" | "applicationProvider" | "application" | "applicationDevlog" | "accessAccount" | "accessApplication" | "accessConnection" | "connection" | "applicationBridge" | "applicationPolicy" | "permission" | "role" | "rolePermission" | "applicationRole" | "permit"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2993,80 +2977,6 @@ export namespace Prisma {
           }
         }
       }
-      Access: {
-        payload: Prisma.$AccessPayload<ExtArgs>
-        fields: Prisma.AccessFieldRefs
-        operations: {
-          findUnique: {
-            args: Prisma.AccessFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AccessPayload> | null
-          }
-          findUniqueOrThrow: {
-            args: Prisma.AccessFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AccessPayload>
-          }
-          findFirst: {
-            args: Prisma.AccessFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AccessPayload> | null
-          }
-          findFirstOrThrow: {
-            args: Prisma.AccessFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AccessPayload>
-          }
-          findMany: {
-            args: Prisma.AccessFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AccessPayload>[]
-          }
-          create: {
-            args: Prisma.AccessCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AccessPayload>
-          }
-          createMany: {
-            args: Prisma.AccessCreateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          createManyAndReturn: {
-            args: Prisma.AccessCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AccessPayload>[]
-          }
-          delete: {
-            args: Prisma.AccessDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AccessPayload>
-          }
-          update: {
-            args: Prisma.AccessUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AccessPayload>
-          }
-          deleteMany: {
-            args: Prisma.AccessDeleteManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateMany: {
-            args: Prisma.AccessUpdateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateManyAndReturn: {
-            args: Prisma.AccessUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AccessPayload>[]
-          }
-          upsert: {
-            args: Prisma.AccessUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$AccessPayload>
-          }
-          aggregate: {
-            args: Prisma.AccessAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateAccess>
-          }
-          groupBy: {
-            args: Prisma.AccessGroupByArgs<ExtArgs>
-            result: $Utils.Optional<AccessGroupByOutputType>[]
-          }
-          count: {
-            args: Prisma.AccessCountArgs<ExtArgs>
-            result: $Utils.Optional<AccessCountAggregateOutputType> | number
-          }
-        }
-      }
       AccessAccount: {
         payload: Prisma.$AccessAccountPayload<ExtArgs>
         fields: Prisma.AccessAccountFieldRefs
@@ -4027,7 +3937,6 @@ export namespace Prisma {
     applicationProvider?: ApplicationProviderOmit
     application?: ApplicationOmit
     applicationDevlog?: ApplicationDevlogOmit
-    access?: AccessOmit
     accessAccount?: AccessAccountOmit
     accessApplication?: AccessApplicationOmit
     accessConnection?: AccessConnectionOmit
@@ -4124,7 +4033,6 @@ export namespace Prisma {
     connectionAccessAsMember: number
     connectionAccessAsMemberAccount: number
     groupsMadeFor: number
-    accessAsMember: number
     developedApplications: number
     connections: number
     authMethods: number
@@ -4154,7 +4062,6 @@ export namespace Prisma {
     connectionAccessAsMember?: boolean | AccountCountOutputTypeCountConnectionAccessAsMemberArgs
     connectionAccessAsMemberAccount?: boolean | AccountCountOutputTypeCountConnectionAccessAsMemberAccountArgs
     groupsMadeFor?: boolean | AccountCountOutputTypeCountGroupsMadeForArgs
-    accessAsMember?: boolean | AccountCountOutputTypeCountAccessAsMemberArgs
     developedApplications?: boolean | AccountCountOutputTypeCountDevelopedApplicationsArgs
     connections?: boolean | AccountCountOutputTypeCountConnectionsArgs
     authMethods?: boolean | AccountCountOutputTypeCountAuthMethodsArgs
@@ -4222,13 +4129,6 @@ export namespace Prisma {
    */
   export type AccountCountOutputTypeCountGroupsMadeForArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: GroupWhereInput
-  }
-
-  /**
-   * AccountCountOutputType without action
-   */
-  export type AccountCountOutputTypeCountAccessAsMemberArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: AccessWhereInput
   }
 
   /**
@@ -4385,15 +4285,11 @@ export namespace Prisma {
 
   export type AssetCountOutputType = {
     accountSpecificAccessRows: number
-    accessRows: number
-    connectionAccessRows: number
     resourceAccessConnections: number
   }
 
   export type AssetCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     accountSpecificAccessRows?: boolean | AssetCountOutputTypeCountAccountSpecificAccessRowsArgs
-    accessRows?: boolean | AssetCountOutputTypeCountAccessRowsArgs
-    connectionAccessRows?: boolean | AssetCountOutputTypeCountConnectionAccessRowsArgs
     resourceAccessConnections?: boolean | AssetCountOutputTypeCountResourceAccessConnectionsArgs
   }
 
@@ -4418,20 +4314,6 @@ export namespace Prisma {
   /**
    * AssetCountOutputType without action
    */
-  export type AssetCountOutputTypeCountAccessRowsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: AccessWhereInput
-  }
-
-  /**
-   * AssetCountOutputType without action
-   */
-  export type AssetCountOutputTypeCountConnectionAccessRowsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: AccessWhereInput
-  }
-
-  /**
-   * AssetCountOutputType without action
-   */
   export type AssetCountOutputTypeCountResourceAccessConnectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: AccessConnectionWhereInput
   }
@@ -4442,15 +4324,11 @@ export namespace Prisma {
    */
 
   export type MemberCountOutputType = {
-    accountAccessRows: number
-    memberAccessRows: number
     applicationAccessRows: number
     accountSpecificAccessRows: number
   }
 
   export type MemberCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    accountAccessRows?: boolean | MemberCountOutputTypeCountAccountAccessRowsArgs
-    memberAccessRows?: boolean | MemberCountOutputTypeCountMemberAccessRowsArgs
     applicationAccessRows?: boolean | MemberCountOutputTypeCountApplicationAccessRowsArgs
     accountSpecificAccessRows?: boolean | MemberCountOutputTypeCountAccountSpecificAccessRowsArgs
   }
@@ -4464,20 +4342,6 @@ export namespace Prisma {
      * Select specific fields to fetch from the MemberCountOutputType
      */
     select?: MemberCountOutputTypeSelect<ExtArgs> | null
-  }
-
-  /**
-   * MemberCountOutputType without action
-   */
-  export type MemberCountOutputTypeCountAccountAccessRowsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: AccessWhereInput
-  }
-
-  /**
-   * MemberCountOutputType without action
-   */
-  export type MemberCountOutputTypeCountMemberAccessRowsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: AccessWhereInput
   }
 
   /**
@@ -4542,7 +4406,6 @@ export namespace Prisma {
   export type GroupCountOutputType = {
     parentAssets: number
     parentMembers: number
-    parentAccess: number
     accountAccessRows: number
     applicationAccessRows: number
     applications: number
@@ -4552,7 +4415,6 @@ export namespace Prisma {
   export type GroupCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     parentAssets?: boolean | GroupCountOutputTypeCountParentAssetsArgs
     parentMembers?: boolean | GroupCountOutputTypeCountParentMembersArgs
-    parentAccess?: boolean | GroupCountOutputTypeCountParentAccessArgs
     accountAccessRows?: boolean | GroupCountOutputTypeCountAccountAccessRowsArgs
     applicationAccessRows?: boolean | GroupCountOutputTypeCountApplicationAccessRowsArgs
     applications?: boolean | GroupCountOutputTypeCountApplicationsArgs
@@ -4582,13 +4444,6 @@ export namespace Prisma {
    */
   export type GroupCountOutputTypeCountParentMembersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: MemberWhereInput
-  }
-
-  /**
-   * GroupCountOutputType without action
-   */
-  export type GroupCountOutputTypeCountParentAccessArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: AccessWhereInput
   }
 
   /**
@@ -4689,7 +4544,6 @@ export namespace Prisma {
   export type ApplicationCountOutputType = {
     permissionConsumers: number
     connections: number
-    accessRows: number
     accessAssignments: number
     connectionAccessRows: number
     bridge: number
@@ -4703,7 +4557,6 @@ export namespace Prisma {
   export type ApplicationCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     permissionConsumers?: boolean | ApplicationCountOutputTypeCountPermissionConsumersArgs
     connections?: boolean | ApplicationCountOutputTypeCountConnectionsArgs
-    accessRows?: boolean | ApplicationCountOutputTypeCountAccessRowsArgs
     accessAssignments?: boolean | ApplicationCountOutputTypeCountAccessAssignmentsArgs
     connectionAccessRows?: boolean | ApplicationCountOutputTypeCountConnectionAccessRowsArgs
     bridge?: boolean | ApplicationCountOutputTypeCountBridgeArgs
@@ -4737,13 +4590,6 @@ export namespace Prisma {
    */
   export type ApplicationCountOutputTypeCountConnectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ConnectionWhereInput
-  }
-
-  /**
-   * ApplicationCountOutputType without action
-   */
-  export type ApplicationCountOutputTypeCountAccessRowsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: AccessWhereInput
   }
 
   /**
@@ -4889,14 +4735,12 @@ export namespace Prisma {
 
   export type RoleCountOutputType = {
     permissionMappings: number
-    accessRows: number
     connectionAccessRows: number
     defaultForApplications: number
   }
 
   export type RoleCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     permissionMappings?: boolean | RoleCountOutputTypeCountPermissionMappingsArgs
-    accessRows?: boolean | RoleCountOutputTypeCountAccessRowsArgs
     connectionAccessRows?: boolean | RoleCountOutputTypeCountConnectionAccessRowsArgs
     defaultForApplications?: boolean | RoleCountOutputTypeCountDefaultForApplicationsArgs
   }
@@ -4917,13 +4761,6 @@ export namespace Prisma {
    */
   export type RoleCountOutputTypeCountPermissionMappingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: RolePermissionWhereInput
-  }
-
-  /**
-   * RoleCountOutputType without action
-   */
-  export type RoleCountOutputTypeCountAccessRowsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: AccessWhereInput
   }
 
   /**
@@ -5150,7 +4987,6 @@ export namespace Prisma {
     connectionAccessAsMember?: boolean | Account$connectionAccessAsMemberArgs<ExtArgs>
     connectionAccessAsMemberAccount?: boolean | Account$connectionAccessAsMemberAccountArgs<ExtArgs>
     groupsMadeFor?: boolean | Account$groupsMadeForArgs<ExtArgs>
-    accessAsMember?: boolean | Account$accessAsMemberArgs<ExtArgs>
     developedApplications?: boolean | Account$developedApplicationsArgs<ExtArgs>
     brandProfile?: boolean | Account$brandProfileArgs<ExtArgs>
     individualProfile?: boolean | Account$individualProfileArgs<ExtArgs>
@@ -5226,7 +5062,6 @@ export namespace Prisma {
     connectionAccessAsMember?: boolean | Account$connectionAccessAsMemberArgs<ExtArgs>
     connectionAccessAsMemberAccount?: boolean | Account$connectionAccessAsMemberAccountArgs<ExtArgs>
     groupsMadeFor?: boolean | Account$groupsMadeForArgs<ExtArgs>
-    accessAsMember?: boolean | Account$accessAsMemberArgs<ExtArgs>
     developedApplications?: boolean | Account$developedApplicationsArgs<ExtArgs>
     brandProfile?: boolean | Account$brandProfileArgs<ExtArgs>
     individualProfile?: boolean | Account$individualProfileArgs<ExtArgs>
@@ -5268,7 +5103,6 @@ export namespace Prisma {
       connectionAccessAsMember: Prisma.$AccessConnectionPayload<ExtArgs>[]
       connectionAccessAsMemberAccount: Prisma.$AccessConnectionPayload<ExtArgs>[]
       groupsMadeFor: Prisma.$GroupPayload<ExtArgs>[]
-      accessAsMember: Prisma.$AccessPayload<ExtArgs>[]
       developedApplications: Prisma.$ApplicationPayload<ExtArgs>[]
       brandProfile: Prisma.$AccountTypeBrandPayload<ExtArgs> | null
       individualProfile: Prisma.$AccountTypeIndividualPayload<ExtArgs> | null
@@ -5704,7 +5538,6 @@ export namespace Prisma {
     connectionAccessAsMember<T extends Account$connectionAccessAsMemberArgs<ExtArgs> = {}>(args?: Subset<T, Account$connectionAccessAsMemberArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessConnectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     connectionAccessAsMemberAccount<T extends Account$connectionAccessAsMemberAccountArgs<ExtArgs> = {}>(args?: Subset<T, Account$connectionAccessAsMemberAccountArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessConnectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     groupsMadeFor<T extends Account$groupsMadeForArgs<ExtArgs> = {}>(args?: Subset<T, Account$groupsMadeForArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    accessAsMember<T extends Account$accessAsMemberArgs<ExtArgs> = {}>(args?: Subset<T, Account$accessAsMemberArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     developedApplications<T extends Account$developedApplicationsArgs<ExtArgs> = {}>(args?: Subset<T, Account$developedApplicationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     brandProfile<T extends Account$brandProfileArgs<ExtArgs> = {}>(args?: Subset<T, Account$brandProfileArgs<ExtArgs>>): Prisma__AccountTypeBrandClient<$Result.GetResult<Prisma.$AccountTypeBrandPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     individualProfile<T extends Account$individualProfileArgs<ExtArgs> = {}>(args?: Subset<T, Account$individualProfileArgs<ExtArgs>>): Prisma__AccountTypeIndividualClient<$Result.GetResult<Prisma.$AccountTypeIndividualPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -6286,30 +6119,6 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: GroupScalarFieldEnum | GroupScalarFieldEnum[]
-  }
-
-  /**
-   * Account.accessAsMember
-   */
-  export type Account$accessAsMemberArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Access
-     */
-    select?: AccessSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Access
-     */
-    omit?: AccessOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AccessInclude<ExtArgs> | null
-    where?: AccessWhereInput
-    orderBy?: AccessOrderByWithRelationInput | AccessOrderByWithRelationInput[]
-    cursor?: AccessWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: AccessScalarFieldEnum | AccessScalarFieldEnum[]
   }
 
   /**
@@ -8157,8 +7966,6 @@ export namespace Prisma {
     childAccount?: boolean | Asset$childAccountArgs<ExtArgs>
     childConnection?: boolean | Asset$childConnectionArgs<ExtArgs>
     accountSpecificAccessRows?: boolean | Asset$accountSpecificAccessRowsArgs<ExtArgs>
-    accessRows?: boolean | Asset$accessRowsArgs<ExtArgs>
-    connectionAccessRows?: boolean | Asset$connectionAccessRowsArgs<ExtArgs>
     resourceAccessConnections?: boolean | Asset$resourceAccessConnectionsArgs<ExtArgs>
     _count?: boolean | AssetCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["asset"]>
@@ -8202,8 +8009,6 @@ export namespace Prisma {
     childAccount?: boolean | Asset$childAccountArgs<ExtArgs>
     childConnection?: boolean | Asset$childConnectionArgs<ExtArgs>
     accountSpecificAccessRows?: boolean | Asset$accountSpecificAccessRowsArgs<ExtArgs>
-    accessRows?: boolean | Asset$accessRowsArgs<ExtArgs>
-    connectionAccessRows?: boolean | Asset$connectionAccessRowsArgs<ExtArgs>
     resourceAccessConnections?: boolean | Asset$resourceAccessConnectionsArgs<ExtArgs>
     _count?: boolean | AssetCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -8225,8 +8030,6 @@ export namespace Prisma {
       childAccount: Prisma.$AccountPayload<ExtArgs> | null
       childConnection: Prisma.$ConnectionPayload<ExtArgs> | null
       accountSpecificAccessRows: Prisma.$AccessAccountPayload<ExtArgs>[]
-      accessRows: Prisma.$AccessPayload<ExtArgs>[]
-      connectionAccessRows: Prisma.$AccessPayload<ExtArgs>[]
       resourceAccessConnections: Prisma.$AccessConnectionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -8634,8 +8437,6 @@ export namespace Prisma {
     childAccount<T extends Asset$childAccountArgs<ExtArgs> = {}>(args?: Subset<T, Asset$childAccountArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     childConnection<T extends Asset$childConnectionArgs<ExtArgs> = {}>(args?: Subset<T, Asset$childConnectionArgs<ExtArgs>>): Prisma__ConnectionClient<$Result.GetResult<Prisma.$ConnectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     accountSpecificAccessRows<T extends Asset$accountSpecificAccessRowsArgs<ExtArgs> = {}>(args?: Subset<T, Asset$accountSpecificAccessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    accessRows<T extends Asset$accessRowsArgs<ExtArgs> = {}>(args?: Subset<T, Asset$accessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    connectionAccessRows<T extends Asset$connectionAccessRowsArgs<ExtArgs> = {}>(args?: Subset<T, Asset$connectionAccessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     resourceAccessConnections<T extends Asset$resourceAccessConnectionsArgs<ExtArgs> = {}>(args?: Subset<T, Asset$resourceAccessConnectionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessConnectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -9135,54 +8936,6 @@ export namespace Prisma {
   }
 
   /**
-   * Asset.accessRows
-   */
-  export type Asset$accessRowsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Access
-     */
-    select?: AccessSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Access
-     */
-    omit?: AccessOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AccessInclude<ExtArgs> | null
-    where?: AccessWhereInput
-    orderBy?: AccessOrderByWithRelationInput | AccessOrderByWithRelationInput[]
-    cursor?: AccessWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: AccessScalarFieldEnum | AccessScalarFieldEnum[]
-  }
-
-  /**
-   * Asset.connectionAccessRows
-   */
-  export type Asset$connectionAccessRowsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Access
-     */
-    select?: AccessSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Access
-     */
-    omit?: AccessOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AccessInclude<ExtArgs> | null
-    where?: AccessWhereInput
-    orderBy?: AccessOrderByWithRelationInput | AccessOrderByWithRelationInput[]
-    cursor?: AccessWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: AccessScalarFieldEnum | AccessScalarFieldEnum[]
-  }
-
-  /**
    * Asset.resourceAccessConnections
    */
   export type Asset$resourceAccessConnectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -9403,8 +9156,6 @@ export namespace Prisma {
     addedOn?: boolean
     parentGroup?: boolean | GroupDefaultArgs<ExtArgs>
     individualProfile?: boolean | AccountTypeIndividualDefaultArgs<ExtArgs>
-    accountAccessRows?: boolean | Member$accountAccessRowsArgs<ExtArgs>
-    memberAccessRows?: boolean | Member$memberAccessRowsArgs<ExtArgs>
     applicationAccessRows?: boolean | Member$applicationAccessRowsArgs<ExtArgs>
     accountSpecificAccessRows?: boolean | Member$accountSpecificAccessRowsArgs<ExtArgs>
     _count?: boolean | MemberCountOutputTypeDefaultArgs<ExtArgs>
@@ -9448,8 +9199,6 @@ export namespace Prisma {
   export type MemberInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     parentGroup?: boolean | GroupDefaultArgs<ExtArgs>
     individualProfile?: boolean | AccountTypeIndividualDefaultArgs<ExtArgs>
-    accountAccessRows?: boolean | Member$accountAccessRowsArgs<ExtArgs>
-    memberAccessRows?: boolean | Member$memberAccessRowsArgs<ExtArgs>
     applicationAccessRows?: boolean | Member$applicationAccessRowsArgs<ExtArgs>
     accountSpecificAccessRows?: boolean | Member$accountSpecificAccessRowsArgs<ExtArgs>
     _count?: boolean | MemberCountOutputTypeDefaultArgs<ExtArgs>
@@ -9468,8 +9217,6 @@ export namespace Prisma {
     objects: {
       parentGroup: Prisma.$GroupPayload<ExtArgs>
       individualProfile: Prisma.$AccountTypeIndividualPayload<ExtArgs>
-      accountAccessRows: Prisma.$AccessPayload<ExtArgs>[]
-      memberAccessRows: Prisma.$AccessPayload<ExtArgs>[]
       applicationAccessRows: Prisma.$AccessApplicationPayload<ExtArgs>[]
       accountSpecificAccessRows: Prisma.$AccessAccountPayload<ExtArgs>[]
     }
@@ -9877,8 +9624,6 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     parentGroup<T extends GroupDefaultArgs<ExtArgs> = {}>(args?: Subset<T, GroupDefaultArgs<ExtArgs>>): Prisma__GroupClient<$Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     individualProfile<T extends AccountTypeIndividualDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AccountTypeIndividualDefaultArgs<ExtArgs>>): Prisma__AccountTypeIndividualClient<$Result.GetResult<Prisma.$AccountTypeIndividualPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    accountAccessRows<T extends Member$accountAccessRowsArgs<ExtArgs> = {}>(args?: Subset<T, Member$accountAccessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    memberAccessRows<T extends Member$memberAccessRowsArgs<ExtArgs> = {}>(args?: Subset<T, Member$memberAccessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     applicationAccessRows<T extends Member$applicationAccessRowsArgs<ExtArgs> = {}>(args?: Subset<T, Member$applicationAccessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     accountSpecificAccessRows<T extends Member$accountSpecificAccessRowsArgs<ExtArgs> = {}>(args?: Subset<T, Member$accountSpecificAccessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
@@ -10315,54 +10060,6 @@ export namespace Prisma {
      * Limit how many Members to delete.
      */
     limit?: number
-  }
-
-  /**
-   * Member.accountAccessRows
-   */
-  export type Member$accountAccessRowsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Access
-     */
-    select?: AccessSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Access
-     */
-    omit?: AccessOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AccessInclude<ExtArgs> | null
-    where?: AccessWhereInput
-    orderBy?: AccessOrderByWithRelationInput | AccessOrderByWithRelationInput[]
-    cursor?: AccessWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: AccessScalarFieldEnum | AccessScalarFieldEnum[]
-  }
-
-  /**
-   * Member.memberAccessRows
-   */
-  export type Member$memberAccessRowsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Access
-     */
-    select?: AccessSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Access
-     */
-    omit?: AccessOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AccessInclude<ExtArgs> | null
-    where?: AccessWhereInput
-    orderBy?: AccessOrderByWithRelationInput | AccessOrderByWithRelationInput[]
-    cursor?: AccessWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: AccessScalarFieldEnum | AccessScalarFieldEnum[]
   }
 
   /**
@@ -13910,7 +13607,6 @@ export namespace Prisma {
     madeForAccount?: boolean | Group$madeForAccountArgs<ExtArgs>
     parentAssets?: boolean | Group$parentAssetsArgs<ExtArgs>
     parentMembers?: boolean | Group$parentMembersArgs<ExtArgs>
-    parentAccess?: boolean | Group$parentAccessArgs<ExtArgs>
     accountAccessRows?: boolean | Group$accountAccessRowsArgs<ExtArgs>
     applicationAccessRows?: boolean | Group$applicationAccessRowsArgs<ExtArgs>
     applications?: boolean | Group$applicationsArgs<ExtArgs>
@@ -13943,7 +13639,6 @@ export namespace Prisma {
     madeForAccount?: boolean | Group$madeForAccountArgs<ExtArgs>
     parentAssets?: boolean | Group$parentAssetsArgs<ExtArgs>
     parentMembers?: boolean | Group$parentMembersArgs<ExtArgs>
-    parentAccess?: boolean | Group$parentAccessArgs<ExtArgs>
     accountAccessRows?: boolean | Group$accountAccessRowsArgs<ExtArgs>
     applicationAccessRows?: boolean | Group$applicationAccessRowsArgs<ExtArgs>
     applications?: boolean | Group$applicationsArgs<ExtArgs>
@@ -13963,7 +13658,6 @@ export namespace Prisma {
       madeForAccount: Prisma.$AccountPayload<ExtArgs> | null
       parentAssets: Prisma.$AssetPayload<ExtArgs>[]
       parentMembers: Prisma.$MemberPayload<ExtArgs>[]
-      parentAccess: Prisma.$AccessPayload<ExtArgs>[]
       accountAccessRows: Prisma.$AccessAccountPayload<ExtArgs>[]
       applicationAccessRows: Prisma.$AccessApplicationPayload<ExtArgs>[]
       applications: Prisma.$ApplicationPayload<ExtArgs>[]
@@ -14370,7 +14064,6 @@ export namespace Prisma {
     madeForAccount<T extends Group$madeForAccountArgs<ExtArgs> = {}>(args?: Subset<T, Group$madeForAccountArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     parentAssets<T extends Group$parentAssetsArgs<ExtArgs> = {}>(args?: Subset<T, Group$parentAssetsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     parentMembers<T extends Group$parentMembersArgs<ExtArgs> = {}>(args?: Subset<T, Group$parentMembersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    parentAccess<T extends Group$parentAccessArgs<ExtArgs> = {}>(args?: Subset<T, Group$parentAccessArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     accountAccessRows<T extends Group$accountAccessRowsArgs<ExtArgs> = {}>(args?: Subset<T, Group$accountAccessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     applicationAccessRows<T extends Group$applicationAccessRowsArgs<ExtArgs> = {}>(args?: Subset<T, Group$applicationAccessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     applications<T extends Group$applicationsArgs<ExtArgs> = {}>(args?: Subset<T, Group$applicationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -14872,30 +14565,6 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: MemberScalarFieldEnum | MemberScalarFieldEnum[]
-  }
-
-  /**
-   * Group.parentAccess
-   */
-  export type Group$parentAccessArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Access
-     */
-    select?: AccessSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Access
-     */
-    omit?: AccessOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AccessInclude<ExtArgs> | null
-    where?: AccessWhereInput
-    orderBy?: AccessOrderByWithRelationInput | AccessOrderByWithRelationInput[]
-    cursor?: AccessWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: AccessScalarFieldEnum | AccessScalarFieldEnum[]
   }
 
   /**
@@ -29358,7 +29027,6 @@ export namespace Prisma {
     provider?: boolean | Application$providerArgs<ExtArgs>
     defaultRole?: boolean | Application$defaultRoleArgs<ExtArgs>
     connections?: boolean | Application$connectionsArgs<ExtArgs>
-    accessRows?: boolean | Application$accessRowsArgs<ExtArgs>
     accessAssignments?: boolean | Application$accessAssignmentsArgs<ExtArgs>
     connectionAccessRows?: boolean | Application$connectionAccessRowsArgs<ExtArgs>
     bridge?: boolean | Application$bridgeArgs<ExtArgs>
@@ -29455,7 +29123,6 @@ export namespace Prisma {
     provider?: boolean | Application$providerArgs<ExtArgs>
     defaultRole?: boolean | Application$defaultRoleArgs<ExtArgs>
     connections?: boolean | Application$connectionsArgs<ExtArgs>
-    accessRows?: boolean | Application$accessRowsArgs<ExtArgs>
     accessAssignments?: boolean | Application$accessAssignmentsArgs<ExtArgs>
     connectionAccessRows?: boolean | Application$connectionAccessRowsArgs<ExtArgs>
     bridge?: boolean | Application$bridgeArgs<ExtArgs>
@@ -29491,7 +29158,6 @@ export namespace Prisma {
       provider: Prisma.$ApplicationProviderPayload<ExtArgs> | null
       defaultRole: Prisma.$RolePayload<ExtArgs> | null
       connections: Prisma.$ConnectionPayload<ExtArgs>[]
-      accessRows: Prisma.$AccessPayload<ExtArgs>[]
       accessAssignments: Prisma.$AccessApplicationPayload<ExtArgs>[]
       connectionAccessRows: Prisma.$AccessConnectionPayload<ExtArgs>[]
       bridge: Prisma.$ApplicationBridgePayload<ExtArgs>[]
@@ -29922,7 +29588,6 @@ export namespace Prisma {
     provider<T extends Application$providerArgs<ExtArgs> = {}>(args?: Subset<T, Application$providerArgs<ExtArgs>>): Prisma__ApplicationProviderClient<$Result.GetResult<Prisma.$ApplicationProviderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     defaultRole<T extends Application$defaultRoleArgs<ExtArgs> = {}>(args?: Subset<T, Application$defaultRoleArgs<ExtArgs>>): Prisma__RoleClient<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     connections<T extends Application$connectionsArgs<ExtArgs> = {}>(args?: Subset<T, Application$connectionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConnectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    accessRows<T extends Application$accessRowsArgs<ExtArgs> = {}>(args?: Subset<T, Application$accessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     accessAssignments<T extends Application$accessAssignmentsArgs<ExtArgs> = {}>(args?: Subset<T, Application$accessAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     connectionAccessRows<T extends Application$connectionAccessRowsArgs<ExtArgs> = {}>(args?: Subset<T, Application$connectionAccessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessConnectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     bridge<T extends Application$bridgeArgs<ExtArgs> = {}>(args?: Subset<T, Application$bridgeArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationBridgePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -30501,30 +30166,6 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ConnectionScalarFieldEnum | ConnectionScalarFieldEnum[]
-  }
-
-  /**
-   * Application.accessRows
-   */
-  export type Application$accessRowsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Access
-     */
-    select?: AccessSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Access
-     */
-    omit?: AccessOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AccessInclude<ExtArgs> | null
-    where?: AccessWhereInput
-    orderBy?: AccessOrderByWithRelationInput | AccessOrderByWithRelationInput[]
-    cursor?: AccessWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: AccessScalarFieldEnum | AccessScalarFieldEnum[]
   }
 
   /**
@@ -31946,1241 +31587,6 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: ApplicationDevlogInclude<ExtArgs> | null
-  }
-
-
-  /**
-   * Model Access
-   */
-
-  export type AggregateAccess = {
-    _count: AccessCountAggregateOutputType | null
-    _min: AccessMinAggregateOutputType | null
-    _max: AccessMaxAggregateOutputType | null
-  }
-
-  export type AccessMinAggregateOutputType = {
-    id: string | null
-    memberId: string | null
-    memberAccountId: string | null
-    assetId: string | null
-    assetConnectionId: string | null
-    accessApplicationId: string | null
-    isTemporary: Date | null
-    parentAccountId: string | null
-    roleId: string | null
-    status: string | null
-    assignedOn: Date | null
-  }
-
-  export type AccessMaxAggregateOutputType = {
-    id: string | null
-    memberId: string | null
-    memberAccountId: string | null
-    assetId: string | null
-    assetConnectionId: string | null
-    accessApplicationId: string | null
-    isTemporary: Date | null
-    parentAccountId: string | null
-    roleId: string | null
-    status: string | null
-    assignedOn: Date | null
-  }
-
-  export type AccessCountAggregateOutputType = {
-    id: number
-    memberId: number
-    memberAccountId: number
-    assetId: number
-    assetConnectionId: number
-    accessApplicationId: number
-    isTemporary: number
-    parentAccountId: number
-    roleId: number
-    status: number
-    assignedOn: number
-    _all: number
-  }
-
-
-  export type AccessMinAggregateInputType = {
-    id?: true
-    memberId?: true
-    memberAccountId?: true
-    assetId?: true
-    assetConnectionId?: true
-    accessApplicationId?: true
-    isTemporary?: true
-    parentAccountId?: true
-    roleId?: true
-    status?: true
-    assignedOn?: true
-  }
-
-  export type AccessMaxAggregateInputType = {
-    id?: true
-    memberId?: true
-    memberAccountId?: true
-    assetId?: true
-    assetConnectionId?: true
-    accessApplicationId?: true
-    isTemporary?: true
-    parentAccountId?: true
-    roleId?: true
-    status?: true
-    assignedOn?: true
-  }
-
-  export type AccessCountAggregateInputType = {
-    id?: true
-    memberId?: true
-    memberAccountId?: true
-    assetId?: true
-    assetConnectionId?: true
-    accessApplicationId?: true
-    isTemporary?: true
-    parentAccountId?: true
-    roleId?: true
-    status?: true
-    assignedOn?: true
-    _all?: true
-  }
-
-  export type AccessAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which Access to aggregate.
-     */
-    where?: AccessWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of Accesses to fetch.
-     */
-    orderBy?: AccessOrderByWithRelationInput | AccessOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the start position
-     */
-    cursor?: AccessWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` Accesses from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` Accesses.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Count returned Accesses
-    **/
-    _count?: true | AccessCountAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the minimum value
-    **/
-    _min?: AccessMinAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the maximum value
-    **/
-    _max?: AccessMaxAggregateInputType
-  }
-
-  export type GetAccessAggregateType<T extends AccessAggregateArgs> = {
-        [P in keyof T & keyof AggregateAccess]: P extends '_count' | 'count'
-      ? T[P] extends true
-        ? number
-        : GetScalarType<T[P], AggregateAccess[P]>
-      : GetScalarType<T[P], AggregateAccess[P]>
-  }
-
-
-
-
-  export type AccessGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: AccessWhereInput
-    orderBy?: AccessOrderByWithAggregationInput | AccessOrderByWithAggregationInput[]
-    by: AccessScalarFieldEnum[] | AccessScalarFieldEnum
-    having?: AccessScalarWhereWithAggregatesInput
-    take?: number
-    skip?: number
-    _count?: AccessCountAggregateInputType | true
-    _min?: AccessMinAggregateInputType
-    _max?: AccessMaxAggregateInputType
-  }
-
-  export type AccessGroupByOutputType = {
-    id: string
-    memberId: string
-    memberAccountId: string
-    assetId: string
-    assetConnectionId: string | null
-    accessApplicationId: string | null
-    isTemporary: Date | null
-    parentAccountId: string
-    roleId: string
-    status: string
-    assignedOn: Date
-    _count: AccessCountAggregateOutputType | null
-    _min: AccessMinAggregateOutputType | null
-    _max: AccessMaxAggregateOutputType | null
-  }
-
-  type GetAccessGroupByPayload<T extends AccessGroupByArgs> = Prisma.PrismaPromise<
-    Array<
-      PickEnumerable<AccessGroupByOutputType, T['by']> &
-        {
-          [P in ((keyof T) & (keyof AccessGroupByOutputType))]: P extends '_count'
-            ? T[P] extends boolean
-              ? number
-              : GetScalarType<T[P], AccessGroupByOutputType[P]>
-            : GetScalarType<T[P], AccessGroupByOutputType[P]>
-        }
-      >
-    >
-
-
-  export type AccessSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    memberId?: boolean
-    memberAccountId?: boolean
-    assetId?: boolean
-    assetConnectionId?: boolean
-    accessApplicationId?: boolean
-    isTemporary?: boolean
-    parentAccountId?: boolean
-    roleId?: boolean
-    status?: boolean
-    assignedOn?: boolean
-    member?: boolean | MemberDefaultArgs<ExtArgs>
-    memberAccountScope?: boolean | MemberDefaultArgs<ExtArgs>
-    memberAccount?: boolean | AccountDefaultArgs<ExtArgs>
-    asset?: boolean | AssetDefaultArgs<ExtArgs>
-    assetConnection?: boolean | Access$assetConnectionArgs<ExtArgs>
-    parentGroup?: boolean | GroupDefaultArgs<ExtArgs>
-    role?: boolean | RoleDefaultArgs<ExtArgs>
-    accessApplication?: boolean | Access$accessApplicationArgs<ExtArgs>
-  }, ExtArgs["result"]["access"]>
-
-  export type AccessSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    memberId?: boolean
-    memberAccountId?: boolean
-    assetId?: boolean
-    assetConnectionId?: boolean
-    accessApplicationId?: boolean
-    isTemporary?: boolean
-    parentAccountId?: boolean
-    roleId?: boolean
-    status?: boolean
-    assignedOn?: boolean
-    member?: boolean | MemberDefaultArgs<ExtArgs>
-    memberAccountScope?: boolean | MemberDefaultArgs<ExtArgs>
-    memberAccount?: boolean | AccountDefaultArgs<ExtArgs>
-    asset?: boolean | AssetDefaultArgs<ExtArgs>
-    assetConnection?: boolean | Access$assetConnectionArgs<ExtArgs>
-    parentGroup?: boolean | GroupDefaultArgs<ExtArgs>
-    role?: boolean | RoleDefaultArgs<ExtArgs>
-    accessApplication?: boolean | Access$accessApplicationArgs<ExtArgs>
-  }, ExtArgs["result"]["access"]>
-
-  export type AccessSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    memberId?: boolean
-    memberAccountId?: boolean
-    assetId?: boolean
-    assetConnectionId?: boolean
-    accessApplicationId?: boolean
-    isTemporary?: boolean
-    parentAccountId?: boolean
-    roleId?: boolean
-    status?: boolean
-    assignedOn?: boolean
-    member?: boolean | MemberDefaultArgs<ExtArgs>
-    memberAccountScope?: boolean | MemberDefaultArgs<ExtArgs>
-    memberAccount?: boolean | AccountDefaultArgs<ExtArgs>
-    asset?: boolean | AssetDefaultArgs<ExtArgs>
-    assetConnection?: boolean | Access$assetConnectionArgs<ExtArgs>
-    parentGroup?: boolean | GroupDefaultArgs<ExtArgs>
-    role?: boolean | RoleDefaultArgs<ExtArgs>
-    accessApplication?: boolean | Access$accessApplicationArgs<ExtArgs>
-  }, ExtArgs["result"]["access"]>
-
-  export type AccessSelectScalar = {
-    id?: boolean
-    memberId?: boolean
-    memberAccountId?: boolean
-    assetId?: boolean
-    assetConnectionId?: boolean
-    accessApplicationId?: boolean
-    isTemporary?: boolean
-    parentAccountId?: boolean
-    roleId?: boolean
-    status?: boolean
-    assignedOn?: boolean
-  }
-
-  export type AccessOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "memberId" | "memberAccountId" | "assetId" | "assetConnectionId" | "accessApplicationId" | "isTemporary" | "parentAccountId" | "roleId" | "status" | "assignedOn", ExtArgs["result"]["access"]>
-  export type AccessInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    member?: boolean | MemberDefaultArgs<ExtArgs>
-    memberAccountScope?: boolean | MemberDefaultArgs<ExtArgs>
-    memberAccount?: boolean | AccountDefaultArgs<ExtArgs>
-    asset?: boolean | AssetDefaultArgs<ExtArgs>
-    assetConnection?: boolean | Access$assetConnectionArgs<ExtArgs>
-    parentGroup?: boolean | GroupDefaultArgs<ExtArgs>
-    role?: boolean | RoleDefaultArgs<ExtArgs>
-    accessApplication?: boolean | Access$accessApplicationArgs<ExtArgs>
-  }
-  export type AccessIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    member?: boolean | MemberDefaultArgs<ExtArgs>
-    memberAccountScope?: boolean | MemberDefaultArgs<ExtArgs>
-    memberAccount?: boolean | AccountDefaultArgs<ExtArgs>
-    asset?: boolean | AssetDefaultArgs<ExtArgs>
-    assetConnection?: boolean | Access$assetConnectionArgs<ExtArgs>
-    parentGroup?: boolean | GroupDefaultArgs<ExtArgs>
-    role?: boolean | RoleDefaultArgs<ExtArgs>
-    accessApplication?: boolean | Access$accessApplicationArgs<ExtArgs>
-  }
-  export type AccessIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    member?: boolean | MemberDefaultArgs<ExtArgs>
-    memberAccountScope?: boolean | MemberDefaultArgs<ExtArgs>
-    memberAccount?: boolean | AccountDefaultArgs<ExtArgs>
-    asset?: boolean | AssetDefaultArgs<ExtArgs>
-    assetConnection?: boolean | Access$assetConnectionArgs<ExtArgs>
-    parentGroup?: boolean | GroupDefaultArgs<ExtArgs>
-    role?: boolean | RoleDefaultArgs<ExtArgs>
-    accessApplication?: boolean | Access$accessApplicationArgs<ExtArgs>
-  }
-
-  export type $AccessPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "Access"
-    objects: {
-      member: Prisma.$MemberPayload<ExtArgs>
-      memberAccountScope: Prisma.$MemberPayload<ExtArgs>
-      memberAccount: Prisma.$AccountPayload<ExtArgs>
-      asset: Prisma.$AssetPayload<ExtArgs>
-      assetConnection: Prisma.$AssetPayload<ExtArgs> | null
-      parentGroup: Prisma.$GroupPayload<ExtArgs>
-      role: Prisma.$RolePayload<ExtArgs>
-      accessApplication: Prisma.$ApplicationPayload<ExtArgs> | null
-    }
-    scalars: $Extensions.GetPayloadResult<{
-      id: string
-      memberId: string
-      memberAccountId: string
-      assetId: string
-      assetConnectionId: string | null
-      accessApplicationId: string | null
-      isTemporary: Date | null
-      parentAccountId: string
-      roleId: string
-      status: string
-      assignedOn: Date
-    }, ExtArgs["result"]["access"]>
-    composites: {}
-  }
-
-  type AccessGetPayload<S extends boolean | null | undefined | AccessDefaultArgs> = $Result.GetResult<Prisma.$AccessPayload, S>
-
-  type AccessCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<AccessFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: AccessCountAggregateInputType | true
-    }
-
-  export interface AccessDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Access'], meta: { name: 'Access' } }
-    /**
-     * Find zero or one Access that matches the filter.
-     * @param {AccessFindUniqueArgs} args - Arguments to find a Access
-     * @example
-     * // Get one Access
-     * const access = await prisma.access.findUnique({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUnique<T extends AccessFindUniqueArgs>(args: SelectSubset<T, AccessFindUniqueArgs<ExtArgs>>): Prisma__AccessClient<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find one Access that matches the filter or throw an error with `error.code='P2025'`
-     * if no matches were found.
-     * @param {AccessFindUniqueOrThrowArgs} args - Arguments to find a Access
-     * @example
-     * // Get one Access
-     * const access = await prisma.access.findUniqueOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUniqueOrThrow<T extends AccessFindUniqueOrThrowArgs>(args: SelectSubset<T, AccessFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AccessClient<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first Access that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {AccessFindFirstArgs} args - Arguments to find a Access
-     * @example
-     * // Get one Access
-     * const access = await prisma.access.findFirst({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirst<T extends AccessFindFirstArgs>(args?: SelectSubset<T, AccessFindFirstArgs<ExtArgs>>): Prisma__AccessClient<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first Access that matches the filter or
-     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {AccessFindFirstOrThrowArgs} args - Arguments to find a Access
-     * @example
-     * // Get one Access
-     * const access = await prisma.access.findFirstOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirstOrThrow<T extends AccessFindFirstOrThrowArgs>(args?: SelectSubset<T, AccessFindFirstOrThrowArgs<ExtArgs>>): Prisma__AccessClient<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find zero or more Accesses that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {AccessFindManyArgs} args - Arguments to filter and select certain fields only.
-     * @example
-     * // Get all Accesses
-     * const accesses = await prisma.access.findMany()
-     * 
-     * // Get first 10 Accesses
-     * const accesses = await prisma.access.findMany({ take: 10 })
-     * 
-     * // Only select the `id`
-     * const accessWithIdOnly = await prisma.access.findMany({ select: { id: true } })
-     * 
-     */
-    findMany<T extends AccessFindManyArgs>(args?: SelectSubset<T, AccessFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
-
-    /**
-     * Create a Access.
-     * @param {AccessCreateArgs} args - Arguments to create a Access.
-     * @example
-     * // Create one Access
-     * const Access = await prisma.access.create({
-     *   data: {
-     *     // ... data to create a Access
-     *   }
-     * })
-     * 
-     */
-    create<T extends AccessCreateArgs>(args: SelectSubset<T, AccessCreateArgs<ExtArgs>>): Prisma__AccessClient<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Create many Accesses.
-     * @param {AccessCreateManyArgs} args - Arguments to create many Accesses.
-     * @example
-     * // Create many Accesses
-     * const access = await prisma.access.createMany({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     *     
-     */
-    createMany<T extends AccessCreateManyArgs>(args?: SelectSubset<T, AccessCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create many Accesses and returns the data saved in the database.
-     * @param {AccessCreateManyAndReturnArgs} args - Arguments to create many Accesses.
-     * @example
-     * // Create many Accesses
-     * const access = await prisma.access.createManyAndReturn({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Create many Accesses and only return the `id`
-     * const accessWithIdOnly = await prisma.access.createManyAndReturn({
-     *   select: { id: true },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    createManyAndReturn<T extends AccessCreateManyAndReturnArgs>(args?: SelectSubset<T, AccessCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Delete a Access.
-     * @param {AccessDeleteArgs} args - Arguments to delete one Access.
-     * @example
-     * // Delete one Access
-     * const Access = await prisma.access.delete({
-     *   where: {
-     *     // ... filter to delete one Access
-     *   }
-     * })
-     * 
-     */
-    delete<T extends AccessDeleteArgs>(args: SelectSubset<T, AccessDeleteArgs<ExtArgs>>): Prisma__AccessClient<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Update one Access.
-     * @param {AccessUpdateArgs} args - Arguments to update one Access.
-     * @example
-     * // Update one Access
-     * const access = await prisma.access.update({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    update<T extends AccessUpdateArgs>(args: SelectSubset<T, AccessUpdateArgs<ExtArgs>>): Prisma__AccessClient<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Delete zero or more Accesses.
-     * @param {AccessDeleteManyArgs} args - Arguments to filter Accesses to delete.
-     * @example
-     * // Delete a few Accesses
-     * const { count } = await prisma.access.deleteMany({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     * 
-     */
-    deleteMany<T extends AccessDeleteManyArgs>(args?: SelectSubset<T, AccessDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more Accesses.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {AccessUpdateManyArgs} args - Arguments to update one or more rows.
-     * @example
-     * // Update many Accesses
-     * const access = await prisma.access.updateMany({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    updateMany<T extends AccessUpdateManyArgs>(args: SelectSubset<T, AccessUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more Accesses and returns the data updated in the database.
-     * @param {AccessUpdateManyAndReturnArgs} args - Arguments to update many Accesses.
-     * @example
-     * // Update many Accesses
-     * const access = await prisma.access.updateManyAndReturn({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Update zero or more Accesses and only return the `id`
-     * const accessWithIdOnly = await prisma.access.updateManyAndReturn({
-     *   select: { id: true },
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    updateManyAndReturn<T extends AccessUpdateManyAndReturnArgs>(args: SelectSubset<T, AccessUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Create or update one Access.
-     * @param {AccessUpsertArgs} args - Arguments to update or create a Access.
-     * @example
-     * // Update or create a Access
-     * const access = await prisma.access.upsert({
-     *   create: {
-     *     // ... data to create a Access
-     *   },
-     *   update: {
-     *     // ... in case it already exists, update
-     *   },
-     *   where: {
-     *     // ... the filter for the Access we want to update
-     *   }
-     * })
-     */
-    upsert<T extends AccessUpsertArgs>(args: SelectSubset<T, AccessUpsertArgs<ExtArgs>>): Prisma__AccessClient<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-
-    /**
-     * Count the number of Accesses.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {AccessCountArgs} args - Arguments to filter Accesses to count.
-     * @example
-     * // Count the number of Accesses
-     * const count = await prisma.access.count({
-     *   where: {
-     *     // ... the filter for the Accesses we want to count
-     *   }
-     * })
-    **/
-    count<T extends AccessCountArgs>(
-      args?: Subset<T, AccessCountArgs>,
-    ): Prisma.PrismaPromise<
-      T extends $Utils.Record<'select', any>
-        ? T['select'] extends true
-          ? number
-          : GetScalarType<T['select'], AccessCountAggregateOutputType>
-        : number
-    >
-
-    /**
-     * Allows you to perform aggregations operations on a Access.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {AccessAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
-     * @example
-     * // Ordered by age ascending
-     * // Where email contains prisma.io
-     * // Limited to the 10 users
-     * const aggregations = await prisma.user.aggregate({
-     *   _avg: {
-     *     age: true,
-     *   },
-     *   where: {
-     *     email: {
-     *       contains: "prisma.io",
-     *     },
-     *   },
-     *   orderBy: {
-     *     age: "asc",
-     *   },
-     *   take: 10,
-     * })
-    **/
-    aggregate<T extends AccessAggregateArgs>(args: Subset<T, AccessAggregateArgs>): Prisma.PrismaPromise<GetAccessAggregateType<T>>
-
-    /**
-     * Group by Access.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {AccessGroupByArgs} args - Group by arguments.
-     * @example
-     * // Group by city, order by createdAt, get count
-     * const result = await prisma.user.groupBy({
-     *   by: ['city', 'createdAt'],
-     *   orderBy: {
-     *     createdAt: true
-     *   },
-     *   _count: {
-     *     _all: true
-     *   },
-     * })
-     * 
-    **/
-    groupBy<
-      T extends AccessGroupByArgs,
-      HasSelectOrTake extends Or<
-        Extends<'skip', Keys<T>>,
-        Extends<'take', Keys<T>>
-      >,
-      OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: AccessGroupByArgs['orderBy'] }
-        : { orderBy?: AccessGroupByArgs['orderBy'] },
-      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
-      ByFields extends MaybeTupleToUnion<T['by']>,
-      ByValid extends Has<ByFields, OrderFields>,
-      HavingFields extends GetHavingFields<T['having']>,
-      HavingValid extends Has<ByFields, HavingFields>,
-      ByEmpty extends T['by'] extends never[] ? True : False,
-      InputErrors extends ByEmpty extends True
-      ? `Error: "by" must not be empty.`
-      : HavingValid extends False
-      ? {
-          [P in HavingFields]: P extends ByFields
-            ? never
-            : P extends string
-            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
-            : [
-                Error,
-                'Field ',
-                P,
-                ` in "having" needs to be provided in "by"`,
-              ]
-        }[HavingFields]
-      : 'take' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "take", you also need to provide "orderBy"'
-      : 'skip' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "skip", you also need to provide "orderBy"'
-      : ByValid extends True
-      ? {}
-      : {
-          [P in OrderFields]: P extends ByFields
-            ? never
-            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-        }[OrderFields]
-    >(args: SubsetIntersection<T, AccessGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAccessGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
-  /**
-   * Fields of the Access model
-   */
-  readonly fields: AccessFieldRefs;
-  }
-
-  /**
-   * The delegate class that acts as a "Promise-like" for Access.
-   * Why is this prefixed with `Prisma__`?
-   * Because we want to prevent naming conflicts as mentioned in
-   * https://github.com/prisma/prisma-client-js/issues/707
-   */
-  export interface Prisma__AccessClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
-    readonly [Symbol.toStringTag]: "PrismaPromise"
-    member<T extends MemberDefaultArgs<ExtArgs> = {}>(args?: Subset<T, MemberDefaultArgs<ExtArgs>>): Prisma__MemberClient<$Result.GetResult<Prisma.$MemberPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    memberAccountScope<T extends MemberDefaultArgs<ExtArgs> = {}>(args?: Subset<T, MemberDefaultArgs<ExtArgs>>): Prisma__MemberClient<$Result.GetResult<Prisma.$MemberPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    memberAccount<T extends AccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AccountDefaultArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    asset<T extends AssetDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AssetDefaultArgs<ExtArgs>>): Prisma__AssetClient<$Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    assetConnection<T extends Access$assetConnectionArgs<ExtArgs> = {}>(args?: Subset<T, Access$assetConnectionArgs<ExtArgs>>): Prisma__AssetClient<$Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    parentGroup<T extends GroupDefaultArgs<ExtArgs> = {}>(args?: Subset<T, GroupDefaultArgs<ExtArgs>>): Prisma__GroupClient<$Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    role<T extends RoleDefaultArgs<ExtArgs> = {}>(args?: Subset<T, RoleDefaultArgs<ExtArgs>>): Prisma__RoleClient<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    accessApplication<T extends Access$accessApplicationArgs<ExtArgs> = {}>(args?: Subset<T, Access$accessApplicationArgs<ExtArgs>>): Prisma__ApplicationClient<$Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    /**
-     * Attaches callbacks for the resolution and/or rejection of the Promise.
-     * @param onfulfilled The callback to execute when the Promise is resolved.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of which ever callback is executed.
-     */
-    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
-    /**
-     * Attaches a callback for only the rejection of the Promise.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of the callback.
-     */
-    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
-    /**
-     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
-     * resolved value cannot be modified from the callback.
-     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
-     * @returns A Promise for the completion of the callback.
-     */
-    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
-  }
-
-
-
-
-  /**
-   * Fields of the Access model
-   */
-  interface AccessFieldRefs {
-    readonly id: FieldRef<"Access", 'String'>
-    readonly memberId: FieldRef<"Access", 'String'>
-    readonly memberAccountId: FieldRef<"Access", 'String'>
-    readonly assetId: FieldRef<"Access", 'String'>
-    readonly assetConnectionId: FieldRef<"Access", 'String'>
-    readonly accessApplicationId: FieldRef<"Access", 'String'>
-    readonly isTemporary: FieldRef<"Access", 'DateTime'>
-    readonly parentAccountId: FieldRef<"Access", 'String'>
-    readonly roleId: FieldRef<"Access", 'String'>
-    readonly status: FieldRef<"Access", 'String'>
-    readonly assignedOn: FieldRef<"Access", 'DateTime'>
-  }
-    
-
-  // Custom InputTypes
-  /**
-   * Access findUnique
-   */
-  export type AccessFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Access
-     */
-    select?: AccessSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Access
-     */
-    omit?: AccessOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AccessInclude<ExtArgs> | null
-    /**
-     * Filter, which Access to fetch.
-     */
-    where: AccessWhereUniqueInput
-  }
-
-  /**
-   * Access findUniqueOrThrow
-   */
-  export type AccessFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Access
-     */
-    select?: AccessSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Access
-     */
-    omit?: AccessOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AccessInclude<ExtArgs> | null
-    /**
-     * Filter, which Access to fetch.
-     */
-    where: AccessWhereUniqueInput
-  }
-
-  /**
-   * Access findFirst
-   */
-  export type AccessFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Access
-     */
-    select?: AccessSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Access
-     */
-    omit?: AccessOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AccessInclude<ExtArgs> | null
-    /**
-     * Filter, which Access to fetch.
-     */
-    where?: AccessWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of Accesses to fetch.
-     */
-    orderBy?: AccessOrderByWithRelationInput | AccessOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for Accesses.
-     */
-    cursor?: AccessWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` Accesses from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` Accesses.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of Accesses.
-     */
-    distinct?: AccessScalarFieldEnum | AccessScalarFieldEnum[]
-  }
-
-  /**
-   * Access findFirstOrThrow
-   */
-  export type AccessFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Access
-     */
-    select?: AccessSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Access
-     */
-    omit?: AccessOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AccessInclude<ExtArgs> | null
-    /**
-     * Filter, which Access to fetch.
-     */
-    where?: AccessWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of Accesses to fetch.
-     */
-    orderBy?: AccessOrderByWithRelationInput | AccessOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for Accesses.
-     */
-    cursor?: AccessWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` Accesses from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` Accesses.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of Accesses.
-     */
-    distinct?: AccessScalarFieldEnum | AccessScalarFieldEnum[]
-  }
-
-  /**
-   * Access findMany
-   */
-  export type AccessFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Access
-     */
-    select?: AccessSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Access
-     */
-    omit?: AccessOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AccessInclude<ExtArgs> | null
-    /**
-     * Filter, which Accesses to fetch.
-     */
-    where?: AccessWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of Accesses to fetch.
-     */
-    orderBy?: AccessOrderByWithRelationInput | AccessOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for listing Accesses.
-     */
-    cursor?: AccessWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` Accesses from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` Accesses.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of Accesses.
-     */
-    distinct?: AccessScalarFieldEnum | AccessScalarFieldEnum[]
-  }
-
-  /**
-   * Access create
-   */
-  export type AccessCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Access
-     */
-    select?: AccessSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Access
-     */
-    omit?: AccessOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AccessInclude<ExtArgs> | null
-    /**
-     * The data needed to create a Access.
-     */
-    data: XOR<AccessCreateInput, AccessUncheckedCreateInput>
-  }
-
-  /**
-   * Access createMany
-   */
-  export type AccessCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to create many Accesses.
-     */
-    data: AccessCreateManyInput | AccessCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * Access createManyAndReturn
-   */
-  export type AccessCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Access
-     */
-    select?: AccessSelectCreateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the Access
-     */
-    omit?: AccessOmit<ExtArgs> | null
-    /**
-     * The data used to create many Accesses.
-     */
-    data: AccessCreateManyInput | AccessCreateManyInput[]
-    skipDuplicates?: boolean
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AccessIncludeCreateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * Access update
-   */
-  export type AccessUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Access
-     */
-    select?: AccessSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Access
-     */
-    omit?: AccessOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AccessInclude<ExtArgs> | null
-    /**
-     * The data needed to update a Access.
-     */
-    data: XOR<AccessUpdateInput, AccessUncheckedUpdateInput>
-    /**
-     * Choose, which Access to update.
-     */
-    where: AccessWhereUniqueInput
-  }
-
-  /**
-   * Access updateMany
-   */
-  export type AccessUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to update Accesses.
-     */
-    data: XOR<AccessUpdateManyMutationInput, AccessUncheckedUpdateManyInput>
-    /**
-     * Filter which Accesses to update
-     */
-    where?: AccessWhereInput
-    /**
-     * Limit how many Accesses to update.
-     */
-    limit?: number
-  }
-
-  /**
-   * Access updateManyAndReturn
-   */
-  export type AccessUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Access
-     */
-    select?: AccessSelectUpdateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the Access
-     */
-    omit?: AccessOmit<ExtArgs> | null
-    /**
-     * The data used to update Accesses.
-     */
-    data: XOR<AccessUpdateManyMutationInput, AccessUncheckedUpdateManyInput>
-    /**
-     * Filter which Accesses to update
-     */
-    where?: AccessWhereInput
-    /**
-     * Limit how many Accesses to update.
-     */
-    limit?: number
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AccessIncludeUpdateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * Access upsert
-   */
-  export type AccessUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Access
-     */
-    select?: AccessSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Access
-     */
-    omit?: AccessOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AccessInclude<ExtArgs> | null
-    /**
-     * The filter to search for the Access to update in case it exists.
-     */
-    where: AccessWhereUniqueInput
-    /**
-     * In case the Access found by the `where` argument doesn't exist, create a new Access with this data.
-     */
-    create: XOR<AccessCreateInput, AccessUncheckedCreateInput>
-    /**
-     * In case the Access was found with the provided `where` argument, update it with this data.
-     */
-    update: XOR<AccessUpdateInput, AccessUncheckedUpdateInput>
-  }
-
-  /**
-   * Access delete
-   */
-  export type AccessDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Access
-     */
-    select?: AccessSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Access
-     */
-    omit?: AccessOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AccessInclude<ExtArgs> | null
-    /**
-     * Filter which Access to delete.
-     */
-    where: AccessWhereUniqueInput
-  }
-
-  /**
-   * Access deleteMany
-   */
-  export type AccessDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which Accesses to delete
-     */
-    where?: AccessWhereInput
-    /**
-     * Limit how many Accesses to delete.
-     */
-    limit?: number
-  }
-
-  /**
-   * Access.assetConnection
-   */
-  export type Access$assetConnectionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Asset
-     */
-    select?: AssetSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Asset
-     */
-    omit?: AssetOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AssetInclude<ExtArgs> | null
-    where?: AssetWhereInput
-  }
-
-  /**
-   * Access.accessApplication
-   */
-  export type Access$accessApplicationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Application
-     */
-    select?: ApplicationSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Application
-     */
-    omit?: ApplicationOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: ApplicationInclude<ExtArgs> | null
-    where?: ApplicationWhereInput
-  }
-
-  /**
-   * Access without action
-   */
-  export type AccessDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Access
-     */
-    select?: AccessSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Access
-     */
-    omit?: AccessOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AccessInclude<ExtArgs> | null
   }
 
 
@@ -41303,7 +39709,6 @@ export namespace Prisma {
     permissions?: boolean
     application?: boolean | Role$applicationArgs<ExtArgs>
     permissionMappings?: boolean | Role$permissionMappingsArgs<ExtArgs>
-    accessRows?: boolean | Role$accessRowsArgs<ExtArgs>
     connectionAccessRows?: boolean | Role$connectionAccessRowsArgs<ExtArgs>
     defaultForApplications?: boolean | Role$defaultForApplicationsArgs<ExtArgs>
     _count?: boolean | RoleCountOutputTypeDefaultArgs<ExtArgs>
@@ -41357,7 +39762,6 @@ export namespace Prisma {
   export type RoleInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     application?: boolean | Role$applicationArgs<ExtArgs>
     permissionMappings?: boolean | Role$permissionMappingsArgs<ExtArgs>
-    accessRows?: boolean | Role$accessRowsArgs<ExtArgs>
     connectionAccessRows?: boolean | Role$connectionAccessRowsArgs<ExtArgs>
     defaultForApplications?: boolean | Role$defaultForApplicationsArgs<ExtArgs>
     _count?: boolean | RoleCountOutputTypeDefaultArgs<ExtArgs>
@@ -41374,7 +39778,6 @@ export namespace Prisma {
     objects: {
       application: Prisma.$ApplicationPayload<ExtArgs> | null
       permissionMappings: Prisma.$RolePermissionPayload<ExtArgs>[]
-      accessRows: Prisma.$AccessPayload<ExtArgs>[]
       connectionAccessRows: Prisma.$AccessConnectionPayload<ExtArgs>[]
       defaultForApplications: Prisma.$ApplicationPayload<ExtArgs>[]
     }
@@ -41786,7 +40189,6 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     application<T extends Role$applicationArgs<ExtArgs> = {}>(args?: Subset<T, Role$applicationArgs<ExtArgs>>): Prisma__ApplicationClient<$Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     permissionMappings<T extends Role$permissionMappingsArgs<ExtArgs> = {}>(args?: Subset<T, Role$permissionMappingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RolePermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    accessRows<T extends Role$accessRowsArgs<ExtArgs> = {}>(args?: Subset<T, Role$accessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     connectionAccessRows<T extends Role$connectionAccessRowsArgs<ExtArgs> = {}>(args?: Subset<T, Role$connectionAccessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessConnectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     defaultForApplications<T extends Role$defaultForApplicationsArgs<ExtArgs> = {}>(args?: Subset<T, Role$defaultForApplicationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
@@ -42270,30 +40672,6 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: RolePermissionScalarFieldEnum | RolePermissionScalarFieldEnum[]
-  }
-
-  /**
-   * Role.accessRows
-   */
-  export type Role$accessRowsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Access
-     */
-    select?: AccessSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Access
-     */
-    omit?: AccessOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: AccessInclude<ExtArgs> | null
-    where?: AccessWhereInput
-    orderBy?: AccessOrderByWithRelationInput | AccessOrderByWithRelationInput[]
-    cursor?: AccessWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: AccessScalarFieldEnum | AccessScalarFieldEnum[]
   }
 
   /**
@@ -45879,23 +44257,6 @@ export namespace Prisma {
   export type ApplicationDevlogScalarFieldEnum = (typeof ApplicationDevlogScalarFieldEnum)[keyof typeof ApplicationDevlogScalarFieldEnum]
 
 
-  export const AccessScalarFieldEnum: {
-    id: 'id',
-    memberId: 'memberId',
-    memberAccountId: 'memberAccountId',
-    assetId: 'assetId',
-    assetConnectionId: 'assetConnectionId',
-    accessApplicationId: 'accessApplicationId',
-    isTemporary: 'isTemporary',
-    parentAccountId: 'parentAccountId',
-    roleId: 'roleId',
-    status: 'status',
-    assignedOn: 'assignedOn'
-  };
-
-  export type AccessScalarFieldEnum = (typeof AccessScalarFieldEnum)[keyof typeof AccessScalarFieldEnum]
-
-
   export const AccessAccountScalarFieldEnum: {
     id: 'id',
     assetId: 'assetId',
@@ -46268,7 +44629,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionListRelationFilter
     connectionAccessAsMemberAccount?: AccessConnectionListRelationFilter
     groupsMadeFor?: GroupListRelationFilter
-    accessAsMember?: AccessListRelationFilter
     developedApplications?: ApplicationListRelationFilter
     brandProfile?: XOR<AccountTypeBrandNullableScalarRelationFilter, AccountTypeBrandWhereInput> | null
     individualProfile?: XOR<AccountTypeIndividualNullableScalarRelationFilter, AccountTypeIndividualWhereInput> | null
@@ -46311,7 +44671,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionOrderByRelationAggregateInput
     connectionAccessAsMemberAccount?: AccessConnectionOrderByRelationAggregateInput
     groupsMadeFor?: GroupOrderByRelationAggregateInput
-    accessAsMember?: AccessOrderByRelationAggregateInput
     developedApplications?: ApplicationOrderByRelationAggregateInput
     brandProfile?: AccountTypeBrandOrderByWithRelationInput
     individualProfile?: AccountTypeIndividualOrderByWithRelationInput
@@ -46357,7 +44716,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionListRelationFilter
     connectionAccessAsMemberAccount?: AccessConnectionListRelationFilter
     groupsMadeFor?: GroupListRelationFilter
-    accessAsMember?: AccessListRelationFilter
     developedApplications?: ApplicationListRelationFilter
     brandProfile?: XOR<AccountTypeBrandNullableScalarRelationFilter, AccountTypeBrandWhereInput> | null
     individualProfile?: XOR<AccountTypeIndividualNullableScalarRelationFilter, AccountTypeIndividualWhereInput> | null
@@ -46498,8 +44856,6 @@ export namespace Prisma {
     childAccount?: XOR<AccountNullableScalarRelationFilter, AccountWhereInput> | null
     childConnection?: XOR<ConnectionNullableScalarRelationFilter, ConnectionWhereInput> | null
     accountSpecificAccessRows?: AccessAccountListRelationFilter
-    accessRows?: AccessListRelationFilter
-    connectionAccessRows?: AccessListRelationFilter
     resourceAccessConnections?: AccessConnectionListRelationFilter
   }
 
@@ -46514,8 +44870,6 @@ export namespace Prisma {
     childAccount?: AccountOrderByWithRelationInput
     childConnection?: ConnectionOrderByWithRelationInput
     accountSpecificAccessRows?: AccessAccountOrderByRelationAggregateInput
-    accessRows?: AccessOrderByRelationAggregateInput
-    connectionAccessRows?: AccessOrderByRelationAggregateInput
     resourceAccessConnections?: AccessConnectionOrderByRelationAggregateInput
   }
 
@@ -46536,8 +44890,6 @@ export namespace Prisma {
     childAccount?: XOR<AccountNullableScalarRelationFilter, AccountWhereInput> | null
     childConnection?: XOR<ConnectionNullableScalarRelationFilter, ConnectionWhereInput> | null
     accountSpecificAccessRows?: AccessAccountListRelationFilter
-    accessRows?: AccessListRelationFilter
-    connectionAccessRows?: AccessListRelationFilter
     resourceAccessConnections?: AccessConnectionListRelationFilter
   }, "id" | "parentAccountId_id" | "parentAccountId_id_childAccountId" | "parentAccountId_id_childConnectionId">
 
@@ -46578,8 +44930,6 @@ export namespace Prisma {
     addedOn?: DateTimeFilter<"Member"> | Date | string
     parentGroup?: XOR<GroupScalarRelationFilter, GroupWhereInput>
     individualProfile?: XOR<AccountTypeIndividualScalarRelationFilter, AccountTypeIndividualWhereInput>
-    accountAccessRows?: AccessListRelationFilter
-    memberAccessRows?: AccessListRelationFilter
     applicationAccessRows?: AccessApplicationListRelationFilter
     accountSpecificAccessRows?: AccessAccountListRelationFilter
   }
@@ -46594,8 +44944,6 @@ export namespace Prisma {
     addedOn?: SortOrder
     parentGroup?: GroupOrderByWithRelationInput
     individualProfile?: AccountTypeIndividualOrderByWithRelationInput
-    accountAccessRows?: AccessOrderByRelationAggregateInput
-    memberAccessRows?: AccessOrderByRelationAggregateInput
     applicationAccessRows?: AccessApplicationOrderByRelationAggregateInput
     accountSpecificAccessRows?: AccessAccountOrderByRelationAggregateInput
   }
@@ -46615,8 +44963,6 @@ export namespace Prisma {
     addedOn?: DateTimeFilter<"Member"> | Date | string
     parentGroup?: XOR<GroupScalarRelationFilter, GroupWhereInput>
     individualProfile?: XOR<AccountTypeIndividualScalarRelationFilter, AccountTypeIndividualWhereInput>
-    accountAccessRows?: AccessListRelationFilter
-    memberAccessRows?: AccessListRelationFilter
     applicationAccessRows?: AccessApplicationListRelationFilter
     accountSpecificAccessRows?: AccessAccountListRelationFilter
   }, "id" | "parentAccountId_id" | "parentAccountId_accountId" | "parentAccountId">
@@ -46856,7 +45202,6 @@ export namespace Prisma {
     madeForAccount?: XOR<AccountNullableScalarRelationFilter, AccountWhereInput> | null
     parentAssets?: AssetListRelationFilter
     parentMembers?: MemberListRelationFilter
-    parentAccess?: AccessListRelationFilter
     accountAccessRows?: AccessAccountListRelationFilter
     applicationAccessRows?: AccessApplicationListRelationFilter
     applications?: ApplicationListRelationFilter
@@ -46870,7 +45215,6 @@ export namespace Prisma {
     madeForAccount?: AccountOrderByWithRelationInput
     parentAssets?: AssetOrderByRelationAggregateInput
     parentMembers?: MemberOrderByRelationAggregateInput
-    parentAccess?: AccessOrderByRelationAggregateInput
     accountAccessRows?: AccessAccountOrderByRelationAggregateInput
     applicationAccessRows?: AccessApplicationOrderByRelationAggregateInput
     applications?: ApplicationOrderByRelationAggregateInput
@@ -46887,7 +45231,6 @@ export namespace Prisma {
     madeForAccount?: XOR<AccountNullableScalarRelationFilter, AccountWhereInput> | null
     parentAssets?: AssetListRelationFilter
     parentMembers?: MemberListRelationFilter
-    parentAccess?: AccessListRelationFilter
     accountAccessRows?: AccessAccountListRelationFilter
     applicationAccessRows?: AccessApplicationListRelationFilter
     applications?: ApplicationListRelationFilter
@@ -47773,7 +46116,6 @@ export namespace Prisma {
     provider?: XOR<ApplicationProviderNullableScalarRelationFilter, ApplicationProviderWhereInput> | null
     defaultRole?: XOR<RoleNullableScalarRelationFilter, RoleWhereInput> | null
     connections?: ConnectionListRelationFilter
-    accessRows?: AccessListRelationFilter
     accessAssignments?: AccessApplicationListRelationFilter
     connectionAccessRows?: AccessConnectionListRelationFilter
     bridge?: ApplicationBridgeListRelationFilter
@@ -47811,7 +46153,6 @@ export namespace Prisma {
     provider?: ApplicationProviderOrderByWithRelationInput
     defaultRole?: RoleOrderByWithRelationInput
     connections?: ConnectionOrderByRelationAggregateInput
-    accessRows?: AccessOrderByRelationAggregateInput
     accessAssignments?: AccessApplicationOrderByRelationAggregateInput
     connectionAccessRows?: AccessConnectionOrderByRelationAggregateInput
     bridge?: ApplicationBridgeOrderByRelationAggregateInput
@@ -47852,7 +46193,6 @@ export namespace Prisma {
     provider?: XOR<ApplicationProviderNullableScalarRelationFilter, ApplicationProviderWhereInput> | null
     defaultRole?: XOR<RoleNullableScalarRelationFilter, RoleWhereInput> | null
     connections?: ConnectionListRelationFilter
-    accessRows?: AccessListRelationFilter
     accessAssignments?: AccessApplicationListRelationFilter
     connectionAccessRows?: AccessConnectionListRelationFilter
     bridge?: ApplicationBridgeListRelationFilter
@@ -48020,112 +46360,6 @@ export namespace Prisma {
     responseBody?: JsonNullableWithAggregatesFilter<"ApplicationDevlog">
     error?: StringNullableWithAggregatesFilter<"ApplicationDevlog"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"ApplicationDevlog"> | Date | string
-  }
-
-  export type AccessWhereInput = {
-    AND?: AccessWhereInput | AccessWhereInput[]
-    OR?: AccessWhereInput[]
-    NOT?: AccessWhereInput | AccessWhereInput[]
-    id?: UuidFilter<"Access"> | string
-    memberId?: StringFilter<"Access"> | string
-    memberAccountId?: StringFilter<"Access"> | string
-    assetId?: StringFilter<"Access"> | string
-    assetConnectionId?: StringNullableFilter<"Access"> | string | null
-    accessApplicationId?: StringNullableFilter<"Access"> | string | null
-    isTemporary?: DateTimeNullableFilter<"Access"> | Date | string | null
-    parentAccountId?: UuidFilter<"Access"> | string
-    roleId?: StringFilter<"Access"> | string
-    status?: StringFilter<"Access"> | string
-    assignedOn?: DateTimeFilter<"Access"> | Date | string
-    member?: XOR<MemberScalarRelationFilter, MemberWhereInput>
-    memberAccountScope?: XOR<MemberScalarRelationFilter, MemberWhereInput>
-    memberAccount?: XOR<AccountScalarRelationFilter, AccountWhereInput>
-    asset?: XOR<AssetScalarRelationFilter, AssetWhereInput>
-    assetConnection?: XOR<AssetNullableScalarRelationFilter, AssetWhereInput> | null
-    parentGroup?: XOR<GroupScalarRelationFilter, GroupWhereInput>
-    role?: XOR<RoleScalarRelationFilter, RoleWhereInput>
-    accessApplication?: XOR<ApplicationNullableScalarRelationFilter, ApplicationWhereInput> | null
-  }
-
-  export type AccessOrderByWithRelationInput = {
-    id?: SortOrder
-    memberId?: SortOrder
-    memberAccountId?: SortOrder
-    assetId?: SortOrder
-    assetConnectionId?: SortOrderInput | SortOrder
-    accessApplicationId?: SortOrderInput | SortOrder
-    isTemporary?: SortOrderInput | SortOrder
-    parentAccountId?: SortOrder
-    roleId?: SortOrder
-    status?: SortOrder
-    assignedOn?: SortOrder
-    member?: MemberOrderByWithRelationInput
-    memberAccountScope?: MemberOrderByWithRelationInput
-    memberAccount?: AccountOrderByWithRelationInput
-    asset?: AssetOrderByWithRelationInput
-    assetConnection?: AssetOrderByWithRelationInput
-    parentGroup?: GroupOrderByWithRelationInput
-    role?: RoleOrderByWithRelationInput
-    accessApplication?: ApplicationOrderByWithRelationInput
-  }
-
-  export type AccessWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
-    AND?: AccessWhereInput | AccessWhereInput[]
-    OR?: AccessWhereInput[]
-    NOT?: AccessWhereInput | AccessWhereInput[]
-    memberId?: StringFilter<"Access"> | string
-    memberAccountId?: StringFilter<"Access"> | string
-    assetId?: StringFilter<"Access"> | string
-    assetConnectionId?: StringNullableFilter<"Access"> | string | null
-    accessApplicationId?: StringNullableFilter<"Access"> | string | null
-    isTemporary?: DateTimeNullableFilter<"Access"> | Date | string | null
-    parentAccountId?: UuidFilter<"Access"> | string
-    roleId?: StringFilter<"Access"> | string
-    status?: StringFilter<"Access"> | string
-    assignedOn?: DateTimeFilter<"Access"> | Date | string
-    member?: XOR<MemberScalarRelationFilter, MemberWhereInput>
-    memberAccountScope?: XOR<MemberScalarRelationFilter, MemberWhereInput>
-    memberAccount?: XOR<AccountScalarRelationFilter, AccountWhereInput>
-    asset?: XOR<AssetScalarRelationFilter, AssetWhereInput>
-    assetConnection?: XOR<AssetNullableScalarRelationFilter, AssetWhereInput> | null
-    parentGroup?: XOR<GroupScalarRelationFilter, GroupWhereInput>
-    role?: XOR<RoleScalarRelationFilter, RoleWhereInput>
-    accessApplication?: XOR<ApplicationNullableScalarRelationFilter, ApplicationWhereInput> | null
-  }, "id">
-
-  export type AccessOrderByWithAggregationInput = {
-    id?: SortOrder
-    memberId?: SortOrder
-    memberAccountId?: SortOrder
-    assetId?: SortOrder
-    assetConnectionId?: SortOrderInput | SortOrder
-    accessApplicationId?: SortOrderInput | SortOrder
-    isTemporary?: SortOrderInput | SortOrder
-    parentAccountId?: SortOrder
-    roleId?: SortOrder
-    status?: SortOrder
-    assignedOn?: SortOrder
-    _count?: AccessCountOrderByAggregateInput
-    _max?: AccessMaxOrderByAggregateInput
-    _min?: AccessMinOrderByAggregateInput
-  }
-
-  export type AccessScalarWhereWithAggregatesInput = {
-    AND?: AccessScalarWhereWithAggregatesInput | AccessScalarWhereWithAggregatesInput[]
-    OR?: AccessScalarWhereWithAggregatesInput[]
-    NOT?: AccessScalarWhereWithAggregatesInput | AccessScalarWhereWithAggregatesInput[]
-    id?: UuidWithAggregatesFilter<"Access"> | string
-    memberId?: StringWithAggregatesFilter<"Access"> | string
-    memberAccountId?: StringWithAggregatesFilter<"Access"> | string
-    assetId?: StringWithAggregatesFilter<"Access"> | string
-    assetConnectionId?: StringNullableWithAggregatesFilter<"Access"> | string | null
-    accessApplicationId?: StringNullableWithAggregatesFilter<"Access"> | string | null
-    isTemporary?: DateTimeNullableWithAggregatesFilter<"Access"> | Date | string | null
-    parentAccountId?: UuidWithAggregatesFilter<"Access"> | string
-    roleId?: StringWithAggregatesFilter<"Access"> | string
-    status?: StringWithAggregatesFilter<"Access"> | string
-    assignedOn?: DateTimeWithAggregatesFilter<"Access"> | Date | string
   }
 
   export type AccessAccountWhereInput = {
@@ -48677,7 +46911,6 @@ export namespace Prisma {
     permissions?: JsonFilter<"Role">
     application?: XOR<ApplicationNullableScalarRelationFilter, ApplicationWhereInput> | null
     permissionMappings?: RolePermissionListRelationFilter
-    accessRows?: AccessListRelationFilter
     connectionAccessRows?: AccessConnectionListRelationFilter
     defaultForApplications?: ApplicationListRelationFilter
   }
@@ -48696,7 +46929,6 @@ export namespace Prisma {
     permissions?: SortOrder
     application?: ApplicationOrderByWithRelationInput
     permissionMappings?: RolePermissionOrderByRelationAggregateInput
-    accessRows?: AccessOrderByRelationAggregateInput
     connectionAccessRows?: AccessConnectionOrderByRelationAggregateInput
     defaultForApplications?: ApplicationOrderByRelationAggregateInput
   }
@@ -48719,7 +46951,6 @@ export namespace Prisma {
     permissions?: JsonFilter<"Role">
     application?: XOR<ApplicationNullableScalarRelationFilter, ApplicationWhereInput> | null
     permissionMappings?: RolePermissionListRelationFilter
-    accessRows?: AccessListRelationFilter
     connectionAccessRows?: AccessConnectionListRelationFilter
     defaultForApplications?: ApplicationListRelationFilter
   }, "id" | "name_appId">
@@ -48967,7 +47198,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -49010,7 +47240,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -49051,7 +47280,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -49094,7 +47322,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -49234,8 +47461,6 @@ export namespace Prisma {
     childAccount?: AccountCreateNestedOneWithoutAssetsInput
     childConnection?: ConnectionCreateNestedOneWithoutAssetsInput
     accountSpecificAccessRows?: AccessAccountCreateNestedManyWithoutAssetInput
-    accessRows?: AccessCreateNestedManyWithoutAssetInput
-    connectionAccessRows?: AccessCreateNestedManyWithoutAssetConnectionInput
     resourceAccessConnections?: AccessConnectionCreateNestedManyWithoutAssetInput
   }
 
@@ -49247,8 +47472,6 @@ export namespace Prisma {
     status?: string
     addedOn?: Date | string
     accountSpecificAccessRows?: AccessAccountUncheckedCreateNestedManyWithoutAssetInput
-    accessRows?: AccessUncheckedCreateNestedManyWithoutAssetInput
-    connectionAccessRows?: AccessUncheckedCreateNestedManyWithoutAssetConnectionInput
     resourceAccessConnections?: AccessConnectionUncheckedCreateNestedManyWithoutAssetInput
   }
 
@@ -49260,8 +47483,6 @@ export namespace Prisma {
     childAccount?: AccountUpdateOneWithoutAssetsNestedInput
     childConnection?: ConnectionUpdateOneWithoutAssetsNestedInput
     accountSpecificAccessRows?: AccessAccountUpdateManyWithoutAssetNestedInput
-    accessRows?: AccessUpdateManyWithoutAssetNestedInput
-    connectionAccessRows?: AccessUpdateManyWithoutAssetConnectionNestedInput
     resourceAccessConnections?: AccessConnectionUpdateManyWithoutAssetNestedInput
   }
 
@@ -49273,8 +47494,6 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     accountSpecificAccessRows?: AccessAccountUncheckedUpdateManyWithoutAssetNestedInput
-    accessRows?: AccessUncheckedUpdateManyWithoutAssetNestedInput
-    connectionAccessRows?: AccessUncheckedUpdateManyWithoutAssetConnectionNestedInput
     resourceAccessConnections?: AccessConnectionUncheckedUpdateManyWithoutAssetNestedInput
   }
 
@@ -49310,8 +47529,6 @@ export namespace Prisma {
     addedOn: Date | string
     parentGroup: GroupCreateNestedOneWithoutParentMembersInput
     individualProfile: AccountTypeIndividualCreateNestedOneWithoutMemberAccountsInput
-    accountAccessRows?: AccessCreateNestedManyWithoutMemberAccountScopeInput
-    memberAccessRows?: AccessCreateNestedManyWithoutMemberInput
     applicationAccessRows?: AccessApplicationCreateNestedManyWithoutMemberInput
     accountSpecificAccessRows?: AccessAccountCreateNestedManyWithoutMemberInput
   }
@@ -49324,8 +47541,6 @@ export namespace Prisma {
     details: JsonNullValueInput | InputJsonValue
     role: $Enums.MemberRole
     addedOn: Date | string
-    accountAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberAccountScopeInput
-    memberAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberInput
     applicationAccessRows?: AccessApplicationUncheckedCreateNestedManyWithoutMemberInput
     accountSpecificAccessRows?: AccessAccountUncheckedCreateNestedManyWithoutMemberInput
   }
@@ -49338,8 +47553,6 @@ export namespace Prisma {
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     parentGroup?: GroupUpdateOneRequiredWithoutParentMembersNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneRequiredWithoutMemberAccountsNestedInput
-    accountAccessRows?: AccessUpdateManyWithoutMemberAccountScopeNestedInput
-    memberAccessRows?: AccessUpdateManyWithoutMemberNestedInput
     applicationAccessRows?: AccessApplicationUpdateManyWithoutMemberNestedInput
     accountSpecificAccessRows?: AccessAccountUpdateManyWithoutMemberNestedInput
   }
@@ -49352,8 +47565,6 @@ export namespace Prisma {
     details?: JsonNullValueInput | InputJsonValue
     role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    accountAccessRows?: AccessUncheckedUpdateManyWithoutMemberAccountScopeNestedInput
-    memberAccessRows?: AccessUncheckedUpdateManyWithoutMemberNestedInput
     applicationAccessRows?: AccessApplicationUncheckedUpdateManyWithoutMemberNestedInput
     accountSpecificAccessRows?: AccessAccountUncheckedUpdateManyWithoutMemberNestedInput
   }
@@ -49599,7 +47810,6 @@ export namespace Prisma {
     madeForAccount?: AccountCreateNestedOneWithoutGroupsMadeForInput
     parentAssets?: AssetCreateNestedManyWithoutParentGroupInput
     parentMembers?: MemberCreateNestedManyWithoutParentGroupInput
-    parentAccess?: AccessCreateNestedManyWithoutParentGroupInput
     accountAccessRows?: AccessAccountCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: AccessApplicationCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationCreateNestedManyWithoutGroupInput
@@ -49612,7 +47822,6 @@ export namespace Prisma {
     accountId?: string | null
     parentAssets?: AssetUncheckedCreateNestedManyWithoutParentGroupInput
     parentMembers?: MemberUncheckedCreateNestedManyWithoutParentGroupInput
-    parentAccess?: AccessUncheckedCreateNestedManyWithoutParentGroupInput
     accountAccessRows?: AccessAccountUncheckedCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: AccessApplicationUncheckedCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationUncheckedCreateNestedManyWithoutGroupInput
@@ -49625,7 +47834,6 @@ export namespace Prisma {
     madeForAccount?: AccountUpdateOneWithoutGroupsMadeForNestedInput
     parentAssets?: AssetUpdateManyWithoutParentGroupNestedInput
     parentMembers?: MemberUpdateManyWithoutParentGroupNestedInput
-    parentAccess?: AccessUpdateManyWithoutParentGroupNestedInput
     accountAccessRows?: AccessAccountUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: AccessApplicationUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUpdateManyWithoutGroupNestedInput
@@ -49638,7 +47846,6 @@ export namespace Prisma {
     accountId?: NullableStringFieldUpdateOperationsInput | string | null
     parentAssets?: AssetUncheckedUpdateManyWithoutParentGroupNestedInput
     parentMembers?: MemberUncheckedUpdateManyWithoutParentGroupNestedInput
-    parentAccess?: AccessUncheckedUpdateManyWithoutParentGroupNestedInput
     accountAccessRows?: AccessAccountUncheckedUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: AccessApplicationUncheckedUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUncheckedUpdateManyWithoutGroupNestedInput
@@ -50553,7 +48760,6 @@ export namespace Prisma {
     provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
     defaultRole?: RoleCreateNestedOneWithoutDefaultForApplicationsInput
     connections?: ConnectionCreateNestedManyWithoutApplicationInput
-    accessRows?: AccessCreateNestedManyWithoutAccessApplicationInput
     accessAssignments?: AccessApplicationCreateNestedManyWithoutApplicationInput
     connectionAccessRows?: AccessConnectionCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
@@ -50586,7 +48792,6 @@ export namespace Prisma {
     defaultRoleId?: string | null
     permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
-    accessRows?: AccessUncheckedCreateNestedManyWithoutAccessApplicationInput
     accessAssignments?: AccessApplicationUncheckedCreateNestedManyWithoutApplicationInput
     connectionAccessRows?: AccessConnectionUncheckedCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
@@ -50619,7 +48824,6 @@ export namespace Prisma {
     provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
     defaultRole?: RoleUpdateOneWithoutDefaultForApplicationsNestedInput
     connections?: ConnectionUpdateManyWithoutApplicationNestedInput
-    accessRows?: AccessUpdateManyWithoutAccessApplicationNestedInput
     accessAssignments?: AccessApplicationUpdateManyWithoutApplicationNestedInput
     connectionAccessRows?: AccessConnectionUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
@@ -50652,7 +48856,6 @@ export namespace Prisma {
     defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
-    accessRows?: AccessUncheckedUpdateManyWithoutAccessApplicationNestedInput
     accessAssignments?: AccessApplicationUncheckedUpdateManyWithoutApplicationNestedInput
     connectionAccessRows?: AccessConnectionUncheckedUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
@@ -50847,99 +49050,6 @@ export namespace Prisma {
     responseBody?: NullableJsonNullValueInput | InputJsonValue
     error?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type AccessCreateInput = {
-    id?: string
-    isTemporary?: Date | string | null
-    status?: string
-    assignedOn?: Date | string
-    member: MemberCreateNestedOneWithoutMemberAccessRowsInput
-    memberAccountScope: MemberCreateNestedOneWithoutAccountAccessRowsInput
-    memberAccount: AccountCreateNestedOneWithoutAccessAsMemberInput
-    asset: AssetCreateNestedOneWithoutAccessRowsInput
-    assetConnection?: AssetCreateNestedOneWithoutConnectionAccessRowsInput
-    parentGroup: GroupCreateNestedOneWithoutParentAccessInput
-    role: RoleCreateNestedOneWithoutAccessRowsInput
-    accessApplication?: ApplicationCreateNestedOneWithoutAccessRowsInput
-  }
-
-  export type AccessUncheckedCreateInput = {
-    id?: string
-    memberId: string
-    memberAccountId: string
-    assetId: string
-    assetConnectionId?: string | null
-    accessApplicationId?: string | null
-    isTemporary?: Date | string | null
-    parentAccountId: string
-    roleId: string
-    status?: string
-    assignedOn?: Date | string
-  }
-
-  export type AccessUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    status?: StringFieldUpdateOperationsInput | string
-    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    member?: MemberUpdateOneRequiredWithoutMemberAccessRowsNestedInput
-    memberAccountScope?: MemberUpdateOneRequiredWithoutAccountAccessRowsNestedInput
-    memberAccount?: AccountUpdateOneRequiredWithoutAccessAsMemberNestedInput
-    asset?: AssetUpdateOneRequiredWithoutAccessRowsNestedInput
-    assetConnection?: AssetUpdateOneWithoutConnectionAccessRowsNestedInput
-    parentGroup?: GroupUpdateOneRequiredWithoutParentAccessNestedInput
-    role?: RoleUpdateOneRequiredWithoutAccessRowsNestedInput
-    accessApplication?: ApplicationUpdateOneWithoutAccessRowsNestedInput
-  }
-
-  export type AccessUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    memberId?: StringFieldUpdateOperationsInput | string
-    memberAccountId?: StringFieldUpdateOperationsInput | string
-    assetId?: StringFieldUpdateOperationsInput | string
-    assetConnectionId?: NullableStringFieldUpdateOperationsInput | string | null
-    accessApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
-    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    parentAccountId?: StringFieldUpdateOperationsInput | string
-    roleId?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
-    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type AccessCreateManyInput = {
-    id?: string
-    memberId: string
-    memberAccountId: string
-    assetId: string
-    assetConnectionId?: string | null
-    accessApplicationId?: string | null
-    isTemporary?: Date | string | null
-    parentAccountId: string
-    roleId: string
-    status?: string
-    assignedOn?: Date | string
-  }
-
-  export type AccessUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    status?: StringFieldUpdateOperationsInput | string
-    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type AccessUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    memberId?: StringFieldUpdateOperationsInput | string
-    memberAccountId?: StringFieldUpdateOperationsInput | string
-    assetId?: StringFieldUpdateOperationsInput | string
-    assetConnectionId?: NullableStringFieldUpdateOperationsInput | string | null
-    accessApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
-    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    parentAccountId?: StringFieldUpdateOperationsInput | string
-    roleId?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
-    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AccessAccountCreateInput = {
@@ -51468,7 +49578,6 @@ export namespace Prisma {
     permissions?: JsonNullValueInput | InputJsonValue
     application?: ApplicationCreateNestedOneWithoutRolesInput
     permissionMappings?: RolePermissionCreateNestedManyWithoutRoleInput
-    accessRows?: AccessCreateNestedManyWithoutRoleInput
     connectionAccessRows?: AccessConnectionCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationCreateNestedManyWithoutDefaultRoleInput
   }
@@ -51486,7 +49595,6 @@ export namespace Prisma {
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
     permissionMappings?: RolePermissionUncheckedCreateNestedManyWithoutRoleInput
-    accessRows?: AccessUncheckedCreateNestedManyWithoutRoleInput
     connectionAccessRows?: AccessConnectionUncheckedCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationUncheckedCreateNestedManyWithoutDefaultRoleInput
   }
@@ -51504,7 +49612,6 @@ export namespace Prisma {
     permissions?: JsonNullValueInput | InputJsonValue
     application?: ApplicationUpdateOneWithoutRolesNestedInput
     permissionMappings?: RolePermissionUpdateManyWithoutRoleNestedInput
-    accessRows?: AccessUpdateManyWithoutRoleNestedInput
     connectionAccessRows?: AccessConnectionUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUpdateManyWithoutDefaultRoleNestedInput
   }
@@ -51522,7 +49629,6 @@ export namespace Prisma {
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
     permissionMappings?: RolePermissionUncheckedUpdateManyWithoutRoleNestedInput
-    accessRows?: AccessUncheckedUpdateManyWithoutRoleNestedInput
     connectionAccessRows?: AccessConnectionUncheckedUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUncheckedUpdateManyWithoutDefaultRoleNestedInput
   }
@@ -51860,12 +49966,6 @@ export namespace Prisma {
     none?: GroupWhereInput
   }
 
-  export type AccessListRelationFilter = {
-    every?: AccessWhereInput
-    some?: AccessWhereInput
-    none?: AccessWhereInput
-  }
-
   export type ApplicationListRelationFilter = {
     every?: ApplicationWhereInput
     some?: ApplicationWhereInput
@@ -51989,10 +50089,6 @@ export namespace Prisma {
   }
 
   export type GroupOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
-  export type AccessOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -53180,9 +51276,11 @@ export namespace Prisma {
     statusCode?: SortOrder
   }
 
-  export type MemberScalarRelationFilter = {
-    is?: MemberWhereInput
-    isNot?: MemberWhereInput
+  export type EnumAccessAccountRoleFilter<$PrismaModel = never> = {
+    equals?: $Enums.AccessAccountRole | EnumAccessAccountRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.AccessAccountRole[] | ListEnumAccessAccountRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AccessAccountRole[] | ListEnumAccessAccountRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumAccessAccountRoleFilter<$PrismaModel> | $Enums.AccessAccountRole
   }
 
   export type AssetScalarRelationFilter = {
@@ -53190,63 +51288,9 @@ export namespace Prisma {
     isNot?: AssetWhereInput
   }
 
-  export type AssetNullableScalarRelationFilter = {
-    is?: AssetWhereInput | null
-    isNot?: AssetWhereInput | null
-  }
-
-  export type RoleScalarRelationFilter = {
-    is?: RoleWhereInput
-    isNot?: RoleWhereInput
-  }
-
-  export type AccessCountOrderByAggregateInput = {
-    id?: SortOrder
-    memberId?: SortOrder
-    memberAccountId?: SortOrder
-    assetId?: SortOrder
-    assetConnectionId?: SortOrder
-    accessApplicationId?: SortOrder
-    isTemporary?: SortOrder
-    parentAccountId?: SortOrder
-    roleId?: SortOrder
-    status?: SortOrder
-    assignedOn?: SortOrder
-  }
-
-  export type AccessMaxOrderByAggregateInput = {
-    id?: SortOrder
-    memberId?: SortOrder
-    memberAccountId?: SortOrder
-    assetId?: SortOrder
-    assetConnectionId?: SortOrder
-    accessApplicationId?: SortOrder
-    isTemporary?: SortOrder
-    parentAccountId?: SortOrder
-    roleId?: SortOrder
-    status?: SortOrder
-    assignedOn?: SortOrder
-  }
-
-  export type AccessMinOrderByAggregateInput = {
-    id?: SortOrder
-    memberId?: SortOrder
-    memberAccountId?: SortOrder
-    assetId?: SortOrder
-    assetConnectionId?: SortOrder
-    accessApplicationId?: SortOrder
-    isTemporary?: SortOrder
-    parentAccountId?: SortOrder
-    roleId?: SortOrder
-    status?: SortOrder
-    assignedOn?: SortOrder
-  }
-
-  export type EnumAccessAccountRoleFilter<$PrismaModel = never> = {
-    equals?: $Enums.AccessAccountRole | EnumAccessAccountRoleFieldRefInput<$PrismaModel>
-    in?: $Enums.AccessAccountRole[] | ListEnumAccessAccountRoleFieldRefInput<$PrismaModel>
-    notIn?: $Enums.AccessAccountRole[] | ListEnumAccessAccountRoleFieldRefInput<$PrismaModel>
-    not?: NestedEnumAccessAccountRoleFilter<$PrismaModel> | $Enums.AccessAccountRole
+  export type MemberScalarRelationFilter = {
+    is?: MemberWhereInput
+    isNot?: MemberWhereInput
   }
 
   export type AccessAccountCountOrderByAggregateInput = {
@@ -53346,6 +51390,11 @@ export namespace Prisma {
   export type ConnectionScalarRelationFilter = {
     is?: ConnectionWhereInput
     isNot?: ConnectionWhereInput
+  }
+
+  export type RoleScalarRelationFilter = {
+    is?: RoleWhereInput
+    isNot?: RoleWhereInput
   }
 
   export type AccessConnectionCountOrderByAggregateInput = {
@@ -53717,13 +51766,6 @@ export namespace Prisma {
     connect?: GroupWhereUniqueInput | GroupWhereUniqueInput[]
   }
 
-  export type AccessCreateNestedManyWithoutMemberAccountInput = {
-    create?: XOR<AccessCreateWithoutMemberAccountInput, AccessUncheckedCreateWithoutMemberAccountInput> | AccessCreateWithoutMemberAccountInput[] | AccessUncheckedCreateWithoutMemberAccountInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutMemberAccountInput | AccessCreateOrConnectWithoutMemberAccountInput[]
-    createMany?: AccessCreateManyMemberAccountInputEnvelope
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-  }
-
   export type ApplicationCreateNestedManyWithoutDeveloperAccountInput = {
     create?: XOR<ApplicationCreateWithoutDeveloperAccountInput, ApplicationUncheckedCreateWithoutDeveloperAccountInput> | ApplicationCreateWithoutDeveloperAccountInput[] | ApplicationUncheckedCreateWithoutDeveloperAccountInput[]
     connectOrCreate?: ApplicationCreateOrConnectWithoutDeveloperAccountInput | ApplicationCreateOrConnectWithoutDeveloperAccountInput[]
@@ -53922,13 +51964,6 @@ export namespace Prisma {
     connectOrCreate?: GroupCreateOrConnectWithoutMadeForAccountInput | GroupCreateOrConnectWithoutMadeForAccountInput[]
     createMany?: GroupCreateManyMadeForAccountInputEnvelope
     connect?: GroupWhereUniqueInput | GroupWhereUniqueInput[]
-  }
-
-  export type AccessUncheckedCreateNestedManyWithoutMemberAccountInput = {
-    create?: XOR<AccessCreateWithoutMemberAccountInput, AccessUncheckedCreateWithoutMemberAccountInput> | AccessCreateWithoutMemberAccountInput[] | AccessUncheckedCreateWithoutMemberAccountInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutMemberAccountInput | AccessCreateOrConnectWithoutMemberAccountInput[]
-    createMany?: AccessCreateManyMemberAccountInputEnvelope
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
   }
 
   export type ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput = {
@@ -54174,20 +52209,6 @@ export namespace Prisma {
     update?: GroupUpdateWithWhereUniqueWithoutMadeForAccountInput | GroupUpdateWithWhereUniqueWithoutMadeForAccountInput[]
     updateMany?: GroupUpdateManyWithWhereWithoutMadeForAccountInput | GroupUpdateManyWithWhereWithoutMadeForAccountInput[]
     deleteMany?: GroupScalarWhereInput | GroupScalarWhereInput[]
-  }
-
-  export type AccessUpdateManyWithoutMemberAccountNestedInput = {
-    create?: XOR<AccessCreateWithoutMemberAccountInput, AccessUncheckedCreateWithoutMemberAccountInput> | AccessCreateWithoutMemberAccountInput[] | AccessUncheckedCreateWithoutMemberAccountInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutMemberAccountInput | AccessCreateOrConnectWithoutMemberAccountInput[]
-    upsert?: AccessUpsertWithWhereUniqueWithoutMemberAccountInput | AccessUpsertWithWhereUniqueWithoutMemberAccountInput[]
-    createMany?: AccessCreateManyMemberAccountInputEnvelope
-    set?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    disconnect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    delete?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    update?: AccessUpdateWithWhereUniqueWithoutMemberAccountInput | AccessUpdateWithWhereUniqueWithoutMemberAccountInput[]
-    updateMany?: AccessUpdateManyWithWhereWithoutMemberAccountInput | AccessUpdateManyWithWhereWithoutMemberAccountInput[]
-    deleteMany?: AccessScalarWhereInput | AccessScalarWhereInput[]
   }
 
   export type ApplicationUpdateManyWithoutDeveloperAccountNestedInput = {
@@ -54584,20 +52605,6 @@ export namespace Prisma {
     deleteMany?: GroupScalarWhereInput | GroupScalarWhereInput[]
   }
 
-  export type AccessUncheckedUpdateManyWithoutMemberAccountNestedInput = {
-    create?: XOR<AccessCreateWithoutMemberAccountInput, AccessUncheckedCreateWithoutMemberAccountInput> | AccessCreateWithoutMemberAccountInput[] | AccessUncheckedCreateWithoutMemberAccountInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutMemberAccountInput | AccessCreateOrConnectWithoutMemberAccountInput[]
-    upsert?: AccessUpsertWithWhereUniqueWithoutMemberAccountInput | AccessUpsertWithWhereUniqueWithoutMemberAccountInput[]
-    createMany?: AccessCreateManyMemberAccountInputEnvelope
-    set?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    disconnect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    delete?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    update?: AccessUpdateWithWhereUniqueWithoutMemberAccountInput | AccessUpdateWithWhereUniqueWithoutMemberAccountInput[]
-    updateMany?: AccessUpdateManyWithWhereWithoutMemberAccountInput | AccessUpdateManyWithWhereWithoutMemberAccountInput[]
-    deleteMany?: AccessScalarWhereInput | AccessScalarWhereInput[]
-  }
-
   export type ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput = {
     create?: XOR<ApplicationCreateWithoutDeveloperAccountInput, ApplicationUncheckedCreateWithoutDeveloperAccountInput> | ApplicationCreateWithoutDeveloperAccountInput[] | ApplicationUncheckedCreateWithoutDeveloperAccountInput[]
     connectOrCreate?: ApplicationCreateOrConnectWithoutDeveloperAccountInput | ApplicationCreateOrConnectWithoutDeveloperAccountInput[]
@@ -54965,20 +52972,6 @@ export namespace Prisma {
     connect?: AccessAccountWhereUniqueInput | AccessAccountWhereUniqueInput[]
   }
 
-  export type AccessCreateNestedManyWithoutAssetInput = {
-    create?: XOR<AccessCreateWithoutAssetInput, AccessUncheckedCreateWithoutAssetInput> | AccessCreateWithoutAssetInput[] | AccessUncheckedCreateWithoutAssetInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutAssetInput | AccessCreateOrConnectWithoutAssetInput[]
-    createMany?: AccessCreateManyAssetInputEnvelope
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-  }
-
-  export type AccessCreateNestedManyWithoutAssetConnectionInput = {
-    create?: XOR<AccessCreateWithoutAssetConnectionInput, AccessUncheckedCreateWithoutAssetConnectionInput> | AccessCreateWithoutAssetConnectionInput[] | AccessUncheckedCreateWithoutAssetConnectionInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutAssetConnectionInput | AccessCreateOrConnectWithoutAssetConnectionInput[]
-    createMany?: AccessCreateManyAssetConnectionInputEnvelope
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-  }
-
   export type AccessConnectionCreateNestedManyWithoutAssetInput = {
     create?: XOR<AccessConnectionCreateWithoutAssetInput, AccessConnectionUncheckedCreateWithoutAssetInput> | AccessConnectionCreateWithoutAssetInput[] | AccessConnectionUncheckedCreateWithoutAssetInput[]
     connectOrCreate?: AccessConnectionCreateOrConnectWithoutAssetInput | AccessConnectionCreateOrConnectWithoutAssetInput[]
@@ -54991,20 +52984,6 @@ export namespace Prisma {
     connectOrCreate?: AccessAccountCreateOrConnectWithoutAssetInput | AccessAccountCreateOrConnectWithoutAssetInput[]
     createMany?: AccessAccountCreateManyAssetInputEnvelope
     connect?: AccessAccountWhereUniqueInput | AccessAccountWhereUniqueInput[]
-  }
-
-  export type AccessUncheckedCreateNestedManyWithoutAssetInput = {
-    create?: XOR<AccessCreateWithoutAssetInput, AccessUncheckedCreateWithoutAssetInput> | AccessCreateWithoutAssetInput[] | AccessUncheckedCreateWithoutAssetInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutAssetInput | AccessCreateOrConnectWithoutAssetInput[]
-    createMany?: AccessCreateManyAssetInputEnvelope
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-  }
-
-  export type AccessUncheckedCreateNestedManyWithoutAssetConnectionInput = {
-    create?: XOR<AccessCreateWithoutAssetConnectionInput, AccessUncheckedCreateWithoutAssetConnectionInput> | AccessCreateWithoutAssetConnectionInput[] | AccessUncheckedCreateWithoutAssetConnectionInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutAssetConnectionInput | AccessCreateOrConnectWithoutAssetConnectionInput[]
-    createMany?: AccessCreateManyAssetConnectionInputEnvelope
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
   }
 
   export type AccessConnectionUncheckedCreateNestedManyWithoutAssetInput = {
@@ -55056,34 +53035,6 @@ export namespace Prisma {
     deleteMany?: AccessAccountScalarWhereInput | AccessAccountScalarWhereInput[]
   }
 
-  export type AccessUpdateManyWithoutAssetNestedInput = {
-    create?: XOR<AccessCreateWithoutAssetInput, AccessUncheckedCreateWithoutAssetInput> | AccessCreateWithoutAssetInput[] | AccessUncheckedCreateWithoutAssetInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutAssetInput | AccessCreateOrConnectWithoutAssetInput[]
-    upsert?: AccessUpsertWithWhereUniqueWithoutAssetInput | AccessUpsertWithWhereUniqueWithoutAssetInput[]
-    createMany?: AccessCreateManyAssetInputEnvelope
-    set?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    disconnect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    delete?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    update?: AccessUpdateWithWhereUniqueWithoutAssetInput | AccessUpdateWithWhereUniqueWithoutAssetInput[]
-    updateMany?: AccessUpdateManyWithWhereWithoutAssetInput | AccessUpdateManyWithWhereWithoutAssetInput[]
-    deleteMany?: AccessScalarWhereInput | AccessScalarWhereInput[]
-  }
-
-  export type AccessUpdateManyWithoutAssetConnectionNestedInput = {
-    create?: XOR<AccessCreateWithoutAssetConnectionInput, AccessUncheckedCreateWithoutAssetConnectionInput> | AccessCreateWithoutAssetConnectionInput[] | AccessUncheckedCreateWithoutAssetConnectionInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutAssetConnectionInput | AccessCreateOrConnectWithoutAssetConnectionInput[]
-    upsert?: AccessUpsertWithWhereUniqueWithoutAssetConnectionInput | AccessUpsertWithWhereUniqueWithoutAssetConnectionInput[]
-    createMany?: AccessCreateManyAssetConnectionInputEnvelope
-    set?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    disconnect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    delete?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    update?: AccessUpdateWithWhereUniqueWithoutAssetConnectionInput | AccessUpdateWithWhereUniqueWithoutAssetConnectionInput[]
-    updateMany?: AccessUpdateManyWithWhereWithoutAssetConnectionInput | AccessUpdateManyWithWhereWithoutAssetConnectionInput[]
-    deleteMany?: AccessScalarWhereInput | AccessScalarWhereInput[]
-  }
-
   export type AccessConnectionUpdateManyWithoutAssetNestedInput = {
     create?: XOR<AccessConnectionCreateWithoutAssetInput, AccessConnectionUncheckedCreateWithoutAssetInput> | AccessConnectionCreateWithoutAssetInput[] | AccessConnectionUncheckedCreateWithoutAssetInput[]
     connectOrCreate?: AccessConnectionCreateOrConnectWithoutAssetInput | AccessConnectionCreateOrConnectWithoutAssetInput[]
@@ -55112,34 +53063,6 @@ export namespace Prisma {
     deleteMany?: AccessAccountScalarWhereInput | AccessAccountScalarWhereInput[]
   }
 
-  export type AccessUncheckedUpdateManyWithoutAssetNestedInput = {
-    create?: XOR<AccessCreateWithoutAssetInput, AccessUncheckedCreateWithoutAssetInput> | AccessCreateWithoutAssetInput[] | AccessUncheckedCreateWithoutAssetInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutAssetInput | AccessCreateOrConnectWithoutAssetInput[]
-    upsert?: AccessUpsertWithWhereUniqueWithoutAssetInput | AccessUpsertWithWhereUniqueWithoutAssetInput[]
-    createMany?: AccessCreateManyAssetInputEnvelope
-    set?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    disconnect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    delete?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    update?: AccessUpdateWithWhereUniqueWithoutAssetInput | AccessUpdateWithWhereUniqueWithoutAssetInput[]
-    updateMany?: AccessUpdateManyWithWhereWithoutAssetInput | AccessUpdateManyWithWhereWithoutAssetInput[]
-    deleteMany?: AccessScalarWhereInput | AccessScalarWhereInput[]
-  }
-
-  export type AccessUncheckedUpdateManyWithoutAssetConnectionNestedInput = {
-    create?: XOR<AccessCreateWithoutAssetConnectionInput, AccessUncheckedCreateWithoutAssetConnectionInput> | AccessCreateWithoutAssetConnectionInput[] | AccessUncheckedCreateWithoutAssetConnectionInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutAssetConnectionInput | AccessCreateOrConnectWithoutAssetConnectionInput[]
-    upsert?: AccessUpsertWithWhereUniqueWithoutAssetConnectionInput | AccessUpsertWithWhereUniqueWithoutAssetConnectionInput[]
-    createMany?: AccessCreateManyAssetConnectionInputEnvelope
-    set?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    disconnect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    delete?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    update?: AccessUpdateWithWhereUniqueWithoutAssetConnectionInput | AccessUpdateWithWhereUniqueWithoutAssetConnectionInput[]
-    updateMany?: AccessUpdateManyWithWhereWithoutAssetConnectionInput | AccessUpdateManyWithWhereWithoutAssetConnectionInput[]
-    deleteMany?: AccessScalarWhereInput | AccessScalarWhereInput[]
-  }
-
   export type AccessConnectionUncheckedUpdateManyWithoutAssetNestedInput = {
     create?: XOR<AccessConnectionCreateWithoutAssetInput, AccessConnectionUncheckedCreateWithoutAssetInput> | AccessConnectionCreateWithoutAssetInput[] | AccessConnectionUncheckedCreateWithoutAssetInput[]
     connectOrCreate?: AccessConnectionCreateOrConnectWithoutAssetInput | AccessConnectionCreateOrConnectWithoutAssetInput[]
@@ -55166,20 +53089,6 @@ export namespace Prisma {
     connect?: AccountTypeIndividualWhereUniqueInput
   }
 
-  export type AccessCreateNestedManyWithoutMemberAccountScopeInput = {
-    create?: XOR<AccessCreateWithoutMemberAccountScopeInput, AccessUncheckedCreateWithoutMemberAccountScopeInput> | AccessCreateWithoutMemberAccountScopeInput[] | AccessUncheckedCreateWithoutMemberAccountScopeInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutMemberAccountScopeInput | AccessCreateOrConnectWithoutMemberAccountScopeInput[]
-    createMany?: AccessCreateManyMemberAccountScopeInputEnvelope
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-  }
-
-  export type AccessCreateNestedManyWithoutMemberInput = {
-    create?: XOR<AccessCreateWithoutMemberInput, AccessUncheckedCreateWithoutMemberInput> | AccessCreateWithoutMemberInput[] | AccessUncheckedCreateWithoutMemberInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutMemberInput | AccessCreateOrConnectWithoutMemberInput[]
-    createMany?: AccessCreateManyMemberInputEnvelope
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-  }
-
   export type AccessApplicationCreateNestedManyWithoutMemberInput = {
     create?: XOR<AccessApplicationCreateWithoutMemberInput, AccessApplicationUncheckedCreateWithoutMemberInput> | AccessApplicationCreateWithoutMemberInput[] | AccessApplicationUncheckedCreateWithoutMemberInput[]
     connectOrCreate?: AccessApplicationCreateOrConnectWithoutMemberInput | AccessApplicationCreateOrConnectWithoutMemberInput[]
@@ -55192,20 +53101,6 @@ export namespace Prisma {
     connectOrCreate?: AccessAccountCreateOrConnectWithoutMemberInput | AccessAccountCreateOrConnectWithoutMemberInput[]
     createMany?: AccessAccountCreateManyMemberInputEnvelope
     connect?: AccessAccountWhereUniqueInput | AccessAccountWhereUniqueInput[]
-  }
-
-  export type AccessUncheckedCreateNestedManyWithoutMemberAccountScopeInput = {
-    create?: XOR<AccessCreateWithoutMemberAccountScopeInput, AccessUncheckedCreateWithoutMemberAccountScopeInput> | AccessCreateWithoutMemberAccountScopeInput[] | AccessUncheckedCreateWithoutMemberAccountScopeInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutMemberAccountScopeInput | AccessCreateOrConnectWithoutMemberAccountScopeInput[]
-    createMany?: AccessCreateManyMemberAccountScopeInputEnvelope
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-  }
-
-  export type AccessUncheckedCreateNestedManyWithoutMemberInput = {
-    create?: XOR<AccessCreateWithoutMemberInput, AccessUncheckedCreateWithoutMemberInput> | AccessCreateWithoutMemberInput[] | AccessUncheckedCreateWithoutMemberInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutMemberInput | AccessCreateOrConnectWithoutMemberInput[]
-    createMany?: AccessCreateManyMemberInputEnvelope
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
   }
 
   export type AccessApplicationUncheckedCreateNestedManyWithoutMemberInput = {
@@ -55246,34 +53141,6 @@ export namespace Prisma {
     update?: XOR<XOR<AccountTypeIndividualUpdateToOneWithWhereWithoutMemberAccountsInput, AccountTypeIndividualUpdateWithoutMemberAccountsInput>, AccountTypeIndividualUncheckedUpdateWithoutMemberAccountsInput>
   }
 
-  export type AccessUpdateManyWithoutMemberAccountScopeNestedInput = {
-    create?: XOR<AccessCreateWithoutMemberAccountScopeInput, AccessUncheckedCreateWithoutMemberAccountScopeInput> | AccessCreateWithoutMemberAccountScopeInput[] | AccessUncheckedCreateWithoutMemberAccountScopeInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutMemberAccountScopeInput | AccessCreateOrConnectWithoutMemberAccountScopeInput[]
-    upsert?: AccessUpsertWithWhereUniqueWithoutMemberAccountScopeInput | AccessUpsertWithWhereUniqueWithoutMemberAccountScopeInput[]
-    createMany?: AccessCreateManyMemberAccountScopeInputEnvelope
-    set?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    disconnect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    delete?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    update?: AccessUpdateWithWhereUniqueWithoutMemberAccountScopeInput | AccessUpdateWithWhereUniqueWithoutMemberAccountScopeInput[]
-    updateMany?: AccessUpdateManyWithWhereWithoutMemberAccountScopeInput | AccessUpdateManyWithWhereWithoutMemberAccountScopeInput[]
-    deleteMany?: AccessScalarWhereInput | AccessScalarWhereInput[]
-  }
-
-  export type AccessUpdateManyWithoutMemberNestedInput = {
-    create?: XOR<AccessCreateWithoutMemberInput, AccessUncheckedCreateWithoutMemberInput> | AccessCreateWithoutMemberInput[] | AccessUncheckedCreateWithoutMemberInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutMemberInput | AccessCreateOrConnectWithoutMemberInput[]
-    upsert?: AccessUpsertWithWhereUniqueWithoutMemberInput | AccessUpsertWithWhereUniqueWithoutMemberInput[]
-    createMany?: AccessCreateManyMemberInputEnvelope
-    set?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    disconnect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    delete?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    update?: AccessUpdateWithWhereUniqueWithoutMemberInput | AccessUpdateWithWhereUniqueWithoutMemberInput[]
-    updateMany?: AccessUpdateManyWithWhereWithoutMemberInput | AccessUpdateManyWithWhereWithoutMemberInput[]
-    deleteMany?: AccessScalarWhereInput | AccessScalarWhereInput[]
-  }
-
   export type AccessApplicationUpdateManyWithoutMemberNestedInput = {
     create?: XOR<AccessApplicationCreateWithoutMemberInput, AccessApplicationUncheckedCreateWithoutMemberInput> | AccessApplicationCreateWithoutMemberInput[] | AccessApplicationUncheckedCreateWithoutMemberInput[]
     connectOrCreate?: AccessApplicationCreateOrConnectWithoutMemberInput | AccessApplicationCreateOrConnectWithoutMemberInput[]
@@ -55300,34 +53167,6 @@ export namespace Prisma {
     update?: AccessAccountUpdateWithWhereUniqueWithoutMemberInput | AccessAccountUpdateWithWhereUniqueWithoutMemberInput[]
     updateMany?: AccessAccountUpdateManyWithWhereWithoutMemberInput | AccessAccountUpdateManyWithWhereWithoutMemberInput[]
     deleteMany?: AccessAccountScalarWhereInput | AccessAccountScalarWhereInput[]
-  }
-
-  export type AccessUncheckedUpdateManyWithoutMemberAccountScopeNestedInput = {
-    create?: XOR<AccessCreateWithoutMemberAccountScopeInput, AccessUncheckedCreateWithoutMemberAccountScopeInput> | AccessCreateWithoutMemberAccountScopeInput[] | AccessUncheckedCreateWithoutMemberAccountScopeInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutMemberAccountScopeInput | AccessCreateOrConnectWithoutMemberAccountScopeInput[]
-    upsert?: AccessUpsertWithWhereUniqueWithoutMemberAccountScopeInput | AccessUpsertWithWhereUniqueWithoutMemberAccountScopeInput[]
-    createMany?: AccessCreateManyMemberAccountScopeInputEnvelope
-    set?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    disconnect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    delete?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    update?: AccessUpdateWithWhereUniqueWithoutMemberAccountScopeInput | AccessUpdateWithWhereUniqueWithoutMemberAccountScopeInput[]
-    updateMany?: AccessUpdateManyWithWhereWithoutMemberAccountScopeInput | AccessUpdateManyWithWhereWithoutMemberAccountScopeInput[]
-    deleteMany?: AccessScalarWhereInput | AccessScalarWhereInput[]
-  }
-
-  export type AccessUncheckedUpdateManyWithoutMemberNestedInput = {
-    create?: XOR<AccessCreateWithoutMemberInput, AccessUncheckedCreateWithoutMemberInput> | AccessCreateWithoutMemberInput[] | AccessUncheckedCreateWithoutMemberInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutMemberInput | AccessCreateOrConnectWithoutMemberInput[]
-    upsert?: AccessUpsertWithWhereUniqueWithoutMemberInput | AccessUpsertWithWhereUniqueWithoutMemberInput[]
-    createMany?: AccessCreateManyMemberInputEnvelope
-    set?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    disconnect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    delete?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    update?: AccessUpdateWithWhereUniqueWithoutMemberInput | AccessUpdateWithWhereUniqueWithoutMemberInput[]
-    updateMany?: AccessUpdateManyWithWhereWithoutMemberInput | AccessUpdateManyWithWhereWithoutMemberInput[]
-    deleteMany?: AccessScalarWhereInput | AccessScalarWhereInput[]
   }
 
   export type AccessApplicationUncheckedUpdateManyWithoutMemberNestedInput = {
@@ -55524,13 +53363,6 @@ export namespace Prisma {
     connect?: MemberWhereUniqueInput | MemberWhereUniqueInput[]
   }
 
-  export type AccessCreateNestedManyWithoutParentGroupInput = {
-    create?: XOR<AccessCreateWithoutParentGroupInput, AccessUncheckedCreateWithoutParentGroupInput> | AccessCreateWithoutParentGroupInput[] | AccessUncheckedCreateWithoutParentGroupInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutParentGroupInput | AccessCreateOrConnectWithoutParentGroupInput[]
-    createMany?: AccessCreateManyParentGroupInputEnvelope
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-  }
-
   export type AccessAccountCreateNestedManyWithoutParentGroupInput = {
     create?: XOR<AccessAccountCreateWithoutParentGroupInput, AccessAccountUncheckedCreateWithoutParentGroupInput> | AccessAccountCreateWithoutParentGroupInput[] | AccessAccountUncheckedCreateWithoutParentGroupInput[]
     connectOrCreate?: AccessAccountCreateOrConnectWithoutParentGroupInput | AccessAccountCreateOrConnectWithoutParentGroupInput[]
@@ -55571,13 +53403,6 @@ export namespace Prisma {
     connectOrCreate?: MemberCreateOrConnectWithoutParentGroupInput | MemberCreateOrConnectWithoutParentGroupInput[]
     createMany?: MemberCreateManyParentGroupInputEnvelope
     connect?: MemberWhereUniqueInput | MemberWhereUniqueInput[]
-  }
-
-  export type AccessUncheckedCreateNestedManyWithoutParentGroupInput = {
-    create?: XOR<AccessCreateWithoutParentGroupInput, AccessUncheckedCreateWithoutParentGroupInput> | AccessCreateWithoutParentGroupInput[] | AccessUncheckedCreateWithoutParentGroupInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutParentGroupInput | AccessCreateOrConnectWithoutParentGroupInput[]
-    createMany?: AccessCreateManyParentGroupInputEnvelope
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
   }
 
   export type AccessAccountUncheckedCreateNestedManyWithoutParentGroupInput = {
@@ -55648,20 +53473,6 @@ export namespace Prisma {
     update?: MemberUpdateWithWhereUniqueWithoutParentGroupInput | MemberUpdateWithWhereUniqueWithoutParentGroupInput[]
     updateMany?: MemberUpdateManyWithWhereWithoutParentGroupInput | MemberUpdateManyWithWhereWithoutParentGroupInput[]
     deleteMany?: MemberScalarWhereInput | MemberScalarWhereInput[]
-  }
-
-  export type AccessUpdateManyWithoutParentGroupNestedInput = {
-    create?: XOR<AccessCreateWithoutParentGroupInput, AccessUncheckedCreateWithoutParentGroupInput> | AccessCreateWithoutParentGroupInput[] | AccessUncheckedCreateWithoutParentGroupInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutParentGroupInput | AccessCreateOrConnectWithoutParentGroupInput[]
-    upsert?: AccessUpsertWithWhereUniqueWithoutParentGroupInput | AccessUpsertWithWhereUniqueWithoutParentGroupInput[]
-    createMany?: AccessCreateManyParentGroupInputEnvelope
-    set?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    disconnect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    delete?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    update?: AccessUpdateWithWhereUniqueWithoutParentGroupInput | AccessUpdateWithWhereUniqueWithoutParentGroupInput[]
-    updateMany?: AccessUpdateManyWithWhereWithoutParentGroupInput | AccessUpdateManyWithWhereWithoutParentGroupInput[]
-    deleteMany?: AccessScalarWhereInput | AccessScalarWhereInput[]
   }
 
   export type AccessAccountUpdateManyWithoutParentGroupNestedInput = {
@@ -55746,20 +53557,6 @@ export namespace Prisma {
     update?: MemberUpdateWithWhereUniqueWithoutParentGroupInput | MemberUpdateWithWhereUniqueWithoutParentGroupInput[]
     updateMany?: MemberUpdateManyWithWhereWithoutParentGroupInput | MemberUpdateManyWithWhereWithoutParentGroupInput[]
     deleteMany?: MemberScalarWhereInput | MemberScalarWhereInput[]
-  }
-
-  export type AccessUncheckedUpdateManyWithoutParentGroupNestedInput = {
-    create?: XOR<AccessCreateWithoutParentGroupInput, AccessUncheckedCreateWithoutParentGroupInput> | AccessCreateWithoutParentGroupInput[] | AccessUncheckedCreateWithoutParentGroupInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutParentGroupInput | AccessCreateOrConnectWithoutParentGroupInput[]
-    upsert?: AccessUpsertWithWhereUniqueWithoutParentGroupInput | AccessUpsertWithWhereUniqueWithoutParentGroupInput[]
-    createMany?: AccessCreateManyParentGroupInputEnvelope
-    set?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    disconnect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    delete?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    update?: AccessUpdateWithWhereUniqueWithoutParentGroupInput | AccessUpdateWithWhereUniqueWithoutParentGroupInput[]
-    updateMany?: AccessUpdateManyWithWhereWithoutParentGroupInput | AccessUpdateManyWithWhereWithoutParentGroupInput[]
-    deleteMany?: AccessScalarWhereInput | AccessScalarWhereInput[]
   }
 
   export type AccessAccountUncheckedUpdateManyWithoutParentGroupNestedInput = {
@@ -56154,13 +53951,6 @@ export namespace Prisma {
     connect?: ConnectionWhereUniqueInput | ConnectionWhereUniqueInput[]
   }
 
-  export type AccessCreateNestedManyWithoutAccessApplicationInput = {
-    create?: XOR<AccessCreateWithoutAccessApplicationInput, AccessUncheckedCreateWithoutAccessApplicationInput> | AccessCreateWithoutAccessApplicationInput[] | AccessUncheckedCreateWithoutAccessApplicationInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutAccessApplicationInput | AccessCreateOrConnectWithoutAccessApplicationInput[]
-    createMany?: AccessCreateManyAccessApplicationInputEnvelope
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-  }
-
   export type AccessApplicationCreateNestedManyWithoutApplicationInput = {
     create?: XOR<AccessApplicationCreateWithoutApplicationInput, AccessApplicationUncheckedCreateWithoutApplicationInput> | AccessApplicationCreateWithoutApplicationInput[] | AccessApplicationUncheckedCreateWithoutApplicationInput[]
     connectOrCreate?: AccessApplicationCreateOrConnectWithoutApplicationInput | AccessApplicationCreateOrConnectWithoutApplicationInput[]
@@ -56229,13 +54019,6 @@ export namespace Prisma {
     connectOrCreate?: ConnectionCreateOrConnectWithoutApplicationInput | ConnectionCreateOrConnectWithoutApplicationInput[]
     createMany?: ConnectionCreateManyApplicationInputEnvelope
     connect?: ConnectionWhereUniqueInput | ConnectionWhereUniqueInput[]
-  }
-
-  export type AccessUncheckedCreateNestedManyWithoutAccessApplicationInput = {
-    create?: XOR<AccessCreateWithoutAccessApplicationInput, AccessUncheckedCreateWithoutAccessApplicationInput> | AccessCreateWithoutAccessApplicationInput[] | AccessUncheckedCreateWithoutAccessApplicationInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutAccessApplicationInput | AccessCreateOrConnectWithoutAccessApplicationInput[]
-    createMany?: AccessCreateManyAccessApplicationInputEnvelope
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
   }
 
   export type AccessApplicationUncheckedCreateNestedManyWithoutApplicationInput = {
@@ -56388,20 +54171,6 @@ export namespace Prisma {
     deleteMany?: ConnectionScalarWhereInput | ConnectionScalarWhereInput[]
   }
 
-  export type AccessUpdateManyWithoutAccessApplicationNestedInput = {
-    create?: XOR<AccessCreateWithoutAccessApplicationInput, AccessUncheckedCreateWithoutAccessApplicationInput> | AccessCreateWithoutAccessApplicationInput[] | AccessUncheckedCreateWithoutAccessApplicationInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutAccessApplicationInput | AccessCreateOrConnectWithoutAccessApplicationInput[]
-    upsert?: AccessUpsertWithWhereUniqueWithoutAccessApplicationInput | AccessUpsertWithWhereUniqueWithoutAccessApplicationInput[]
-    createMany?: AccessCreateManyAccessApplicationInputEnvelope
-    set?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    disconnect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    delete?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    update?: AccessUpdateWithWhereUniqueWithoutAccessApplicationInput | AccessUpdateWithWhereUniqueWithoutAccessApplicationInput[]
-    updateMany?: AccessUpdateManyWithWhereWithoutAccessApplicationInput | AccessUpdateManyWithWhereWithoutAccessApplicationInput[]
-    deleteMany?: AccessScalarWhereInput | AccessScalarWhereInput[]
-  }
-
   export type AccessApplicationUpdateManyWithoutApplicationNestedInput = {
     create?: XOR<AccessApplicationCreateWithoutApplicationInput, AccessApplicationUncheckedCreateWithoutApplicationInput> | AccessApplicationCreateWithoutApplicationInput[] | AccessApplicationUncheckedCreateWithoutApplicationInput[]
     connectOrCreate?: AccessApplicationCreateOrConnectWithoutApplicationInput | AccessApplicationCreateOrConnectWithoutApplicationInput[]
@@ -56542,20 +54311,6 @@ export namespace Prisma {
     deleteMany?: ConnectionScalarWhereInput | ConnectionScalarWhereInput[]
   }
 
-  export type AccessUncheckedUpdateManyWithoutAccessApplicationNestedInput = {
-    create?: XOR<AccessCreateWithoutAccessApplicationInput, AccessUncheckedCreateWithoutAccessApplicationInput> | AccessCreateWithoutAccessApplicationInput[] | AccessUncheckedCreateWithoutAccessApplicationInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutAccessApplicationInput | AccessCreateOrConnectWithoutAccessApplicationInput[]
-    upsert?: AccessUpsertWithWhereUniqueWithoutAccessApplicationInput | AccessUpsertWithWhereUniqueWithoutAccessApplicationInput[]
-    createMany?: AccessCreateManyAccessApplicationInputEnvelope
-    set?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    disconnect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    delete?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    update?: AccessUpdateWithWhereUniqueWithoutAccessApplicationInput | AccessUpdateWithWhereUniqueWithoutAccessApplicationInput[]
-    updateMany?: AccessUpdateManyWithWhereWithoutAccessApplicationInput | AccessUpdateManyWithWhereWithoutAccessApplicationInput[]
-    deleteMany?: AccessScalarWhereInput | AccessScalarWhereInput[]
-  }
-
   export type AccessApplicationUncheckedUpdateManyWithoutApplicationNestedInput = {
     create?: XOR<AccessApplicationCreateWithoutApplicationInput, AccessApplicationUncheckedCreateWithoutApplicationInput> | AccessApplicationCreateWithoutApplicationInput[] | AccessApplicationUncheckedCreateWithoutApplicationInput[]
     connectOrCreate?: AccessApplicationCreateOrConnectWithoutApplicationInput | AccessApplicationCreateOrConnectWithoutApplicationInput[]
@@ -56680,122 +54435,6 @@ export namespace Prisma {
     upsert?: ApplicationUpsertWithoutDevLogsInput
     connect?: ApplicationWhereUniqueInput
     update?: XOR<XOR<ApplicationUpdateToOneWithWhereWithoutDevLogsInput, ApplicationUpdateWithoutDevLogsInput>, ApplicationUncheckedUpdateWithoutDevLogsInput>
-  }
-
-  export type MemberCreateNestedOneWithoutMemberAccessRowsInput = {
-    create?: XOR<MemberCreateWithoutMemberAccessRowsInput, MemberUncheckedCreateWithoutMemberAccessRowsInput>
-    connectOrCreate?: MemberCreateOrConnectWithoutMemberAccessRowsInput
-    connect?: MemberWhereUniqueInput
-  }
-
-  export type MemberCreateNestedOneWithoutAccountAccessRowsInput = {
-    create?: XOR<MemberCreateWithoutAccountAccessRowsInput, MemberUncheckedCreateWithoutAccountAccessRowsInput>
-    connectOrCreate?: MemberCreateOrConnectWithoutAccountAccessRowsInput
-    connect?: MemberWhereUniqueInput
-  }
-
-  export type AccountCreateNestedOneWithoutAccessAsMemberInput = {
-    create?: XOR<AccountCreateWithoutAccessAsMemberInput, AccountUncheckedCreateWithoutAccessAsMemberInput>
-    connectOrCreate?: AccountCreateOrConnectWithoutAccessAsMemberInput
-    connect?: AccountWhereUniqueInput
-  }
-
-  export type AssetCreateNestedOneWithoutAccessRowsInput = {
-    create?: XOR<AssetCreateWithoutAccessRowsInput, AssetUncheckedCreateWithoutAccessRowsInput>
-    connectOrCreate?: AssetCreateOrConnectWithoutAccessRowsInput
-    connect?: AssetWhereUniqueInput
-  }
-
-  export type AssetCreateNestedOneWithoutConnectionAccessRowsInput = {
-    create?: XOR<AssetCreateWithoutConnectionAccessRowsInput, AssetUncheckedCreateWithoutConnectionAccessRowsInput>
-    connectOrCreate?: AssetCreateOrConnectWithoutConnectionAccessRowsInput
-    connect?: AssetWhereUniqueInput
-  }
-
-  export type GroupCreateNestedOneWithoutParentAccessInput = {
-    create?: XOR<GroupCreateWithoutParentAccessInput, GroupUncheckedCreateWithoutParentAccessInput>
-    connectOrCreate?: GroupCreateOrConnectWithoutParentAccessInput
-    connect?: GroupWhereUniqueInput
-  }
-
-  export type RoleCreateNestedOneWithoutAccessRowsInput = {
-    create?: XOR<RoleCreateWithoutAccessRowsInput, RoleUncheckedCreateWithoutAccessRowsInput>
-    connectOrCreate?: RoleCreateOrConnectWithoutAccessRowsInput
-    connect?: RoleWhereUniqueInput
-  }
-
-  export type ApplicationCreateNestedOneWithoutAccessRowsInput = {
-    create?: XOR<ApplicationCreateWithoutAccessRowsInput, ApplicationUncheckedCreateWithoutAccessRowsInput>
-    connectOrCreate?: ApplicationCreateOrConnectWithoutAccessRowsInput
-    connect?: ApplicationWhereUniqueInput
-  }
-
-  export type MemberUpdateOneRequiredWithoutMemberAccessRowsNestedInput = {
-    create?: XOR<MemberCreateWithoutMemberAccessRowsInput, MemberUncheckedCreateWithoutMemberAccessRowsInput>
-    connectOrCreate?: MemberCreateOrConnectWithoutMemberAccessRowsInput
-    upsert?: MemberUpsertWithoutMemberAccessRowsInput
-    connect?: MemberWhereUniqueInput
-    update?: XOR<XOR<MemberUpdateToOneWithWhereWithoutMemberAccessRowsInput, MemberUpdateWithoutMemberAccessRowsInput>, MemberUncheckedUpdateWithoutMemberAccessRowsInput>
-  }
-
-  export type MemberUpdateOneRequiredWithoutAccountAccessRowsNestedInput = {
-    create?: XOR<MemberCreateWithoutAccountAccessRowsInput, MemberUncheckedCreateWithoutAccountAccessRowsInput>
-    connectOrCreate?: MemberCreateOrConnectWithoutAccountAccessRowsInput
-    upsert?: MemberUpsertWithoutAccountAccessRowsInput
-    connect?: MemberWhereUniqueInput
-    update?: XOR<XOR<MemberUpdateToOneWithWhereWithoutAccountAccessRowsInput, MemberUpdateWithoutAccountAccessRowsInput>, MemberUncheckedUpdateWithoutAccountAccessRowsInput>
-  }
-
-  export type AccountUpdateOneRequiredWithoutAccessAsMemberNestedInput = {
-    create?: XOR<AccountCreateWithoutAccessAsMemberInput, AccountUncheckedCreateWithoutAccessAsMemberInput>
-    connectOrCreate?: AccountCreateOrConnectWithoutAccessAsMemberInput
-    upsert?: AccountUpsertWithoutAccessAsMemberInput
-    connect?: AccountWhereUniqueInput
-    update?: XOR<XOR<AccountUpdateToOneWithWhereWithoutAccessAsMemberInput, AccountUpdateWithoutAccessAsMemberInput>, AccountUncheckedUpdateWithoutAccessAsMemberInput>
-  }
-
-  export type AssetUpdateOneRequiredWithoutAccessRowsNestedInput = {
-    create?: XOR<AssetCreateWithoutAccessRowsInput, AssetUncheckedCreateWithoutAccessRowsInput>
-    connectOrCreate?: AssetCreateOrConnectWithoutAccessRowsInput
-    upsert?: AssetUpsertWithoutAccessRowsInput
-    connect?: AssetWhereUniqueInput
-    update?: XOR<XOR<AssetUpdateToOneWithWhereWithoutAccessRowsInput, AssetUpdateWithoutAccessRowsInput>, AssetUncheckedUpdateWithoutAccessRowsInput>
-  }
-
-  export type AssetUpdateOneWithoutConnectionAccessRowsNestedInput = {
-    create?: XOR<AssetCreateWithoutConnectionAccessRowsInput, AssetUncheckedCreateWithoutConnectionAccessRowsInput>
-    connectOrCreate?: AssetCreateOrConnectWithoutConnectionAccessRowsInput
-    upsert?: AssetUpsertWithoutConnectionAccessRowsInput
-    disconnect?: AssetWhereInput | boolean
-    delete?: AssetWhereInput | boolean
-    connect?: AssetWhereUniqueInput
-    update?: XOR<XOR<AssetUpdateToOneWithWhereWithoutConnectionAccessRowsInput, AssetUpdateWithoutConnectionAccessRowsInput>, AssetUncheckedUpdateWithoutConnectionAccessRowsInput>
-  }
-
-  export type GroupUpdateOneRequiredWithoutParentAccessNestedInput = {
-    create?: XOR<GroupCreateWithoutParentAccessInput, GroupUncheckedCreateWithoutParentAccessInput>
-    connectOrCreate?: GroupCreateOrConnectWithoutParentAccessInput
-    upsert?: GroupUpsertWithoutParentAccessInput
-    connect?: GroupWhereUniqueInput
-    update?: XOR<XOR<GroupUpdateToOneWithWhereWithoutParentAccessInput, GroupUpdateWithoutParentAccessInput>, GroupUncheckedUpdateWithoutParentAccessInput>
-  }
-
-  export type RoleUpdateOneRequiredWithoutAccessRowsNestedInput = {
-    create?: XOR<RoleCreateWithoutAccessRowsInput, RoleUncheckedCreateWithoutAccessRowsInput>
-    connectOrCreate?: RoleCreateOrConnectWithoutAccessRowsInput
-    upsert?: RoleUpsertWithoutAccessRowsInput
-    connect?: RoleWhereUniqueInput
-    update?: XOR<XOR<RoleUpdateToOneWithWhereWithoutAccessRowsInput, RoleUpdateWithoutAccessRowsInput>, RoleUncheckedUpdateWithoutAccessRowsInput>
-  }
-
-  export type ApplicationUpdateOneWithoutAccessRowsNestedInput = {
-    create?: XOR<ApplicationCreateWithoutAccessRowsInput, ApplicationUncheckedCreateWithoutAccessRowsInput>
-    connectOrCreate?: ApplicationCreateOrConnectWithoutAccessRowsInput
-    upsert?: ApplicationUpsertWithoutAccessRowsInput
-    disconnect?: ApplicationWhereInput | boolean
-    delete?: ApplicationWhereInput | boolean
-    connect?: ApplicationWhereUniqueInput
-    update?: XOR<XOR<ApplicationUpdateToOneWithWhereWithoutAccessRowsInput, ApplicationUpdateWithoutAccessRowsInput>, ApplicationUncheckedUpdateWithoutAccessRowsInput>
   }
 
   export type AssetCreateNestedOneWithoutAccountSpecificAccessRowsInput = {
@@ -57285,13 +54924,6 @@ export namespace Prisma {
     connect?: RolePermissionWhereUniqueInput | RolePermissionWhereUniqueInput[]
   }
 
-  export type AccessCreateNestedManyWithoutRoleInput = {
-    create?: XOR<AccessCreateWithoutRoleInput, AccessUncheckedCreateWithoutRoleInput> | AccessCreateWithoutRoleInput[] | AccessUncheckedCreateWithoutRoleInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutRoleInput | AccessCreateOrConnectWithoutRoleInput[]
-    createMany?: AccessCreateManyRoleInputEnvelope
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-  }
-
   export type AccessConnectionCreateNestedManyWithoutRoleInput = {
     create?: XOR<AccessConnectionCreateWithoutRoleInput, AccessConnectionUncheckedCreateWithoutRoleInput> | AccessConnectionCreateWithoutRoleInput[] | AccessConnectionUncheckedCreateWithoutRoleInput[]
     connectOrCreate?: AccessConnectionCreateOrConnectWithoutRoleInput | AccessConnectionCreateOrConnectWithoutRoleInput[]
@@ -57311,13 +54943,6 @@ export namespace Prisma {
     connectOrCreate?: RolePermissionCreateOrConnectWithoutRoleInput | RolePermissionCreateOrConnectWithoutRoleInput[]
     createMany?: RolePermissionCreateManyRoleInputEnvelope
     connect?: RolePermissionWhereUniqueInput | RolePermissionWhereUniqueInput[]
-  }
-
-  export type AccessUncheckedCreateNestedManyWithoutRoleInput = {
-    create?: XOR<AccessCreateWithoutRoleInput, AccessUncheckedCreateWithoutRoleInput> | AccessCreateWithoutRoleInput[] | AccessUncheckedCreateWithoutRoleInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutRoleInput | AccessCreateOrConnectWithoutRoleInput[]
-    createMany?: AccessCreateManyRoleInputEnvelope
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
   }
 
   export type AccessConnectionUncheckedCreateNestedManyWithoutRoleInput = {
@@ -57356,20 +54981,6 @@ export namespace Prisma {
     update?: RolePermissionUpdateWithWhereUniqueWithoutRoleInput | RolePermissionUpdateWithWhereUniqueWithoutRoleInput[]
     updateMany?: RolePermissionUpdateManyWithWhereWithoutRoleInput | RolePermissionUpdateManyWithWhereWithoutRoleInput[]
     deleteMany?: RolePermissionScalarWhereInput | RolePermissionScalarWhereInput[]
-  }
-
-  export type AccessUpdateManyWithoutRoleNestedInput = {
-    create?: XOR<AccessCreateWithoutRoleInput, AccessUncheckedCreateWithoutRoleInput> | AccessCreateWithoutRoleInput[] | AccessUncheckedCreateWithoutRoleInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutRoleInput | AccessCreateOrConnectWithoutRoleInput[]
-    upsert?: AccessUpsertWithWhereUniqueWithoutRoleInput | AccessUpsertWithWhereUniqueWithoutRoleInput[]
-    createMany?: AccessCreateManyRoleInputEnvelope
-    set?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    disconnect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    delete?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    update?: AccessUpdateWithWhereUniqueWithoutRoleInput | AccessUpdateWithWhereUniqueWithoutRoleInput[]
-    updateMany?: AccessUpdateManyWithWhereWithoutRoleInput | AccessUpdateManyWithWhereWithoutRoleInput[]
-    deleteMany?: AccessScalarWhereInput | AccessScalarWhereInput[]
   }
 
   export type AccessConnectionUpdateManyWithoutRoleNestedInput = {
@@ -57412,20 +55023,6 @@ export namespace Prisma {
     update?: RolePermissionUpdateWithWhereUniqueWithoutRoleInput | RolePermissionUpdateWithWhereUniqueWithoutRoleInput[]
     updateMany?: RolePermissionUpdateManyWithWhereWithoutRoleInput | RolePermissionUpdateManyWithWhereWithoutRoleInput[]
     deleteMany?: RolePermissionScalarWhereInput | RolePermissionScalarWhereInput[]
-  }
-
-  export type AccessUncheckedUpdateManyWithoutRoleNestedInput = {
-    create?: XOR<AccessCreateWithoutRoleInput, AccessUncheckedCreateWithoutRoleInput> | AccessCreateWithoutRoleInput[] | AccessUncheckedCreateWithoutRoleInput[]
-    connectOrCreate?: AccessCreateOrConnectWithoutRoleInput | AccessCreateOrConnectWithoutRoleInput[]
-    upsert?: AccessUpsertWithWhereUniqueWithoutRoleInput | AccessUpsertWithWhereUniqueWithoutRoleInput[]
-    createMany?: AccessCreateManyRoleInputEnvelope
-    set?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    disconnect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    delete?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
-    update?: AccessUpdateWithWhereUniqueWithoutRoleInput | AccessUpdateWithWhereUniqueWithoutRoleInput[]
-    updateMany?: AccessUpdateManyWithWhereWithoutRoleInput | AccessUpdateManyWithWhereWithoutRoleInput[]
-    deleteMany?: AccessScalarWhereInput | AccessScalarWhereInput[]
   }
 
   export type AccessConnectionUncheckedUpdateManyWithoutRoleNestedInput = {
@@ -57892,8 +55489,6 @@ export namespace Prisma {
     parentGroup: GroupCreateNestedOneWithoutParentAssetsInput
     childConnection?: ConnectionCreateNestedOneWithoutAssetsInput
     accountSpecificAccessRows?: AccessAccountCreateNestedManyWithoutAssetInput
-    accessRows?: AccessCreateNestedManyWithoutAssetInput
-    connectionAccessRows?: AccessCreateNestedManyWithoutAssetConnectionInput
     resourceAccessConnections?: AccessConnectionCreateNestedManyWithoutAssetInput
   }
 
@@ -57904,8 +55499,6 @@ export namespace Prisma {
     status?: string
     addedOn?: Date | string
     accountSpecificAccessRows?: AccessAccountUncheckedCreateNestedManyWithoutAssetInput
-    accessRows?: AccessUncheckedCreateNestedManyWithoutAssetInput
-    connectionAccessRows?: AccessUncheckedCreateNestedManyWithoutAssetConnectionInput
     resourceAccessConnections?: AccessConnectionUncheckedCreateNestedManyWithoutAssetInput
   }
 
@@ -58028,7 +55621,6 @@ export namespace Prisma {
     type: $Enums.GroupType
     parentAssets?: AssetCreateNestedManyWithoutParentGroupInput
     parentMembers?: MemberCreateNestedManyWithoutParentGroupInput
-    parentAccess?: AccessCreateNestedManyWithoutParentGroupInput
     accountAccessRows?: AccessAccountCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: AccessApplicationCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationCreateNestedManyWithoutGroupInput
@@ -58040,7 +55632,6 @@ export namespace Prisma {
     type: $Enums.GroupType
     parentAssets?: AssetUncheckedCreateNestedManyWithoutParentGroupInput
     parentMembers?: MemberUncheckedCreateNestedManyWithoutParentGroupInput
-    parentAccess?: AccessUncheckedCreateNestedManyWithoutParentGroupInput
     accountAccessRows?: AccessAccountUncheckedCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: AccessApplicationUncheckedCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationUncheckedCreateNestedManyWithoutGroupInput
@@ -58054,43 +55645,6 @@ export namespace Prisma {
 
   export type GroupCreateManyMadeForAccountInputEnvelope = {
     data: GroupCreateManyMadeForAccountInput | GroupCreateManyMadeForAccountInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type AccessCreateWithoutMemberAccountInput = {
-    id?: string
-    isTemporary?: Date | string | null
-    status?: string
-    assignedOn?: Date | string
-    member: MemberCreateNestedOneWithoutMemberAccessRowsInput
-    memberAccountScope: MemberCreateNestedOneWithoutAccountAccessRowsInput
-    asset: AssetCreateNestedOneWithoutAccessRowsInput
-    assetConnection?: AssetCreateNestedOneWithoutConnectionAccessRowsInput
-    parentGroup: GroupCreateNestedOneWithoutParentAccessInput
-    role: RoleCreateNestedOneWithoutAccessRowsInput
-    accessApplication?: ApplicationCreateNestedOneWithoutAccessRowsInput
-  }
-
-  export type AccessUncheckedCreateWithoutMemberAccountInput = {
-    id?: string
-    memberId: string
-    assetId: string
-    assetConnectionId?: string | null
-    accessApplicationId?: string | null
-    isTemporary?: Date | string | null
-    parentAccountId: string
-    roleId: string
-    status?: string
-    assignedOn?: Date | string
-  }
-
-  export type AccessCreateOrConnectWithoutMemberAccountInput = {
-    where: AccessWhereUniqueInput
-    create: XOR<AccessCreateWithoutMemberAccountInput, AccessUncheckedCreateWithoutMemberAccountInput>
-  }
-
-  export type AccessCreateManyMemberAccountInputEnvelope = {
-    data: AccessCreateManyMemberAccountInput | AccessCreateManyMemberAccountInput[]
     skipDuplicates?: boolean
   }
 
@@ -58115,7 +55669,6 @@ export namespace Prisma {
     provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
     defaultRole?: RoleCreateNestedOneWithoutDefaultForApplicationsInput
     connections?: ConnectionCreateNestedManyWithoutApplicationInput
-    accessRows?: AccessCreateNestedManyWithoutAccessApplicationInput
     accessAssignments?: AccessApplicationCreateNestedManyWithoutApplicationInput
     connectionAccessRows?: AccessConnectionCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
@@ -58147,7 +55700,6 @@ export namespace Prisma {
     defaultRoleId?: string | null
     permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
-    accessRows?: AccessUncheckedCreateNestedManyWithoutAccessApplicationInput
     accessAssignments?: AccessApplicationUncheckedCreateNestedManyWithoutApplicationInput
     connectionAccessRows?: AccessConnectionUncheckedCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
@@ -58593,7 +56145,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -58635,7 +56186,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -58680,7 +56230,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -58721,7 +56270,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -59096,39 +56644,6 @@ export namespace Prisma {
     id?: UuidFilter<"Group"> | string
     type?: EnumGroupTypeFilter<"Group"> | $Enums.GroupType
     accountId?: StringNullableFilter<"Group"> | string | null
-  }
-
-  export type AccessUpsertWithWhereUniqueWithoutMemberAccountInput = {
-    where: AccessWhereUniqueInput
-    update: XOR<AccessUpdateWithoutMemberAccountInput, AccessUncheckedUpdateWithoutMemberAccountInput>
-    create: XOR<AccessCreateWithoutMemberAccountInput, AccessUncheckedCreateWithoutMemberAccountInput>
-  }
-
-  export type AccessUpdateWithWhereUniqueWithoutMemberAccountInput = {
-    where: AccessWhereUniqueInput
-    data: XOR<AccessUpdateWithoutMemberAccountInput, AccessUncheckedUpdateWithoutMemberAccountInput>
-  }
-
-  export type AccessUpdateManyWithWhereWithoutMemberAccountInput = {
-    where: AccessScalarWhereInput
-    data: XOR<AccessUpdateManyMutationInput, AccessUncheckedUpdateManyWithoutMemberAccountInput>
-  }
-
-  export type AccessScalarWhereInput = {
-    AND?: AccessScalarWhereInput | AccessScalarWhereInput[]
-    OR?: AccessScalarWhereInput[]
-    NOT?: AccessScalarWhereInput | AccessScalarWhereInput[]
-    id?: UuidFilter<"Access"> | string
-    memberId?: StringFilter<"Access"> | string
-    memberAccountId?: StringFilter<"Access"> | string
-    assetId?: StringFilter<"Access"> | string
-    assetConnectionId?: StringNullableFilter<"Access"> | string | null
-    accessApplicationId?: StringNullableFilter<"Access"> | string | null
-    isTemporary?: DateTimeNullableFilter<"Access"> | Date | string | null
-    parentAccountId?: UuidFilter<"Access"> | string
-    roleId?: StringFilter<"Access"> | string
-    status?: StringFilter<"Access"> | string
-    assignedOn?: DateTimeFilter<"Access"> | Date | string
   }
 
   export type ApplicationUpsertWithWhereUniqueWithoutDeveloperAccountInput = {
@@ -59586,7 +57101,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -59628,7 +57142,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -59853,7 +57366,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -59895,7 +57407,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -59940,7 +57451,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -59982,7 +57492,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -60038,7 +57547,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -60080,7 +57588,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -60131,7 +57638,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -60173,7 +57679,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -60203,7 +57708,6 @@ export namespace Prisma {
     type: $Enums.GroupType
     madeForAccount?: AccountCreateNestedOneWithoutGroupsMadeForInput
     parentMembers?: MemberCreateNestedManyWithoutParentGroupInput
-    parentAccess?: AccessCreateNestedManyWithoutParentGroupInput
     accountAccessRows?: AccessAccountCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: AccessApplicationCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationCreateNestedManyWithoutGroupInput
@@ -60215,7 +57719,6 @@ export namespace Prisma {
     type: $Enums.GroupType
     accountId?: string | null
     parentMembers?: MemberUncheckedCreateNestedManyWithoutParentGroupInput
-    parentAccess?: AccessUncheckedCreateNestedManyWithoutParentGroupInput
     accountAccessRows?: AccessAccountUncheckedCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: AccessApplicationUncheckedCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationUncheckedCreateNestedManyWithoutGroupInput
@@ -60241,7 +57744,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -60283,7 +57785,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -60375,77 +57876,6 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type AccessCreateWithoutAssetInput = {
-    id?: string
-    isTemporary?: Date | string | null
-    status?: string
-    assignedOn?: Date | string
-    member: MemberCreateNestedOneWithoutMemberAccessRowsInput
-    memberAccountScope: MemberCreateNestedOneWithoutAccountAccessRowsInput
-    memberAccount: AccountCreateNestedOneWithoutAccessAsMemberInput
-    assetConnection?: AssetCreateNestedOneWithoutConnectionAccessRowsInput
-    parentGroup: GroupCreateNestedOneWithoutParentAccessInput
-    role: RoleCreateNestedOneWithoutAccessRowsInput
-    accessApplication?: ApplicationCreateNestedOneWithoutAccessRowsInput
-  }
-
-  export type AccessUncheckedCreateWithoutAssetInput = {
-    id?: string
-    memberId: string
-    memberAccountId: string
-    assetConnectionId?: string | null
-    accessApplicationId?: string | null
-    isTemporary?: Date | string | null
-    roleId: string
-    status?: string
-    assignedOn?: Date | string
-  }
-
-  export type AccessCreateOrConnectWithoutAssetInput = {
-    where: AccessWhereUniqueInput
-    create: XOR<AccessCreateWithoutAssetInput, AccessUncheckedCreateWithoutAssetInput>
-  }
-
-  export type AccessCreateManyAssetInputEnvelope = {
-    data: AccessCreateManyAssetInput | AccessCreateManyAssetInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type AccessCreateWithoutAssetConnectionInput = {
-    id?: string
-    isTemporary?: Date | string | null
-    status?: string
-    assignedOn?: Date | string
-    member: MemberCreateNestedOneWithoutMemberAccessRowsInput
-    memberAccountScope: MemberCreateNestedOneWithoutAccountAccessRowsInput
-    memberAccount: AccountCreateNestedOneWithoutAccessAsMemberInput
-    asset: AssetCreateNestedOneWithoutAccessRowsInput
-    parentGroup: GroupCreateNestedOneWithoutParentAccessInput
-    role: RoleCreateNestedOneWithoutAccessRowsInput
-    accessApplication?: ApplicationCreateNestedOneWithoutAccessRowsInput
-  }
-
-  export type AccessUncheckedCreateWithoutAssetConnectionInput = {
-    id?: string
-    memberId: string
-    memberAccountId: string
-    accessApplicationId?: string | null
-    isTemporary?: Date | string | null
-    roleId: string
-    status?: string
-    assignedOn?: Date | string
-  }
-
-  export type AccessCreateOrConnectWithoutAssetConnectionInput = {
-    where: AccessWhereUniqueInput
-    create: XOR<AccessCreateWithoutAssetConnectionInput, AccessUncheckedCreateWithoutAssetConnectionInput>
-  }
-
-  export type AccessCreateManyAssetConnectionInputEnvelope = {
-    data: AccessCreateManyAssetConnectionInput | AccessCreateManyAssetConnectionInput[]
-    skipDuplicates?: boolean
-  }
-
   export type AccessConnectionCreateWithoutAssetInput = {
     id?: string
     isTemporary?: Date | string | null
@@ -60498,7 +57928,6 @@ export namespace Prisma {
     type?: EnumGroupTypeFieldUpdateOperationsInput | $Enums.GroupType
     madeForAccount?: AccountUpdateOneWithoutGroupsMadeForNestedInput
     parentMembers?: MemberUpdateManyWithoutParentGroupNestedInput
-    parentAccess?: AccessUpdateManyWithoutParentGroupNestedInput
     accountAccessRows?: AccessAccountUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: AccessApplicationUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUpdateManyWithoutGroupNestedInput
@@ -60510,7 +57939,6 @@ export namespace Prisma {
     type?: EnumGroupTypeFieldUpdateOperationsInput | $Enums.GroupType
     accountId?: NullableStringFieldUpdateOperationsInput | string | null
     parentMembers?: MemberUncheckedUpdateManyWithoutParentGroupNestedInput
-    parentAccess?: AccessUncheckedUpdateManyWithoutParentGroupNestedInput
     accountAccessRows?: AccessAccountUncheckedUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: AccessApplicationUncheckedUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUncheckedUpdateManyWithoutGroupNestedInput
@@ -60542,7 +57970,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -60584,7 +58011,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -60661,38 +58087,6 @@ export namespace Prisma {
     data: XOR<AccessAccountUpdateManyMutationInput, AccessAccountUncheckedUpdateManyWithoutAssetInput>
   }
 
-  export type AccessUpsertWithWhereUniqueWithoutAssetInput = {
-    where: AccessWhereUniqueInput
-    update: XOR<AccessUpdateWithoutAssetInput, AccessUncheckedUpdateWithoutAssetInput>
-    create: XOR<AccessCreateWithoutAssetInput, AccessUncheckedCreateWithoutAssetInput>
-  }
-
-  export type AccessUpdateWithWhereUniqueWithoutAssetInput = {
-    where: AccessWhereUniqueInput
-    data: XOR<AccessUpdateWithoutAssetInput, AccessUncheckedUpdateWithoutAssetInput>
-  }
-
-  export type AccessUpdateManyWithWhereWithoutAssetInput = {
-    where: AccessScalarWhereInput
-    data: XOR<AccessUpdateManyMutationInput, AccessUncheckedUpdateManyWithoutAssetInput>
-  }
-
-  export type AccessUpsertWithWhereUniqueWithoutAssetConnectionInput = {
-    where: AccessWhereUniqueInput
-    update: XOR<AccessUpdateWithoutAssetConnectionInput, AccessUncheckedUpdateWithoutAssetConnectionInput>
-    create: XOR<AccessCreateWithoutAssetConnectionInput, AccessUncheckedCreateWithoutAssetConnectionInput>
-  }
-
-  export type AccessUpdateWithWhereUniqueWithoutAssetConnectionInput = {
-    where: AccessWhereUniqueInput
-    data: XOR<AccessUpdateWithoutAssetConnectionInput, AccessUncheckedUpdateWithoutAssetConnectionInput>
-  }
-
-  export type AccessUpdateManyWithWhereWithoutAssetConnectionInput = {
-    where: AccessScalarWhereInput
-    data: XOR<AccessUpdateManyMutationInput, AccessUncheckedUpdateManyWithoutAssetConnectionInput>
-  }
-
   export type AccessConnectionUpsertWithWhereUniqueWithoutAssetInput = {
     where: AccessConnectionWhereUniqueInput
     update: XOR<AccessConnectionUpdateWithoutAssetInput, AccessConnectionUncheckedUpdateWithoutAssetInput>
@@ -60714,7 +58108,6 @@ export namespace Prisma {
     type: $Enums.GroupType
     madeForAccount?: AccountCreateNestedOneWithoutGroupsMadeForInput
     parentAssets?: AssetCreateNestedManyWithoutParentGroupInput
-    parentAccess?: AccessCreateNestedManyWithoutParentGroupInput
     accountAccessRows?: AccessAccountCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: AccessApplicationCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationCreateNestedManyWithoutGroupInput
@@ -60726,7 +58119,6 @@ export namespace Prisma {
     type: $Enums.GroupType
     accountId?: string | null
     parentAssets?: AssetUncheckedCreateNestedManyWithoutParentGroupInput
-    parentAccess?: AccessUncheckedCreateNestedManyWithoutParentGroupInput
     accountAccessRows?: AccessAccountUncheckedCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: AccessApplicationUncheckedCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationUncheckedCreateNestedManyWithoutGroupInput
@@ -60765,78 +58157,6 @@ export namespace Prisma {
   export type AccountTypeIndividualCreateOrConnectWithoutMemberAccountsInput = {
     where: AccountTypeIndividualWhereUniqueInput
     create: XOR<AccountTypeIndividualCreateWithoutMemberAccountsInput, AccountTypeIndividualUncheckedCreateWithoutMemberAccountsInput>
-  }
-
-  export type AccessCreateWithoutMemberAccountScopeInput = {
-    id?: string
-    isTemporary?: Date | string | null
-    status?: string
-    assignedOn?: Date | string
-    member: MemberCreateNestedOneWithoutMemberAccessRowsInput
-    memberAccount: AccountCreateNestedOneWithoutAccessAsMemberInput
-    asset: AssetCreateNestedOneWithoutAccessRowsInput
-    assetConnection?: AssetCreateNestedOneWithoutConnectionAccessRowsInput
-    parentGroup: GroupCreateNestedOneWithoutParentAccessInput
-    role: RoleCreateNestedOneWithoutAccessRowsInput
-    accessApplication?: ApplicationCreateNestedOneWithoutAccessRowsInput
-  }
-
-  export type AccessUncheckedCreateWithoutMemberAccountScopeInput = {
-    id?: string
-    memberId: string
-    assetId: string
-    assetConnectionId?: string | null
-    accessApplicationId?: string | null
-    isTemporary?: Date | string | null
-    roleId: string
-    status?: string
-    assignedOn?: Date | string
-  }
-
-  export type AccessCreateOrConnectWithoutMemberAccountScopeInput = {
-    where: AccessWhereUniqueInput
-    create: XOR<AccessCreateWithoutMemberAccountScopeInput, AccessUncheckedCreateWithoutMemberAccountScopeInput>
-  }
-
-  export type AccessCreateManyMemberAccountScopeInputEnvelope = {
-    data: AccessCreateManyMemberAccountScopeInput | AccessCreateManyMemberAccountScopeInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type AccessCreateWithoutMemberInput = {
-    id?: string
-    isTemporary?: Date | string | null
-    status?: string
-    assignedOn?: Date | string
-    memberAccountScope: MemberCreateNestedOneWithoutAccountAccessRowsInput
-    memberAccount: AccountCreateNestedOneWithoutAccessAsMemberInput
-    asset: AssetCreateNestedOneWithoutAccessRowsInput
-    assetConnection?: AssetCreateNestedOneWithoutConnectionAccessRowsInput
-    parentGroup: GroupCreateNestedOneWithoutParentAccessInput
-    role: RoleCreateNestedOneWithoutAccessRowsInput
-    accessApplication?: ApplicationCreateNestedOneWithoutAccessRowsInput
-  }
-
-  export type AccessUncheckedCreateWithoutMemberInput = {
-    id?: string
-    memberAccountId: string
-    assetId: string
-    assetConnectionId?: string | null
-    accessApplicationId?: string | null
-    isTemporary?: Date | string | null
-    roleId: string
-    status?: string
-    assignedOn?: Date | string
-  }
-
-  export type AccessCreateOrConnectWithoutMemberInput = {
-    where: AccessWhereUniqueInput
-    create: XOR<AccessCreateWithoutMemberInput, AccessUncheckedCreateWithoutMemberInput>
-  }
-
-  export type AccessCreateManyMemberInputEnvelope = {
-    data: AccessCreateManyMemberInput | AccessCreateManyMemberInput[]
-    skipDuplicates?: boolean
   }
 
   export type AccessApplicationCreateWithoutMemberInput = {
@@ -60910,7 +58230,6 @@ export namespace Prisma {
     type?: EnumGroupTypeFieldUpdateOperationsInput | $Enums.GroupType
     madeForAccount?: AccountUpdateOneWithoutGroupsMadeForNestedInput
     parentAssets?: AssetUpdateManyWithoutParentGroupNestedInput
-    parentAccess?: AccessUpdateManyWithoutParentGroupNestedInput
     accountAccessRows?: AccessAccountUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: AccessApplicationUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUpdateManyWithoutGroupNestedInput
@@ -60922,7 +58241,6 @@ export namespace Prisma {
     type?: EnumGroupTypeFieldUpdateOperationsInput | $Enums.GroupType
     accountId?: NullableStringFieldUpdateOperationsInput | string | null
     parentAssets?: AssetUncheckedUpdateManyWithoutParentGroupNestedInput
-    parentAccess?: AccessUncheckedUpdateManyWithoutParentGroupNestedInput
     accountAccessRows?: AccessAccountUncheckedUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: AccessApplicationUncheckedUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUncheckedUpdateManyWithoutGroupNestedInput
@@ -60962,38 +58280,6 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     roleId?: NullableStringFieldUpdateOperationsInput | string | null
     accountAccessRows?: AccessAccountUncheckedUpdateManyWithoutMemberAccountNestedInput
-  }
-
-  export type AccessUpsertWithWhereUniqueWithoutMemberAccountScopeInput = {
-    where: AccessWhereUniqueInput
-    update: XOR<AccessUpdateWithoutMemberAccountScopeInput, AccessUncheckedUpdateWithoutMemberAccountScopeInput>
-    create: XOR<AccessCreateWithoutMemberAccountScopeInput, AccessUncheckedCreateWithoutMemberAccountScopeInput>
-  }
-
-  export type AccessUpdateWithWhereUniqueWithoutMemberAccountScopeInput = {
-    where: AccessWhereUniqueInput
-    data: XOR<AccessUpdateWithoutMemberAccountScopeInput, AccessUncheckedUpdateWithoutMemberAccountScopeInput>
-  }
-
-  export type AccessUpdateManyWithWhereWithoutMemberAccountScopeInput = {
-    where: AccessScalarWhereInput
-    data: XOR<AccessUpdateManyMutationInput, AccessUncheckedUpdateManyWithoutMemberAccountScopeInput>
-  }
-
-  export type AccessUpsertWithWhereUniqueWithoutMemberInput = {
-    where: AccessWhereUniqueInput
-    update: XOR<AccessUpdateWithoutMemberInput, AccessUncheckedUpdateWithoutMemberInput>
-    create: XOR<AccessCreateWithoutMemberInput, AccessUncheckedCreateWithoutMemberInput>
-  }
-
-  export type AccessUpdateWithWhereUniqueWithoutMemberInput = {
-    where: AccessWhereUniqueInput
-    data: XOR<AccessUpdateWithoutMemberInput, AccessUncheckedUpdateWithoutMemberInput>
-  }
-
-  export type AccessUpdateManyWithWhereWithoutMemberInput = {
-    where: AccessScalarWhereInput
-    data: XOR<AccessUpdateManyMutationInput, AccessUncheckedUpdateManyWithoutMemberInput>
   }
 
   export type AccessApplicationUpsertWithWhereUniqueWithoutMemberInput = {
@@ -61054,7 +58340,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -61096,7 +58381,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -61141,7 +58425,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -61183,7 +58466,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -61239,7 +58521,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -61281,7 +58562,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -61332,7 +58612,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -61374,7 +58653,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -61414,7 +58692,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     connections?: ConnectionCreateNestedManyWithoutAccountInput
@@ -61456,7 +58733,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
@@ -61493,8 +58769,6 @@ export namespace Prisma {
     role: $Enums.MemberRole
     addedOn: Date | string
     parentGroup: GroupCreateNestedOneWithoutParentMembersInput
-    accountAccessRows?: AccessCreateNestedManyWithoutMemberAccountScopeInput
-    memberAccessRows?: AccessCreateNestedManyWithoutMemberInput
     applicationAccessRows?: AccessApplicationCreateNestedManyWithoutMemberInput
     accountSpecificAccessRows?: AccessAccountCreateNestedManyWithoutMemberInput
   }
@@ -61506,8 +58780,6 @@ export namespace Prisma {
     details: JsonNullValueInput | InputJsonValue
     role: $Enums.MemberRole
     addedOn: Date | string
-    accountAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberAccountScopeInput
-    memberAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberInput
     applicationAccessRows?: AccessApplicationUncheckedCreateNestedManyWithoutMemberInput
     accountSpecificAccessRows?: AccessAccountUncheckedCreateNestedManyWithoutMemberInput
   }
@@ -61580,7 +58852,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     connections?: ConnectionUpdateManyWithoutAccountNestedInput
@@ -61622,7 +58893,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
@@ -61707,7 +58977,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
     connections?: ConnectionCreateNestedManyWithoutAccountInput
@@ -61749,7 +59018,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
@@ -61805,7 +59073,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
     connections?: ConnectionUpdateManyWithoutAccountNestedInput
@@ -61847,7 +59114,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
@@ -61886,7 +59152,6 @@ export namespace Prisma {
     accountAccessAssets?: AccessAccountCreateNestedManyWithoutAssetAccountInput
     connectionAccessAsMember?: AccessConnectionCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionCreateNestedManyWithoutMemberAccountInput
-    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -61928,7 +59193,6 @@ export namespace Prisma {
     accountAccessAssets?: AccessAccountUncheckedCreateNestedManyWithoutAssetAccountInput
     connectionAccessAsMember?: AccessConnectionUncheckedCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedCreateNestedManyWithoutMemberAccountInput
-    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -61966,8 +59230,6 @@ export namespace Prisma {
     childAccount?: AccountCreateNestedOneWithoutAssetsInput
     childConnection?: ConnectionCreateNestedOneWithoutAssetsInput
     accountSpecificAccessRows?: AccessAccountCreateNestedManyWithoutAssetInput
-    accessRows?: AccessCreateNestedManyWithoutAssetInput
-    connectionAccessRows?: AccessCreateNestedManyWithoutAssetConnectionInput
     resourceAccessConnections?: AccessConnectionCreateNestedManyWithoutAssetInput
   }
 
@@ -61978,8 +59240,6 @@ export namespace Prisma {
     status?: string
     addedOn?: Date | string
     accountSpecificAccessRows?: AccessAccountUncheckedCreateNestedManyWithoutAssetInput
-    accessRows?: AccessUncheckedCreateNestedManyWithoutAssetInput
-    connectionAccessRows?: AccessUncheckedCreateNestedManyWithoutAssetConnectionInput
     resourceAccessConnections?: AccessConnectionUncheckedCreateNestedManyWithoutAssetInput
   }
 
@@ -62000,8 +59260,6 @@ export namespace Prisma {
     role: $Enums.MemberRole
     addedOn: Date | string
     individualProfile: AccountTypeIndividualCreateNestedOneWithoutMemberAccountsInput
-    accountAccessRows?: AccessCreateNestedManyWithoutMemberAccountScopeInput
-    memberAccessRows?: AccessCreateNestedManyWithoutMemberInput
     applicationAccessRows?: AccessApplicationCreateNestedManyWithoutMemberInput
     accountSpecificAccessRows?: AccessAccountCreateNestedManyWithoutMemberInput
   }
@@ -62013,8 +59271,6 @@ export namespace Prisma {
     details: JsonNullValueInput | InputJsonValue
     role: $Enums.MemberRole
     addedOn: Date | string
-    accountAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberAccountScopeInput
-    memberAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberInput
     applicationAccessRows?: AccessApplicationUncheckedCreateNestedManyWithoutMemberInput
     accountSpecificAccessRows?: AccessAccountUncheckedCreateNestedManyWithoutMemberInput
   }
@@ -62026,43 +59282,6 @@ export namespace Prisma {
 
   export type MemberCreateManyParentGroupInputEnvelope = {
     data: MemberCreateManyParentGroupInput | MemberCreateManyParentGroupInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type AccessCreateWithoutParentGroupInput = {
-    id?: string
-    isTemporary?: Date | string | null
-    status?: string
-    assignedOn?: Date | string
-    member: MemberCreateNestedOneWithoutMemberAccessRowsInput
-    memberAccountScope: MemberCreateNestedOneWithoutAccountAccessRowsInput
-    memberAccount: AccountCreateNestedOneWithoutAccessAsMemberInput
-    asset: AssetCreateNestedOneWithoutAccessRowsInput
-    assetConnection?: AssetCreateNestedOneWithoutConnectionAccessRowsInput
-    role: RoleCreateNestedOneWithoutAccessRowsInput
-    accessApplication?: ApplicationCreateNestedOneWithoutAccessRowsInput
-  }
-
-  export type AccessUncheckedCreateWithoutParentGroupInput = {
-    id?: string
-    memberId: string
-    memberAccountId: string
-    assetId: string
-    assetConnectionId?: string | null
-    accessApplicationId?: string | null
-    isTemporary?: Date | string | null
-    roleId: string
-    status?: string
-    assignedOn?: Date | string
-  }
-
-  export type AccessCreateOrConnectWithoutParentGroupInput = {
-    where: AccessWhereUniqueInput
-    create: XOR<AccessCreateWithoutParentGroupInput, AccessUncheckedCreateWithoutParentGroupInput>
-  }
-
-  export type AccessCreateManyParentGroupInputEnvelope = {
-    data: AccessCreateManyParentGroupInput | AccessCreateManyParentGroupInput[]
     skipDuplicates?: boolean
   }
 
@@ -62143,7 +59362,6 @@ export namespace Prisma {
     provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
     defaultRole?: RoleCreateNestedOneWithoutDefaultForApplicationsInput
     connections?: ConnectionCreateNestedManyWithoutApplicationInput
-    accessRows?: AccessCreateNestedManyWithoutAccessApplicationInput
     accessAssignments?: AccessApplicationCreateNestedManyWithoutApplicationInput
     connectionAccessRows?: AccessConnectionCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
@@ -62175,7 +59393,6 @@ export namespace Prisma {
     defaultRoleId?: string | null
     permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
-    accessRows?: AccessUncheckedCreateNestedManyWithoutAccessApplicationInput
     accessAssignments?: AccessApplicationUncheckedCreateNestedManyWithoutApplicationInput
     connectionAccessRows?: AccessConnectionUncheckedCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
@@ -62255,7 +59472,6 @@ export namespace Prisma {
     accountAccessAssets?: AccessAccountUpdateManyWithoutAssetAccountNestedInput
     connectionAccessAsMember?: AccessConnectionUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUpdateManyWithoutMemberAccountNestedInput
-    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -62297,7 +59513,6 @@ export namespace Prisma {
     accountAccessAssets?: AccessAccountUncheckedUpdateManyWithoutAssetAccountNestedInput
     connectionAccessAsMember?: AccessConnectionUncheckedUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedUpdateManyWithoutMemberAccountNestedInput
-    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -62353,22 +59568,6 @@ export namespace Prisma {
   export type MemberUpdateManyWithWhereWithoutParentGroupInput = {
     where: MemberScalarWhereInput
     data: XOR<MemberUpdateManyMutationInput, MemberUncheckedUpdateManyWithoutParentGroupInput>
-  }
-
-  export type AccessUpsertWithWhereUniqueWithoutParentGroupInput = {
-    where: AccessWhereUniqueInput
-    update: XOR<AccessUpdateWithoutParentGroupInput, AccessUncheckedUpdateWithoutParentGroupInput>
-    create: XOR<AccessCreateWithoutParentGroupInput, AccessUncheckedCreateWithoutParentGroupInput>
-  }
-
-  export type AccessUpdateWithWhereUniqueWithoutParentGroupInput = {
-    where: AccessWhereUniqueInput
-    data: XOR<AccessUpdateWithoutParentGroupInput, AccessUncheckedUpdateWithoutParentGroupInput>
-  }
-
-  export type AccessUpdateManyWithWhereWithoutParentGroupInput = {
-    where: AccessScalarWhereInput
-    data: XOR<AccessUpdateManyMutationInput, AccessUncheckedUpdateManyWithoutParentGroupInput>
   }
 
   export type AccessAccountUpsertWithWhereUniqueWithoutParentGroupInput = {
@@ -62450,7 +59649,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -62492,7 +59690,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -62537,7 +59734,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -62579,7 +59775,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -62635,7 +59830,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -62677,7 +59871,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -62728,7 +59921,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -62770,7 +59962,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -62810,7 +60001,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -62852,7 +60042,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -62904,7 +60093,6 @@ export namespace Prisma {
     provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
     defaultRole?: RoleCreateNestedOneWithoutDefaultForApplicationsInput
     connections?: ConnectionCreateNestedManyWithoutApplicationInput
-    accessRows?: AccessCreateNestedManyWithoutAccessApplicationInput
     accessAssignments?: AccessApplicationCreateNestedManyWithoutApplicationInput
     connectionAccessRows?: AccessConnectionCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
@@ -62936,7 +60124,6 @@ export namespace Prisma {
     defaultRoleId?: string | null
     permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
-    accessRows?: AccessUncheckedCreateNestedManyWithoutAccessApplicationInput
     accessAssignments?: AccessApplicationUncheckedCreateNestedManyWithoutApplicationInput
     connectionAccessRows?: AccessConnectionUncheckedCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
@@ -62977,7 +60164,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -63019,7 +60205,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -63077,7 +60262,6 @@ export namespace Prisma {
     provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
     defaultRole?: RoleUpdateOneWithoutDefaultForApplicationsNestedInput
     connections?: ConnectionUpdateManyWithoutApplicationNestedInput
-    accessRows?: AccessUpdateManyWithoutAccessApplicationNestedInput
     accessAssignments?: AccessApplicationUpdateManyWithoutApplicationNestedInput
     connectionAccessRows?: AccessConnectionUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
@@ -63109,7 +60293,6 @@ export namespace Prisma {
     defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
-    accessRows?: AccessUncheckedUpdateManyWithoutAccessApplicationNestedInput
     accessAssignments?: AccessApplicationUncheckedUpdateManyWithoutApplicationNestedInput
     connectionAccessRows?: AccessConnectionUncheckedUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
@@ -63134,7 +60317,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -63176,7 +60358,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -63221,7 +60402,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -63263,7 +60443,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -63319,7 +60498,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -63361,7 +60539,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -63412,7 +60589,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -63454,7 +60630,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -63549,7 +60724,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -63591,7 +60765,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -63670,7 +60843,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -63712,7 +60884,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -63752,7 +60923,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -63794,7 +60964,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -63839,7 +61008,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -63881,7 +61049,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -63937,7 +61104,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -63979,7 +61145,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -64030,7 +61195,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -64072,7 +61236,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -64112,7 +61275,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -64154,7 +61316,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -64210,7 +61371,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -64252,7 +61412,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -64292,7 +61451,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -64334,7 +61492,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -64390,7 +61547,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -64432,7 +61588,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -64472,7 +61627,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -64514,7 +61668,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -64570,7 +61723,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -64612,7 +61764,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -64652,7 +61803,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -64694,7 +61844,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -64750,7 +61899,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -64792,7 +61940,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -64838,7 +61985,6 @@ export namespace Prisma {
     permissionConsumers?: ApplicationCreateNestedManyWithoutPermissionSourceInput
     defaultRole?: RoleCreateNestedOneWithoutDefaultForApplicationsInput
     connections?: ConnectionCreateNestedManyWithoutApplicationInput
-    accessRows?: AccessCreateNestedManyWithoutAccessApplicationInput
     accessAssignments?: AccessApplicationCreateNestedManyWithoutApplicationInput
     connectionAccessRows?: AccessConnectionCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
@@ -64870,7 +62016,6 @@ export namespace Prisma {
     defaultRoleId?: string | null
     permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
-    accessRows?: AccessUncheckedCreateNestedManyWithoutAccessApplicationInput
     accessAssignments?: AccessApplicationUncheckedCreateNestedManyWithoutApplicationInput
     connectionAccessRows?: AccessConnectionUncheckedCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
@@ -64922,7 +62067,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
     connections?: ConnectionCreateNestedManyWithoutAccountInput
@@ -64964,7 +62108,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
@@ -65000,7 +62143,6 @@ export namespace Prisma {
     madeForAccount?: AccountCreateNestedOneWithoutGroupsMadeForInput
     parentAssets?: AssetCreateNestedManyWithoutParentGroupInput
     parentMembers?: MemberCreateNestedManyWithoutParentGroupInput
-    parentAccess?: AccessCreateNestedManyWithoutParentGroupInput
     accountAccessRows?: AccessAccountCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: AccessApplicationCreateNestedManyWithoutParentGroupInput
     connections?: ConnectionCreateNestedManyWithoutGroupInput
@@ -65012,7 +62154,6 @@ export namespace Prisma {
     accountId?: string | null
     parentAssets?: AssetUncheckedCreateNestedManyWithoutParentGroupInput
     parentMembers?: MemberUncheckedCreateNestedManyWithoutParentGroupInput
-    parentAccess?: AccessUncheckedCreateNestedManyWithoutParentGroupInput
     accountAccessRows?: AccessAccountUncheckedCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: AccessApplicationUncheckedCreateNestedManyWithoutParentGroupInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutGroupInput
@@ -65044,7 +62185,6 @@ export namespace Prisma {
     provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
     defaultRole?: RoleCreateNestedOneWithoutDefaultForApplicationsInput
     connections?: ConnectionCreateNestedManyWithoutApplicationInput
-    accessRows?: AccessCreateNestedManyWithoutAccessApplicationInput
     accessAssignments?: AccessApplicationCreateNestedManyWithoutApplicationInput
     connectionAccessRows?: AccessConnectionCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
@@ -65076,7 +62216,6 @@ export namespace Prisma {
     providerId?: string | null
     defaultRoleId?: string | null
     connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
-    accessRows?: AccessUncheckedCreateNestedManyWithoutAccessApplicationInput
     accessAssignments?: AccessApplicationUncheckedCreateNestedManyWithoutApplicationInput
     connectionAccessRows?: AccessConnectionUncheckedCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
@@ -65113,7 +62252,6 @@ export namespace Prisma {
     provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
     defaultRole?: RoleCreateNestedOneWithoutDefaultForApplicationsInput
     connections?: ConnectionCreateNestedManyWithoutApplicationInput
-    accessRows?: AccessCreateNestedManyWithoutAccessApplicationInput
     accessAssignments?: AccessApplicationCreateNestedManyWithoutApplicationInput
     connectionAccessRows?: AccessConnectionCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
@@ -65145,7 +62283,6 @@ export namespace Prisma {
     defaultRoleId?: string | null
     permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
-    accessRows?: AccessUncheckedCreateNestedManyWithoutAccessApplicationInput
     accessAssignments?: AccessApplicationUncheckedCreateNestedManyWithoutApplicationInput
     connectionAccessRows?: AccessConnectionUncheckedCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
@@ -65198,7 +62335,6 @@ export namespace Prisma {
     permissions?: JsonNullValueInput | InputJsonValue
     application?: ApplicationCreateNestedOneWithoutRolesInput
     permissionMappings?: RolePermissionCreateNestedManyWithoutRoleInput
-    accessRows?: AccessCreateNestedManyWithoutRoleInput
     connectionAccessRows?: AccessConnectionCreateNestedManyWithoutRoleInput
   }
 
@@ -65215,7 +62351,6 @@ export namespace Prisma {
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
     permissionMappings?: RolePermissionUncheckedCreateNestedManyWithoutRoleInput
-    accessRows?: AccessUncheckedCreateNestedManyWithoutRoleInput
     connectionAccessRows?: AccessConnectionUncheckedCreateNestedManyWithoutRoleInput
   }
 
@@ -65255,43 +62390,6 @@ export namespace Prisma {
 
   export type ConnectionCreateManyApplicationInputEnvelope = {
     data: ConnectionCreateManyApplicationInput | ConnectionCreateManyApplicationInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type AccessCreateWithoutAccessApplicationInput = {
-    id?: string
-    isTemporary?: Date | string | null
-    status?: string
-    assignedOn?: Date | string
-    member: MemberCreateNestedOneWithoutMemberAccessRowsInput
-    memberAccountScope: MemberCreateNestedOneWithoutAccountAccessRowsInput
-    memberAccount: AccountCreateNestedOneWithoutAccessAsMemberInput
-    asset: AssetCreateNestedOneWithoutAccessRowsInput
-    assetConnection?: AssetCreateNestedOneWithoutConnectionAccessRowsInput
-    parentGroup: GroupCreateNestedOneWithoutParentAccessInput
-    role: RoleCreateNestedOneWithoutAccessRowsInput
-  }
-
-  export type AccessUncheckedCreateWithoutAccessApplicationInput = {
-    id?: string
-    memberId: string
-    memberAccountId: string
-    assetId: string
-    assetConnectionId?: string | null
-    isTemporary?: Date | string | null
-    parentAccountId: string
-    roleId: string
-    status?: string
-    assignedOn?: Date | string
-  }
-
-  export type AccessCreateOrConnectWithoutAccessApplicationInput = {
-    where: AccessWhereUniqueInput
-    create: XOR<AccessCreateWithoutAccessApplicationInput, AccessUncheckedCreateWithoutAccessApplicationInput>
-  }
-
-  export type AccessCreateManyAccessApplicationInputEnvelope = {
-    data: AccessCreateManyAccessApplicationInput | AccessCreateManyAccessApplicationInput[]
     skipDuplicates?: boolean
   }
 
@@ -65453,7 +62551,6 @@ export namespace Prisma {
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
     permissionMappings?: RolePermissionCreateNestedManyWithoutRoleInput
-    accessRows?: AccessCreateNestedManyWithoutRoleInput
     connectionAccessRows?: AccessConnectionCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationCreateNestedManyWithoutDefaultRoleInput
   }
@@ -65470,7 +62567,6 @@ export namespace Prisma {
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
     permissionMappings?: RolePermissionUncheckedCreateNestedManyWithoutRoleInput
-    accessRows?: AccessUncheckedCreateNestedManyWithoutRoleInput
     connectionAccessRows?: AccessConnectionUncheckedCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationUncheckedCreateNestedManyWithoutDefaultRoleInput
   }
@@ -65593,7 +62689,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
     connections?: ConnectionUpdateManyWithoutAccountNestedInput
@@ -65635,7 +62730,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
@@ -65677,7 +62771,6 @@ export namespace Prisma {
     madeForAccount?: AccountUpdateOneWithoutGroupsMadeForNestedInput
     parentAssets?: AssetUpdateManyWithoutParentGroupNestedInput
     parentMembers?: MemberUpdateManyWithoutParentGroupNestedInput
-    parentAccess?: AccessUpdateManyWithoutParentGroupNestedInput
     accountAccessRows?: AccessAccountUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: AccessApplicationUpdateManyWithoutParentGroupNestedInput
     connections?: ConnectionUpdateManyWithoutGroupNestedInput
@@ -65689,7 +62782,6 @@ export namespace Prisma {
     accountId?: NullableStringFieldUpdateOperationsInput | string | null
     parentAssets?: AssetUncheckedUpdateManyWithoutParentGroupNestedInput
     parentMembers?: MemberUncheckedUpdateManyWithoutParentGroupNestedInput
-    parentAccess?: AccessUncheckedUpdateManyWithoutParentGroupNestedInput
     accountAccessRows?: AccessAccountUncheckedUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: AccessApplicationUncheckedUpdateManyWithoutParentGroupNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutGroupNestedInput
@@ -65727,7 +62819,6 @@ export namespace Prisma {
     provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
     defaultRole?: RoleUpdateOneWithoutDefaultForApplicationsNestedInput
     connections?: ConnectionUpdateManyWithoutApplicationNestedInput
-    accessRows?: AccessUpdateManyWithoutAccessApplicationNestedInput
     accessAssignments?: AccessApplicationUpdateManyWithoutApplicationNestedInput
     connectionAccessRows?: AccessConnectionUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
@@ -65759,7 +62850,6 @@ export namespace Prisma {
     providerId?: NullableStringFieldUpdateOperationsInput | string | null
     defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
-    accessRows?: AccessUncheckedUpdateManyWithoutAccessApplicationNestedInput
     accessAssignments?: AccessApplicationUncheckedUpdateManyWithoutApplicationNestedInput
     connectionAccessRows?: AccessConnectionUncheckedUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
@@ -65835,7 +62925,6 @@ export namespace Prisma {
     permissions?: JsonNullValueInput | InputJsonValue
     application?: ApplicationUpdateOneWithoutRolesNestedInput
     permissionMappings?: RolePermissionUpdateManyWithoutRoleNestedInput
-    accessRows?: AccessUpdateManyWithoutRoleNestedInput
     connectionAccessRows?: AccessConnectionUpdateManyWithoutRoleNestedInput
   }
 
@@ -65852,7 +62941,6 @@ export namespace Prisma {
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
     permissionMappings?: RolePermissionUncheckedUpdateManyWithoutRoleNestedInput
-    accessRows?: AccessUncheckedUpdateManyWithoutRoleNestedInput
     connectionAccessRows?: AccessConnectionUncheckedUpdateManyWithoutRoleNestedInput
   }
 
@@ -65870,22 +62958,6 @@ export namespace Prisma {
   export type ConnectionUpdateManyWithWhereWithoutApplicationInput = {
     where: ConnectionScalarWhereInput
     data: XOR<ConnectionUpdateManyMutationInput, ConnectionUncheckedUpdateManyWithoutApplicationInput>
-  }
-
-  export type AccessUpsertWithWhereUniqueWithoutAccessApplicationInput = {
-    where: AccessWhereUniqueInput
-    update: XOR<AccessUpdateWithoutAccessApplicationInput, AccessUncheckedUpdateWithoutAccessApplicationInput>
-    create: XOR<AccessCreateWithoutAccessApplicationInput, AccessUncheckedCreateWithoutAccessApplicationInput>
-  }
-
-  export type AccessUpdateWithWhereUniqueWithoutAccessApplicationInput = {
-    where: AccessWhereUniqueInput
-    data: XOR<AccessUpdateWithoutAccessApplicationInput, AccessUncheckedUpdateWithoutAccessApplicationInput>
-  }
-
-  export type AccessUpdateManyWithWhereWithoutAccessApplicationInput = {
-    where: AccessScalarWhereInput
-    data: XOR<AccessUpdateManyMutationInput, AccessUncheckedUpdateManyWithoutAccessApplicationInput>
   }
 
   export type AccessApplicationUpsertWithWhereUniqueWithoutApplicationInput = {
@@ -66115,7 +63187,6 @@ export namespace Prisma {
     provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
     defaultRole?: RoleCreateNestedOneWithoutDefaultForApplicationsInput
     connections?: ConnectionCreateNestedManyWithoutApplicationInput
-    accessRows?: AccessCreateNestedManyWithoutAccessApplicationInput
     accessAssignments?: AccessApplicationCreateNestedManyWithoutApplicationInput
     connectionAccessRows?: AccessConnectionCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
@@ -66147,7 +63218,6 @@ export namespace Prisma {
     defaultRoleId?: string | null
     permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
-    accessRows?: AccessUncheckedCreateNestedManyWithoutAccessApplicationInput
     accessAssignments?: AccessApplicationUncheckedCreateNestedManyWithoutApplicationInput
     connectionAccessRows?: AccessConnectionUncheckedCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
@@ -66195,7 +63265,6 @@ export namespace Prisma {
     provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
     defaultRole?: RoleUpdateOneWithoutDefaultForApplicationsNestedInput
     connections?: ConnectionUpdateManyWithoutApplicationNestedInput
-    accessRows?: AccessUpdateManyWithoutAccessApplicationNestedInput
     accessAssignments?: AccessApplicationUpdateManyWithoutApplicationNestedInput
     connectionAccessRows?: AccessConnectionUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
@@ -66227,7 +63296,6 @@ export namespace Prisma {
     defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
-    accessRows?: AccessUncheckedUpdateManyWithoutAccessApplicationNestedInput
     accessAssignments?: AccessApplicationUncheckedUpdateManyWithoutApplicationNestedInput
     connectionAccessRows?: AccessConnectionUncheckedUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
@@ -66235,742 +63303,6 @@ export namespace Prisma {
     permissions?: PermissionUncheckedUpdateManyWithoutApplicationNestedInput
     roles?: RoleUncheckedUpdateManyWithoutApplicationNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutApplicationNestedInput
-  }
-
-  export type MemberCreateWithoutMemberAccessRowsInput = {
-    id?: string
-    status: $Enums.MemberStatus
-    details: JsonNullValueInput | InputJsonValue
-    role: $Enums.MemberRole
-    addedOn: Date | string
-    parentGroup: GroupCreateNestedOneWithoutParentMembersInput
-    individualProfile: AccountTypeIndividualCreateNestedOneWithoutMemberAccountsInput
-    accountAccessRows?: AccessCreateNestedManyWithoutMemberAccountScopeInput
-    applicationAccessRows?: AccessApplicationCreateNestedManyWithoutMemberInput
-    accountSpecificAccessRows?: AccessAccountCreateNestedManyWithoutMemberInput
-  }
-
-  export type MemberUncheckedCreateWithoutMemberAccessRowsInput = {
-    id?: string
-    parentAccountId: string
-    accountId: string
-    status: $Enums.MemberStatus
-    details: JsonNullValueInput | InputJsonValue
-    role: $Enums.MemberRole
-    addedOn: Date | string
-    accountAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberAccountScopeInput
-    applicationAccessRows?: AccessApplicationUncheckedCreateNestedManyWithoutMemberInput
-    accountSpecificAccessRows?: AccessAccountUncheckedCreateNestedManyWithoutMemberInput
-  }
-
-  export type MemberCreateOrConnectWithoutMemberAccessRowsInput = {
-    where: MemberWhereUniqueInput
-    create: XOR<MemberCreateWithoutMemberAccessRowsInput, MemberUncheckedCreateWithoutMemberAccessRowsInput>
-  }
-
-  export type MemberCreateWithoutAccountAccessRowsInput = {
-    id?: string
-    status: $Enums.MemberStatus
-    details: JsonNullValueInput | InputJsonValue
-    role: $Enums.MemberRole
-    addedOn: Date | string
-    parentGroup: GroupCreateNestedOneWithoutParentMembersInput
-    individualProfile: AccountTypeIndividualCreateNestedOneWithoutMemberAccountsInput
-    memberAccessRows?: AccessCreateNestedManyWithoutMemberInput
-    applicationAccessRows?: AccessApplicationCreateNestedManyWithoutMemberInput
-    accountSpecificAccessRows?: AccessAccountCreateNestedManyWithoutMemberInput
-  }
-
-  export type MemberUncheckedCreateWithoutAccountAccessRowsInput = {
-    id?: string
-    parentAccountId: string
-    accountId: string
-    status: $Enums.MemberStatus
-    details: JsonNullValueInput | InputJsonValue
-    role: $Enums.MemberRole
-    addedOn: Date | string
-    memberAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberInput
-    applicationAccessRows?: AccessApplicationUncheckedCreateNestedManyWithoutMemberInput
-    accountSpecificAccessRows?: AccessAccountUncheckedCreateNestedManyWithoutMemberInput
-  }
-
-  export type MemberCreateOrConnectWithoutAccountAccessRowsInput = {
-    where: MemberWhereUniqueInput
-    create: XOR<MemberCreateWithoutAccountAccessRowsInput, MemberUncheckedCreateWithoutAccountAccessRowsInput>
-  }
-
-  export type AccountCreateWithoutAccessAsMemberInput = {
-    id?: string
-    displayName?: string | null
-    accountType?: string
-    displayImage?: string | null
-    status?: string | null
-    isVerified?: boolean
-    details?: NullableJsonNullValueInput | InputJsonValue
-    createdAt?: Date | string
-    lastActive: Date | string
-    assets?: AssetCreateNestedManyWithoutChildAccountInput
-    accountAccessAssets?: AccessAccountCreateNestedManyWithoutAssetAccountInput
-    connectionAccessAsMember?: AccessConnectionCreateNestedManyWithoutMemberInput
-    connectionAccessAsMemberAccount?: AccessConnectionCreateNestedManyWithoutMemberAccountInput
-    groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
-    developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
-    brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
-    individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
-    connections?: ConnectionCreateNestedManyWithoutAccountInput
-    authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
-    sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
-    activitiesAsTarget?: ActivityCreateNestedManyWithoutTargetAccountInput
-    activitiesAsActor?: ActivityCreateNestedManyWithoutActorAccountInput
-    contacts?: ContactCreateNestedManyWithoutAccountInput
-    neupIds?: NeupIdCreateNestedManyWithoutAccountInput
-    notifications?: NotificationCreateNestedManyWithoutAccountInput
-    familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
-    verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
-    permits?: PermitCreateNestedManyWithoutAccountInput
-    permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
-    linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
-    linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
-    resources?: ResourceCreateNestedManyWithoutAccountInput
-    uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
-    receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
-    sentRequests?: RequestCreateNestedManyWithoutSenderInput
-    verifications?: VerificationCreateNestedManyWithoutAccountInput
-  }
-
-  export type AccountUncheckedCreateWithoutAccessAsMemberInput = {
-    id?: string
-    displayName?: string | null
-    accountType?: string
-    displayImage?: string | null
-    status?: string | null
-    isVerified?: boolean
-    details?: NullableJsonNullValueInput | InputJsonValue
-    createdAt?: Date | string
-    lastActive: Date | string
-    linkedAccountId?: string | null
-    assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
-    accountAccessAssets?: AccessAccountUncheckedCreateNestedManyWithoutAssetAccountInput
-    connectionAccessAsMember?: AccessConnectionUncheckedCreateNestedManyWithoutMemberInput
-    connectionAccessAsMemberAccount?: AccessConnectionUncheckedCreateNestedManyWithoutMemberAccountInput
-    groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
-    developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
-    brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
-    individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
-    connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
-    authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
-    sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
-    activitiesAsTarget?: ActivityUncheckedCreateNestedManyWithoutTargetAccountInput
-    activitiesAsActor?: ActivityUncheckedCreateNestedManyWithoutActorAccountInput
-    contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
-    neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
-    notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
-    familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
-    verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
-    permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
-    permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
-    linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
-    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
-    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
-    resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
-    uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
-    receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
-    sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
-    verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
-  }
-
-  export type AccountCreateOrConnectWithoutAccessAsMemberInput = {
-    where: AccountWhereUniqueInput
-    create: XOR<AccountCreateWithoutAccessAsMemberInput, AccountUncheckedCreateWithoutAccessAsMemberInput>
-  }
-
-  export type AssetCreateWithoutAccessRowsInput = {
-    id?: string
-    status?: string
-    addedOn?: Date | string
-    parentGroup: GroupCreateNestedOneWithoutParentAssetsInput
-    childAccount?: AccountCreateNestedOneWithoutAssetsInput
-    childConnection?: ConnectionCreateNestedOneWithoutAssetsInput
-    accountSpecificAccessRows?: AccessAccountCreateNestedManyWithoutAssetInput
-    connectionAccessRows?: AccessCreateNestedManyWithoutAssetConnectionInput
-    resourceAccessConnections?: AccessConnectionCreateNestedManyWithoutAssetInput
-  }
-
-  export type AssetUncheckedCreateWithoutAccessRowsInput = {
-    id?: string
-    parentAccountId: string
-    childAccountId?: string | null
-    childConnectionId?: string | null
-    status?: string
-    addedOn?: Date | string
-    accountSpecificAccessRows?: AccessAccountUncheckedCreateNestedManyWithoutAssetInput
-    connectionAccessRows?: AccessUncheckedCreateNestedManyWithoutAssetConnectionInput
-    resourceAccessConnections?: AccessConnectionUncheckedCreateNestedManyWithoutAssetInput
-  }
-
-  export type AssetCreateOrConnectWithoutAccessRowsInput = {
-    where: AssetWhereUniqueInput
-    create: XOR<AssetCreateWithoutAccessRowsInput, AssetUncheckedCreateWithoutAccessRowsInput>
-  }
-
-  export type AssetCreateWithoutConnectionAccessRowsInput = {
-    id?: string
-    status?: string
-    addedOn?: Date | string
-    parentGroup: GroupCreateNestedOneWithoutParentAssetsInput
-    childAccount?: AccountCreateNestedOneWithoutAssetsInput
-    childConnection?: ConnectionCreateNestedOneWithoutAssetsInput
-    accountSpecificAccessRows?: AccessAccountCreateNestedManyWithoutAssetInput
-    accessRows?: AccessCreateNestedManyWithoutAssetInput
-    resourceAccessConnections?: AccessConnectionCreateNestedManyWithoutAssetInput
-  }
-
-  export type AssetUncheckedCreateWithoutConnectionAccessRowsInput = {
-    id?: string
-    parentAccountId: string
-    childAccountId?: string | null
-    childConnectionId?: string | null
-    status?: string
-    addedOn?: Date | string
-    accountSpecificAccessRows?: AccessAccountUncheckedCreateNestedManyWithoutAssetInput
-    accessRows?: AccessUncheckedCreateNestedManyWithoutAssetInput
-    resourceAccessConnections?: AccessConnectionUncheckedCreateNestedManyWithoutAssetInput
-  }
-
-  export type AssetCreateOrConnectWithoutConnectionAccessRowsInput = {
-    where: AssetWhereUniqueInput
-    create: XOR<AssetCreateWithoutConnectionAccessRowsInput, AssetUncheckedCreateWithoutConnectionAccessRowsInput>
-  }
-
-  export type GroupCreateWithoutParentAccessInput = {
-    id?: string
-    type: $Enums.GroupType
-    madeForAccount?: AccountCreateNestedOneWithoutGroupsMadeForInput
-    parentAssets?: AssetCreateNestedManyWithoutParentGroupInput
-    parentMembers?: MemberCreateNestedManyWithoutParentGroupInput
-    accountAccessRows?: AccessAccountCreateNestedManyWithoutParentGroupInput
-    applicationAccessRows?: AccessApplicationCreateNestedManyWithoutParentGroupInput
-    applications?: ApplicationCreateNestedManyWithoutGroupInput
-    connections?: ConnectionCreateNestedManyWithoutGroupInput
-  }
-
-  export type GroupUncheckedCreateWithoutParentAccessInput = {
-    id?: string
-    type: $Enums.GroupType
-    accountId?: string | null
-    parentAssets?: AssetUncheckedCreateNestedManyWithoutParentGroupInput
-    parentMembers?: MemberUncheckedCreateNestedManyWithoutParentGroupInput
-    accountAccessRows?: AccessAccountUncheckedCreateNestedManyWithoutParentGroupInput
-    applicationAccessRows?: AccessApplicationUncheckedCreateNestedManyWithoutParentGroupInput
-    applications?: ApplicationUncheckedCreateNestedManyWithoutGroupInput
-    connections?: ConnectionUncheckedCreateNestedManyWithoutGroupInput
-  }
-
-  export type GroupCreateOrConnectWithoutParentAccessInput = {
-    where: GroupWhereUniqueInput
-    create: XOR<GroupCreateWithoutParentAccessInput, GroupUncheckedCreateWithoutParentAccessInput>
-  }
-
-  export type RoleCreateWithoutAccessRowsInput = {
-    id?: string
-    name: string
-    description?: string | null
-    scopeFor?: JsonNullValueInput | InputJsonValue
-    scopeLevel?: string
-    acquisitionType?: string
-    approvalPolicy?: string
-    pushed?: boolean
-    applicableFor?: JsonNullValueInput | InputJsonValue
-    permissions?: JsonNullValueInput | InputJsonValue
-    application?: ApplicationCreateNestedOneWithoutRolesInput
-    permissionMappings?: RolePermissionCreateNestedManyWithoutRoleInput
-    connectionAccessRows?: AccessConnectionCreateNestedManyWithoutRoleInput
-    defaultForApplications?: ApplicationCreateNestedManyWithoutDefaultRoleInput
-  }
-
-  export type RoleUncheckedCreateWithoutAccessRowsInput = {
-    id?: string
-    name: string
-    description?: string | null
-    appId?: string | null
-    scopeFor?: JsonNullValueInput | InputJsonValue
-    scopeLevel?: string
-    acquisitionType?: string
-    approvalPolicy?: string
-    pushed?: boolean
-    applicableFor?: JsonNullValueInput | InputJsonValue
-    permissions?: JsonNullValueInput | InputJsonValue
-    permissionMappings?: RolePermissionUncheckedCreateNestedManyWithoutRoleInput
-    connectionAccessRows?: AccessConnectionUncheckedCreateNestedManyWithoutRoleInput
-    defaultForApplications?: ApplicationUncheckedCreateNestedManyWithoutDefaultRoleInput
-  }
-
-  export type RoleCreateOrConnectWithoutAccessRowsInput = {
-    where: RoleWhereUniqueInput
-    create: XOR<RoleCreateWithoutAccessRowsInput, RoleUncheckedCreateWithoutAccessRowsInput>
-  }
-
-  export type ApplicationCreateWithoutAccessRowsInput = {
-    id: string
-    name: string
-    description?: string | null
-    icon?: string | null
-    website?: string | null
-    appSecret?: string | null
-    createdAt?: Date | string
-    endpoints?: NullableJsonNullValueInput | InputJsonValue
-    status?: string
-    isInternal?: boolean
-    responseFields?: ApplicationCreateresponseFieldsInput | string[]
-    tokenFields?: ApplicationCreatetokenFieldsInput | string[]
-    details?: NullableJsonNullValueInput | InputJsonValue
-    party?: number
-    developerAccount?: AccountCreateNestedOneWithoutDevelopedApplicationsInput
-    group: GroupCreateNestedOneWithoutApplicationsInput
-    permissionSource?: ApplicationCreateNestedOneWithoutPermissionConsumersInput
-    permissionConsumers?: ApplicationCreateNestedManyWithoutPermissionSourceInput
-    provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
-    defaultRole?: RoleCreateNestedOneWithoutDefaultForApplicationsInput
-    connections?: ConnectionCreateNestedManyWithoutApplicationInput
-    accessAssignments?: AccessApplicationCreateNestedManyWithoutApplicationInput
-    connectionAccessRows?: AccessConnectionCreateNestedManyWithoutApplicationInput
-    bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
-    policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
-    permissions?: PermissionCreateNestedManyWithoutApplicationInput
-    roles?: RoleCreateNestedManyWithoutApplicationInput
-    notifications?: NotificationCreateNestedManyWithoutApplicationInput
-    devLogs?: ApplicationDevlogCreateNestedManyWithoutApplicationInput
-  }
-
-  export type ApplicationUncheckedCreateWithoutAccessRowsInput = {
-    id: string
-    name: string
-    description?: string | null
-    icon?: string | null
-    website?: string | null
-    appSecret?: string | null
-    createdAt?: Date | string
-    endpoints?: NullableJsonNullValueInput | InputJsonValue
-    status?: string
-    isInternal?: boolean
-    responseFields?: ApplicationCreateresponseFieldsInput | string[]
-    tokenFields?: ApplicationCreatetokenFieldsInput | string[]
-    details?: NullableJsonNullValueInput | InputJsonValue
-    party?: number
-    developer?: string | null
-    groupId: string
-    usePermissionFrom?: string | null
-    providerId?: string | null
-    defaultRoleId?: string | null
-    permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
-    connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
-    accessAssignments?: AccessApplicationUncheckedCreateNestedManyWithoutApplicationInput
-    connectionAccessRows?: AccessConnectionUncheckedCreateNestedManyWithoutApplicationInput
-    bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
-    policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
-    permissions?: PermissionUncheckedCreateNestedManyWithoutApplicationInput
-    roles?: RoleUncheckedCreateNestedManyWithoutApplicationInput
-    notifications?: NotificationUncheckedCreateNestedManyWithoutApplicationInput
-    devLogs?: ApplicationDevlogUncheckedCreateNestedManyWithoutApplicationInput
-  }
-
-  export type ApplicationCreateOrConnectWithoutAccessRowsInput = {
-    where: ApplicationWhereUniqueInput
-    create: XOR<ApplicationCreateWithoutAccessRowsInput, ApplicationUncheckedCreateWithoutAccessRowsInput>
-  }
-
-  export type MemberUpsertWithoutMemberAccessRowsInput = {
-    update: XOR<MemberUpdateWithoutMemberAccessRowsInput, MemberUncheckedUpdateWithoutMemberAccessRowsInput>
-    create: XOR<MemberCreateWithoutMemberAccessRowsInput, MemberUncheckedCreateWithoutMemberAccessRowsInput>
-    where?: MemberWhereInput
-  }
-
-  export type MemberUpdateToOneWithWhereWithoutMemberAccessRowsInput = {
-    where?: MemberWhereInput
-    data: XOR<MemberUpdateWithoutMemberAccessRowsInput, MemberUncheckedUpdateWithoutMemberAccessRowsInput>
-  }
-
-  export type MemberUpdateWithoutMemberAccessRowsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    status?: EnumMemberStatusFieldUpdateOperationsInput | $Enums.MemberStatus
-    details?: JsonNullValueInput | InputJsonValue
-    role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
-    addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    parentGroup?: GroupUpdateOneRequiredWithoutParentMembersNestedInput
-    individualProfile?: AccountTypeIndividualUpdateOneRequiredWithoutMemberAccountsNestedInput
-    accountAccessRows?: AccessUpdateManyWithoutMemberAccountScopeNestedInput
-    applicationAccessRows?: AccessApplicationUpdateManyWithoutMemberNestedInput
-    accountSpecificAccessRows?: AccessAccountUpdateManyWithoutMemberNestedInput
-  }
-
-  export type MemberUncheckedUpdateWithoutMemberAccessRowsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    parentAccountId?: StringFieldUpdateOperationsInput | string
-    accountId?: StringFieldUpdateOperationsInput | string
-    status?: EnumMemberStatusFieldUpdateOperationsInput | $Enums.MemberStatus
-    details?: JsonNullValueInput | InputJsonValue
-    role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
-    addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    accountAccessRows?: AccessUncheckedUpdateManyWithoutMemberAccountScopeNestedInput
-    applicationAccessRows?: AccessApplicationUncheckedUpdateManyWithoutMemberNestedInput
-    accountSpecificAccessRows?: AccessAccountUncheckedUpdateManyWithoutMemberNestedInput
-  }
-
-  export type MemberUpsertWithoutAccountAccessRowsInput = {
-    update: XOR<MemberUpdateWithoutAccountAccessRowsInput, MemberUncheckedUpdateWithoutAccountAccessRowsInput>
-    create: XOR<MemberCreateWithoutAccountAccessRowsInput, MemberUncheckedCreateWithoutAccountAccessRowsInput>
-    where?: MemberWhereInput
-  }
-
-  export type MemberUpdateToOneWithWhereWithoutAccountAccessRowsInput = {
-    where?: MemberWhereInput
-    data: XOR<MemberUpdateWithoutAccountAccessRowsInput, MemberUncheckedUpdateWithoutAccountAccessRowsInput>
-  }
-
-  export type MemberUpdateWithoutAccountAccessRowsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    status?: EnumMemberStatusFieldUpdateOperationsInput | $Enums.MemberStatus
-    details?: JsonNullValueInput | InputJsonValue
-    role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
-    addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    parentGroup?: GroupUpdateOneRequiredWithoutParentMembersNestedInput
-    individualProfile?: AccountTypeIndividualUpdateOneRequiredWithoutMemberAccountsNestedInput
-    memberAccessRows?: AccessUpdateManyWithoutMemberNestedInput
-    applicationAccessRows?: AccessApplicationUpdateManyWithoutMemberNestedInput
-    accountSpecificAccessRows?: AccessAccountUpdateManyWithoutMemberNestedInput
-  }
-
-  export type MemberUncheckedUpdateWithoutAccountAccessRowsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    parentAccountId?: StringFieldUpdateOperationsInput | string
-    accountId?: StringFieldUpdateOperationsInput | string
-    status?: EnumMemberStatusFieldUpdateOperationsInput | $Enums.MemberStatus
-    details?: JsonNullValueInput | InputJsonValue
-    role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
-    addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    memberAccessRows?: AccessUncheckedUpdateManyWithoutMemberNestedInput
-    applicationAccessRows?: AccessApplicationUncheckedUpdateManyWithoutMemberNestedInput
-    accountSpecificAccessRows?: AccessAccountUncheckedUpdateManyWithoutMemberNestedInput
-  }
-
-  export type AccountUpsertWithoutAccessAsMemberInput = {
-    update: XOR<AccountUpdateWithoutAccessAsMemberInput, AccountUncheckedUpdateWithoutAccessAsMemberInput>
-    create: XOR<AccountCreateWithoutAccessAsMemberInput, AccountUncheckedCreateWithoutAccessAsMemberInput>
-    where?: AccountWhereInput
-  }
-
-  export type AccountUpdateToOneWithWhereWithoutAccessAsMemberInput = {
-    where?: AccountWhereInput
-    data: XOR<AccountUpdateWithoutAccessAsMemberInput, AccountUncheckedUpdateWithoutAccessAsMemberInput>
-  }
-
-  export type AccountUpdateWithoutAccessAsMemberInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    displayName?: NullableStringFieldUpdateOperationsInput | string | null
-    accountType?: StringFieldUpdateOperationsInput | string
-    displayImage?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: NullableStringFieldUpdateOperationsInput | string | null
-    isVerified?: BoolFieldUpdateOperationsInput | boolean
-    details?: NullableJsonNullValueInput | InputJsonValue
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
-    assets?: AssetUpdateManyWithoutChildAccountNestedInput
-    accountAccessAssets?: AccessAccountUpdateManyWithoutAssetAccountNestedInput
-    connectionAccessAsMember?: AccessConnectionUpdateManyWithoutMemberNestedInput
-    connectionAccessAsMemberAccount?: AccessConnectionUpdateManyWithoutMemberAccountNestedInput
-    groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
-    developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
-    brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
-    individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
-    connections?: ConnectionUpdateManyWithoutAccountNestedInput
-    authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
-    sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
-    activitiesAsTarget?: ActivityUpdateManyWithoutTargetAccountNestedInput
-    activitiesAsActor?: ActivityUpdateManyWithoutActorAccountNestedInput
-    contacts?: ContactUpdateManyWithoutAccountNestedInput
-    neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
-    notifications?: NotificationUpdateManyWithoutAccountNestedInput
-    familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
-    verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
-    permits?: PermitUpdateManyWithoutAccountNestedInput
-    permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
-    linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
-    linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
-    resources?: ResourceUpdateManyWithoutAccountNestedInput
-    uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
-    receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
-    sentRequests?: RequestUpdateManyWithoutSenderNestedInput
-    verifications?: VerificationUpdateManyWithoutAccountNestedInput
-  }
-
-  export type AccountUncheckedUpdateWithoutAccessAsMemberInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    displayName?: NullableStringFieldUpdateOperationsInput | string | null
-    accountType?: StringFieldUpdateOperationsInput | string
-    displayImage?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: NullableStringFieldUpdateOperationsInput | string | null
-    isVerified?: BoolFieldUpdateOperationsInput | boolean
-    details?: NullableJsonNullValueInput | InputJsonValue
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
-    linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
-    assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
-    accountAccessAssets?: AccessAccountUncheckedUpdateManyWithoutAssetAccountNestedInput
-    connectionAccessAsMember?: AccessConnectionUncheckedUpdateManyWithoutMemberNestedInput
-    connectionAccessAsMemberAccount?: AccessConnectionUncheckedUpdateManyWithoutMemberAccountNestedInput
-    groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
-    developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
-    brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
-    individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
-    connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
-    authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
-    sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
-    activitiesAsTarget?: ActivityUncheckedUpdateManyWithoutTargetAccountNestedInput
-    activitiesAsActor?: ActivityUncheckedUpdateManyWithoutActorAccountNestedInput
-    contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
-    neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
-    notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
-    familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
-    verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
-    permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
-    permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
-    linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
-    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
-    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
-    resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
-    uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
-    receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
-    sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
-    verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
-  }
-
-  export type AssetUpsertWithoutAccessRowsInput = {
-    update: XOR<AssetUpdateWithoutAccessRowsInput, AssetUncheckedUpdateWithoutAccessRowsInput>
-    create: XOR<AssetCreateWithoutAccessRowsInput, AssetUncheckedCreateWithoutAccessRowsInput>
-    where?: AssetWhereInput
-  }
-
-  export type AssetUpdateToOneWithWhereWithoutAccessRowsInput = {
-    where?: AssetWhereInput
-    data: XOR<AssetUpdateWithoutAccessRowsInput, AssetUncheckedUpdateWithoutAccessRowsInput>
-  }
-
-  export type AssetUpdateWithoutAccessRowsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
-    addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    parentGroup?: GroupUpdateOneRequiredWithoutParentAssetsNestedInput
-    childAccount?: AccountUpdateOneWithoutAssetsNestedInput
-    childConnection?: ConnectionUpdateOneWithoutAssetsNestedInput
-    accountSpecificAccessRows?: AccessAccountUpdateManyWithoutAssetNestedInput
-    connectionAccessRows?: AccessUpdateManyWithoutAssetConnectionNestedInput
-    resourceAccessConnections?: AccessConnectionUpdateManyWithoutAssetNestedInput
-  }
-
-  export type AssetUncheckedUpdateWithoutAccessRowsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    parentAccountId?: StringFieldUpdateOperationsInput | string
-    childAccountId?: NullableStringFieldUpdateOperationsInput | string | null
-    childConnectionId?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: StringFieldUpdateOperationsInput | string
-    addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    accountSpecificAccessRows?: AccessAccountUncheckedUpdateManyWithoutAssetNestedInput
-    connectionAccessRows?: AccessUncheckedUpdateManyWithoutAssetConnectionNestedInput
-    resourceAccessConnections?: AccessConnectionUncheckedUpdateManyWithoutAssetNestedInput
-  }
-
-  export type AssetUpsertWithoutConnectionAccessRowsInput = {
-    update: XOR<AssetUpdateWithoutConnectionAccessRowsInput, AssetUncheckedUpdateWithoutConnectionAccessRowsInput>
-    create: XOR<AssetCreateWithoutConnectionAccessRowsInput, AssetUncheckedCreateWithoutConnectionAccessRowsInput>
-    where?: AssetWhereInput
-  }
-
-  export type AssetUpdateToOneWithWhereWithoutConnectionAccessRowsInput = {
-    where?: AssetWhereInput
-    data: XOR<AssetUpdateWithoutConnectionAccessRowsInput, AssetUncheckedUpdateWithoutConnectionAccessRowsInput>
-  }
-
-  export type AssetUpdateWithoutConnectionAccessRowsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
-    addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    parentGroup?: GroupUpdateOneRequiredWithoutParentAssetsNestedInput
-    childAccount?: AccountUpdateOneWithoutAssetsNestedInput
-    childConnection?: ConnectionUpdateOneWithoutAssetsNestedInput
-    accountSpecificAccessRows?: AccessAccountUpdateManyWithoutAssetNestedInput
-    accessRows?: AccessUpdateManyWithoutAssetNestedInput
-    resourceAccessConnections?: AccessConnectionUpdateManyWithoutAssetNestedInput
-  }
-
-  export type AssetUncheckedUpdateWithoutConnectionAccessRowsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    parentAccountId?: StringFieldUpdateOperationsInput | string
-    childAccountId?: NullableStringFieldUpdateOperationsInput | string | null
-    childConnectionId?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: StringFieldUpdateOperationsInput | string
-    addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    accountSpecificAccessRows?: AccessAccountUncheckedUpdateManyWithoutAssetNestedInput
-    accessRows?: AccessUncheckedUpdateManyWithoutAssetNestedInput
-    resourceAccessConnections?: AccessConnectionUncheckedUpdateManyWithoutAssetNestedInput
-  }
-
-  export type GroupUpsertWithoutParentAccessInput = {
-    update: XOR<GroupUpdateWithoutParentAccessInput, GroupUncheckedUpdateWithoutParentAccessInput>
-    create: XOR<GroupCreateWithoutParentAccessInput, GroupUncheckedCreateWithoutParentAccessInput>
-    where?: GroupWhereInput
-  }
-
-  export type GroupUpdateToOneWithWhereWithoutParentAccessInput = {
-    where?: GroupWhereInput
-    data: XOR<GroupUpdateWithoutParentAccessInput, GroupUncheckedUpdateWithoutParentAccessInput>
-  }
-
-  export type GroupUpdateWithoutParentAccessInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    type?: EnumGroupTypeFieldUpdateOperationsInput | $Enums.GroupType
-    madeForAccount?: AccountUpdateOneWithoutGroupsMadeForNestedInput
-    parentAssets?: AssetUpdateManyWithoutParentGroupNestedInput
-    parentMembers?: MemberUpdateManyWithoutParentGroupNestedInput
-    accountAccessRows?: AccessAccountUpdateManyWithoutParentGroupNestedInput
-    applicationAccessRows?: AccessApplicationUpdateManyWithoutParentGroupNestedInput
-    applications?: ApplicationUpdateManyWithoutGroupNestedInput
-    connections?: ConnectionUpdateManyWithoutGroupNestedInput
-  }
-
-  export type GroupUncheckedUpdateWithoutParentAccessInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    type?: EnumGroupTypeFieldUpdateOperationsInput | $Enums.GroupType
-    accountId?: NullableStringFieldUpdateOperationsInput | string | null
-    parentAssets?: AssetUncheckedUpdateManyWithoutParentGroupNestedInput
-    parentMembers?: MemberUncheckedUpdateManyWithoutParentGroupNestedInput
-    accountAccessRows?: AccessAccountUncheckedUpdateManyWithoutParentGroupNestedInput
-    applicationAccessRows?: AccessApplicationUncheckedUpdateManyWithoutParentGroupNestedInput
-    applications?: ApplicationUncheckedUpdateManyWithoutGroupNestedInput
-    connections?: ConnectionUncheckedUpdateManyWithoutGroupNestedInput
-  }
-
-  export type RoleUpsertWithoutAccessRowsInput = {
-    update: XOR<RoleUpdateWithoutAccessRowsInput, RoleUncheckedUpdateWithoutAccessRowsInput>
-    create: XOR<RoleCreateWithoutAccessRowsInput, RoleUncheckedCreateWithoutAccessRowsInput>
-    where?: RoleWhereInput
-  }
-
-  export type RoleUpdateToOneWithWhereWithoutAccessRowsInput = {
-    where?: RoleWhereInput
-    data: XOR<RoleUpdateWithoutAccessRowsInput, RoleUncheckedUpdateWithoutAccessRowsInput>
-  }
-
-  export type RoleUpdateWithoutAccessRowsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
-    scopeFor?: JsonNullValueInput | InputJsonValue
-    scopeLevel?: StringFieldUpdateOperationsInput | string
-    acquisitionType?: StringFieldUpdateOperationsInput | string
-    approvalPolicy?: StringFieldUpdateOperationsInput | string
-    pushed?: BoolFieldUpdateOperationsInput | boolean
-    applicableFor?: JsonNullValueInput | InputJsonValue
-    permissions?: JsonNullValueInput | InputJsonValue
-    application?: ApplicationUpdateOneWithoutRolesNestedInput
-    permissionMappings?: RolePermissionUpdateManyWithoutRoleNestedInput
-    connectionAccessRows?: AccessConnectionUpdateManyWithoutRoleNestedInput
-    defaultForApplications?: ApplicationUpdateManyWithoutDefaultRoleNestedInput
-  }
-
-  export type RoleUncheckedUpdateWithoutAccessRowsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
-    appId?: NullableStringFieldUpdateOperationsInput | string | null
-    scopeFor?: JsonNullValueInput | InputJsonValue
-    scopeLevel?: StringFieldUpdateOperationsInput | string
-    acquisitionType?: StringFieldUpdateOperationsInput | string
-    approvalPolicy?: StringFieldUpdateOperationsInput | string
-    pushed?: BoolFieldUpdateOperationsInput | boolean
-    applicableFor?: JsonNullValueInput | InputJsonValue
-    permissions?: JsonNullValueInput | InputJsonValue
-    permissionMappings?: RolePermissionUncheckedUpdateManyWithoutRoleNestedInput
-    connectionAccessRows?: AccessConnectionUncheckedUpdateManyWithoutRoleNestedInput
-    defaultForApplications?: ApplicationUncheckedUpdateManyWithoutDefaultRoleNestedInput
-  }
-
-  export type ApplicationUpsertWithoutAccessRowsInput = {
-    update: XOR<ApplicationUpdateWithoutAccessRowsInput, ApplicationUncheckedUpdateWithoutAccessRowsInput>
-    create: XOR<ApplicationCreateWithoutAccessRowsInput, ApplicationUncheckedCreateWithoutAccessRowsInput>
-    where?: ApplicationWhereInput
-  }
-
-  export type ApplicationUpdateToOneWithWhereWithoutAccessRowsInput = {
-    where?: ApplicationWhereInput
-    data: XOR<ApplicationUpdateWithoutAccessRowsInput, ApplicationUncheckedUpdateWithoutAccessRowsInput>
-  }
-
-  export type ApplicationUpdateWithoutAccessRowsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
-    icon?: NullableStringFieldUpdateOperationsInput | string | null
-    website?: NullableStringFieldUpdateOperationsInput | string | null
-    appSecret?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    endpoints?: NullableJsonNullValueInput | InputJsonValue
-    status?: StringFieldUpdateOperationsInput | string
-    isInternal?: BoolFieldUpdateOperationsInput | boolean
-    responseFields?: ApplicationUpdateresponseFieldsInput | string[]
-    tokenFields?: ApplicationUpdatetokenFieldsInput | string[]
-    details?: NullableJsonNullValueInput | InputJsonValue
-    party?: IntFieldUpdateOperationsInput | number
-    developerAccount?: AccountUpdateOneWithoutDevelopedApplicationsNestedInput
-    group?: GroupUpdateOneRequiredWithoutApplicationsNestedInput
-    permissionSource?: ApplicationUpdateOneWithoutPermissionConsumersNestedInput
-    permissionConsumers?: ApplicationUpdateManyWithoutPermissionSourceNestedInput
-    provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
-    defaultRole?: RoleUpdateOneWithoutDefaultForApplicationsNestedInput
-    connections?: ConnectionUpdateManyWithoutApplicationNestedInput
-    accessAssignments?: AccessApplicationUpdateManyWithoutApplicationNestedInput
-    connectionAccessRows?: AccessConnectionUpdateManyWithoutApplicationNestedInput
-    bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
-    policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
-    permissions?: PermissionUpdateManyWithoutApplicationNestedInput
-    roles?: RoleUpdateManyWithoutApplicationNestedInput
-    notifications?: NotificationUpdateManyWithoutApplicationNestedInput
-    devLogs?: ApplicationDevlogUpdateManyWithoutApplicationNestedInput
-  }
-
-  export type ApplicationUncheckedUpdateWithoutAccessRowsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    description?: NullableStringFieldUpdateOperationsInput | string | null
-    icon?: NullableStringFieldUpdateOperationsInput | string | null
-    website?: NullableStringFieldUpdateOperationsInput | string | null
-    appSecret?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    endpoints?: NullableJsonNullValueInput | InputJsonValue
-    status?: StringFieldUpdateOperationsInput | string
-    isInternal?: BoolFieldUpdateOperationsInput | boolean
-    responseFields?: ApplicationUpdateresponseFieldsInput | string[]
-    tokenFields?: ApplicationUpdatetokenFieldsInput | string[]
-    details?: NullableJsonNullValueInput | InputJsonValue
-    party?: IntFieldUpdateOperationsInput | number
-    developer?: NullableStringFieldUpdateOperationsInput | string | null
-    groupId?: StringFieldUpdateOperationsInput | string
-    usePermissionFrom?: NullableStringFieldUpdateOperationsInput | string | null
-    providerId?: NullableStringFieldUpdateOperationsInput | string | null
-    defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
-    permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
-    connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
-    accessAssignments?: AccessApplicationUncheckedUpdateManyWithoutApplicationNestedInput
-    connectionAccessRows?: AccessConnectionUncheckedUpdateManyWithoutApplicationNestedInput
-    bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
-    policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
-    permissions?: PermissionUncheckedUpdateManyWithoutApplicationNestedInput
-    roles?: RoleUncheckedUpdateManyWithoutApplicationNestedInput
-    notifications?: NotificationUncheckedUpdateManyWithoutApplicationNestedInput
-    devLogs?: ApplicationDevlogUncheckedUpdateManyWithoutApplicationNestedInput
   }
 
   export type AssetCreateWithoutAccountSpecificAccessRowsInput = {
@@ -66980,8 +63312,6 @@ export namespace Prisma {
     parentGroup: GroupCreateNestedOneWithoutParentAssetsInput
     childAccount?: AccountCreateNestedOneWithoutAssetsInput
     childConnection?: ConnectionCreateNestedOneWithoutAssetsInput
-    accessRows?: AccessCreateNestedManyWithoutAssetInput
-    connectionAccessRows?: AccessCreateNestedManyWithoutAssetConnectionInput
     resourceAccessConnections?: AccessConnectionCreateNestedManyWithoutAssetInput
   }
 
@@ -66992,8 +63322,6 @@ export namespace Prisma {
     childConnectionId?: string | null
     status?: string
     addedOn?: Date | string
-    accessRows?: AccessUncheckedCreateNestedManyWithoutAssetInput
-    connectionAccessRows?: AccessUncheckedCreateNestedManyWithoutAssetConnectionInput
     resourceAccessConnections?: AccessConnectionUncheckedCreateNestedManyWithoutAssetInput
   }
 
@@ -67016,7 +63344,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -67058,7 +63385,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -67097,8 +63423,6 @@ export namespace Prisma {
     addedOn: Date | string
     parentGroup: GroupCreateNestedOneWithoutParentMembersInput
     individualProfile: AccountTypeIndividualCreateNestedOneWithoutMemberAccountsInput
-    accountAccessRows?: AccessCreateNestedManyWithoutMemberAccountScopeInput
-    memberAccessRows?: AccessCreateNestedManyWithoutMemberInput
     applicationAccessRows?: AccessApplicationCreateNestedManyWithoutMemberInput
   }
 
@@ -67110,8 +63434,6 @@ export namespace Prisma {
     details: JsonNullValueInput | InputJsonValue
     role: $Enums.MemberRole
     addedOn: Date | string
-    accountAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberAccountScopeInput
-    memberAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberInput
     applicationAccessRows?: AccessApplicationUncheckedCreateNestedManyWithoutMemberInput
   }
 
@@ -67155,7 +63477,6 @@ export namespace Prisma {
     madeForAccount?: AccountCreateNestedOneWithoutGroupsMadeForInput
     parentAssets?: AssetCreateNestedManyWithoutParentGroupInput
     parentMembers?: MemberCreateNestedManyWithoutParentGroupInput
-    parentAccess?: AccessCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: AccessApplicationCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationCreateNestedManyWithoutGroupInput
     connections?: ConnectionCreateNestedManyWithoutGroupInput
@@ -67167,7 +63488,6 @@ export namespace Prisma {
     accountId?: string | null
     parentAssets?: AssetUncheckedCreateNestedManyWithoutParentGroupInput
     parentMembers?: MemberUncheckedCreateNestedManyWithoutParentGroupInput
-    parentAccess?: AccessUncheckedCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: AccessApplicationUncheckedCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationUncheckedCreateNestedManyWithoutGroupInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutGroupInput
@@ -67196,8 +63516,6 @@ export namespace Prisma {
     parentGroup?: GroupUpdateOneRequiredWithoutParentAssetsNestedInput
     childAccount?: AccountUpdateOneWithoutAssetsNestedInput
     childConnection?: ConnectionUpdateOneWithoutAssetsNestedInput
-    accessRows?: AccessUpdateManyWithoutAssetNestedInput
-    connectionAccessRows?: AccessUpdateManyWithoutAssetConnectionNestedInput
     resourceAccessConnections?: AccessConnectionUpdateManyWithoutAssetNestedInput
   }
 
@@ -67208,8 +63526,6 @@ export namespace Prisma {
     childConnectionId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    accessRows?: AccessUncheckedUpdateManyWithoutAssetNestedInput
-    connectionAccessRows?: AccessUncheckedUpdateManyWithoutAssetConnectionNestedInput
     resourceAccessConnections?: AccessConnectionUncheckedUpdateManyWithoutAssetNestedInput
   }
 
@@ -67238,7 +63554,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -67280,7 +63595,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -67325,8 +63639,6 @@ export namespace Prisma {
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     parentGroup?: GroupUpdateOneRequiredWithoutParentMembersNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneRequiredWithoutMemberAccountsNestedInput
-    accountAccessRows?: AccessUpdateManyWithoutMemberAccountScopeNestedInput
-    memberAccessRows?: AccessUpdateManyWithoutMemberNestedInput
     applicationAccessRows?: AccessApplicationUpdateManyWithoutMemberNestedInput
   }
 
@@ -67338,8 +63650,6 @@ export namespace Prisma {
     details?: JsonNullValueInput | InputJsonValue
     role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    accountAccessRows?: AccessUncheckedUpdateManyWithoutMemberAccountScopeNestedInput
-    memberAccessRows?: AccessUncheckedUpdateManyWithoutMemberNestedInput
     applicationAccessRows?: AccessApplicationUncheckedUpdateManyWithoutMemberNestedInput
   }
 
@@ -67395,7 +63705,6 @@ export namespace Prisma {
     madeForAccount?: AccountUpdateOneWithoutGroupsMadeForNestedInput
     parentAssets?: AssetUpdateManyWithoutParentGroupNestedInput
     parentMembers?: MemberUpdateManyWithoutParentGroupNestedInput
-    parentAccess?: AccessUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: AccessApplicationUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUpdateManyWithoutGroupNestedInput
     connections?: ConnectionUpdateManyWithoutGroupNestedInput
@@ -67407,7 +63716,6 @@ export namespace Prisma {
     accountId?: NullableStringFieldUpdateOperationsInput | string | null
     parentAssets?: AssetUncheckedUpdateManyWithoutParentGroupNestedInput
     parentMembers?: MemberUncheckedUpdateManyWithoutParentGroupNestedInput
-    parentAccess?: AccessUncheckedUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: AccessApplicationUncheckedUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUncheckedUpdateManyWithoutGroupNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutGroupNestedInput
@@ -67435,7 +63743,6 @@ export namespace Prisma {
     provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
     defaultRole?: RoleCreateNestedOneWithoutDefaultForApplicationsInput
     connections?: ConnectionCreateNestedManyWithoutApplicationInput
-    accessRows?: AccessCreateNestedManyWithoutAccessApplicationInput
     connectionAccessRows?: AccessConnectionCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
@@ -67467,7 +63774,6 @@ export namespace Prisma {
     defaultRoleId?: string | null
     permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
-    accessRows?: AccessUncheckedCreateNestedManyWithoutAccessApplicationInput
     connectionAccessRows?: AccessConnectionUncheckedCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
@@ -67490,8 +63796,6 @@ export namespace Prisma {
     addedOn: Date | string
     parentGroup: GroupCreateNestedOneWithoutParentMembersInput
     individualProfile: AccountTypeIndividualCreateNestedOneWithoutMemberAccountsInput
-    accountAccessRows?: AccessCreateNestedManyWithoutMemberAccountScopeInput
-    memberAccessRows?: AccessCreateNestedManyWithoutMemberInput
     accountSpecificAccessRows?: AccessAccountCreateNestedManyWithoutMemberInput
   }
 
@@ -67503,8 +63807,6 @@ export namespace Prisma {
     details: JsonNullValueInput | InputJsonValue
     role: $Enums.MemberRole
     addedOn: Date | string
-    accountAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberAccountScopeInput
-    memberAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberInput
     accountSpecificAccessRows?: AccessAccountUncheckedCreateNestedManyWithoutMemberInput
   }
 
@@ -67519,7 +63821,6 @@ export namespace Prisma {
     madeForAccount?: AccountCreateNestedOneWithoutGroupsMadeForInput
     parentAssets?: AssetCreateNestedManyWithoutParentGroupInput
     parentMembers?: MemberCreateNestedManyWithoutParentGroupInput
-    parentAccess?: AccessCreateNestedManyWithoutParentGroupInput
     accountAccessRows?: AccessAccountCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationCreateNestedManyWithoutGroupInput
     connections?: ConnectionCreateNestedManyWithoutGroupInput
@@ -67531,7 +63832,6 @@ export namespace Prisma {
     accountId?: string | null
     parentAssets?: AssetUncheckedCreateNestedManyWithoutParentGroupInput
     parentMembers?: MemberUncheckedCreateNestedManyWithoutParentGroupInput
-    parentAccess?: AccessUncheckedCreateNestedManyWithoutParentGroupInput
     accountAccessRows?: AccessAccountUncheckedCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationUncheckedCreateNestedManyWithoutGroupInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutGroupInput
@@ -67575,7 +63875,6 @@ export namespace Prisma {
     provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
     defaultRole?: RoleUpdateOneWithoutDefaultForApplicationsNestedInput
     connections?: ConnectionUpdateManyWithoutApplicationNestedInput
-    accessRows?: AccessUpdateManyWithoutAccessApplicationNestedInput
     connectionAccessRows?: AccessConnectionUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
@@ -67607,7 +63906,6 @@ export namespace Prisma {
     defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
-    accessRows?: AccessUncheckedUpdateManyWithoutAccessApplicationNestedInput
     connectionAccessRows?: AccessConnectionUncheckedUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
@@ -67636,8 +63934,6 @@ export namespace Prisma {
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     parentGroup?: GroupUpdateOneRequiredWithoutParentMembersNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneRequiredWithoutMemberAccountsNestedInput
-    accountAccessRows?: AccessUpdateManyWithoutMemberAccountScopeNestedInput
-    memberAccessRows?: AccessUpdateManyWithoutMemberNestedInput
     accountSpecificAccessRows?: AccessAccountUpdateManyWithoutMemberNestedInput
   }
 
@@ -67649,8 +63945,6 @@ export namespace Prisma {
     details?: JsonNullValueInput | InputJsonValue
     role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    accountAccessRows?: AccessUncheckedUpdateManyWithoutMemberAccountScopeNestedInput
-    memberAccessRows?: AccessUncheckedUpdateManyWithoutMemberNestedInput
     accountSpecificAccessRows?: AccessAccountUncheckedUpdateManyWithoutMemberNestedInput
   }
 
@@ -67671,7 +63965,6 @@ export namespace Prisma {
     madeForAccount?: AccountUpdateOneWithoutGroupsMadeForNestedInput
     parentAssets?: AssetUpdateManyWithoutParentGroupNestedInput
     parentMembers?: MemberUpdateManyWithoutParentGroupNestedInput
-    parentAccess?: AccessUpdateManyWithoutParentGroupNestedInput
     accountAccessRows?: AccessAccountUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUpdateManyWithoutGroupNestedInput
     connections?: ConnectionUpdateManyWithoutGroupNestedInput
@@ -67683,7 +63976,6 @@ export namespace Prisma {
     accountId?: NullableStringFieldUpdateOperationsInput | string | null
     parentAssets?: AssetUncheckedUpdateManyWithoutParentGroupNestedInput
     parentMembers?: MemberUncheckedUpdateManyWithoutParentGroupNestedInput
-    parentAccess?: AccessUncheckedUpdateManyWithoutParentGroupNestedInput
     accountAccessRows?: AccessAccountUncheckedUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUncheckedUpdateManyWithoutGroupNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutGroupNestedInput
@@ -67703,7 +63995,6 @@ export namespace Prisma {
     accountAccessAssets?: AccessAccountCreateNestedManyWithoutAssetAccountInput
     connectionAccessAsMemberAccount?: AccessConnectionCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -67745,7 +64036,6 @@ export namespace Prisma {
     accountAccessAssets?: AccessAccountUncheckedCreateNestedManyWithoutAssetAccountInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -67790,7 +64080,6 @@ export namespace Prisma {
     accountAccessAssets?: AccessAccountCreateNestedManyWithoutAssetAccountInput
     connectionAccessAsMember?: AccessConnectionCreateNestedManyWithoutMemberInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -67832,7 +64121,6 @@ export namespace Prisma {
     accountAccessAssets?: AccessAccountUncheckedCreateNestedManyWithoutAssetAccountInput
     connectionAccessAsMember?: AccessConnectionUncheckedCreateNestedManyWithoutMemberInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -67914,7 +64202,6 @@ export namespace Prisma {
     provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
     defaultRole?: RoleCreateNestedOneWithoutDefaultForApplicationsInput
     connections?: ConnectionCreateNestedManyWithoutApplicationInput
-    accessRows?: AccessCreateNestedManyWithoutAccessApplicationInput
     accessAssignments?: AccessApplicationCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
@@ -67946,7 +64233,6 @@ export namespace Prisma {
     defaultRoleId?: string | null
     permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
-    accessRows?: AccessUncheckedCreateNestedManyWithoutAccessApplicationInput
     accessAssignments?: AccessApplicationUncheckedCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
@@ -67969,8 +64255,6 @@ export namespace Prisma {
     childAccount?: AccountCreateNestedOneWithoutAssetsInput
     childConnection?: ConnectionCreateNestedOneWithoutAssetsInput
     accountSpecificAccessRows?: AccessAccountCreateNestedManyWithoutAssetInput
-    accessRows?: AccessCreateNestedManyWithoutAssetInput
-    connectionAccessRows?: AccessCreateNestedManyWithoutAssetConnectionInput
   }
 
   export type AssetUncheckedCreateWithoutResourceAccessConnectionsInput = {
@@ -67981,8 +64265,6 @@ export namespace Prisma {
     status?: string
     addedOn?: Date | string
     accountSpecificAccessRows?: AccessAccountUncheckedCreateNestedManyWithoutAssetInput
-    accessRows?: AccessUncheckedCreateNestedManyWithoutAssetInput
-    connectionAccessRows?: AccessUncheckedCreateNestedManyWithoutAssetConnectionInput
   }
 
   export type AssetCreateOrConnectWithoutResourceAccessConnectionsInput = {
@@ -68032,7 +64314,6 @@ export namespace Prisma {
     permissions?: JsonNullValueInput | InputJsonValue
     application?: ApplicationCreateNestedOneWithoutRolesInput
     permissionMappings?: RolePermissionCreateNestedManyWithoutRoleInput
-    accessRows?: AccessCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationCreateNestedManyWithoutDefaultRoleInput
   }
 
@@ -68049,7 +64330,6 @@ export namespace Prisma {
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
     permissionMappings?: RolePermissionUncheckedCreateNestedManyWithoutRoleInput
-    accessRows?: AccessUncheckedCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationUncheckedCreateNestedManyWithoutDefaultRoleInput
   }
 
@@ -68083,7 +64363,6 @@ export namespace Prisma {
     accountAccessAssets?: AccessAccountUpdateManyWithoutAssetAccountNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -68125,7 +64404,6 @@ export namespace Prisma {
     accountAccessAssets?: AccessAccountUncheckedUpdateManyWithoutAssetAccountNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -68176,7 +64454,6 @@ export namespace Prisma {
     accountAccessAssets?: AccessAccountUpdateManyWithoutAssetAccountNestedInput
     connectionAccessAsMember?: AccessConnectionUpdateManyWithoutMemberNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -68218,7 +64495,6 @@ export namespace Prisma {
     accountAccessAssets?: AccessAccountUncheckedUpdateManyWithoutAssetAccountNestedInput
     connectionAccessAsMember?: AccessConnectionUncheckedUpdateManyWithoutMemberNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -68312,7 +64588,6 @@ export namespace Prisma {
     provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
     defaultRole?: RoleUpdateOneWithoutDefaultForApplicationsNestedInput
     connections?: ConnectionUpdateManyWithoutApplicationNestedInput
-    accessRows?: AccessUpdateManyWithoutAccessApplicationNestedInput
     accessAssignments?: AccessApplicationUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
@@ -68344,7 +64619,6 @@ export namespace Prisma {
     defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
-    accessRows?: AccessUncheckedUpdateManyWithoutAccessApplicationNestedInput
     accessAssignments?: AccessApplicationUncheckedUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
@@ -68373,8 +64647,6 @@ export namespace Prisma {
     childAccount?: AccountUpdateOneWithoutAssetsNestedInput
     childConnection?: ConnectionUpdateOneWithoutAssetsNestedInput
     accountSpecificAccessRows?: AccessAccountUpdateManyWithoutAssetNestedInput
-    accessRows?: AccessUpdateManyWithoutAssetNestedInput
-    connectionAccessRows?: AccessUpdateManyWithoutAssetConnectionNestedInput
   }
 
   export type AssetUncheckedUpdateWithoutResourceAccessConnectionsInput = {
@@ -68385,8 +64657,6 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     accountSpecificAccessRows?: AccessAccountUncheckedUpdateManyWithoutAssetNestedInput
-    accessRows?: AccessUncheckedUpdateManyWithoutAssetNestedInput
-    connectionAccessRows?: AccessUncheckedUpdateManyWithoutAssetConnectionNestedInput
   }
 
   export type ConnectionUpsertWithoutAssetAccessRowsInput = {
@@ -68448,7 +64718,6 @@ export namespace Prisma {
     permissions?: JsonNullValueInput | InputJsonValue
     application?: ApplicationUpdateOneWithoutRolesNestedInput
     permissionMappings?: RolePermissionUpdateManyWithoutRoleNestedInput
-    accessRows?: AccessUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUpdateManyWithoutDefaultRoleNestedInput
   }
 
@@ -68465,7 +64734,6 @@ export namespace Prisma {
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
     permissionMappings?: RolePermissionUncheckedUpdateManyWithoutRoleNestedInput
-    accessRows?: AccessUncheckedUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUncheckedUpdateManyWithoutDefaultRoleNestedInput
   }
 
@@ -68484,7 +64752,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -68526,7 +64793,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -68577,7 +64843,6 @@ export namespace Prisma {
     permissionConsumers?: ApplicationCreateNestedManyWithoutPermissionSourceInput
     provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
     defaultRole?: RoleCreateNestedOneWithoutDefaultForApplicationsInput
-    accessRows?: AccessCreateNestedManyWithoutAccessApplicationInput
     accessAssignments?: AccessApplicationCreateNestedManyWithoutApplicationInput
     connectionAccessRows?: AccessConnectionCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
@@ -68609,7 +64874,6 @@ export namespace Prisma {
     providerId?: string | null
     defaultRoleId?: string | null
     permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
-    accessRows?: AccessUncheckedCreateNestedManyWithoutAccessApplicationInput
     accessAssignments?: AccessApplicationUncheckedCreateNestedManyWithoutApplicationInput
     connectionAccessRows?: AccessConnectionUncheckedCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
@@ -68631,7 +64895,6 @@ export namespace Prisma {
     madeForAccount?: AccountCreateNestedOneWithoutGroupsMadeForInput
     parentAssets?: AssetCreateNestedManyWithoutParentGroupInput
     parentMembers?: MemberCreateNestedManyWithoutParentGroupInput
-    parentAccess?: AccessCreateNestedManyWithoutParentGroupInput
     accountAccessRows?: AccessAccountCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: AccessApplicationCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationCreateNestedManyWithoutGroupInput
@@ -68643,7 +64906,6 @@ export namespace Prisma {
     accountId?: string | null
     parentAssets?: AssetUncheckedCreateNestedManyWithoutParentGroupInput
     parentMembers?: MemberUncheckedCreateNestedManyWithoutParentGroupInput
-    parentAccess?: AccessUncheckedCreateNestedManyWithoutParentGroupInput
     accountAccessRows?: AccessAccountUncheckedCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: AccessApplicationUncheckedCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationUncheckedCreateNestedManyWithoutGroupInput
@@ -68661,8 +64923,6 @@ export namespace Prisma {
     parentGroup: GroupCreateNestedOneWithoutParentAssetsInput
     childAccount?: AccountCreateNestedOneWithoutAssetsInput
     accountSpecificAccessRows?: AccessAccountCreateNestedManyWithoutAssetInput
-    accessRows?: AccessCreateNestedManyWithoutAssetInput
-    connectionAccessRows?: AccessCreateNestedManyWithoutAssetConnectionInput
     resourceAccessConnections?: AccessConnectionCreateNestedManyWithoutAssetInput
   }
 
@@ -68673,8 +64933,6 @@ export namespace Prisma {
     status?: string
     addedOn?: Date | string
     accountSpecificAccessRows?: AccessAccountUncheckedCreateNestedManyWithoutAssetInput
-    accessRows?: AccessUncheckedCreateNestedManyWithoutAssetInput
-    connectionAccessRows?: AccessUncheckedCreateNestedManyWithoutAssetConnectionInput
     resourceAccessConnections?: AccessConnectionUncheckedCreateNestedManyWithoutAssetInput
   }
 
@@ -68786,7 +65044,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -68828,7 +65085,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -68885,7 +65141,6 @@ export namespace Prisma {
     permissionConsumers?: ApplicationUpdateManyWithoutPermissionSourceNestedInput
     provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
     defaultRole?: RoleUpdateOneWithoutDefaultForApplicationsNestedInput
-    accessRows?: AccessUpdateManyWithoutAccessApplicationNestedInput
     accessAssignments?: AccessApplicationUpdateManyWithoutApplicationNestedInput
     connectionAccessRows?: AccessConnectionUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
@@ -68917,7 +65172,6 @@ export namespace Prisma {
     providerId?: NullableStringFieldUpdateOperationsInput | string | null
     defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
-    accessRows?: AccessUncheckedUpdateManyWithoutAccessApplicationNestedInput
     accessAssignments?: AccessApplicationUncheckedUpdateManyWithoutApplicationNestedInput
     connectionAccessRows?: AccessConnectionUncheckedUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
@@ -68945,7 +65199,6 @@ export namespace Prisma {
     madeForAccount?: AccountUpdateOneWithoutGroupsMadeForNestedInput
     parentAssets?: AssetUpdateManyWithoutParentGroupNestedInput
     parentMembers?: MemberUpdateManyWithoutParentGroupNestedInput
-    parentAccess?: AccessUpdateManyWithoutParentGroupNestedInput
     accountAccessRows?: AccessAccountUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: AccessApplicationUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUpdateManyWithoutGroupNestedInput
@@ -68957,7 +65210,6 @@ export namespace Prisma {
     accountId?: NullableStringFieldUpdateOperationsInput | string | null
     parentAssets?: AssetUncheckedUpdateManyWithoutParentGroupNestedInput
     parentMembers?: MemberUncheckedUpdateManyWithoutParentGroupNestedInput
-    parentAccess?: AccessUncheckedUpdateManyWithoutParentGroupNestedInput
     accountAccessRows?: AccessAccountUncheckedUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: AccessApplicationUncheckedUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUncheckedUpdateManyWithoutGroupNestedInput
@@ -69033,7 +65285,6 @@ export namespace Prisma {
     provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
     defaultRole?: RoleCreateNestedOneWithoutDefaultForApplicationsInput
     connections?: ConnectionCreateNestedManyWithoutApplicationInput
-    accessRows?: AccessCreateNestedManyWithoutAccessApplicationInput
     accessAssignments?: AccessApplicationCreateNestedManyWithoutApplicationInput
     connectionAccessRows?: AccessConnectionCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyCreateNestedManyWithoutApplicationInput
@@ -69065,7 +65316,6 @@ export namespace Prisma {
     defaultRoleId?: string | null
     permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
-    accessRows?: AccessUncheckedCreateNestedManyWithoutAccessApplicationInput
     accessAssignments?: AccessApplicationUncheckedCreateNestedManyWithoutApplicationInput
     connectionAccessRows?: AccessConnectionUncheckedCreateNestedManyWithoutApplicationInput
     policies?: ApplicationPolicyUncheckedCreateNestedManyWithoutApplicationInput
@@ -69113,7 +65363,6 @@ export namespace Prisma {
     provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
     defaultRole?: RoleUpdateOneWithoutDefaultForApplicationsNestedInput
     connections?: ConnectionUpdateManyWithoutApplicationNestedInput
-    accessRows?: AccessUpdateManyWithoutAccessApplicationNestedInput
     accessAssignments?: AccessApplicationUpdateManyWithoutApplicationNestedInput
     connectionAccessRows?: AccessConnectionUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUpdateManyWithoutApplicationNestedInput
@@ -69145,7 +65394,6 @@ export namespace Prisma {
     defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
-    accessRows?: AccessUncheckedUpdateManyWithoutAccessApplicationNestedInput
     accessAssignments?: AccessApplicationUncheckedUpdateManyWithoutApplicationNestedInput
     connectionAccessRows?: AccessConnectionUncheckedUpdateManyWithoutApplicationNestedInput
     policies?: ApplicationPolicyUncheckedUpdateManyWithoutApplicationNestedInput
@@ -69177,7 +65425,6 @@ export namespace Prisma {
     provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
     defaultRole?: RoleCreateNestedOneWithoutDefaultForApplicationsInput
     connections?: ConnectionCreateNestedManyWithoutApplicationInput
-    accessRows?: AccessCreateNestedManyWithoutAccessApplicationInput
     accessAssignments?: AccessApplicationCreateNestedManyWithoutApplicationInput
     connectionAccessRows?: AccessConnectionCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
@@ -69209,7 +65456,6 @@ export namespace Prisma {
     defaultRoleId?: string | null
     permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
-    accessRows?: AccessUncheckedCreateNestedManyWithoutAccessApplicationInput
     accessAssignments?: AccessApplicationUncheckedCreateNestedManyWithoutApplicationInput
     connectionAccessRows?: AccessConnectionUncheckedCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
@@ -69257,7 +65503,6 @@ export namespace Prisma {
     provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
     defaultRole?: RoleUpdateOneWithoutDefaultForApplicationsNestedInput
     connections?: ConnectionUpdateManyWithoutApplicationNestedInput
-    accessRows?: AccessUpdateManyWithoutAccessApplicationNestedInput
     accessAssignments?: AccessApplicationUpdateManyWithoutApplicationNestedInput
     connectionAccessRows?: AccessConnectionUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
@@ -69289,7 +65534,6 @@ export namespace Prisma {
     defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
-    accessRows?: AccessUncheckedUpdateManyWithoutAccessApplicationNestedInput
     accessAssignments?: AccessApplicationUncheckedUpdateManyWithoutApplicationNestedInput
     connectionAccessRows?: AccessConnectionUncheckedUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
@@ -69321,7 +65565,6 @@ export namespace Prisma {
     provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
     defaultRole?: RoleCreateNestedOneWithoutDefaultForApplicationsInput
     connections?: ConnectionCreateNestedManyWithoutApplicationInput
-    accessRows?: AccessCreateNestedManyWithoutAccessApplicationInput
     accessAssignments?: AccessApplicationCreateNestedManyWithoutApplicationInput
     connectionAccessRows?: AccessConnectionCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
@@ -69353,7 +65596,6 @@ export namespace Prisma {
     defaultRoleId?: string | null
     permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
-    accessRows?: AccessUncheckedCreateNestedManyWithoutAccessApplicationInput
     accessAssignments?: AccessApplicationUncheckedCreateNestedManyWithoutApplicationInput
     connectionAccessRows?: AccessConnectionUncheckedCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
@@ -69427,7 +65669,6 @@ export namespace Prisma {
     provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
     defaultRole?: RoleUpdateOneWithoutDefaultForApplicationsNestedInput
     connections?: ConnectionUpdateManyWithoutApplicationNestedInput
-    accessRows?: AccessUpdateManyWithoutAccessApplicationNestedInput
     accessAssignments?: AccessApplicationUpdateManyWithoutApplicationNestedInput
     connectionAccessRows?: AccessConnectionUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
@@ -69459,7 +65700,6 @@ export namespace Prisma {
     defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
-    accessRows?: AccessUncheckedUpdateManyWithoutAccessApplicationNestedInput
     accessAssignments?: AccessApplicationUncheckedUpdateManyWithoutApplicationNestedInput
     connectionAccessRows?: AccessConnectionUncheckedUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
@@ -69519,7 +65759,6 @@ export namespace Prisma {
     provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
     defaultRole?: RoleCreateNestedOneWithoutDefaultForApplicationsInput
     connections?: ConnectionCreateNestedManyWithoutApplicationInput
-    accessRows?: AccessCreateNestedManyWithoutAccessApplicationInput
     accessAssignments?: AccessApplicationCreateNestedManyWithoutApplicationInput
     connectionAccessRows?: AccessConnectionCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
@@ -69551,7 +65790,6 @@ export namespace Prisma {
     defaultRoleId?: string | null
     permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
-    accessRows?: AccessUncheckedCreateNestedManyWithoutAccessApplicationInput
     accessAssignments?: AccessApplicationUncheckedCreateNestedManyWithoutApplicationInput
     connectionAccessRows?: AccessConnectionUncheckedCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
@@ -69589,43 +65827,6 @@ export namespace Prisma {
 
   export type RolePermissionCreateManyRoleInputEnvelope = {
     data: RolePermissionCreateManyRoleInput | RolePermissionCreateManyRoleInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type AccessCreateWithoutRoleInput = {
-    id?: string
-    isTemporary?: Date | string | null
-    status?: string
-    assignedOn?: Date | string
-    member: MemberCreateNestedOneWithoutMemberAccessRowsInput
-    memberAccountScope: MemberCreateNestedOneWithoutAccountAccessRowsInput
-    memberAccount: AccountCreateNestedOneWithoutAccessAsMemberInput
-    asset: AssetCreateNestedOneWithoutAccessRowsInput
-    assetConnection?: AssetCreateNestedOneWithoutConnectionAccessRowsInput
-    parentGroup: GroupCreateNestedOneWithoutParentAccessInput
-    accessApplication?: ApplicationCreateNestedOneWithoutAccessRowsInput
-  }
-
-  export type AccessUncheckedCreateWithoutRoleInput = {
-    id?: string
-    memberId: string
-    memberAccountId: string
-    assetId: string
-    assetConnectionId?: string | null
-    accessApplicationId?: string | null
-    isTemporary?: Date | string | null
-    parentAccountId: string
-    status?: string
-    assignedOn?: Date | string
-  }
-
-  export type AccessCreateOrConnectWithoutRoleInput = {
-    where: AccessWhereUniqueInput
-    create: XOR<AccessCreateWithoutRoleInput, AccessUncheckedCreateWithoutRoleInput>
-  }
-
-  export type AccessCreateManyRoleInputEnvelope = {
-    data: AccessCreateManyRoleInput | AccessCreateManyRoleInput[]
     skipDuplicates?: boolean
   }
 
@@ -69686,7 +65887,6 @@ export namespace Prisma {
     permissionConsumers?: ApplicationCreateNestedManyWithoutPermissionSourceInput
     provider?: ApplicationProviderCreateNestedOneWithoutApplicationsInput
     connections?: ConnectionCreateNestedManyWithoutApplicationInput
-    accessRows?: AccessCreateNestedManyWithoutAccessApplicationInput
     accessAssignments?: AccessApplicationCreateNestedManyWithoutApplicationInput
     connectionAccessRows?: AccessConnectionCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeCreateNestedManyWithoutApplicationInput
@@ -69718,7 +65918,6 @@ export namespace Prisma {
     providerId?: string | null
     permissionConsumers?: ApplicationUncheckedCreateNestedManyWithoutPermissionSourceInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutApplicationInput
-    accessRows?: AccessUncheckedCreateNestedManyWithoutAccessApplicationInput
     accessAssignments?: AccessApplicationUncheckedCreateNestedManyWithoutApplicationInput
     connectionAccessRows?: AccessConnectionUncheckedCreateNestedManyWithoutApplicationInput
     bridge?: ApplicationBridgeUncheckedCreateNestedManyWithoutApplicationInput
@@ -69772,7 +65971,6 @@ export namespace Prisma {
     provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
     defaultRole?: RoleUpdateOneWithoutDefaultForApplicationsNestedInput
     connections?: ConnectionUpdateManyWithoutApplicationNestedInput
-    accessRows?: AccessUpdateManyWithoutAccessApplicationNestedInput
     accessAssignments?: AccessApplicationUpdateManyWithoutApplicationNestedInput
     connectionAccessRows?: AccessConnectionUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
@@ -69804,7 +66002,6 @@ export namespace Prisma {
     defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
-    accessRows?: AccessUncheckedUpdateManyWithoutAccessApplicationNestedInput
     accessAssignments?: AccessApplicationUncheckedUpdateManyWithoutApplicationNestedInput
     connectionAccessRows?: AccessConnectionUncheckedUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
@@ -69828,22 +66025,6 @@ export namespace Prisma {
   export type RolePermissionUpdateManyWithWhereWithoutRoleInput = {
     where: RolePermissionScalarWhereInput
     data: XOR<RolePermissionUpdateManyMutationInput, RolePermissionUncheckedUpdateManyWithoutRoleInput>
-  }
-
-  export type AccessUpsertWithWhereUniqueWithoutRoleInput = {
-    where: AccessWhereUniqueInput
-    update: XOR<AccessUpdateWithoutRoleInput, AccessUncheckedUpdateWithoutRoleInput>
-    create: XOR<AccessCreateWithoutRoleInput, AccessUncheckedCreateWithoutRoleInput>
-  }
-
-  export type AccessUpdateWithWhereUniqueWithoutRoleInput = {
-    where: AccessWhereUniqueInput
-    data: XOR<AccessUpdateWithoutRoleInput, AccessUncheckedUpdateWithoutRoleInput>
-  }
-
-  export type AccessUpdateManyWithWhereWithoutRoleInput = {
-    where: AccessScalarWhereInput
-    data: XOR<AccessUpdateManyMutationInput, AccessUncheckedUpdateManyWithoutRoleInput>
   }
 
   export type AccessConnectionUpsertWithWhereUniqueWithoutRoleInput = {
@@ -69890,7 +66071,6 @@ export namespace Prisma {
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
     application?: ApplicationCreateNestedOneWithoutRolesInput
-    accessRows?: AccessCreateNestedManyWithoutRoleInput
     connectionAccessRows?: AccessConnectionCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationCreateNestedManyWithoutDefaultRoleInput
   }
@@ -69907,7 +66087,6 @@ export namespace Prisma {
     pushed?: boolean
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
-    accessRows?: AccessUncheckedCreateNestedManyWithoutRoleInput
     connectionAccessRows?: AccessConnectionUncheckedCreateNestedManyWithoutRoleInput
     defaultForApplications?: ApplicationUncheckedCreateNestedManyWithoutDefaultRoleInput
   }
@@ -69971,7 +66150,6 @@ export namespace Prisma {
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
     application?: ApplicationUpdateOneWithoutRolesNestedInput
-    accessRows?: AccessUpdateManyWithoutRoleNestedInput
     connectionAccessRows?: AccessConnectionUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUpdateManyWithoutDefaultRoleNestedInput
   }
@@ -69988,7 +66166,6 @@ export namespace Prisma {
     pushed?: BoolFieldUpdateOperationsInput | boolean
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
-    accessRows?: AccessUncheckedUpdateManyWithoutRoleNestedInput
     connectionAccessRows?: AccessConnectionUncheckedUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUncheckedUpdateManyWithoutDefaultRoleNestedInput
   }
@@ -70045,7 +66222,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -70087,7 +66263,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -70132,7 +66307,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
@@ -70174,7 +66348,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedCreateNestedManyWithoutMemberInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedCreateNestedManyWithoutMemberAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
-    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
     individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
@@ -70230,7 +66403,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -70272,7 +66444,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -70323,7 +66494,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -70365,7 +66535,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -70438,19 +66607,6 @@ export namespace Prisma {
   export type GroupCreateManyMadeForAccountInput = {
     id?: string
     type: $Enums.GroupType
-  }
-
-  export type AccessCreateManyMemberAccountInput = {
-    id?: string
-    memberId: string
-    assetId: string
-    assetConnectionId?: string | null
-    accessApplicationId?: string | null
-    isTemporary?: Date | string | null
-    parentAccountId: string
-    roleId: string
-    status?: string
-    assignedOn?: Date | string
   }
 
   export type ApplicationCreateManyDeveloperAccountInput = {
@@ -70680,8 +66836,6 @@ export namespace Prisma {
     parentGroup?: GroupUpdateOneRequiredWithoutParentAssetsNestedInput
     childConnection?: ConnectionUpdateOneWithoutAssetsNestedInput
     accountSpecificAccessRows?: AccessAccountUpdateManyWithoutAssetNestedInput
-    accessRows?: AccessUpdateManyWithoutAssetNestedInput
-    connectionAccessRows?: AccessUpdateManyWithoutAssetConnectionNestedInput
     resourceAccessConnections?: AccessConnectionUpdateManyWithoutAssetNestedInput
   }
 
@@ -70692,8 +66846,6 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     accountSpecificAccessRows?: AccessAccountUncheckedUpdateManyWithoutAssetNestedInput
-    accessRows?: AccessUncheckedUpdateManyWithoutAssetNestedInput
-    connectionAccessRows?: AccessUncheckedUpdateManyWithoutAssetConnectionNestedInput
     resourceAccessConnections?: AccessConnectionUncheckedUpdateManyWithoutAssetNestedInput
   }
 
@@ -70821,7 +66973,6 @@ export namespace Prisma {
     type?: EnumGroupTypeFieldUpdateOperationsInput | $Enums.GroupType
     parentAssets?: AssetUpdateManyWithoutParentGroupNestedInput
     parentMembers?: MemberUpdateManyWithoutParentGroupNestedInput
-    parentAccess?: AccessUpdateManyWithoutParentGroupNestedInput
     accountAccessRows?: AccessAccountUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: AccessApplicationUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUpdateManyWithoutGroupNestedInput
@@ -70833,7 +66984,6 @@ export namespace Prisma {
     type?: EnumGroupTypeFieldUpdateOperationsInput | $Enums.GroupType
     parentAssets?: AssetUncheckedUpdateManyWithoutParentGroupNestedInput
     parentMembers?: MemberUncheckedUpdateManyWithoutParentGroupNestedInput
-    parentAccess?: AccessUncheckedUpdateManyWithoutParentGroupNestedInput
     accountAccessRows?: AccessAccountUncheckedUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: AccessApplicationUncheckedUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUncheckedUpdateManyWithoutGroupNestedInput
@@ -70843,46 +66993,6 @@ export namespace Prisma {
   export type GroupUncheckedUpdateManyWithoutMadeForAccountInput = {
     id?: StringFieldUpdateOperationsInput | string
     type?: EnumGroupTypeFieldUpdateOperationsInput | $Enums.GroupType
-  }
-
-  export type AccessUpdateWithoutMemberAccountInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    status?: StringFieldUpdateOperationsInput | string
-    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    member?: MemberUpdateOneRequiredWithoutMemberAccessRowsNestedInput
-    memberAccountScope?: MemberUpdateOneRequiredWithoutAccountAccessRowsNestedInput
-    asset?: AssetUpdateOneRequiredWithoutAccessRowsNestedInput
-    assetConnection?: AssetUpdateOneWithoutConnectionAccessRowsNestedInput
-    parentGroup?: GroupUpdateOneRequiredWithoutParentAccessNestedInput
-    role?: RoleUpdateOneRequiredWithoutAccessRowsNestedInput
-    accessApplication?: ApplicationUpdateOneWithoutAccessRowsNestedInput
-  }
-
-  export type AccessUncheckedUpdateWithoutMemberAccountInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    memberId?: StringFieldUpdateOperationsInput | string
-    assetId?: StringFieldUpdateOperationsInput | string
-    assetConnectionId?: NullableStringFieldUpdateOperationsInput | string | null
-    accessApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
-    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    parentAccountId?: StringFieldUpdateOperationsInput | string
-    roleId?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
-    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type AccessUncheckedUpdateManyWithoutMemberAccountInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    memberId?: StringFieldUpdateOperationsInput | string
-    assetId?: StringFieldUpdateOperationsInput | string
-    assetConnectionId?: NullableStringFieldUpdateOperationsInput | string | null
-    accessApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
-    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    parentAccountId?: StringFieldUpdateOperationsInput | string
-    roleId?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
-    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ApplicationUpdateWithoutDeveloperAccountInput = {
@@ -70906,7 +67016,6 @@ export namespace Prisma {
     provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
     defaultRole?: RoleUpdateOneWithoutDefaultForApplicationsNestedInput
     connections?: ConnectionUpdateManyWithoutApplicationNestedInput
-    accessRows?: AccessUpdateManyWithoutAccessApplicationNestedInput
     accessAssignments?: AccessApplicationUpdateManyWithoutApplicationNestedInput
     connectionAccessRows?: AccessConnectionUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
@@ -70938,7 +67047,6 @@ export namespace Prisma {
     defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
-    accessRows?: AccessUncheckedUpdateManyWithoutAccessApplicationNestedInput
     accessAssignments?: AccessApplicationUncheckedUpdateManyWithoutApplicationNestedInput
     connectionAccessRows?: AccessConnectionUncheckedUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
@@ -71345,7 +67453,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
@@ -71386,7 +67493,6 @@ export namespace Prisma {
     connectionAccessAsMember?: AccessConnectionUncheckedUpdateManyWithoutMemberNestedInput
     connectionAccessAsMemberAccount?: AccessConnectionUncheckedUpdateManyWithoutMemberAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
-    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
     individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
@@ -71642,29 +67748,6 @@ export namespace Prisma {
     assignedOn?: Date | string
   }
 
-  export type AccessCreateManyAssetInput = {
-    id?: string
-    memberId: string
-    memberAccountId: string
-    assetConnectionId?: string | null
-    accessApplicationId?: string | null
-    isTemporary?: Date | string | null
-    roleId: string
-    status?: string
-    assignedOn?: Date | string
-  }
-
-  export type AccessCreateManyAssetConnectionInput = {
-    id?: string
-    memberId: string
-    memberAccountId: string
-    accessApplicationId?: string | null
-    isTemporary?: Date | string | null
-    roleId: string
-    status?: string
-    assignedOn?: Date | string
-  }
-
   export type AccessConnectionCreateManyAssetInput = {
     id?: string
     memberId: string
@@ -71711,80 +67794,6 @@ export namespace Prisma {
     assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type AccessUpdateWithoutAssetInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    status?: StringFieldUpdateOperationsInput | string
-    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    member?: MemberUpdateOneRequiredWithoutMemberAccessRowsNestedInput
-    memberAccountScope?: MemberUpdateOneRequiredWithoutAccountAccessRowsNestedInput
-    memberAccount?: AccountUpdateOneRequiredWithoutAccessAsMemberNestedInput
-    assetConnection?: AssetUpdateOneWithoutConnectionAccessRowsNestedInput
-    parentGroup?: GroupUpdateOneRequiredWithoutParentAccessNestedInput
-    role?: RoleUpdateOneRequiredWithoutAccessRowsNestedInput
-    accessApplication?: ApplicationUpdateOneWithoutAccessRowsNestedInput
-  }
-
-  export type AccessUncheckedUpdateWithoutAssetInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    memberId?: StringFieldUpdateOperationsInput | string
-    memberAccountId?: StringFieldUpdateOperationsInput | string
-    assetConnectionId?: NullableStringFieldUpdateOperationsInput | string | null
-    accessApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
-    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    roleId?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
-    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type AccessUncheckedUpdateManyWithoutAssetInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    memberId?: StringFieldUpdateOperationsInput | string
-    memberAccountId?: StringFieldUpdateOperationsInput | string
-    assetConnectionId?: NullableStringFieldUpdateOperationsInput | string | null
-    accessApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
-    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    roleId?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
-    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type AccessUpdateWithoutAssetConnectionInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    status?: StringFieldUpdateOperationsInput | string
-    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    member?: MemberUpdateOneRequiredWithoutMemberAccessRowsNestedInput
-    memberAccountScope?: MemberUpdateOneRequiredWithoutAccountAccessRowsNestedInput
-    memberAccount?: AccountUpdateOneRequiredWithoutAccessAsMemberNestedInput
-    asset?: AssetUpdateOneRequiredWithoutAccessRowsNestedInput
-    parentGroup?: GroupUpdateOneRequiredWithoutParentAccessNestedInput
-    role?: RoleUpdateOneRequiredWithoutAccessRowsNestedInput
-    accessApplication?: ApplicationUpdateOneWithoutAccessRowsNestedInput
-  }
-
-  export type AccessUncheckedUpdateWithoutAssetConnectionInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    memberId?: StringFieldUpdateOperationsInput | string
-    memberAccountId?: StringFieldUpdateOperationsInput | string
-    accessApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
-    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    roleId?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
-    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type AccessUncheckedUpdateManyWithoutAssetConnectionInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    memberId?: StringFieldUpdateOperationsInput | string
-    memberAccountId?: StringFieldUpdateOperationsInput | string
-    accessApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
-    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    roleId?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
-    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
   export type AccessConnectionUpdateWithoutAssetInput = {
     id?: StringFieldUpdateOperationsInput | string
     isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -71824,30 +67833,6 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
   }
 
-  export type AccessCreateManyMemberAccountScopeInput = {
-    id?: string
-    memberId: string
-    assetId: string
-    assetConnectionId?: string | null
-    accessApplicationId?: string | null
-    isTemporary?: Date | string | null
-    roleId: string
-    status?: string
-    assignedOn?: Date | string
-  }
-
-  export type AccessCreateManyMemberInput = {
-    id?: string
-    memberAccountId: string
-    assetId: string
-    assetConnectionId?: string | null
-    accessApplicationId?: string | null
-    isTemporary?: Date | string | null
-    roleId: string
-    status?: string
-    assignedOn?: Date | string
-  }
-
   export type AccessApplicationCreateManyMemberInput = {
     id?: string
     applicationId: string
@@ -71863,82 +67848,6 @@ export namespace Prisma {
     isTemporary?: Date | string | null
     parentId: string
     assignedOn?: Date | string
-  }
-
-  export type AccessUpdateWithoutMemberAccountScopeInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    status?: StringFieldUpdateOperationsInput | string
-    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    member?: MemberUpdateOneRequiredWithoutMemberAccessRowsNestedInput
-    memberAccount?: AccountUpdateOneRequiredWithoutAccessAsMemberNestedInput
-    asset?: AssetUpdateOneRequiredWithoutAccessRowsNestedInput
-    assetConnection?: AssetUpdateOneWithoutConnectionAccessRowsNestedInput
-    parentGroup?: GroupUpdateOneRequiredWithoutParentAccessNestedInput
-    role?: RoleUpdateOneRequiredWithoutAccessRowsNestedInput
-    accessApplication?: ApplicationUpdateOneWithoutAccessRowsNestedInput
-  }
-
-  export type AccessUncheckedUpdateWithoutMemberAccountScopeInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    memberId?: StringFieldUpdateOperationsInput | string
-    assetId?: StringFieldUpdateOperationsInput | string
-    assetConnectionId?: NullableStringFieldUpdateOperationsInput | string | null
-    accessApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
-    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    roleId?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
-    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type AccessUncheckedUpdateManyWithoutMemberAccountScopeInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    memberId?: StringFieldUpdateOperationsInput | string
-    assetId?: StringFieldUpdateOperationsInput | string
-    assetConnectionId?: NullableStringFieldUpdateOperationsInput | string | null
-    accessApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
-    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    roleId?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
-    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type AccessUpdateWithoutMemberInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    status?: StringFieldUpdateOperationsInput | string
-    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    memberAccountScope?: MemberUpdateOneRequiredWithoutAccountAccessRowsNestedInput
-    memberAccount?: AccountUpdateOneRequiredWithoutAccessAsMemberNestedInput
-    asset?: AssetUpdateOneRequiredWithoutAccessRowsNestedInput
-    assetConnection?: AssetUpdateOneWithoutConnectionAccessRowsNestedInput
-    parentGroup?: GroupUpdateOneRequiredWithoutParentAccessNestedInput
-    role?: RoleUpdateOneRequiredWithoutAccessRowsNestedInput
-    accessApplication?: ApplicationUpdateOneWithoutAccessRowsNestedInput
-  }
-
-  export type AccessUncheckedUpdateWithoutMemberInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    memberAccountId?: StringFieldUpdateOperationsInput | string
-    assetId?: StringFieldUpdateOperationsInput | string
-    assetConnectionId?: NullableStringFieldUpdateOperationsInput | string | null
-    accessApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
-    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    roleId?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
-    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type AccessUncheckedUpdateManyWithoutMemberInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    memberAccountId?: StringFieldUpdateOperationsInput | string
-    assetId?: StringFieldUpdateOperationsInput | string
-    assetConnectionId?: NullableStringFieldUpdateOperationsInput | string | null
-    accessApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
-    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    roleId?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
-    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AccessApplicationUpdateWithoutMemberInput = {
@@ -72020,8 +67929,6 @@ export namespace Prisma {
     role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     parentGroup?: GroupUpdateOneRequiredWithoutParentMembersNestedInput
-    accountAccessRows?: AccessUpdateManyWithoutMemberAccountScopeNestedInput
-    memberAccessRows?: AccessUpdateManyWithoutMemberNestedInput
     applicationAccessRows?: AccessApplicationUpdateManyWithoutMemberNestedInput
     accountSpecificAccessRows?: AccessAccountUpdateManyWithoutMemberNestedInput
   }
@@ -72033,8 +67940,6 @@ export namespace Prisma {
     details?: JsonNullValueInput | InputJsonValue
     role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    accountAccessRows?: AccessUncheckedUpdateManyWithoutMemberAccountScopeNestedInput
-    memberAccessRows?: AccessUncheckedUpdateManyWithoutMemberNestedInput
     applicationAccessRows?: AccessApplicationUncheckedUpdateManyWithoutMemberNestedInput
     accountSpecificAccessRows?: AccessAccountUncheckedUpdateManyWithoutMemberNestedInput
   }
@@ -72098,19 +68003,6 @@ export namespace Prisma {
     addedOn: Date | string
   }
 
-  export type AccessCreateManyParentGroupInput = {
-    id?: string
-    memberId: string
-    memberAccountId: string
-    assetId: string
-    assetConnectionId?: string | null
-    accessApplicationId?: string | null
-    isTemporary?: Date | string | null
-    roleId: string
-    status?: string
-    assignedOn?: Date | string
-  }
-
   export type AccessAccountCreateManyParentGroupInput = {
     id?: string
     assetId: string
@@ -72166,8 +68058,6 @@ export namespace Prisma {
     childAccount?: AccountUpdateOneWithoutAssetsNestedInput
     childConnection?: ConnectionUpdateOneWithoutAssetsNestedInput
     accountSpecificAccessRows?: AccessAccountUpdateManyWithoutAssetNestedInput
-    accessRows?: AccessUpdateManyWithoutAssetNestedInput
-    connectionAccessRows?: AccessUpdateManyWithoutAssetConnectionNestedInput
     resourceAccessConnections?: AccessConnectionUpdateManyWithoutAssetNestedInput
   }
 
@@ -72178,8 +68068,6 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     accountSpecificAccessRows?: AccessAccountUncheckedUpdateManyWithoutAssetNestedInput
-    accessRows?: AccessUncheckedUpdateManyWithoutAssetNestedInput
-    connectionAccessRows?: AccessUncheckedUpdateManyWithoutAssetConnectionNestedInput
     resourceAccessConnections?: AccessConnectionUncheckedUpdateManyWithoutAssetNestedInput
   }
 
@@ -72198,8 +68086,6 @@ export namespace Prisma {
     role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     individualProfile?: AccountTypeIndividualUpdateOneRequiredWithoutMemberAccountsNestedInput
-    accountAccessRows?: AccessUpdateManyWithoutMemberAccountScopeNestedInput
-    memberAccessRows?: AccessUpdateManyWithoutMemberNestedInput
     applicationAccessRows?: AccessApplicationUpdateManyWithoutMemberNestedInput
     accountSpecificAccessRows?: AccessAccountUpdateManyWithoutMemberNestedInput
   }
@@ -72211,8 +68097,6 @@ export namespace Prisma {
     details?: JsonNullValueInput | InputJsonValue
     role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    accountAccessRows?: AccessUncheckedUpdateManyWithoutMemberAccountScopeNestedInput
-    memberAccessRows?: AccessUncheckedUpdateManyWithoutMemberNestedInput
     applicationAccessRows?: AccessApplicationUncheckedUpdateManyWithoutMemberNestedInput
     accountSpecificAccessRows?: AccessAccountUncheckedUpdateManyWithoutMemberNestedInput
   }
@@ -72224,46 +68108,6 @@ export namespace Prisma {
     details?: JsonNullValueInput | InputJsonValue
     role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type AccessUpdateWithoutParentGroupInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    status?: StringFieldUpdateOperationsInput | string
-    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    member?: MemberUpdateOneRequiredWithoutMemberAccessRowsNestedInput
-    memberAccountScope?: MemberUpdateOneRequiredWithoutAccountAccessRowsNestedInput
-    memberAccount?: AccountUpdateOneRequiredWithoutAccessAsMemberNestedInput
-    asset?: AssetUpdateOneRequiredWithoutAccessRowsNestedInput
-    assetConnection?: AssetUpdateOneWithoutConnectionAccessRowsNestedInput
-    role?: RoleUpdateOneRequiredWithoutAccessRowsNestedInput
-    accessApplication?: ApplicationUpdateOneWithoutAccessRowsNestedInput
-  }
-
-  export type AccessUncheckedUpdateWithoutParentGroupInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    memberId?: StringFieldUpdateOperationsInput | string
-    memberAccountId?: StringFieldUpdateOperationsInput | string
-    assetId?: StringFieldUpdateOperationsInput | string
-    assetConnectionId?: NullableStringFieldUpdateOperationsInput | string | null
-    accessApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
-    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    roleId?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
-    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type AccessUncheckedUpdateManyWithoutParentGroupInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    memberId?: StringFieldUpdateOperationsInput | string
-    memberAccountId?: StringFieldUpdateOperationsInput | string
-    assetId?: StringFieldUpdateOperationsInput | string
-    assetConnectionId?: NullableStringFieldUpdateOperationsInput | string | null
-    accessApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
-    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    roleId?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
-    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AccessAccountUpdateWithoutParentGroupInput = {
@@ -72341,7 +68185,6 @@ export namespace Prisma {
     provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
     defaultRole?: RoleUpdateOneWithoutDefaultForApplicationsNestedInput
     connections?: ConnectionUpdateManyWithoutApplicationNestedInput
-    accessRows?: AccessUpdateManyWithoutAccessApplicationNestedInput
     accessAssignments?: AccessApplicationUpdateManyWithoutApplicationNestedInput
     connectionAccessRows?: AccessConnectionUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
@@ -72373,7 +68216,6 @@ export namespace Prisma {
     defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
-    accessRows?: AccessUncheckedUpdateManyWithoutAccessApplicationNestedInput
     accessAssignments?: AccessApplicationUncheckedUpdateManyWithoutApplicationNestedInput
     connectionAccessRows?: AccessConnectionUncheckedUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
@@ -72504,7 +68346,6 @@ export namespace Prisma {
     permissionConsumers?: ApplicationUpdateManyWithoutPermissionSourceNestedInput
     defaultRole?: RoleUpdateOneWithoutDefaultForApplicationsNestedInput
     connections?: ConnectionUpdateManyWithoutApplicationNestedInput
-    accessRows?: AccessUpdateManyWithoutAccessApplicationNestedInput
     accessAssignments?: AccessApplicationUpdateManyWithoutApplicationNestedInput
     connectionAccessRows?: AccessConnectionUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
@@ -72536,7 +68377,6 @@ export namespace Prisma {
     defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
-    accessRows?: AccessUncheckedUpdateManyWithoutAccessApplicationNestedInput
     accessAssignments?: AccessApplicationUncheckedUpdateManyWithoutApplicationNestedInput
     connectionAccessRows?: AccessConnectionUncheckedUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
@@ -72596,19 +68436,6 @@ export namespace Prisma {
     status?: string
     connectedAt?: Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
-  }
-
-  export type AccessCreateManyAccessApplicationInput = {
-    id?: string
-    memberId: string
-    memberAccountId: string
-    assetId: string
-    assetConnectionId?: string | null
-    isTemporary?: Date | string | null
-    parentAccountId: string
-    roleId: string
-    status?: string
-    assignedOn?: Date | string
   }
 
   export type AccessApplicationCreateManyApplicationInput = {
@@ -72723,7 +68550,6 @@ export namespace Prisma {
     provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
     defaultRole?: RoleUpdateOneWithoutDefaultForApplicationsNestedInput
     connections?: ConnectionUpdateManyWithoutApplicationNestedInput
-    accessRows?: AccessUpdateManyWithoutAccessApplicationNestedInput
     accessAssignments?: AccessApplicationUpdateManyWithoutApplicationNestedInput
     connectionAccessRows?: AccessConnectionUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
@@ -72755,7 +68581,6 @@ export namespace Prisma {
     defaultRoleId?: NullableStringFieldUpdateOperationsInput | string | null
     permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
-    accessRows?: AccessUncheckedUpdateManyWithoutAccessApplicationNestedInput
     accessAssignments?: AccessApplicationUncheckedUpdateManyWithoutApplicationNestedInput
     connectionAccessRows?: AccessConnectionUncheckedUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput
@@ -72818,46 +68643,6 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     connectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     details?: NullableJsonNullValueInput | InputJsonValue
-  }
-
-  export type AccessUpdateWithoutAccessApplicationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    status?: StringFieldUpdateOperationsInput | string
-    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    member?: MemberUpdateOneRequiredWithoutMemberAccessRowsNestedInput
-    memberAccountScope?: MemberUpdateOneRequiredWithoutAccountAccessRowsNestedInput
-    memberAccount?: AccountUpdateOneRequiredWithoutAccessAsMemberNestedInput
-    asset?: AssetUpdateOneRequiredWithoutAccessRowsNestedInput
-    assetConnection?: AssetUpdateOneWithoutConnectionAccessRowsNestedInput
-    parentGroup?: GroupUpdateOneRequiredWithoutParentAccessNestedInput
-    role?: RoleUpdateOneRequiredWithoutAccessRowsNestedInput
-  }
-
-  export type AccessUncheckedUpdateWithoutAccessApplicationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    memberId?: StringFieldUpdateOperationsInput | string
-    memberAccountId?: StringFieldUpdateOperationsInput | string
-    assetId?: StringFieldUpdateOperationsInput | string
-    assetConnectionId?: NullableStringFieldUpdateOperationsInput | string | null
-    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    parentAccountId?: StringFieldUpdateOperationsInput | string
-    roleId?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
-    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type AccessUncheckedUpdateManyWithoutAccessApplicationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    memberId?: StringFieldUpdateOperationsInput | string
-    memberAccountId?: StringFieldUpdateOperationsInput | string
-    assetId?: StringFieldUpdateOperationsInput | string
-    assetConnectionId?: NullableStringFieldUpdateOperationsInput | string | null
-    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    parentAccountId?: StringFieldUpdateOperationsInput | string
-    roleId?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
-    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AccessApplicationUpdateWithoutApplicationInput = {
@@ -73015,7 +68800,6 @@ export namespace Prisma {
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
     permissionMappings?: RolePermissionUpdateManyWithoutRoleNestedInput
-    accessRows?: AccessUpdateManyWithoutRoleNestedInput
     connectionAccessRows?: AccessConnectionUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUpdateManyWithoutDefaultRoleNestedInput
   }
@@ -73032,7 +68816,6 @@ export namespace Prisma {
     applicableFor?: JsonNullValueInput | InputJsonValue
     permissions?: JsonNullValueInput | InputJsonValue
     permissionMappings?: RolePermissionUncheckedUpdateManyWithoutRoleNestedInput
-    accessRows?: AccessUncheckedUpdateManyWithoutRoleNestedInput
     connectionAccessRows?: AccessConnectionUncheckedUpdateManyWithoutRoleNestedInput
     defaultForApplications?: ApplicationUncheckedUpdateManyWithoutDefaultRoleNestedInput
   }
@@ -73184,8 +68967,6 @@ export namespace Prisma {
     parentGroup?: GroupUpdateOneRequiredWithoutParentAssetsNestedInput
     childAccount?: AccountUpdateOneWithoutAssetsNestedInput
     accountSpecificAccessRows?: AccessAccountUpdateManyWithoutAssetNestedInput
-    accessRows?: AccessUpdateManyWithoutAssetNestedInput
-    connectionAccessRows?: AccessUpdateManyWithoutAssetConnectionNestedInput
     resourceAccessConnections?: AccessConnectionUpdateManyWithoutAssetNestedInput
   }
 
@@ -73196,8 +68977,6 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     accountSpecificAccessRows?: AccessAccountUncheckedUpdateManyWithoutAssetNestedInput
-    accessRows?: AccessUncheckedUpdateManyWithoutAssetNestedInput
-    connectionAccessRows?: AccessUncheckedUpdateManyWithoutAssetConnectionNestedInput
     resourceAccessConnections?: AccessConnectionUncheckedUpdateManyWithoutAssetNestedInput
   }
 
@@ -73327,19 +69106,6 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
-  export type AccessCreateManyRoleInput = {
-    id?: string
-    memberId: string
-    memberAccountId: string
-    assetId: string
-    assetConnectionId?: string | null
-    accessApplicationId?: string | null
-    isTemporary?: Date | string | null
-    parentAccountId: string
-    status?: string
-    assignedOn?: Date | string
-  }
-
   export type AccessConnectionCreateManyRoleInput = {
     id?: string
     memberId: string
@@ -73396,46 +69162,6 @@ export namespace Prisma {
     scopeFor?: StringFieldUpdateOperationsInput | string
     scopeLevel?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type AccessUpdateWithoutRoleInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    status?: StringFieldUpdateOperationsInput | string
-    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-    member?: MemberUpdateOneRequiredWithoutMemberAccessRowsNestedInput
-    memberAccountScope?: MemberUpdateOneRequiredWithoutAccountAccessRowsNestedInput
-    memberAccount?: AccountUpdateOneRequiredWithoutAccessAsMemberNestedInput
-    asset?: AssetUpdateOneRequiredWithoutAccessRowsNestedInput
-    assetConnection?: AssetUpdateOneWithoutConnectionAccessRowsNestedInput
-    parentGroup?: GroupUpdateOneRequiredWithoutParentAccessNestedInput
-    accessApplication?: ApplicationUpdateOneWithoutAccessRowsNestedInput
-  }
-
-  export type AccessUncheckedUpdateWithoutRoleInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    memberId?: StringFieldUpdateOperationsInput | string
-    memberAccountId?: StringFieldUpdateOperationsInput | string
-    assetId?: StringFieldUpdateOperationsInput | string
-    assetConnectionId?: NullableStringFieldUpdateOperationsInput | string | null
-    accessApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
-    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    parentAccountId?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
-    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type AccessUncheckedUpdateManyWithoutRoleInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    memberId?: StringFieldUpdateOperationsInput | string
-    memberAccountId?: StringFieldUpdateOperationsInput | string
-    assetId?: StringFieldUpdateOperationsInput | string
-    assetConnectionId?: NullableStringFieldUpdateOperationsInput | string | null
-    accessApplicationId?: NullableStringFieldUpdateOperationsInput | string | null
-    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    parentAccountId?: StringFieldUpdateOperationsInput | string
-    status?: StringFieldUpdateOperationsInput | string
-    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AccessConnectionUpdateWithoutRoleInput = {
@@ -73498,7 +69224,6 @@ export namespace Prisma {
     permissionConsumers?: ApplicationUpdateManyWithoutPermissionSourceNestedInput
     provider?: ApplicationProviderUpdateOneWithoutApplicationsNestedInput
     connections?: ConnectionUpdateManyWithoutApplicationNestedInput
-    accessRows?: AccessUpdateManyWithoutAccessApplicationNestedInput
     accessAssignments?: AccessApplicationUpdateManyWithoutApplicationNestedInput
     connectionAccessRows?: AccessConnectionUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUpdateManyWithoutApplicationNestedInput
@@ -73530,7 +69255,6 @@ export namespace Prisma {
     providerId?: NullableStringFieldUpdateOperationsInput | string | null
     permissionConsumers?: ApplicationUncheckedUpdateManyWithoutPermissionSourceNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutApplicationNestedInput
-    accessRows?: AccessUncheckedUpdateManyWithoutAccessApplicationNestedInput
     accessAssignments?: AccessApplicationUncheckedUpdateManyWithoutApplicationNestedInput
     connectionAccessRows?: AccessConnectionUncheckedUpdateManyWithoutApplicationNestedInput
     bridge?: ApplicationBridgeUncheckedUpdateManyWithoutApplicationNestedInput

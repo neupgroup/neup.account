@@ -21,7 +21,7 @@ export function MemberRoleEditor({
   parentAccountId: string;
   memberId: string;
   memberName: string;
-  currentRole: 'manager' | 'assistant';
+  currentRole: 'manager' | 'member' | 'assistant';
   actorRole: string;
   children: ReactNode;
 }) {
@@ -33,7 +33,7 @@ export function MemberRoleEditor({
   const [isPending, startTransition] = useTransition();
   const roleOptions: Array<{ value: DirectMemberRoleUpdate; title: string; description: string }> = [
     { value: 'manager', title: 'Manager', description: 'Can manage the team and assign member roles.' },
-    { value: 'assistant', title: 'Member', description: 'Keeps the current member access without manager controls.' },
+    { value: 'member', title: 'Member', description: 'Keeps the current member access without manager controls.' },
   ];
 
   const handleRoleUpdate = () => {
@@ -58,7 +58,7 @@ export function MemberRoleEditor({
   const memberRoleCard = (
     <CardGroupItem
       title="Update role assignment for this account."
-      description={`${memberName} currently has the ${currentRole === 'assistant' ? 'Member' : 'Manager'} role.`}
+      description={`${memberName} currently has the ${currentRole === 'manager' ? 'Manager' : 'Member'} role.`}
       iconKey="access"
       onClick={!editing ? () => {
         if (isPending) return;

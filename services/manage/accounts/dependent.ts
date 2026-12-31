@@ -197,13 +197,13 @@ export async function createDependentAccount(
 
             const accountId = account.id;
             const group = await tx.group.create({ data: { type: 'dependent', accountId }, select: { id: true } });
-            const guardianMember = await ensureAccessMember(tx, { parentAccountId: group.id, childAccountId: guardianAccountId, role: 'guardian' });
-            const dependentMember = await ensureAccessMember(tx, { parentAccountId: group.id, childAccountId: accountId, role: 'dependent' });
+            const ownerMember = await ensureAccessMember(tx, { parentAccountId: group.id, childAccountId: guardianAccountId, role: 'owner' });
+            const dependentMember = await ensureAccessMember(tx, { parentAccountId: group.id, childAccountId: accountId, role: 'ownerDependent' });
             const dependentAsset = await ensureAccessAsset(tx, { parentAccountId: group.id, childAccountId: accountId });
             await tx.accessAccount.createMany({
                 data: [
                     {
-                        memberId: guardianMember.id,
+                        memberId: ownerMember.id,
                         memberAccountId: guardianAccountId,
                         assetId: dependentAsset.id,
                         assetAccountId: accountId,

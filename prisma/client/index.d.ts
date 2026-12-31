@@ -226,8 +226,11 @@ export type MemberStatus = (typeof MemberStatus)[keyof typeof MemberStatus]
 export const MemberRole: {
   self: 'self',
   owner: 'owner',
+  ownerDependent: 'ownerDependent',
   guardian: 'guardian',
+  administrator: 'administrator',
   manager: 'manager',
+  member: 'member',
   assistant: 'assistant',
   dependent: 'dependent'
 };

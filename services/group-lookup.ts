@@ -14,7 +14,7 @@ export async function getGroupIdForAccount(accountId: string): Promise<string | 
   if (selfMembership) return selfMembership.parentAccountId;
 
   const dependentMembership = await prisma.member.findFirst({
-    where: { accountId, status: 'active', role: 'dependent' },
+    where: { accountId, status: 'active', role: { in: ['dependent', 'ownerDependent'] } },
     orderBy: [{ addedOn: 'asc' }, { id: 'asc' }],
     select: { parentAccountId: true },
   });

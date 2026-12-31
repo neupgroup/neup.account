@@ -20,7 +20,7 @@ export default async function JoinedGroupPage({ params, searchParams }: PageProp
   const [{ id }, { workingProfile }] = await Promise.all([params, searchParams]);
   const group = await getJoinedGroupDetail(decodeURIComponent(id), workingProfile);
   if (!group) notFound();
-  const canViewAssets = ['owner', 'guardian', 'dependent', 'self'].includes(group.group.role);
+  const canViewAssets = ['owner', 'ownerDependent', 'guardian', 'dependent', 'self'].includes(group.group.role);
   const assets = canViewAssets ? await getDirectAccountAssets(group.group.id) : [];
 
   return (

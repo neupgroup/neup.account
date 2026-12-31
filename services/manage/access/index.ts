@@ -68,7 +68,7 @@ export async function getDirectMemberAccountId(parentAccountId: string, memberId
 export type DirectMember = {
   memberId: string | null;
   accountId: string;
-  role: 'self' | 'owner' | 'guardian' | 'manager' | 'assistant' | 'dependent';
+  role: 'self' | 'owner' | 'ownerDependent' | 'guardian' | 'administrator' | 'manager' | 'member' | 'assistant' | 'dependent';
   displayName: string;
   accountPhoto?: string;
   neupId: string | null;
@@ -96,12 +96,13 @@ export async function getDirectMembers(
         })
       : null;
     const parentGroupId = workingAsset?.parentAccountId ?? await getParentGroupId(accountId);
-    const ownerMembership = await prisma.member.findFirst({
-      where: { parentAccountId: parentGroupId, role: { in: ['self', 'owner', 'guardian', 'dependent'] } },
+    const parentGroup = await prisma.group.findUnique({ where: { id: parentGroupId }, select: { accountId: true } });
+    const ownerMembership = parentGroup?.accountId ? null : await prisma.member.findFirst({
+      where: { parentAccountId: parentGroupId, role: { in: ['self', 'owner', 'ownerDependent', 'guardian', 'dependent'] } },
       orderBy: [{ addedOn: 'asc' }, { id: 'asc' }],
       select: { accountId: true },
     });
-    const teamAccountId = ownerMembership?.accountId ?? accountId;
+    const teamAccountId = parentGroup?.accountId ?? ownerMembership?.accountId ?? accountId;
     const [accountProfile, targetAccount, memberships, invitations] = await Promise.all([
       getUserProfile(teamAccountId),
       prisma.account.findUnique({ where: { id: teamAccountId }, select: { accountType: true } }),
@@ -155,7 +156,7 @@ export async function getDirectMembers(
         return {
           memberId: null,
           accountId: memberId,
-          role: 'assistant',
+          role: 'member',
           displayName:
             profile?.nameDisplay ||
             `${profile?.nameFirst ?? ''} ${profile?.nameLast ?? ''}`.trim() ||

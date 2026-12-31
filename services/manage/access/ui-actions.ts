@@ -1163,7 +1163,7 @@ export async function removeDirectMember(
   }
 }
 
-export type DirectMemberRoleUpdate = 'manager' | 'assistant';
+export type DirectMemberRoleUpdate = 'manager' | 'member';
 
 /** Checks whether the signed-in active team member may update a member's assignable role. */
 export async function canUpdateDirectMemberRole(
@@ -1186,7 +1186,7 @@ export async function canUpdateDirectMemberRole(
   const actorRole = actor?.role ?? null;
   const memberRole = target?.role ?? null;
   const canManageTeamRole = actorRole !== null && ['self', 'owner', 'manager', 'guardian'].includes(actorRole);
-  const canUpdateAssignableRole = memberRole === 'manager' || memberRole === 'assistant';
+  const canUpdateAssignableRole = memberRole === 'manager' || memberRole === 'member' || memberRole === 'assistant';
   return {
     allowed: canManageTeamRole && canUpdateAssignableRole,
     actorRole,
@@ -1209,7 +1209,7 @@ export async function updateDirectMemberRole(input: {
         parentAccountId: input.parentAccountId,
         id: input.memberId,
         status: 'active',
-        role: { in: ['manager', 'assistant'] },
+        role: { in: ['manager', 'member', 'assistant'] },
       },
       data: { role: input.role },
     });
@@ -1288,7 +1288,7 @@ export async function inviteDirectMember(
   });
   if (!targetAccount) return { success: false, error: 'Permission denied.' };
 
-  const invitationMemberRole: 'assistant' = 'assistant';
+  const invitationMemberRole: 'member' = 'member';
   let actorRole: string | null = targetAccount.accountType === 'individual' && authenticatedAccountId === selectedAccountId ? 'self' : null;
   if (!actorRole) {
     const membership = await prisma.member.findFirst({

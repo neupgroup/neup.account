@@ -117,7 +117,7 @@ export default async function AssignmentPage({ searchParams }: PageProps) {
       if (!assignmentPolicy.actorRole || !assignmentPolicy.actorAccountId) return false;
       if (teamMember.accountId === assignmentPolicy.actorAccountId) return true;
       if (assignmentPolicy.actorRole === 'owner') return ['manager', 'assistant', 'dependent'].includes(teamMember.role);
-      return ['assistant', 'dependent'].includes(teamMember.role);
+      return ['assistant', 'member', 'dependent', 'ownerDependent'].includes(teamMember.role);
     });
     const assignableMemberIds = new Set(assignableMembers.map((teamMember) => teamMember.accountId));
 
@@ -275,7 +275,7 @@ export default async function AssignmentPage({ searchParams }: PageProps) {
   const currentAssignments = currentAssignmentDetails.flatMap(({ teamMember, detail: memberDetail }) => memberDetail?.roles
     .filter((role) => !role.roleId?.startsWith(DIRECT_CUSTOM_ROLE_PREFIX))
     .map((role) => ({ accessId: role.accessId, memberAccountId: teamMember.accountId, memberName: memberDetail.displayName, memberPhoto: memberDetail.accountPhoto, resourceName: role.resourceName, resourceImage: role.resourceImage, roleName: role.roleName })) ?? []);
-  const canUpdateMemberRole = Boolean(isActiveMember && memberRoleUpdate?.allowed && teamMember && (memberRoleUpdate.memberRole === 'manager' || memberRoleUpdate.memberRole === 'assistant'));
+  const canUpdateMemberRole = Boolean(isActiveMember && memberRoleUpdate?.allowed && teamMember && (memberRoleUpdate.memberRole === 'manager' || memberRoleUpdate.memberRole === 'member' || memberRoleUpdate.memberRole === 'assistant'));
   const roleAssignment = <RoleAssignmentWorkflow
     title="Update role assignment for this account."
     ownerAccountId={ownerId}
@@ -299,7 +299,7 @@ export default async function AssignmentPage({ searchParams }: PageProps) {
         parentAccountId={ownerId}
         memberId={memberId!}
         memberName={detail.displayName}
-        currentRole={memberRoleUpdate!.memberRole as 'manager' | 'assistant'}
+        currentRole={memberRoleUpdate!.memberRole as 'manager' | 'member' | 'assistant'}
         actorRole={memberRoleUpdate!.actorRole!}
       >
         {roleAssignment}

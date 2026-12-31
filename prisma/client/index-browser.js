@@ -535,8 +535,11 @@ exports.MemberStatus = exports.$Enums.MemberStatus = {
 exports.MemberRole = exports.$Enums.MemberRole = {
   self: 'self',
   owner: 'owner',
+  ownerDependent: 'ownerDependent',
   guardian: 'guardian',
+  administrator: 'administrator',
   manager: 'manager',
+  member: 'member',
   assistant: 'assistant',
   dependent: 'dependent'
 };

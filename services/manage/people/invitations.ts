@@ -162,7 +162,7 @@ export async function acceptRequest(requestId: string, notificationId: string): 
                 await ensureAccessMember(tx, {
                     childAccountId: inviteeId,
                     parentAccountId: request.senderId,
-                    role: 'assistant',
+                    role: 'member',
                 });
             }
 

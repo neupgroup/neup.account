@@ -22,7 +22,7 @@ import { Prisma } from '@neup/core/database/prisma';
  * ::end
  */
 type Tx = Prisma.TransactionClient;
-type TeamMemberRole = 'self' | 'owner' | 'guardian' | 'manager' | 'assistant' | 'dependent';
+type TeamMemberRole = 'self' | 'owner' | 'ownerDependent' | 'guardian' | 'administrator' | 'manager' | 'member' | 'assistant' | 'dependent';
 
 type ParentRef = { parentAccountId: string };
 
@@ -94,10 +94,11 @@ export async function ensureAccessMember(tx: Tx, input: ParentRef & {
   });
   if (!childAccount?.individualProfile) throw new Error('Only accounts with an individual profile can be group members.');
 
-  const defaultRole: TeamMemberRole = input.role ?? 'assistant';
-  const roleMatchesAccountType = defaultRole === 'assistant' || defaultRole === 'manager'
+  const defaultRole: TeamMemberRole = input.role ?? 'member';
+  const roleMatchesAccountType = defaultRole === 'assistant' || defaultRole === 'member' || defaultRole === 'manager' || defaultRole === 'administrator'
     || (defaultRole === 'self' && parentGroup.type === 'individual')
-    || (defaultRole === 'owner' && parentGroup.type === 'brand')
+    || (defaultRole === 'owner' && (parentGroup.type === 'brand' || parentGroup.type === 'dependent'))
+    || (defaultRole === 'ownerDependent' && parentGroup.type === 'dependent')
     || ((defaultRole === 'guardian' || defaultRole === 'dependent') && parentGroup.type === 'dependent');
   if (!roleMatchesAccountType) {
     throw new Error(`The ${defaultRole} membership role is not valid for a ${parentGroup.type} group.`);
@@ -172,7 +173,7 @@ async function resolveParentGroup(tx: Tx, parentIdOrAccountId: string) {
   const ownerMembership = await tx.member.findFirst({
     where: {
       accountId: parentIdOrAccountId,
-      role: { in: ['self', 'owner', 'guardian', 'dependent'] },
+      role: { in: ['self', 'owner', 'ownerDependent', 'guardian', 'dependent'] },
     },
     orderBy: [{ addedOn: 'asc' }, { id: 'asc' }],
     select: { parentGroup: { select: { id: true, type: true } } },

@@ -373,7 +373,7 @@ export async function getAppOwnershipData(appId: string): Promise<AppOwnershipDa
           select: {
             type: true,
             parentMembers: {
-              where: { role: { in: ['self', 'owner', 'guardian'] } },
+              where: { role: { in: ['self', 'owner', 'ownerDependent', 'guardian'] } },
               orderBy: { addedOn: 'asc' },
               take: 1,
               select: {

@@ -198,7 +198,7 @@ export async function getApplicationAccess(params: {
               id: true,
               type: true,
               parentMembers: {
-                where: { role: { in: ['self', 'owner', 'guardian'] } },
+                where: { role: { in: ['self', 'owner', 'ownerDependent', 'guardian'] } },
                 orderBy: { addedOn: 'asc' },
                 take: 1,
                 select: { individualProfile: { select: { account: { select: { id: true, displayName: true } } } } },

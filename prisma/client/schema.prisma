@@ -596,8 +596,11 @@ enum MemberStatus {
 enum MemberRole {
   self
   owner
+  ownerDependent
   guardian
+  administrator
   manager
+  member
   assistant
   dependent
 

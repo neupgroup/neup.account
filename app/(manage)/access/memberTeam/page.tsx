@@ -33,7 +33,7 @@ type MemberCardRow = {
 };
 
 /** Formats a stored membership role for display on a team member card. */
-function formatMembershipRole(role: 'self' | 'owner' | 'guardian' | 'manager' | 'assistant' | 'dependent') {
+function formatMembershipRole(role: 'self' | 'owner' | 'ownerDependent' | 'guardian' | 'administrator' | 'manager' | 'member' | 'assistant' | 'dependent') {
   return role.charAt(0).toUpperCase() + role.slice(1);
 }
 

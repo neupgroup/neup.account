@@ -58,7 +58,7 @@ export async function getJoinedGroups(requestedWorkingProfile?: string | null): 
           type: true,
           madeForAccount: { select: { accountId: true, displayName: true, displayImage: true, brandProfile: { select: { brandName: true } } } },
           parentMembers: {
-            where: { role: { in: ['self', 'owner', 'guardian', 'dependent'] } },
+            where: { role: { in: ['self', 'owner', 'ownerDependent', 'guardian', 'dependent'] } },
             orderBy: { addedOn: 'asc' },
             take: 1,
             select: { individualProfile: { select: { account: { select: { displayName: true, displayImage: true, brandProfile: { select: { brandName: true } } } } } } },
@@ -109,7 +109,7 @@ export async function getJoinedGroupDetail(groupId: string, requestedWorkingProf
         type: true,
         madeForAccount: { select: { accountId: true, displayName: true, displayImage: true, brandProfile: { select: { brandName: true } } } },
         parentMembers: {
-          where: { role: { in: ['self', 'owner', 'guardian', 'dependent'] } },
+          where: { role: { in: ['self', 'owner', 'ownerDependent', 'guardian', 'dependent'] } },
           orderBy: { addedOn: 'asc' },
           take: 1,
           select: { accountId: true },
@@ -156,7 +156,7 @@ export async function getJoinedGroupDetail(groupId: string, requestedWorkingProf
     },
     members: roster,
     currentMemberCanLeave:
-      !['self', 'owner', 'guardian', 'dependent'].includes(membership.role),
+      !['self', 'owner', 'ownerDependent', 'guardian', 'dependent'].includes(membership.role),
   };
 }
 
@@ -170,7 +170,7 @@ export async function leaveJoinedGroup(groupId: string): Promise<{ success: bool
         parentAccountId: groupId,
         accountId,
         status: 'active',
-        role: { notIn: ['self', 'owner', 'guardian', 'dependent'] },
+        role: { notIn: ['self', 'owner', 'ownerDependent', 'guardian', 'dependent'] },
       },
     });
     if (removed.count !== 1) return { success: false, error: 'This group membership cannot be removed.' };

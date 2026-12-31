@@ -46215,21 +46215,21 @@ export namespace Prisma {
    * Reference to a field of type 'AccessAccountRole[]'
    */
   export type ListEnumAccessAccountRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AccessAccountRole[]'>
-
+    
 
 
   /**
    * Reference to a field of type 'AccessApplicationRole'
    */
   export type EnumAccessApplicationRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AccessApplicationRole'>
-
+    
 
 
   /**
    * Reference to a field of type 'AccessApplicationRole[]'
    */
   export type ListEnumAccessApplicationRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AccessApplicationRole[]'>
-
+    
 
 
   /**

@@ -1154,7 +1154,7 @@ export async function removeDirectMember(
   }
 }
 
-export type DirectMemberRoleUpdate = 'manager' | 'member';
+export type DirectMemberRoleUpdate = 'manager' | 'member' | 'assistant';
 
 /** Checks whether the signed-in active team member may update a member's assignable role. */
 export async function canUpdateDirectMemberRole(

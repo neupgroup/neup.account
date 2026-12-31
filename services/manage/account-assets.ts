@@ -66,7 +66,7 @@ export async function getDirectAccountAsset(accountId: string, assetId: string) 
         select: {
           id: true,
           memberId: true,
-          role: { select: { name: true } },
+          role: true,
           memberAccount: { select: { id: true, displayName: true, accountType: true } },
         },
       },
@@ -149,7 +149,7 @@ export async function getDirectAccountApplications(accountId: string, options: {
     accessRows: application.accessAssignments.map((assignment) => ({
       id: assignment.id,
       roleId: assignment.roleId,
-      role: assignment.role,
+      role: { name: assignment.role },
       memberAccount: assignment.member.individualProfile.account,
     })),
   }));
@@ -176,8 +176,7 @@ export async function getDirectAccountApplication(accountId: string, assetId: st
         select: {
           id: true,
           memberId: true,
-          roleId: true,
-          role: { select: { name: true } },
+          role: true,
           member: {
             select: {
               individualProfile: { select: { account: { select: { id: true, displayName: true, accountType: true } } } },
@@ -196,8 +195,8 @@ export async function getDirectAccountApplication(accountId: string, assetId: st
     accessRows: application.accessAssignments.map((assignment) => ({
       id: assignment.id,
       memberId: assignment.memberId,
-      roleId: assignment.roleId,
-      role: assignment.role,
+      roleId: assignment.role,
+      role: { name: assignment.role },
       memberAccount: assignment.member.individualProfile.account,
     })),
   };

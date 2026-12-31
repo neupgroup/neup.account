@@ -47,7 +47,7 @@ export async function getBrandAccounts(): Promise<BrandAccount[]> {
                 memberAccountId: personalAccountId,
                 roleId: BRAND_OWNER_ROLE_ID,
                 assetAccountId: { not: null },
-                parentGroup: { account: { accountType: 'brand' } },
+                parentGroup: { type: 'brand' },
                 ...activeAccessWhere(),
             },
             select: { parentAccountId: true },
@@ -56,7 +56,7 @@ export async function getBrandAccounts(): Promise<BrandAccount[]> {
         if (grants.length === 0) return [];
 
         const brandAccountIds = grants
-            .map((g) => g.parentAccountId)
+            .map((g) => g.assetAccountId)
             .filter((id): id is string => Boolean(id));
 
         const brandAccountsData = await prisma.account.findMany({
@@ -164,6 +164,8 @@ export async function createBrandAccount(
                 },
             });
 
+            const group = await tx.group.create({ data: { id: account.id, type: 'brand' }, select: { id: true } });
+
             // 4. Head office contact (optional)
             if (headOfficeLocation) {
                 await tx.contact.create({
@@ -200,12 +202,12 @@ export async function createBrandAccount(
 
             const member = await ensureAccessMember(tx, {
                 childAccountId: ownerAccountId,
-                parentAccountId: account.id,
+                parentAccountId: group.id,
               role: 'owner',
             });
 
             const asset = await ensureAccessAsset(tx, {
-                parentAccountId: account.id,
+                parentAccountId: group.id,
                 childAccountId: account.id,
             });
 
@@ -215,7 +217,7 @@ export async function createBrandAccount(
                     memberAccountId: ownerAccountId,
                     assetId: asset.id,
                     assetAccountId: account.id,
-                    parentAccountId: account.id,
+                    parentAccountId: group.id,
                     roleId: BRAND_OWNER_ROLE_ID,
                 },
             });

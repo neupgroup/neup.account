@@ -91,7 +91,7 @@ import { extractGenderFromDetails, resolveDisplayImage } from '@/inapp/display-i
 import {
   APPLICATION_MUTATION_BASES,
   APPLICATION_VIEW_BASES,
-  canActorManageGroupAccount,
+  canActorManageGroup,
   applicationAuthzDefinitionTupleSchema,
   canCurrentAccountAccessApplicationByBase,
   getApplicationAuthorization,
@@ -123,10 +123,10 @@ export async function canCurrentAccountEditApplicationBasics(appId: string): Pro
 export async function canCurrentAccountDeleteApplication(appId: string): Promise<boolean> {
   const application = await prisma.application.findUnique({
     where: { id: appId },
-    select: { group: { select: { accountId: true } } },
+    select: { groupId: true },
   });
   return application
-    ? canActorManageGroupAccount(application.group.accountId, ['self', 'owner', 'guardian'])
+    ? canActorManageGroup(application.groupId, ['self', 'owner', 'guardian'])
     : false;
 }
 

@@ -41,17 +41,33 @@ export async function getJoinedGroups(): Promise<JoinedGroup[]> {
       parentAccountId: true,
       role: true,
       addedOn: true,
-      parentGroup: { select: { account: { select: { displayName: true, displayImage: true, brandProfile: { select: { brandName: true } } } } } },
+      parentGroup: {
+        select: {
+          type: true,
+          parentMembers: {
+            where: { role: { in: ['self', 'owner', 'guardian', 'dependent'] } },
+            orderBy: { addedOn: 'asc' },
+            take: 1,
+            select: { individualProfile: { select: { account: { select: { displayName: true, displayImage: true, brandProfile: { select: { brandName: true } } } } } } },
+          },
+          parentAssets: {
+            where: { childAccount: { is: { accountType: { in: ['brand', 'subbrand'] } } } },
+            orderBy: { addedOn: 'asc' },
+            take: 1,
+            select: { childAccount: { select: { displayName: true, displayImage: true, brandProfile: { select: { brandName: true } } } } },
+          },
+        },
+      },
     },
   });
   return memberships
     .map((membership) => ({
       id: membership.parentAccountId,
-      name: membership.parentGroup.account.displayName || membership.parentGroup.account.brandProfile?.brandName || 'Unnamed group',
-      image: membership.parentGroup.account.displayImage,
+      name: membership.parentGroup.parentAssets[0]?.childAccount?.brandProfile?.brandName || membership.parentGroup.parentAssets[0]?.childAccount?.displayName || membership.parentGroup.parentMembers[0]?.individualProfile.account.displayName || 'Unnamed group',
+      image: membership.parentGroup.parentAssets[0]?.childAccount?.displayImage ?? membership.parentGroup.parentMembers[0]?.individualProfile.account.displayImage ?? null,
       role: membership.role,
       joinedAt: membership.addedOn,
-      isOwnGroup: membership.parentAccountId === accountId,
+      isOwnGroup: ['self', 'owner', 'dependent'].includes(membership.role),
     }))
     .sort((left, right) => Number(right.isOwnGroup) - Number(left.isOwnGroup) || right.joinedAt.getTime() - left.joinedAt.getTime());
 }
@@ -66,15 +82,35 @@ export async function getJoinedGroupDetail(groupId: string): Promise<JoinedGroup
   });
   if (!membership) return null;
 
-  const [groupProfile, members] = await Promise.all([
-    getUserProfile(groupId),
+  const [groupRecord, members] = await Promise.all([
+    prisma.group.findUnique({
+      where: { id: groupId },
+      select: {
+        type: true,
+        parentMembers: {
+          where: { role: { in: ['self', 'owner', 'guardian', 'dependent'] } },
+          orderBy: { addedOn: 'asc' },
+          take: 1,
+          select: { accountId: true },
+        },
+        parentAssets: {
+          where: { childAccount: { is: { accountType: { in: ['brand', 'subbrand'] } } } },
+          orderBy: { addedOn: 'asc' },
+          take: 1,
+          select: { childAccount: { select: { displayName: true, displayImage: true, brandProfile: { select: { brandName: true } } } } },
+        },
+      },
+    }),
     prisma.member.findMany({
       where: { parentAccountId: groupId, status: 'active' },
       orderBy: [{ role: 'asc' }, { addedOn: 'asc' }],
       select: { accountId: true, role: true, addedOn: true },
     }),
   ]);
-  if (!groupProfile) return null;
+  if (!groupRecord) return null;
+  const groupOwnerId = groupRecord.parentMembers[0]?.accountId ?? accountId;
+  const groupProfile = await getUserProfile(groupOwnerId);
+  const brandAccount = groupRecord.parentAssets[0]?.childAccount;
 
   const roster = await Promise.all(members.map(async (member): Promise<GroupRosterMember> => {
     const profile = await getUserProfile(member.accountId);
@@ -90,15 +126,15 @@ export async function getJoinedGroupDetail(groupId: string): Promise<JoinedGroup
   return {
     group: {
       id: groupId,
-      name: groupProfile.nameDisplay || [groupProfile.nameFirst, groupProfile.nameLast].filter(Boolean).join(' ') || 'Unnamed group',
-      image: groupProfile.accountPhoto ?? null,
+      name: brandAccount?.brandProfile?.brandName || brandAccount?.displayName || groupProfile?.nameDisplay || [groupProfile?.nameFirst, groupProfile?.nameLast].filter(Boolean).join(' ') || 'Unnamed group',
+      image: brandAccount?.displayImage ?? groupProfile?.accountPhoto ?? null,
       role: membership.role,
       joinedAt: membership.addedOn,
-      isOwnGroup: groupId === accountId,
+      isOwnGroup: ['self', 'owner', 'dependent'].includes(membership.role),
     },
     members: roster,
     currentMemberCanLeave:
-      groupId !== accountId && !['self', 'owner', 'guardian', 'dependent'].includes(membership.role),
+      !['self', 'owner', 'guardian', 'dependent'].includes(membership.role),
   };
 }
 
@@ -106,7 +142,6 @@ export async function getJoinedGroupDetail(groupId: string): Promise<JoinedGroup
 export async function leaveJoinedGroup(groupId: string): Promise<{ success: boolean; error?: string }> {
   const accountId = await getPersonalAccountId();
   if (!accountId) return { success: false, error: 'Sign in to leave this group.' };
-  if (groupId === accountId) return { success: false, error: 'You cannot leave your own account.' };
   try {
     const removed = await prisma.member.deleteMany({
       where: {

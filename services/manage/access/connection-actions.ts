@@ -9,6 +9,7 @@ import { getUserProfile } from '@/services/user';
 import { logError } from '@/services/error-logger';
 import { cleanupExpiredAccessModel, ensureAccessGrant } from '@/services/access-model';
 import { checkPermissions } from '@/services/user';
+import { getGroupIdForAccount } from '@/services/group-lookup';
 import {
   ACCESS_APPLICATION_ADD_PERMISSIONS,
   ACCESS_APPLICATION_REMOVE_PERMISSIONS,
@@ -140,17 +141,14 @@ async function getDirectTeamMembershipStatus(
   ownerAccountId: string,
   memberAccountId: string,
 ): Promise<'active' | 'invited' | 'none'> {
-  const ownerGroup = await prisma.group.findUnique({
-    where: { accountId: ownerAccountId },
-    select: { id: true },
-  });
-  if (!ownerGroup) return 'none';
+  const ownerGroupId = await getGroupIdForAccount(ownerAccountId);
+  if (!ownerGroupId) return 'none';
 
   const [membership, pendingInvitation] = await Promise.all([
     prisma.member.findFirst({
       where: {
         accountId: memberAccountId,
-        parentAccountId: ownerGroup.id,
+        parentAccountId: ownerGroupId,
         status: 'active',
       },
       select: { id: true },
@@ -434,9 +432,7 @@ export async function getConnectionDetail(
         member: {
           select: {
             accountId: true,
-            account: {
-              select: { id: true, displayName: true, displayImage: true },
-            },
+            individualProfile: { select: { account: { select: { id: true, displayName: true, displayImage: true } } } },
           },
         },
         role: {
@@ -461,7 +457,7 @@ export async function getConnectionDetail(
       if (!memberAccountId) continue;
 
       const displayName =
-        row.member.account?.displayName ||
+        row.member.individualProfile.account.displayName ||
         memberAccountId;
 
       const existing = memberMap.get(memberAccountId);
@@ -479,7 +475,7 @@ export async function getConnectionDetail(
         memberMap.set(memberAccountId, {
           accountId: memberAccountId,
           displayName,
-          accountPhoto: row.member.account?.displayImage ?? undefined,
+          accountPhoto: row.member.individualProfile.account.displayImage ?? undefined,
           roles,
         });
       }
@@ -665,7 +661,7 @@ export async function assignAppAccessToAccount(input: {
       getDirectTeamMembershipStatus(accessTo, memberId),
     ]);
     if (!app) return { success: false, error: 'Application not found.' };
-    if (!(await prisma.group.findFirst({ where: { id: app.groupId, accountId: accessTo }, select: { id: true } }))) {
+    if (await getGroupIdForAccount(accessTo) !== app.groupId) {
       return { success: false, error: 'Application is not owned by the active account.' };
     }
     if (!existingConnection) {

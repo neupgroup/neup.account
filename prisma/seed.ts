@@ -154,6 +154,17 @@ async function main() {
   }
 
   if (accountId) {
+    const individualGroup = await prisma.group.findFirst({
+      where: { parentMembers: { some: { accountId, role: 'self' } }, type: 'individual' },
+      select: { id: true },
+    });
+    if (!individualGroup) {
+      const group = await prisma.group.create({ data: { id: accountId, type: 'individual' }, select: { id: true } });
+      await prisma.member.create({
+        data: { parentAccountId: group.id, accountId, status: 'active', details: {}, role: 'self', addedOn: new Date() },
+      });
+    }
+
     const rootDenormalized = Array.from(new Set(NEUP_ACCOUNT_ROOT_ROLE_PERMISSION_NAMES));
     const defaultDenormalized = Array.from(new Set(NEUP_ACCOUNT_DEFAULT_ROLE_PERMISSION_NAMES));
 

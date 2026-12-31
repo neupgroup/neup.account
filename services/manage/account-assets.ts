@@ -1,10 +1,17 @@
 import prisma from '@neup/core/database/prisma';
+import { getGroupIdForAccount } from '@/services/group-lookup';
+
+/** Resolves the group used by account-scoped asset pages. */
+async function resolveParentGroupId(accountId: string): Promise<string> {
+  return await getGroupIdForAccount(accountId) ?? accountId;
+}
 
 /** Lists account assets owned directly by an account. */
 export async function getDirectAccountAssets(accountId: string, options: { memberAccountId?: string } = {}) {
+  const parentGroupId = await resolveParentGroupId(accountId);
   return prisma.asset.findMany({
     where: {
-      parentAccountId: accountId,
+      parentAccountId: parentGroupId,
       childAccountId: { not: null },
       ...(options.memberAccountId ? {
         accessRows: { some: { memberAccountId: options.memberAccountId, status: 'active', assetAccountId: { not: null } } },
@@ -32,10 +39,11 @@ export async function getDirectAccountAssets(accountId: string, options: { membe
 
 /** Reads one account asset attached directly to an account. */
 export async function getDirectAccountAsset(accountId: string, assetId: string) {
+  const parentGroupId = await resolveParentGroupId(accountId);
   return prisma.asset.findFirst({
     where: {
       id: assetId,
-      parentAccountId: accountId,
+      parentAccountId: parentGroupId,
       childAccountId: { not: null },
     },
     select: {
@@ -68,9 +76,10 @@ export async function getDirectAccountAsset(accountId: string, assetId: string) 
 
 /** Reads an account asset by its child account ID and includes its active grants. */
 export async function getDirectAccountAssetByChildAccount(accountId: string, childAccountId: string) {
+  const parentGroupId = await resolveParentGroupId(accountId);
   return prisma.asset.findFirst({
     where: {
-      parentAccountId: accountId,
+      parentAccountId: parentGroupId,
       childAccountId,
     },
     orderBy: [{ addedOn: 'desc' }, { id: 'asc' }],
@@ -105,8 +114,7 @@ export async function getDirectAccountAssetByChildAccount(accountId: string, chi
 
 /** Lists application assets attached directly to an account. */
 export async function getDirectAccountApplications(accountId: string, options: { memberAccountId?: string } = {}) {
-  const parentGroup = await prisma.group.findUnique({ where: { accountId }, select: { id: true } });
-  const parentGroupId = parentGroup?.id ?? accountId;
+  const parentGroupId = await resolveParentGroupId(accountId);
   const applications = await prisma.application.findMany({
     where: {
       groupId: parentGroupId,
@@ -128,7 +136,7 @@ export async function getDirectAccountApplications(accountId: string, options: {
           id: true,
           roleId: true,
           role: { select: { name: true } },
-          member: { select: { account: { select: { id: true, displayName: true } } } },
+          member: { select: { individualProfile: { select: { account: { select: { id: true, displayName: true } } } } } },
         },
       },
     },
@@ -142,15 +150,14 @@ export async function getDirectAccountApplications(accountId: string, options: {
       id: assignment.id,
       roleId: assignment.roleId,
       role: assignment.role,
-      memberAccount: assignment.member.account,
+      memberAccount: assignment.member.individualProfile.account,
     })),
   }));
 }
 
 /** Reads one application asset attached directly to an account and its active grants. */
 export async function getDirectAccountApplication(accountId: string, assetId: string) {
-  const parentGroup = await prisma.group.findUnique({ where: { accountId }, select: { id: true } });
-  const parentGroupId = parentGroup?.id ?? accountId;
+  const parentGroupId = await resolveParentGroupId(accountId);
   const application = await prisma.application.findFirst({
     where: {
       id: assetId,
@@ -173,7 +180,7 @@ export async function getDirectAccountApplication(accountId: string, assetId: st
           role: { select: { name: true } },
           member: {
             select: {
-              account: { select: { id: true, displayName: true, accountType: true } },
+              individualProfile: { select: { account: { select: { id: true, displayName: true, accountType: true } } } },
             },
           },
         },
@@ -191,7 +198,7 @@ export async function getDirectAccountApplication(accountId: string, assetId: st
       memberId: assignment.memberId,
       roleId: assignment.roleId,
       role: assignment.role,
-      memberAccount: assignment.member.account,
+      memberAccount: assignment.member.individualProfile.account,
     })),
   };
 }
@@ -210,12 +217,11 @@ export async function getApplicationGroupMembers(applicationId: string) {
     select: {
       accountId: true,
       role: true,
-      account: {
+      individualProfile: {
         select: {
-          displayName: true,
-          displayImage: true,
-          brandProfile: { select: { brandName: true } },
-          individualProfile: { select: { firstName: true, lastName: true } },
+          firstName: true,
+          lastName: true,
+          account: { select: { displayName: true, displayImage: true } },
         },
       },
     },
@@ -224,9 +230,9 @@ export async function getApplicationGroupMembers(applicationId: string) {
   return members.map((member) => ({
     accountId: member.accountId,
     role: member.role,
-    displayName: member.account.displayName || member.account.brandProfile?.brandName ||
-      [member.account.individualProfile?.firstName, member.account.individualProfile?.lastName].filter(Boolean).join(' ') ||
+    displayName: member.individualProfile.account.displayName ||
+      [member.individualProfile.firstName, member.individualProfile.lastName].filter(Boolean).join(' ') ||
       member.accountId,
-    accountPhoto: member.account.displayImage ?? undefined,
+    accountPhoto: member.individualProfile.account.displayImage ?? undefined,
   }));
 }

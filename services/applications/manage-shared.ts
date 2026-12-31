@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { permission } from '@neup/logica/permission';
 import { Prisma } from '@neup/core/database/prisma';
 import prisma from '@neup/core/database/prisma';
+import { getGroupIdForAccount } from '@/services/group-lookup';
 import { getAccountSelectorContext } from '@/services/account/accountSelector';
 import { getActiveAccountId, getPersonalAccountId } from '@/services/account/verify';
 import { ACCESS_APPLICATION_VIEW_PERMISSIONS } from '@/inapp/permissions/access-view-permissions';
@@ -222,19 +223,25 @@ export async function canActorManageGroupAccount(
   const actorAccountId = await getPersonalAccountId();
   if (!actorAccountId) return false;
 
-  const group = await prisma.group.findUnique({
-    where: { accountId: targetAccountId },
-    select: { id: true },
-  });
-  if (!group) return false;
-  if (actorAccountId === targetAccountId && allowedRoles.includes('self')) return true;
+  const groupId = await getGroupIdForAccount(targetAccountId);
+  if (!groupId) return false;
+  return canActorManageGroup(groupId, allowedRoles, actorAccountId);
+}
 
+/** Checks whether an account has an allowed active member role in one exact group. */
+export async function canActorManageGroup(
+  groupId: string,
+  allowedRoles: readonly ('self' | 'owner' | 'guardian' | 'manager')[],
+  actorAccountId?: string,
+): Promise<boolean> {
+  const actorId = actorAccountId ?? await getPersonalAccountId();
+  if (!actorId) return false;
   const membership = await prisma.member.findFirst({
     where: {
-      parentAccountId: group.id,
-      accountId: actorAccountId,
+      parentAccountId: groupId,
+      accountId: actorId,
       status: 'active',
-      role: { in: allowedRoles.filter((role): role is 'owner' | 'guardian' | 'manager' => role !== 'self') },
+      role: { in: [...allowedRoles] },
     },
     select: { id: true },
   });

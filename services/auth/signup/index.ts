@@ -498,6 +498,18 @@ export async function submitTermsStep(authRequestId: string, data: z.infer<typeo
         },
       });
 
+      const group = await tx.group.create({ data: { id: created.id, type: 'individual' }, select: { id: true } });
+      await tx.member.create({
+        data: {
+          parentAccountId: group.id,
+          accountId: created.id,
+          status: 'active',
+          details: {},
+          role: 'self',
+          addedOn: new Date(),
+        },
+      });
+
       return created;
     });
 

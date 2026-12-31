@@ -3,6 +3,7 @@ import { getActiveAccountId } from '@/services/account/verify';
 import { getUserProfile } from '@/services/user';
 import { logError } from '@/services/error-logger';
 import { activeAccessWhere } from '@/services/access-model';
+import { getGroupIdForAccount } from '@/services/group-lookup';
 
 export type MemberBasics = {
   name: string;
@@ -12,8 +13,7 @@ export type MemberBasics = {
 
 /** Resolves an account's owning group ID for access and membership queries. */
 async function getParentGroupId(accountId: string): Promise<string> {
-  const group = await prisma.group.findUnique({ where: { accountId }, select: { id: true } });
-  return group?.id ?? accountId;
+  return await getGroupIdForAccount(accountId) ?? accountId;
 }
 
 /** Looks up account basics using a members.id value. */
@@ -22,23 +22,27 @@ export async function lookupMemberBasics(memberId: string): Promise<MemberBasics
     const member = await prisma.member.findUnique({
       where: { id: memberId },
       select: {
-        account: {
+        individualProfile: {
           select: {
-            displayName: true,
-            displayImage: true,
-            brandProfile: { select: { brandName: true } },
-            individualProfile: { select: { firstName: true, lastName: true } },
-            neupIds: { where: { isPrimary: true }, select: { neupId: true }, take: 1 },
+            firstName: true,
+            lastName: true,
+            account: {
+              select: {
+                displayName: true,
+                displayImage: true,
+                brandProfile: { select: { brandName: true } },
+                neupIds: { where: { isPrimary: true }, select: { neupId: true }, take: 1 },
+              },
+            },
           },
         },
       },
     });
-    const account = member?.account;
-    if (!account) return null;
+    const profile = member?.individualProfile;
+    const account = profile?.account;
+    if (!profile || !account) return null;
 
-    const individualName = [account.individualProfile?.firstName, account.individualProfile?.lastName]
-      .filter(Boolean)
-      .join(' ');
+    const individualName = [profile.firstName, profile.lastName].filter(Boolean).join(' ');
     return {
       name: account.displayName || account.brandProfile?.brandName || individualName || 'Unnamed Account',
       image: account.displayImage,
@@ -92,8 +96,12 @@ export async function getDirectMembers(
         })
       : null;
     const parentGroupId = workingAsset?.parentAccountId ?? await getParentGroupId(accountId);
-    const parentGroup = await prisma.group.findUnique({ where: { id: parentGroupId }, select: { accountId: true } });
-    const teamAccountId = parentGroup?.accountId ?? accountId;
+    const ownerMembership = await prisma.member.findFirst({
+      where: { parentAccountId: parentGroupId, role: { in: ['self', 'owner', 'guardian', 'dependent'] } },
+      orderBy: [{ addedOn: 'asc' }, { id: 'asc' }],
+      select: { accountId: true },
+    });
+    const teamAccountId = ownerMembership?.accountId ?? accountId;
     const [accountProfile, targetAccount, memberships, invitations] = await Promise.all([
       getUserProfile(teamAccountId),
       prisma.account.findUnique({ where: { id: teamAccountId }, select: { accountType: true } }),

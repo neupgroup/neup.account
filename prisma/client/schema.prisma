@@ -20,8 +20,6 @@ model Account {
   lastActive      DateTime
   linkedAccountId String?
   assets          Asset[]  @relation("AssetChildAccount")
-  memberAccounts  Member[] @relation("MemberAccount")
-  groups          Group[]
   accessAsMember  Access[] @relation("AccessMemberAccount")
 
   developedApplications   Application[]          @relation("ApplicationDeveloper")
@@ -104,7 +102,7 @@ model Member {
   addedOn         DateTime     @map("added_on")
 
   parentGroup           Group               @relation("MemberParentGroup", fields: [parentAccountId], references: [id], onDelete: Cascade, map: "members_parent_id_fkey")
-  account               Account             @relation("MemberAccount", fields: [accountId], references: [id], onDelete: Cascade, map: "members_account_id_fkey")
+  individualProfile     AccountTypeIndividual @relation("MemberIndividualProfile", fields: [accountId], references: [accountId], onDelete: Cascade, map: "members_account_id_fkey")
   accountAccessRows     Access[]            @relation("AccessMemberAccountScope")
   memberAccessRows      Access[]            @relation("AccessMember")
   applicationAccessRows ApplicationAccess[]
@@ -145,6 +143,7 @@ model AccountTypeIndividual {
   details            Json?
   roleId             String?   @map("roleId")
   account            Account   @relation(fields: [accountId], references: [id], onDelete: Cascade, map: "account_type__individual_accountId_fkey")
+  memberAccounts     Member[]  @relation("MemberIndividualProfile")
 
   @@map("account_individual")
 }
@@ -163,8 +162,6 @@ model AccountTypeBrand {
 model Group {
   id                    String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   type                  GroupType
-  accountId             String              @map("account_id")
-  account               Account             @relation(fields: [accountId], references: [id], onDelete: Cascade)
   parentAssets          Asset[]             @relation("AssetParentGroup")
   parentMembers         Member[]            @relation("MemberParentGroup")
   parentAccess          Access[]            @relation("AccessParentGroup")
@@ -172,7 +169,6 @@ model Group {
   applications          Application[]
   connections           Connection[]
 
-  @@unique([accountId], map: "groups_account_id_key")
   @@map("groups")
 }
 

@@ -395,14 +395,14 @@ Table: members, Model: Member
 Fields:
 > id: String, primary key, default: gen_random_uuid();
 > parent_id: UUID, not nullable, references groups.id;
-> account_id: String, not nullable, references accounts.id;
+> account_id: String, not nullable, references account_individual.accountId;
 > status: MemberStatus(invited, active, inactive, paused);
 > details: Json;
 > role: MemberRole(self, owner, guardian, manager, assistant, dependent);
 .. at most one owner membership per brand parent and one guardian membership per dependent parent; individual self is derived from the authenticated account;
 > added_on: DateTime;
 .. parent_id references groups.id;
-.. account_id references accounts.id;
+.. account_id references account_individual.accountId on delete cascade;
 .. id has a full unique index as the primary key;
 .. unique (parent_id, id);
 .. unique (parent_id, account_id);
@@ -412,6 +412,3 @@ Table: groups, Model: Group
 Fields:
 > id: UUID, primary key, default: gen_random_uuid();
 > type: enum(individual, brand, dependent);
-> account_id: String, not nullable, references accounts.id;
-.. account_id references accounts.id;
-.. unique account_id;

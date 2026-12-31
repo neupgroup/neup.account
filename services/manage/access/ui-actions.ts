@@ -14,6 +14,7 @@ import {
   ACCESS_TEAM_REMOVE_PERMISSIONS,
 } from '@/inapp/permissions/access-view-permissions';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
+import { getGroupIdForAccount } from '@/services/group-lookup';
 
 const servicePermissions = [
   permission('access.team.add.self', 'for_individual', 'service'),
@@ -459,10 +460,8 @@ export async function getApplicationAssignmentPolicy(
 
   const isManagingOwnGroup = actorAccountId === selectedAccountId;
 
-  const group = await prisma.group.findUnique({
-    where: { accountId: selectedAccountId },
-    select: { id: true, type: true },
-  });
+  const groupId = await getGroupIdForAccount(selectedAccountId);
+  const group = groupId ? await prisma.group.findUnique({ where: { id: groupId }, select: { id: true, type: true } }) : null;
   if (!group) return { actorAccountId, actorRole: null };
 
   const application = await prisma.application.findFirst({
@@ -496,8 +495,10 @@ export async function getApplicationAccessAssignmentOptions(
 ): Promise<{ roles: ApplicationAccessAssignableRole[] }> {
   const policy = await getApplicationAssignmentPolicy(selectedAccountId, applicationId);
   if (!policy.actorRole || !selectedAccountId) return { roles: [] };
+  const groupId = await getGroupIdForAccount(selectedAccountId);
+  if (!groupId) return { roles: [] };
   const application = await prisma.application.findFirst({
-    where: { id: applicationId, group: { accountId: selectedAccountId } },
+    where: { id: applicationId, groupId },
     select: { id: true },
   });
   if (!application) return { roles: [] };
@@ -531,14 +532,11 @@ export async function updateApplicationMemberAccess(input: {
   if (memberAccountIds.length === 0) return { success: false, error: 'No active group members were provided.' };
 
   try {
-    const parentGroup = await prisma.group.findUnique({
-      where: { accountId: input.selectedAccountId },
-      select: { id: true },
-    });
-    if (!parentGroup) return { success: false, error: 'Group not found.' };
+    const parentGroupId = await getGroupIdForAccount(input.selectedAccountId);
+    if (!parentGroupId) return { success: false, error: 'Group not found.' };
 
     const application = await prisma.application.findFirst({
-      where: { id: input.applicationId, groupId: parentGroup.id },
+      where: { id: input.applicationId, groupId: parentGroupId },
       select: { id: true },
     });
     if (!application) return { success: false, error: 'Application not found for this group.' };
@@ -546,7 +544,7 @@ export async function updateApplicationMemberAccess(input: {
     const [members, roles] = await Promise.all([
       prisma.member.findMany({
         where: {
-          parentAccountId: parentGroup.id,
+          parentAccountId: parentGroupId,
           accountId: { in: memberAccountIds },
           status: 'active',
         },
@@ -563,7 +561,7 @@ export async function updateApplicationMemberAccess(input: {
     const membersByAccountId = new Map(members.map((member) => [member.accountId, member]));
     const targetMemberships = await prisma.member.findMany({
       where: {
-        parentAccountId: parentGroup.id,
+        parentAccountId: parentGroupId,
         accountId: { in: memberAccountIds },
         status: 'active',
       },

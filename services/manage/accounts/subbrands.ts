@@ -10,7 +10,7 @@ import { revalidatePath } from 'next/cache';
 import { getUserNeupIds, getUserProfile, checkPermissions } from '@/services/user';
 import { getActiveAccountId, getPersonalAccountId } from '@/services/account/verify';
 import { activityAction } from '@/services/activity-action';
-import { ensureAccessGrant } from '@/services/access-model';
+import { ensureAccessAsset, ensureAccessGrant, ensureAccessMember } from '@/services/access-model';
 import { requireAnyPermission404 } from '@/services/account/permission-guards';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
 import {
@@ -117,6 +117,9 @@ export async function createSubbrandAccount(
             });
 
             const subbrandAccountId = newAccount.id;
+            const group = await tx.group.create({ data: { id: subbrandAccountId, type: 'brand' }, select: { id: true } });
+            await ensureAccessMember(tx, { parentAccountId: group.id, childAccountId: actorAccountId, role: 'owner' });
+            await ensureAccessAsset(tx, { parentAccountId: group.id, childAccountId: subbrandAccountId });
 
             await tx.permit.create({
                 data: {

@@ -87,50 +87,44 @@ export async function ensureAccessMember(tx: Tx, input: ParentRef & {
   childAccountId: string;
   role?: TeamMemberRole;
 }) {
-  const [parentAccount, childAccount] = await Promise.all([
-    tx.account.findUnique({ where: { id: input.parentAccountId }, select: { accountType: true } }),
-    tx.account.findUnique({ where: { id: input.childAccountId }, select: { accountType: true } }),
-  ]);
-  if (!parentAccount || !childAccount) throw new Error('Membership accounts must exist.');
+  const parentGroup = await resolveParentGroup(tx, input.parentAccountId);
+  const childAccount = await tx.account.findUnique({
+    where: { id: input.childAccountId },
+    select: { individualProfile: { select: { accountId: true } } },
+  });
+  if (!childAccount?.individualProfile) throw new Error('Only accounts with an individual profile can be group members.');
 
-  const defaultRole: TeamMemberRole = input.role ?? (
-    input.childAccountId === input.parentAccountId
-      ? childAccount.accountType === 'individual' ? 'self' : childAccount.accountType === 'brand' ? 'owner' : childAccount.accountType === 'dependent' ? 'dependent' : 'assistant'
-      : parentAccount.accountType === 'dependent' && childAccount.accountType === 'individual' ? 'guardian' : 'assistant'
-  );
-
-  const isRootMembership = input.parentAccountId === input.childAccountId;
+  const defaultRole: TeamMemberRole = input.role ?? 'assistant';
   const roleMatchesAccountType = defaultRole === 'assistant' || defaultRole === 'manager'
-    || (defaultRole === 'self' && isRootMembership && parentAccount.accountType === 'individual')
-    || (defaultRole === 'owner' && parentAccount.accountType === 'brand')
-    || (defaultRole === 'guardian' && parentAccount.accountType === 'dependent' && childAccount.accountType === 'individual')
-    || (defaultRole === 'dependent' && isRootMembership && parentAccount.accountType === 'dependent');
+    || (defaultRole === 'self' && parentGroup.type === 'individual')
+    || (defaultRole === 'owner' && parentGroup.type === 'brand')
+    || ((defaultRole === 'guardian' || defaultRole === 'dependent') && parentGroup.type === 'dependent');
   if (!roleMatchesAccountType) {
-    throw new Error(`The ${defaultRole} membership role is not valid for a ${parentAccount.accountType} account.`);
+    throw new Error(`The ${defaultRole} membership role is not valid for a ${parentGroup.type} group.`);
   }
 
   if (defaultRole === 'owner' || defaultRole === 'guardian') {
     const existingPrimary = await tx.member.findFirst({
       where: {
-        parentAccountId: input.parentAccountId,
+        parentAccountId: parentGroup.id,
         role: defaultRole,
         accountId: { not: input.childAccountId },
       },
       select: { id: true },
     });
-    if (existingPrimary) throw new Error(`This ${parentAccount.accountType} account already has its ${defaultRole}.`);
+    if (existingPrimary) throw new Error(`This group already has its ${defaultRole}.`);
   }
 
   return tx.member.upsert({
     where: {
       parentAccountId_accountId: {
-        parentAccountId: input.parentAccountId,
+        parentAccountId: parentGroup.id,
         accountId: input.childAccountId,
       },
     },
     update: input.role ? { role: input.role } : {},
     create: {
-      parentAccountId: input.parentAccountId,
+      parentAccountId: parentGroup.id,
       accountId: input.childAccountId,
       status: 'active',
       role: defaultRole,
@@ -146,11 +140,12 @@ export async function ensureAccessAsset(tx: Tx, input: ParentRef & AssetChildRef
   status?: string;
   details?: Prisma.InputJsonValue;
 }) {
+  const parentGroup = await resolveParentGroup(tx, input.parentAccountId);
   const childAccountId = 'childAccountId' in input ? input.childAccountId : null;
   const childConnectionId = 'childConnectionId' in input ? input.childConnectionId : null;
   const existing = await tx.asset.findFirst({
     where: {
-      parentAccountId: input.parentAccountId,
+      parentAccountId: parentGroup.id,
       childAccountId,
       childConnectionId,
     },
@@ -161,13 +156,35 @@ export async function ensureAccessAsset(tx: Tx, input: ParentRef & AssetChildRef
 
   return tx.asset.create({
     data: {
-      parentAccountId: input.parentAccountId,
+      parentAccountId: parentGroup.id,
       childAccountId,
       childConnectionId,
       status: input.status ?? 'active',
     },
     select: { id: true, parentAccountId: true },
   });
+}
+
+/** Resolves a group ID directly or finds a group's existing owner membership from a legacy account ID. */
+async function resolveParentGroup(tx: Tx, parentIdOrAccountId: string) {
+  const directGroup = await tx.group.findUnique({ where: { id: parentIdOrAccountId }, select: { id: true, type: true } });
+  if (directGroup) return directGroup;
+  const ownerMembership = await tx.member.findFirst({
+    where: {
+      accountId: parentIdOrAccountId,
+      role: { in: ['self', 'owner', 'guardian', 'dependent'] },
+    },
+    orderBy: [{ addedOn: 'asc' }, { id: 'asc' }],
+    select: { parentGroup: { select: { id: true, type: true } } },
+  });
+  if (ownerMembership) return ownerMembership.parentGroup;
+  const childAsset = await tx.asset.findFirst({
+    where: { childAccountId: parentIdOrAccountId },
+    orderBy: [{ addedOn: 'asc' }, { id: 'asc' }],
+    select: { parentGroup: { select: { id: true, type: true } } },
+  });
+  if (!childAsset) throw new Error('Group was not found for this account.');
+  return childAsset.parentGroup;
 }
 
 export async function ensureAccessGrant(tx: Tx, input: AccessGrantInput) {
@@ -225,19 +242,21 @@ export async function ensureAccessGrant(tx: Tx, input: AccessGrantInput) {
     });
   }
 
+  const parentGroup = await resolveParentGroup(tx, input.parentAccountId);
+  const normalizedInput = { ...input, parentAccountId: parentGroup.id };
   const member = await ensureAccessMember(tx, {
-    childAccountId: input.memberAccountId,
-    parentAccountId: input.parentAccountId,
-    role: input.memberRole,
+    childAccountId: normalizedInput.memberAccountId,
+    parentAccountId: normalizedInput.parentAccountId,
+    role: normalizedInput.memberRole,
   });
-  const asset = await ensureAccessAsset(tx, input as ParentRef & AssetChildRef);
+  const asset = await ensureAccessAsset(tx, normalizedInput as ParentRef & AssetChildRef);
   const existing = await tx.access.findFirst({
     where: {
       memberId: member.id,
-      memberAccountId: input.memberAccountId,
-      parentAccountId: input.parentAccountId,
+      memberAccountId: normalizedInput.memberAccountId,
+      parentAccountId: normalizedInput.parentAccountId,
       assetId: asset.id,
-      roleId: input.roleId,
+      roleId: normalizedInput.roleId,
       ...activeWhere(),
     },
     select: { id: true },
@@ -248,12 +267,12 @@ export async function ensureAccessGrant(tx: Tx, input: AccessGrantInput) {
   return tx.access.create({
     data: {
       memberId: member.id,
-      memberAccountId: input.memberAccountId,
+      memberAccountId: normalizedInput.memberAccountId,
       assetId: asset.id,
       assetAccountId: input.childAccountId ?? null,
       assetConnectionId: input.childConnectionId ?? null,
-      parentAccountId: input.parentAccountId,
-      roleId: input.roleId,
+      parentAccountId: normalizedInput.parentAccountId,
+      roleId: normalizedInput.roleId,
     },
     select: { id: true },
   });

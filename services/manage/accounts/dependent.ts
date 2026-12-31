@@ -196,6 +196,9 @@ export async function createDependentAccount(
             });
 
             const accountId = account.id;
+            const group = await tx.group.create({ data: { id: accountId, type: 'dependent' }, select: { id: true } });
+            await ensureAccessMember(tx, { parentAccountId: group.id, childAccountId: guardianAccountId, role: 'guardian' });
+            await ensureAccessMember(tx, { parentAccountId: group.id, childAccountId: accountId, role: 'dependent' });
 
             // Ensure delegation roles exist
             await tx.role.upsert({
@@ -233,7 +236,7 @@ export async function createDependentAccount(
 
             await ensureAccessGrant(tx, {
                 memberAccountId: guardianAccountId,
-                parentAccountId: accountId,
+                parentAccountId: group.id,
                 childAccountId: accountId,
                 accessApplicationId: 'neup.account',
                 roleId: 'account.guardian',
@@ -242,7 +245,7 @@ export async function createDependentAccount(
 
             await ensureAccessGrant(tx, {
                 memberAccountId: accountId,
-                parentAccountId: accountId,
+                parentAccountId: group.id,
                 childAccountId: accountId,
                 accessApplicationId: 'neup.account',
                 roleId: 'account.dependent',

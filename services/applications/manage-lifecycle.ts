@@ -371,15 +371,26 @@ export async function getAppOwnershipData(appId: string): Promise<AppOwnershipDa
         roleId: true,
         parentGroup: {
           select: {
-            account: {
+            type: true,
+            parentMembers: {
+              where: { role: { in: ['self', 'owner', 'guardian'] } },
+              orderBy: { addedOn: 'asc' },
+              take: 1,
               select: {
-                id: true,
-                displayName: true,
-                accountType: true,
-                isVerified: true,
-                neupIds: { where: { isPrimary: true }, select: { neupId: true }, take: 1 },
-                individualProfile: { select: { firstName: true, lastName: true } },
-                brandProfile: { select: { brandName: true } },
+                individualProfile: {
+                  select: {
+                    firstName: true,
+                    lastName: true,
+                    account: {
+                      select: {
+                        id: true,
+                        displayName: true,
+                        isVerified: true,
+                        neupIds: { where: { isPrimary: true }, select: { neupId: true }, take: 1 },
+                      },
+                    },
+                  },
+                },
               },
             },
           },
@@ -406,9 +417,17 @@ export async function getAppOwnershipData(appId: string): Promise<AppOwnershipDa
     const accessMap = new Map<string, AppAccessEntry>();
 
     for (const g of grants) {
-      const t = g.parentGroup.account;
+      const ownerMember = g.parentGroup.parentMembers[0];
+      const t = ownerMember?.individualProfile.account;
       if (!t) continue;
-      const displayName = resolveDisplayName(t);
+      const displayName = resolveDisplayName({
+        displayName: t.displayName,
+        individualProfile: {
+          firstName: ownerMember.individualProfile.firstName,
+          lastName: ownerMember.individualProfile.lastName,
+        },
+        brandProfile: null,
+      });
       const neupId = t.neupIds[0]?.neupId;
       const isOwnerRole = ownerRoleKeys.has(g.roleId.trim().toLowerCase());
 
@@ -417,7 +436,7 @@ export async function getAppOwnershipData(appId: string): Promise<AppOwnershipDa
           ownerMap.set(t.id, {
             accountId: t.id,
             displayName,
-            accountType: t.accountType,
+            accountType: g.parentGroup.type,
             neupId,
             isVerified: t.isVerified,
           });
@@ -427,7 +446,7 @@ export async function getAppOwnershipData(appId: string): Promise<AppOwnershipDa
           accessMap.set(t.id, {
             accountId: t.id,
             displayName,
-            accountType: t.accountType,
+            accountType: g.parentGroup.type,
             neupId,
             isVerified: t.isVerified,
             roles: [],

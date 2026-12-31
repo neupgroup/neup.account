@@ -14,6 +14,7 @@ import { dispatchAccountUpdatedEvent } from '@/services/applications/account-upd
 import { logActivity } from '@/services/log-actions';
 import { activityAction } from '@/services/activity-action';
 import { cleanupExpiredAccessModel, ensureAccessGrant } from '@/services/access-model';
+import { getGroupIdForAccount } from '@/services/group-lookup';
 import {
   APPLICATION_PUBLIC_MANAGED_AND_ROOT_PERMISSION_DEFINITIONS,
   APPLICATION_SYSTEM_OWNER_PERMISSION_DEFINITIONS,
@@ -83,7 +84,7 @@ import {
   canCurrentAccountAccessApplicationByBase,
   canAccountViewApplicationThroughGroup,
   getApplicationViewGroupIdsForAccount,
-  canActorManageGroupAccount,
+  canActorManageGroup,
   createApplicationSchema,
   extractPermissionNames,
   getApplicationAuthorization,
@@ -170,8 +171,8 @@ export async function getApplicationDetailsForViewer(appId: string): Promise<App
       personalAccountId
         ? getApplicationRoleGrantsForAccount(personalAccountId, appId)
         : [],
-      prisma.application.findUnique({ where: { id: appId }, select: { group: { select: { accountId: true } } } })
-        .then((application) => application ? canActorManageGroupAccount(application.group.accountId, ['self', 'owner', 'guardian']) : false),
+      prisma.application.findUnique({ where: { id: appId }, select: { groupId: true } })
+        .then((application) => application ? canActorManageGroup(application.groupId, ['self', 'owner', 'guardian']) : false),
     ]);
 
     if (!application) return null;
@@ -216,10 +217,10 @@ export async function deleteManagedApplication(appId: string): Promise<{ success
   try {
     const application = await prisma.application.findUnique({
       where: { id: appId },
-      select: { group: { select: { accountId: true } } },
+      select: { groupId: true },
     });
     const canDelete = application
-      ? await canActorManageGroupAccount(application.group.accountId, ['self', 'owner', 'guardian'])
+      ? await canActorManageGroup(application.groupId, ['self', 'owner', 'guardian'])
       : false;
     if (!canDelete) {
       return { success: false, error: 'You do not have permission to delete this application.' };
@@ -335,17 +336,14 @@ export async function createManagedApplication(input: { name: string; appId: str
       });
       const reservedId = await reserveAvailableApplicationId(tx, normalizedAppId);
       const applicationId = reservedId.appId;
-      const applicationGroup = await tx.group.findUnique({
-        where: { accountId },
-        select: { id: true },
-      });
-      if (!applicationGroup) throw new Error('Application owner group was not found.');
+      const applicationGroupId = await getGroupIdForAccount(accountId);
+      if (!applicationGroupId) throw new Error('Application owner group was not found.');
 
       const createdApp = await tx.application.create({
         data: {
           id: applicationId,
           developer: accountId,
-          groupId: applicationGroup.id,
+          groupId: applicationGroupId,
           name: parsed.data.name,
           status: 'development',
         },

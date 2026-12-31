@@ -635,6 +635,18 @@ async function createMasterAccount(): Promise<{ skipped: boolean; reason?: strin
     },
   });
 
+  const group = await prisma.group.create({ data: { id: account.id, type: 'individual' }, select: { id: true } });
+  await prisma.member.create({
+    data: {
+      parentAccountId: group.id,
+      accountId: account.id,
+      status: 'active',
+      details: {},
+      role: 'self',
+      addedOn: new Date(),
+    },
+  });
+
   return { skipped: false, accountId: account.id };
 }
 

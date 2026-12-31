@@ -415,7 +415,7 @@ export async function getManagedApplications(): Promise<Array<{ id: string; name
         access_row.role_id AS "roleId",
         roles.name AS "roleName",
         roles.permissions AS "rolePermissions"
-      FROM access_application AS access_row
+      FROM access_applications AS access_row
       JOIN members AS access_member
         ON access_member.id = access_row.member_id
         AND access_member.parent_id = access_row.parent_id

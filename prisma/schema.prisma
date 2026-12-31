@@ -20,6 +20,7 @@ model Account {
   lastActive      DateTime
   linkedAccountId String?
   assets          Asset[]  @relation("AssetChildAccount")
+  groupsMadeFor   Group[]  @relation("GroupMadeForAccount")
   accessAsMember  Access[] @relation("AccessMemberAccount")
 
   developedApplications   Application[]          @relation("ApplicationDeveloper")
@@ -162,6 +163,8 @@ model AccountTypeBrand {
 model Group {
   id                    String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   type                  GroupType
+  accountId             String?             @map("account_id")
+  madeForAccount        Account?            @relation("GroupMadeForAccount", fields: [accountId], references: [id], onDelete: SetNull, onUpdate: Cascade)
   parentAssets          Asset[]             @relation("AssetParentGroup")
   parentMembers         Member[]            @relation("MemberParentGroup")
   parentAccess          Access[]            @relation("AccessParentGroup")

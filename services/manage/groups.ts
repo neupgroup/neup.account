@@ -30,6 +30,15 @@ export type JoinedGroupDetail = {
   currentMemberCanLeave: boolean;
 };
 
+/** Builds the visible identity for the account a group was made for. */
+function getMadeForAccountIdentity(account: { displayName: string | null; displayImage: string | null; brandProfile: { brandName: string | null } | null } | null) {
+  const accountName = account?.brandProfile?.brandName || account?.displayName;
+  return {
+    name: accountName ? `${accountName}'s Group` : null,
+    image: account?.displayImage ?? null,
+  };
+}
+
 /** Returns every active group membership held directly by the signed-in account. */
 export async function getJoinedGroups(): Promise<JoinedGroup[]> {
   const accountId = await getPersonalAccountId();
@@ -44,6 +53,7 @@ export async function getJoinedGroups(): Promise<JoinedGroup[]> {
       parentGroup: {
         select: {
           type: true,
+          madeForAccount: { select: { displayName: true, displayImage: true, brandProfile: { select: { brandName: true } } } },
           parentMembers: {
             where: { role: { in: ['self', 'owner', 'guardian', 'dependent'] } },
             orderBy: { addedOn: 'asc' },
@@ -61,14 +71,19 @@ export async function getJoinedGroups(): Promise<JoinedGroup[]> {
     },
   });
   return memberships
-    .map((membership) => ({
-      id: membership.parentAccountId,
-      name: membership.parentGroup.parentAssets[0]?.childAccount?.brandProfile?.brandName || membership.parentGroup.parentAssets[0]?.childAccount?.displayName || membership.parentGroup.parentMembers[0]?.individualProfile.account.displayName || 'Unnamed group',
-      image: membership.parentGroup.parentAssets[0]?.childAccount?.displayImage ?? membership.parentGroup.parentMembers[0]?.individualProfile.account.displayImage ?? null,
-      role: membership.role,
-      joinedAt: membership.addedOn,
-      isOwnGroup: ['self', 'owner', 'dependent'].includes(membership.role),
-    }))
+    .map((membership) => {
+      const madeForIdentity = getMadeForAccountIdentity(membership.parentGroup.madeForAccount);
+      const linkedBrandAccount = membership.parentGroup.parentAssets[0]?.childAccount;
+      const memberAccount = membership.parentGroup.parentMembers[0]?.individualProfile.account;
+      return {
+        id: membership.parentAccountId,
+        name: madeForIdentity.name || linkedBrandAccount?.brandProfile?.brandName || linkedBrandAccount?.displayName || memberAccount?.displayName || 'Unnamed group',
+        image: madeForIdentity.image ?? linkedBrandAccount?.displayImage ?? memberAccount?.displayImage ?? null,
+        role: membership.role,
+        joinedAt: membership.addedOn,
+        isOwnGroup: ['self', 'owner', 'dependent'].includes(membership.role),
+      };
+    })
     .sort((left, right) => Number(right.isOwnGroup) - Number(left.isOwnGroup) || right.joinedAt.getTime() - left.joinedAt.getTime());
 }
 
@@ -87,6 +102,7 @@ export async function getJoinedGroupDetail(groupId: string): Promise<JoinedGroup
       where: { id: groupId },
       select: {
         type: true,
+        madeForAccount: { select: { displayName: true, displayImage: true, brandProfile: { select: { brandName: true } } } },
         parentMembers: {
           where: { role: { in: ['self', 'owner', 'guardian', 'dependent'] } },
           orderBy: { addedOn: 'asc' },
@@ -111,6 +127,7 @@ export async function getJoinedGroupDetail(groupId: string): Promise<JoinedGroup
   const groupOwnerId = groupRecord.parentMembers[0]?.accountId ?? accountId;
   const groupProfile = await getUserProfile(groupOwnerId);
   const brandAccount = groupRecord.parentAssets[0]?.childAccount;
+  const madeForIdentity = getMadeForAccountIdentity(groupRecord.madeForAccount);
 
   const roster = await Promise.all(members.map(async (member): Promise<GroupRosterMember> => {
     const profile = await getUserProfile(member.accountId);
@@ -126,8 +143,8 @@ export async function getJoinedGroupDetail(groupId: string): Promise<JoinedGroup
   return {
     group: {
       id: groupId,
-      name: brandAccount?.brandProfile?.brandName || brandAccount?.displayName || groupProfile?.nameDisplay || [groupProfile?.nameFirst, groupProfile?.nameLast].filter(Boolean).join(' ') || 'Unnamed group',
-      image: brandAccount?.displayImage ?? groupProfile?.accountPhoto ?? null,
+      name: madeForIdentity.name || brandAccount?.brandProfile?.brandName || brandAccount?.displayName || groupProfile?.nameDisplay || [groupProfile?.nameFirst, groupProfile?.nameLast].filter(Boolean).join(' ') || 'Unnamed group',
+      image: madeForIdentity.image ?? brandAccount?.displayImage ?? groupProfile?.accountPhoto ?? null,
       role: membership.role,
       joinedAt: membership.addedOn,
       isOwnGroup: ['self', 'owner', 'dependent'].includes(membership.role),

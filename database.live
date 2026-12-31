@@ -412,3 +412,5 @@ Table: groups, Model: Group
 Fields:
 > id: UUID, primary key, default: gen_random_uuid();
 > type: enum(individual, brand, dependent);
+> account_id: String, nullable, references accounts.id on delete set null;
+.. account_id identifies the account this group is made for, not its owner.

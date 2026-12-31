@@ -112,8 +112,8 @@ export async function getDirectMembers(
           id: true,
           accountId: true,
           role: true,
-          memberAccessRows: {
-            where: { status: 'active' },
+          accountSpecificAccessRows: {
+            where: { parentId: parentGroupId },
             select: { id: true },
           },
           applicationAccessRows: { select: { id: true } },
@@ -141,7 +141,7 @@ export async function getDirectMembers(
           displayName: basics?.name ?? membership.accountId,
           accountPhoto: basics?.image ?? undefined,
           neupId: basics?.neupid ?? null,
-          roleCount: membership.memberAccessRows.length + membership.applicationAccessRows.length,
+          roleCount: membership.accountSpecificAccessRows.length + membership.applicationAccessRows.length,
           isPermanent: true,
           status: 'active',
         };

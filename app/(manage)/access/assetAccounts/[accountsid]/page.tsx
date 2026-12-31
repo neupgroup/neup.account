@@ -18,8 +18,6 @@ import { Card, CardContent } from '@neup/components/ui/card';
 export const metadata: Metadata = formMetadata({ title: 'Account Asset' });
 
 type PageProps = { params: Promise<{ accountsid: string }>; searchParams: Promise<{ selectedProfile?: string; mode?: string; workingProfile?: string }> };
-type DirectAccountAsset = NonNullable<Awaited<ReturnType<typeof getDirectAccountAsset>>>;
-type AccountAssetRecord = Omit<DirectAccountAsset, 'accessRows'> & { accessRows?: DirectAccountAsset['accessRows'] };
 
 /** Shows one account asset owned by the selected account. */
 export default async function AccountAssetDetailPage({ params, searchParams }: PageProps) {
@@ -33,7 +31,7 @@ export default async function AccountAssetDetailPage({ params, searchParams }: P
     allowAssistantTeamRole: true,
   });
   if (!accessContext) notFound();
-  const asset: AccountAssetRecord | null = await getDirectAccountAsset(accessContext.selectedProfile, assetId);
+  const asset = await getDirectAccountAsset(accessContext.selectedProfile, assetId);
   const account = asset?.childAccount;
   if (!asset || !account) notFound();
   const [groupProfile, canRemoveAsset] = await Promise.all([
@@ -48,7 +46,7 @@ export default async function AccountAssetDetailPage({ params, searchParams }: P
   if (mode) hrefContext.set('mode', mode);
   if (workingProfile) hrefContext.set('workingProfile', workingProfile);
   const query = hrefContext.toString();
-  const assignedAccounts = (asset.accessRows ?? []).map((grant) => ({
+  const assignedAccounts = asset.accessRows.map((grant) => ({
         id: grant.id,
         name: grant.memberAccount.displayName || 'Account',
         description: `${formatAccountType(grant.memberAccount.accountType)} · ${grant.role.name || 'Assigned'}`,

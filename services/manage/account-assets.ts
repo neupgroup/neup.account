@@ -40,7 +40,7 @@ export async function getDirectAccountAssets(accountId: string, options: { membe
 /** Reads one account asset attached directly to an account. */
 export async function getDirectAccountAsset(accountId: string, assetId: string) {
   const parentGroupId = await resolveParentGroupId(accountId);
-  return prisma.asset.findFirst({
+  const asset = await prisma.asset.findFirst({
     where: {
       id: assetId,
       parentAccountId: parentGroupId,
@@ -60,24 +60,34 @@ export async function getDirectAccountAsset(accountId: string, assetId: string) 
           individualProfile: { select: { firstName: true, lastName: true, details: true } },
         },
       },
-      accessRows: {
-        where: { status: 'active' },
+      accountSpecificAccessRows: {
+        where: { parentId: parentGroupId, member: { status: 'active' } },
         orderBy: [{ assignedOn: 'asc' }, { id: 'asc' }],
         select: {
           id: true,
           memberId: true,
           role: true,
-          memberAccount: { select: { id: true, displayName: true, accountType: true } },
+          memberAccount: { select: { account: { select: { id: true, displayName: true, accountType: true } } } },
         },
       },
     },
   });
+  if (!asset) return null;
+  return {
+    ...asset,
+    accessRows: asset.accountSpecificAccessRows.map((grant) => ({
+      id: grant.id,
+      memberId: grant.memberId,
+      role: { name: grant.role },
+      memberAccount: grant.memberAccount.account,
+    })),
+  };
 }
 
 /** Reads an account asset by its child account ID and includes its active grants. */
 export async function getDirectAccountAssetByChildAccount(accountId: string, childAccountId: string) {
   const parentGroupId = await resolveParentGroupId(accountId);
-  return prisma.asset.findFirst({
+  const asset = await prisma.asset.findFirst({
     where: {
       parentAccountId: parentGroupId,
       childAccountId,
@@ -97,18 +107,28 @@ export async function getDirectAccountAssetByChildAccount(accountId: string, chi
           individualProfile: { select: { firstName: true, lastName: true, details: true } },
         },
       },
-      accessRows: {
-        where: { status: 'active' },
+      accountSpecificAccessRows: {
+        where: { parentId: parentGroupId, member: { status: 'active' } },
         orderBy: [{ assignedOn: 'asc' }, { id: 'asc' }],
         select: {
           id: true,
-          memberAccountId: true,
+          memberId: true,
           role: true,
-          memberAccount: { select: { id: true, displayName: true, accountType: true } },
+          memberAccount: { select: { account: { select: { id: true, displayName: true, accountType: true } } } },
         },
       },
     },
   });
+  if (!asset) return null;
+  return {
+    ...asset,
+    accessRows: asset.accountSpecificAccessRows.map((grant) => ({
+      id: grant.id,
+      memberId: grant.memberId,
+      role: { name: grant.role },
+      memberAccount: grant.memberAccount.account,
+    })),
+  };
 }
 
 /** Lists application assets attached directly to an account. */

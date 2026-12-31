@@ -31,7 +31,7 @@ type AssignmentAssetOption = {
 type ExistingRoleAssignment = {
   memberAccountId: string;
   assetAccountId: string | null;
-  roleId: string;
+  role: string;
 };
 
 type CurrentAssignmentRow = {
@@ -163,7 +163,8 @@ export function RoleAssignmentWorkflow({
         for (const assetAccountId of selectedAssetIds) {
           const result = await updateDirectMemberAccess({
             memberAccountId,
-            roleIds: roleIdsByAsset[assetAccountId] ?? [],
+            roles: (roleIdsByAsset[assetAccountId] ?? []).filter((role): role is 'viewer' | 'manager' | 'administrator' =>
+              role === 'viewer' || role === 'manager' || role === 'administrator'),
             ...(assetAccountId === ownerAccountId ? {} : { assetAccountId }),
             selectedAccountId,
           });
@@ -265,7 +266,7 @@ export function RoleAssignmentWorkflow({
       <div className="grid w-full gap-4">
         <p className="text-sm text-muted-foreground">Asset {assetStepIndex + 1} of {selectedAssetIds.length}. These roles apply to every selected member.</p>
         <div className="grid gap-2 sm:grid-cols-2">
-          {roles.map((role) => <SelectionCheckbox key={role.id} checked={(roleIdsByAsset[currentAsset.accountId] ?? []).includes(role.id)} disabled={isPending} onChange={() => toggleRole(currentAsset.accountId, role.id)} title={role.name} detail="Role" />)}
+          {roles.map((role) => <SelectionCheckbox key={role.role} checked={(roleIdsByAsset[currentAsset.accountId] ?? []).includes(role.role)} disabled={isPending} onChange={() => toggleRole(currentAsset.accountId, role.role)} title={role.name} detail="Role" />)}
           {roles.length === 0 && <p className="text-sm text-muted-foreground">No assignable roles are available.</p>}
         </div>
         <WizardActions onBack={goToPreviousStep} backLabel={assetStepIndex > 0 ? 'Back to Previous Asset' : 'Back to Assets'} onNext={goToNextStep} nextLabel={assetStepIndex < selectedAssetIds.length - 1 ? 'Next asset' : 'Review'} />
@@ -278,7 +279,7 @@ export function RoleAssignmentWorkflow({
         <div className="grid gap-2">
           {selectedAssetIds.map((assetAccountId) => {
             const asset = assetOptions.find((option) => option.accountId === assetAccountId);
-            const selectedRoles = roles.filter((role) => (roleIdsByAsset[assetAccountId] ?? []).includes(role.id));
+            const selectedRoles = roles.filter((role) => (roleIdsByAsset[assetAccountId] ?? []).includes(role.role));
             return <div key={assetAccountId} className="rounded-lg border border-border/70 p-3">
               <p className="font-medium">{asset?.name ?? 'Asset'}</p>
               <p className="mb-2 text-xs text-muted-foreground">{selectedRoles.length > 0 ? selectedRoles.map((role) => role.name).join(' · ') : 'No roles; existing assignments on this asset will be removed.'}</p>
@@ -299,7 +300,7 @@ function getCommonRolesForMembers(assignments: ExistingRoleAssignment[], memberA
   if (memberAccountIds.length === 0) return [];
   const roleSets = memberAccountIds.map((memberAccountId) => new Set(assignments
     .filter((assignment) => assignment.memberAccountId === memberAccountId && assignment.assetAccountId === assetAccountId)
-    .map((assignment) => assignment.roleId)));
+    .map((assignment) => assignment.role)));
   return Array.from(roleSets[0]).filter((roleId) => roleSets.every((roleSet) => roleSet.has(roleId)));
 }
 

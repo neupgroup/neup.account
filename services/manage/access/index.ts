@@ -190,7 +190,8 @@ export type DirectMemberDetail = {
   accountPhoto?: string;
   roles: {
     accessId: string;
-    roleId: string;
+    roleId?: string;
+    role?: 'viewer' | 'manager' | 'administrator';
     roleName: string;
     roleDescription?: string;
     resourceType: 'account' | 'application' | 'connection';
@@ -254,7 +255,7 @@ export async function getDirectMemberDetail(
     const [profile, grants, accountGrants, applicationGrants, membership, pendingInvitation] = await Promise.all([
       getUserProfile(memberAccountId),
       prisma.access.findMany({
-        where: { parentAccountId: parentGroupId, memberAccountId, ...(assetId ? { assetId } : {}), ...activeAccessWhere() },
+        where: { parentAccountId: parentGroupId, memberAccountId, assetConnectionId: { not: null }, ...(assetId ? { assetId } : {}), ...activeAccessWhere() },
         select: {
           id: true,
           roleId: true,
@@ -345,7 +346,7 @@ export async function getDirectMemberDetail(
             [grant.assetAccount.individualProfile?.firstName, grant.assetAccount.individualProfile?.lastName].filter(Boolean).join(' ') || 'Account';
           return {
             accessId: grant.id,
-            roleId: grant.role,
+            role: grant.role,
             roleName: grant.role,
             resourceType: 'account' as const,
             resourceName: accountName,
@@ -386,7 +387,7 @@ export async function getDirectMemberRoleAssignments(parentAccountId: string) {
   return grants.map((grant) => ({
       memberAccountId: grant.memberAccountId,
       assetAccountId: grant.assetAccountId,
-      roleId: grant.role,
+      role: grant.role,
     }));
 }
 
@@ -412,7 +413,7 @@ export async function getMyDirectRoles(
       getUserProfile(accessTo),
       getUserProfile(myAccountId),
       prisma.access.findMany({
-        where: { parentAccountId: parentGroupId, memberAccountId: myAccountId, ...activeAccessWhere() },
+        where: { parentAccountId: parentGroupId, memberAccountId: myAccountId, assetConnectionId: { not: null }, ...activeAccessWhere() },
         select: {
           roleId: true,
           role: { select: { name: true, description: true } },

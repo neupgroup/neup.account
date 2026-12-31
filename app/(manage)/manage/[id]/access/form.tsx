@@ -82,7 +82,8 @@ export function ManagedAccountAccessForm({
       const result = await updateManagedAccountAccess({
         accountId,
         memberId: resolvedMember.accountId,
-        roleIds: Array.from(selectedRoleIds),
+        roles: Array.from(selectedRoleIds).filter((role): role is 'viewer' | 'manager' | 'administrator' =>
+          role === 'viewer' || role === 'manager' || role === 'administrator'),
       });
 
       if (result.success) {
@@ -179,16 +180,16 @@ export function ManagedAccountAccessForm({
           <div className="rounded-lg border">
             {roles.length > 0 ? (
               roles.map((role) => {
-                const checked = selectedRoleIds.has(role.id);
+                const checked = selectedRoleIds.has(role.role);
 
                 return (
                   <label
-                    key={role.id}
+                    key={role.role}
                     className="flex cursor-pointer items-start gap-3 border-b px-4 py-3 transition-colors last:border-b-0 hover:bg-muted/40"
                   >
                     <Checkbox
                       checked={checked}
-                      onCheckedChange={() => toggleRole(role.id)}
+                      onCheckedChange={() => toggleRole(role.role)}
                       disabled={!canEdit || isSaving}
                       className="mt-0.5"
                     />

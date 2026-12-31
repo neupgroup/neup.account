@@ -16,6 +16,7 @@ import { warningReasons } from '@/app/(manage)/manage/[id]/forms';
 import type { UserProfile } from '@/services/user';
 import { cleanupExpiredAccessModel, extractRolePermissionNames, ensureAccessGrant } from '@/services/access-model';
 import { ACCOUNT_ACCESS_PERMISSION_GROUPS } from '@/inapp/permissions/account-access-permissions';
+import { getGroupIdForAccount } from '@/services/group-lookup';
 
 const servicePermissions = [
   permission('root.account.access.edit', 'for_individual', 'service'),
@@ -228,11 +229,7 @@ export async function getAvailableRoles(): Promise<{ id: string; name: string; d
     }
 }
 
-export type ManagedAccountAccessAssignableRole = {
-  id: string;
-  name: string;
-  description: string | null;
-};
+export type ManagedAccountAccessAssignableRole = { role: 'viewer' | 'manager' | 'administrator'; name: string; description: string };
 
 export type ManagedAccountAccessRole = {
   id: string;
@@ -249,45 +246,13 @@ export type ManagedAccountAccessMember = {
   grantCount: number;
 };
 
-const MANAGED_ACCESS_ROLE_PREFIX = 'account.access.';
-
-function normalizePermissionNames(permissionIds: string[]): string[] {
-  return Array.from(
-    new Set(
-      permissionIds
-        .map((permissionId) => permissionId.trim())
-        .filter((permissionId) => permissionId.length > 0),
-    ),
-  );
-}
-
-function managedAccessRoleId(accountId: string, memberId: string) {
-  return `${MANAGED_ACCESS_ROLE_PREFIX}${accountId}.${memberId}`;
-}
-
 export async function getManagedAccountAccessAssignableRoles(): Promise<ManagedAccountAccessAssignableRole[]> {
   if (!(await checkPermissions(ACCOUNT_ACCESS_PERMISSION_GROUPS.edit))) return [];
-  try {
-    const roles = await prisma.role.findMany({
-      where: {
-        appId: 'neup.account',
-        NOT: { id: { startsWith: MANAGED_ACCESS_ROLE_PREFIX } },
-      },
-      select: {
-        id: true,
-        name: true,
-        description: true,
-      },
-      orderBy: {
-        name: 'asc',
-      },
-    });
-
-    return roles;
-  } catch (error) {
-    await logError('database', error, 'getManagedAccountAccessAssignableRoles');
-    return [];
-  }
+  return [
+    { role: 'viewer', name: 'Viewer', description: 'Can view the account.' },
+    { role: 'manager', name: 'Manager', description: 'Can manage the account.' },
+    { role: 'administrator', name: 'Administrator', description: 'Can administer the account.' },
+  ];
 }
 
 export async function getManagedAccountAccessMembers(accountId: string): Promise<ManagedAccountAccessMember[]> {
@@ -295,25 +260,11 @@ export async function getManagedAccountAccessMembers(accountId: string): Promise
   try {
     await cleanupExpiredAccessModel();
 
-    const accessRows = await prisma.access.findMany({
-      where: {
-        parentAccountId: accountId,
-        status: 'active',
-        role: {
-          appId: 'neup.account',
-          name: { startsWith: MANAGED_ACCESS_ROLE_PREFIX },
-        },
-      },
-      include: {
-        role: {
-          select: {
-            id: true,
-            name: true,
-            description: true,
-            permissions: true,
-          },
-        },
-      },
+    const parentId = await getGroupIdForAccount(accountId);
+    if (!parentId) return [];
+    const accessRows = await prisma.accessAccount.findMany({
+      where: { parentId, assetAccountId: accountId },
+      select: { memberAccountId: true, role: true },
     });
 
     const grouped = new Map<string, typeof accessRows>();
@@ -328,18 +279,11 @@ export async function getManagedAccountAccessMembers(accountId: string): Promise
       Array.from(grouped.entries()).map(async ([memberAccountId, rows]) => {
         const profile = await fetchUserProfile(memberAccountId);
         const neupIds = await getUserNeupIds(memberAccountId);
-        const roles = Array.from(
-          new Map(
-            rows.map((row) => [
-              row.role.id,
-              {
-                id: row.role.id,
-                name: row.role.name,
-                description: row.role.description ?? null,
-              },
-            ]),
-          ).values(),
-        );
+        const roles = Array.from(new Set(rows.map((row) => row.role))).map((role) => ({
+          id: role,
+          name: role[0].toUpperCase() + role.slice(1),
+          description: null,
+        }));
         return {
           accountId: memberAccountId,
           displayName:
@@ -393,7 +337,7 @@ export async function getAccountByNeupId(neupId: string): Promise<{ accountId: s
 export async function updateManagedAccountAccess(input: {
   accountId: string;
   memberId: string;
-  roleIds: string[];
+  roles: Array<'viewer' | 'manager' | 'administrator'>;
 }): Promise<{ success: boolean; error?: string }> {
   const canEdit = await checkPermissions(ACCOUNT_ACCESS_PERMISSION_GROUPS.edit);
   if (!canEdit) {
@@ -405,8 +349,9 @@ export async function updateManagedAccountAccess(input: {
     return { success: false, error: 'Administrator not authenticated.' };
   }
 
-  const roleIds = normalizePermissionNames(input.roleIds);
-  if (roleIds.length === 0) {
+  const roles = Array.from(new Set(input.roles)).filter((role): role is 'viewer' | 'manager' | 'administrator' =>
+    role === 'viewer' || role === 'manager' || role === 'administrator');
+  if (roles.length === 0) {
     return { success: false, error: 'Select at least one role.' };
   }
 
@@ -418,20 +363,14 @@ export async function updateManagedAccountAccess(input: {
     return { success: false, error: 'Use direct self-permissions for the account owner.' };
   }
 
-  const [targetAccount, targetMember, selectedRoles] = await Promise.all([
+  const [targetAccount, targetMember, parentId, memberAccount] = await Promise.all([
     prisma.account.findUnique({
       where: { id: input.accountId },
       select: { id: true },
     }),
     fetchUserProfile(input.memberId),
-    prisma.role.findMany({
-      where: {
-        appId: 'neup.account',
-        id: { in: roleIds },
-        NOT: { id: { startsWith: MANAGED_ACCESS_ROLE_PREFIX } },
-      },
-      select: { id: true },
-    }),
+    getGroupIdForAccount(input.accountId),
+    prisma.account.findUnique({ where: { id: input.memberId }, select: { accountType: true } }),
   ]);
 
   if (!targetAccount) {
@@ -441,34 +380,46 @@ export async function updateManagedAccountAccess(input: {
   if (!targetMember) {
     return { success: false, error: 'Member account not found.' };
   }
-
-  if (selectedRoles.length !== roleIds.length) {
-    return { success: false, error: 'One or more roles are invalid.' };
+  if (memberAccount?.accountType !== 'individual') {
+    return { success: false, error: 'Only individual accounts can receive account access.' };
   }
+
+  if (!parentId) return { success: false, error: 'Group not found.' };
+  const member = await prisma.member.findUnique({
+    where: { parentAccountId_accountId: { parentAccountId: parentId, accountId: input.memberId } },
+    select: { id: true, status: true },
+  });
+  if (!member || member.status !== 'active') return { success: false, error: 'Active group membership not found.' };
 
   try {
     await prisma.$transaction(async (tx) => {
-      await tx.access.deleteMany({
+      const asset = await tx.asset.findFirst({ where: { parentAccountId: parentId, childAccountId: input.accountId }, select: { id: true } });
+      if (!asset) throw new Error('Account asset not found.');
+      await tx.accessAccount.deleteMany({
         where: {
-          parentAccountId: input.accountId,
+          parentId,
           memberAccountId: input.memberId,
+          assetId: asset.id,
         },
       });
 
-      for (const roleId of roleIds) {
-        await ensureAccessGrant(tx, {
-          memberAccountId: input.memberId,
-          parentAccountId: input.accountId,
-          childAccountId: input.accountId,
-          accessApplicationId: 'neup.account',
-          roleId,
+      for (const role of roles) {
+        await tx.accessAccount.create({
+          data: {
+            memberId: member.id,
+            memberAccountId: input.memberId,
+            assetId: asset.id,
+            assetAccountId: input.accountId,
+            parentId,
+            role,
+          },
         });
       }
     });
 
     await logActivity(
       input.accountId,
-      `Updated direct access roles for ${input.memberId}: [${roleIds.join(', ')}]`,
+      `Updated direct account access for ${input.memberId}: [${roles.join(', ')}]`,
       'Success',
       undefined,
       adminId,
@@ -506,42 +457,21 @@ export async function revokeManagedAccountAccess(input: {
   }
 
   try {
+    const parentId = await getGroupIdForAccount(input.accountId);
+    if (!parentId) return { success: false, error: 'Group not found.' };
     await prisma.$transaction(async (tx) => {
-      const customAccessRows = await tx.access.findMany({
-        where: {
-          parentAccountId: input.accountId,
-          memberAccountId: input.memberId,
-        },
-        select: { roleId: true },
+      const asset = await tx.asset.findFirst({
+        where: { parentAccountId: parentId, childAccountId: input.accountId },
+        select: { id: true },
       });
-
-      const customRoleIds = Array.from(
-        new Set(
-          customAccessRows
-            .map((row) => row.roleId)
-            .filter((roleId) => roleId.startsWith(MANAGED_ACCESS_ROLE_PREFIX)),
-        ),
-      );
-
-      await tx.access.deleteMany({
+      if (!asset) return;
+      await tx.accessAccount.deleteMany({
         where: {
-          parentAccountId: input.accountId,
+          parentId,
           memberAccountId: input.memberId,
+          assetId: asset.id,
         },
       });
-
-      if (customRoleIds.length > 0) {
-        await tx.rolePermission.deleteMany({
-          where: { roleId: { in: customRoleIds } },
-        });
-
-        await tx.role.deleteMany({
-          where: {
-            id: { in: customRoleIds },
-            accessRows: { none: {} },
-          },
-        });
-      }
     });
 
     await logActivity(

@@ -184,7 +184,7 @@ export default async function AssignmentPage({ searchParams }: PageProps) {
       .filter((teamMember) => teamMember.status === 'active')
       .map(async (teamMember) => ({ teamMember, detail: await getDirectMemberDetail(viewContext.selectedProfile, teamMember.accountId, asset.id) })));
     const currentAssignments = currentAssignmentDetails.flatMap(({ teamMember, detail }) => detail?.roles
-      .filter((role) => !role.roleId.startsWith(DIRECT_CUSTOM_ROLE_PREFIX))
+      .filter((role) => !role.roleId?.startsWith(DIRECT_CUSTOM_ROLE_PREFIX))
       .map((role) => ({ accessId: role.accessId, memberAccountId: teamMember.accountId, memberName: detail.displayName, memberPhoto: detail.accountPhoto, resourceName: role.resourceName, resourceImage: role.resourceImage, roleName: role.roleName })) ?? []);
 
     return <main className="grid gap-6">
@@ -198,7 +198,7 @@ export default async function AssignmentPage({ searchParams }: PageProps) {
         members={team.members.filter((teamMember) => teamMember.status === 'active').map((teamMember) => ({ accountId: teamMember.accountId, displayName: teamMember.displayName, accountPhoto: teamMember.accountPhoto }))}
         assets={accountAssets.flatMap((accountAsset) => accountAsset.status === 'active' && accountAsset.childAccount && accountAsset.childAccount.id !== viewContext.selectedProfile ? [{ accountId: accountAsset.childAccount.id, name: accountAsset.childAccount.brandProfile?.brandName || accountAsset.childAccount.displayName || accountAsset.childAccount.id, type: formatAccountType(accountAsset.childAccount.accountType), image: accountAsset.childAccount.displayImage ?? undefined }] : [])}
         roles={assignmentOptions.roles}
-        existingAssignments={existingAssignments.filter((assignment) => !assignment.roleId.startsWith(DIRECT_CUSTOM_ROLE_PREFIX))}
+        existingAssignments={existingAssignments.filter((assignment) => !assignment.role.startsWith(DIRECT_CUSTOM_ROLE_PREFIX))}
         currentAssignments={currentAssignments}
         initialMemberAccountIds={memberId && scopedMembers[0]?.accountId ? [scopedMembers[0].accountId] : []}
         initialAssetAccountIds={[targetAccount.id]}
@@ -233,7 +233,7 @@ export default async function AssignmentPage({ searchParams }: PageProps) {
     const assignableMembers = team.members.filter((teamMember) => teamMember.status === 'active');
     const currentAssignmentDetails = await Promise.all(assignableMembers.map(async (teamMember) => ({ teamMember, detail: await getDirectMemberDetail(ownerId, teamMember.accountId) })));
     const currentAssignments = currentAssignmentDetails.flatMap(({ teamMember, detail }) => detail?.roles
-      .filter((role) => !role.roleId.startsWith(DIRECT_CUSTOM_ROLE_PREFIX))
+      .filter((role) => !role.roleId?.startsWith(DIRECT_CUSTOM_ROLE_PREFIX))
       .map((role) => ({ accessId: role.accessId, memberAccountId: teamMember.accountId, memberName: detail.displayName, memberPhoto: detail.accountPhoto, resourceName: role.resourceName, resourceImage: role.resourceImage, roleName: role.roleName })) ?? []);
     return <div className="grid gap-6"><AssignmentBackLink href={backToTeam} /><TitleSet level={1} title="Assign Account Access" subtitle={`Choose a member and roles for ${ownerName}.`} titleClassName="text-2xl leading-8" subtitleClassName="text-sm leading-6" />{assignableMembers.length > 0 ? <RoleAssignmentWorkflow
       title="Update role assignment for this account."
@@ -243,7 +243,7 @@ export default async function AssignmentPage({ searchParams }: PageProps) {
       members={assignableMembers.map((teamMember) => ({ accountId: teamMember.accountId, displayName: teamMember.displayName, accountPhoto: teamMember.accountPhoto }))}
       assets={accountAssets.flatMap((accountAsset) => accountAsset.status === 'active' && accountAsset.childAccount && accountAsset.childAccount.id !== ownerId ? [{ accountId: accountAsset.childAccount.id, name: accountAsset.childAccount.brandProfile?.brandName || accountAsset.childAccount.displayName || accountAsset.childAccount.id, type: formatAccountType(accountAsset.childAccount.accountType), image: accountAsset.childAccount.displayImage ?? undefined }] : [])}
       roles={assignmentOptions.roles}
-      existingAssignments={existingAssignments.filter((assignment) => !assignment.roleId.startsWith(DIRECT_CUSTOM_ROLE_PREFIX))}
+      existingAssignments={existingAssignments.filter((assignment) => !assignment.role.startsWith(DIRECT_CUSTOM_ROLE_PREFIX))}
       currentAssignments={currentAssignments}
       initialMemberAccountIds={[]}
       initialAssetAccountIds={[ownerId]}
@@ -273,7 +273,7 @@ export default async function AssignmentPage({ searchParams }: PageProps) {
     ? await Promise.all(team.members.filter((teamMember) => teamMember.status === 'active').map(async (teamMember) => ({ teamMember, detail: teamMember.accountId === selectedMemberAccountId ? detail : await getDirectMemberDetail(ownerId, teamMember.accountId) })))
     : [];
   const currentAssignments = currentAssignmentDetails.flatMap(({ teamMember, detail: memberDetail }) => memberDetail?.roles
-    .filter((role) => !role.roleId.startsWith(DIRECT_CUSTOM_ROLE_PREFIX))
+    .filter((role) => !role.roleId?.startsWith(DIRECT_CUSTOM_ROLE_PREFIX))
     .map((role) => ({ accessId: role.accessId, memberAccountId: teamMember.accountId, memberName: memberDetail.displayName, memberPhoto: memberDetail.accountPhoto, resourceName: role.resourceName, resourceImage: role.resourceImage, roleName: role.roleName })) ?? []);
   const canUpdateMemberRole = Boolean(isActiveMember && memberRoleUpdate?.allowed && teamMember && (memberRoleUpdate.memberRole === 'manager' || memberRoleUpdate.memberRole === 'assistant'));
   const roleAssignment = <RoleAssignmentWorkflow
@@ -284,7 +284,7 @@ export default async function AssignmentPage({ searchParams }: PageProps) {
     members={team.members.filter((teamMember) => teamMember.status === 'active').map((teamMember) => ({ accountId: teamMember.accountId, displayName: teamMember.displayName, accountPhoto: teamMember.accountPhoto }))}
     assets={accountAssets.flatMap((accountAsset) => accountAsset.status === 'active' && accountAsset.childAccount && accountAsset.childAccount.id !== ownerId ? [{ accountId: accountAsset.childAccount.id, name: accountAsset.childAccount.brandProfile?.brandName || accountAsset.childAccount.displayName || accountAsset.childAccount.id, type: formatAccountType(accountAsset.childAccount.accountType), image: accountAsset.childAccount.displayImage ?? undefined }] : [])}
     roles={assignmentOptions.roles}
-    existingAssignments={existingAssignments.filter((assignment) => !assignment.roleId.startsWith(DIRECT_CUSTOM_ROLE_PREFIX))}
+    existingAssignments={existingAssignments.filter((assignment) => !assignment.role.startsWith(DIRECT_CUSTOM_ROLE_PREFIX))}
     currentAssignments={currentAssignments}
     initialMemberAccountIds={[selectedMemberAccountId]}
     initialAssetAccountIds={[ownerId]}

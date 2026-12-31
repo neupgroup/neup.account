@@ -366,7 +366,7 @@ export async function getSelectableAssets(
 
 import { revalidatePath } from 'next/cache';
 import { logActivity } from '@/services/log-actions';
-import { ensureAccessAsset, ensureAccessGrant, ensureAccessMember, extractRolePermissionNames } from '@/services/access-model';
+import { ensureAccessAsset, ensureAccessMember, extractRolePermissionNames } from '@/services/access-model';
 
 const DIRECT_CUSTOM_ROLE_PREFIX = 'account.access.';
 
@@ -434,7 +434,7 @@ async function rolePermissionNames(roleIds: string[]): Promise<Map<string, strin
 }
 
 export type DirectAccessAssignableRole = {
-  id: string;
+  role: 'viewer' | 'manager' | 'administrator';
   name: string;
   description?: string;
 };
@@ -737,75 +737,13 @@ export async function getDirectAccessAssignmentOptions(selectedAccountId?: strin
   });
   if (!accessContext) return { roles: [] };
 
-  const accountId = accessContext.selectedProfile;
-
-  try {
-    const account = await prisma.account.findUnique({
-      where: { id: accountId },
-      select: { accountType: true },
-    });
-    if (!account) return { roles: [] };
-
-    const roles = await (async () => {
-      try {
-        return await prisma.role.findMany({
-          where: {
-            appId: 'neup.account',
-            name: { not: { startsWith: DIRECT_CUSTOM_ROLE_PREFIX } },
-          },
-          select: { id: true, name: true, description: true, scopeFor: true, scopeLevel: true, permissions: true },
-          orderBy: [{ name: 'asc' }],
-        });
-      } catch (error) {
-        if (!isInvalidStoredJsonReadError(error)) throw error;
-        return loadDirectAccessAssignableRolesWithMalformedJsonFallback({
-          allowedRoleIds: null,
-        });
-      }
-    })();
-
-    const roleMapPermissions = await rolePermissionNames(roles.map((role) => role.id));
-    const assignableRoles = [];
-    for (const role of roles) {
-      if (!roleMatchesAssignmentModesPolicy({
-        accountType: account.accountType,
-        scopeFor: role.scopeFor,
-        scopeLevel: role.scopeLevel,
-        modes: ['manageable'],
-      })) {
-        continue;
-      }
-      if (!roleMatchesAccountTypeScopePolicy({
-        accountType: account.accountType,
-        scopeFor: role.scopeFor,
-        scopeLevel: role.scopeLevel,
-        requiredScopeLevel: 'managable',
-      })) {
-        continue;
-      }
-
-      const permissionNames = Array.from(new Set([
-        ...extractRolePermissionNames(role.permissions),
-        ...(roleMapPermissions.get(role.id) ?? []),
-      ]));
-      if (!hasAllContextPermissions(accessContext.permissions, permissionNames)) {
-        continue;
-      }
-
-      assignableRoles.push(role);
-    }
-
-    return {
-      roles: assignableRoles.map((role) => ({
-        id: role.id,
-        name: role.name,
-        description: role.description ?? undefined,
-      })),
-    };
-  } catch (error) {
-    await logError('database', error, 'getDirectAccessAssignmentOptions');
-    return { roles: [] };
-  }
+  return {
+    roles: [
+      { role: 'viewer', name: 'Viewer', description: 'Can view the account.' },
+      { role: 'manager', name: 'Manager', description: 'Can manage the account.' },
+      { role: 'administrator', name: 'Administrator', description: 'Can administer the account.' },
+    ],
+  };
 }
 
 /**
@@ -830,7 +768,7 @@ export async function getDirectAccessAssignmentOptions(selectedAccountId?: strin
  */
 export async function updateDirectMemberAccess(input: {
   memberAccountId: string;
-  roleIds: string[];
+  roles: Array<'viewer' | 'manager' | 'administrator'>;
   assetAccountId?: string;
   selectedAccountId?: string | null;
 }): Promise<{ success: boolean; error?: string }> {
@@ -845,37 +783,31 @@ export async function updateDirectMemberAccess(input: {
     return { success: false, error: 'The account owner cannot be changed through an access assignment.' };
   }
 
-  const roleIds = normalizeStringList(input.roleIds);
+  const roles = Array.from(new Set(input.roles)).filter((role): role is 'viewer' | 'manager' | 'administrator' =>
+    role === 'viewer' || role === 'manager' || role === 'administrator');
 
   if (!input.memberAccountId) {
     return { success: false, error: 'Missing member account.' };
   }
 
   try {
-    const [targetMember, activeMembership, selectedRoles, parentAccount, asset] = await Promise.all([
+    const parentGroupId = await getGroupIdForAccount(accountId);
+    if (!parentGroupId) return { success: false, error: 'Selected group not found.' };
+    const [targetMember, activeMembership, asset] = await Promise.all([
       prisma.account.findUnique({
         where: { id: input.memberAccountId },
         select: { id: true, accountType: true },
       }),
       prisma.member.findFirst({
         where: {
-          parentAccountId: accountId,
+          parentAccountId: parentGroupId,
           accountId: input.memberAccountId,
           status: 'active',
         },
         select: { id: true },
       }),
-      roleIds.length > 0
-        ? loadAuthzRolesWithMalformedJsonFallback({
-            roleIds,
-          })
-        : Promise.resolve([]),
-      prisma.account.findUnique({
-        where: { id: accountId },
-        select: { accountType: true },
-      }),
       prisma.asset.findFirst({
-        where: { parentAccountId: accountId, childAccountId: input.assetAccountId ?? accountId },
+        where: { parentAccountId: parentGroupId, childAccountId: input.assetAccountId ?? accountId },
         select: { id: true },
       }),
     ]);
@@ -887,102 +819,34 @@ export async function updateDirectMemberAccess(input: {
     if (!activeMembership) {
       return { success: false, error: 'The invitation must be accepted before roles can be assigned.' };
     }
-    if (!parentAccount) return { success: false, error: 'Selected account not found.' };
     if (input.assetAccountId && !asset) return { success: false, error: 'Account asset not found.' };
-    if (selectedRoles.length !== roleIds.length) return { success: false, error: 'One or more roles are invalid.' };
-    if (selectedRoles.some((role) => !roleMatchesAssignmentModesPolicy({
-      accountType: parentAccount.accountType,
-      scopeFor: role.scopeFor,
-      scopeLevel: role.scopeLevel,
-      modes: ['manageable'],
-    }))) {
-      return { success: false, error: 'One or more roles cannot be assigned for this account type.' };
-    }
-    if (selectedRoles.some((role) => !roleMatchesAccountTypeScopePolicy({
-      accountType: parentAccount.accountType,
-      scopeFor: role.scopeFor,
-      scopeLevel: role.scopeLevel,
-      requiredScopeLevel: 'managable',
-    }))) {
-      return { success: false, error: 'One or more roles do not match the required scope_for and scope_level for this account type.' };
-    }
-
-    const currentPermissionSet = new Set(accessContext.permissions);
-    const requestedPermissionNames = new Set<string>();
-    const roleMapPermissions = await rolePermissionNames(roleIds);
-    for (const role of selectedRoles) {
-      for (const permissionName of extractRolePermissionNames(role.permissions)) {
-        requestedPermissionNames.add(permissionName);
-      }
-      for (const permissionName of roleMapPermissions.get(role.id) ?? []) {
-        requestedPermissionNames.add(permissionName);
-      }
-    }
-
-    const disallowed = Array.from(requestedPermissionNames).filter((permissionName) => {
-      const candidates = new Set([
-        ...resolveNeupAccountPermissionCandidates(permissionName, 'managed'),
-        ...resolveNeupAccountPermissionCandidates(permissionName, 'selfOrRoot'),
-      ]);
-      return !Array.from(candidates).some((candidate) => currentPermissionSet.has(candidate));
-    });
-    if (disallowed.length > 0) {
-      return { success: false, error: `You cannot grant permissions you do not hold: ${disallowed.join(', ')}` };
-    }
+    if (!asset) return { success: false, error: 'Account asset not found.' };
 
     await prisma.$transaction(async (tx) => {
       if (asset) {
-        const customAccessRows = await tx.access.findMany({
-          where: {
-            parentAccountId: accountId,
-            memberAccountId: input.memberAccountId,
-            assetId: asset.id,
-            role: {
-              name: { startsWith: DIRECT_CUSTOM_ROLE_PREFIX },
-            },
-          },
-          select: { roleId: true },
-        });
-        const customRoleIds = Array.from(new Set(customAccessRows.map((row) => row.roleId)));
-
-        await tx.access.deleteMany({
-          where: {
-            parentAccountId: accountId,
-            memberAccountId: input.memberAccountId,
-            assetId: asset.id,
-          },
-        });
         await tx.accessAccount.deleteMany({
           where: {
-            parentId: accountId,
+            parentId: parentGroupId,
             memberAccountId: input.memberAccountId,
             assetId: asset.id,
           },
         });
-
-        if (customRoleIds.length > 0) {
-          await tx.rolePermission.deleteMany({
-            where: { roleId: { in: customRoleIds } },
-          });
-          await tx.role.deleteMany({
-            where: {
-              id: { in: customRoleIds },
-              accessRows: { none: {} },
-            },
-          });
-        }
       }
 
-      for (const roleId of roleIds) {
-        await ensureAccessGrant(tx, {
-          memberAccountId: input.memberAccountId,
-          parentAccountId: accountId,
-          childAccountId: input.assetAccountId ?? accountId,
-          roleId,
+      for (const role of roles) {
+        await tx.accessAccount.create({
+          data: {
+            memberId: activeMembership.id,
+            memberAccountId: input.memberAccountId,
+            assetId: asset.id,
+            assetAccountId: input.assetAccountId ?? accountId,
+            parentId: parentGroupId,
+            role,
+          },
         });
       }
 
-      if (roleIds.length > 0) {
+      if (roles.length > 0) {
         const pendingRequests = await tx.request.findMany({
           where: {
             action: 'access_invitation',
@@ -1005,7 +869,7 @@ export async function updateDirectMemberAccess(input: {
 
     await logActivity(
       accountId,
-      `Updated direct access roles for ${input.memberAccountId}: [${roleIds.join(', ')}]`,
+      `Updated direct account access for ${input.memberAccountId}: [${roles.join(', ')}]`,
       'Success',
     );
 

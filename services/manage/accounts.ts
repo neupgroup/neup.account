@@ -866,28 +866,15 @@ async function getPermissionsForAccountPair(
     try {
         await cleanupExpiredAccessModel();
 
-        const grants = await prisma.access.findMany({
+        const grants = await prisma.accessAccount.findMany({
             where: {
                 memberAccountId: accessorId,
-                parentAccountId: accessTo,
-                status: 'active',
-                OR: [{ isTemporary: null }, { isTemporary: { gt: new Date() } }],
-                role: {
-                    appId: 'neup.account',
-                },
+                assetAccountId: accessTo,
             },
-            select: {
-                role: {
-                    select: {
-                        permissions: true,
-                    },
-                },
-            },
+            select: { role: true },
         });
 
-        const permissions = grants.flatMap((grant) => extractRolePermissionNames(grant.role.permissions));
-
-        return Array.from(new Set(permissions));
+        return Array.from(new Set(grants.map((grant) => `account.access.${grant.role}`)));
     } catch (error) {
         await logError('database', error, `getPermissionsForAccountPair:${accessorId}:${accessTo}`);
         return [];
@@ -947,22 +934,14 @@ export async function getAccessableAccountsWithPermissions(
                 },
             }),
             // Fetch all grants for this accessor across all owner accounts in one query
-            prisma.access.findMany({
+            prisma.accessAccount.findMany({
                 where: {
                     memberAccountId: accountId,
-                    parentAccountId: { in: ids },
-                    status: 'active',
-                    role: {
-                        appId: 'neup.account',
-                    },
+                    assetAccountId: { in: ids },
                 },
                 select: {
-                    parentAccountId: true,
-                    role: {
-                        select: {
-                            permissions: true,
-                        },
-                    },
+                    assetAccountId: true,
+                    role: true,
                 },
             }),
         ]);
@@ -970,13 +949,11 @@ export async function getAccessableAccountsWithPermissions(
         // Build accessTo → permissions map
         const ownerCapMap = new Map<string, Set<string>>();
         for (const grant of allGrants) {
-            if (!grant.parentAccountId) continue;
-            if (!ownerCapMap.has(grant.parentAccountId)) {
-                ownerCapMap.set(grant.parentAccountId, new Set());
+            if (!grant.assetAccountId) continue;
+            if (!ownerCapMap.has(grant.assetAccountId)) {
+                ownerCapMap.set(grant.assetAccountId, new Set());
             }
-            for (const permission of extractRolePermissionNames(grant.role.permissions)) {
-                ownerCapMap.get(grant.parentAccountId)!.add(permission);
-            }
+            ownerCapMap.get(grant.assetAccountId)!.add(`account.access.${grant.role}`);
         }
 
         const seen = new Set<string>();
@@ -1039,22 +1016,14 @@ export async function getAccessableBrandAccountsWithPermissions(
                     accountType: true,
                 },
             }),
-            prisma.access.findMany({
+            prisma.accessAccount.findMany({
                 where: {
                     memberAccountId: accountId,
-                    parentAccountId: { in: ids },
-                    status: 'active',
-                    role: {
-                        appId: 'neup.account',
-                    },
+                    assetAccountId: { in: ids },
                 },
                 select: {
-                    parentAccountId: true,
-                    role: {
-                        select: {
-                            permissions: true,
-                        },
-                    },
+                    assetAccountId: true,
+                    role: true,
                 },
             }),
         ]);
@@ -1063,18 +1032,15 @@ export async function getAccessableBrandAccountsWithPermissions(
 
         // Only keep grants for brand/subbrand accounts
         const relevantGrants = allGrants.filter(
-            (g) => typeof g.parentAccountId === 'string' && brandIds.has(g.parentAccountId),
+            (g) => brandIds.has(g.assetAccountId),
         );
 
         const ownerCapMap = new Map<string, Set<string>>();
         for (const grant of relevantGrants) {
-            if (!grant.parentAccountId) continue;
-            if (!ownerCapMap.has(grant.parentAccountId)) {
-                ownerCapMap.set(grant.parentAccountId, new Set());
+            if (!ownerCapMap.has(grant.assetAccountId)) {
+                ownerCapMap.set(grant.assetAccountId, new Set());
             }
-            for (const permission of extractRolePermissionNames(grant.role.permissions)) {
-                ownerCapMap.get(grant.parentAccountId)!.add(permission);
-            }
+            ownerCapMap.get(grant.assetAccountId)!.add(`account.access.${grant.role}`);
         }
 
         const seen = new Set<string>();

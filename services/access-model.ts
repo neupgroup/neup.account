@@ -208,6 +208,38 @@ export async function ensureAccessGrant(tx: Tx, input: AccessGrantInput) {
    *
    * ::end
    */
+  if (input.accessApplicationId) {
+    const application = await tx.application.findUnique({
+      where: { id: input.accessApplicationId },
+      select: { id: true },
+    });
+    if (!application) throw new Error('Application must exist before assigning access.');
+    const parentGroup = await resolveParentGroup(tx, input.parentAccountId);
+    const member = await ensureAccessMember(tx, {
+      childAccountId: input.memberAccountId,
+      parentAccountId: parentGroup.id,
+      role: input.memberRole,
+    });
+    return tx.accessApplication.upsert({
+      where: {
+        applicationId_memberId_parentId_roleId: {
+          applicationId: input.accessApplicationId,
+          memberId: member.id,
+          parentId: parentGroup.id,
+          roleId: input.roleId,
+        },
+      },
+      update: {},
+      create: {
+        applicationId: input.accessApplicationId,
+        memberId: member.id,
+        parentId: parentGroup.id,
+        roleId: input.roleId,
+      },
+      select: { id: true },
+    });
+  }
+
   if ('childApplicationId' in input && input.childApplicationId) {
     const applicationId = input.childApplicationId;
     const application = await tx.application.findUnique({
@@ -242,6 +274,10 @@ export async function ensureAccessGrant(tx: Tx, input: AccessGrantInput) {
     });
   }
 
+  if (input.childAccountId) {
+    throw new Error('Account access grants must use AccessAccount.role directly. Role ID translation is no longer supported.');
+  }
+
   const parentGroup = await resolveParentGroup(tx, input.parentAccountId);
   const normalizedInput = { ...input, parentAccountId: parentGroup.id };
   const member = await ensureAccessMember(tx, {
@@ -250,64 +286,51 @@ export async function ensureAccessGrant(tx: Tx, input: AccessGrantInput) {
     role: normalizedInput.memberRole,
   });
   const asset = await ensureAccessAsset(tx, normalizedInput as ParentRef & AssetChildRef);
-  if (input.childAccountId) {
-    const role = await tx.role.findUnique({ where: { id: normalizedInput.roleId }, select: { name: true } });
-    const normalizedRoleName = role?.name?.toLowerCase() ?? '';
-    const accountRole = normalizedRoleName.includes('admin') || normalizedRoleName.includes('owner') || normalizedRoleName.includes('root')
-      ? 'administrator'
-      : normalizedRoleName.includes('manager')
-        ? 'manager'
-        : 'viewer';
-    const existingAccountGrant = await tx.accessAccount.findFirst({
+  if (input.childConnectionId) {
+    const targetConnection = await tx.connection.findUnique({
+      where: { id: input.childConnectionId },
+      select: { appId: true },
+    });
+    if (!targetConnection) throw new Error('Connection must exist before assigning access.');
+    const memberConnection = await tx.connection.findUnique({
       where: {
-        memberId: member.id,
-        memberAccountId: normalizedInput.memberAccountId,
-        assetId: asset.id,
-        assetAccountId: input.childAccountId,
-        parentId: normalizedInput.parentAccountId,
-        role: accountRole,
+        accountId_appId: {
+          accountId: normalizedInput.memberAccountId,
+          appId: targetConnection.appId,
+        },
       },
       select: { id: true },
     });
-    if (existingAccountGrant) return existingAccountGrant;
-    return tx.accessAccount.create({
-      data: {
-        memberId: member.id,
+    if (!memberConnection) throw new Error('The member must have a connection to the target application.');
+    const existingConnectionGrant = await tx.accessConnection.findFirst({
+      where: {
+        memberId: normalizedInput.memberAccountId,
         memberAccountId: normalizedInput.memberAccountId,
+        memberConnectionId: memberConnection.id,
+        applicationId: targetConnection.appId,
         assetId: asset.id,
-        assetAccountId: input.childAccountId,
-        parentId: normalizedInput.parentAccountId,
-        role: accountRole,
+        assetConnectionId: input.childConnectionId,
+        roleId: normalizedInput.roleId,
+      },
+      select: { id: true },
+    });
+    if (existingConnectionGrant) return existingConnectionGrant;
+    return tx.accessConnection.create({
+      data: {
+        memberId: normalizedInput.memberAccountId,
+        memberAccountId: normalizedInput.memberAccountId,
+        memberConnectionId: memberConnection.id,
+        applicationId: targetConnection.appId,
+        assetId: asset.id,
+        assetConnectionId: input.childConnectionId,
+        isTemporary: input.isTemporary ?? null,
+        roleId: normalizedInput.roleId,
       },
       select: { id: true },
     });
   }
 
-  const existing = await tx.access.findFirst({
-    where: {
-      memberId: member.id,
-      memberAccountId: normalizedInput.memberAccountId,
-      parentAccountId: normalizedInput.parentAccountId,
-      assetId: asset.id,
-      roleId: normalizedInput.roleId,
-      ...activeWhere(),
-    },
-    select: { id: true },
-  });
-
-  if (existing) return existing;
-
-  return tx.access.create({
-    data: {
-      memberId: member.id,
-      memberAccountId: normalizedInput.memberAccountId,
-      assetId: asset.id,
-      assetConnectionId: input.childConnectionId ?? null,
-      parentAccountId: normalizedInput.parentAccountId,
-      roleId: normalizedInput.roleId,
-    },
-    select: { id: true },
-  });
+  throw new Error('Access grants must target an application, account, or connection.');
 }
 
 export function extractRolePermissionNames(value: Prisma.JsonValue | null | undefined): string[] {

@@ -26,11 +26,10 @@ async function canManageSelectedAccount(
     return true;
   }
 
-  const grant = await prisma.access.findFirst({
+  const grant = await prisma.accessAccount.findFirst({
     where: {
       memberAccountId: personalAccountId,
       assetAccountId: requestedAccountId,
-      status: 'active',
     },
     select: { id: true },
   });

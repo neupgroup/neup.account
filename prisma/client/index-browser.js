@@ -376,7 +376,7 @@ exports.Prisma.AccessScalarFieldEnum = {
   assignedOn: 'assignedOn'
 };
 
-exports.Prisma.AccountAccessScalarFieldEnum = {
+exports.Prisma.AccessAccountScalarFieldEnum = {
   id: 'id',
   assetId: 'assetId',
   assetAccountId: 'assetAccountId',
@@ -533,7 +533,7 @@ exports.GroupType = exports.$Enums.GroupType = {
   dependent: 'dependent'
 };
 
-exports.AccountAccessRole = exports.$Enums.AccountAccessRole = {
+exports.AccessAccountRole = exports.$Enums.AccessAccountRole = {
   viewer: 'viewer',
   manager: 'manager',
   administrator: 'administrator'
@@ -569,7 +569,7 @@ exports.Prisma.ModelName = {
   Application: 'Application',
   ApplicationDevlog: 'ApplicationDevlog',
   Access: 'Access',
-  AccountAccess: 'AccountAccess',
+  AccessAccount: 'AccessAccount',
   ApplicationAccess: 'ApplicationAccess',
   Connection: 'Connection',
   ApplicationBridge: 'ApplicationBridge',

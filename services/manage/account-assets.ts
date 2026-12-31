@@ -14,7 +14,7 @@ export async function getDirectAccountAssets(accountId: string, options: { membe
       parentAccountId: parentGroupId,
       childAccountId: { not: null },
       ...(options.memberAccountId ? {
-        accessRows: { some: { memberAccountId: options.memberAccountId, status: 'active', assetAccountId: { not: null } } },
+        accountSpecificAccessRows: { some: { memberAccountId: options.memberAccountId } },
       } : {}),
     },
     orderBy: [{ addedOn: 'desc' }, { id: 'asc' }],

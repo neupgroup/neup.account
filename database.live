@@ -263,7 +263,7 @@ Fields:
 .. role_id references roles.id;
 
 
-Table: account_access, Model: AccountAccess
+Table: access_account, Model: AccessAccount
 Fields:
 > id: UUID, primary key, default: gen_random_uuid();
 > asset_id: String, not nullable, references assets.id;

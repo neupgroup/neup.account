@@ -251,7 +251,7 @@ export async function getDirectMemberDetail(
   const parentGroupId = await getParentGroupId(accessTo);
 
   try {
-    const [profile, grants, applicationGrants, membership, pendingInvitation] = await Promise.all([
+    const [profile, grants, accountGrants, applicationGrants, membership, pendingInvitation] = await Promise.all([
       getUserProfile(memberAccountId),
       prisma.access.findMany({
         where: { parentAccountId: parentGroupId, memberAccountId, ...(assetId ? { assetId } : {}), ...activeAccessWhere() },
@@ -275,6 +275,21 @@ export async function getDirectMemberDetail(
                   application: { select: { name: true, icon: true } },
                 },
               },
+            },
+          },
+        },
+      }),
+      prisma.accessAccount.findMany({
+        where: { parentId: parentGroupId, memberAccountId, ...(assetId ? { assetId } : {}) },
+        select: {
+          id: true,
+          role: true,
+          assetAccount: {
+            select: {
+              displayName: true,
+              displayImage: true,
+              brandProfile: { select: { brandName: true } },
+              individualProfile: { select: { firstName: true, lastName: true } },
             },
           },
         },
@@ -325,6 +340,19 @@ export async function getDirectMemberDetail(
           roleDescription: grant.role?.description ?? undefined,
           ...getDirectAccessRoleAssetContext(grant.asset),
         })),
+        ...accountGrants.map((grant) => {
+          const accountName = grant.assetAccount.brandProfile?.brandName || grant.assetAccount.displayName ||
+            [grant.assetAccount.individualProfile?.firstName, grant.assetAccount.individualProfile?.lastName].filter(Boolean).join(' ') || 'Account';
+          return {
+            accessId: grant.id,
+            roleId: grant.role,
+            roleName: grant.role,
+            resourceType: 'account' as const,
+            resourceName: accountName,
+            resourceImage: grant.assetAccount.displayImage ?? undefined,
+            resourceDetail: `Account access for ${accountName}`,
+          };
+        }),
         ...applicationGrants.map((grant) => ({
           accessId: grant.id,
           roleId: grant.roleId,
@@ -346,21 +374,19 @@ export async function getDirectMemberDetail(
 /** Returns direct account-asset role IDs keyed by member and child account scope. */
 export async function getDirectMemberRoleAssignments(parentAccountId: string) {
   const parentGroupId = await getParentGroupId(parentAccountId);
-  const grants = await prisma.access.findMany({
-    where: { parentAccountId: parentGroupId, status: 'active' },
+  const grants = await prisma.accessAccount.findMany({
+    where: { parentId: parentGroupId },
     select: {
       memberAccountId: true,
-      roleId: true,
-      asset: { select: { childAccountId: true } },
+      role: true,
+      assetAccountId: true,
     },
   });
 
-  return grants
-    .filter((grant) => grant.asset.childAccountId !== null)
-    .map((grant) => ({
+  return grants.map((grant) => ({
       memberAccountId: grant.memberAccountId,
-      assetAccountId: grant.asset.childAccountId,
-      roleId: grant.roleId,
+      assetAccountId: grant.assetAccountId,
+      roleId: grant.role,
     }));
 }
 
@@ -382,7 +408,7 @@ export async function getMyDirectRoles(
     if (!myAccountId) return null;
     const parentGroupId = await getParentGroupId(accessTo);
 
-    const [ownerProfile, myProfile, grants] = await Promise.all([
+    const [ownerProfile, myProfile, grants, accountGrants] = await Promise.all([
       getUserProfile(accessTo),
       getUserProfile(myAccountId),
       prisma.access.findMany({
@@ -391,6 +417,10 @@ export async function getMyDirectRoles(
           roleId: true,
           role: { select: { name: true, description: true } },
         },
+      }),
+      prisma.accessAccount.findMany({
+        where: { parentId: parentGroupId, memberAccountId: myAccountId },
+        select: { role: true },
       }),
     ]);
     if (!ownerProfile) return null;
@@ -407,13 +437,21 @@ export async function getMyDirectRoles(
     return {
       ownerName,
       myName,
-      roles: grants.map((grant) => ({
+      roles: [
+        ...grants.map((grant) => ({
         roleId: grant.roleId,
         roleName: grant.role?.name ?? grant.roleId,
         roleDescription: grant.role?.description ?? undefined,
         accessTo,
         ownerName,
-      })),
+        })),
+        ...accountGrants.map((grant) => ({
+          roleId: grant.role,
+          roleName: grant.role,
+          accessTo,
+          ownerName,
+        })),
+      ],
     };
   } catch (error) {
     await logError('database', error, `getMyDirectRoles:${accessTo}`);

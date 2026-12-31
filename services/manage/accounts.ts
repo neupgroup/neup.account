@@ -128,11 +128,9 @@ export async function getAccessibleAccounts(workingProfile?: string | null): Pro
 
     try {
         const [grants, elevatedMemberships] = await Promise.all([
-            prisma.access.findMany({
+            prisma.accessAccount.findMany({
                 where: {
                     memberAccountId: accountId,
-                    assetAccountId: { not: null },
-                    status: 'active',
                 },
                 select: { assetAccountId: true },
             }),
@@ -283,11 +281,9 @@ export async function getAccessableAccountIds(accountId: string): Promise<string
     try {
         await cleanupExpiredAccessModel();
 
-        const grants = await prisma.access.findMany({
+        const grants = await prisma.accessAccount.findMany({
             where: {
                 memberAccountId: accountId,
-                assetAccountId: { not: null },
-                status: 'active',
             },
             select: { assetAccountId: true },
         });

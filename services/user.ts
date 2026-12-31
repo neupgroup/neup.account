@@ -193,24 +193,20 @@ async function queryAccessRoleRows(input: {
     WITH matching_access AS (
       SELECT
         access_row.id,
-        access_row.status,
-        access_row.role_id,
+        'active'::text AS status,
+        access_row.role::text AS role_id,
         access_row.parent_id,
         access_row.member_id
-      FROM access AS access_row
+      FROM access_account AS access_row
       JOIN members AS access_member
         ON access_member.id = access_row.member_id
         AND access_member.parent_id = access_row.parent_id
         AND access_member.account_id = access_row.member_account_id
         AND access_member.status = 'active'
-      JOIN assets AS asset
-        ON asset.id = access_row.asset_id
-        AND asset.parent_id = access_row.parent_id
       WHERE ${isAccountPermission}
         AND access_row.member_account_id = ${input.memberAccountId}
-        AND access_row.status = 'active'
-        AND asset.asset_account_id = ${targetAccountId}
-        AND asset.parent_id = ${targetAccountId}
+        AND access_row.asset_account_id = ${targetAccountId}
+        AND access_row.parent_id::text = ${targetAccountId}
 
       UNION ALL
 
@@ -240,7 +236,7 @@ async function queryAccessRoleRows(input: {
       roles.permissions AS "rolePermissions"
     FROM matching_access
     JOIN roles
-      ON roles.id = matching_access.role_id
+      ON (roles.id = matching_access.role_id OR (${isAccountPermission} AND roles.app_id = ${input.appId} AND roles.name = matching_access.role_id))
     WHERE roles.app_id = ${input.appId}
     ORDER BY matching_access.role_id ASC, matching_access.id ASC
   `;

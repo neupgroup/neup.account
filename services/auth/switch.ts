@@ -10,11 +10,10 @@ import { activityAction } from '@/services/activity-action';
 
 /** Checks explicit asset access or elevated membership in the asset's parent group. */
 async function canSwitchToManagedAccount(memberAccountId: string, targetAccountId: string): Promise<boolean> {
-  const grant = await prisma.access.findFirst({
+  const grant = await prisma.accessAccount.findFirst({
     where: {
       memberAccountId,
       assetAccountId: targetAccountId,
-      status: 'active',
     },
     select: { id: true },
   });

@@ -9,7 +9,7 @@ import { getPersonalAccountId } from '@/services/account/verify';
 import { z } from 'zod';
 import { revalidatePath } from 'next/cache';
 import { brandCreationSchema } from '@/services/manage/accounts/schema';
-import { activeAccessWhere, ensureAccessAsset, ensureAccessMember } from '@/services/access-model';
+import { ensureAccessAsset, ensureAccessMember } from '@/services/access-model';
 import { logActivity } from '@/services/log-actions';
 import { activityAction } from '@/services/activity-action';
 import { requireAnyPermission404 } from '@/services/account/permission-guards';
@@ -42,22 +42,19 @@ export async function getBrandAccounts(): Promise<BrandAccount[]> {
     if (!personalAccountId) return [];
 
     try {
-        const grants = await prisma.access.findMany({
+        const grants = await prisma.accessAccount.findMany({
             where: {
                 memberAccountId: personalAccountId,
-                roleId: BRAND_OWNER_ROLE_ID,
-                assetAccountId: { not: null },
+                role: 'administrator',
                 parentGroup: { type: 'brand' },
-                ...activeAccessWhere(),
             },
-            select: { parentAccountId: true },
+            select: { assetAccountId: true },
         });
 
         if (grants.length === 0) return [];
 
         const brandAccountIds = grants
-            .map((g) => g.assetAccountId)
-            .filter((id): id is string => Boolean(id));
+            .map((g) => g.assetAccountId);
 
         const brandAccountsData = await prisma.account.findMany({
             where: {
@@ -211,14 +208,14 @@ export async function createBrandAccount(
                 childAccountId: account.id,
             });
 
-            await tx.access.create({
+            await tx.accessAccount.create({
                 data: {
                     memberId: member.id,
                     memberAccountId: ownerAccountId,
                     assetId: asset.id,
                     assetAccountId: account.id,
-                    parentAccountId: group.id,
-                    roleId: BRAND_OWNER_ROLE_ID,
+                    parentId: group.id,
+                    role: 'administrator',
                 },
             });
 

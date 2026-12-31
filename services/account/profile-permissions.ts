@@ -147,11 +147,10 @@ export async function hasProfileDisplayPermission(
   }
 
   if (action === 'view') {
-    const accountAccess = await prisma.access.findFirst({
+    const accountAccess = await prisma.accessAccount.findFirst({
       where: {
         memberAccountId: personalAccountId,
         assetAccountId: targetAccountId,
-        status: 'active',
       },
       select: { id: true },
     });

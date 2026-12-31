@@ -952,6 +952,13 @@ export async function updateDirectMemberAccess(input: {
             assetId: asset.id,
           },
         });
+        await tx.accessAccount.deleteMany({
+          where: {
+            parentId: accountId,
+            memberAccountId: input.memberAccountId,
+            assetId: asset.id,
+          },
+        });
 
         if (customRoleIds.length > 0) {
           await tx.rolePermission.deleteMany({
@@ -1030,14 +1037,23 @@ export async function removeDirectMemberRole(input: {
   }
 
   try {
-    const removed = await prisma.access.deleteMany({
-      where: {
-        id: input.accessId,
-        parentAccountId: accessContext.selectedProfile,
-        memberAccountId: input.memberAccountId,
-      },
-    });
-    if (removed.count === 0) return { success: false, error: 'Role assignment not found.' };
+    const [removedAccess, removedAccountAccess] = await prisma.$transaction([
+      prisma.access.deleteMany({
+        where: {
+          id: input.accessId,
+          parentAccountId: accessContext.selectedProfile,
+          memberAccountId: input.memberAccountId,
+        },
+      }),
+      prisma.accessAccount.deleteMany({
+        where: {
+          id: input.accessId,
+          parentId: accessContext.selectedProfile,
+          memberAccountId: input.memberAccountId,
+        },
+      }),
+    ]);
+    if (removedAccess.count + removedAccountAccess.count === 0) return { success: false, error: 'Role assignment not found.' };
 
     await logActivity(accessContext.selectedProfile, `Removed direct role assignment ${input.accessId} for ${input.memberAccountId}`, 'Success');
     revalidatePath('/access');
@@ -1130,6 +1146,9 @@ export async function removeDirectAccountAsset(input: {
 
       await tx.access.deleteMany({
         where: { parentAccountId: asset.parentAccountId, assetId: input.assetId },
+      });
+      await tx.accessAccount.deleteMany({
+        where: { parentId: asset.parentAccountId, assetId: input.assetId },
       });
       const removedAsset = await tx.asset.deleteMany({
         where: { id: input.assetId, parentAccountId: asset.parentAccountId, childAccountId: asset.childAccountId },
@@ -1245,6 +1264,9 @@ export async function removeDirectMember(
             memberAccountId,
             parentAccountId: accessTo,
           },
+        });
+        await tx.accessAccount.deleteMany({
+          where: { memberAccountId, parentId: accessTo },
         });
       }
       return removedMember;

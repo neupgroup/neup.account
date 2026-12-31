@@ -250,6 +250,39 @@ export async function ensureAccessGrant(tx: Tx, input: AccessGrantInput) {
     role: normalizedInput.memberRole,
   });
   const asset = await ensureAccessAsset(tx, normalizedInput as ParentRef & AssetChildRef);
+  if (input.childAccountId) {
+    const role = await tx.role.findUnique({ where: { id: normalizedInput.roleId }, select: { name: true } });
+    const normalizedRoleName = role?.name?.toLowerCase() ?? '';
+    const accountRole = normalizedRoleName.includes('admin') || normalizedRoleName.includes('owner') || normalizedRoleName.includes('root')
+      ? 'administrator'
+      : normalizedRoleName.includes('manager')
+        ? 'manager'
+        : 'viewer';
+    const existingAccountGrant = await tx.accessAccount.findFirst({
+      where: {
+        memberId: member.id,
+        memberAccountId: normalizedInput.memberAccountId,
+        assetId: asset.id,
+        assetAccountId: input.childAccountId,
+        parentId: normalizedInput.parentAccountId,
+        role: accountRole,
+      },
+      select: { id: true },
+    });
+    if (existingAccountGrant) return existingAccountGrant;
+    return tx.accessAccount.create({
+      data: {
+        memberId: member.id,
+        memberAccountId: normalizedInput.memberAccountId,
+        assetId: asset.id,
+        assetAccountId: input.childAccountId,
+        parentId: normalizedInput.parentAccountId,
+        role: accountRole,
+      },
+      select: { id: true },
+    });
+  }
+
   const existing = await tx.access.findFirst({
     where: {
       memberId: member.id,
@@ -269,7 +302,6 @@ export async function ensureAccessGrant(tx: Tx, input: AccessGrantInput) {
       memberId: member.id,
       memberAccountId: normalizedInput.memberAccountId,
       assetId: asset.id,
-      assetAccountId: input.childAccountId ?? null,
       assetConnectionId: input.childConnectionId ?? null,
       parentAccountId: normalizedInput.parentAccountId,
       roleId: normalizedInput.roleId,

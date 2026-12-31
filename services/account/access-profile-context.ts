@@ -66,11 +66,10 @@ async function hasActiveAccountManagementGrant(
 ): Promise<boolean> {
   if (signedInProfile === targetProfile) return true;
 
-  const grant = await prisma.access.findFirst({
+  const grant = await prisma.accessAccount.findFirst({
     where: {
       memberAccountId: signedInProfile,
       assetAccountId: targetProfile,
-      status: 'active',
     },
     select: { id: true },
   });

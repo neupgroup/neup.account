@@ -475,7 +475,7 @@ model AccessAccount {
   @@index([memberId], map: "access_account_member_id_idx")
   @@index([memberAccountId], map: "access_account_member_account_id_idx")
   @@index([parentId], map: "access_account_parent_id_idx")
-  @@map("access_account")
+  @@map("access_accounts")
 }
 
 model AccessApplication {
@@ -495,7 +495,7 @@ model AccessApplication {
   @@index([memberId], map: "access_application_member_id_idx")
   @@index([parentId], map: "access_application_parent_id_idx")
   @@index([roleId], map: "access_application_role_id_idx")
-  @@map("access_application")
+  @@map("access_applications")
 }
 
 model AccessConnection {

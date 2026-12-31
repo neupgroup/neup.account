@@ -86,7 +86,6 @@ import {
   getApplicationViewGroupIdsForAccount,
   canActorManageGroup,
   createApplicationSchema,
-  extractPermissionNames,
   getApplicationAuthorization,
   getApplicationRoleGrantsForAccount,
   getCurrentScopedApplicationPermissionNames,
@@ -97,7 +96,6 @@ import {
   normalizeEndpoints,
   normalizePolicies,
   normalizeText,
-  ownerRoleKeys,
   reserveAvailableApplicationId,
   resolveApplicationCreateOwnerAccountId,
   resolveApplicationAccessForAccount,
@@ -109,6 +107,7 @@ import {
   tokenFieldSet,
   updateApplicationStatusSchema,
 } from '@/services/applications/manage-shared';
+import { applicationRolePermissions } from '@/services/applications/access-roles';
 import {
   canCurrentAccountClearApplicationDevLogs,
   canCurrentAccountDeleteApplication,
@@ -359,6 +358,7 @@ export async function createManagedApplication(input: { name: string; appId: str
         childApplicationId: createdApp.id,
         accessApplicationId: createdApp.id,
         roleId: 'application.owner',
+        applicationRole: 'administrator',
         details: {
           permissions: permissions.map((permission) => ({
             id: permission.id,
@@ -401,9 +401,7 @@ export async function getManagedApplications(): Promise<Array<{ id: string; name
       createdAt: Date;
       appSecret: string | null;
       status: string | null;
-      roleId: string;
-      roleName: string | null;
-      rolePermissions: Prisma.JsonValue | null;
+      role: string;
     }>>(Prisma.sql`
       SELECT
         application.id,
@@ -412,9 +410,7 @@ export async function getManagedApplications(): Promise<Array<{ id: string; name
         application.created_at AS "createdAt",
         application.app_secret AS "appSecret",
         application.status,
-        access_row.role_id AS "roleId",
-        roles.name AS "roleName",
-        roles.permissions AS "rolePermissions"
+        access_row.role::text AS "role"
       FROM access_applications AS access_row
       JOIN members AS access_member
         ON access_member.id = access_row.member_id
@@ -422,8 +418,6 @@ export async function getManagedApplications(): Promise<Array<{ id: string; name
         AND access_member.status = 'active'
       JOIN application
         ON application.id = access_row.application_id
-      JOIN roles
-        ON roles.id = access_row.role_id
       WHERE access_member.account_id = ${accountId}
       ORDER BY application.created_at DESC, access_row.id DESC
     `);
@@ -440,12 +434,9 @@ export async function getManagedApplications(): Promise<Array<{ id: string; name
     }>();
 
     for (const row of accessRows) {
-      const normalizedCandidates = [row.roleId, row.roleName]
-        .filter((value): value is string => typeof value === 'string')
-        .map((value) => value.trim().toLowerCase());
-      const isOwner = normalizedCandidates.some((role) => ownerRoleKeys.has(role));
+      const isOwner = row.role === 'administrator';
       const canView = isOwner || hasAnyPermissionName(
-        new Set(extractPermissionNames(row.rolePermissions)),
+        new Set(applicationRolePermissions(row.role as import('@neup/core/database/prisma').AccessApplicationRole)),
         permissionNames,
       );
       if (!canView) continue;

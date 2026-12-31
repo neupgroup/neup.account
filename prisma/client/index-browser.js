@@ -393,7 +393,7 @@ exports.Prisma.AccessApplicationScalarFieldEnum = {
   applicationId: 'applicationId',
   memberId: 'memberId',
   parentId: 'parentId',
-  roleId: 'roleId'
+  role: 'role'
 };
 
 exports.Prisma.AccessConnectionScalarFieldEnum = {
@@ -557,6 +557,26 @@ exports.AccessAccountRole = exports.$Enums.AccessAccountRole = {
   ownerSelf: 'ownerSelf',
   ownerDependent: 'ownerDependent',
   guardian: 'guardian'
+};
+
+exports.AccessApplicationRole = exports.$Enums.AccessApplicationRole = {
+  administrator: 'administrator',
+  manager: 'manager',
+  developerAdministrator: 'developerAdministrator',
+  developerManager: 'developerManager',
+  developer: 'developer',
+  analyst: 'analyst',
+  reporter: 'reporter',
+  userAdministrator: 'userAdministrator',
+  userManager: 'userManager',
+  userReporter: 'userReporter',
+  planAdministrator: 'planAdministrator',
+  planManager: 'planManager',
+  planReporter: 'planReporter',
+  financeAdministrator: 'financeAdministrator',
+  financeManager: 'financeManager',
+  financeReporter: 'financeReporter',
+  viewer: 'viewer'
 };
 
 exports.TargetType = exports.$Enums.TargetType = {

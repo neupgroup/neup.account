@@ -244,22 +244,15 @@ async function getSubbrandAssets(): Promise<SelectableAsset[]> {
       where: {
         parentAccountId: activeAccountId,
         status: 'active',
-        account: {
-        accountType: { in: ['branch', 'subbrand'] },
-        },
       },
-      select: {
-        account: {
-          select: {
-            id: true,
-            displayName: true,
-            neupIds: { where: { isPrimary: true }, select: { id: true } },
-          },
-        },
-      },
+      select: { accountId: true },
+    });
+    const accounts = await prisma.account.findMany({
+      where: { id: { in: memberships.map((membership) => membership.accountId) }, accountType: { in: ['branch', 'subbrand'] } },
+      select: { id: true, displayName: true, neupIds: { where: { isPrimary: true }, select: { id: true } } },
     });
 
-    return memberships.map(({ account }) => ({
+    return accounts.map((account) => ({
       assetId: account.id,
       name: account.displayName || 'Unnamed Subbrand',
       assetType: 'subbrand_account',
@@ -281,8 +274,8 @@ async function getApplicationAssets(): Promise<SelectableAsset[]> {
 
     const grants = await prisma.accessApplication.findMany({
       where: {
-        roleId: 'application.owner',
-        member: { accountId },
+        role: 'administrator',
+        member: { individualProfile: { accountId } },
       },
       select: {
         applicationId: true,
@@ -366,6 +359,12 @@ export async function getSelectableAssets(
 
 import { revalidatePath } from 'next/cache';
 import { logActivity } from '@/services/log-actions';
+
+const APPLICATION_ACCESS_ROLE_NAMES = [
+  'administrator', 'manager', 'developerAdministrator', 'developerManager', 'developer', 'analyst', 'reporter',
+  'userAdministrator', 'userManager', 'userReporter', 'planAdministrator', 'planManager', 'planReporter',
+  'financeAdministrator', 'financeManager', 'financeReporter', 'viewer',
+] as const;
 import { ensureAccessAsset, ensureAccessMember, extractRolePermissionNames } from '@/services/access-model';
 
 const DIRECT_CUSTOM_ROLE_PREFIX = 'account.access.';
@@ -519,14 +518,8 @@ export async function getApplicationAccessAssignmentOptions(
   });
   if (!application) return { roles: [] };
 
-  const roles = await prisma.role.findMany({
-    where: { appId: application.id },
-    select: { id: true, name: true, description: true },
-    orderBy: [{ name: 'asc' }],
-  });
-
   return {
-    roles: roles.map((role) => ({ id: role.id, name: role.name, description: role.description ?? undefined })),
+    roles: APPLICATION_ACCESS_ROLE_NAMES.map((role) => ({ id: role, name: role, description: undefined })),
   };
 }
 
@@ -546,6 +539,9 @@ export async function updateApplicationMemberAccess(input: {
   const memberAccountIds = Array.from(new Set(assignments.map((assignment) => assignment.memberAccountId)));
   const roleIds = Array.from(new Set(assignments.flatMap((assignment) => assignment.roleIds)));
   if (memberAccountIds.length === 0) return { success: false, error: 'No active group members were provided.' };
+  if (roleIds.some((role) => !APPLICATION_ACCESS_ROLE_NAMES.includes(role as (typeof APPLICATION_ACCESS_ROLE_NAMES)[number]))) {
+    return { success: false, error: 'One or more selected application access roles are invalid.' };
+  }
 
   try {
     const parentGroupId = await getGroupIdForAccount(input.selectedAccountId);
@@ -557,7 +553,7 @@ export async function updateApplicationMemberAccess(input: {
     });
     if (!application) return { success: false, error: 'Application not found for this group.' };
 
-    const [members, roles] = await Promise.all([
+    const [members] = await Promise.all([
       prisma.member.findMany({
         where: {
           parentAccountId: parentGroupId,
@@ -566,13 +562,8 @@ export async function updateApplicationMemberAccess(input: {
         },
         select: { id: true, accountId: true },
       }),
-      prisma.role.findMany({
-        where: { id: { in: roleIds }, appId: application.id },
-        select: { id: true },
-      }),
     ]);
     if (members.length !== memberAccountIds.length) return { success: false, error: 'One or more selected members are no longer active in this group.' };
-    if (roles.length !== roleIds.length) return { success: false, error: 'One or more selected roles do not belong to this application.' };
 
     const membersByAccountId = new Map(members.map((member) => [member.accountId, member]));
     const targetMemberships = await prisma.member.findMany({
@@ -599,7 +590,7 @@ export async function updateApplicationMemberAccess(input: {
         await tx.accessApplication.deleteMany({
           where: {
             applicationId: application.id,
-            parentId: parentGroup.id,
+            parentId: parentGroupId,
             memberId: member.id,
           },
         });
@@ -607,9 +598,9 @@ export async function updateApplicationMemberAccess(input: {
           await tx.accessApplication.createMany({
             data: assignment.roleIds.map((roleId) => ({
               applicationId: application.id,
-              parentId: parentGroup.id,
+            parentId: parentGroupId,
               memberId: member.id,
-              roleId,
+              role: roleId as import('@neup/core/database/prisma').AccessApplicationRole,
             })),
             skipDuplicates: true,
           });

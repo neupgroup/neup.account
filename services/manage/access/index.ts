@@ -301,12 +301,11 @@ export async function getDirectMemberDetail(
         : prisma.accessApplication.findMany({
             where: {
               parentId: parentGroupId,
-              member: { accountId: memberAccountId },
+              member: { individualProfile: { accountId: memberAccountId } },
             },
             select: {
               id: true,
-              roleId: true,
-              role: { select: { name: true, description: true } },
+              role: true,
               application: { select: { name: true, icon: true } },
             },
           }),
@@ -357,9 +356,9 @@ export async function getDirectMemberDetail(
         }),
         ...applicationGrants.map((grant) => ({
           accessId: grant.id,
-          roleId: grant.roleId,
-          roleName: grant.role?.name ?? grant.roleId,
-          roleDescription: grant.role?.description ?? undefined,
+          roleId: grant.role,
+          roleName: grant.role,
+          roleDescription: undefined,
           resourceType: 'application' as const,
           resourceName: grant.application.name,
           resourceImage: grant.application.icon ?? undefined,

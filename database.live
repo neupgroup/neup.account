@@ -379,10 +379,10 @@ Fields:
 > application_id: String, not nullable, references application.id;
 > member_id: String, not nullable, references members.id;
 > parent_id: UUID, not nullable, references groups.id;
-> role_id: String, not nullable, references roles.id;
+> role: enum(administrator, manager, developerAdministrator, developerManager, developer, analyst, reporter, userAdministrator, userManager, userReporter, planAdministrator, planManager, planReporter, financeAdministrator, financeManager, financeReporter, viewer);
 .. (parent_id, member_id) references members(parent_id, id);
-.. unique (application_id, member_id, parent_id, role_id);
-.. full indexes on application_id, member_id, parent_id, and role_id;
+.. unique (application_id, member_id, parent_id, role);
+.. full indexes on application_id, member_id, and parent_id;
 
 Table: access_connections, Model: AccessConnection
 Fields:

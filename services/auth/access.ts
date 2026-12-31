@@ -1,6 +1,7 @@
 import prisma from '@neup/core/database/prisma';
 import { logError } from '@/services/error-logger';
 import { cleanupExpiredAccessModel, ensureAccessGrant, extractRolePermissionNames } from '@/services/access-model';
+import { applicationRolePermissions } from '@/services/applications/access-roles';
 
 /*
 ::neup.documentation::auth-access-service
@@ -94,20 +95,13 @@ export async function bridgeGetAuthAccess(input: {
     const accessRows = await prisma.accessApplication.findMany({
       where: {
         applicationId: resolvedAppId,
-        member: { accountId: aid },
+        member: { individualProfile: { accountId: aid } },
       },
-      select: {
-        roleId: true,
-        role: {
-          select: {
-            permissions: true,
-          },
-        },
-      },
+      select: { role: true },
     });
 
-    const roles = Array.from(new Set(accessRows.map((row) => row.roleId)));
-    const permissions = Array.from(new Set(accessRows.flatMap((row) => extractRolePermissionNames(row.role.permissions))));
+    const roles = Array.from(new Set(accessRows.map((row) => row.role)));
+    const permissions = Array.from(new Set(accessRows.flatMap((row) => applicationRolePermissions(row.role))));
 
     return {
       status: 200,
@@ -229,9 +223,9 @@ export async function bridgeUpdateAuthAccess(input: Record<string, any>): Promis
       if (removeRoles.length > 0) {
         await tx.accessApplication.deleteMany({
           where: {
-            roleId: { in: removeRoles },
+            role: { in: removeRoles as import('@neup/core/database/prisma').AccessApplicationRole[] },
             applicationId: appId,
-            member: { accountId: recipientId },
+            member: { individualProfile: { accountId: recipientId } },
           },
         });
       }
@@ -243,6 +237,7 @@ export async function bridgeUpdateAuthAccess(input: Record<string, any>): Promis
           childApplicationId: appId,
           accessApplicationId: appId,
           roleId,
+          applicationRole: roleId as import('@neup/core/database/prisma').AccessApplicationRole,
         });
       }
     });

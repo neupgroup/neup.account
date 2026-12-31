@@ -579,31 +579,15 @@ export async function getApplicationUsersPaginated(params: {
         prisma.accessApplication.findMany({
           where: {
             applicationId: appId,
-            role: {
-              appId,
-              OR: [
-                {
-                  id: {
-                    equals: roleFilter,
-                    mode: 'insensitive',
-                  },
-                },
-                {
-                  name: {
-                    equals: roleFilter,
-                    mode: 'insensitive',
-                  },
-                },
-              ],
-            },
+            role: roleFilter as import('@neup/core/database/prisma').AccessApplicationRole,
           },
-          select: { member: { select: { accountId: true } } },
+          select: { member: { select: { individualProfile: { select: { accountId: true } } } } },
         }),
       ]);
 
       const matchingAccountIds = Array.from(new Set([
         ...directRoleConnections.map((row) => row.memberAccountId),
-        ...grantedRoleAccessRows.map((row) => row.member.accountId),
+        ...grantedRoleAccessRows.map((row) => row.member.individualProfile.accountId),
       ]));
 
       if (!applyAccountIdFilter(matchingAccountIds)) {
@@ -752,8 +736,7 @@ export async function getApplicationUserConnectionDetails(params: {
 
     if (!row) return null;
 
-    const [connectionAccessRows, applicationAccessRows] = await Promise.all([
-      prisma.access.findMany({
+    const connectionAccessRows = await prisma.access.findMany({
         where: {
           memberAccountId: row.accountId,
           parentAccountId: row.accountId,
@@ -761,13 +744,8 @@ export async function getApplicationUserConnectionDetails(params: {
           ...activeAccessWhere(),
         },
         select: { roleId: true, role: { select: { appId: true, scopeFor: true, scopeLevel: true } } },
-      }),
-      prisma.accessApplication.findMany({
-        where: { applicationId: params.appId, member: { accountId: row.accountId } },
-        select: { roleId: true, role: { select: { appId: true, scopeFor: true, scopeLevel: true } } },
-      }),
-    ]);
-    const accessRows = [...connectionAccessRows, ...applicationAccessRows];
+    });
+    const accessRows = connectionAccessRows;
 
     const roleIds = Array.from(
       new Set(
@@ -946,8 +924,7 @@ export async function assignApplicationConnectionRole(input: {
       return { success: false, error: 'One or more selected roles cannot be assigned from this page.' };
     }
 
-    const [connectionAssignedRows, applicationAssignedRows] = await Promise.all([
-      prisma.access.findMany({
+    const connectionAssignedRows = await prisma.access.findMany({
         where: {
           memberAccountId: connection.accountId,
           parentAccountId: connection.accountId,
@@ -955,13 +932,8 @@ export async function assignApplicationConnectionRole(input: {
           ...activeAccessWhere(),
         },
         select: { roleId: true, role: { select: { scopeFor: true, scopeLevel: true, appId: true, acquisitionType: true, approvalPolicy: true } } },
-      }),
-      prisma.accessApplication.findMany({
-        where: { applicationId: input.appId, member: { accountId: connection.accountId } },
-        select: { roleId: true, role: { select: { scopeFor: true, scopeLevel: true, appId: true, acquisitionType: true, approvalPolicy: true } } },
-      }),
-    ]);
-    const existingAssignedRows = [...connectionAssignedRows, ...applicationAssignedRows];
+    });
+    const existingAssignedRows = connectionAssignedRows;
 
     const currentAssignableRoleIds = Array.from(
       new Set(
@@ -1012,13 +984,6 @@ export async function assignApplicationConnectionRole(input: {
             roleId: { in: roleIdsToRemove },
           },
         });
-        await tx.accessApplication.deleteMany({
-          where: {
-            applicationId: input.appId,
-            member: { accountId: connection.accountId },
-            roleId: { in: roleIdsToRemove },
-          },
-        });
       }
 
       for (const roleId of roleIdsToAdd) {
@@ -1028,6 +993,7 @@ export async function assignApplicationConnectionRole(input: {
           childApplicationId: input.appId,
           accessApplicationId: input.appId,
           roleId,
+          applicationRole: 'viewer',
           details: {
             connectionId: connection.id,
             source: 'assignApplicationConnectionRole',

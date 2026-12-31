@@ -1,5 +1,6 @@
 import prisma from '@neup/core/database/prisma';
 import { Prisma } from '@neup/core/database/prisma';
+import type { AccessApplicationRole } from '@neup/core/database/prisma';
 
 /**
  * ::neup.documentation::access-model-module
@@ -34,6 +35,7 @@ type AccessGrantChildRef = AssetChildRef | { childApplicationId: string; childAc
 export type AccessGrantInput = ParentRef & AccessGrantChildRef & {
   memberAccountId: string;
   roleId: string;
+  applicationRole?: AccessApplicationRole;
   memberRole?: TeamMemberRole;
   accessApplicationId?: string | null;
   isTemporary?: Date | null;
@@ -223,11 +225,11 @@ export async function ensureAccessGrant(tx: Tx, input: AccessGrantInput) {
     });
     return tx.accessApplication.upsert({
       where: {
-        applicationId_memberId_parentId_roleId: {
+        applicationId_memberId_parentId_role: {
           applicationId: input.accessApplicationId,
           memberId: member.id,
           parentId: parentGroup.id,
-          roleId: input.roleId,
+          role: input.applicationRole ?? 'viewer',
         },
       },
       update: {},
@@ -235,7 +237,7 @@ export async function ensureAccessGrant(tx: Tx, input: AccessGrantInput) {
         applicationId: input.accessApplicationId,
         memberId: member.id,
         parentId: parentGroup.id,
-        roleId: input.roleId,
+        role: input.applicationRole ?? 'viewer',
       },
       select: { id: true },
     });
@@ -257,11 +259,11 @@ export async function ensureAccessGrant(tx: Tx, input: AccessGrantInput) {
 
     return tx.accessApplication.upsert({
       where: {
-        applicationId_memberId_parentId_roleId: {
+        applicationId_memberId_parentId_role: {
           applicationId,
           memberId: member.id,
           parentId: application.groupId,
-          roleId: input.roleId,
+          role: input.applicationRole ?? 'viewer',
         },
       },
       update: {},
@@ -269,7 +271,7 @@ export async function ensureAccessGrant(tx: Tx, input: AccessGrantInput) {
         applicationId,
         memberId: member.id,
         parentId: application.groupId,
-        roleId: input.roleId,
+        role: input.applicationRole ?? 'viewer',
       },
       select: { id: true },
     });

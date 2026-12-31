@@ -203,10 +203,10 @@ export async function getApplicationAccessPageData(
           where: {
             parentId: app.groupId,
             applicationId: app.id,
-            member: { accountId: personalAccountId },
+            member: { individualProfile: { accountId: personalAccountId } },
           },
           select: {
-            roleId: true,
+            role: true,
           },
         });
 
@@ -216,20 +216,20 @@ export async function getApplicationAccessPageData(
           where: {
             parentId: app.groupId,
             applicationId: app.id,
-            member: { accountId: { not: personalAccountId } },
+            member: { individualProfile: { accountId: { not: personalAccountId } } },
           },
           select: {
-            member: { select: { accountId: true } },
-            roleId: true,
+            member: { select: { individualProfile: { select: { accountId: true } } } },
+            role: true,
           },
         });
 
         // Group outbound grants by target account
         const granteeMap = new Map<string, string[]>();
         for (const g of outboundGrants) {
-          const granteeAccountId = g.member.accountId;
+          const granteeAccountId = g.member.individualProfile.accountId;
           if (!granteeMap.has(granteeAccountId)) granteeMap.set(granteeAccountId, []);
-          granteeMap.get(granteeAccountId)!.push(g.roleId);
+          granteeMap.get(granteeAccountId)!.push(g.role);
         }
 
         // Resolve display names for grantees
@@ -247,14 +247,10 @@ export async function getApplicationAccessPageData(
         );
 
         // Roles available on this app
-        const availableRoles = await prisma.role.findMany({
-          where: { appId: app.id },
-          select: { id: true, name: true, description: true },
-          orderBy: { name: 'asc' },
-        });
+        const availableRoles = APPLICATION_ACCESS_ROLE_OPTIONS;
 
-        const myRoleRows = myGrants.map((g) => ({ roleId: g.roleId }));
-        const isOwner = myRoleRows.some((g) => g.roleId === 'application.owner');
+        const myRoleRows = myGrants.map((g) => ({ roleId: g.role }));
+        const isOwner = myRoleRows.some((g) => g.roleId === 'administrator');
 
         return {
           id: app.id,
@@ -338,10 +334,10 @@ export async function getConnectionPageData(
               parentId: application.groupId,
               applicationId: application.id,
             })),
-            member: { accountId: { not: accountId } },
+            member: { individualProfile: { accountId: { not: accountId } } },
           },
           select: {
-            member: { select: { accountId: true } },
+            member: { select: { individualProfile: { select: { accountId: true } } } },
             applicationId: true,
           },
         })
@@ -351,7 +347,7 @@ export async function getConnectionPageData(
     for (const row of accessRows) {
       const appId = row.applicationId;
       const memberIds = memberIdsByApplication.get(appId) ?? new Set<string>();
-      memberIds.add(row.member.accountId);
+      memberIds.add(row.member.individualProfile.accountId);
       memberIdsByApplication.set(appId, memberIds);
     }
 
@@ -429,31 +425,16 @@ export async function getConnectionDetail(
         applicationId: connection.application.id,
       },
       select: {
-        member: {
-          select: {
-            accountId: true,
-            individualProfile: { select: { account: { select: { id: true, displayName: true, displayImage: true } } } },
-          },
-        },
-        role: {
-          select: {
-            id: true,
-            name: true,
-            description: true,
-          },
-        },
+        member: { select: { individualProfile: { select: { accountId: true, account: { select: { id: true, displayName: true, displayImage: true } } } } } },
+        role: true,
       },
       }),
-      prisma.role.findMany({
-        where: { appId: connection.application.id },
-        select: { id: true, name: true, description: true },
-        orderBy: { name: 'asc' },
-      }),
+      Promise.resolve(APPLICATION_ACCESS_ROLE_OPTIONS),
     ]);
 
     const memberMap = new Map<string, ConnectionAccessMember>();
     for (const row of accessRows) {
-      const memberAccountId = row.member.accountId;
+      const memberAccountId = row.member.individualProfile.accountId;
       if (!memberAccountId) continue;
 
       const displayName =
@@ -461,11 +442,7 @@ export async function getConnectionDetail(
         memberAccountId;
 
       const existing = memberMap.get(memberAccountId);
-      const roles = [{
-        roleId: row.role.id,
-        roleName: row.role.name ?? row.role.id,
-        roleDescription: row.role.description ?? null,
-      }];
+      const roles = [{ roleId: row.role, roleName: row.role, roleDescription: null }];
 
       if (existing) {
         const merged = new Map(existing.roles.map((role) => [role.roleId, role]));
@@ -618,8 +595,14 @@ const assignSchema = z.object({
   appId: z.string().min(1),
   connectionId: z.string().min(1).optional(),
   memberId: z.string().min(1),
-  roleIds: z.array(z.string().min(1)).min(1, 'Select at least one role.'),
+  roleIds: z.array(z.enum(['administrator', 'manager', 'developerAdministrator', 'developerManager', 'developer', 'analyst', 'reporter', 'userAdministrator', 'userManager', 'userReporter', 'planAdministrator', 'planManager', 'planReporter', 'financeAdministrator', 'financeManager', 'financeReporter', 'viewer'])).min(1, 'Select at least one role.'),
 });
+
+const APPLICATION_ACCESS_ROLE_OPTIONS = [
+  'administrator', 'manager', 'developerAdministrator', 'developerManager', 'developer', 'analyst', 'reporter',
+  'userAdministrator', 'userManager', 'userReporter', 'planAdministrator', 'planManager', 'planReporter',
+  'financeAdministrator', 'financeManager', 'financeReporter', 'viewer',
+].map((id) => ({ id, name: id, description: null }));
 
 export async function assignAppAccessToAccount(input: {
   appId: string;
@@ -645,7 +628,7 @@ export async function assignAppAccessToAccount(input: {
   }
 
   try {
-    const [app, existingConnection, roles, teamMembershipStatus] = await Promise.all([
+    const [app, existingConnection, teamMembershipStatus] = await Promise.all([
       prisma.application.findUnique({
         where: { id: appId },
         select: { id: true, name: true, groupId: true },
@@ -653,10 +636,6 @@ export async function assignAppAccessToAccount(input: {
       prisma.connection.findUnique({
         where: { accountId_appId: { accountId: memberId, appId } },
         select: { id: true, status: true },
-      }),
-      prisma.role.findMany({
-        where: { appId, id: { in: roleIds } },
-        select: { id: true },
       }),
       getDirectTeamMembershipStatus(accessTo, memberId),
     ]);
@@ -673,16 +652,12 @@ export async function assignAppAccessToAccount(input: {
     if (teamMembershipStatus !== 'active') {
       return { success: false, error: 'Add this person to your team first before assigning application permissions.' };
     }
-    if (roles.length !== new Set(roleIds).size) {
-      return { success: false, error: 'One or more selected roles are not valid for this application.' };
-    }
-
     await prisma.$transaction(async (tx) => {
       await cleanupExpiredAccessModel(tx);
 
       await tx.accessApplication.deleteMany({
         where: {
-          member: { accountId: memberId },
+          member: { individualProfile: { accountId: memberId } },
           applicationId: appId,
         },
       });
@@ -694,6 +669,7 @@ export async function assignAppAccessToAccount(input: {
           childApplicationId: appId,
           accessApplicationId: appId,
           roleId,
+          applicationRole: roleId as import('@neup/core/database/prisma').AccessApplicationRole,
         });
       }
     });

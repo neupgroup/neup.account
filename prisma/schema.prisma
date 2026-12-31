@@ -483,18 +483,16 @@ model AccessApplication {
   applicationId String @map("application_id")
   memberId      String @map("member_id")
   parentId      String @map("parent_id") @db.Uuid
-  roleId        String @map("role_id")
+  role          AccessApplicationRole
 
   application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade, map: "access_application_application_id_fkey")
   member      Member      @relation(fields: [parentId, memberId], references: [parentAccountId, id], onDelete: Cascade, map: "access_application_parent_id_member_id_fkey")
   parentGroup Group       @relation(fields: [parentId], references: [id], onDelete: Cascade, map: "access_application_parent_id_fkey")
-  role        Role        @relation(fields: [roleId], references: [id], onDelete: Cascade, map: "access_application_role_id_fkey")
 
-  @@unique([applicationId, memberId, parentId, roleId], map: "access_application_application_member_parent_role_key")
+  @@unique([applicationId, memberId, parentId, role], map: "access_application_application_member_parent_role_key")
   @@index([applicationId], map: "access_application_application_id_idx")
   @@index([memberId], map: "access_application_member_id_idx")
   @@index([parentId], map: "access_application_parent_id_idx")
-  @@index([roleId], map: "access_application_role_id_idx")
   @@map("access_applications")
 }
 
@@ -618,6 +616,28 @@ enum AccessAccountRole {
   @@map("access_account_role")
 }
 
+enum AccessApplicationRole {
+  administrator
+  manager
+  developerAdministrator
+  developerManager
+  developer
+  analyst
+  reporter
+  userAdministrator
+  userManager
+  userReporter
+  planAdministrator
+  planManager
+  planReporter
+  financeAdministrator
+  financeManager
+  financeReporter
+  viewer
+
+  @@map("access_application_role")
+}
+
 enum MemberAccessFor {
   account
   application
@@ -686,7 +706,6 @@ model Role {
   application            Application?        @relation(fields: [appId], references: [id])
   permissionMappings     RolePermission[]
   accessRows             Access[]
-  applicationAccessRows  AccessApplication[]
   connectionAccessRows   AccessConnection[]
   defaultForApplications Application[]       @relation("ApplicationDefaultRole")
 

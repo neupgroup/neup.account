@@ -3,6 +3,7 @@
 import prisma from '@neup/core/database/prisma';
 import { logError } from '@/services/error-logger';
 import { activeAccessWhere, extractRolePermissionNames } from '@/services/access-model';
+import { applicationRolePermissions } from '@/services/applications/access-roles';
 import { resolveNeupAccountPermissionCandidates } from '@/inapp/permissions/permission-catalog';
 
 /**
@@ -253,16 +254,11 @@ async function resolvePermissionSet(input: {
 	}
 	const resolvedPermissions = new Set<string>();
 
-	for (const grant of await prisma.access.findMany({
-		where: {
-			memberAccountId: input.accountId,
-			accessApplicationId: input.app,
-			...activeAccessWhere(),
-		},
-		select: { roleId: true, role: { select: { permissions: true } } },
+	for (const grant of await prisma.accessApplication.findMany({
+		where: { applicationId: input.app, member: { individualProfile: { accountId: input.accountId } } },
+		select: { role: true },
 	})) {
-		resolvedPermissions.add(normalizePermission(grant.roleId));
-		for (const permission of extractRolePermissionNames(grant.role.permissions)) {
+		for (const permission of applicationRolePermissions(grant.role)) {
 			resolvedPermissions.add(normalizePermission(permission));
 		}
 	}

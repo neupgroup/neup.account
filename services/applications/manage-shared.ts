@@ -80,6 +80,7 @@ import {
   type ApplicationAuthzConfig,
 } from '@/services/applications/authz-config';
 import { extractGenderFromDetails, resolveDisplayImage } from '@/inapp/display-image';
+import { applicationRolePermissions } from '@/services/applications/access-roles';
 
 export const servicePermissions = [
   permission('application.view.root', 'for_individual', 'service'),
@@ -490,25 +491,24 @@ export function normalizeEndpoints(value: unknown): ApplicationEndpointConfig {
 }
 
 export async function getApplicationRoleGrantsForAccount(accountId: string, appId: string): Promise<Array<{ roleId: string; roleName: string | null; permissions: unknown }>> {
-  const accessRows = await prisma.access.findMany({
+  const accessRows = await prisma.accessApplication.findMany({
     where: {
-      memberAccountId: accountId,
-      accessApplicationId: appId,
-      ...activeAccessWhere(),
+      applicationId: appId,
+      member: { individualProfile: { accountId } },
     },
     select: {
-      roleId: true,
-      role: { select: { name: true, permissions: true } },
+      role: true,
     },
   });
 
   return accessRows.map((row) => ({
-    roleId: row.roleId,
-    roleName: row.role.name,
-    permissions: row.role.permissions,
+    roleId: row.role,
+    roleName: row.role,
+    permissions: applicationRolePermissions(row.role),
   }));
 }
 
+/** Resolves fixed application access roles to the application permission names they grant. */
 /**
  * Function resolveApplicationAccessForAccount.
  */
@@ -529,7 +529,7 @@ export async function resolveApplicationAccessForAccount(accountId: string, appI
       grantedPermissions,
       getApplicationPermissionNames(APPLICATION_VIEW_BASES, ['public', 'managed']),
     );
-    const isOwner = roleRows.some((row) => ownerRoleKeys.has(row.roleId.trim().toLowerCase()));
+    const isOwner = roleRows.some((row) => row.roleId === 'administrator');
     const canEdit = permissionDrivenEdit || isOwner;
     const canView = canEdit || permissionDrivenView || isOwner;
 
@@ -580,5 +580,5 @@ export async function isApplicationOwnerForAccount(accountId: string, appId: str
 
   const ownerRoleRows = await getApplicationRoleGrantsForAccount(accountId, appId);
 
-  return ownerRoleRows.some((row) => ownerRoleKeys.has(row.roleId.trim().toLowerCase()));
+  return ownerRoleRows.some((row) => row.roleId === 'administrator');
 }

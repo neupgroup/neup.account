@@ -20,6 +20,7 @@ import {
 import {
   resolveNeupAccountPermissionCandidates,
 } from '@/inapp/permissions/permission-catalog';
+import { applicationRolePermissions } from '@/services/applications/access-roles';
 
 const servicePermissions = [
   permission('root.account.view', 'for_individual', 'service'),
@@ -181,6 +182,27 @@ async function queryAccessRoleRows(input: {
 }): Promise<RawAccessRoleRow[]> {
   const isAccountPermission = input.appId === 'neup.account';
   const targetAccountId = input.parentAccountId ?? input.memberAccountId;
+  if (!isAccountPermission) {
+    const applicationRows = await prisma.accessApplication.findMany({
+      where: {
+        applicationId: input.appId,
+        member: { individualProfile: { accountId: input.memberAccountId } },
+        ...(input.parentAccountId ? { parentId: input.parentAccountId } : {}),
+      },
+      select: { id: true, role: true },
+    });
+    return applicationRows.map((row) => ({
+      accessId: row.id,
+      accessType: 'acc_self',
+      status: 'active',
+      roleId: row.role,
+      roleName: row.role,
+      roleScopeForText: null,
+      roleScopeLevel: null,
+      rolePermissions: applicationRolePermissions(row.role) as Prisma.JsonValue,
+      expiresAt: null,
+    }));
+  }
   const accessRows = await prisma.$queryRaw<Array<{
     accessId: string;
     status: string;
@@ -208,23 +230,6 @@ async function queryAccessRoleRows(input: {
         AND access_row.asset_account_id = ${targetAccountId}
         AND access_row.parent_id::text = ${targetAccountId}
 
-      UNION ALL
-
-      SELECT
-        access_row.id,
-        'active'::text AS status,
-        access_row.role_id,
-        access_row.parent_id,
-        access_row.member_id
-      FROM access_applications AS access_row
-      JOIN members AS access_member
-        ON access_member.id = access_row.member_id
-        AND access_member.parent_id = access_row.parent_id
-        AND access_member.account_id = ${input.memberAccountId}
-        AND access_member.status = 'active'
-      WHERE NOT ${isAccountPermission}
-        AND access_row.application_id = ${input.appId}
-        AND (${input.parentAccountId ?? null}::text IS NULL OR access_row.parent_id::text = ${input.parentAccountId ?? null})
     )
     SELECT
       matching_access.id::text AS "accessId",

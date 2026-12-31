@@ -142,8 +142,8 @@ export async function assignOwnApplicationRole(input: {
           await tx.accessApplication.deleteMany({
             where: {
               applicationId: appId,
-              member: { accountId },
-              ...(publicRoleIds.length > 0 ? { roleId: { in: publicRoleIds } } : { roleId: '__none__' }),
+              member: { individualProfile: { accountId } },
+              role: { not: 'administrator' },
             },
           });
         }
@@ -154,6 +154,7 @@ export async function assignOwnApplicationRole(input: {
           childApplicationId: appId,
           accessApplicationId: appId,
           roleId: role.id,
+          applicationRole: 'viewer',
         });
 
         return { connectionId: connection.id, requestId: null as string | null };
@@ -163,16 +164,16 @@ export async function assignOwnApplicationRole(input: {
         ? await tx.accessApplication.findFirst({
             where: {
               applicationId: appId,
-              roleId: 'application.owner',
+              role: 'administrator',
             },
-            select: { member: { select: { accountId: true } } },
+            select: { member: { select: { individualProfile: { select: { accountId: true } } } } },
           })
         : null;
 
       const request = await tx.request.create({
         data: {
           senderId: accountId,
-          recipientId: requestTarget === 'owner' ? ownerGrant?.member.accountId ?? accountId : accountId,
+          recipientId: requestTarget === 'owner' ? ownerGrant?.member.individualProfile.accountId ?? accountId : accountId,
           action: 'applicationRoleRequest',
           type: 'applicationRoleRequest',
           data: {
@@ -252,10 +253,10 @@ export async function getUserApplicationAccess(appId: string): Promise<UserAppli
       }),
       prisma.accessApplication.findMany({
         where: {
-          member: { accountId },
+          member: { individualProfile: { accountId } },
           applicationId: appId,
         },
-        select: { roleId: true },
+        select: { role: true },
       }),
     ]);
 
@@ -264,7 +265,7 @@ export async function getUserApplicationAccess(appId: string): Promise<UserAppli
     }
 
     const connectionType: UserApplicationAccess['connectionType'] = isInternalApp(appId) ? 'internal' : 'external';
-    const permissions = Array.from(new Set(roleRows.map((r) => r.roleId)));
+    const permissions = Array.from(new Set(roleRows.map((r) => r.role)));
     const connectedOn = connection.connectedAt;
 
     return {
@@ -361,8 +362,8 @@ export async function addUserApplicationAccess(input: { appId: string; permissio
         await tx.accessApplication.deleteMany({
           where: {
             applicationId: appId,
-            member: { accountId },
-            ...(publicRoleIds.length > 0 ? { roleId: { in: publicRoleIds } } : { roleId: '__none__' }),
+            member: { individualProfile: { accountId } },
+            role: { not: 'administrator' },
           },
         });
       }
@@ -375,6 +376,7 @@ export async function addUserApplicationAccess(input: { appId: string; permissio
             childApplicationId: appId,
             accessApplicationId: appId,
             roleId: role.id,
+            applicationRole: 'viewer',
           });
         }
       }
@@ -386,9 +388,9 @@ export async function addUserApplicationAccess(input: { appId: string; permissio
           ? await tx.accessApplication.findFirst({
               where: {
                 applicationId: appId,
-                roleId: 'application.owner',
+                role: 'administrator',
               },
-              select: { member: { select: { accountId: true } } },
+              select: { member: { select: { individualProfile: { select: { accountId: true } } } } },
             })
           : null;
 
@@ -396,7 +398,7 @@ export async function addUserApplicationAccess(input: { appId: string; permissio
           await tx.request.create({
             data: {
               senderId: accountId,
-              recipientId: ownerGrant?.member.accountId ?? accountId,
+              recipientId: ownerGrant?.member.individualProfile.accountId ?? accountId,
               action: 'applicationRoleRequest',
               type: 'applicationRoleRequest',
               data: {
@@ -512,8 +514,8 @@ export async function updateUserApplicationPermissions(input: { appId: string; p
         await tx.accessApplication.deleteMany({
           where: {
             applicationId: appId,
-            member: { accountId },
-            ...(publicRoleIds.length > 0 ? { roleId: { in: publicRoleIds } } : { roleId: '__none__' }),
+            member: { individualProfile: { accountId } },
+            role: { not: 'administrator' },
           },
         });
       }
@@ -531,6 +533,7 @@ export async function updateUserApplicationPermissions(input: { appId: string; p
             childApplicationId: appId,
             accessApplicationId: appId,
             roleId: role.id,
+            applicationRole: 'viewer',
           });
         }
       }
@@ -546,9 +549,9 @@ export async function updateUserApplicationPermissions(input: { appId: string; p
           ? await tx.accessApplication.findFirst({
               where: {
                 applicationId: appId,
-                roleId: 'application.owner',
+                role: 'administrator',
               },
-              select: { member: { select: { accountId: true } } },
+              select: { member: { select: { individualProfile: { select: { accountId: true } } } } },
             })
           : null;
 
@@ -556,7 +559,7 @@ export async function updateUserApplicationPermissions(input: { appId: string; p
           await tx.request.create({
             data: {
               senderId: accountId,
-              recipientId: ownerGrant?.member.accountId ?? accountId,
+              recipientId: ownerGrant?.member.individualProfile.accountId ?? accountId,
               action: 'applicationRoleRequest',
               type: 'applicationRoleRequest',
               data: {

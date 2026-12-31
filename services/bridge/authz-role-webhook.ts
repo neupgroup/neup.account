@@ -352,17 +352,14 @@ async function handleRolePermission(operation: Operation, body: WebhookBody): Pr
 }
 
 async function handleAccountAccessGrant(operation: Operation, body: WebhookBody): Promise<NextResponse> {
+  const applicationRoles = ['administrator', 'manager', 'developerAdministrator', 'developerManager', 'developer', 'analyst', 'reporter', 'userAdministrator', 'userManager', 'userReporter', 'planAdministrator', 'planManager', 'planReporter', 'financeAdministrator', 'financeManager', 'financeReporter', 'viewer'] as const;
   switch (operation) {
     case 'insert': {
       if (!body.data || Array.isArray(body.data)) return err('Missing required field: `data` (object).', 400);
       const d = body.data;
-      if (!d.accessTo || !d.memberId || !d.roleId || !d.appId)
-        return err('Missing required fields: `accessTo`, `memberId`, `roleId`, `appId`.', 400);
-      const role = await prisma.role.findFirst({
-        where: { id: d.roleId as string, appId: d.appId as string },
-        select: { id: true, name: true, permissions: true },
-      });
-      if (!role) return err('Role not found for app.', 404);
+      if (!d.accessTo || !d.memberId || !d.role || !d.appId)
+        return err('Missing required fields: `accessTo`, `memberId`, `role`, `appId`.', 400);
+      if (!applicationRoles.includes(d.role as (typeof applicationRoles)[number])) return err('Invalid application access role.', 400);
 
       const record = await prisma.$transaction(async (tx) => {
         const grant = await ensureAccessGrant(tx, {
@@ -370,7 +367,8 @@ async function handleAccountAccessGrant(operation: Operation, body: WebhookBody)
           parentAccountId: d.accessTo as string,
           childApplicationId: d.appId as string,
           accessApplicationId: d.appId as string,
-          roleId: role.id,
+          roleId: 'application.viewer',
+          applicationRole: d.role as (typeof applicationRoles)[number],
         });
 
         return grant;
@@ -385,7 +383,7 @@ async function handleAccountAccessGrant(operation: Operation, body: WebhookBody)
       await prisma.accessApplication.update({
         where: { id: body.id },
         data: {
-          ...(d.roleId !== undefined && { roleId: d.roleId as string }),
+          ...(d.role !== undefined && applicationRoles.includes(d.role as (typeof applicationRoles)[number]) && { role: d.role as (typeof applicationRoles)[number] }),
         },
       });
       return ok({ ok: true });
@@ -394,13 +392,13 @@ async function handleAccountAccessGrant(operation: Operation, body: WebhookBody)
     case 'update': {
       if (!Array.isArray(body.data)) return err('Missing required field: `data` (array).', 400);
       await Promise.all(body.data.map(async (item) => {
-        const { id, roleId } = item as Record<string, unknown>;
+        const { id, role } = item as Record<string, unknown>;
         if (!id || typeof id !== 'string') return;
         await handleAccountAccessGrant('updateOne', {
           table: body.table,
           operation: 'updateOne',
           id,
-          data: { roleId },
+          data: { role },
         });
       }));
       return ok({ ok: true, count: body.data.length });

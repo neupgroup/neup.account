@@ -652,13 +652,6 @@ enum GroupType {
   @@map("group_type")
 }
 
-enum TargetType {
-  account
-  application
-
-  @@map("target_type")
-}
-
 /**
  * ::neup.documentation::authz-permission-model
  * ::title Authz Permission Model
@@ -676,7 +669,6 @@ model Permission {
   name           String
   description    String?
   appId          String?          @map("app_id")
-  targetType     TargetType       @map("target_type")
   scopeFor       Json?            @default("[]") @map("scope_for")
   scopeLevel     Json?            @default("[]") @map("scope_level")
   approvalPolicy String?          @default("none") @map("approval_policy")
@@ -695,7 +687,6 @@ model Role {
   name                   String
   description            String?
   appId                  String?            @map("app_id")
-  targetType             TargetType         @map("target_type")
   scopeFor               Json               @default("[]") @map("scope_for")
   scopeLevel             String             @default("assignable.byTeam") @map("scope_level")
   acquisitionType        String             @default("assignment") @map("acquisition_type")
@@ -719,7 +710,6 @@ model RolePermission {
   permissionId String     @map("permission_id")
   scopeFor     String     @map("scope_for")
   scopeLevel   String     @map("scope_level")
-  targetType   TargetType @map("target_type")
   createdAt    DateTime   @default(now()) @map("created_at")
   role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade, map: "role_permissions_role_id_fkey")
   permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade, map: "role_permissions_permission_id_fkey")

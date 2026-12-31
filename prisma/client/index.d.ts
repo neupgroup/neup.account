@@ -290,14 +290,6 @@ export const GroupType: {
 
 export type GroupType = (typeof GroupType)[keyof typeof GroupType]
 
-
-export const TargetType: {
-  account: 'account',
-  application: 'application'
-};
-
-export type TargetType = (typeof TargetType)[keyof typeof TargetType]
-
 }
 
 export type AuthzGrantStatus = $Enums.AuthzGrantStatus
@@ -327,10 +319,6 @@ export const MemberAccessFor: typeof $Enums.MemberAccessFor
 export type GroupType = $Enums.GroupType
 
 export const GroupType: typeof $Enums.GroupType
-
-export type TargetType = $Enums.TargetType
-
-export const TargetType: typeof $Enums.TargetType
 
 /**
  * ##  Prisma Client ʲˢ
@@ -39963,7 +39951,6 @@ export namespace Prisma {
     name: string | null
     description: string | null
     appId: string | null
-    targetType: $Enums.TargetType | null
     approvalPolicy: string | null
     rules: string | null
     status: string | null
@@ -39974,7 +39961,6 @@ export namespace Prisma {
     name: string | null
     description: string | null
     appId: string | null
-    targetType: $Enums.TargetType | null
     approvalPolicy: string | null
     rules: string | null
     status: string | null
@@ -39985,7 +39971,6 @@ export namespace Prisma {
     name: number
     description: number
     appId: number
-    targetType: number
     scopeFor: number
     scopeLevel: number
     approvalPolicy: number
@@ -40001,7 +39986,6 @@ export namespace Prisma {
     name?: true
     description?: true
     appId?: true
-    targetType?: true
     approvalPolicy?: true
     rules?: true
     status?: true
@@ -40012,7 +39996,6 @@ export namespace Prisma {
     name?: true
     description?: true
     appId?: true
-    targetType?: true
     approvalPolicy?: true
     rules?: true
     status?: true
@@ -40023,7 +40006,6 @@ export namespace Prisma {
     name?: true
     description?: true
     appId?: true
-    targetType?: true
     scopeFor?: true
     scopeLevel?: true
     approvalPolicy?: true
@@ -40110,7 +40092,6 @@ export namespace Prisma {
     name: string
     description: string | null
     appId: string | null
-    targetType: $Enums.TargetType
     scopeFor: JsonValue | null
     scopeLevel: JsonValue | null
     approvalPolicy: string | null
@@ -40141,7 +40122,6 @@ export namespace Prisma {
     name?: boolean
     description?: boolean
     appId?: boolean
-    targetType?: boolean
     scopeFor?: boolean
     scopeLevel?: boolean
     approvalPolicy?: boolean
@@ -40158,7 +40138,6 @@ export namespace Prisma {
     name?: boolean
     description?: boolean
     appId?: boolean
-    targetType?: boolean
     scopeFor?: boolean
     scopeLevel?: boolean
     approvalPolicy?: boolean
@@ -40173,7 +40152,6 @@ export namespace Prisma {
     name?: boolean
     description?: boolean
     appId?: boolean
-    targetType?: boolean
     scopeFor?: boolean
     scopeLevel?: boolean
     approvalPolicy?: boolean
@@ -40188,7 +40166,6 @@ export namespace Prisma {
     name?: boolean
     description?: boolean
     appId?: boolean
-    targetType?: boolean
     scopeFor?: boolean
     scopeLevel?: boolean
     approvalPolicy?: boolean
@@ -40197,7 +40174,7 @@ export namespace Prisma {
     tag?: boolean
   }
 
-  export type PermissionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "appId" | "targetType" | "scopeFor" | "scopeLevel" | "approvalPolicy" | "rules" | "status" | "tag", ExtArgs["result"]["permission"]>
+  export type PermissionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "appId" | "scopeFor" | "scopeLevel" | "approvalPolicy" | "rules" | "status" | "tag", ExtArgs["result"]["permission"]>
   export type PermissionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     application?: boolean | Permission$applicationArgs<ExtArgs>
     roleMappings?: boolean | Permission$roleMappingsArgs<ExtArgs>
@@ -40221,7 +40198,6 @@ export namespace Prisma {
       name: string
       description: string | null
       appId: string | null
-      targetType: $Enums.TargetType
       scopeFor: Prisma.JsonValue | null
       scopeLevel: Prisma.JsonValue | null
       approvalPolicy: string | null
@@ -40657,7 +40633,6 @@ export namespace Prisma {
     readonly name: FieldRef<"Permission", 'String'>
     readonly description: FieldRef<"Permission", 'String'>
     readonly appId: FieldRef<"Permission", 'String'>
-    readonly targetType: FieldRef<"Permission", 'TargetType'>
     readonly scopeFor: FieldRef<"Permission", 'Json'>
     readonly scopeLevel: FieldRef<"Permission", 'Json'>
     readonly approvalPolicy: FieldRef<"Permission", 'String'>
@@ -41141,7 +41116,6 @@ export namespace Prisma {
     name: string | null
     description: string | null
     appId: string | null
-    targetType: $Enums.TargetType | null
     scopeLevel: string | null
     acquisitionType: string | null
     approvalPolicy: string | null
@@ -41153,7 +41127,6 @@ export namespace Prisma {
     name: string | null
     description: string | null
     appId: string | null
-    targetType: $Enums.TargetType | null
     scopeLevel: string | null
     acquisitionType: string | null
     approvalPolicy: string | null
@@ -41165,7 +41138,6 @@ export namespace Prisma {
     name: number
     description: number
     appId: number
-    targetType: number
     scopeFor: number
     scopeLevel: number
     acquisitionType: number
@@ -41182,7 +41154,6 @@ export namespace Prisma {
     name?: true
     description?: true
     appId?: true
-    targetType?: true
     scopeLevel?: true
     acquisitionType?: true
     approvalPolicy?: true
@@ -41194,7 +41165,6 @@ export namespace Prisma {
     name?: true
     description?: true
     appId?: true
-    targetType?: true
     scopeLevel?: true
     acquisitionType?: true
     approvalPolicy?: true
@@ -41206,7 +41176,6 @@ export namespace Prisma {
     name?: true
     description?: true
     appId?: true
-    targetType?: true
     scopeFor?: true
     scopeLevel?: true
     acquisitionType?: true
@@ -41294,7 +41263,6 @@ export namespace Prisma {
     name: string
     description: string | null
     appId: string | null
-    targetType: $Enums.TargetType
     scopeFor: JsonValue
     scopeLevel: string
     acquisitionType: string
@@ -41326,7 +41294,6 @@ export namespace Prisma {
     name?: boolean
     description?: boolean
     appId?: boolean
-    targetType?: boolean
     scopeFor?: boolean
     scopeLevel?: boolean
     acquisitionType?: boolean
@@ -41347,7 +41314,6 @@ export namespace Prisma {
     name?: boolean
     description?: boolean
     appId?: boolean
-    targetType?: boolean
     scopeFor?: boolean
     scopeLevel?: boolean
     acquisitionType?: boolean
@@ -41363,7 +41329,6 @@ export namespace Prisma {
     name?: boolean
     description?: boolean
     appId?: boolean
-    targetType?: boolean
     scopeFor?: boolean
     scopeLevel?: boolean
     acquisitionType?: boolean
@@ -41379,7 +41344,6 @@ export namespace Prisma {
     name?: boolean
     description?: boolean
     appId?: boolean
-    targetType?: boolean
     scopeFor?: boolean
     scopeLevel?: boolean
     acquisitionType?: boolean
@@ -41389,7 +41353,7 @@ export namespace Prisma {
     permissions?: boolean
   }
 
-  export type RoleOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "appId" | "targetType" | "scopeFor" | "scopeLevel" | "acquisitionType" | "approvalPolicy" | "pushed" | "applicableFor" | "permissions", ExtArgs["result"]["role"]>
+  export type RoleOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "appId" | "scopeFor" | "scopeLevel" | "acquisitionType" | "approvalPolicy" | "pushed" | "applicableFor" | "permissions", ExtArgs["result"]["role"]>
   export type RoleInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     application?: boolean | Role$applicationArgs<ExtArgs>
     permissionMappings?: boolean | Role$permissionMappingsArgs<ExtArgs>
@@ -41419,7 +41383,6 @@ export namespace Prisma {
       name: string
       description: string | null
       appId: string | null
-      targetType: $Enums.TargetType
       scopeFor: Prisma.JsonValue
       scopeLevel: string
       acquisitionType: string
@@ -41859,7 +41822,6 @@ export namespace Prisma {
     readonly name: FieldRef<"Role", 'String'>
     readonly description: FieldRef<"Role", 'String'>
     readonly appId: FieldRef<"Role", 'String'>
-    readonly targetType: FieldRef<"Role", 'TargetType'>
     readonly scopeFor: FieldRef<"Role", 'Json'>
     readonly scopeLevel: FieldRef<"Role", 'String'>
     readonly acquisitionType: FieldRef<"Role", 'String'>
@@ -42417,7 +42379,6 @@ export namespace Prisma {
     permissionId: string | null
     scopeFor: string | null
     scopeLevel: string | null
-    targetType: $Enums.TargetType | null
     createdAt: Date | null
   }
 
@@ -42427,7 +42388,6 @@ export namespace Prisma {
     permissionId: string | null
     scopeFor: string | null
     scopeLevel: string | null
-    targetType: $Enums.TargetType | null
     createdAt: Date | null
   }
 
@@ -42437,7 +42397,6 @@ export namespace Prisma {
     permissionId: number
     scopeFor: number
     scopeLevel: number
-    targetType: number
     createdAt: number
     _all: number
   }
@@ -42449,7 +42408,6 @@ export namespace Prisma {
     permissionId?: true
     scopeFor?: true
     scopeLevel?: true
-    targetType?: true
     createdAt?: true
   }
 
@@ -42459,7 +42417,6 @@ export namespace Prisma {
     permissionId?: true
     scopeFor?: true
     scopeLevel?: true
-    targetType?: true
     createdAt?: true
   }
 
@@ -42469,7 +42426,6 @@ export namespace Prisma {
     permissionId?: true
     scopeFor?: true
     scopeLevel?: true
-    targetType?: true
     createdAt?: true
     _all?: true
   }
@@ -42552,7 +42508,6 @@ export namespace Prisma {
     permissionId: string
     scopeFor: string
     scopeLevel: string
-    targetType: $Enums.TargetType
     createdAt: Date
     _count: RolePermissionCountAggregateOutputType | null
     _min: RolePermissionMinAggregateOutputType | null
@@ -42579,7 +42534,6 @@ export namespace Prisma {
     permissionId?: boolean
     scopeFor?: boolean
     scopeLevel?: boolean
-    targetType?: boolean
     createdAt?: boolean
     role?: boolean | RoleDefaultArgs<ExtArgs>
     permission?: boolean | PermissionDefaultArgs<ExtArgs>
@@ -42591,7 +42545,6 @@ export namespace Prisma {
     permissionId?: boolean
     scopeFor?: boolean
     scopeLevel?: boolean
-    targetType?: boolean
     createdAt?: boolean
     role?: boolean | RoleDefaultArgs<ExtArgs>
     permission?: boolean | PermissionDefaultArgs<ExtArgs>
@@ -42603,7 +42556,6 @@ export namespace Prisma {
     permissionId?: boolean
     scopeFor?: boolean
     scopeLevel?: boolean
-    targetType?: boolean
     createdAt?: boolean
     role?: boolean | RoleDefaultArgs<ExtArgs>
     permission?: boolean | PermissionDefaultArgs<ExtArgs>
@@ -42615,11 +42567,10 @@ export namespace Prisma {
     permissionId?: boolean
     scopeFor?: boolean
     scopeLevel?: boolean
-    targetType?: boolean
     createdAt?: boolean
   }
 
-  export type RolePermissionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "roleId" | "permissionId" | "scopeFor" | "scopeLevel" | "targetType" | "createdAt", ExtArgs["result"]["rolePermission"]>
+  export type RolePermissionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "roleId" | "permissionId" | "scopeFor" | "scopeLevel" | "createdAt", ExtArgs["result"]["rolePermission"]>
   export type RolePermissionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     role?: boolean | RoleDefaultArgs<ExtArgs>
     permission?: boolean | PermissionDefaultArgs<ExtArgs>
@@ -42645,7 +42596,6 @@ export namespace Prisma {
       permissionId: string
       scopeFor: string
       scopeLevel: string
-      targetType: $Enums.TargetType
       createdAt: Date
     }, ExtArgs["result"]["rolePermission"]>
     composites: {}
@@ -43077,7 +43027,6 @@ export namespace Prisma {
     readonly permissionId: FieldRef<"RolePermission", 'String'>
     readonly scopeFor: FieldRef<"RolePermission", 'String'>
     readonly scopeLevel: FieldRef<"RolePermission", 'String'>
-    readonly targetType: FieldRef<"RolePermission", 'TargetType'>
     readonly createdAt: FieldRef<"RolePermission", 'DateTime'>
   }
     
@@ -46031,7 +45980,6 @@ export namespace Prisma {
     name: 'name',
     description: 'description',
     appId: 'appId',
-    targetType: 'targetType',
     scopeFor: 'scopeFor',
     scopeLevel: 'scopeLevel',
     approvalPolicy: 'approvalPolicy',
@@ -46048,7 +45996,6 @@ export namespace Prisma {
     name: 'name',
     description: 'description',
     appId: 'appId',
-    targetType: 'targetType',
     scopeFor: 'scopeFor',
     scopeLevel: 'scopeLevel',
     acquisitionType: 'acquisitionType',
@@ -46067,7 +46014,6 @@ export namespace Prisma {
     permissionId: 'permissionId',
     scopeFor: 'scopeFor',
     scopeLevel: 'scopeLevel',
-    targetType: 'targetType',
     createdAt: 'createdAt'
   };
 
@@ -46269,7 +46215,7 @@ export namespace Prisma {
    * Reference to a field of type 'AccessAccountRole[]'
    */
   export type ListEnumAccessAccountRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AccessAccountRole[]'>
-    
+
 
 
   /**
@@ -46284,20 +46230,6 @@ export namespace Prisma {
    */
   export type ListEnumAccessApplicationRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AccessApplicationRole[]'>
 
-
-
-  /**
-   * Reference to a field of type 'TargetType'
-   */
-  export type EnumTargetTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TargetType'>
-    
-
-
-  /**
-   * Reference to a field of type 'TargetType[]'
-   */
-  export type ListEnumTargetTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TargetType[]'>
-    
 
 
   /**
@@ -48652,7 +48584,6 @@ export namespace Prisma {
     name?: StringFilter<"Permission"> | string
     description?: StringNullableFilter<"Permission"> | string | null
     appId?: StringNullableFilter<"Permission"> | string | null
-    targetType?: EnumTargetTypeFilter<"Permission"> | $Enums.TargetType
     scopeFor?: JsonNullableFilter<"Permission">
     scopeLevel?: JsonNullableFilter<"Permission">
     approvalPolicy?: StringNullableFilter<"Permission"> | string | null
@@ -48668,7 +48599,6 @@ export namespace Prisma {
     name?: SortOrder
     description?: SortOrderInput | SortOrder
     appId?: SortOrderInput | SortOrder
-    targetType?: SortOrder
     scopeFor?: SortOrderInput | SortOrder
     scopeLevel?: SortOrderInput | SortOrder
     approvalPolicy?: SortOrderInput | SortOrder
@@ -48688,7 +48618,6 @@ export namespace Prisma {
     name?: StringFilter<"Permission"> | string
     description?: StringNullableFilter<"Permission"> | string | null
     appId?: StringNullableFilter<"Permission"> | string | null
-    targetType?: EnumTargetTypeFilter<"Permission"> | $Enums.TargetType
     scopeFor?: JsonNullableFilter<"Permission">
     scopeLevel?: JsonNullableFilter<"Permission">
     approvalPolicy?: StringNullableFilter<"Permission"> | string | null
@@ -48704,7 +48633,6 @@ export namespace Prisma {
     name?: SortOrder
     description?: SortOrderInput | SortOrder
     appId?: SortOrderInput | SortOrder
-    targetType?: SortOrder
     scopeFor?: SortOrderInput | SortOrder
     scopeLevel?: SortOrderInput | SortOrder
     approvalPolicy?: SortOrderInput | SortOrder
@@ -48724,7 +48652,6 @@ export namespace Prisma {
     name?: StringWithAggregatesFilter<"Permission"> | string
     description?: StringNullableWithAggregatesFilter<"Permission"> | string | null
     appId?: StringNullableWithAggregatesFilter<"Permission"> | string | null
-    targetType?: EnumTargetTypeWithAggregatesFilter<"Permission"> | $Enums.TargetType
     scopeFor?: JsonNullableWithAggregatesFilter<"Permission">
     scopeLevel?: JsonNullableWithAggregatesFilter<"Permission">
     approvalPolicy?: StringNullableWithAggregatesFilter<"Permission"> | string | null
@@ -48741,7 +48668,6 @@ export namespace Prisma {
     name?: StringFilter<"Role"> | string
     description?: StringNullableFilter<"Role"> | string | null
     appId?: StringNullableFilter<"Role"> | string | null
-    targetType?: EnumTargetTypeFilter<"Role"> | $Enums.TargetType
     scopeFor?: JsonFilter<"Role">
     scopeLevel?: StringFilter<"Role"> | string
     acquisitionType?: StringFilter<"Role"> | string
@@ -48761,7 +48687,6 @@ export namespace Prisma {
     name?: SortOrder
     description?: SortOrderInput | SortOrder
     appId?: SortOrderInput | SortOrder
-    targetType?: SortOrder
     scopeFor?: SortOrder
     scopeLevel?: SortOrder
     acquisitionType?: SortOrder
@@ -48785,7 +48710,6 @@ export namespace Prisma {
     name?: StringFilter<"Role"> | string
     description?: StringNullableFilter<"Role"> | string | null
     appId?: StringNullableFilter<"Role"> | string | null
-    targetType?: EnumTargetTypeFilter<"Role"> | $Enums.TargetType
     scopeFor?: JsonFilter<"Role">
     scopeLevel?: StringFilter<"Role"> | string
     acquisitionType?: StringFilter<"Role"> | string
@@ -48805,7 +48729,6 @@ export namespace Prisma {
     name?: SortOrder
     description?: SortOrderInput | SortOrder
     appId?: SortOrderInput | SortOrder
-    targetType?: SortOrder
     scopeFor?: SortOrder
     scopeLevel?: SortOrder
     acquisitionType?: SortOrder
@@ -48826,7 +48749,6 @@ export namespace Prisma {
     name?: StringWithAggregatesFilter<"Role"> | string
     description?: StringNullableWithAggregatesFilter<"Role"> | string | null
     appId?: StringNullableWithAggregatesFilter<"Role"> | string | null
-    targetType?: EnumTargetTypeWithAggregatesFilter<"Role"> | $Enums.TargetType
     scopeFor?: JsonWithAggregatesFilter<"Role">
     scopeLevel?: StringWithAggregatesFilter<"Role"> | string
     acquisitionType?: StringWithAggregatesFilter<"Role"> | string
@@ -48845,7 +48767,6 @@ export namespace Prisma {
     permissionId?: StringFilter<"RolePermission"> | string
     scopeFor?: StringFilter<"RolePermission"> | string
     scopeLevel?: StringFilter<"RolePermission"> | string
-    targetType?: EnumTargetTypeFilter<"RolePermission"> | $Enums.TargetType
     createdAt?: DateTimeFilter<"RolePermission"> | Date | string
     role?: XOR<RoleScalarRelationFilter, RoleWhereInput>
     permission?: XOR<PermissionScalarRelationFilter, PermissionWhereInput>
@@ -48857,7 +48778,6 @@ export namespace Prisma {
     permissionId?: SortOrder
     scopeFor?: SortOrder
     scopeLevel?: SortOrder
-    targetType?: SortOrder
     createdAt?: SortOrder
     role?: RoleOrderByWithRelationInput
     permission?: PermissionOrderByWithRelationInput
@@ -48873,7 +48793,6 @@ export namespace Prisma {
     permissionId?: StringFilter<"RolePermission"> | string
     scopeFor?: StringFilter<"RolePermission"> | string
     scopeLevel?: StringFilter<"RolePermission"> | string
-    targetType?: EnumTargetTypeFilter<"RolePermission"> | $Enums.TargetType
     createdAt?: DateTimeFilter<"RolePermission"> | Date | string
     role?: XOR<RoleScalarRelationFilter, RoleWhereInput>
     permission?: XOR<PermissionScalarRelationFilter, PermissionWhereInput>
@@ -48885,7 +48804,6 @@ export namespace Prisma {
     permissionId?: SortOrder
     scopeFor?: SortOrder
     scopeLevel?: SortOrder
-    targetType?: SortOrder
     createdAt?: SortOrder
     _count?: RolePermissionCountOrderByAggregateInput
     _max?: RolePermissionMaxOrderByAggregateInput
@@ -48901,7 +48819,6 @@ export namespace Prisma {
     permissionId?: StringWithAggregatesFilter<"RolePermission"> | string
     scopeFor?: StringWithAggregatesFilter<"RolePermission"> | string
     scopeLevel?: StringWithAggregatesFilter<"RolePermission"> | string
-    targetType?: EnumTargetTypeWithAggregatesFilter<"RolePermission"> | $Enums.TargetType
     createdAt?: DateTimeWithAggregatesFilter<"RolePermission"> | Date | string
   }
 
@@ -51448,7 +51365,6 @@ export namespace Prisma {
     id?: string
     name: string
     description?: string | null
-    targetType: $Enums.TargetType
     scopeFor?: NullableJsonNullValueInput | InputJsonValue
     scopeLevel?: NullableJsonNullValueInput | InputJsonValue
     approvalPolicy?: string | null
@@ -51464,7 +51380,6 @@ export namespace Prisma {
     name: string
     description?: string | null
     appId?: string | null
-    targetType: $Enums.TargetType
     scopeFor?: NullableJsonNullValueInput | InputJsonValue
     scopeLevel?: NullableJsonNullValueInput | InputJsonValue
     approvalPolicy?: string | null
@@ -51478,7 +51393,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     scopeFor?: NullableJsonNullValueInput | InputJsonValue
     scopeLevel?: NullableJsonNullValueInput | InputJsonValue
     approvalPolicy?: NullableStringFieldUpdateOperationsInput | string | null
@@ -51494,7 +51408,6 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     appId?: NullableStringFieldUpdateOperationsInput | string | null
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     scopeFor?: NullableJsonNullValueInput | InputJsonValue
     scopeLevel?: NullableJsonNullValueInput | InputJsonValue
     approvalPolicy?: NullableStringFieldUpdateOperationsInput | string | null
@@ -51509,7 +51422,6 @@ export namespace Prisma {
     name: string
     description?: string | null
     appId?: string | null
-    targetType: $Enums.TargetType
     scopeFor?: NullableJsonNullValueInput | InputJsonValue
     scopeLevel?: NullableJsonNullValueInput | InputJsonValue
     approvalPolicy?: string | null
@@ -51522,7 +51434,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     scopeFor?: NullableJsonNullValueInput | InputJsonValue
     scopeLevel?: NullableJsonNullValueInput | InputJsonValue
     approvalPolicy?: NullableStringFieldUpdateOperationsInput | string | null
@@ -51536,7 +51447,6 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     appId?: NullableStringFieldUpdateOperationsInput | string | null
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     scopeFor?: NullableJsonNullValueInput | InputJsonValue
     scopeLevel?: NullableJsonNullValueInput | InputJsonValue
     approvalPolicy?: NullableStringFieldUpdateOperationsInput | string | null
@@ -51549,7 +51459,6 @@ export namespace Prisma {
     id?: string
     name: string
     description?: string | null
-    targetType: $Enums.TargetType
     scopeFor?: JsonNullValueInput | InputJsonValue
     scopeLevel?: string
     acquisitionType?: string
@@ -51569,7 +51478,6 @@ export namespace Prisma {
     name: string
     description?: string | null
     appId?: string | null
-    targetType: $Enums.TargetType
     scopeFor?: JsonNullValueInput | InputJsonValue
     scopeLevel?: string
     acquisitionType?: string
@@ -51587,7 +51495,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     scopeFor?: JsonNullValueInput | InputJsonValue
     scopeLevel?: StringFieldUpdateOperationsInput | string
     acquisitionType?: StringFieldUpdateOperationsInput | string
@@ -51607,7 +51514,6 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     appId?: NullableStringFieldUpdateOperationsInput | string | null
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     scopeFor?: JsonNullValueInput | InputJsonValue
     scopeLevel?: StringFieldUpdateOperationsInput | string
     acquisitionType?: StringFieldUpdateOperationsInput | string
@@ -51626,7 +51532,6 @@ export namespace Prisma {
     name: string
     description?: string | null
     appId?: string | null
-    targetType: $Enums.TargetType
     scopeFor?: JsonNullValueInput | InputJsonValue
     scopeLevel?: string
     acquisitionType?: string
@@ -51640,7 +51545,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     scopeFor?: JsonNullValueInput | InputJsonValue
     scopeLevel?: StringFieldUpdateOperationsInput | string
     acquisitionType?: StringFieldUpdateOperationsInput | string
@@ -51655,7 +51559,6 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     appId?: NullableStringFieldUpdateOperationsInput | string | null
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     scopeFor?: JsonNullValueInput | InputJsonValue
     scopeLevel?: StringFieldUpdateOperationsInput | string
     acquisitionType?: StringFieldUpdateOperationsInput | string
@@ -51669,7 +51572,6 @@ export namespace Prisma {
     id?: string
     scopeFor: string
     scopeLevel: string
-    targetType: $Enums.TargetType
     createdAt?: Date | string
     role: RoleCreateNestedOneWithoutPermissionMappingsInput
     permission: PermissionCreateNestedOneWithoutRoleMappingsInput
@@ -51681,7 +51583,6 @@ export namespace Prisma {
     permissionId: string
     scopeFor: string
     scopeLevel: string
-    targetType: $Enums.TargetType
     createdAt?: Date | string
   }
 
@@ -51689,7 +51590,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     scopeFor?: StringFieldUpdateOperationsInput | string
     scopeLevel?: StringFieldUpdateOperationsInput | string
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     role?: RoleUpdateOneRequiredWithoutPermissionMappingsNestedInput
     permission?: PermissionUpdateOneRequiredWithoutRoleMappingsNestedInput
@@ -51701,7 +51601,6 @@ export namespace Prisma {
     permissionId?: StringFieldUpdateOperationsInput | string
     scopeFor?: StringFieldUpdateOperationsInput | string
     scopeLevel?: StringFieldUpdateOperationsInput | string
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -51711,7 +51610,6 @@ export namespace Prisma {
     permissionId: string
     scopeFor: string
     scopeLevel: string
-    targetType: $Enums.TargetType
     createdAt?: Date | string
   }
 
@@ -51719,7 +51617,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     scopeFor?: StringFieldUpdateOperationsInput | string
     scopeLevel?: StringFieldUpdateOperationsInput | string
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -51729,7 +51626,6 @@ export namespace Prisma {
     permissionId?: StringFieldUpdateOperationsInput | string
     scopeFor?: StringFieldUpdateOperationsInput | string
     scopeLevel?: StringFieldUpdateOperationsInput | string
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -53606,13 +53502,6 @@ export namespace Prisma {
     createdAt?: SortOrder
   }
 
-  export type EnumTargetTypeFilter<$PrismaModel = never> = {
-    equals?: $Enums.TargetType | EnumTargetTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.TargetType[] | ListEnumTargetTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.TargetType[] | ListEnumTargetTypeFieldRefInput<$PrismaModel>
-    not?: NestedEnumTargetTypeFilter<$PrismaModel> | $Enums.TargetType
-  }
-
   export type RolePermissionListRelationFilter = {
     every?: RolePermissionWhereInput
     some?: RolePermissionWhereInput
@@ -53633,7 +53522,6 @@ export namespace Prisma {
     name?: SortOrder
     description?: SortOrder
     appId?: SortOrder
-    targetType?: SortOrder
     scopeFor?: SortOrder
     scopeLevel?: SortOrder
     approvalPolicy?: SortOrder
@@ -53647,7 +53535,6 @@ export namespace Prisma {
     name?: SortOrder
     description?: SortOrder
     appId?: SortOrder
-    targetType?: SortOrder
     approvalPolicy?: SortOrder
     rules?: SortOrder
     status?: SortOrder
@@ -53658,20 +53545,9 @@ export namespace Prisma {
     name?: SortOrder
     description?: SortOrder
     appId?: SortOrder
-    targetType?: SortOrder
     approvalPolicy?: SortOrder
     rules?: SortOrder
     status?: SortOrder
-  }
-
-  export type EnumTargetTypeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.TargetType | EnumTargetTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.TargetType[] | ListEnumTargetTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.TargetType[] | ListEnumTargetTypeFieldRefInput<$PrismaModel>
-    not?: NestedEnumTargetTypeWithAggregatesFilter<$PrismaModel> | $Enums.TargetType
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumTargetTypeFilter<$PrismaModel>
-    _max?: NestedEnumTargetTypeFilter<$PrismaModel>
   }
 
   export type RoleNameAppIdCompoundUniqueInput = {
@@ -53684,7 +53560,6 @@ export namespace Prisma {
     name?: SortOrder
     description?: SortOrder
     appId?: SortOrder
-    targetType?: SortOrder
     scopeFor?: SortOrder
     scopeLevel?: SortOrder
     acquisitionType?: SortOrder
@@ -53699,7 +53574,6 @@ export namespace Prisma {
     name?: SortOrder
     description?: SortOrder
     appId?: SortOrder
-    targetType?: SortOrder
     scopeLevel?: SortOrder
     acquisitionType?: SortOrder
     approvalPolicy?: SortOrder
@@ -53711,7 +53585,6 @@ export namespace Prisma {
     name?: SortOrder
     description?: SortOrder
     appId?: SortOrder
-    targetType?: SortOrder
     scopeLevel?: SortOrder
     acquisitionType?: SortOrder
     approvalPolicy?: SortOrder
@@ -53736,7 +53609,6 @@ export namespace Prisma {
     permissionId?: SortOrder
     scopeFor?: SortOrder
     scopeLevel?: SortOrder
-    targetType?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -53746,7 +53618,6 @@ export namespace Prisma {
     permissionId?: SortOrder
     scopeFor?: SortOrder
     scopeLevel?: SortOrder
-    targetType?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -53756,7 +53627,6 @@ export namespace Prisma {
     permissionId?: SortOrder
     scopeFor?: SortOrder
     scopeLevel?: SortOrder
-    targetType?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -57364,10 +57234,6 @@ export namespace Prisma {
     connect?: RolePermissionWhereUniqueInput | RolePermissionWhereUniqueInput[]
   }
 
-  export type EnumTargetTypeFieldUpdateOperationsInput = {
-    set?: $Enums.TargetType
-  }
-
   export type ApplicationUpdateOneWithoutPermissionsNestedInput = {
     create?: XOR<ApplicationCreateWithoutPermissionsInput, ApplicationUncheckedCreateWithoutPermissionsInput>
     connectOrCreate?: ApplicationCreateOrConnectWithoutPermissionsInput
@@ -58017,23 +57883,6 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedStringNullableFilter<$PrismaModel>
     _max?: NestedStringNullableFilter<$PrismaModel>
-  }
-
-  export type NestedEnumTargetTypeFilter<$PrismaModel = never> = {
-    equals?: $Enums.TargetType | EnumTargetTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.TargetType[] | ListEnumTargetTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.TargetType[] | ListEnumTargetTypeFieldRefInput<$PrismaModel>
-    not?: NestedEnumTargetTypeFilter<$PrismaModel> | $Enums.TargetType
-  }
-
-  export type NestedEnumTargetTypeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.TargetType | EnumTargetTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.TargetType[] | ListEnumTargetTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.TargetType[] | ListEnumTargetTypeFieldRefInput<$PrismaModel>
-    not?: NestedEnumTargetTypeWithAggregatesFilter<$PrismaModel> | $Enums.TargetType
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumTargetTypeFilter<$PrismaModel>
-    _max?: NestedEnumTargetTypeFilter<$PrismaModel>
   }
 
   export type AssetCreateWithoutChildAccountInput = {
@@ -65340,7 +65189,6 @@ export namespace Prisma {
     id?: string
     name: string
     description?: string | null
-    targetType: $Enums.TargetType
     scopeFor?: JsonNullValueInput | InputJsonValue
     scopeLevel?: string
     acquisitionType?: string
@@ -65359,7 +65207,6 @@ export namespace Prisma {
     name: string
     description?: string | null
     appId?: string | null
-    targetType: $Enums.TargetType
     scopeFor?: JsonNullValueInput | InputJsonValue
     scopeLevel?: string
     acquisitionType?: string
@@ -65562,7 +65409,6 @@ export namespace Prisma {
     id?: string
     name: string
     description?: string | null
-    targetType: $Enums.TargetType
     scopeFor?: NullableJsonNullValueInput | InputJsonValue
     scopeLevel?: NullableJsonNullValueInput | InputJsonValue
     approvalPolicy?: string | null
@@ -65576,7 +65422,6 @@ export namespace Prisma {
     id?: string
     name: string
     description?: string | null
-    targetType: $Enums.TargetType
     scopeFor?: NullableJsonNullValueInput | InputJsonValue
     scopeLevel?: NullableJsonNullValueInput | InputJsonValue
     approvalPolicy?: string | null
@@ -65600,7 +65445,6 @@ export namespace Prisma {
     id?: string
     name: string
     description?: string | null
-    targetType: $Enums.TargetType
     scopeFor?: JsonNullValueInput | InputJsonValue
     scopeLevel?: string
     acquisitionType?: string
@@ -65618,7 +65462,6 @@ export namespace Prisma {
     id?: string
     name: string
     description?: string | null
-    targetType: $Enums.TargetType
     scopeFor?: JsonNullValueInput | InputJsonValue
     scopeLevel?: string
     acquisitionType?: string
@@ -65983,7 +65826,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     scopeFor?: JsonNullValueInput | InputJsonValue
     scopeLevel?: StringFieldUpdateOperationsInput | string
     acquisitionType?: StringFieldUpdateOperationsInput | string
@@ -66002,7 +65844,6 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     appId?: NullableStringFieldUpdateOperationsInput | string | null
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     scopeFor?: JsonNullValueInput | InputJsonValue
     scopeLevel?: StringFieldUpdateOperationsInput | string
     acquisitionType?: StringFieldUpdateOperationsInput | string
@@ -66158,7 +65999,6 @@ export namespace Prisma {
     name?: StringFilter<"Permission"> | string
     description?: StringNullableFilter<"Permission"> | string | null
     appId?: StringNullableFilter<"Permission"> | string | null
-    targetType?: EnumTargetTypeFilter<"Permission"> | $Enums.TargetType
     scopeFor?: JsonNullableFilter<"Permission">
     scopeLevel?: JsonNullableFilter<"Permission">
     approvalPolicy?: StringNullableFilter<"Permission"> | string | null
@@ -66191,7 +66031,6 @@ export namespace Prisma {
     name?: StringFilter<"Role"> | string
     description?: StringNullableFilter<"Role"> | string | null
     appId?: StringNullableFilter<"Role"> | string | null
-    targetType?: EnumTargetTypeFilter<"Role"> | $Enums.TargetType
     scopeFor?: JsonFilter<"Role">
     scopeLevel?: StringFilter<"Role"> | string
     acquisitionType?: StringFilter<"Role"> | string
@@ -66638,7 +66477,6 @@ export namespace Prisma {
     id?: string
     name: string
     description?: string | null
-    targetType: $Enums.TargetType
     scopeFor?: JsonNullValueInput | InputJsonValue
     scopeLevel?: string
     acquisitionType?: string
@@ -66657,7 +66495,6 @@ export namespace Prisma {
     name: string
     description?: string | null
     appId?: string | null
-    targetType: $Enums.TargetType
     scopeFor?: JsonNullValueInput | InputJsonValue
     scopeLevel?: string
     acquisitionType?: string
@@ -67031,7 +66868,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     scopeFor?: JsonNullValueInput | InputJsonValue
     scopeLevel?: StringFieldUpdateOperationsInput | string
     acquisitionType?: StringFieldUpdateOperationsInput | string
@@ -67050,7 +66886,6 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     appId?: NullableStringFieldUpdateOperationsInput | string | null
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     scopeFor?: JsonNullValueInput | InputJsonValue
     scopeLevel?: StringFieldUpdateOperationsInput | string
     acquisitionType?: StringFieldUpdateOperationsInput | string
@@ -68188,7 +68023,6 @@ export namespace Prisma {
     id?: string
     name: string
     description?: string | null
-    targetType: $Enums.TargetType
     scopeFor?: JsonNullValueInput | InputJsonValue
     scopeLevel?: string
     acquisitionType?: string
@@ -68207,7 +68041,6 @@ export namespace Prisma {
     name: string
     description?: string | null
     appId?: string | null
-    targetType: $Enums.TargetType
     scopeFor?: JsonNullValueInput | InputJsonValue
     scopeLevel?: string
     acquisitionType?: string
@@ -68606,7 +68439,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     scopeFor?: JsonNullValueInput | InputJsonValue
     scopeLevel?: StringFieldUpdateOperationsInput | string
     acquisitionType?: StringFieldUpdateOperationsInput | string
@@ -68625,7 +68457,6 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     appId?: NullableStringFieldUpdateOperationsInput | string | null
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     scopeFor?: JsonNullValueInput | InputJsonValue
     scopeLevel?: StringFieldUpdateOperationsInput | string
     acquisitionType?: StringFieldUpdateOperationsInput | string
@@ -69541,7 +69372,6 @@ export namespace Prisma {
     id?: string
     scopeFor: string
     scopeLevel: string
-    targetType: $Enums.TargetType
     createdAt?: Date | string
     role: RoleCreateNestedOneWithoutPermissionMappingsInput
   }
@@ -69551,7 +69381,6 @@ export namespace Prisma {
     roleId: string
     scopeFor: string
     scopeLevel: string
-    targetType: $Enums.TargetType
     createdAt?: Date | string
   }
 
@@ -69665,7 +69494,6 @@ export namespace Prisma {
     permissionId?: StringFilter<"RolePermission"> | string
     scopeFor?: StringFilter<"RolePermission"> | string
     scopeLevel?: StringFilter<"RolePermission"> | string
-    targetType?: EnumTargetTypeFilter<"RolePermission"> | $Enums.TargetType
     createdAt?: DateTimeFilter<"RolePermission"> | Date | string
   }
 
@@ -69742,7 +69570,6 @@ export namespace Prisma {
     id?: string
     scopeFor: string
     scopeLevel: string
-    targetType: $Enums.TargetType
     createdAt?: Date | string
     permission: PermissionCreateNestedOneWithoutRoleMappingsInput
   }
@@ -69752,7 +69579,6 @@ export namespace Prisma {
     permissionId: string
     scopeFor: string
     scopeLevel: string
-    targetType: $Enums.TargetType
     createdAt?: Date | string
   }
 
@@ -70056,7 +69882,6 @@ export namespace Prisma {
     id?: string
     name: string
     description?: string | null
-    targetType: $Enums.TargetType
     scopeFor?: JsonNullValueInput | InputJsonValue
     scopeLevel?: string
     acquisitionType?: string
@@ -70075,7 +69900,6 @@ export namespace Prisma {
     name: string
     description?: string | null
     appId?: string | null
-    targetType: $Enums.TargetType
     scopeFor?: JsonNullValueInput | InputJsonValue
     scopeLevel?: string
     acquisitionType?: string
@@ -70097,7 +69921,6 @@ export namespace Prisma {
     id?: string
     name: string
     description?: string | null
-    targetType: $Enums.TargetType
     scopeFor?: NullableJsonNullValueInput | InputJsonValue
     scopeLevel?: NullableJsonNullValueInput | InputJsonValue
     approvalPolicy?: string | null
@@ -70112,7 +69935,6 @@ export namespace Prisma {
     name: string
     description?: string | null
     appId?: string | null
-    targetType: $Enums.TargetType
     scopeFor?: NullableJsonNullValueInput | InputJsonValue
     scopeLevel?: NullableJsonNullValueInput | InputJsonValue
     approvalPolicy?: string | null
@@ -70141,7 +69963,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     scopeFor?: JsonNullValueInput | InputJsonValue
     scopeLevel?: StringFieldUpdateOperationsInput | string
     acquisitionType?: StringFieldUpdateOperationsInput | string
@@ -70160,7 +69981,6 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     appId?: NullableStringFieldUpdateOperationsInput | string | null
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     scopeFor?: JsonNullValueInput | InputJsonValue
     scopeLevel?: StringFieldUpdateOperationsInput | string
     acquisitionType?: StringFieldUpdateOperationsInput | string
@@ -70188,7 +70008,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     scopeFor?: NullableJsonNullValueInput | InputJsonValue
     scopeLevel?: NullableJsonNullValueInput | InputJsonValue
     approvalPolicy?: NullableStringFieldUpdateOperationsInput | string | null
@@ -70203,7 +70022,6 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     appId?: NullableStringFieldUpdateOperationsInput | string | null
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     scopeFor?: NullableJsonNullValueInput | InputJsonValue
     scopeLevel?: NullableJsonNullValueInput | InputJsonValue
     approvalPolicy?: NullableStringFieldUpdateOperationsInput | string | null
@@ -72832,7 +72650,6 @@ export namespace Prisma {
     id?: string
     name: string
     description?: string | null
-    targetType: $Enums.TargetType
     scopeFor?: NullableJsonNullValueInput | InputJsonValue
     scopeLevel?: NullableJsonNullValueInput | InputJsonValue
     approvalPolicy?: string | null
@@ -72845,7 +72662,6 @@ export namespace Prisma {
     id?: string
     name: string
     description?: string | null
-    targetType: $Enums.TargetType
     scopeFor?: JsonNullValueInput | InputJsonValue
     scopeLevel?: string
     acquisitionType?: string
@@ -73153,7 +72969,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     scopeFor?: NullableJsonNullValueInput | InputJsonValue
     scopeLevel?: NullableJsonNullValueInput | InputJsonValue
     approvalPolicy?: NullableStringFieldUpdateOperationsInput | string | null
@@ -73167,7 +72982,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     scopeFor?: NullableJsonNullValueInput | InputJsonValue
     scopeLevel?: NullableJsonNullValueInput | InputJsonValue
     approvalPolicy?: NullableStringFieldUpdateOperationsInput | string | null
@@ -73181,7 +72995,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     scopeFor?: NullableJsonNullValueInput | InputJsonValue
     scopeLevel?: NullableJsonNullValueInput | InputJsonValue
     approvalPolicy?: NullableStringFieldUpdateOperationsInput | string | null
@@ -73194,7 +73007,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     scopeFor?: JsonNullValueInput | InputJsonValue
     scopeLevel?: StringFieldUpdateOperationsInput | string
     acquisitionType?: StringFieldUpdateOperationsInput | string
@@ -73212,7 +73024,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     scopeFor?: JsonNullValueInput | InputJsonValue
     scopeLevel?: StringFieldUpdateOperationsInput | string
     acquisitionType?: StringFieldUpdateOperationsInput | string
@@ -73230,7 +73041,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     scopeFor?: JsonNullValueInput | InputJsonValue
     scopeLevel?: StringFieldUpdateOperationsInput | string
     acquisitionType?: StringFieldUpdateOperationsInput | string
@@ -73482,7 +73292,6 @@ export namespace Prisma {
     roleId: string
     scopeFor: string
     scopeLevel: string
-    targetType: $Enums.TargetType
     createdAt?: Date | string
   }
 
@@ -73490,7 +73299,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     scopeFor?: StringFieldUpdateOperationsInput | string
     scopeLevel?: StringFieldUpdateOperationsInput | string
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     role?: RoleUpdateOneRequiredWithoutPermissionMappingsNestedInput
   }
@@ -73500,7 +73308,6 @@ export namespace Prisma {
     roleId?: StringFieldUpdateOperationsInput | string
     scopeFor?: StringFieldUpdateOperationsInput | string
     scopeLevel?: StringFieldUpdateOperationsInput | string
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -73509,7 +73316,6 @@ export namespace Prisma {
     roleId?: StringFieldUpdateOperationsInput | string
     scopeFor?: StringFieldUpdateOperationsInput | string
     scopeLevel?: StringFieldUpdateOperationsInput | string
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -73518,7 +73324,6 @@ export namespace Prisma {
     permissionId: string
     scopeFor: string
     scopeLevel: string
-    targetType: $Enums.TargetType
     createdAt?: Date | string
   }
 
@@ -73573,7 +73378,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     scopeFor?: StringFieldUpdateOperationsInput | string
     scopeLevel?: StringFieldUpdateOperationsInput | string
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     permission?: PermissionUpdateOneRequiredWithoutRoleMappingsNestedInput
   }
@@ -73583,7 +73387,6 @@ export namespace Prisma {
     permissionId?: StringFieldUpdateOperationsInput | string
     scopeFor?: StringFieldUpdateOperationsInput | string
     scopeLevel?: StringFieldUpdateOperationsInput | string
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -73592,7 +73395,6 @@ export namespace Prisma {
     permissionId?: StringFieldUpdateOperationsInput | string
     scopeFor?: StringFieldUpdateOperationsInput | string
     scopeLevel?: StringFieldUpdateOperationsInput | string
-    targetType?: EnumTargetTypeFieldUpdateOperationsInput | $Enums.TargetType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 

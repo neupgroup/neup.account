@@ -88,7 +88,6 @@ async function main() {
               permissionId,
               scopeFor: Array.isArray(role.scopeFor) && role.scopeFor.length > 0 ? String(role.scopeFor[0]) : 'for_individual',
               scopeLevel: typeof role.scopeLevel === 'string' && role.scopeLevel.trim().length > 0 ? role.scopeLevel : 'assignable.byTeam',
-              targetType: 'application',
             })),
             skipDuplicates: true,
           });

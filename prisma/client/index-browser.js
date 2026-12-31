@@ -442,7 +442,6 @@ exports.Prisma.PermissionScalarFieldEnum = {
   name: 'name',
   description: 'description',
   appId: 'appId',
-  targetType: 'targetType',
   scopeFor: 'scopeFor',
   scopeLevel: 'scopeLevel',
   approvalPolicy: 'approvalPolicy',
@@ -456,7 +455,6 @@ exports.Prisma.RoleScalarFieldEnum = {
   name: 'name',
   description: 'description',
   appId: 'appId',
-  targetType: 'targetType',
   scopeFor: 'scopeFor',
   scopeLevel: 'scopeLevel',
   acquisitionType: 'acquisitionType',
@@ -472,7 +470,6 @@ exports.Prisma.RolePermissionScalarFieldEnum = {
   permissionId: 'permissionId',
   scopeFor: 'scopeFor',
   scopeLevel: 'scopeLevel',
-  targetType: 'targetType',
   createdAt: 'createdAt'
 };
 
@@ -577,11 +574,6 @@ exports.AccessApplicationRole = exports.$Enums.AccessApplicationRole = {
   financeManager: 'financeManager',
   financeReporter: 'financeReporter',
   viewer: 'viewer'
-};
-
-exports.TargetType = exports.$Enums.TargetType = {
-  account: 'account',
-  application: 'application'
 };
 
 exports.Prisma.ModelName = {

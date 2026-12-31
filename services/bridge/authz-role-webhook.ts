@@ -181,7 +181,6 @@ async function handleRolePermission(operation: Operation, body: WebhookBody): Pr
             permissionId: d.permissionId as string,
             scopeFor: pair.scopeFor,
             scopeLevel: pair.scopeLevel,
-            targetType: 'application',
           })),
           skipDuplicates: true,
         });
@@ -224,7 +223,6 @@ async function handleRolePermission(operation: Operation, body: WebhookBody): Pr
               permissionId: nextPermissionId,
               scopeFor: pair.scopeFor,
               scopeLevel: pair.scopeLevel,
-              targetType: 'application',
             })),
             skipDuplicates: true,
           });
@@ -269,7 +267,6 @@ async function handleRolePermission(operation: Operation, body: WebhookBody): Pr
                   permissionId: nextPermissionId,
                   scopeFor: pair.scopeFor,
                   scopeLevel: pair.scopeLevel,
-                  targetType: 'application',
                 })),
                 skipDuplicates: true,
               });
@@ -291,7 +288,6 @@ async function handleRolePermission(operation: Operation, body: WebhookBody): Pr
               permissionId,
               scopeFor: pair.scopeFor,
               scopeLevel: pair.scopeLevel,
-              targetType: 'application',
             })),
             skipDuplicates: true,
           });

@@ -286,7 +286,6 @@ export async function createManagedApplication(input: { name: string; appId: str
             name: cap.name,
             description: cap.description,
             appId: 'neup.account',
-            targetType: 'application',
             scopeFor: cap.scopeFor,
             scopeLevel: cap.scopeLevel,
             approvalPolicy: cap.approvalPolicy,
@@ -309,7 +308,6 @@ export async function createManagedApplication(input: { name: string; appId: str
           name: 'application.owner',
           description: 'Full ownership of an application.',
           appId: 'neup.account',
-          targetType: 'application',
           scopeFor: ['for_individual'],
           scopeLevel: 'assignable.byTeam',
         },
@@ -323,7 +321,6 @@ export async function createManagedApplication(input: { name: string; appId: str
           permissionId: cap.id,
           scopeFor: 'for_individual',
           scopeLevel: 'assignable.byTeam',
-          targetType: 'application',
         })),
         skipDuplicates: true,
       });

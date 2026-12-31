@@ -264,6 +264,20 @@ Fields:
 .. parent_id references groups.id;
 .. role_id references roles.id;
 
+
+Table: account_access, Model: AccountAccess
+Fields:
+> id: UUID, primary key, default: gen_random_uuid();
+> asset_id: String, not nullable, references assets.id;
+> asset_account_id: String, not nullable, references accounts.id;
+> member_id: String, not nullable, references members.id;
+> member_account_id: String, not nullable, references account_individual.accountId;
+> role: enum(viewer, manager, administrator);
+> is_temporary: DateTime, nullable, default: null;
+> parent_id: UUID, not nullable, references groups.id;
+> assigned_on: DateTime, default: now();
+.. asset_id, asset_account_id, member_id, member_account_id, and parent_id each have a full index;
+
 Table: connections, Model: Connection
 Fields:
 > id: String, primary key, default: uuid();

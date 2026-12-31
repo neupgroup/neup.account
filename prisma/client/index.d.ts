@@ -15,142 +15,147 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
 
 /**
  * Model Account
- * 
+ *
  */
 export type Account = $Result.DefaultSelection<Prisma.$AccountPayload>
 /**
  * Model Integration
- * 
+ *
  */
 export type Integration = $Result.DefaultSelection<Prisma.$IntegrationPayload>
 /**
  * Model Asset
- * 
+ *
  */
 export type Asset = $Result.DefaultSelection<Prisma.$AssetPayload>
 /**
  * Model Member
- * 
+ *
  */
 export type Member = $Result.DefaultSelection<Prisma.$MemberPayload>
 /**
  * Model Resource
- * 
+ *
  */
 export type Resource = $Result.DefaultSelection<Prisma.$ResourcePayload>
 /**
  * Model AccountTypeIndividual
- * 
+ *
  */
 export type AccountTypeIndividual = $Result.DefaultSelection<Prisma.$AccountTypeIndividualPayload>
 /**
  * Model AccountTypeBrand
- * 
+ *
  */
 export type AccountTypeBrand = $Result.DefaultSelection<Prisma.$AccountTypeBrandPayload>
 /**
  * Model Group
- * 
+ *
  */
 export type Group = $Result.DefaultSelection<Prisma.$GroupPayload>
 /**
  * Model SystemConfig
- * 
+ *
  */
 export type SystemConfig = $Result.DefaultSelection<Prisma.$SystemConfigPayload>
 /**
  * Model AuthnRequest
- * 
+ *
  */
 export type AuthnRequest = $Result.DefaultSelection<Prisma.$AuthnRequestPayload>
 /**
  * Model Activity
- * 
+ *
  */
 export type Activity = $Result.DefaultSelection<Prisma.$ActivityPayload>
 /**
  * Model Notification
- * 
+ *
  */
 export type Notification = $Result.DefaultSelection<Prisma.$NotificationPayload>
 /**
  * Model Request
- * 
+ *
  */
 export type Request = $Result.DefaultSelection<Prisma.$RequestPayload>
 /**
  * Model Family
- * 
+ *
  */
 export type Family = $Result.DefaultSelection<Prisma.$FamilyPayload>
 /**
  * Model FamilyMember
- * 
+ *
  */
 export type FamilyMember = $Result.DefaultSelection<Prisma.$FamilyMemberPayload>
 /**
  * Model Verification
- * 
+ *
  */
 export type Verification = $Result.DefaultSelection<Prisma.$VerificationPayload>
 /**
  * Model Contact
- * 
+ *
  */
 export type Contact = $Result.DefaultSelection<Prisma.$ContactPayload>
 /**
  * Model NeupId
- * 
+ *
  */
 export type NeupId = $Result.DefaultSelection<Prisma.$NeupIdPayload>
 /**
  * Model AuthnMethod
- * 
+ *
  */
 export type AuthnMethod = $Result.DefaultSelection<Prisma.$AuthnMethodPayload>
 /**
  * Model AuthnSession
- * 
+ *
  */
 export type AuthnSession = $Result.DefaultSelection<Prisma.$AuthnSessionPayload>
 /**
  * Model ApplicationProvider
- * 
+ *
  */
 export type ApplicationProvider = $Result.DefaultSelection<Prisma.$ApplicationProviderPayload>
 /**
  * Model Application
- * 
+ *
  */
 export type Application = $Result.DefaultSelection<Prisma.$ApplicationPayload>
 /**
  * Model ApplicationDevlog
- * 
+ *
  */
 export type ApplicationDevlog = $Result.DefaultSelection<Prisma.$ApplicationDevlogPayload>
 /**
  * Model Access
- * 
+ *
  */
 export type Access = $Result.DefaultSelection<Prisma.$AccessPayload>
 /**
+ * Model AccountAccess
+ *
+ */
+export type AccountAccess = $Result.DefaultSelection<Prisma.$AccountAccessPayload>
+/**
  * Model ApplicationAccess
- * 
+ *
  */
 export type ApplicationAccess = $Result.DefaultSelection<Prisma.$ApplicationAccessPayload>
 /**
  * Model Connection
- * 
+ *
  */
 export type Connection = $Result.DefaultSelection<Prisma.$ConnectionPayload>
 /**
  * Model ApplicationBridge
- * 
+ *
  */
 export type ApplicationBridge = $Result.DefaultSelection<Prisma.$ApplicationBridgePayload>
 /**
  * Model ApplicationPolicy
- * 
+ *
  */
 export type ApplicationPolicy = $Result.DefaultSelection<Prisma.$ApplicationPolicyPayload>
 /**
@@ -170,22 +175,22 @@ export type ApplicationPolicy = $Result.DefaultSelection<Prisma.$ApplicationPoli
 export type Permission = $Result.DefaultSelection<Prisma.$PermissionPayload>
 /**
  * Model Role
- * 
+ *
  */
 export type Role = $Result.DefaultSelection<Prisma.$RolePayload>
 /**
  * Model RolePermission
- * 
+ *
  */
 export type RolePermission = $Result.DefaultSelection<Prisma.$RolePermissionPayload>
 /**
  * Model ApplicationRole
- * 
+ *
  */
 export type ApplicationRole = $Result.DefaultSelection<Prisma.$ApplicationRolePayload>
 /**
  * Model Permit
- * 
+ *
  */
 export type Permit = $Result.DefaultSelection<Prisma.$PermitPayload>
 
@@ -223,6 +228,15 @@ export const MemberRole: {
 };
 
 export type MemberRole = (typeof MemberRole)[keyof typeof MemberRole]
+
+
+export const AccountAccessRole: {
+  viewer: 'viewer',
+  manager: 'manager',
+  administrator: 'administrator'
+};
+
+export type AccountAccessRole = (typeof AccountAccessRole)[keyof typeof AccountAccessRole]
 
 
 export const MemberAccessFor: {
@@ -263,6 +277,10 @@ export const MemberStatus: typeof $Enums.MemberStatus
 export type MemberRole = $Enums.MemberRole
 
 export const MemberRole: typeof $Enums.MemberRole
+
+export type AccountAccessRole = $Enums.AccountAccessRole
+
+export const AccountAccessRole: typeof $Enums.AccountAccessRole
 
 export type MemberAccessFor = $Enums.MemberAccessFor
 
@@ -386,7 +404,7 @@ export class PrismaClient<
    *   prisma.user.create({ data: { name: 'Alice' } }),
    * ])
    * ```
-   * 
+   *
    * Read more in our [docs](https://www.prisma.io/docs/orm/prisma-client/queries/transactions).
    */
   $transaction<P extends Prisma.PrismaPromise<any>[]>(arg: [...P], options?: { maxWait?: number, timeout?: number, isolationLevel?: Prisma.TransactionIsolationLevel }): $Utils.JsPromise<runtime.Types.Utils.UnwrapTuple<P>>
@@ -636,6 +654,16 @@ export class PrismaClient<
     * ```
     */
   get access(): Prisma.AccessDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.accountAccess`: Exposes CRUD operations for the **AccountAccess** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AccountAccesses
+    * const accountAccesses = await prisma.accountAccess.findMany()
+    * ```
+    */
+  get accountAccess(): Prisma.AccountAccessDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.applicationAccess`: Exposes CRUD operations for the **ApplicationAccess** model.
@@ -1197,6 +1225,7 @@ export namespace Prisma {
     Application: 'Application',
     ApplicationDevlog: 'ApplicationDevlog',
     Access: 'Access',
+    AccountAccess: 'AccountAccess',
     ApplicationAccess: 'ApplicationAccess',
     Connection: 'Connection',
     ApplicationBridge: 'ApplicationBridge',
@@ -1221,7 +1250,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "account" | "integration" | "asset" | "member" | "resource" | "accountTypeIndividual" | "accountTypeBrand" | "group" | "systemConfig" | "authnRequest" | "activity" | "notification" | "request" | "family" | "familyMember" | "verification" | "contact" | "neupId" | "authnMethod" | "authnSession" | "applicationProvider" | "application" | "applicationDevlog" | "access" | "applicationAccess" | "connection" | "applicationBridge" | "applicationPolicy" | "permission" | "role" | "rolePermission" | "applicationRole" | "permit"
+      modelProps: "account" | "integration" | "asset" | "member" | "resource" | "accountTypeIndividual" | "accountTypeBrand" | "group" | "systemConfig" | "authnRequest" | "activity" | "notification" | "request" | "family" | "familyMember" | "verification" | "contact" | "neupId" | "authnMethod" | "authnSession" | "applicationProvider" | "application" | "applicationDevlog" | "access" | "accountAccess" | "applicationAccess" | "connection" | "applicationBridge" | "applicationPolicy" | "permission" | "role" | "rolePermission" | "applicationRole" | "permit"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3001,6 +3030,80 @@ export namespace Prisma {
           }
         }
       }
+      AccountAccess: {
+        payload: Prisma.$AccountAccessPayload<ExtArgs>
+        fields: Prisma.AccountAccessFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AccountAccessFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountAccessPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AccountAccessFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountAccessPayload>
+          }
+          findFirst: {
+            args: Prisma.AccountAccessFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountAccessPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AccountAccessFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountAccessPayload>
+          }
+          findMany: {
+            args: Prisma.AccountAccessFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountAccessPayload>[]
+          }
+          create: {
+            args: Prisma.AccountAccessCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountAccessPayload>
+          }
+          createMany: {
+            args: Prisma.AccountAccessCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AccountAccessCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountAccessPayload>[]
+          }
+          delete: {
+            args: Prisma.AccountAccessDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountAccessPayload>
+          }
+          update: {
+            args: Prisma.AccountAccessUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountAccessPayload>
+          }
+          deleteMany: {
+            args: Prisma.AccountAccessDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AccountAccessUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AccountAccessUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountAccessPayload>[]
+          }
+          upsert: {
+            args: Prisma.AccountAccessUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AccountAccessPayload>
+          }
+          aggregate: {
+            args: Prisma.AccountAccessAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAccountAccess>
+          }
+          groupBy: {
+            args: Prisma.AccountAccessGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AccountAccessGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AccountAccessCountArgs<ExtArgs>
+            result: $Utils.Optional<AccountAccessCountAggregateOutputType> | number
+          }
+        }
+      }
       ApplicationAccess: {
         payload: Prisma.$ApplicationAccessPayload<ExtArgs>
         fields: Prisma.ApplicationAccessFieldRefs
@@ -3704,7 +3807,7 @@ export namespace Prisma {
      * ```
      * // Shorthand for `emit: 'stdout'`
      * log: ['query', 'info', 'warn', 'error']
-     * 
+     *
      * // Emit as events only
      * log: [
      *   { emit: 'event', level: 'query' },
@@ -3712,14 +3815,14 @@ export namespace Prisma {
      *   { emit: 'event', level: 'warn' }
      *   { emit: 'event', level: 'error' }
      * ]
-     * 
+     *
      * / Emit as events and log to stdout
      * og: [
      *  { emit: 'stdout', level: 'query' },
      *  { emit: 'stdout', level: 'info' },
      *  { emit: 'stdout', level: 'warn' }
      *  { emit: 'stdout', level: 'error' }
-     * 
+     *
      * ```
      * Read more in our [docs](https://pris.ly/d/logging).
      */
@@ -3736,16 +3839,16 @@ export namespace Prisma {
     }
     /**
      * A driver adapter that PrismaClient uses to connect to your database, such as the ones provided by `@prisma/adapter-pg`, `@prisma/adapter-libsql`, `@prisma/adapter-planetscale`, etc.
-     * 
+     *
      * A driver adapter is **required** unless you connect to your database through Prisma Accelerate (in which case use `accelerateUrl` instead).
-     * 
+     *
      * Learn more: https://pris.ly/d/driver-adapters
-     * 
+     *
      * @example
      * ```ts
      * import { PrismaPg } from '@prisma/adapter-pg'
      * import { PrismaClient } from './generated/prisma/client'
-     * 
+     *
      * const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL })
      * const prisma = new PrismaClient({ adapter })
      * ```
@@ -3753,13 +3856,13 @@ export namespace Prisma {
     adapter?: runtime.SqlDriverAdapterFactory
     /**
      * The Prisma Accelerate connection URL. Use this option to connect to your database through Prisma Accelerate instead of using a driver adapter to connect directly.
-     * 
+     *
      * Learn more: https://pris.ly/d/accelerate
      */
     accelerateUrl?: string
     /**
      * Global configuration for omitting model fields by default.
-     * 
+     *
      * @example
      * ```
      * const prisma = new PrismaClient({
@@ -3775,7 +3878,7 @@ export namespace Prisma {
     /**
      * SQL commenter plugins that add metadata to SQL queries as comments.
      * Comments follow the sqlcommenter format: https://google.github.io/sqlcommenter/
-     * 
+     *
      * @example
      * ```
      * const prisma = new PrismaClient({
@@ -3814,6 +3917,7 @@ export namespace Prisma {
     application?: ApplicationOmit
     applicationDevlog?: ApplicationDevlogOmit
     access?: AccessOmit
+    accountAccess?: AccountAccessOmit
     applicationAccess?: ApplicationAccessOmit
     connection?: ConnectionOmit
     applicationBridge?: ApplicationBridgeOmit
@@ -3904,6 +4008,7 @@ export namespace Prisma {
 
   export type AccountCountOutputType = {
     assets: number
+    accountAccessAssets: number
     groupsMadeFor: number
     accessAsMember: number
     developedApplications: number
@@ -3931,6 +4036,7 @@ export namespace Prisma {
 
   export type AccountCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     assets?: boolean | AccountCountOutputTypeCountAssetsArgs
+    accountAccessAssets?: boolean | AccountCountOutputTypeCountAccountAccessAssetsArgs
     groupsMadeFor?: boolean | AccountCountOutputTypeCountGroupsMadeForArgs
     accessAsMember?: boolean | AccountCountOutputTypeCountAccessAsMemberArgs
     developedApplications?: boolean | AccountCountOutputTypeCountDevelopedApplicationsArgs
@@ -3972,6 +4078,13 @@ export namespace Prisma {
    */
   export type AccountCountOutputTypeCountAssetsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: AssetWhereInput
+  }
+
+  /**
+   * AccountCountOutputType without action
+   */
+  export type AccountCountOutputTypeCountAccountAccessAssetsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AccountAccessWhereInput
   }
 
   /**
@@ -4141,12 +4254,14 @@ export namespace Prisma {
    */
 
   export type AssetCountOutputType = {
+    accountSpecificAccessRows: number
     accessRows: number
     accountAccessRows: number
     connectionAccessRows: number
   }
 
   export type AssetCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    accountSpecificAccessRows?: boolean | AssetCountOutputTypeCountAccountSpecificAccessRowsArgs
     accessRows?: boolean | AssetCountOutputTypeCountAccessRowsArgs
     accountAccessRows?: boolean | AssetCountOutputTypeCountAccountAccessRowsArgs
     connectionAccessRows?: boolean | AssetCountOutputTypeCountConnectionAccessRowsArgs
@@ -4161,6 +4276,13 @@ export namespace Prisma {
      * Select specific fields to fetch from the AssetCountOutputType
      */
     select?: AssetCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * AssetCountOutputType without action
+   */
+  export type AssetCountOutputTypeCountAccountSpecificAccessRowsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AccountAccessWhereInput
   }
 
   /**
@@ -4193,12 +4315,14 @@ export namespace Prisma {
     accountAccessRows: number
     memberAccessRows: number
     applicationAccessRows: number
+    accountSpecificAccessRows: number
   }
 
   export type MemberCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     accountAccessRows?: boolean | MemberCountOutputTypeCountAccountAccessRowsArgs
     memberAccessRows?: boolean | MemberCountOutputTypeCountMemberAccessRowsArgs
     applicationAccessRows?: boolean | MemberCountOutputTypeCountApplicationAccessRowsArgs
+    accountSpecificAccessRows?: boolean | MemberCountOutputTypeCountAccountSpecificAccessRowsArgs
   }
 
   // Custom InputTypes
@@ -4233,6 +4357,13 @@ export namespace Prisma {
     where?: ApplicationAccessWhereInput
   }
 
+  /**
+   * MemberCountOutputType without action
+   */
+  export type MemberCountOutputTypeCountAccountSpecificAccessRowsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AccountAccessWhereInput
+  }
+
 
   /**
    * Count Type AccountTypeIndividualCountOutputType
@@ -4240,10 +4371,12 @@ export namespace Prisma {
 
   export type AccountTypeIndividualCountOutputType = {
     memberAccounts: number
+    accountAccessRows: number
   }
 
   export type AccountTypeIndividualCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     memberAccounts?: boolean | AccountTypeIndividualCountOutputTypeCountMemberAccountsArgs
+    accountAccessRows?: boolean | AccountTypeIndividualCountOutputTypeCountAccountAccessRowsArgs
   }
 
   // Custom InputTypes
@@ -4264,6 +4397,13 @@ export namespace Prisma {
     where?: MemberWhereInput
   }
 
+  /**
+   * AccountTypeIndividualCountOutputType without action
+   */
+  export type AccountTypeIndividualCountOutputTypeCountAccountAccessRowsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AccountAccessWhereInput
+  }
+
 
   /**
    * Count Type GroupCountOutputType
@@ -4273,6 +4413,7 @@ export namespace Prisma {
     parentAssets: number
     parentMembers: number
     parentAccess: number
+    accountAccessRows: number
     applicationAccessRows: number
     applications: number
     connections: number
@@ -4282,6 +4423,7 @@ export namespace Prisma {
     parentAssets?: boolean | GroupCountOutputTypeCountParentAssetsArgs
     parentMembers?: boolean | GroupCountOutputTypeCountParentMembersArgs
     parentAccess?: boolean | GroupCountOutputTypeCountParentAccessArgs
+    accountAccessRows?: boolean | GroupCountOutputTypeCountAccountAccessRowsArgs
     applicationAccessRows?: boolean | GroupCountOutputTypeCountApplicationAccessRowsArgs
     applications?: boolean | GroupCountOutputTypeCountApplicationsArgs
     connections?: boolean | GroupCountOutputTypeCountConnectionsArgs
@@ -4317,6 +4459,13 @@ export namespace Prisma {
    */
   export type GroupCountOutputTypeCountParentAccessArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: AccessWhereInput
+  }
+
+  /**
+   * GroupCountOutputType without action
+   */
+  export type GroupCountOutputTypeCountAccountAccessRowsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AccountAccessWhereInput
   }
 
   /**
@@ -4733,43 +4882,43 @@ export namespace Prisma {
     where?: AccountWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Accounts to fetch.
      */
     orderBy?: AccountOrderByWithRelationInput | AccountOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: AccountWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Accounts from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Accounts.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned Accounts
     **/
     _count?: true | AccountCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: AccountMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: AccountMaxAggregateInputType
@@ -4840,6 +4989,7 @@ export namespace Prisma {
     lastActive?: boolean
     linkedAccountId?: boolean
     assets?: boolean | Account$assetsArgs<ExtArgs>
+    accountAccessAssets?: boolean | Account$accountAccessAssetsArgs<ExtArgs>
     groupsMadeFor?: boolean | Account$groupsMadeForArgs<ExtArgs>
     accessAsMember?: boolean | Account$accessAsMemberArgs<ExtArgs>
     developedApplications?: boolean | Account$developedApplicationsArgs<ExtArgs>
@@ -4913,6 +5063,7 @@ export namespace Prisma {
   export type AccountOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "displayName" | "accountType" | "displayImage" | "status" | "isVerified" | "details" | "createdAt" | "lastActive" | "linkedAccountId", ExtArgs["result"]["account"]>
   export type AccountInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     assets?: boolean | Account$assetsArgs<ExtArgs>
+    accountAccessAssets?: boolean | Account$accountAccessAssetsArgs<ExtArgs>
     groupsMadeFor?: boolean | Account$groupsMadeForArgs<ExtArgs>
     accessAsMember?: boolean | Account$accessAsMemberArgs<ExtArgs>
     developedApplications?: boolean | Account$developedApplicationsArgs<ExtArgs>
@@ -4952,6 +5103,7 @@ export namespace Prisma {
     name: "Account"
     objects: {
       assets: Prisma.$AssetPayload<ExtArgs>[]
+      accountAccessAssets: Prisma.$AccountAccessPayload<ExtArgs>[]
       groupsMadeFor: Prisma.$GroupPayload<ExtArgs>[]
       accessAsMember: Prisma.$AccessPayload<ExtArgs>[]
       developedApplications: Prisma.$ApplicationPayload<ExtArgs>[]
@@ -5069,13 +5221,13 @@ export namespace Prisma {
      * @example
      * // Get all Accounts
      * const accounts = await prisma.account.findMany()
-     * 
+     *
      * // Get first 10 Accounts
      * const accounts = await prisma.account.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const accountWithIdOnly = await prisma.account.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends AccountFindManyArgs>(args?: SelectSubset<T, AccountFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -5089,7 +5241,7 @@ export namespace Prisma {
      *     // ... data to create a Account
      *   }
      * })
-     * 
+     *
      */
     create<T extends AccountCreateArgs>(args: SelectSubset<T, AccountCreateArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -5103,7 +5255,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends AccountCreateManyArgs>(args?: SelectSubset<T, AccountCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -5117,7 +5269,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many Accounts and only return the `id`
      * const accountWithIdOnly = await prisma.account.createManyAndReturn({
      *   select: { id: true },
@@ -5127,7 +5279,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends AccountCreateManyAndReturnArgs>(args?: SelectSubset<T, AccountCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -5141,7 +5293,7 @@ export namespace Prisma {
      *     // ... filter to delete one Account
      *   }
      * })
-     * 
+     *
      */
     delete<T extends AccountDeleteArgs>(args: SelectSubset<T, AccountDeleteArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -5158,7 +5310,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends AccountUpdateArgs>(args: SelectSubset<T, AccountUpdateArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -5172,7 +5324,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends AccountDeleteManyArgs>(args?: SelectSubset<T, AccountDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -5191,7 +5343,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends AccountUpdateManyArgs>(args: SelectSubset<T, AccountUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -5208,7 +5360,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more Accounts and only return the `id`
      * const accountWithIdOnly = await prisma.account.updateManyAndReturn({
      *   select: { id: true },
@@ -5221,7 +5373,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends AccountUpdateManyAndReturnArgs>(args: SelectSubset<T, AccountUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -5310,7 +5462,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends AccountGroupByArgs,
@@ -5385,6 +5537,7 @@ export namespace Prisma {
   export interface Prisma__AccountClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     assets<T extends Account$assetsArgs<ExtArgs> = {}>(args?: Subset<T, Account$assetsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    accountAccessAssets<T extends Account$accountAccessAssetsArgs<ExtArgs> = {}>(args?: Subset<T, Account$accountAccessAssetsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountAccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     groupsMadeFor<T extends Account$groupsMadeForArgs<ExtArgs> = {}>(args?: Subset<T, Account$groupsMadeForArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     accessAsMember<T extends Account$accessAsMemberArgs<ExtArgs> = {}>(args?: Subset<T, Account$accessAsMemberArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     developedApplications<T extends Account$developedApplicationsArgs<ExtArgs> = {}>(args?: Subset<T, Account$developedApplicationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5451,7 +5604,7 @@ export namespace Prisma {
     readonly lastActive: FieldRef<"Account", 'DateTime'>
     readonly linkedAccountId: FieldRef<"Account", 'String'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -5520,31 +5673,31 @@ export namespace Prisma {
     where?: AccountWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Accounts to fetch.
      */
     orderBy?: AccountOrderByWithRelationInput | AccountOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Accounts.
      */
     cursor?: AccountWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Accounts from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Accounts.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Accounts.
      */
     distinct?: AccountScalarFieldEnum | AccountScalarFieldEnum[]
@@ -5572,31 +5725,31 @@ export namespace Prisma {
     where?: AccountWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Accounts to fetch.
      */
     orderBy?: AccountOrderByWithRelationInput | AccountOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Accounts.
      */
     cursor?: AccountWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Accounts from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Accounts.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Accounts.
      */
     distinct?: AccountScalarFieldEnum | AccountScalarFieldEnum[]
@@ -5624,31 +5777,31 @@ export namespace Prisma {
     where?: AccountWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Accounts to fetch.
      */
     orderBy?: AccountOrderByWithRelationInput | AccountOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing Accounts.
      */
     cursor?: AccountWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Accounts from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Accounts.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Accounts.
      */
     distinct?: AccountScalarFieldEnum | AccountScalarFieldEnum[]
@@ -5872,6 +6025,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: AssetScalarFieldEnum | AssetScalarFieldEnum[]
+  }
+
+  /**
+   * Account.accountAccessAssets
+   */
+  export type Account$accountAccessAssetsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountAccess
+     */
+    select?: AccountAccessSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccountAccess
+     */
+    omit?: AccountAccessOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountAccessInclude<ExtArgs> | null
+    where?: AccountAccessWhereInput
+    orderBy?: AccountAccessOrderByWithRelationInput | AccountAccessOrderByWithRelationInput[]
+    cursor?: AccountAccessWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AccountAccessScalarFieldEnum | AccountAccessScalarFieldEnum[]
   }
 
   /**
@@ -6574,43 +6751,43 @@ export namespace Prisma {
     where?: IntegrationWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Integrations to fetch.
      */
     orderBy?: IntegrationOrderByWithRelationInput | IntegrationOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: IntegrationWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Integrations from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Integrations.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned Integrations
     **/
     _count?: true | IntegrationCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: IntegrationMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: IntegrationMaxAggregateInputType
@@ -6819,13 +6996,13 @@ export namespace Prisma {
      * @example
      * // Get all Integrations
      * const integrations = await prisma.integration.findMany()
-     * 
+     *
      * // Get first 10 Integrations
      * const integrations = await prisma.integration.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const integrationWithIdOnly = await prisma.integration.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends IntegrationFindManyArgs>(args?: SelectSubset<T, IntegrationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IntegrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -6839,7 +7016,7 @@ export namespace Prisma {
      *     // ... data to create a Integration
      *   }
      * })
-     * 
+     *
      */
     create<T extends IntegrationCreateArgs>(args: SelectSubset<T, IntegrationCreateArgs<ExtArgs>>): Prisma__IntegrationClient<$Result.GetResult<Prisma.$IntegrationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -6853,7 +7030,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends IntegrationCreateManyArgs>(args?: SelectSubset<T, IntegrationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -6867,7 +7044,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many Integrations and only return the `id`
      * const integrationWithIdOnly = await prisma.integration.createManyAndReturn({
      *   select: { id: true },
@@ -6877,7 +7054,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends IntegrationCreateManyAndReturnArgs>(args?: SelectSubset<T, IntegrationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IntegrationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -6891,7 +7068,7 @@ export namespace Prisma {
      *     // ... filter to delete one Integration
      *   }
      * })
-     * 
+     *
      */
     delete<T extends IntegrationDeleteArgs>(args: SelectSubset<T, IntegrationDeleteArgs<ExtArgs>>): Prisma__IntegrationClient<$Result.GetResult<Prisma.$IntegrationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -6908,7 +7085,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends IntegrationUpdateArgs>(args: SelectSubset<T, IntegrationUpdateArgs<ExtArgs>>): Prisma__IntegrationClient<$Result.GetResult<Prisma.$IntegrationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -6922,7 +7099,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends IntegrationDeleteManyArgs>(args?: SelectSubset<T, IntegrationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -6941,7 +7118,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends IntegrationUpdateManyArgs>(args: SelectSubset<T, IntegrationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -6958,7 +7135,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more Integrations and only return the `id`
      * const integrationWithIdOnly = await prisma.integration.updateManyAndReturn({
      *   select: { id: true },
@@ -6971,7 +7148,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends IntegrationUpdateManyAndReturnArgs>(args: SelectSubset<T, IntegrationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IntegrationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -7060,7 +7237,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends IntegrationGroupByArgs,
@@ -7173,7 +7350,7 @@ export namespace Prisma {
     readonly moreDetails: FieldRef<"Integration", 'Json'>
     readonly tokenData: FieldRef<"Integration", 'Json'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -7242,31 +7419,31 @@ export namespace Prisma {
     where?: IntegrationWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Integrations to fetch.
      */
     orderBy?: IntegrationOrderByWithRelationInput | IntegrationOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Integrations.
      */
     cursor?: IntegrationWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Integrations from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Integrations.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Integrations.
      */
     distinct?: IntegrationScalarFieldEnum | IntegrationScalarFieldEnum[]
@@ -7294,31 +7471,31 @@ export namespace Prisma {
     where?: IntegrationWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Integrations to fetch.
      */
     orderBy?: IntegrationOrderByWithRelationInput | IntegrationOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Integrations.
      */
     cursor?: IntegrationWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Integrations from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Integrations.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Integrations.
      */
     distinct?: IntegrationScalarFieldEnum | IntegrationScalarFieldEnum[]
@@ -7346,31 +7523,31 @@ export namespace Prisma {
     where?: IntegrationWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Integrations to fetch.
      */
     orderBy?: IntegrationOrderByWithRelationInput | IntegrationOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing Integrations.
      */
     cursor?: IntegrationWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Integrations from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Integrations.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Integrations.
      */
     distinct?: IntegrationScalarFieldEnum | IntegrationScalarFieldEnum[]
@@ -7665,43 +7842,43 @@ export namespace Prisma {
     where?: AssetWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Assets to fetch.
      */
     orderBy?: AssetOrderByWithRelationInput | AssetOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: AssetWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Assets from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Assets.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned Assets
     **/
     _count?: true | AssetCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: AssetMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: AssetMaxAggregateInputType
@@ -7766,6 +7943,7 @@ export namespace Prisma {
     parentGroup?: boolean | GroupDefaultArgs<ExtArgs>
     childAccount?: boolean | Asset$childAccountArgs<ExtArgs>
     childConnection?: boolean | Asset$childConnectionArgs<ExtArgs>
+    accountSpecificAccessRows?: boolean | Asset$accountSpecificAccessRowsArgs<ExtArgs>
     accessRows?: boolean | Asset$accessRowsArgs<ExtArgs>
     accountAccessRows?: boolean | Asset$accountAccessRowsArgs<ExtArgs>
     connectionAccessRows?: boolean | Asset$connectionAccessRowsArgs<ExtArgs>
@@ -7810,6 +7988,7 @@ export namespace Prisma {
     parentGroup?: boolean | GroupDefaultArgs<ExtArgs>
     childAccount?: boolean | Asset$childAccountArgs<ExtArgs>
     childConnection?: boolean | Asset$childConnectionArgs<ExtArgs>
+    accountSpecificAccessRows?: boolean | Asset$accountSpecificAccessRowsArgs<ExtArgs>
     accessRows?: boolean | Asset$accessRowsArgs<ExtArgs>
     accountAccessRows?: boolean | Asset$accountAccessRowsArgs<ExtArgs>
     connectionAccessRows?: boolean | Asset$connectionAccessRowsArgs<ExtArgs>
@@ -7832,6 +8011,7 @@ export namespace Prisma {
       parentGroup: Prisma.$GroupPayload<ExtArgs>
       childAccount: Prisma.$AccountPayload<ExtArgs> | null
       childConnection: Prisma.$ConnectionPayload<ExtArgs> | null
+      accountSpecificAccessRows: Prisma.$AccountAccessPayload<ExtArgs>[]
       accessRows: Prisma.$AccessPayload<ExtArgs>[]
       accountAccessRows: Prisma.$AccessPayload<ExtArgs>[]
       connectionAccessRows: Prisma.$AccessPayload<ExtArgs>[]
@@ -7922,13 +8102,13 @@ export namespace Prisma {
      * @example
      * // Get all Assets
      * const assets = await prisma.asset.findMany()
-     * 
+     *
      * // Get first 10 Assets
      * const assets = await prisma.asset.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const assetWithIdOnly = await prisma.asset.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends AssetFindManyArgs>(args?: SelectSubset<T, AssetFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -7942,7 +8122,7 @@ export namespace Prisma {
      *     // ... data to create a Asset
      *   }
      * })
-     * 
+     *
      */
     create<T extends AssetCreateArgs>(args: SelectSubset<T, AssetCreateArgs<ExtArgs>>): Prisma__AssetClient<$Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -7956,7 +8136,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends AssetCreateManyArgs>(args?: SelectSubset<T, AssetCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -7970,7 +8150,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many Assets and only return the `id`
      * const assetWithIdOnly = await prisma.asset.createManyAndReturn({
      *   select: { id: true },
@@ -7980,7 +8160,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends AssetCreateManyAndReturnArgs>(args?: SelectSubset<T, AssetCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -7994,7 +8174,7 @@ export namespace Prisma {
      *     // ... filter to delete one Asset
      *   }
      * })
-     * 
+     *
      */
     delete<T extends AssetDeleteArgs>(args: SelectSubset<T, AssetDeleteArgs<ExtArgs>>): Prisma__AssetClient<$Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -8011,7 +8191,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends AssetUpdateArgs>(args: SelectSubset<T, AssetUpdateArgs<ExtArgs>>): Prisma__AssetClient<$Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -8025,7 +8205,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends AssetDeleteManyArgs>(args?: SelectSubset<T, AssetDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -8044,7 +8224,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends AssetUpdateManyArgs>(args: SelectSubset<T, AssetUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -8061,7 +8241,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more Assets and only return the `id`
      * const assetWithIdOnly = await prisma.asset.updateManyAndReturn({
      *   select: { id: true },
@@ -8074,7 +8254,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends AssetUpdateManyAndReturnArgs>(args: SelectSubset<T, AssetUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -8163,7 +8343,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends AssetGroupByArgs,
@@ -8240,6 +8420,7 @@ export namespace Prisma {
     parentGroup<T extends GroupDefaultArgs<ExtArgs> = {}>(args?: Subset<T, GroupDefaultArgs<ExtArgs>>): Prisma__GroupClient<$Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     childAccount<T extends Asset$childAccountArgs<ExtArgs> = {}>(args?: Subset<T, Asset$childAccountArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     childConnection<T extends Asset$childConnectionArgs<ExtArgs> = {}>(args?: Subset<T, Asset$childConnectionArgs<ExtArgs>>): Prisma__ConnectionClient<$Result.GetResult<Prisma.$ConnectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    accountSpecificAccessRows<T extends Asset$accountSpecificAccessRowsArgs<ExtArgs> = {}>(args?: Subset<T, Asset$accountSpecificAccessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountAccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     accessRows<T extends Asset$accessRowsArgs<ExtArgs> = {}>(args?: Subset<T, Asset$accessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     accountAccessRows<T extends Asset$accountAccessRowsArgs<ExtArgs> = {}>(args?: Subset<T, Asset$accountAccessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     connectionAccessRows<T extends Asset$connectionAccessRowsArgs<ExtArgs> = {}>(args?: Subset<T, Asset$connectionAccessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -8279,7 +8460,7 @@ export namespace Prisma {
     readonly status: FieldRef<"Asset", 'String'>
     readonly addedOn: FieldRef<"Asset", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -8348,31 +8529,31 @@ export namespace Prisma {
     where?: AssetWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Assets to fetch.
      */
     orderBy?: AssetOrderByWithRelationInput | AssetOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Assets.
      */
     cursor?: AssetWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Assets from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Assets.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Assets.
      */
     distinct?: AssetScalarFieldEnum | AssetScalarFieldEnum[]
@@ -8400,31 +8581,31 @@ export namespace Prisma {
     where?: AssetWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Assets to fetch.
      */
     orderBy?: AssetOrderByWithRelationInput | AssetOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Assets.
      */
     cursor?: AssetWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Assets from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Assets.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Assets.
      */
     distinct?: AssetScalarFieldEnum | AssetScalarFieldEnum[]
@@ -8452,31 +8633,31 @@ export namespace Prisma {
     where?: AssetWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Assets to fetch.
      */
     orderBy?: AssetOrderByWithRelationInput | AssetOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing Assets.
      */
     cursor?: AssetWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Assets from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Assets.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Assets.
      */
     distinct?: AssetScalarFieldEnum | AssetScalarFieldEnum[]
@@ -8717,6 +8898,30 @@ export namespace Prisma {
   }
 
   /**
+   * Asset.accountSpecificAccessRows
+   */
+  export type Asset$accountSpecificAccessRowsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountAccess
+     */
+    select?: AccountAccessSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccountAccess
+     */
+    omit?: AccountAccessOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountAccessInclude<ExtArgs> | null
+    where?: AccountAccessWhereInput
+    orderBy?: AccountAccessOrderByWithRelationInput | AccountAccessOrderByWithRelationInput[]
+    cursor?: AccountAccessWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AccountAccessScalarFieldEnum | AccountAccessScalarFieldEnum[]
+  }
+
+  /**
    * Asset.accessRows
    */
   export type Asset$accessRowsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -8883,43 +9088,43 @@ export namespace Prisma {
     where?: MemberWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Members to fetch.
      */
     orderBy?: MemberOrderByWithRelationInput | MemberOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: MemberWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Members from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Members.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned Members
     **/
     _count?: true | MemberCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: MemberMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: MemberMaxAggregateInputType
@@ -8988,6 +9193,7 @@ export namespace Prisma {
     accountAccessRows?: boolean | Member$accountAccessRowsArgs<ExtArgs>
     memberAccessRows?: boolean | Member$memberAccessRowsArgs<ExtArgs>
     applicationAccessRows?: boolean | Member$applicationAccessRowsArgs<ExtArgs>
+    accountSpecificAccessRows?: boolean | Member$accountSpecificAccessRowsArgs<ExtArgs>
     _count?: boolean | MemberCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["member"]>
 
@@ -9032,6 +9238,7 @@ export namespace Prisma {
     accountAccessRows?: boolean | Member$accountAccessRowsArgs<ExtArgs>
     memberAccessRows?: boolean | Member$memberAccessRowsArgs<ExtArgs>
     applicationAccessRows?: boolean | Member$applicationAccessRowsArgs<ExtArgs>
+    accountSpecificAccessRows?: boolean | Member$accountSpecificAccessRowsArgs<ExtArgs>
     _count?: boolean | MemberCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type MemberIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -9051,6 +9258,7 @@ export namespace Prisma {
       accountAccessRows: Prisma.$AccessPayload<ExtArgs>[]
       memberAccessRows: Prisma.$AccessPayload<ExtArgs>[]
       applicationAccessRows: Prisma.$ApplicationAccessPayload<ExtArgs>[]
+      accountSpecificAccessRows: Prisma.$AccountAccessPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -9139,13 +9347,13 @@ export namespace Prisma {
      * @example
      * // Get all Members
      * const members = await prisma.member.findMany()
-     * 
+     *
      * // Get first 10 Members
      * const members = await prisma.member.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const memberWithIdOnly = await prisma.member.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends MemberFindManyArgs>(args?: SelectSubset<T, MemberFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -9159,7 +9367,7 @@ export namespace Prisma {
      *     // ... data to create a Member
      *   }
      * })
-     * 
+     *
      */
     create<T extends MemberCreateArgs>(args: SelectSubset<T, MemberCreateArgs<ExtArgs>>): Prisma__MemberClient<$Result.GetResult<Prisma.$MemberPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -9173,7 +9381,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends MemberCreateManyArgs>(args?: SelectSubset<T, MemberCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -9187,7 +9395,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many Members and only return the `id`
      * const memberWithIdOnly = await prisma.member.createManyAndReturn({
      *   select: { id: true },
@@ -9197,7 +9405,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends MemberCreateManyAndReturnArgs>(args?: SelectSubset<T, MemberCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MemberPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -9211,7 +9419,7 @@ export namespace Prisma {
      *     // ... filter to delete one Member
      *   }
      * })
-     * 
+     *
      */
     delete<T extends MemberDeleteArgs>(args: SelectSubset<T, MemberDeleteArgs<ExtArgs>>): Prisma__MemberClient<$Result.GetResult<Prisma.$MemberPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -9228,7 +9436,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends MemberUpdateArgs>(args: SelectSubset<T, MemberUpdateArgs<ExtArgs>>): Prisma__MemberClient<$Result.GetResult<Prisma.$MemberPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -9242,7 +9450,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends MemberDeleteManyArgs>(args?: SelectSubset<T, MemberDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -9261,7 +9469,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends MemberUpdateManyArgs>(args: SelectSubset<T, MemberUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -9278,7 +9486,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more Members and only return the `id`
      * const memberWithIdOnly = await prisma.member.updateManyAndReturn({
      *   select: { id: true },
@@ -9291,7 +9499,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends MemberUpdateManyAndReturnArgs>(args: SelectSubset<T, MemberUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MemberPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -9380,7 +9588,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends MemberGroupByArgs,
@@ -9459,6 +9667,7 @@ export namespace Prisma {
     accountAccessRows<T extends Member$accountAccessRowsArgs<ExtArgs> = {}>(args?: Subset<T, Member$accountAccessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     memberAccessRows<T extends Member$memberAccessRowsArgs<ExtArgs> = {}>(args?: Subset<T, Member$memberAccessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     applicationAccessRows<T extends Member$applicationAccessRowsArgs<ExtArgs> = {}>(args?: Subset<T, Member$applicationAccessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationAccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    accountSpecificAccessRows<T extends Member$accountSpecificAccessRowsArgs<ExtArgs> = {}>(args?: Subset<T, Member$accountSpecificAccessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountAccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -9496,7 +9705,7 @@ export namespace Prisma {
     readonly role: FieldRef<"Member", 'MemberRole'>
     readonly addedOn: FieldRef<"Member", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -9565,31 +9774,31 @@ export namespace Prisma {
     where?: MemberWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Members to fetch.
      */
     orderBy?: MemberOrderByWithRelationInput | MemberOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Members.
      */
     cursor?: MemberWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Members from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Members.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Members.
      */
     distinct?: MemberScalarFieldEnum | MemberScalarFieldEnum[]
@@ -9617,31 +9826,31 @@ export namespace Prisma {
     where?: MemberWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Members to fetch.
      */
     orderBy?: MemberOrderByWithRelationInput | MemberOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Members.
      */
     cursor?: MemberWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Members from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Members.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Members.
      */
     distinct?: MemberScalarFieldEnum | MemberScalarFieldEnum[]
@@ -9669,31 +9878,31 @@ export namespace Prisma {
     where?: MemberWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Members to fetch.
      */
     orderBy?: MemberOrderByWithRelationInput | MemberOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing Members.
      */
     cursor?: MemberWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Members from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Members.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Members.
      */
     distinct?: MemberScalarFieldEnum | MemberScalarFieldEnum[]
@@ -9968,6 +10177,30 @@ export namespace Prisma {
   }
 
   /**
+   * Member.accountSpecificAccessRows
+   */
+  export type Member$accountSpecificAccessRowsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountAccess
+     */
+    select?: AccountAccessSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccountAccess
+     */
+    omit?: AccountAccessOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountAccessInclude<ExtArgs> | null
+    where?: AccountAccessWhereInput
+    orderBy?: AccountAccessOrderByWithRelationInput | AccountAccessOrderByWithRelationInput[]
+    cursor?: AccountAccessWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AccountAccessScalarFieldEnum | AccountAccessScalarFieldEnum[]
+  }
+
+  /**
    * Member without action
    */
   export type MemberDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -10062,43 +10295,43 @@ export namespace Prisma {
     where?: ResourceWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Resources to fetch.
      */
     orderBy?: ResourceOrderByWithRelationInput | ResourceOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: ResourceWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Resources from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Resources.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned Resources
     **/
     _count?: true | ResourceCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: ResourceMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: ResourceMaxAggregateInputType
@@ -10307,13 +10540,13 @@ export namespace Prisma {
      * @example
      * // Get all Resources
      * const resources = await prisma.resource.findMany()
-     * 
+     *
      * // Get first 10 Resources
      * const resources = await prisma.resource.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const resourceWithIdOnly = await prisma.resource.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends ResourceFindManyArgs>(args?: SelectSubset<T, ResourceFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ResourcePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -10327,7 +10560,7 @@ export namespace Prisma {
      *     // ... data to create a Resource
      *   }
      * })
-     * 
+     *
      */
     create<T extends ResourceCreateArgs>(args: SelectSubset<T, ResourceCreateArgs<ExtArgs>>): Prisma__ResourceClient<$Result.GetResult<Prisma.$ResourcePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -10341,7 +10574,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends ResourceCreateManyArgs>(args?: SelectSubset<T, ResourceCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -10355,7 +10588,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many Resources and only return the `id`
      * const resourceWithIdOnly = await prisma.resource.createManyAndReturn({
      *   select: { id: true },
@@ -10365,7 +10598,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends ResourceCreateManyAndReturnArgs>(args?: SelectSubset<T, ResourceCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ResourcePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -10379,7 +10612,7 @@ export namespace Prisma {
      *     // ... filter to delete one Resource
      *   }
      * })
-     * 
+     *
      */
     delete<T extends ResourceDeleteArgs>(args: SelectSubset<T, ResourceDeleteArgs<ExtArgs>>): Prisma__ResourceClient<$Result.GetResult<Prisma.$ResourcePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -10396,7 +10629,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends ResourceUpdateArgs>(args: SelectSubset<T, ResourceUpdateArgs<ExtArgs>>): Prisma__ResourceClient<$Result.GetResult<Prisma.$ResourcePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -10410,7 +10643,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends ResourceDeleteManyArgs>(args?: SelectSubset<T, ResourceDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -10429,7 +10662,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends ResourceUpdateManyArgs>(args: SelectSubset<T, ResourceUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -10446,7 +10679,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more Resources and only return the `id`
      * const resourceWithIdOnly = await prisma.resource.updateManyAndReturn({
      *   select: { id: true },
@@ -10459,7 +10692,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends ResourceUpdateManyAndReturnArgs>(args: SelectSubset<T, ResourceUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ResourcePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -10548,7 +10781,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends ResourceGroupByArgs,
@@ -10661,7 +10894,7 @@ export namespace Prisma {
     readonly details: FieldRef<"Resource", 'Json'>
     readonly uploadedOn: FieldRef<"Resource", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -10730,31 +10963,31 @@ export namespace Prisma {
     where?: ResourceWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Resources to fetch.
      */
     orderBy?: ResourceOrderByWithRelationInput | ResourceOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Resources.
      */
     cursor?: ResourceWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Resources from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Resources.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Resources.
      */
     distinct?: ResourceScalarFieldEnum | ResourceScalarFieldEnum[]
@@ -10782,31 +11015,31 @@ export namespace Prisma {
     where?: ResourceWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Resources to fetch.
      */
     orderBy?: ResourceOrderByWithRelationInput | ResourceOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Resources.
      */
     cursor?: ResourceWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Resources from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Resources.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Resources.
      */
     distinct?: ResourceScalarFieldEnum | ResourceScalarFieldEnum[]
@@ -10834,31 +11067,31 @@ export namespace Prisma {
     where?: ResourceWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Resources to fetch.
      */
     orderBy?: ResourceOrderByWithRelationInput | ResourceOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing Resources.
      */
     cursor?: ResourceWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Resources from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Resources.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Resources.
      */
     distinct?: ResourceScalarFieldEnum | ResourceScalarFieldEnum[]
@@ -11180,43 +11413,43 @@ export namespace Prisma {
     where?: AccountTypeIndividualWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AccountTypeIndividuals to fetch.
      */
     orderBy?: AccountTypeIndividualOrderByWithRelationInput | AccountTypeIndividualOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: AccountTypeIndividualWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AccountTypeIndividuals from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AccountTypeIndividuals.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned AccountTypeIndividuals
     **/
     _count?: true | AccountTypeIndividualCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: AccountTypeIndividualMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: AccountTypeIndividualMaxAggregateInputType
@@ -11284,6 +11517,7 @@ export namespace Prisma {
     roleId?: boolean
     account?: boolean | AccountDefaultArgs<ExtArgs>
     memberAccounts?: boolean | AccountTypeIndividual$memberAccountsArgs<ExtArgs>
+    accountAccessRows?: boolean | AccountTypeIndividual$accountAccessRowsArgs<ExtArgs>
     _count?: boolean | AccountTypeIndividualCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["accountTypeIndividual"]>
 
@@ -11326,6 +11560,7 @@ export namespace Prisma {
   export type AccountTypeIndividualInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     account?: boolean | AccountDefaultArgs<ExtArgs>
     memberAccounts?: boolean | AccountTypeIndividual$memberAccountsArgs<ExtArgs>
+    accountAccessRows?: boolean | AccountTypeIndividual$accountAccessRowsArgs<ExtArgs>
     _count?: boolean | AccountTypeIndividualCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type AccountTypeIndividualIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -11340,6 +11575,7 @@ export namespace Prisma {
     objects: {
       account: Prisma.$AccountPayload<ExtArgs>
       memberAccounts: Prisma.$MemberPayload<ExtArgs>[]
+      accountAccessRows: Prisma.$AccountAccessPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       accountId: string
@@ -11429,13 +11665,13 @@ export namespace Prisma {
      * @example
      * // Get all AccountTypeIndividuals
      * const accountTypeIndividuals = await prisma.accountTypeIndividual.findMany()
-     * 
+     *
      * // Get first 10 AccountTypeIndividuals
      * const accountTypeIndividuals = await prisma.accountTypeIndividual.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `accountId`
      * const accountTypeIndividualWithAccountIdOnly = await prisma.accountTypeIndividual.findMany({ select: { accountId: true } })
-     * 
+     *
      */
     findMany<T extends AccountTypeIndividualFindManyArgs>(args?: SelectSubset<T, AccountTypeIndividualFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountTypeIndividualPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -11449,7 +11685,7 @@ export namespace Prisma {
      *     // ... data to create a AccountTypeIndividual
      *   }
      * })
-     * 
+     *
      */
     create<T extends AccountTypeIndividualCreateArgs>(args: SelectSubset<T, AccountTypeIndividualCreateArgs<ExtArgs>>): Prisma__AccountTypeIndividualClient<$Result.GetResult<Prisma.$AccountTypeIndividualPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -11463,7 +11699,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends AccountTypeIndividualCreateManyArgs>(args?: SelectSubset<T, AccountTypeIndividualCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -11477,7 +11713,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many AccountTypeIndividuals and only return the `accountId`
      * const accountTypeIndividualWithAccountIdOnly = await prisma.accountTypeIndividual.createManyAndReturn({
      *   select: { accountId: true },
@@ -11487,7 +11723,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends AccountTypeIndividualCreateManyAndReturnArgs>(args?: SelectSubset<T, AccountTypeIndividualCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountTypeIndividualPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -11501,7 +11737,7 @@ export namespace Prisma {
      *     // ... filter to delete one AccountTypeIndividual
      *   }
      * })
-     * 
+     *
      */
     delete<T extends AccountTypeIndividualDeleteArgs>(args: SelectSubset<T, AccountTypeIndividualDeleteArgs<ExtArgs>>): Prisma__AccountTypeIndividualClient<$Result.GetResult<Prisma.$AccountTypeIndividualPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -11518,7 +11754,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends AccountTypeIndividualUpdateArgs>(args: SelectSubset<T, AccountTypeIndividualUpdateArgs<ExtArgs>>): Prisma__AccountTypeIndividualClient<$Result.GetResult<Prisma.$AccountTypeIndividualPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -11532,7 +11768,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends AccountTypeIndividualDeleteManyArgs>(args?: SelectSubset<T, AccountTypeIndividualDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -11551,7 +11787,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends AccountTypeIndividualUpdateManyArgs>(args: SelectSubset<T, AccountTypeIndividualUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -11568,7 +11804,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more AccountTypeIndividuals and only return the `accountId`
      * const accountTypeIndividualWithAccountIdOnly = await prisma.accountTypeIndividual.updateManyAndReturn({
      *   select: { accountId: true },
@@ -11581,7 +11817,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends AccountTypeIndividualUpdateManyAndReturnArgs>(args: SelectSubset<T, AccountTypeIndividualUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountTypeIndividualPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -11670,7 +11906,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends AccountTypeIndividualGroupByArgs,
@@ -11746,6 +11982,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     account<T extends AccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AccountDefaultArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     memberAccounts<T extends AccountTypeIndividual$memberAccountsArgs<ExtArgs> = {}>(args?: Subset<T, AccountTypeIndividual$memberAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    accountAccessRows<T extends AccountTypeIndividual$accountAccessRowsArgs<ExtArgs> = {}>(args?: Subset<T, AccountTypeIndividual$accountAccessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountAccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -11784,7 +12021,7 @@ export namespace Prisma {
     readonly details: FieldRef<"AccountTypeIndividual", 'Json'>
     readonly roleId: FieldRef<"AccountTypeIndividual", 'String'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -11853,31 +12090,31 @@ export namespace Prisma {
     where?: AccountTypeIndividualWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AccountTypeIndividuals to fetch.
      */
     orderBy?: AccountTypeIndividualOrderByWithRelationInput | AccountTypeIndividualOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for AccountTypeIndividuals.
      */
     cursor?: AccountTypeIndividualWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AccountTypeIndividuals from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AccountTypeIndividuals.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of AccountTypeIndividuals.
      */
     distinct?: AccountTypeIndividualScalarFieldEnum | AccountTypeIndividualScalarFieldEnum[]
@@ -11905,31 +12142,31 @@ export namespace Prisma {
     where?: AccountTypeIndividualWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AccountTypeIndividuals to fetch.
      */
     orderBy?: AccountTypeIndividualOrderByWithRelationInput | AccountTypeIndividualOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for AccountTypeIndividuals.
      */
     cursor?: AccountTypeIndividualWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AccountTypeIndividuals from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AccountTypeIndividuals.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of AccountTypeIndividuals.
      */
     distinct?: AccountTypeIndividualScalarFieldEnum | AccountTypeIndividualScalarFieldEnum[]
@@ -11957,31 +12194,31 @@ export namespace Prisma {
     where?: AccountTypeIndividualWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AccountTypeIndividuals to fetch.
      */
     orderBy?: AccountTypeIndividualOrderByWithRelationInput | AccountTypeIndividualOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing AccountTypeIndividuals.
      */
     cursor?: AccountTypeIndividualWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AccountTypeIndividuals from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AccountTypeIndividuals.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of AccountTypeIndividuals.
      */
     distinct?: AccountTypeIndividualScalarFieldEnum | AccountTypeIndividualScalarFieldEnum[]
@@ -12208,6 +12445,30 @@ export namespace Prisma {
   }
 
   /**
+   * AccountTypeIndividual.accountAccessRows
+   */
+  export type AccountTypeIndividual$accountAccessRowsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountAccess
+     */
+    select?: AccountAccessSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccountAccess
+     */
+    omit?: AccountAccessOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountAccessInclude<ExtArgs> | null
+    where?: AccountAccessWhereInput
+    orderBy?: AccountAccessOrderByWithRelationInput | AccountAccessOrderByWithRelationInput[]
+    cursor?: AccountAccessWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AccountAccessScalarFieldEnum | AccountAccessScalarFieldEnum[]
+  }
+
+  /**
    * AccountTypeIndividual without action
    */
   export type AccountTypeIndividualDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -12290,43 +12551,43 @@ export namespace Prisma {
     where?: AccountTypeBrandWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AccountTypeBrands to fetch.
      */
     orderBy?: AccountTypeBrandOrderByWithRelationInput | AccountTypeBrandOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: AccountTypeBrandWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AccountTypeBrands from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AccountTypeBrands.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned AccountTypeBrands
     **/
     _count?: true | AccountTypeBrandCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: AccountTypeBrandMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: AccountTypeBrandMaxAggregateInputType
@@ -12516,13 +12777,13 @@ export namespace Prisma {
      * @example
      * // Get all AccountTypeBrands
      * const accountTypeBrands = await prisma.accountTypeBrand.findMany()
-     * 
+     *
      * // Get first 10 AccountTypeBrands
      * const accountTypeBrands = await prisma.accountTypeBrand.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `accountId`
      * const accountTypeBrandWithAccountIdOnly = await prisma.accountTypeBrand.findMany({ select: { accountId: true } })
-     * 
+     *
      */
     findMany<T extends AccountTypeBrandFindManyArgs>(args?: SelectSubset<T, AccountTypeBrandFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountTypeBrandPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -12536,7 +12797,7 @@ export namespace Prisma {
      *     // ... data to create a AccountTypeBrand
      *   }
      * })
-     * 
+     *
      */
     create<T extends AccountTypeBrandCreateArgs>(args: SelectSubset<T, AccountTypeBrandCreateArgs<ExtArgs>>): Prisma__AccountTypeBrandClient<$Result.GetResult<Prisma.$AccountTypeBrandPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -12550,7 +12811,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends AccountTypeBrandCreateManyArgs>(args?: SelectSubset<T, AccountTypeBrandCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -12564,7 +12825,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many AccountTypeBrands and only return the `accountId`
      * const accountTypeBrandWithAccountIdOnly = await prisma.accountTypeBrand.createManyAndReturn({
      *   select: { accountId: true },
@@ -12574,7 +12835,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends AccountTypeBrandCreateManyAndReturnArgs>(args?: SelectSubset<T, AccountTypeBrandCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountTypeBrandPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -12588,7 +12849,7 @@ export namespace Prisma {
      *     // ... filter to delete one AccountTypeBrand
      *   }
      * })
-     * 
+     *
      */
     delete<T extends AccountTypeBrandDeleteArgs>(args: SelectSubset<T, AccountTypeBrandDeleteArgs<ExtArgs>>): Prisma__AccountTypeBrandClient<$Result.GetResult<Prisma.$AccountTypeBrandPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -12605,7 +12866,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends AccountTypeBrandUpdateArgs>(args: SelectSubset<T, AccountTypeBrandUpdateArgs<ExtArgs>>): Prisma__AccountTypeBrandClient<$Result.GetResult<Prisma.$AccountTypeBrandPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -12619,7 +12880,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends AccountTypeBrandDeleteManyArgs>(args?: SelectSubset<T, AccountTypeBrandDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -12638,7 +12899,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends AccountTypeBrandUpdateManyArgs>(args: SelectSubset<T, AccountTypeBrandUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -12655,7 +12916,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more AccountTypeBrands and only return the `accountId`
      * const accountTypeBrandWithAccountIdOnly = await prisma.accountTypeBrand.updateManyAndReturn({
      *   select: { accountId: true },
@@ -12668,7 +12929,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends AccountTypeBrandUpdateManyAndReturnArgs>(args: SelectSubset<T, AccountTypeBrandUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountTypeBrandPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -12757,7 +13018,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends AccountTypeBrandGroupByArgs,
@@ -12867,7 +13128,7 @@ export namespace Prisma {
     readonly originCountry: FieldRef<"AccountTypeBrand", 'String'>
     readonly details: FieldRef<"AccountTypeBrand", 'Json'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -12936,31 +13197,31 @@ export namespace Prisma {
     where?: AccountTypeBrandWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AccountTypeBrands to fetch.
      */
     orderBy?: AccountTypeBrandOrderByWithRelationInput | AccountTypeBrandOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for AccountTypeBrands.
      */
     cursor?: AccountTypeBrandWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AccountTypeBrands from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AccountTypeBrands.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of AccountTypeBrands.
      */
     distinct?: AccountTypeBrandScalarFieldEnum | AccountTypeBrandScalarFieldEnum[]
@@ -12988,31 +13249,31 @@ export namespace Prisma {
     where?: AccountTypeBrandWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AccountTypeBrands to fetch.
      */
     orderBy?: AccountTypeBrandOrderByWithRelationInput | AccountTypeBrandOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for AccountTypeBrands.
      */
     cursor?: AccountTypeBrandWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AccountTypeBrands from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AccountTypeBrands.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of AccountTypeBrands.
      */
     distinct?: AccountTypeBrandScalarFieldEnum | AccountTypeBrandScalarFieldEnum[]
@@ -13040,31 +13301,31 @@ export namespace Prisma {
     where?: AccountTypeBrandWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AccountTypeBrands to fetch.
      */
     orderBy?: AccountTypeBrandOrderByWithRelationInput | AccountTypeBrandOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing AccountTypeBrands.
      */
     cursor?: AccountTypeBrandWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AccountTypeBrands from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AccountTypeBrands.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of AccountTypeBrands.
      */
     distinct?: AccountTypeBrandScalarFieldEnum | AccountTypeBrandScalarFieldEnum[]
@@ -13341,43 +13602,43 @@ export namespace Prisma {
     where?: GroupWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Groups to fetch.
      */
     orderBy?: GroupOrderByWithRelationInput | GroupOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: GroupWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Groups from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Groups.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned Groups
     **/
     _count?: true | GroupCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: GroupMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: GroupMaxAggregateInputType
@@ -13437,6 +13698,7 @@ export namespace Prisma {
     parentAssets?: boolean | Group$parentAssetsArgs<ExtArgs>
     parentMembers?: boolean | Group$parentMembersArgs<ExtArgs>
     parentAccess?: boolean | Group$parentAccessArgs<ExtArgs>
+    accountAccessRows?: boolean | Group$accountAccessRowsArgs<ExtArgs>
     applicationAccessRows?: boolean | Group$applicationAccessRowsArgs<ExtArgs>
     applications?: boolean | Group$applicationsArgs<ExtArgs>
     connections?: boolean | Group$connectionsArgs<ExtArgs>
@@ -13469,6 +13731,7 @@ export namespace Prisma {
     parentAssets?: boolean | Group$parentAssetsArgs<ExtArgs>
     parentMembers?: boolean | Group$parentMembersArgs<ExtArgs>
     parentAccess?: boolean | Group$parentAccessArgs<ExtArgs>
+    accountAccessRows?: boolean | Group$accountAccessRowsArgs<ExtArgs>
     applicationAccessRows?: boolean | Group$applicationAccessRowsArgs<ExtArgs>
     applications?: boolean | Group$applicationsArgs<ExtArgs>
     connections?: boolean | Group$connectionsArgs<ExtArgs>
@@ -13488,6 +13751,7 @@ export namespace Prisma {
       parentAssets: Prisma.$AssetPayload<ExtArgs>[]
       parentMembers: Prisma.$MemberPayload<ExtArgs>[]
       parentAccess: Prisma.$AccessPayload<ExtArgs>[]
+      accountAccessRows: Prisma.$AccountAccessPayload<ExtArgs>[]
       applicationAccessRows: Prisma.$ApplicationAccessPayload<ExtArgs>[]
       applications: Prisma.$ApplicationPayload<ExtArgs>[]
       connections: Prisma.$ConnectionPayload<ExtArgs>[]
@@ -13575,13 +13839,13 @@ export namespace Prisma {
      * @example
      * // Get all Groups
      * const groups = await prisma.group.findMany()
-     * 
+     *
      * // Get first 10 Groups
      * const groups = await prisma.group.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const groupWithIdOnly = await prisma.group.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends GroupFindManyArgs>(args?: SelectSubset<T, GroupFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -13595,7 +13859,7 @@ export namespace Prisma {
      *     // ... data to create a Group
      *   }
      * })
-     * 
+     *
      */
     create<T extends GroupCreateArgs>(args: SelectSubset<T, GroupCreateArgs<ExtArgs>>): Prisma__GroupClient<$Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -13609,7 +13873,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends GroupCreateManyArgs>(args?: SelectSubset<T, GroupCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -13623,7 +13887,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many Groups and only return the `id`
      * const groupWithIdOnly = await prisma.group.createManyAndReturn({
      *   select: { id: true },
@@ -13633,7 +13897,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends GroupCreateManyAndReturnArgs>(args?: SelectSubset<T, GroupCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -13647,7 +13911,7 @@ export namespace Prisma {
      *     // ... filter to delete one Group
      *   }
      * })
-     * 
+     *
      */
     delete<T extends GroupDeleteArgs>(args: SelectSubset<T, GroupDeleteArgs<ExtArgs>>): Prisma__GroupClient<$Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -13664,7 +13928,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends GroupUpdateArgs>(args: SelectSubset<T, GroupUpdateArgs<ExtArgs>>): Prisma__GroupClient<$Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -13678,7 +13942,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends GroupDeleteManyArgs>(args?: SelectSubset<T, GroupDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -13697,7 +13961,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends GroupUpdateManyArgs>(args: SelectSubset<T, GroupUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -13714,7 +13978,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more Groups and only return the `id`
      * const groupWithIdOnly = await prisma.group.updateManyAndReturn({
      *   select: { id: true },
@@ -13727,7 +13991,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends GroupUpdateManyAndReturnArgs>(args: SelectSubset<T, GroupUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -13816,7 +14080,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends GroupGroupByArgs,
@@ -13894,6 +14158,7 @@ export namespace Prisma {
     parentAssets<T extends Group$parentAssetsArgs<ExtArgs> = {}>(args?: Subset<T, Group$parentAssetsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     parentMembers<T extends Group$parentMembersArgs<ExtArgs> = {}>(args?: Subset<T, Group$parentMembersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     parentAccess<T extends Group$parentAccessArgs<ExtArgs> = {}>(args?: Subset<T, Group$parentAccessArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    accountAccessRows<T extends Group$accountAccessRowsArgs<ExtArgs> = {}>(args?: Subset<T, Group$accountAccessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountAccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     applicationAccessRows<T extends Group$applicationAccessRowsArgs<ExtArgs> = {}>(args?: Subset<T, Group$applicationAccessRowsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationAccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     applications<T extends Group$applicationsArgs<ExtArgs> = {}>(args?: Subset<T, Group$applicationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     connections<T extends Group$connectionsArgs<ExtArgs> = {}>(args?: Subset<T, Group$connectionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConnectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -13930,7 +14195,7 @@ export namespace Prisma {
     readonly type: FieldRef<"Group", 'GroupType'>
     readonly accountId: FieldRef<"Group", 'String'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -13999,31 +14264,31 @@ export namespace Prisma {
     where?: GroupWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Groups to fetch.
      */
     orderBy?: GroupOrderByWithRelationInput | GroupOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Groups.
      */
     cursor?: GroupWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Groups from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Groups.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Groups.
      */
     distinct?: GroupScalarFieldEnum | GroupScalarFieldEnum[]
@@ -14051,31 +14316,31 @@ export namespace Prisma {
     where?: GroupWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Groups to fetch.
      */
     orderBy?: GroupOrderByWithRelationInput | GroupOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Groups.
      */
     cursor?: GroupWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Groups from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Groups.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Groups.
      */
     distinct?: GroupScalarFieldEnum | GroupScalarFieldEnum[]
@@ -14103,31 +14368,31 @@ export namespace Prisma {
     where?: GroupWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Groups to fetch.
      */
     orderBy?: GroupOrderByWithRelationInput | GroupOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing Groups.
      */
     cursor?: GroupWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Groups from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Groups.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Groups.
      */
     distinct?: GroupScalarFieldEnum | GroupScalarFieldEnum[]
@@ -14421,6 +14686,30 @@ export namespace Prisma {
   }
 
   /**
+   * Group.accountAccessRows
+   */
+  export type Group$accountAccessRowsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountAccess
+     */
+    select?: AccountAccessSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccountAccess
+     */
+    omit?: AccountAccessOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountAccessInclude<ExtArgs> | null
+    where?: AccountAccessWhereInput
+    orderBy?: AccountAccessOrderByWithRelationInput | AccountAccessOrderByWithRelationInput[]
+    cursor?: AccountAccessWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AccountAccessScalarFieldEnum | AccountAccessScalarFieldEnum[]
+  }
+
+  /**
    * Group.applicationAccessRows
    */
   export type Group$applicationAccessRowsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -14563,43 +14852,43 @@ export namespace Prisma {
     where?: SystemConfigWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of SystemConfigs to fetch.
      */
     orderBy?: SystemConfigOrderByWithRelationInput | SystemConfigOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: SystemConfigWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` SystemConfigs from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` SystemConfigs.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned SystemConfigs
     **/
     _count?: true | SystemConfigCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: SystemConfigMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: SystemConfigMaxAggregateInputType
@@ -14763,13 +15052,13 @@ export namespace Prisma {
      * @example
      * // Get all SystemConfigs
      * const systemConfigs = await prisma.systemConfig.findMany()
-     * 
+     *
      * // Get first 10 SystemConfigs
      * const systemConfigs = await prisma.systemConfig.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `key`
      * const systemConfigWithKeyOnly = await prisma.systemConfig.findMany({ select: { key: true } })
-     * 
+     *
      */
     findMany<T extends SystemConfigFindManyArgs>(args?: SelectSubset<T, SystemConfigFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemConfigPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -14783,7 +15072,7 @@ export namespace Prisma {
      *     // ... data to create a SystemConfig
      *   }
      * })
-     * 
+     *
      */
     create<T extends SystemConfigCreateArgs>(args: SelectSubset<T, SystemConfigCreateArgs<ExtArgs>>): Prisma__SystemConfigClient<$Result.GetResult<Prisma.$SystemConfigPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -14797,7 +15086,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends SystemConfigCreateManyArgs>(args?: SelectSubset<T, SystemConfigCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -14811,7 +15100,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many SystemConfigs and only return the `key`
      * const systemConfigWithKeyOnly = await prisma.systemConfig.createManyAndReturn({
      *   select: { key: true },
@@ -14821,7 +15110,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends SystemConfigCreateManyAndReturnArgs>(args?: SelectSubset<T, SystemConfigCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemConfigPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -14835,7 +15124,7 @@ export namespace Prisma {
      *     // ... filter to delete one SystemConfig
      *   }
      * })
-     * 
+     *
      */
     delete<T extends SystemConfigDeleteArgs>(args: SelectSubset<T, SystemConfigDeleteArgs<ExtArgs>>): Prisma__SystemConfigClient<$Result.GetResult<Prisma.$SystemConfigPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -14852,7 +15141,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends SystemConfigUpdateArgs>(args: SelectSubset<T, SystemConfigUpdateArgs<ExtArgs>>): Prisma__SystemConfigClient<$Result.GetResult<Prisma.$SystemConfigPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -14866,7 +15155,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends SystemConfigDeleteManyArgs>(args?: SelectSubset<T, SystemConfigDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -14885,7 +15174,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends SystemConfigUpdateManyArgs>(args: SelectSubset<T, SystemConfigUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -14902,7 +15191,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more SystemConfigs and only return the `key`
      * const systemConfigWithKeyOnly = await prisma.systemConfig.updateManyAndReturn({
      *   select: { key: true },
@@ -14915,7 +15204,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends SystemConfigUpdateManyAndReturnArgs>(args: SelectSubset<T, SystemConfigUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SystemConfigPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -15004,7 +15293,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends SystemConfigGroupByArgs,
@@ -15111,7 +15400,7 @@ export namespace Prisma {
     readonly data: FieldRef<"SystemConfig", 'Json'>
     readonly updatedAt: FieldRef<"SystemConfig", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -15168,31 +15457,31 @@ export namespace Prisma {
     where?: SystemConfigWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of SystemConfigs to fetch.
      */
     orderBy?: SystemConfigOrderByWithRelationInput | SystemConfigOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for SystemConfigs.
      */
     cursor?: SystemConfigWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` SystemConfigs from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` SystemConfigs.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of SystemConfigs.
      */
     distinct?: SystemConfigScalarFieldEnum | SystemConfigScalarFieldEnum[]
@@ -15216,31 +15505,31 @@ export namespace Prisma {
     where?: SystemConfigWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of SystemConfigs to fetch.
      */
     orderBy?: SystemConfigOrderByWithRelationInput | SystemConfigOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for SystemConfigs.
      */
     cursor?: SystemConfigWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` SystemConfigs from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` SystemConfigs.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of SystemConfigs.
      */
     distinct?: SystemConfigScalarFieldEnum | SystemConfigScalarFieldEnum[]
@@ -15264,31 +15553,31 @@ export namespace Prisma {
     where?: SystemConfigWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of SystemConfigs to fetch.
      */
     orderBy?: SystemConfigOrderByWithRelationInput | SystemConfigOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing SystemConfigs.
      */
     cursor?: SystemConfigWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` SystemConfigs from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` SystemConfigs.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of SystemConfigs.
      */
     distinct?: SystemConfigScalarFieldEnum | SystemConfigScalarFieldEnum[]
@@ -15557,43 +15846,43 @@ export namespace Prisma {
     where?: AuthnRequestWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AuthnRequests to fetch.
      */
     orderBy?: AuthnRequestOrderByWithRelationInput | AuthnRequestOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: AuthnRequestWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AuthnRequests from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AuthnRequests.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned AuthnRequests
     **/
     _count?: true | AuthnRequestCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: AuthnRequestMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: AuthnRequestMaxAggregateInputType
@@ -15781,13 +16070,13 @@ export namespace Prisma {
      * @example
      * // Get all AuthnRequests
      * const authnRequests = await prisma.authnRequest.findMany()
-     * 
+     *
      * // Get first 10 AuthnRequests
      * const authnRequests = await prisma.authnRequest.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const authnRequestWithIdOnly = await prisma.authnRequest.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends AuthnRequestFindManyArgs>(args?: SelectSubset<T, AuthnRequestFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthnRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -15801,7 +16090,7 @@ export namespace Prisma {
      *     // ... data to create a AuthnRequest
      *   }
      * })
-     * 
+     *
      */
     create<T extends AuthnRequestCreateArgs>(args: SelectSubset<T, AuthnRequestCreateArgs<ExtArgs>>): Prisma__AuthnRequestClient<$Result.GetResult<Prisma.$AuthnRequestPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -15815,7 +16104,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends AuthnRequestCreateManyArgs>(args?: SelectSubset<T, AuthnRequestCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -15829,7 +16118,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many AuthnRequests and only return the `id`
      * const authnRequestWithIdOnly = await prisma.authnRequest.createManyAndReturn({
      *   select: { id: true },
@@ -15839,7 +16128,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends AuthnRequestCreateManyAndReturnArgs>(args?: SelectSubset<T, AuthnRequestCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthnRequestPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -15853,7 +16142,7 @@ export namespace Prisma {
      *     // ... filter to delete one AuthnRequest
      *   }
      * })
-     * 
+     *
      */
     delete<T extends AuthnRequestDeleteArgs>(args: SelectSubset<T, AuthnRequestDeleteArgs<ExtArgs>>): Prisma__AuthnRequestClient<$Result.GetResult<Prisma.$AuthnRequestPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -15870,7 +16159,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends AuthnRequestUpdateArgs>(args: SelectSubset<T, AuthnRequestUpdateArgs<ExtArgs>>): Prisma__AuthnRequestClient<$Result.GetResult<Prisma.$AuthnRequestPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -15884,7 +16173,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends AuthnRequestDeleteManyArgs>(args?: SelectSubset<T, AuthnRequestDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -15903,7 +16192,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends AuthnRequestUpdateManyArgs>(args: SelectSubset<T, AuthnRequestUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -15920,7 +16209,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more AuthnRequests and only return the `id`
      * const authnRequestWithIdOnly = await prisma.authnRequest.updateManyAndReturn({
      *   select: { id: true },
@@ -15933,7 +16222,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends AuthnRequestUpdateManyAndReturnArgs>(args: SelectSubset<T, AuthnRequestUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthnRequestPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -16022,7 +16311,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends AuthnRequestGroupByArgs,
@@ -16133,7 +16422,7 @@ export namespace Prisma {
     readonly createdAt: FieldRef<"AuthnRequest", 'DateTime'>
     readonly expiresAt: FieldRef<"AuthnRequest", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -16190,31 +16479,31 @@ export namespace Prisma {
     where?: AuthnRequestWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AuthnRequests to fetch.
      */
     orderBy?: AuthnRequestOrderByWithRelationInput | AuthnRequestOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for AuthnRequests.
      */
     cursor?: AuthnRequestWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AuthnRequests from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AuthnRequests.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of AuthnRequests.
      */
     distinct?: AuthnRequestScalarFieldEnum | AuthnRequestScalarFieldEnum[]
@@ -16238,31 +16527,31 @@ export namespace Prisma {
     where?: AuthnRequestWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AuthnRequests to fetch.
      */
     orderBy?: AuthnRequestOrderByWithRelationInput | AuthnRequestOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for AuthnRequests.
      */
     cursor?: AuthnRequestWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AuthnRequests from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AuthnRequests.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of AuthnRequests.
      */
     distinct?: AuthnRequestScalarFieldEnum | AuthnRequestScalarFieldEnum[]
@@ -16286,31 +16575,31 @@ export namespace Prisma {
     where?: AuthnRequestWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AuthnRequests to fetch.
      */
     orderBy?: AuthnRequestOrderByWithRelationInput | AuthnRequestOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing AuthnRequests.
      */
     cursor?: AuthnRequestWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AuthnRequests from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AuthnRequests.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of AuthnRequests.
      */
     distinct?: AuthnRequestScalarFieldEnum | AuthnRequestScalarFieldEnum[]
@@ -16591,43 +16880,43 @@ export namespace Prisma {
     where?: ActivityWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Activities to fetch.
      */
     orderBy?: ActivityOrderByWithRelationInput | ActivityOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: ActivityWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Activities from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Activities.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned Activities
     **/
     _count?: true | ActivityCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: ActivityMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: ActivityMaxAggregateInputType
@@ -16848,13 +17137,13 @@ export namespace Prisma {
      * @example
      * // Get all Activities
      * const activities = await prisma.activity.findMany()
-     * 
+     *
      * // Get first 10 Activities
      * const activities = await prisma.activity.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const activityWithIdOnly = await prisma.activity.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends ActivityFindManyArgs>(args?: SelectSubset<T, ActivityFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -16868,7 +17157,7 @@ export namespace Prisma {
      *     // ... data to create a Activity
      *   }
      * })
-     * 
+     *
      */
     create<T extends ActivityCreateArgs>(args: SelectSubset<T, ActivityCreateArgs<ExtArgs>>): Prisma__ActivityClient<$Result.GetResult<Prisma.$ActivityPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -16882,7 +17171,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends ActivityCreateManyArgs>(args?: SelectSubset<T, ActivityCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -16896,7 +17185,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many Activities and only return the `id`
      * const activityWithIdOnly = await prisma.activity.createManyAndReturn({
      *   select: { id: true },
@@ -16906,7 +17195,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends ActivityCreateManyAndReturnArgs>(args?: SelectSubset<T, ActivityCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ActivityPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -16920,7 +17209,7 @@ export namespace Prisma {
      *     // ... filter to delete one Activity
      *   }
      * })
-     * 
+     *
      */
     delete<T extends ActivityDeleteArgs>(args: SelectSubset<T, ActivityDeleteArgs<ExtArgs>>): Prisma__ActivityClient<$Result.GetResult<Prisma.$ActivityPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -16937,7 +17226,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends ActivityUpdateArgs>(args: SelectSubset<T, ActivityUpdateArgs<ExtArgs>>): Prisma__ActivityClient<$Result.GetResult<Prisma.$ActivityPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -16951,7 +17240,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends ActivityDeleteManyArgs>(args?: SelectSubset<T, ActivityDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -16970,7 +17259,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends ActivityUpdateManyArgs>(args: SelectSubset<T, ActivityUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -16987,7 +17276,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more Activities and only return the `id`
      * const activityWithIdOnly = await prisma.activity.updateManyAndReturn({
      *   select: { id: true },
@@ -17000,7 +17289,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends ActivityUpdateManyAndReturnArgs>(args: SelectSubset<T, ActivityUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ActivityPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -17089,7 +17378,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends ActivityGroupByArgs,
@@ -17204,7 +17493,7 @@ export namespace Prisma {
     readonly timestamp: FieldRef<"Activity", 'DateTime'>
     readonly geolocation: FieldRef<"Activity", 'String'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -17273,31 +17562,31 @@ export namespace Prisma {
     where?: ActivityWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Activities to fetch.
      */
     orderBy?: ActivityOrderByWithRelationInput | ActivityOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Activities.
      */
     cursor?: ActivityWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Activities from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Activities.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Activities.
      */
     distinct?: ActivityScalarFieldEnum | ActivityScalarFieldEnum[]
@@ -17325,31 +17614,31 @@ export namespace Prisma {
     where?: ActivityWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Activities to fetch.
      */
     orderBy?: ActivityOrderByWithRelationInput | ActivityOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Activities.
      */
     cursor?: ActivityWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Activities from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Activities.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Activities.
      */
     distinct?: ActivityScalarFieldEnum | ActivityScalarFieldEnum[]
@@ -17377,31 +17666,31 @@ export namespace Prisma {
     where?: ActivityWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Activities to fetch.
      */
     orderBy?: ActivityOrderByWithRelationInput | ActivityOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing Activities.
      */
     cursor?: ActivityWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Activities from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Activities.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Activities.
      */
     distinct?: ActivityScalarFieldEnum | ActivityScalarFieldEnum[]
@@ -17728,43 +18017,43 @@ export namespace Prisma {
     where?: NotificationWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Notifications to fetch.
      */
     orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: NotificationWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Notifications from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Notifications.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned Notifications
     **/
     _count?: true | NotificationCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: NotificationMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: NotificationMaxAggregateInputType
@@ -18003,13 +18292,13 @@ export namespace Prisma {
      * @example
      * // Get all Notifications
      * const notifications = await prisma.notification.findMany()
-     * 
+     *
      * // Get first 10 Notifications
      * const notifications = await prisma.notification.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const notificationWithIdOnly = await prisma.notification.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends NotificationFindManyArgs>(args?: SelectSubset<T, NotificationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -18023,7 +18312,7 @@ export namespace Prisma {
      *     // ... data to create a Notification
      *   }
      * })
-     * 
+     *
      */
     create<T extends NotificationCreateArgs>(args: SelectSubset<T, NotificationCreateArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -18037,7 +18326,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends NotificationCreateManyArgs>(args?: SelectSubset<T, NotificationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -18051,7 +18340,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many Notifications and only return the `id`
      * const notificationWithIdOnly = await prisma.notification.createManyAndReturn({
      *   select: { id: true },
@@ -18061,7 +18350,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends NotificationCreateManyAndReturnArgs>(args?: SelectSubset<T, NotificationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -18075,7 +18364,7 @@ export namespace Prisma {
      *     // ... filter to delete one Notification
      *   }
      * })
-     * 
+     *
      */
     delete<T extends NotificationDeleteArgs>(args: SelectSubset<T, NotificationDeleteArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -18092,7 +18381,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends NotificationUpdateArgs>(args: SelectSubset<T, NotificationUpdateArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -18106,7 +18395,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends NotificationDeleteManyArgs>(args?: SelectSubset<T, NotificationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -18125,7 +18414,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends NotificationUpdateManyArgs>(args: SelectSubset<T, NotificationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -18142,7 +18431,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more Notifications and only return the `id`
      * const notificationWithIdOnly = await prisma.notification.updateManyAndReturn({
      *   select: { id: true },
@@ -18155,7 +18444,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends NotificationUpdateManyAndReturnArgs>(args: SelectSubset<T, NotificationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -18244,7 +18533,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends NotificationGroupByArgs,
@@ -18362,7 +18651,7 @@ export namespace Prisma {
     readonly persistence: FieldRef<"Notification", 'String'>
     readonly detail: FieldRef<"Notification", 'Json'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -18431,31 +18720,31 @@ export namespace Prisma {
     where?: NotificationWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Notifications to fetch.
      */
     orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Notifications.
      */
     cursor?: NotificationWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Notifications from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Notifications.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Notifications.
      */
     distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
@@ -18483,31 +18772,31 @@ export namespace Prisma {
     where?: NotificationWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Notifications to fetch.
      */
     orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Notifications.
      */
     cursor?: NotificationWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Notifications from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Notifications.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Notifications.
      */
     distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
@@ -18535,31 +18824,31 @@ export namespace Prisma {
     where?: NotificationWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Notifications to fetch.
      */
     orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing Notifications.
      */
     cursor?: NotificationWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Notifications from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Notifications.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Notifications.
      */
     distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
@@ -18887,43 +19176,43 @@ export namespace Prisma {
     where?: RequestWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Requests to fetch.
      */
     orderBy?: RequestOrderByWithRelationInput | RequestOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: RequestWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Requests from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Requests.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned Requests
     **/
     _count?: true | RequestCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: RequestMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: RequestMaxAggregateInputType
@@ -19144,13 +19433,13 @@ export namespace Prisma {
      * @example
      * // Get all Requests
      * const requests = await prisma.request.findMany()
-     * 
+     *
      * // Get first 10 Requests
      * const requests = await prisma.request.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const requestWithIdOnly = await prisma.request.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends RequestFindManyArgs>(args?: SelectSubset<T, RequestFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -19164,7 +19453,7 @@ export namespace Prisma {
      *     // ... data to create a Request
      *   }
      * })
-     * 
+     *
      */
     create<T extends RequestCreateArgs>(args: SelectSubset<T, RequestCreateArgs<ExtArgs>>): Prisma__RequestClient<$Result.GetResult<Prisma.$RequestPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -19178,7 +19467,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends RequestCreateManyArgs>(args?: SelectSubset<T, RequestCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -19192,7 +19481,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many Requests and only return the `id`
      * const requestWithIdOnly = await prisma.request.createManyAndReturn({
      *   select: { id: true },
@@ -19202,7 +19491,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends RequestCreateManyAndReturnArgs>(args?: SelectSubset<T, RequestCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RequestPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -19216,7 +19505,7 @@ export namespace Prisma {
      *     // ... filter to delete one Request
      *   }
      * })
-     * 
+     *
      */
     delete<T extends RequestDeleteArgs>(args: SelectSubset<T, RequestDeleteArgs<ExtArgs>>): Prisma__RequestClient<$Result.GetResult<Prisma.$RequestPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -19233,7 +19522,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends RequestUpdateArgs>(args: SelectSubset<T, RequestUpdateArgs<ExtArgs>>): Prisma__RequestClient<$Result.GetResult<Prisma.$RequestPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -19247,7 +19536,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends RequestDeleteManyArgs>(args?: SelectSubset<T, RequestDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -19266,7 +19555,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends RequestUpdateManyArgs>(args: SelectSubset<T, RequestUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -19283,7 +19572,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more Requests and only return the `id`
      * const requestWithIdOnly = await prisma.request.updateManyAndReturn({
      *   select: { id: true },
@@ -19296,7 +19585,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends RequestUpdateManyAndReturnArgs>(args: SelectSubset<T, RequestUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RequestPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -19385,7 +19674,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends RequestGroupByArgs,
@@ -19500,7 +19789,7 @@ export namespace Prisma {
     readonly createdAt: FieldRef<"Request", 'DateTime'>
     readonly updatedAt: FieldRef<"Request", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -19569,31 +19858,31 @@ export namespace Prisma {
     where?: RequestWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Requests to fetch.
      */
     orderBy?: RequestOrderByWithRelationInput | RequestOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Requests.
      */
     cursor?: RequestWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Requests from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Requests.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Requests.
      */
     distinct?: RequestScalarFieldEnum | RequestScalarFieldEnum[]
@@ -19621,31 +19910,31 @@ export namespace Prisma {
     where?: RequestWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Requests to fetch.
      */
     orderBy?: RequestOrderByWithRelationInput | RequestOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Requests.
      */
     cursor?: RequestWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Requests from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Requests.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Requests.
      */
     distinct?: RequestScalarFieldEnum | RequestScalarFieldEnum[]
@@ -19673,31 +19962,31 @@ export namespace Prisma {
     where?: RequestWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Requests to fetch.
      */
     orderBy?: RequestOrderByWithRelationInput | RequestOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing Requests.
      */
     cursor?: RequestWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Requests from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Requests.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Requests.
      */
     distinct?: RequestScalarFieldEnum | RequestScalarFieldEnum[]
@@ -19974,43 +20263,43 @@ export namespace Prisma {
     where?: FamilyWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Families to fetch.
      */
     orderBy?: FamilyOrderByWithRelationInput | FamilyOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: FamilyWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Families from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Families.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned Families
     **/
     _count?: true | FamilyCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: FamilyMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: FamilyMaxAggregateInputType
@@ -20184,13 +20473,13 @@ export namespace Prisma {
      * @example
      * // Get all Families
      * const families = await prisma.family.findMany()
-     * 
+     *
      * // Get first 10 Families
      * const families = await prisma.family.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const familyWithIdOnly = await prisma.family.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends FamilyFindManyArgs>(args?: SelectSubset<T, FamilyFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FamilyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -20204,7 +20493,7 @@ export namespace Prisma {
      *     // ... data to create a Family
      *   }
      * })
-     * 
+     *
      */
     create<T extends FamilyCreateArgs>(args: SelectSubset<T, FamilyCreateArgs<ExtArgs>>): Prisma__FamilyClient<$Result.GetResult<Prisma.$FamilyPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -20218,7 +20507,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends FamilyCreateManyArgs>(args?: SelectSubset<T, FamilyCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -20232,7 +20521,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many Families and only return the `id`
      * const familyWithIdOnly = await prisma.family.createManyAndReturn({
      *   select: { id: true },
@@ -20242,7 +20531,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends FamilyCreateManyAndReturnArgs>(args?: SelectSubset<T, FamilyCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FamilyPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -20256,7 +20545,7 @@ export namespace Prisma {
      *     // ... filter to delete one Family
      *   }
      * })
-     * 
+     *
      */
     delete<T extends FamilyDeleteArgs>(args: SelectSubset<T, FamilyDeleteArgs<ExtArgs>>): Prisma__FamilyClient<$Result.GetResult<Prisma.$FamilyPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -20273,7 +20562,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends FamilyUpdateArgs>(args: SelectSubset<T, FamilyUpdateArgs<ExtArgs>>): Prisma__FamilyClient<$Result.GetResult<Prisma.$FamilyPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -20287,7 +20576,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends FamilyDeleteManyArgs>(args?: SelectSubset<T, FamilyDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -20306,7 +20595,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends FamilyUpdateManyArgs>(args: SelectSubset<T, FamilyUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -20323,7 +20612,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more Families and only return the `id`
      * const familyWithIdOnly = await prisma.family.updateManyAndReturn({
      *   select: { id: true },
@@ -20336,7 +20625,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends FamilyUpdateManyAndReturnArgs>(args: SelectSubset<T, FamilyUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FamilyPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -20425,7 +20714,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends FamilyGroupByArgs,
@@ -20533,7 +20822,7 @@ export namespace Prisma {
     readonly createdBy: FieldRef<"Family", 'String'>
     readonly createdAt: FieldRef<"Family", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -20602,31 +20891,31 @@ export namespace Prisma {
     where?: FamilyWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Families to fetch.
      */
     orderBy?: FamilyOrderByWithRelationInput | FamilyOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Families.
      */
     cursor?: FamilyWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Families from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Families.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Families.
      */
     distinct?: FamilyScalarFieldEnum | FamilyScalarFieldEnum[]
@@ -20654,31 +20943,31 @@ export namespace Prisma {
     where?: FamilyWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Families to fetch.
      */
     orderBy?: FamilyOrderByWithRelationInput | FamilyOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Families.
      */
     cursor?: FamilyWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Families from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Families.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Families.
      */
     distinct?: FamilyScalarFieldEnum | FamilyScalarFieldEnum[]
@@ -20706,31 +20995,31 @@ export namespace Prisma {
     where?: FamilyWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Families to fetch.
      */
     orderBy?: FamilyOrderByWithRelationInput | FamilyOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing Families.
      */
     cursor?: FamilyWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Families from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Families.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Families.
      */
     distinct?: FamilyScalarFieldEnum | FamilyScalarFieldEnum[]
@@ -21029,43 +21318,43 @@ export namespace Prisma {
     where?: FamilyMemberWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of FamilyMembers to fetch.
      */
     orderBy?: FamilyMemberOrderByWithRelationInput | FamilyMemberOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: FamilyMemberWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` FamilyMembers from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` FamilyMembers.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned FamilyMembers
     **/
     _count?: true | FamilyMemberCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: FamilyMemberMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: FamilyMemberMaxAggregateInputType
@@ -21256,13 +21545,13 @@ export namespace Prisma {
      * @example
      * // Get all FamilyMembers
      * const familyMembers = await prisma.familyMember.findMany()
-     * 
+     *
      * // Get first 10 FamilyMembers
      * const familyMembers = await prisma.familyMember.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const familyMemberWithIdOnly = await prisma.familyMember.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends FamilyMemberFindManyArgs>(args?: SelectSubset<T, FamilyMemberFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FamilyMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -21276,7 +21565,7 @@ export namespace Prisma {
      *     // ... data to create a FamilyMember
      *   }
      * })
-     * 
+     *
      */
     create<T extends FamilyMemberCreateArgs>(args: SelectSubset<T, FamilyMemberCreateArgs<ExtArgs>>): Prisma__FamilyMemberClient<$Result.GetResult<Prisma.$FamilyMemberPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -21290,7 +21579,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends FamilyMemberCreateManyArgs>(args?: SelectSubset<T, FamilyMemberCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -21304,7 +21593,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many FamilyMembers and only return the `id`
      * const familyMemberWithIdOnly = await prisma.familyMember.createManyAndReturn({
      *   select: { id: true },
@@ -21314,7 +21603,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends FamilyMemberCreateManyAndReturnArgs>(args?: SelectSubset<T, FamilyMemberCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FamilyMemberPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -21328,7 +21617,7 @@ export namespace Prisma {
      *     // ... filter to delete one FamilyMember
      *   }
      * })
-     * 
+     *
      */
     delete<T extends FamilyMemberDeleteArgs>(args: SelectSubset<T, FamilyMemberDeleteArgs<ExtArgs>>): Prisma__FamilyMemberClient<$Result.GetResult<Prisma.$FamilyMemberPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -21345,7 +21634,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends FamilyMemberUpdateArgs>(args: SelectSubset<T, FamilyMemberUpdateArgs<ExtArgs>>): Prisma__FamilyMemberClient<$Result.GetResult<Prisma.$FamilyMemberPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -21359,7 +21648,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends FamilyMemberDeleteManyArgs>(args?: SelectSubset<T, FamilyMemberDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -21378,7 +21667,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends FamilyMemberUpdateManyArgs>(args: SelectSubset<T, FamilyMemberUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -21395,7 +21684,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more FamilyMembers and only return the `id`
      * const familyMemberWithIdOnly = await prisma.familyMember.updateManyAndReturn({
      *   select: { id: true },
@@ -21408,7 +21697,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends FamilyMemberUpdateManyAndReturnArgs>(args: SelectSubset<T, FamilyMemberUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FamilyMemberPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -21497,7 +21786,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends FamilyMemberGroupByArgs,
@@ -21607,7 +21896,7 @@ export namespace Prisma {
     readonly memberId: FieldRef<"FamilyMember", 'String'>
     readonly role: FieldRef<"FamilyMember", 'String'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -21676,31 +21965,31 @@ export namespace Prisma {
     where?: FamilyMemberWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of FamilyMembers to fetch.
      */
     orderBy?: FamilyMemberOrderByWithRelationInput | FamilyMemberOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for FamilyMembers.
      */
     cursor?: FamilyMemberWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` FamilyMembers from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` FamilyMembers.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of FamilyMembers.
      */
     distinct?: FamilyMemberScalarFieldEnum | FamilyMemberScalarFieldEnum[]
@@ -21728,31 +22017,31 @@ export namespace Prisma {
     where?: FamilyMemberWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of FamilyMembers to fetch.
      */
     orderBy?: FamilyMemberOrderByWithRelationInput | FamilyMemberOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for FamilyMembers.
      */
     cursor?: FamilyMemberWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` FamilyMembers from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` FamilyMembers.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of FamilyMembers.
      */
     distinct?: FamilyMemberScalarFieldEnum | FamilyMemberScalarFieldEnum[]
@@ -21780,31 +22069,31 @@ export namespace Prisma {
     where?: FamilyMemberWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of FamilyMembers to fetch.
      */
     orderBy?: FamilyMemberOrderByWithRelationInput | FamilyMemberOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing FamilyMembers.
      */
     cursor?: FamilyMemberWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` FamilyMembers from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` FamilyMembers.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of FamilyMembers.
      */
     distinct?: FamilyMemberScalarFieldEnum | FamilyMemberScalarFieldEnum[]
@@ -22117,43 +22406,43 @@ export namespace Prisma {
     where?: VerificationWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Verifications to fetch.
      */
     orderBy?: VerificationOrderByWithRelationInput | VerificationOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: VerificationWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Verifications from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Verifications.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned Verifications
     **/
     _count?: true | VerificationCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: VerificationMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: VerificationMaxAggregateInputType
@@ -22374,13 +22663,13 @@ export namespace Prisma {
      * @example
      * // Get all Verifications
      * const verifications = await prisma.verification.findMany()
-     * 
+     *
      * // Get first 10 Verifications
      * const verifications = await prisma.verification.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const verificationWithIdOnly = await prisma.verification.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends VerificationFindManyArgs>(args?: SelectSubset<T, VerificationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VerificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -22394,7 +22683,7 @@ export namespace Prisma {
      *     // ... data to create a Verification
      *   }
      * })
-     * 
+     *
      */
     create<T extends VerificationCreateArgs>(args: SelectSubset<T, VerificationCreateArgs<ExtArgs>>): Prisma__VerificationClient<$Result.GetResult<Prisma.$VerificationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -22408,7 +22697,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends VerificationCreateManyArgs>(args?: SelectSubset<T, VerificationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -22422,7 +22711,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many Verifications and only return the `id`
      * const verificationWithIdOnly = await prisma.verification.createManyAndReturn({
      *   select: { id: true },
@@ -22432,7 +22721,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends VerificationCreateManyAndReturnArgs>(args?: SelectSubset<T, VerificationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VerificationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -22446,7 +22735,7 @@ export namespace Prisma {
      *     // ... filter to delete one Verification
      *   }
      * })
-     * 
+     *
      */
     delete<T extends VerificationDeleteArgs>(args: SelectSubset<T, VerificationDeleteArgs<ExtArgs>>): Prisma__VerificationClient<$Result.GetResult<Prisma.$VerificationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -22463,7 +22752,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends VerificationUpdateArgs>(args: SelectSubset<T, VerificationUpdateArgs<ExtArgs>>): Prisma__VerificationClient<$Result.GetResult<Prisma.$VerificationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -22477,7 +22766,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends VerificationDeleteManyArgs>(args?: SelectSubset<T, VerificationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -22496,7 +22785,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends VerificationUpdateManyArgs>(args: SelectSubset<T, VerificationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -22513,7 +22802,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more Verifications and only return the `id`
      * const verificationWithIdOnly = await prisma.verification.updateManyAndReturn({
      *   select: { id: true },
@@ -22526,7 +22815,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends VerificationUpdateManyAndReturnArgs>(args: SelectSubset<T, VerificationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VerificationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -22615,7 +22904,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends VerificationGroupByArgs,
@@ -22730,7 +23019,7 @@ export namespace Prisma {
     readonly previously: FieldRef<"Verification", 'String'>
     readonly createdAt: FieldRef<"Verification", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -22799,31 +23088,31 @@ export namespace Prisma {
     where?: VerificationWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Verifications to fetch.
      */
     orderBy?: VerificationOrderByWithRelationInput | VerificationOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Verifications.
      */
     cursor?: VerificationWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Verifications from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Verifications.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Verifications.
      */
     distinct?: VerificationScalarFieldEnum | VerificationScalarFieldEnum[]
@@ -22851,31 +23140,31 @@ export namespace Prisma {
     where?: VerificationWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Verifications to fetch.
      */
     orderBy?: VerificationOrderByWithRelationInput | VerificationOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Verifications.
      */
     cursor?: VerificationWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Verifications from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Verifications.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Verifications.
      */
     distinct?: VerificationScalarFieldEnum | VerificationScalarFieldEnum[]
@@ -22903,31 +23192,31 @@ export namespace Prisma {
     where?: VerificationWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Verifications to fetch.
      */
     orderBy?: VerificationOrderByWithRelationInput | VerificationOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing Verifications.
      */
     cursor?: VerificationWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Verifications from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Verifications.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Verifications.
      */
     distinct?: VerificationScalarFieldEnum | VerificationScalarFieldEnum[]
@@ -23229,43 +23518,43 @@ export namespace Prisma {
     where?: ContactWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Contacts to fetch.
      */
     orderBy?: ContactOrderByWithRelationInput | ContactOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: ContactWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Contacts from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Contacts.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned Contacts
     **/
     _count?: true | ContactCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: ContactMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: ContactMaxAggregateInputType
@@ -23449,13 +23738,13 @@ export namespace Prisma {
      * @example
      * // Get all Contacts
      * const contacts = await prisma.contact.findMany()
-     * 
+     *
      * // Get first 10 Contacts
      * const contacts = await prisma.contact.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const contactWithIdOnly = await prisma.contact.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends ContactFindManyArgs>(args?: SelectSubset<T, ContactFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ContactPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -23469,7 +23758,7 @@ export namespace Prisma {
      *     // ... data to create a Contact
      *   }
      * })
-     * 
+     *
      */
     create<T extends ContactCreateArgs>(args: SelectSubset<T, ContactCreateArgs<ExtArgs>>): Prisma__ContactClient<$Result.GetResult<Prisma.$ContactPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -23483,7 +23772,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends ContactCreateManyArgs>(args?: SelectSubset<T, ContactCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -23497,7 +23786,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many Contacts and only return the `id`
      * const contactWithIdOnly = await prisma.contact.createManyAndReturn({
      *   select: { id: true },
@@ -23507,7 +23796,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends ContactCreateManyAndReturnArgs>(args?: SelectSubset<T, ContactCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ContactPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -23521,7 +23810,7 @@ export namespace Prisma {
      *     // ... filter to delete one Contact
      *   }
      * })
-     * 
+     *
      */
     delete<T extends ContactDeleteArgs>(args: SelectSubset<T, ContactDeleteArgs<ExtArgs>>): Prisma__ContactClient<$Result.GetResult<Prisma.$ContactPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -23538,7 +23827,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends ContactUpdateArgs>(args: SelectSubset<T, ContactUpdateArgs<ExtArgs>>): Prisma__ContactClient<$Result.GetResult<Prisma.$ContactPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -23552,7 +23841,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends ContactDeleteManyArgs>(args?: SelectSubset<T, ContactDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -23571,7 +23860,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends ContactUpdateManyArgs>(args: SelectSubset<T, ContactUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -23588,7 +23877,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more Contacts and only return the `id`
      * const contactWithIdOnly = await prisma.contact.updateManyAndReturn({
      *   select: { id: true },
@@ -23601,7 +23890,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends ContactUpdateManyAndReturnArgs>(args: SelectSubset<T, ContactUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ContactPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -23690,7 +23979,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends ContactGroupByArgs,
@@ -23799,7 +24088,7 @@ export namespace Prisma {
     readonly contactType: FieldRef<"Contact", 'String'>
     readonly value: FieldRef<"Contact", 'String'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -23868,31 +24157,31 @@ export namespace Prisma {
     where?: ContactWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Contacts to fetch.
      */
     orderBy?: ContactOrderByWithRelationInput | ContactOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Contacts.
      */
     cursor?: ContactWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Contacts from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Contacts.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Contacts.
      */
     distinct?: ContactScalarFieldEnum | ContactScalarFieldEnum[]
@@ -23920,31 +24209,31 @@ export namespace Prisma {
     where?: ContactWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Contacts to fetch.
      */
     orderBy?: ContactOrderByWithRelationInput | ContactOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Contacts.
      */
     cursor?: ContactWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Contacts from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Contacts.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Contacts.
      */
     distinct?: ContactScalarFieldEnum | ContactScalarFieldEnum[]
@@ -23972,31 +24261,31 @@ export namespace Prisma {
     where?: ContactWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Contacts to fetch.
      */
     orderBy?: ContactOrderByWithRelationInput | ContactOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing Contacts.
      */
     cursor?: ContactWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Contacts from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Contacts.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Contacts.
      */
     distinct?: ContactScalarFieldEnum | ContactScalarFieldEnum[]
@@ -24285,43 +24574,43 @@ export namespace Prisma {
     where?: NeupIdWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of NeupIds to fetch.
      */
     orderBy?: NeupIdOrderByWithRelationInput | NeupIdOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: NeupIdWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` NeupIds from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` NeupIds.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned NeupIds
     **/
     _count?: true | NeupIdCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: NeupIdMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: NeupIdMaxAggregateInputType
@@ -24511,13 +24800,13 @@ export namespace Prisma {
      * @example
      * // Get all NeupIds
      * const neupIds = await prisma.neupId.findMany()
-     * 
+     *
      * // Get first 10 NeupIds
      * const neupIds = await prisma.neupId.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const neupIdWithIdOnly = await prisma.neupId.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends NeupIdFindManyArgs>(args?: SelectSubset<T, NeupIdFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NeupIdPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -24531,7 +24820,7 @@ export namespace Prisma {
      *     // ... data to create a NeupId
      *   }
      * })
-     * 
+     *
      */
     create<T extends NeupIdCreateArgs>(args: SelectSubset<T, NeupIdCreateArgs<ExtArgs>>): Prisma__NeupIdClient<$Result.GetResult<Prisma.$NeupIdPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -24545,7 +24834,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends NeupIdCreateManyArgs>(args?: SelectSubset<T, NeupIdCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -24559,7 +24848,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many NeupIds and only return the `id`
      * const neupIdWithIdOnly = await prisma.neupId.createManyAndReturn({
      *   select: { id: true },
@@ -24569,7 +24858,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends NeupIdCreateManyAndReturnArgs>(args?: SelectSubset<T, NeupIdCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NeupIdPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -24583,7 +24872,7 @@ export namespace Prisma {
      *     // ... filter to delete one NeupId
      *   }
      * })
-     * 
+     *
      */
     delete<T extends NeupIdDeleteArgs>(args: SelectSubset<T, NeupIdDeleteArgs<ExtArgs>>): Prisma__NeupIdClient<$Result.GetResult<Prisma.$NeupIdPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -24600,7 +24889,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends NeupIdUpdateArgs>(args: SelectSubset<T, NeupIdUpdateArgs<ExtArgs>>): Prisma__NeupIdClient<$Result.GetResult<Prisma.$NeupIdPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -24614,7 +24903,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends NeupIdDeleteManyArgs>(args?: SelectSubset<T, NeupIdDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -24633,7 +24922,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends NeupIdUpdateManyArgs>(args: SelectSubset<T, NeupIdUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -24650,7 +24939,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more NeupIds and only return the `id`
      * const neupIdWithIdOnly = await prisma.neupId.updateManyAndReturn({
      *   select: { id: true },
@@ -24663,7 +24952,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends NeupIdUpdateManyAndReturnArgs>(args: SelectSubset<T, NeupIdUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NeupIdPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -24752,7 +25041,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends NeupIdGroupByArgs,
@@ -24862,7 +25151,7 @@ export namespace Prisma {
     readonly isPrimary: FieldRef<"NeupId", 'Boolean'>
     readonly dateAdded: FieldRef<"NeupId", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -24931,31 +25220,31 @@ export namespace Prisma {
     where?: NeupIdWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of NeupIds to fetch.
      */
     orderBy?: NeupIdOrderByWithRelationInput | NeupIdOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for NeupIds.
      */
     cursor?: NeupIdWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` NeupIds from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` NeupIds.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of NeupIds.
      */
     distinct?: NeupIdScalarFieldEnum | NeupIdScalarFieldEnum[]
@@ -24983,31 +25272,31 @@ export namespace Prisma {
     where?: NeupIdWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of NeupIds to fetch.
      */
     orderBy?: NeupIdOrderByWithRelationInput | NeupIdOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for NeupIds.
      */
     cursor?: NeupIdWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` NeupIds from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` NeupIds.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of NeupIds.
      */
     distinct?: NeupIdScalarFieldEnum | NeupIdScalarFieldEnum[]
@@ -25035,31 +25324,31 @@ export namespace Prisma {
     where?: NeupIdWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of NeupIds to fetch.
      */
     orderBy?: NeupIdOrderByWithRelationInput | NeupIdOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing NeupIds.
      */
     cursor?: NeupIdWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` NeupIds from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` NeupIds.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of NeupIds.
      */
     distinct?: NeupIdScalarFieldEnum | NeupIdScalarFieldEnum[]
@@ -25356,43 +25645,43 @@ export namespace Prisma {
     where?: AuthnMethodWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AuthnMethods to fetch.
      */
     orderBy?: AuthnMethodOrderByWithRelationInput | AuthnMethodOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: AuthnMethodWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AuthnMethods from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AuthnMethods.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned AuthnMethods
     **/
     _count?: true | AuthnMethodCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: AuthnMethodMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: AuthnMethodMaxAggregateInputType
@@ -25594,13 +25883,13 @@ export namespace Prisma {
      * @example
      * // Get all AuthnMethods
      * const authnMethods = await prisma.authnMethod.findMany()
-     * 
+     *
      * // Get first 10 AuthnMethods
      * const authnMethods = await prisma.authnMethod.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `accountId`
      * const authnMethodWithAccountIdOnly = await prisma.authnMethod.findMany({ select: { accountId: true } })
-     * 
+     *
      */
     findMany<T extends AuthnMethodFindManyArgs>(args?: SelectSubset<T, AuthnMethodFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthnMethodPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -25614,7 +25903,7 @@ export namespace Prisma {
      *     // ... data to create a AuthnMethod
      *   }
      * })
-     * 
+     *
      */
     create<T extends AuthnMethodCreateArgs>(args: SelectSubset<T, AuthnMethodCreateArgs<ExtArgs>>): Prisma__AuthnMethodClient<$Result.GetResult<Prisma.$AuthnMethodPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -25628,7 +25917,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends AuthnMethodCreateManyArgs>(args?: SelectSubset<T, AuthnMethodCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -25642,7 +25931,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many AuthnMethods and only return the `accountId`
      * const authnMethodWithAccountIdOnly = await prisma.authnMethod.createManyAndReturn({
      *   select: { accountId: true },
@@ -25652,7 +25941,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends AuthnMethodCreateManyAndReturnArgs>(args?: SelectSubset<T, AuthnMethodCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthnMethodPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -25666,7 +25955,7 @@ export namespace Prisma {
      *     // ... filter to delete one AuthnMethod
      *   }
      * })
-     * 
+     *
      */
     delete<T extends AuthnMethodDeleteArgs>(args: SelectSubset<T, AuthnMethodDeleteArgs<ExtArgs>>): Prisma__AuthnMethodClient<$Result.GetResult<Prisma.$AuthnMethodPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -25683,7 +25972,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends AuthnMethodUpdateArgs>(args: SelectSubset<T, AuthnMethodUpdateArgs<ExtArgs>>): Prisma__AuthnMethodClient<$Result.GetResult<Prisma.$AuthnMethodPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -25697,7 +25986,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends AuthnMethodDeleteManyArgs>(args?: SelectSubset<T, AuthnMethodDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -25716,7 +26005,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends AuthnMethodUpdateManyArgs>(args: SelectSubset<T, AuthnMethodUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -25733,7 +26022,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more AuthnMethods and only return the `accountId`
      * const authnMethodWithAccountIdOnly = await prisma.authnMethod.updateManyAndReturn({
      *   select: { accountId: true },
@@ -25746,7 +26035,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends AuthnMethodUpdateManyAndReturnArgs>(args: SelectSubset<T, AuthnMethodUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthnMethodPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -25835,7 +26124,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends AuthnMethodGroupByArgs,
@@ -25947,7 +26236,7 @@ export namespace Prisma {
     readonly status: FieldRef<"AuthnMethod", 'String'>
     readonly detail: FieldRef<"AuthnMethod", 'Json'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -26016,31 +26305,31 @@ export namespace Prisma {
     where?: AuthnMethodWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AuthnMethods to fetch.
      */
     orderBy?: AuthnMethodOrderByWithRelationInput | AuthnMethodOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for AuthnMethods.
      */
     cursor?: AuthnMethodWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AuthnMethods from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AuthnMethods.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of AuthnMethods.
      */
     distinct?: AuthnMethodScalarFieldEnum | AuthnMethodScalarFieldEnum[]
@@ -26068,31 +26357,31 @@ export namespace Prisma {
     where?: AuthnMethodWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AuthnMethods to fetch.
      */
     orderBy?: AuthnMethodOrderByWithRelationInput | AuthnMethodOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for AuthnMethods.
      */
     cursor?: AuthnMethodWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AuthnMethods from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AuthnMethods.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of AuthnMethods.
      */
     distinct?: AuthnMethodScalarFieldEnum | AuthnMethodScalarFieldEnum[]
@@ -26120,31 +26409,31 @@ export namespace Prisma {
     where?: AuthnMethodWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AuthnMethods to fetch.
      */
     orderBy?: AuthnMethodOrderByWithRelationInput | AuthnMethodOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing AuthnMethods.
      */
     cursor?: AuthnMethodWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AuthnMethods from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AuthnMethods.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of AuthnMethods.
      */
     distinct?: AuthnMethodScalarFieldEnum | AuthnMethodScalarFieldEnum[]
@@ -26463,43 +26752,43 @@ export namespace Prisma {
     where?: AuthnSessionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AuthnSessions to fetch.
      */
     orderBy?: AuthnSessionOrderByWithRelationInput | AuthnSessionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: AuthnSessionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AuthnSessions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AuthnSessions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned AuthnSessions
     **/
     _count?: true | AuthnSessionCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: AuthnSessionMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: AuthnSessionMaxAggregateInputType
@@ -26719,13 +27008,13 @@ export namespace Prisma {
      * @example
      * // Get all AuthnSessions
      * const authnSessions = await prisma.authnSession.findMany()
-     * 
+     *
      * // Get first 10 AuthnSessions
      * const authnSessions = await prisma.authnSession.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const authnSessionWithIdOnly = await prisma.authnSession.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends AuthnSessionFindManyArgs>(args?: SelectSubset<T, AuthnSessionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthnSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -26739,7 +27028,7 @@ export namespace Prisma {
      *     // ... data to create a AuthnSession
      *   }
      * })
-     * 
+     *
      */
     create<T extends AuthnSessionCreateArgs>(args: SelectSubset<T, AuthnSessionCreateArgs<ExtArgs>>): Prisma__AuthnSessionClient<$Result.GetResult<Prisma.$AuthnSessionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -26753,7 +27042,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends AuthnSessionCreateManyArgs>(args?: SelectSubset<T, AuthnSessionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -26767,7 +27056,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many AuthnSessions and only return the `id`
      * const authnSessionWithIdOnly = await prisma.authnSession.createManyAndReturn({
      *   select: { id: true },
@@ -26777,7 +27066,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends AuthnSessionCreateManyAndReturnArgs>(args?: SelectSubset<T, AuthnSessionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthnSessionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -26791,7 +27080,7 @@ export namespace Prisma {
      *     // ... filter to delete one AuthnSession
      *   }
      * })
-     * 
+     *
      */
     delete<T extends AuthnSessionDeleteArgs>(args: SelectSubset<T, AuthnSessionDeleteArgs<ExtArgs>>): Prisma__AuthnSessionClient<$Result.GetResult<Prisma.$AuthnSessionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -26808,7 +27097,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends AuthnSessionUpdateArgs>(args: SelectSubset<T, AuthnSessionUpdateArgs<ExtArgs>>): Prisma__AuthnSessionClient<$Result.GetResult<Prisma.$AuthnSessionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -26822,7 +27111,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends AuthnSessionDeleteManyArgs>(args?: SelectSubset<T, AuthnSessionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -26841,7 +27130,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends AuthnSessionUpdateManyArgs>(args: SelectSubset<T, AuthnSessionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -26858,7 +27147,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more AuthnSessions and only return the `id`
      * const authnSessionWithIdOnly = await prisma.authnSession.updateManyAndReturn({
      *   select: { id: true },
@@ -26871,7 +27160,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends AuthnSessionUpdateManyAndReturnArgs>(args: SelectSubset<T, AuthnSessionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthnSessionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -26960,7 +27249,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends AuthnSessionGroupByArgs,
@@ -27075,7 +27364,7 @@ export namespace Prisma {
     readonly geolocation: FieldRef<"AuthnSession", 'String'>
     readonly deviceType: FieldRef<"AuthnSession", 'String'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -27144,31 +27433,31 @@ export namespace Prisma {
     where?: AuthnSessionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AuthnSessions to fetch.
      */
     orderBy?: AuthnSessionOrderByWithRelationInput | AuthnSessionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for AuthnSessions.
      */
     cursor?: AuthnSessionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AuthnSessions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AuthnSessions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of AuthnSessions.
      */
     distinct?: AuthnSessionScalarFieldEnum | AuthnSessionScalarFieldEnum[]
@@ -27196,31 +27485,31 @@ export namespace Prisma {
     where?: AuthnSessionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AuthnSessions to fetch.
      */
     orderBy?: AuthnSessionOrderByWithRelationInput | AuthnSessionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for AuthnSessions.
      */
     cursor?: AuthnSessionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AuthnSessions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AuthnSessions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of AuthnSessions.
      */
     distinct?: AuthnSessionScalarFieldEnum | AuthnSessionScalarFieldEnum[]
@@ -27248,31 +27537,31 @@ export namespace Prisma {
     where?: AuthnSessionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AuthnSessions to fetch.
      */
     orderBy?: AuthnSessionOrderByWithRelationInput | AuthnSessionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing AuthnSessions.
      */
     cursor?: AuthnSessionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AuthnSessions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AuthnSessions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of AuthnSessions.
      */
     distinct?: AuthnSessionScalarFieldEnum | AuthnSessionScalarFieldEnum[]
@@ -27555,43 +27844,43 @@ export namespace Prisma {
     where?: ApplicationProviderWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ApplicationProviders to fetch.
      */
     orderBy?: ApplicationProviderOrderByWithRelationInput | ApplicationProviderOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: ApplicationProviderWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ApplicationProviders from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ApplicationProviders.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned ApplicationProviders
     **/
     _count?: true | ApplicationProviderCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: ApplicationProviderMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: ApplicationProviderMaxAggregateInputType
@@ -27771,13 +28060,13 @@ export namespace Prisma {
      * @example
      * // Get all ApplicationProviders
      * const applicationProviders = await prisma.applicationProvider.findMany()
-     * 
+     *
      * // Get first 10 ApplicationProviders
      * const applicationProviders = await prisma.applicationProvider.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const applicationProviderWithIdOnly = await prisma.applicationProvider.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends ApplicationProviderFindManyArgs>(args?: SelectSubset<T, ApplicationProviderFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationProviderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -27791,7 +28080,7 @@ export namespace Prisma {
      *     // ... data to create a ApplicationProvider
      *   }
      * })
-     * 
+     *
      */
     create<T extends ApplicationProviderCreateArgs>(args: SelectSubset<T, ApplicationProviderCreateArgs<ExtArgs>>): Prisma__ApplicationProviderClient<$Result.GetResult<Prisma.$ApplicationProviderPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -27805,7 +28094,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends ApplicationProviderCreateManyArgs>(args?: SelectSubset<T, ApplicationProviderCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -27819,7 +28108,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many ApplicationProviders and only return the `id`
      * const applicationProviderWithIdOnly = await prisma.applicationProvider.createManyAndReturn({
      *   select: { id: true },
@@ -27829,7 +28118,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends ApplicationProviderCreateManyAndReturnArgs>(args?: SelectSubset<T, ApplicationProviderCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationProviderPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -27843,7 +28132,7 @@ export namespace Prisma {
      *     // ... filter to delete one ApplicationProvider
      *   }
      * })
-     * 
+     *
      */
     delete<T extends ApplicationProviderDeleteArgs>(args: SelectSubset<T, ApplicationProviderDeleteArgs<ExtArgs>>): Prisma__ApplicationProviderClient<$Result.GetResult<Prisma.$ApplicationProviderPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -27860,7 +28149,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends ApplicationProviderUpdateArgs>(args: SelectSubset<T, ApplicationProviderUpdateArgs<ExtArgs>>): Prisma__ApplicationProviderClient<$Result.GetResult<Prisma.$ApplicationProviderPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -27874,7 +28163,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends ApplicationProviderDeleteManyArgs>(args?: SelectSubset<T, ApplicationProviderDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -27893,7 +28182,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends ApplicationProviderUpdateManyArgs>(args: SelectSubset<T, ApplicationProviderUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -27910,7 +28199,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more ApplicationProviders and only return the `id`
      * const applicationProviderWithIdOnly = await prisma.applicationProvider.updateManyAndReturn({
      *   select: { id: true },
@@ -27923,7 +28212,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends ApplicationProviderUpdateManyAndReturnArgs>(args: SelectSubset<T, ApplicationProviderUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationProviderPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -28012,7 +28301,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends ApplicationProviderGroupByArgs,
@@ -28121,7 +28410,7 @@ export namespace Prisma {
     readonly providerSite: FieldRef<"ApplicationProvider", 'String'>
     readonly secretHash: FieldRef<"ApplicationProvider", 'String'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -28190,31 +28479,31 @@ export namespace Prisma {
     where?: ApplicationProviderWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ApplicationProviders to fetch.
      */
     orderBy?: ApplicationProviderOrderByWithRelationInput | ApplicationProviderOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for ApplicationProviders.
      */
     cursor?: ApplicationProviderWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ApplicationProviders from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ApplicationProviders.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of ApplicationProviders.
      */
     distinct?: ApplicationProviderScalarFieldEnum | ApplicationProviderScalarFieldEnum[]
@@ -28242,31 +28531,31 @@ export namespace Prisma {
     where?: ApplicationProviderWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ApplicationProviders to fetch.
      */
     orderBy?: ApplicationProviderOrderByWithRelationInput | ApplicationProviderOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for ApplicationProviders.
      */
     cursor?: ApplicationProviderWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ApplicationProviders from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ApplicationProviders.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of ApplicationProviders.
      */
     distinct?: ApplicationProviderScalarFieldEnum | ApplicationProviderScalarFieldEnum[]
@@ -28294,31 +28583,31 @@ export namespace Prisma {
     where?: ApplicationProviderWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ApplicationProviders to fetch.
      */
     orderBy?: ApplicationProviderOrderByWithRelationInput | ApplicationProviderOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing ApplicationProviders.
      */
     cursor?: ApplicationProviderWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ApplicationProviders from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ApplicationProviders.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of ApplicationProviders.
      */
     distinct?: ApplicationProviderScalarFieldEnum | ApplicationProviderScalarFieldEnum[]
@@ -28709,55 +28998,55 @@ export namespace Prisma {
     where?: ApplicationWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Applications to fetch.
      */
     orderBy?: ApplicationOrderByWithRelationInput | ApplicationOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: ApplicationWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Applications from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Applications.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned Applications
     **/
     _count?: true | ApplicationCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to average
     **/
     _avg?: ApplicationAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to sum
     **/
     _sum?: ApplicationSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: ApplicationMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: ApplicationMaxAggregateInputType
@@ -29095,13 +29384,13 @@ export namespace Prisma {
      * @example
      * // Get all Applications
      * const applications = await prisma.application.findMany()
-     * 
+     *
      * // Get first 10 Applications
      * const applications = await prisma.application.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const applicationWithIdOnly = await prisma.application.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends ApplicationFindManyArgs>(args?: SelectSubset<T, ApplicationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -29115,7 +29404,7 @@ export namespace Prisma {
      *     // ... data to create a Application
      *   }
      * })
-     * 
+     *
      */
     create<T extends ApplicationCreateArgs>(args: SelectSubset<T, ApplicationCreateArgs<ExtArgs>>): Prisma__ApplicationClient<$Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -29129,7 +29418,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends ApplicationCreateManyArgs>(args?: SelectSubset<T, ApplicationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -29143,7 +29432,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many Applications and only return the `id`
      * const applicationWithIdOnly = await prisma.application.createManyAndReturn({
      *   select: { id: true },
@@ -29153,7 +29442,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends ApplicationCreateManyAndReturnArgs>(args?: SelectSubset<T, ApplicationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -29167,7 +29456,7 @@ export namespace Prisma {
      *     // ... filter to delete one Application
      *   }
      * })
-     * 
+     *
      */
     delete<T extends ApplicationDeleteArgs>(args: SelectSubset<T, ApplicationDeleteArgs<ExtArgs>>): Prisma__ApplicationClient<$Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -29184,7 +29473,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends ApplicationUpdateArgs>(args: SelectSubset<T, ApplicationUpdateArgs<ExtArgs>>): Prisma__ApplicationClient<$Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -29198,7 +29487,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends ApplicationDeleteManyArgs>(args?: SelectSubset<T, ApplicationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -29217,7 +29506,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends ApplicationUpdateManyArgs>(args: SelectSubset<T, ApplicationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -29234,7 +29523,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more Applications and only return the `id`
      * const applicationWithIdOnly = await prisma.application.updateManyAndReturn({
      *   select: { id: true },
@@ -29247,7 +29536,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends ApplicationUpdateManyAndReturnArgs>(args: SelectSubset<T, ApplicationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -29336,7 +29625,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends ApplicationGroupByArgs,
@@ -29474,7 +29763,7 @@ export namespace Prisma {
     readonly providerId: FieldRef<"Application", 'String'>
     readonly defaultRoleId: FieldRef<"Application", 'String'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -29543,31 +29832,31 @@ export namespace Prisma {
     where?: ApplicationWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Applications to fetch.
      */
     orderBy?: ApplicationOrderByWithRelationInput | ApplicationOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Applications.
      */
     cursor?: ApplicationWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Applications from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Applications.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Applications.
      */
     distinct?: ApplicationScalarFieldEnum | ApplicationScalarFieldEnum[]
@@ -29595,31 +29884,31 @@ export namespace Prisma {
     where?: ApplicationWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Applications to fetch.
      */
     orderBy?: ApplicationOrderByWithRelationInput | ApplicationOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Applications.
      */
     cursor?: ApplicationWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Applications from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Applications.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Applications.
      */
     distinct?: ApplicationScalarFieldEnum | ApplicationScalarFieldEnum[]
@@ -29647,31 +29936,31 @@ export namespace Prisma {
     where?: ApplicationWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Applications to fetch.
      */
     orderBy?: ApplicationOrderByWithRelationInput | ApplicationOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing Applications.
      */
     cursor?: ApplicationWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Applications from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Applications.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Applications.
      */
     distinct?: ApplicationScalarFieldEnum | ApplicationScalarFieldEnum[]
@@ -30338,55 +30627,55 @@ export namespace Prisma {
     where?: ApplicationDevlogWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ApplicationDevlogs to fetch.
      */
     orderBy?: ApplicationDevlogOrderByWithRelationInput | ApplicationDevlogOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: ApplicationDevlogWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ApplicationDevlogs from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ApplicationDevlogs.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned ApplicationDevlogs
     **/
     _count?: true | ApplicationDevlogCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to average
     **/
     _avg?: ApplicationDevlogAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to sum
     **/
     _sum?: ApplicationDevlogSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: ApplicationDevlogMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: ApplicationDevlogMaxAggregateInputType
@@ -30640,13 +30929,13 @@ export namespace Prisma {
      * @example
      * // Get all ApplicationDevlogs
      * const applicationDevlogs = await prisma.applicationDevlog.findMany()
-     * 
+     *
      * // Get first 10 ApplicationDevlogs
      * const applicationDevlogs = await prisma.applicationDevlog.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const applicationDevlogWithIdOnly = await prisma.applicationDevlog.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends ApplicationDevlogFindManyArgs>(args?: SelectSubset<T, ApplicationDevlogFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationDevlogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -30660,7 +30949,7 @@ export namespace Prisma {
      *     // ... data to create a ApplicationDevlog
      *   }
      * })
-     * 
+     *
      */
     create<T extends ApplicationDevlogCreateArgs>(args: SelectSubset<T, ApplicationDevlogCreateArgs<ExtArgs>>): Prisma__ApplicationDevlogClient<$Result.GetResult<Prisma.$ApplicationDevlogPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -30674,7 +30963,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends ApplicationDevlogCreateManyArgs>(args?: SelectSubset<T, ApplicationDevlogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -30688,7 +30977,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many ApplicationDevlogs and only return the `id`
      * const applicationDevlogWithIdOnly = await prisma.applicationDevlog.createManyAndReturn({
      *   select: { id: true },
@@ -30698,7 +30987,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends ApplicationDevlogCreateManyAndReturnArgs>(args?: SelectSubset<T, ApplicationDevlogCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationDevlogPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -30712,7 +31001,7 @@ export namespace Prisma {
      *     // ... filter to delete one ApplicationDevlog
      *   }
      * })
-     * 
+     *
      */
     delete<T extends ApplicationDevlogDeleteArgs>(args: SelectSubset<T, ApplicationDevlogDeleteArgs<ExtArgs>>): Prisma__ApplicationDevlogClient<$Result.GetResult<Prisma.$ApplicationDevlogPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -30729,7 +31018,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends ApplicationDevlogUpdateArgs>(args: SelectSubset<T, ApplicationDevlogUpdateArgs<ExtArgs>>): Prisma__ApplicationDevlogClient<$Result.GetResult<Prisma.$ApplicationDevlogPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -30743,7 +31032,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends ApplicationDevlogDeleteManyArgs>(args?: SelectSubset<T, ApplicationDevlogDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -30762,7 +31051,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends ApplicationDevlogUpdateManyArgs>(args: SelectSubset<T, ApplicationDevlogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -30779,7 +31068,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more ApplicationDevlogs and only return the `id`
      * const applicationDevlogWithIdOnly = await prisma.applicationDevlog.updateManyAndReturn({
      *   select: { id: true },
@@ -30792,7 +31081,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends ApplicationDevlogUpdateManyAndReturnArgs>(args: SelectSubset<T, ApplicationDevlogUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationDevlogPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -30881,7 +31170,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends ApplicationDevlogGroupByArgs,
@@ -31001,7 +31290,7 @@ export namespace Prisma {
     readonly error: FieldRef<"ApplicationDevlog", 'String'>
     readonly createdAt: FieldRef<"ApplicationDevlog", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -31070,31 +31359,31 @@ export namespace Prisma {
     where?: ApplicationDevlogWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ApplicationDevlogs to fetch.
      */
     orderBy?: ApplicationDevlogOrderByWithRelationInput | ApplicationDevlogOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for ApplicationDevlogs.
      */
     cursor?: ApplicationDevlogWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ApplicationDevlogs from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ApplicationDevlogs.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of ApplicationDevlogs.
      */
     distinct?: ApplicationDevlogScalarFieldEnum | ApplicationDevlogScalarFieldEnum[]
@@ -31122,31 +31411,31 @@ export namespace Prisma {
     where?: ApplicationDevlogWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ApplicationDevlogs to fetch.
      */
     orderBy?: ApplicationDevlogOrderByWithRelationInput | ApplicationDevlogOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for ApplicationDevlogs.
      */
     cursor?: ApplicationDevlogWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ApplicationDevlogs from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ApplicationDevlogs.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of ApplicationDevlogs.
      */
     distinct?: ApplicationDevlogScalarFieldEnum | ApplicationDevlogScalarFieldEnum[]
@@ -31174,31 +31463,31 @@ export namespace Prisma {
     where?: ApplicationDevlogWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ApplicationDevlogs to fetch.
      */
     orderBy?: ApplicationDevlogOrderByWithRelationInput | ApplicationDevlogOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing ApplicationDevlogs.
      */
     cursor?: ApplicationDevlogWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ApplicationDevlogs from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ApplicationDevlogs.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of ApplicationDevlogs.
      */
     distinct?: ApplicationDevlogScalarFieldEnum | ApplicationDevlogScalarFieldEnum[]
@@ -31529,43 +31818,43 @@ export namespace Prisma {
     where?: AccessWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Accesses to fetch.
      */
     orderBy?: AccessOrderByWithRelationInput | AccessOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: AccessWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Accesses from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Accesses.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned Accesses
     **/
     _count?: true | AccessCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: AccessMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: AccessMaxAggregateInputType
@@ -31853,13 +32142,13 @@ export namespace Prisma {
      * @example
      * // Get all Accesses
      * const accesses = await prisma.access.findMany()
-     * 
+     *
      * // Get first 10 Accesses
      * const accesses = await prisma.access.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const accessWithIdOnly = await prisma.access.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends AccessFindManyArgs>(args?: SelectSubset<T, AccessFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -31873,7 +32162,7 @@ export namespace Prisma {
      *     // ... data to create a Access
      *   }
      * })
-     * 
+     *
      */
     create<T extends AccessCreateArgs>(args: SelectSubset<T, AccessCreateArgs<ExtArgs>>): Prisma__AccessClient<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -31887,7 +32176,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends AccessCreateManyArgs>(args?: SelectSubset<T, AccessCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -31901,7 +32190,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many Accesses and only return the `id`
      * const accessWithIdOnly = await prisma.access.createManyAndReturn({
      *   select: { id: true },
@@ -31911,7 +32200,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends AccessCreateManyAndReturnArgs>(args?: SelectSubset<T, AccessCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -31925,7 +32214,7 @@ export namespace Prisma {
      *     // ... filter to delete one Access
      *   }
      * })
-     * 
+     *
      */
     delete<T extends AccessDeleteArgs>(args: SelectSubset<T, AccessDeleteArgs<ExtArgs>>): Prisma__AccessClient<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -31942,7 +32231,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends AccessUpdateArgs>(args: SelectSubset<T, AccessUpdateArgs<ExtArgs>>): Prisma__AccessClient<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -31956,7 +32245,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends AccessDeleteManyArgs>(args?: SelectSubset<T, AccessDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -31975,7 +32264,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends AccessUpdateManyArgs>(args: SelectSubset<T, AccessUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -31992,7 +32281,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more Accesses and only return the `id`
      * const accessWithIdOnly = await prisma.access.updateManyAndReturn({
      *   select: { id: true },
@@ -32005,7 +32294,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends AccessUpdateManyAndReturnArgs>(args: SelectSubset<T, AccessUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -32094,7 +32383,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends AccessGroupByArgs,
@@ -32219,7 +32508,7 @@ export namespace Prisma {
     readonly status: FieldRef<"Access", 'String'>
     readonly assignedOn: FieldRef<"Access", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -32288,31 +32577,31 @@ export namespace Prisma {
     where?: AccessWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Accesses to fetch.
      */
     orderBy?: AccessOrderByWithRelationInput | AccessOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Accesses.
      */
     cursor?: AccessWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Accesses from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Accesses.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Accesses.
      */
     distinct?: AccessScalarFieldEnum | AccessScalarFieldEnum[]
@@ -32340,31 +32629,31 @@ export namespace Prisma {
     where?: AccessWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Accesses to fetch.
      */
     orderBy?: AccessOrderByWithRelationInput | AccessOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Accesses.
      */
     cursor?: AccessWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Accesses from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Accesses.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Accesses.
      */
     distinct?: AccessScalarFieldEnum | AccessScalarFieldEnum[]
@@ -32392,31 +32681,31 @@ export namespace Prisma {
     where?: AccessWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Accesses to fetch.
      */
     orderBy?: AccessOrderByWithRelationInput | AccessOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing Accesses.
      */
     cursor?: AccessWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Accesses from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Accesses.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Accesses.
      */
     distinct?: AccessScalarFieldEnum | AccessScalarFieldEnum[]
@@ -32695,6 +32984,1153 @@ export namespace Prisma {
 
 
   /**
+   * Model AccountAccess
+   */
+
+  export type AggregateAccountAccess = {
+    _count: AccountAccessCountAggregateOutputType | null
+    _min: AccountAccessMinAggregateOutputType | null
+    _max: AccountAccessMaxAggregateOutputType | null
+  }
+
+  export type AccountAccessMinAggregateOutputType = {
+    id: string | null
+    assetId: string | null
+    assetAccountId: string | null
+    memberId: string | null
+    memberAccountId: string | null
+    role: $Enums.AccountAccessRole | null
+    isTemporary: Date | null
+    parentId: string | null
+    assignedOn: Date | null
+  }
+
+  export type AccountAccessMaxAggregateOutputType = {
+    id: string | null
+    assetId: string | null
+    assetAccountId: string | null
+    memberId: string | null
+    memberAccountId: string | null
+    role: $Enums.AccountAccessRole | null
+    isTemporary: Date | null
+    parentId: string | null
+    assignedOn: Date | null
+  }
+
+  export type AccountAccessCountAggregateOutputType = {
+    id: number
+    assetId: number
+    assetAccountId: number
+    memberId: number
+    memberAccountId: number
+    role: number
+    isTemporary: number
+    parentId: number
+    assignedOn: number
+    _all: number
+  }
+
+
+  export type AccountAccessMinAggregateInputType = {
+    id?: true
+    assetId?: true
+    assetAccountId?: true
+    memberId?: true
+    memberAccountId?: true
+    role?: true
+    isTemporary?: true
+    parentId?: true
+    assignedOn?: true
+  }
+
+  export type AccountAccessMaxAggregateInputType = {
+    id?: true
+    assetId?: true
+    assetAccountId?: true
+    memberId?: true
+    memberAccountId?: true
+    role?: true
+    isTemporary?: true
+    parentId?: true
+    assignedOn?: true
+  }
+
+  export type AccountAccessCountAggregateInputType = {
+    id?: true
+    assetId?: true
+    assetAccountId?: true
+    memberId?: true
+    memberAccountId?: true
+    role?: true
+    isTemporary?: true
+    parentId?: true
+    assignedOn?: true
+    _all?: true
+  }
+
+  export type AccountAccessAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AccountAccess to aggregate.
+     */
+    where?: AccountAccessWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of AccountAccesses to fetch.
+     */
+    orderBy?: AccountAccessOrderByWithRelationInput | AccountAccessOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the start position
+     */
+    cursor?: AccountAccessWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` AccountAccesses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` AccountAccesses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Count returned AccountAccesses
+    **/
+    _count?: true | AccountAccessCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the minimum value
+    **/
+    _min?: AccountAccessMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the maximum value
+    **/
+    _max?: AccountAccessMaxAggregateInputType
+  }
+
+  export type GetAccountAccessAggregateType<T extends AccountAccessAggregateArgs> = {
+        [P in keyof T & keyof AggregateAccountAccess]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAccountAccess[P]>
+      : GetScalarType<T[P], AggregateAccountAccess[P]>
+  }
+
+
+
+
+  export type AccountAccessGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AccountAccessWhereInput
+    orderBy?: AccountAccessOrderByWithAggregationInput | AccountAccessOrderByWithAggregationInput[]
+    by: AccountAccessScalarFieldEnum[] | AccountAccessScalarFieldEnum
+    having?: AccountAccessScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AccountAccessCountAggregateInputType | true
+    _min?: AccountAccessMinAggregateInputType
+    _max?: AccountAccessMaxAggregateInputType
+  }
+
+  export type AccountAccessGroupByOutputType = {
+    id: string
+    assetId: string
+    assetAccountId: string
+    memberId: string
+    memberAccountId: string
+    role: $Enums.AccountAccessRole
+    isTemporary: Date | null
+    parentId: string
+    assignedOn: Date
+    _count: AccountAccessCountAggregateOutputType | null
+    _min: AccountAccessMinAggregateOutputType | null
+    _max: AccountAccessMaxAggregateOutputType | null
+  }
+
+  type GetAccountAccessGroupByPayload<T extends AccountAccessGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AccountAccessGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AccountAccessGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AccountAccessGroupByOutputType[P]>
+            : GetScalarType<T[P], AccountAccessGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AccountAccessSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    assetId?: boolean
+    assetAccountId?: boolean
+    memberId?: boolean
+    memberAccountId?: boolean
+    role?: boolean
+    isTemporary?: boolean
+    parentId?: boolean
+    assignedOn?: boolean
+    asset?: boolean | AssetDefaultArgs<ExtArgs>
+    assetAccount?: boolean | AccountDefaultArgs<ExtArgs>
+    member?: boolean | MemberDefaultArgs<ExtArgs>
+    memberAccount?: boolean | AccountTypeIndividualDefaultArgs<ExtArgs>
+    parentGroup?: boolean | GroupDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["accountAccess"]>
+
+  export type AccountAccessSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    assetId?: boolean
+    assetAccountId?: boolean
+    memberId?: boolean
+    memberAccountId?: boolean
+    role?: boolean
+    isTemporary?: boolean
+    parentId?: boolean
+    assignedOn?: boolean
+    asset?: boolean | AssetDefaultArgs<ExtArgs>
+    assetAccount?: boolean | AccountDefaultArgs<ExtArgs>
+    member?: boolean | MemberDefaultArgs<ExtArgs>
+    memberAccount?: boolean | AccountTypeIndividualDefaultArgs<ExtArgs>
+    parentGroup?: boolean | GroupDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["accountAccess"]>
+
+  export type AccountAccessSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    assetId?: boolean
+    assetAccountId?: boolean
+    memberId?: boolean
+    memberAccountId?: boolean
+    role?: boolean
+    isTemporary?: boolean
+    parentId?: boolean
+    assignedOn?: boolean
+    asset?: boolean | AssetDefaultArgs<ExtArgs>
+    assetAccount?: boolean | AccountDefaultArgs<ExtArgs>
+    member?: boolean | MemberDefaultArgs<ExtArgs>
+    memberAccount?: boolean | AccountTypeIndividualDefaultArgs<ExtArgs>
+    parentGroup?: boolean | GroupDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["accountAccess"]>
+
+  export type AccountAccessSelectScalar = {
+    id?: boolean
+    assetId?: boolean
+    assetAccountId?: boolean
+    memberId?: boolean
+    memberAccountId?: boolean
+    role?: boolean
+    isTemporary?: boolean
+    parentId?: boolean
+    assignedOn?: boolean
+  }
+
+  export type AccountAccessOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "assetId" | "assetAccountId" | "memberId" | "memberAccountId" | "role" | "isTemporary" | "parentId" | "assignedOn", ExtArgs["result"]["accountAccess"]>
+  export type AccountAccessInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    asset?: boolean | AssetDefaultArgs<ExtArgs>
+    assetAccount?: boolean | AccountDefaultArgs<ExtArgs>
+    member?: boolean | MemberDefaultArgs<ExtArgs>
+    memberAccount?: boolean | AccountTypeIndividualDefaultArgs<ExtArgs>
+    parentGroup?: boolean | GroupDefaultArgs<ExtArgs>
+  }
+  export type AccountAccessIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    asset?: boolean | AssetDefaultArgs<ExtArgs>
+    assetAccount?: boolean | AccountDefaultArgs<ExtArgs>
+    member?: boolean | MemberDefaultArgs<ExtArgs>
+    memberAccount?: boolean | AccountTypeIndividualDefaultArgs<ExtArgs>
+    parentGroup?: boolean | GroupDefaultArgs<ExtArgs>
+  }
+  export type AccountAccessIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    asset?: boolean | AssetDefaultArgs<ExtArgs>
+    assetAccount?: boolean | AccountDefaultArgs<ExtArgs>
+    member?: boolean | MemberDefaultArgs<ExtArgs>
+    memberAccount?: boolean | AccountTypeIndividualDefaultArgs<ExtArgs>
+    parentGroup?: boolean | GroupDefaultArgs<ExtArgs>
+  }
+
+  export type $AccountAccessPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AccountAccess"
+    objects: {
+      asset: Prisma.$AssetPayload<ExtArgs>
+      assetAccount: Prisma.$AccountPayload<ExtArgs>
+      member: Prisma.$MemberPayload<ExtArgs>
+      memberAccount: Prisma.$AccountTypeIndividualPayload<ExtArgs>
+      parentGroup: Prisma.$GroupPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      assetId: string
+      assetAccountId: string
+      memberId: string
+      memberAccountId: string
+      role: $Enums.AccountAccessRole
+      isTemporary: Date | null
+      parentId: string
+      assignedOn: Date
+    }, ExtArgs["result"]["accountAccess"]>
+    composites: {}
+  }
+
+  type AccountAccessGetPayload<S extends boolean | null | undefined | AccountAccessDefaultArgs> = $Result.GetResult<Prisma.$AccountAccessPayload, S>
+
+  type AccountAccessCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AccountAccessFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AccountAccessCountAggregateInputType | true
+    }
+
+  export interface AccountAccessDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AccountAccess'], meta: { name: 'AccountAccess' } }
+    /**
+     * Find zero or one AccountAccess that matches the filter.
+     * @param {AccountAccessFindUniqueArgs} args - Arguments to find a AccountAccess
+     * @example
+     * // Get one AccountAccess
+     * const accountAccess = await prisma.accountAccess.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AccountAccessFindUniqueArgs>(args: SelectSubset<T, AccountAccessFindUniqueArgs<ExtArgs>>): Prisma__AccountAccessClient<$Result.GetResult<Prisma.$AccountAccessPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AccountAccess that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AccountAccessFindUniqueOrThrowArgs} args - Arguments to find a AccountAccess
+     * @example
+     * // Get one AccountAccess
+     * const accountAccess = await prisma.accountAccess.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AccountAccessFindUniqueOrThrowArgs>(args: SelectSubset<T, AccountAccessFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AccountAccessClient<$Result.GetResult<Prisma.$AccountAccessPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AccountAccess that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccountAccessFindFirstArgs} args - Arguments to find a AccountAccess
+     * @example
+     * // Get one AccountAccess
+     * const accountAccess = await prisma.accountAccess.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AccountAccessFindFirstArgs>(args?: SelectSubset<T, AccountAccessFindFirstArgs<ExtArgs>>): Prisma__AccountAccessClient<$Result.GetResult<Prisma.$AccountAccessPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AccountAccess that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccountAccessFindFirstOrThrowArgs} args - Arguments to find a AccountAccess
+     * @example
+     * // Get one AccountAccess
+     * const accountAccess = await prisma.accountAccess.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AccountAccessFindFirstOrThrowArgs>(args?: SelectSubset<T, AccountAccessFindFirstOrThrowArgs<ExtArgs>>): Prisma__AccountAccessClient<$Result.GetResult<Prisma.$AccountAccessPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AccountAccesses that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccountAccessFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AccountAccesses
+     * const accountAccesses = await prisma.accountAccess.findMany()
+     *
+     * // Get first 10 AccountAccesses
+     * const accountAccesses = await prisma.accountAccess.findMany({ take: 10 })
+     *
+     * // Only select the `id`
+     * const accountAccessWithIdOnly = await prisma.accountAccess.findMany({ select: { id: true } })
+     *
+     */
+    findMany<T extends AccountAccessFindManyArgs>(args?: SelectSubset<T, AccountAccessFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountAccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AccountAccess.
+     * @param {AccountAccessCreateArgs} args - Arguments to create a AccountAccess.
+     * @example
+     * // Create one AccountAccess
+     * const AccountAccess = await prisma.accountAccess.create({
+     *   data: {
+     *     // ... data to create a AccountAccess
+     *   }
+     * })
+     *
+     */
+    create<T extends AccountAccessCreateArgs>(args: SelectSubset<T, AccountAccessCreateArgs<ExtArgs>>): Prisma__AccountAccessClient<$Result.GetResult<Prisma.$AccountAccessPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AccountAccesses.
+     * @param {AccountAccessCreateManyArgs} args - Arguments to create many AccountAccesses.
+     * @example
+     * // Create many AccountAccesses
+     * const accountAccess = await prisma.accountAccess.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     */
+    createMany<T extends AccountAccessCreateManyArgs>(args?: SelectSubset<T, AccountAccessCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AccountAccesses and returns the data saved in the database.
+     * @param {AccountAccessCreateManyAndReturnArgs} args - Arguments to create many AccountAccesses.
+     * @example
+     * // Create many AccountAccesses
+     * const accountAccess = await prisma.accountAccess.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Create many AccountAccesses and only return the `id`
+     * const accountAccessWithIdOnly = await prisma.accountAccess.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    createManyAndReturn<T extends AccountAccessCreateManyAndReturnArgs>(args?: SelectSubset<T, AccountAccessCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountAccessPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AccountAccess.
+     * @param {AccountAccessDeleteArgs} args - Arguments to delete one AccountAccess.
+     * @example
+     * // Delete one AccountAccess
+     * const AccountAccess = await prisma.accountAccess.delete({
+     *   where: {
+     *     // ... filter to delete one AccountAccess
+     *   }
+     * })
+     *
+     */
+    delete<T extends AccountAccessDeleteArgs>(args: SelectSubset<T, AccountAccessDeleteArgs<ExtArgs>>): Prisma__AccountAccessClient<$Result.GetResult<Prisma.$AccountAccessPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AccountAccess.
+     * @param {AccountAccessUpdateArgs} args - Arguments to update one AccountAccess.
+     * @example
+     * // Update one AccountAccess
+     * const accountAccess = await prisma.accountAccess.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    update<T extends AccountAccessUpdateArgs>(args: SelectSubset<T, AccountAccessUpdateArgs<ExtArgs>>): Prisma__AccountAccessClient<$Result.GetResult<Prisma.$AccountAccessPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AccountAccesses.
+     * @param {AccountAccessDeleteManyArgs} args - Arguments to filter AccountAccesses to delete.
+     * @example
+     * // Delete a few AccountAccesses
+     * const { count } = await prisma.accountAccess.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     *
+     */
+    deleteMany<T extends AccountAccessDeleteManyArgs>(args?: SelectSubset<T, AccountAccessDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AccountAccesses.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccountAccessUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AccountAccesses
+     * const accountAccess = await prisma.accountAccess.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    updateMany<T extends AccountAccessUpdateManyArgs>(args: SelectSubset<T, AccountAccessUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AccountAccesses and returns the data updated in the database.
+     * @param {AccountAccessUpdateManyAndReturnArgs} args - Arguments to update many AccountAccesses.
+     * @example
+     * // Update many AccountAccesses
+     * const accountAccess = await prisma.accountAccess.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Update zero or more AccountAccesses and only return the `id`
+     * const accountAccessWithIdOnly = await prisma.accountAccess.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    updateManyAndReturn<T extends AccountAccessUpdateManyAndReturnArgs>(args: SelectSubset<T, AccountAccessUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountAccessPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AccountAccess.
+     * @param {AccountAccessUpsertArgs} args - Arguments to update or create a AccountAccess.
+     * @example
+     * // Update or create a AccountAccess
+     * const accountAccess = await prisma.accountAccess.upsert({
+     *   create: {
+     *     // ... data to create a AccountAccess
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AccountAccess we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AccountAccessUpsertArgs>(args: SelectSubset<T, AccountAccessUpsertArgs<ExtArgs>>): Prisma__AccountAccessClient<$Result.GetResult<Prisma.$AccountAccessPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AccountAccesses.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccountAccessCountArgs} args - Arguments to filter AccountAccesses to count.
+     * @example
+     * // Count the number of AccountAccesses
+     * const count = await prisma.accountAccess.count({
+     *   where: {
+     *     // ... the filter for the AccountAccesses we want to count
+     *   }
+     * })
+    **/
+    count<T extends AccountAccessCountArgs>(
+      args?: Subset<T, AccountAccessCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AccountAccessCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AccountAccess.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccountAccessAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AccountAccessAggregateArgs>(args: Subset<T, AccountAccessAggregateArgs>): Prisma.PrismaPromise<GetAccountAccessAggregateType<T>>
+
+    /**
+     * Group by AccountAccess.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AccountAccessGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     *
+    **/
+    groupBy<
+      T extends AccountAccessGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AccountAccessGroupByArgs['orderBy'] }
+        : { orderBy?: AccountAccessGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AccountAccessGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAccountAccessGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AccountAccess model
+   */
+  readonly fields: AccountAccessFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AccountAccess.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AccountAccessClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    asset<T extends AssetDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AssetDefaultArgs<ExtArgs>>): Prisma__AssetClient<$Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    assetAccount<T extends AccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AccountDefaultArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    member<T extends MemberDefaultArgs<ExtArgs> = {}>(args?: Subset<T, MemberDefaultArgs<ExtArgs>>): Prisma__MemberClient<$Result.GetResult<Prisma.$MemberPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    memberAccount<T extends AccountTypeIndividualDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AccountTypeIndividualDefaultArgs<ExtArgs>>): Prisma__AccountTypeIndividualClient<$Result.GetResult<Prisma.$AccountTypeIndividualPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    parentGroup<T extends GroupDefaultArgs<ExtArgs> = {}>(args?: Subset<T, GroupDefaultArgs<ExtArgs>>): Prisma__GroupClient<$Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AccountAccess model
+   */
+  interface AccountAccessFieldRefs {
+    readonly id: FieldRef<"AccountAccess", 'String'>
+    readonly assetId: FieldRef<"AccountAccess", 'String'>
+    readonly assetAccountId: FieldRef<"AccountAccess", 'String'>
+    readonly memberId: FieldRef<"AccountAccess", 'String'>
+    readonly memberAccountId: FieldRef<"AccountAccess", 'String'>
+    readonly role: FieldRef<"AccountAccess", 'AccountAccessRole'>
+    readonly isTemporary: FieldRef<"AccountAccess", 'DateTime'>
+    readonly parentId: FieldRef<"AccountAccess", 'String'>
+    readonly assignedOn: FieldRef<"AccountAccess", 'DateTime'>
+  }
+
+
+  // Custom InputTypes
+  /**
+   * AccountAccess findUnique
+   */
+  export type AccountAccessFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountAccess
+     */
+    select?: AccountAccessSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccountAccess
+     */
+    omit?: AccountAccessOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountAccessInclude<ExtArgs> | null
+    /**
+     * Filter, which AccountAccess to fetch.
+     */
+    where: AccountAccessWhereUniqueInput
+  }
+
+  /**
+   * AccountAccess findUniqueOrThrow
+   */
+  export type AccountAccessFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountAccess
+     */
+    select?: AccountAccessSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccountAccess
+     */
+    omit?: AccountAccessOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountAccessInclude<ExtArgs> | null
+    /**
+     * Filter, which AccountAccess to fetch.
+     */
+    where: AccountAccessWhereUniqueInput
+  }
+
+  /**
+   * AccountAccess findFirst
+   */
+  export type AccountAccessFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountAccess
+     */
+    select?: AccountAccessSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccountAccess
+     */
+    omit?: AccountAccessOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountAccessInclude<ExtArgs> | null
+    /**
+     * Filter, which AccountAccess to fetch.
+     */
+    where?: AccountAccessWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of AccountAccesses to fetch.
+     */
+    orderBy?: AccountAccessOrderByWithRelationInput | AccountAccessOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for AccountAccesses.
+     */
+    cursor?: AccountAccessWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` AccountAccesses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` AccountAccesses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of AccountAccesses.
+     */
+    distinct?: AccountAccessScalarFieldEnum | AccountAccessScalarFieldEnum[]
+  }
+
+  /**
+   * AccountAccess findFirstOrThrow
+   */
+  export type AccountAccessFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountAccess
+     */
+    select?: AccountAccessSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccountAccess
+     */
+    omit?: AccountAccessOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountAccessInclude<ExtArgs> | null
+    /**
+     * Filter, which AccountAccess to fetch.
+     */
+    where?: AccountAccessWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of AccountAccesses to fetch.
+     */
+    orderBy?: AccountAccessOrderByWithRelationInput | AccountAccessOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for AccountAccesses.
+     */
+    cursor?: AccountAccessWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` AccountAccesses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` AccountAccesses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of AccountAccesses.
+     */
+    distinct?: AccountAccessScalarFieldEnum | AccountAccessScalarFieldEnum[]
+  }
+
+  /**
+   * AccountAccess findMany
+   */
+  export type AccountAccessFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountAccess
+     */
+    select?: AccountAccessSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccountAccess
+     */
+    omit?: AccountAccessOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountAccessInclude<ExtArgs> | null
+    /**
+     * Filter, which AccountAccesses to fetch.
+     */
+    where?: AccountAccessWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of AccountAccesses to fetch.
+     */
+    orderBy?: AccountAccessOrderByWithRelationInput | AccountAccessOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for listing AccountAccesses.
+     */
+    cursor?: AccountAccessWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` AccountAccesses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` AccountAccesses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of AccountAccesses.
+     */
+    distinct?: AccountAccessScalarFieldEnum | AccountAccessScalarFieldEnum[]
+  }
+
+  /**
+   * AccountAccess create
+   */
+  export type AccountAccessCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountAccess
+     */
+    select?: AccountAccessSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccountAccess
+     */
+    omit?: AccountAccessOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountAccessInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AccountAccess.
+     */
+    data: XOR<AccountAccessCreateInput, AccountAccessUncheckedCreateInput>
+  }
+
+  /**
+   * AccountAccess createMany
+   */
+  export type AccountAccessCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AccountAccesses.
+     */
+    data: AccountAccessCreateManyInput | AccountAccessCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AccountAccess createManyAndReturn
+   */
+  export type AccountAccessCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountAccess
+     */
+    select?: AccountAccessSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccountAccess
+     */
+    omit?: AccountAccessOmit<ExtArgs> | null
+    /**
+     * The data used to create many AccountAccesses.
+     */
+    data: AccountAccessCreateManyInput | AccountAccessCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountAccessIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AccountAccess update
+   */
+  export type AccountAccessUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountAccess
+     */
+    select?: AccountAccessSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccountAccess
+     */
+    omit?: AccountAccessOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountAccessInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AccountAccess.
+     */
+    data: XOR<AccountAccessUpdateInput, AccountAccessUncheckedUpdateInput>
+    /**
+     * Choose, which AccountAccess to update.
+     */
+    where: AccountAccessWhereUniqueInput
+  }
+
+  /**
+   * AccountAccess updateMany
+   */
+  export type AccountAccessUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AccountAccesses.
+     */
+    data: XOR<AccountAccessUpdateManyMutationInput, AccountAccessUncheckedUpdateManyInput>
+    /**
+     * Filter which AccountAccesses to update
+     */
+    where?: AccountAccessWhereInput
+    /**
+     * Limit how many AccountAccesses to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AccountAccess updateManyAndReturn
+   */
+  export type AccountAccessUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountAccess
+     */
+    select?: AccountAccessSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccountAccess
+     */
+    omit?: AccountAccessOmit<ExtArgs> | null
+    /**
+     * The data used to update AccountAccesses.
+     */
+    data: XOR<AccountAccessUpdateManyMutationInput, AccountAccessUncheckedUpdateManyInput>
+    /**
+     * Filter which AccountAccesses to update
+     */
+    where?: AccountAccessWhereInput
+    /**
+     * Limit how many AccountAccesses to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountAccessIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AccountAccess upsert
+   */
+  export type AccountAccessUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountAccess
+     */
+    select?: AccountAccessSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccountAccess
+     */
+    omit?: AccountAccessOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountAccessInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AccountAccess to update in case it exists.
+     */
+    where: AccountAccessWhereUniqueInput
+    /**
+     * In case the AccountAccess found by the `where` argument doesn't exist, create a new AccountAccess with this data.
+     */
+    create: XOR<AccountAccessCreateInput, AccountAccessUncheckedCreateInput>
+    /**
+     * In case the AccountAccess was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AccountAccessUpdateInput, AccountAccessUncheckedUpdateInput>
+  }
+
+  /**
+   * AccountAccess delete
+   */
+  export type AccountAccessDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountAccess
+     */
+    select?: AccountAccessSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccountAccess
+     */
+    omit?: AccountAccessOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountAccessInclude<ExtArgs> | null
+    /**
+     * Filter which AccountAccess to delete.
+     */
+    where: AccountAccessWhereUniqueInput
+  }
+
+  /**
+   * AccountAccess deleteMany
+   */
+  export type AccountAccessDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AccountAccesses to delete
+     */
+    where?: AccountAccessWhereInput
+    /**
+     * Limit how many AccountAccesses to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AccountAccess without action
+   */
+  export type AccountAccessDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AccountAccess
+     */
+    select?: AccountAccessSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AccountAccess
+     */
+    omit?: AccountAccessOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountAccessInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model ApplicationAccess
    */
 
@@ -32762,43 +34198,43 @@ export namespace Prisma {
     where?: ApplicationAccessWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ApplicationAccesses to fetch.
      */
     orderBy?: ApplicationAccessOrderByWithRelationInput | ApplicationAccessOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: ApplicationAccessWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ApplicationAccesses from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ApplicationAccesses.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned ApplicationAccesses
     **/
     _count?: true | ApplicationAccessCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: ApplicationAccessMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: ApplicationAccessMaxAggregateInputType
@@ -33009,13 +34445,13 @@ export namespace Prisma {
      * @example
      * // Get all ApplicationAccesses
      * const applicationAccesses = await prisma.applicationAccess.findMany()
-     * 
+     *
      * // Get first 10 ApplicationAccesses
      * const applicationAccesses = await prisma.applicationAccess.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const applicationAccessWithIdOnly = await prisma.applicationAccess.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends ApplicationAccessFindManyArgs>(args?: SelectSubset<T, ApplicationAccessFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationAccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -33029,7 +34465,7 @@ export namespace Prisma {
      *     // ... data to create a ApplicationAccess
      *   }
      * })
-     * 
+     *
      */
     create<T extends ApplicationAccessCreateArgs>(args: SelectSubset<T, ApplicationAccessCreateArgs<ExtArgs>>): Prisma__ApplicationAccessClient<$Result.GetResult<Prisma.$ApplicationAccessPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -33043,7 +34479,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends ApplicationAccessCreateManyArgs>(args?: SelectSubset<T, ApplicationAccessCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -33057,7 +34493,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many ApplicationAccesses and only return the `id`
      * const applicationAccessWithIdOnly = await prisma.applicationAccess.createManyAndReturn({
      *   select: { id: true },
@@ -33067,7 +34503,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends ApplicationAccessCreateManyAndReturnArgs>(args?: SelectSubset<T, ApplicationAccessCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationAccessPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -33081,7 +34517,7 @@ export namespace Prisma {
      *     // ... filter to delete one ApplicationAccess
      *   }
      * })
-     * 
+     *
      */
     delete<T extends ApplicationAccessDeleteArgs>(args: SelectSubset<T, ApplicationAccessDeleteArgs<ExtArgs>>): Prisma__ApplicationAccessClient<$Result.GetResult<Prisma.$ApplicationAccessPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -33098,7 +34534,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends ApplicationAccessUpdateArgs>(args: SelectSubset<T, ApplicationAccessUpdateArgs<ExtArgs>>): Prisma__ApplicationAccessClient<$Result.GetResult<Prisma.$ApplicationAccessPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -33112,7 +34548,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends ApplicationAccessDeleteManyArgs>(args?: SelectSubset<T, ApplicationAccessDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -33131,7 +34567,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends ApplicationAccessUpdateManyArgs>(args: SelectSubset<T, ApplicationAccessUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -33148,7 +34584,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more ApplicationAccesses and only return the `id`
      * const applicationAccessWithIdOnly = await prisma.applicationAccess.updateManyAndReturn({
      *   select: { id: true },
@@ -33161,7 +34597,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends ApplicationAccessUpdateManyAndReturnArgs>(args: SelectSubset<T, ApplicationAccessUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationAccessPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -33250,7 +34686,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends ApplicationAccessGroupByArgs,
@@ -33363,7 +34799,7 @@ export namespace Prisma {
     readonly parentId: FieldRef<"ApplicationAccess", 'String'>
     readonly roleId: FieldRef<"ApplicationAccess", 'String'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -33432,31 +34868,31 @@ export namespace Prisma {
     where?: ApplicationAccessWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ApplicationAccesses to fetch.
      */
     orderBy?: ApplicationAccessOrderByWithRelationInput | ApplicationAccessOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for ApplicationAccesses.
      */
     cursor?: ApplicationAccessWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ApplicationAccesses from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ApplicationAccesses.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of ApplicationAccesses.
      */
     distinct?: ApplicationAccessScalarFieldEnum | ApplicationAccessScalarFieldEnum[]
@@ -33484,31 +34920,31 @@ export namespace Prisma {
     where?: ApplicationAccessWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ApplicationAccesses to fetch.
      */
     orderBy?: ApplicationAccessOrderByWithRelationInput | ApplicationAccessOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for ApplicationAccesses.
      */
     cursor?: ApplicationAccessWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ApplicationAccesses from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ApplicationAccesses.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of ApplicationAccesses.
      */
     distinct?: ApplicationAccessScalarFieldEnum | ApplicationAccessScalarFieldEnum[]
@@ -33536,31 +34972,31 @@ export namespace Prisma {
     where?: ApplicationAccessWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ApplicationAccesses to fetch.
      */
     orderBy?: ApplicationAccessOrderByWithRelationInput | ApplicationAccessOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing ApplicationAccesses.
      */
     cursor?: ApplicationAccessWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ApplicationAccesses from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ApplicationAccesses.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of ApplicationAccesses.
      */
     distinct?: ApplicationAccessScalarFieldEnum | ApplicationAccessScalarFieldEnum[]
@@ -33857,43 +35293,43 @@ export namespace Prisma {
     where?: ConnectionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Connections to fetch.
      */
     orderBy?: ConnectionOrderByWithRelationInput | ConnectionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: ConnectionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Connections from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Connections.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned Connections
     **/
     _count?: true | ConnectionCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: ConnectionMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: ConnectionMaxAggregateInputType
@@ -34114,13 +35550,13 @@ export namespace Prisma {
      * @example
      * // Get all Connections
      * const connections = await prisma.connection.findMany()
-     * 
+     *
      * // Get first 10 Connections
      * const connections = await prisma.connection.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const connectionWithIdOnly = await prisma.connection.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends ConnectionFindManyArgs>(args?: SelectSubset<T, ConnectionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConnectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -34134,7 +35570,7 @@ export namespace Prisma {
      *     // ... data to create a Connection
      *   }
      * })
-     * 
+     *
      */
     create<T extends ConnectionCreateArgs>(args: SelectSubset<T, ConnectionCreateArgs<ExtArgs>>): Prisma__ConnectionClient<$Result.GetResult<Prisma.$ConnectionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -34148,7 +35584,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends ConnectionCreateManyArgs>(args?: SelectSubset<T, ConnectionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -34162,7 +35598,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many Connections and only return the `id`
      * const connectionWithIdOnly = await prisma.connection.createManyAndReturn({
      *   select: { id: true },
@@ -34172,7 +35608,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends ConnectionCreateManyAndReturnArgs>(args?: SelectSubset<T, ConnectionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConnectionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -34186,7 +35622,7 @@ export namespace Prisma {
      *     // ... filter to delete one Connection
      *   }
      * })
-     * 
+     *
      */
     delete<T extends ConnectionDeleteArgs>(args: SelectSubset<T, ConnectionDeleteArgs<ExtArgs>>): Prisma__ConnectionClient<$Result.GetResult<Prisma.$ConnectionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -34203,7 +35639,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends ConnectionUpdateArgs>(args: SelectSubset<T, ConnectionUpdateArgs<ExtArgs>>): Prisma__ConnectionClient<$Result.GetResult<Prisma.$ConnectionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -34217,7 +35653,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends ConnectionDeleteManyArgs>(args?: SelectSubset<T, ConnectionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -34236,7 +35672,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends ConnectionUpdateManyArgs>(args: SelectSubset<T, ConnectionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -34253,7 +35689,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more Connections and only return the `id`
      * const connectionWithIdOnly = await prisma.connection.updateManyAndReturn({
      *   select: { id: true },
@@ -34266,7 +35702,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends ConnectionUpdateManyAndReturnArgs>(args: SelectSubset<T, ConnectionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConnectionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -34355,7 +35791,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends ConnectionGroupByArgs,
@@ -34470,7 +35906,7 @@ export namespace Prisma {
     readonly connectedAt: FieldRef<"Connection", 'DateTime'>
     readonly details: FieldRef<"Connection", 'Json'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -34539,31 +35975,31 @@ export namespace Prisma {
     where?: ConnectionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Connections to fetch.
      */
     orderBy?: ConnectionOrderByWithRelationInput | ConnectionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Connections.
      */
     cursor?: ConnectionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Connections from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Connections.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Connections.
      */
     distinct?: ConnectionScalarFieldEnum | ConnectionScalarFieldEnum[]
@@ -34591,31 +36027,31 @@ export namespace Prisma {
     where?: ConnectionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Connections to fetch.
      */
     orderBy?: ConnectionOrderByWithRelationInput | ConnectionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Connections.
      */
     cursor?: ConnectionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Connections from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Connections.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Connections.
      */
     distinct?: ConnectionScalarFieldEnum | ConnectionScalarFieldEnum[]
@@ -34643,31 +36079,31 @@ export namespace Prisma {
     where?: ConnectionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Connections to fetch.
      */
     orderBy?: ConnectionOrderByWithRelationInput | ConnectionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing Connections.
      */
     cursor?: ConnectionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Connections from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Connections.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Connections.
      */
     distinct?: ConnectionScalarFieldEnum | ConnectionScalarFieldEnum[]
@@ -35001,43 +36437,43 @@ export namespace Prisma {
     where?: ApplicationBridgeWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ApplicationBridges to fetch.
      */
     orderBy?: ApplicationBridgeOrderByWithRelationInput | ApplicationBridgeOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: ApplicationBridgeWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ApplicationBridges from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ApplicationBridges.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned ApplicationBridges
     **/
     _count?: true | ApplicationBridgeCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: ApplicationBridgeMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: ApplicationBridgeMaxAggregateInputType
@@ -35233,13 +36669,13 @@ export namespace Prisma {
      * @example
      * // Get all ApplicationBridges
      * const applicationBridges = await prisma.applicationBridge.findMany()
-     * 
+     *
      * // Get first 10 ApplicationBridges
      * const applicationBridges = await prisma.applicationBridge.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const applicationBridgeWithIdOnly = await prisma.applicationBridge.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends ApplicationBridgeFindManyArgs>(args?: SelectSubset<T, ApplicationBridgeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationBridgePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -35253,7 +36689,7 @@ export namespace Prisma {
      *     // ... data to create a ApplicationBridge
      *   }
      * })
-     * 
+     *
      */
     create<T extends ApplicationBridgeCreateArgs>(args: SelectSubset<T, ApplicationBridgeCreateArgs<ExtArgs>>): Prisma__ApplicationBridgeClient<$Result.GetResult<Prisma.$ApplicationBridgePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -35267,7 +36703,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends ApplicationBridgeCreateManyArgs>(args?: SelectSubset<T, ApplicationBridgeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -35281,7 +36717,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many ApplicationBridges and only return the `id`
      * const applicationBridgeWithIdOnly = await prisma.applicationBridge.createManyAndReturn({
      *   select: { id: true },
@@ -35291,7 +36727,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends ApplicationBridgeCreateManyAndReturnArgs>(args?: SelectSubset<T, ApplicationBridgeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationBridgePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -35305,7 +36741,7 @@ export namespace Prisma {
      *     // ... filter to delete one ApplicationBridge
      *   }
      * })
-     * 
+     *
      */
     delete<T extends ApplicationBridgeDeleteArgs>(args: SelectSubset<T, ApplicationBridgeDeleteArgs<ExtArgs>>): Prisma__ApplicationBridgeClient<$Result.GetResult<Prisma.$ApplicationBridgePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -35322,7 +36758,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends ApplicationBridgeUpdateArgs>(args: SelectSubset<T, ApplicationBridgeUpdateArgs<ExtArgs>>): Prisma__ApplicationBridgeClient<$Result.GetResult<Prisma.$ApplicationBridgePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -35336,7 +36772,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends ApplicationBridgeDeleteManyArgs>(args?: SelectSubset<T, ApplicationBridgeDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -35355,7 +36791,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends ApplicationBridgeUpdateManyArgs>(args: SelectSubset<T, ApplicationBridgeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -35372,7 +36808,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more ApplicationBridges and only return the `id`
      * const applicationBridgeWithIdOnly = await prisma.applicationBridge.updateManyAndReturn({
      *   select: { id: true },
@@ -35385,7 +36821,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends ApplicationBridgeUpdateManyAndReturnArgs>(args: SelectSubset<T, ApplicationBridgeUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationBridgePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -35474,7 +36910,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends ApplicationBridgeGroupByArgs,
@@ -35585,7 +37021,7 @@ export namespace Prisma {
     readonly details: FieldRef<"ApplicationBridge", 'Json'>
     readonly createdAt: FieldRef<"ApplicationBridge", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -35654,31 +37090,31 @@ export namespace Prisma {
     where?: ApplicationBridgeWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ApplicationBridges to fetch.
      */
     orderBy?: ApplicationBridgeOrderByWithRelationInput | ApplicationBridgeOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for ApplicationBridges.
      */
     cursor?: ApplicationBridgeWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ApplicationBridges from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ApplicationBridges.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of ApplicationBridges.
      */
     distinct?: ApplicationBridgeScalarFieldEnum | ApplicationBridgeScalarFieldEnum[]
@@ -35706,31 +37142,31 @@ export namespace Prisma {
     where?: ApplicationBridgeWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ApplicationBridges to fetch.
      */
     orderBy?: ApplicationBridgeOrderByWithRelationInput | ApplicationBridgeOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for ApplicationBridges.
      */
     cursor?: ApplicationBridgeWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ApplicationBridges from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ApplicationBridges.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of ApplicationBridges.
      */
     distinct?: ApplicationBridgeScalarFieldEnum | ApplicationBridgeScalarFieldEnum[]
@@ -35758,31 +37194,31 @@ export namespace Prisma {
     where?: ApplicationBridgeWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ApplicationBridges to fetch.
      */
     orderBy?: ApplicationBridgeOrderByWithRelationInput | ApplicationBridgeOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing ApplicationBridges.
      */
     cursor?: ApplicationBridgeWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ApplicationBridges from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ApplicationBridges.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of ApplicationBridges.
      */
     distinct?: ApplicationBridgeScalarFieldEnum | ApplicationBridgeScalarFieldEnum[]
@@ -36067,43 +37503,43 @@ export namespace Prisma {
     where?: ApplicationPolicyWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ApplicationPolicies to fetch.
      */
     orderBy?: ApplicationPolicyOrderByWithRelationInput | ApplicationPolicyOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: ApplicationPolicyWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ApplicationPolicies from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ApplicationPolicies.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned ApplicationPolicies
     **/
     _count?: true | ApplicationPolicyCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: ApplicationPolicyMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: ApplicationPolicyMaxAggregateInputType
@@ -36293,13 +37729,13 @@ export namespace Prisma {
      * @example
      * // Get all ApplicationPolicies
      * const applicationPolicies = await prisma.applicationPolicy.findMany()
-     * 
+     *
      * // Get first 10 ApplicationPolicies
      * const applicationPolicies = await prisma.applicationPolicy.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const applicationPolicyWithIdOnly = await prisma.applicationPolicy.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends ApplicationPolicyFindManyArgs>(args?: SelectSubset<T, ApplicationPolicyFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationPolicyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -36313,7 +37749,7 @@ export namespace Prisma {
      *     // ... data to create a ApplicationPolicy
      *   }
      * })
-     * 
+     *
      */
     create<T extends ApplicationPolicyCreateArgs>(args: SelectSubset<T, ApplicationPolicyCreateArgs<ExtArgs>>): Prisma__ApplicationPolicyClient<$Result.GetResult<Prisma.$ApplicationPolicyPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -36327,7 +37763,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends ApplicationPolicyCreateManyArgs>(args?: SelectSubset<T, ApplicationPolicyCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -36341,7 +37777,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many ApplicationPolicies and only return the `id`
      * const applicationPolicyWithIdOnly = await prisma.applicationPolicy.createManyAndReturn({
      *   select: { id: true },
@@ -36351,7 +37787,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends ApplicationPolicyCreateManyAndReturnArgs>(args?: SelectSubset<T, ApplicationPolicyCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationPolicyPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -36365,7 +37801,7 @@ export namespace Prisma {
      *     // ... filter to delete one ApplicationPolicy
      *   }
      * })
-     * 
+     *
      */
     delete<T extends ApplicationPolicyDeleteArgs>(args: SelectSubset<T, ApplicationPolicyDeleteArgs<ExtArgs>>): Prisma__ApplicationPolicyClient<$Result.GetResult<Prisma.$ApplicationPolicyPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -36382,7 +37818,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends ApplicationPolicyUpdateArgs>(args: SelectSubset<T, ApplicationPolicyUpdateArgs<ExtArgs>>): Prisma__ApplicationPolicyClient<$Result.GetResult<Prisma.$ApplicationPolicyPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -36396,7 +37832,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends ApplicationPolicyDeleteManyArgs>(args?: SelectSubset<T, ApplicationPolicyDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -36415,7 +37851,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends ApplicationPolicyUpdateManyArgs>(args: SelectSubset<T, ApplicationPolicyUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -36432,7 +37868,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more ApplicationPolicies and only return the `id`
      * const applicationPolicyWithIdOnly = await prisma.applicationPolicy.updateManyAndReturn({
      *   select: { id: true },
@@ -36445,7 +37881,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends ApplicationPolicyUpdateManyAndReturnArgs>(args: SelectSubset<T, ApplicationPolicyUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationPolicyPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -36534,7 +37970,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends ApplicationPolicyGroupByArgs,
@@ -36644,7 +38080,7 @@ export namespace Prisma {
     readonly policyValue: FieldRef<"ApplicationPolicy", 'Json'>
     readonly createdAt: FieldRef<"ApplicationPolicy", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -36713,31 +38149,31 @@ export namespace Prisma {
     where?: ApplicationPolicyWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ApplicationPolicies to fetch.
      */
     orderBy?: ApplicationPolicyOrderByWithRelationInput | ApplicationPolicyOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for ApplicationPolicies.
      */
     cursor?: ApplicationPolicyWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ApplicationPolicies from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ApplicationPolicies.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of ApplicationPolicies.
      */
     distinct?: ApplicationPolicyScalarFieldEnum | ApplicationPolicyScalarFieldEnum[]
@@ -36765,31 +38201,31 @@ export namespace Prisma {
     where?: ApplicationPolicyWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ApplicationPolicies to fetch.
      */
     orderBy?: ApplicationPolicyOrderByWithRelationInput | ApplicationPolicyOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for ApplicationPolicies.
      */
     cursor?: ApplicationPolicyWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ApplicationPolicies from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ApplicationPolicies.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of ApplicationPolicies.
      */
     distinct?: ApplicationPolicyScalarFieldEnum | ApplicationPolicyScalarFieldEnum[]
@@ -36817,31 +38253,31 @@ export namespace Prisma {
     where?: ApplicationPolicyWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ApplicationPolicies to fetch.
      */
     orderBy?: ApplicationPolicyOrderByWithRelationInput | ApplicationPolicyOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing ApplicationPolicies.
      */
     cursor?: ApplicationPolicyWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ApplicationPolicies from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ApplicationPolicies.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of ApplicationPolicies.
      */
     distinct?: ApplicationPolicyScalarFieldEnum | ApplicationPolicyScalarFieldEnum[]
@@ -37154,43 +38590,43 @@ export namespace Prisma {
     where?: PermissionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Permissions to fetch.
      */
     orderBy?: PermissionOrderByWithRelationInput | PermissionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: PermissionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Permissions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Permissions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned Permissions
     **/
     _count?: true | PermissionCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: PermissionMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: PermissionMaxAggregateInputType
@@ -37421,13 +38857,13 @@ export namespace Prisma {
      * @example
      * // Get all Permissions
      * const permissions = await prisma.permission.findMany()
-     * 
+     *
      * // Get first 10 Permissions
      * const permissions = await prisma.permission.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const permissionWithIdOnly = await prisma.permission.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends PermissionFindManyArgs>(args?: SelectSubset<T, PermissionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -37441,7 +38877,7 @@ export namespace Prisma {
      *     // ... data to create a Permission
      *   }
      * })
-     * 
+     *
      */
     create<T extends PermissionCreateArgs>(args: SelectSubset<T, PermissionCreateArgs<ExtArgs>>): Prisma__PermissionClient<$Result.GetResult<Prisma.$PermissionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -37455,7 +38891,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends PermissionCreateManyArgs>(args?: SelectSubset<T, PermissionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -37469,7 +38905,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many Permissions and only return the `id`
      * const permissionWithIdOnly = await prisma.permission.createManyAndReturn({
      *   select: { id: true },
@@ -37479,7 +38915,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends PermissionCreateManyAndReturnArgs>(args?: SelectSubset<T, PermissionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PermissionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -37493,7 +38929,7 @@ export namespace Prisma {
      *     // ... filter to delete one Permission
      *   }
      * })
-     * 
+     *
      */
     delete<T extends PermissionDeleteArgs>(args: SelectSubset<T, PermissionDeleteArgs<ExtArgs>>): Prisma__PermissionClient<$Result.GetResult<Prisma.$PermissionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -37510,7 +38946,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends PermissionUpdateArgs>(args: SelectSubset<T, PermissionUpdateArgs<ExtArgs>>): Prisma__PermissionClient<$Result.GetResult<Prisma.$PermissionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -37524,7 +38960,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends PermissionDeleteManyArgs>(args?: SelectSubset<T, PermissionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -37543,7 +38979,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends PermissionUpdateManyArgs>(args: SelectSubset<T, PermissionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -37560,7 +38996,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more Permissions and only return the `id`
      * const permissionWithIdOnly = await prisma.permission.updateManyAndReturn({
      *   select: { id: true },
@@ -37573,7 +39009,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends PermissionUpdateManyAndReturnArgs>(args: SelectSubset<T, PermissionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PermissionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -37662,7 +39098,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends PermissionGroupByArgs,
@@ -37779,7 +39215,7 @@ export namespace Prisma {
     readonly status: FieldRef<"Permission", 'String'>
     readonly tag: FieldRef<"Permission", 'Json'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -37848,31 +39284,31 @@ export namespace Prisma {
     where?: PermissionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Permissions to fetch.
      */
     orderBy?: PermissionOrderByWithRelationInput | PermissionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Permissions.
      */
     cursor?: PermissionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Permissions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Permissions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Permissions.
      */
     distinct?: PermissionScalarFieldEnum | PermissionScalarFieldEnum[]
@@ -37900,31 +39336,31 @@ export namespace Prisma {
     where?: PermissionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Permissions to fetch.
      */
     orderBy?: PermissionOrderByWithRelationInput | PermissionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Permissions.
      */
     cursor?: PermissionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Permissions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Permissions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Permissions.
      */
     distinct?: PermissionScalarFieldEnum | PermissionScalarFieldEnum[]
@@ -37952,31 +39388,31 @@ export namespace Prisma {
     where?: PermissionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Permissions to fetch.
      */
     orderBy?: PermissionOrderByWithRelationInput | PermissionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing Permissions.
      */
     cursor?: PermissionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Permissions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Permissions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Permissions.
      */
     distinct?: PermissionScalarFieldEnum | PermissionScalarFieldEnum[]
@@ -38338,43 +39774,43 @@ export namespace Prisma {
     where?: RoleWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Roles to fetch.
      */
     orderBy?: RoleOrderByWithRelationInput | RoleOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: RoleWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Roles from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Roles.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned Roles
     **/
     _count?: true | RoleCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: RoleMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: RoleMaxAggregateInputType
@@ -38620,13 +40056,13 @@ export namespace Prisma {
      * @example
      * // Get all Roles
      * const roles = await prisma.role.findMany()
-     * 
+     *
      * // Get first 10 Roles
      * const roles = await prisma.role.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const roleWithIdOnly = await prisma.role.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends RoleFindManyArgs>(args?: SelectSubset<T, RoleFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -38640,7 +40076,7 @@ export namespace Prisma {
      *     // ... data to create a Role
      *   }
      * })
-     * 
+     *
      */
     create<T extends RoleCreateArgs>(args: SelectSubset<T, RoleCreateArgs<ExtArgs>>): Prisma__RoleClient<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -38654,7 +40090,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends RoleCreateManyArgs>(args?: SelectSubset<T, RoleCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -38668,7 +40104,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many Roles and only return the `id`
      * const roleWithIdOnly = await prisma.role.createManyAndReturn({
      *   select: { id: true },
@@ -38678,7 +40114,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends RoleCreateManyAndReturnArgs>(args?: SelectSubset<T, RoleCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -38692,7 +40128,7 @@ export namespace Prisma {
      *     // ... filter to delete one Role
      *   }
      * })
-     * 
+     *
      */
     delete<T extends RoleDeleteArgs>(args: SelectSubset<T, RoleDeleteArgs<ExtArgs>>): Prisma__RoleClient<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -38709,7 +40145,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends RoleUpdateArgs>(args: SelectSubset<T, RoleUpdateArgs<ExtArgs>>): Prisma__RoleClient<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -38723,7 +40159,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends RoleDeleteManyArgs>(args?: SelectSubset<T, RoleDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -38742,7 +40178,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends RoleUpdateManyArgs>(args: SelectSubset<T, RoleUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -38759,7 +40195,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more Roles and only return the `id`
      * const roleWithIdOnly = await prisma.role.updateManyAndReturn({
      *   select: { id: true },
@@ -38772,7 +40208,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends RoleUpdateManyAndReturnArgs>(args: SelectSubset<T, RoleUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -38861,7 +40297,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends RoleGroupByArgs,
@@ -38982,7 +40418,7 @@ export namespace Prisma {
     readonly applicableFor: FieldRef<"Role", 'Json'>
     readonly permissions: FieldRef<"Role", 'Json'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -39051,31 +40487,31 @@ export namespace Prisma {
     where?: RoleWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Roles to fetch.
      */
     orderBy?: RoleOrderByWithRelationInput | RoleOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Roles.
      */
     cursor?: RoleWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Roles from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Roles.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Roles.
      */
     distinct?: RoleScalarFieldEnum | RoleScalarFieldEnum[]
@@ -39103,31 +40539,31 @@ export namespace Prisma {
     where?: RoleWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Roles to fetch.
      */
     orderBy?: RoleOrderByWithRelationInput | RoleOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Roles.
      */
     cursor?: RoleWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Roles from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Roles.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Roles.
      */
     distinct?: RoleScalarFieldEnum | RoleScalarFieldEnum[]
@@ -39155,31 +40591,31 @@ export namespace Prisma {
     where?: RoleWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Roles to fetch.
      */
     orderBy?: RoleOrderByWithRelationInput | RoleOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing Roles.
      */
     cursor?: RoleWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Roles from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Roles.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Roles.
      */
     distinct?: RoleScalarFieldEnum | RoleScalarFieldEnum[]
@@ -39595,43 +41031,43 @@ export namespace Prisma {
     where?: RolePermissionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of RolePermissions to fetch.
      */
     orderBy?: RolePermissionOrderByWithRelationInput | RolePermissionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: RolePermissionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` RolePermissions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` RolePermissions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned RolePermissions
     **/
     _count?: true | RolePermissionCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: RolePermissionMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: RolePermissionMaxAggregateInputType
@@ -39840,13 +41276,13 @@ export namespace Prisma {
      * @example
      * // Get all RolePermissions
      * const rolePermissions = await prisma.rolePermission.findMany()
-     * 
+     *
      * // Get first 10 RolePermissions
      * const rolePermissions = await prisma.rolePermission.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const rolePermissionWithIdOnly = await prisma.rolePermission.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends RolePermissionFindManyArgs>(args?: SelectSubset<T, RolePermissionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RolePermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -39860,7 +41296,7 @@ export namespace Prisma {
      *     // ... data to create a RolePermission
      *   }
      * })
-     * 
+     *
      */
     create<T extends RolePermissionCreateArgs>(args: SelectSubset<T, RolePermissionCreateArgs<ExtArgs>>): Prisma__RolePermissionClient<$Result.GetResult<Prisma.$RolePermissionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -39874,7 +41310,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends RolePermissionCreateManyArgs>(args?: SelectSubset<T, RolePermissionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -39888,7 +41324,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many RolePermissions and only return the `id`
      * const rolePermissionWithIdOnly = await prisma.rolePermission.createManyAndReturn({
      *   select: { id: true },
@@ -39898,7 +41334,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends RolePermissionCreateManyAndReturnArgs>(args?: SelectSubset<T, RolePermissionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RolePermissionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -39912,7 +41348,7 @@ export namespace Prisma {
      *     // ... filter to delete one RolePermission
      *   }
      * })
-     * 
+     *
      */
     delete<T extends RolePermissionDeleteArgs>(args: SelectSubset<T, RolePermissionDeleteArgs<ExtArgs>>): Prisma__RolePermissionClient<$Result.GetResult<Prisma.$RolePermissionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -39929,7 +41365,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends RolePermissionUpdateArgs>(args: SelectSubset<T, RolePermissionUpdateArgs<ExtArgs>>): Prisma__RolePermissionClient<$Result.GetResult<Prisma.$RolePermissionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -39943,7 +41379,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends RolePermissionDeleteManyArgs>(args?: SelectSubset<T, RolePermissionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -39962,7 +41398,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends RolePermissionUpdateManyArgs>(args: SelectSubset<T, RolePermissionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -39979,7 +41415,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more RolePermissions and only return the `id`
      * const rolePermissionWithIdOnly = await prisma.rolePermission.updateManyAndReturn({
      *   select: { id: true },
@@ -39992,7 +41428,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends RolePermissionUpdateManyAndReturnArgs>(args: SelectSubset<T, RolePermissionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RolePermissionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -40081,7 +41517,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends RolePermissionGroupByArgs,
@@ -40194,7 +41630,7 @@ export namespace Prisma {
     readonly targetType: FieldRef<"RolePermission", 'TargetType'>
     readonly createdAt: FieldRef<"RolePermission", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -40263,31 +41699,31 @@ export namespace Prisma {
     where?: RolePermissionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of RolePermissions to fetch.
      */
     orderBy?: RolePermissionOrderByWithRelationInput | RolePermissionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for RolePermissions.
      */
     cursor?: RolePermissionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` RolePermissions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` RolePermissions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of RolePermissions.
      */
     distinct?: RolePermissionScalarFieldEnum | RolePermissionScalarFieldEnum[]
@@ -40315,31 +41751,31 @@ export namespace Prisma {
     where?: RolePermissionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of RolePermissions to fetch.
      */
     orderBy?: RolePermissionOrderByWithRelationInput | RolePermissionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for RolePermissions.
      */
     cursor?: RolePermissionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` RolePermissions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` RolePermissions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of RolePermissions.
      */
     distinct?: RolePermissionScalarFieldEnum | RolePermissionScalarFieldEnum[]
@@ -40367,31 +41803,31 @@ export namespace Prisma {
     where?: RolePermissionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of RolePermissions to fetch.
      */
     orderBy?: RolePermissionOrderByWithRelationInput | RolePermissionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing RolePermissions.
      */
     cursor?: RolePermissionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` RolePermissions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` RolePermissions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of RolePermissions.
      */
     distinct?: RolePermissionScalarFieldEnum | RolePermissionScalarFieldEnum[]
@@ -40672,43 +42108,43 @@ export namespace Prisma {
     where?: ApplicationRoleWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ApplicationRoles to fetch.
      */
     orderBy?: ApplicationRoleOrderByWithRelationInput | ApplicationRoleOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: ApplicationRoleWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ApplicationRoles from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ApplicationRoles.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned ApplicationRoles
     **/
     _count?: true | ApplicationRoleCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: ApplicationRoleMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: ApplicationRoleMaxAggregateInputType
@@ -40884,13 +42320,13 @@ export namespace Prisma {
      * @example
      * // Get all ApplicationRoles
      * const applicationRoles = await prisma.applicationRole.findMany()
-     * 
+     *
      * // Get first 10 ApplicationRoles
      * const applicationRoles = await prisma.applicationRole.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const applicationRoleWithIdOnly = await prisma.applicationRole.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends ApplicationRoleFindManyArgs>(args?: SelectSubset<T, ApplicationRoleFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationRolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -40904,7 +42340,7 @@ export namespace Prisma {
      *     // ... data to create a ApplicationRole
      *   }
      * })
-     * 
+     *
      */
     create<T extends ApplicationRoleCreateArgs>(args: SelectSubset<T, ApplicationRoleCreateArgs<ExtArgs>>): Prisma__ApplicationRoleClient<$Result.GetResult<Prisma.$ApplicationRolePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -40918,7 +42354,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends ApplicationRoleCreateManyArgs>(args?: SelectSubset<T, ApplicationRoleCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -40932,7 +42368,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many ApplicationRoles and only return the `id`
      * const applicationRoleWithIdOnly = await prisma.applicationRole.createManyAndReturn({
      *   select: { id: true },
@@ -40942,7 +42378,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends ApplicationRoleCreateManyAndReturnArgs>(args?: SelectSubset<T, ApplicationRoleCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationRolePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -40956,7 +42392,7 @@ export namespace Prisma {
      *     // ... filter to delete one ApplicationRole
      *   }
      * })
-     * 
+     *
      */
     delete<T extends ApplicationRoleDeleteArgs>(args: SelectSubset<T, ApplicationRoleDeleteArgs<ExtArgs>>): Prisma__ApplicationRoleClient<$Result.GetResult<Prisma.$ApplicationRolePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -40973,7 +42409,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends ApplicationRoleUpdateArgs>(args: SelectSubset<T, ApplicationRoleUpdateArgs<ExtArgs>>): Prisma__ApplicationRoleClient<$Result.GetResult<Prisma.$ApplicationRolePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -40987,7 +42423,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends ApplicationRoleDeleteManyArgs>(args?: SelectSubset<T, ApplicationRoleDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -41006,7 +42442,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends ApplicationRoleUpdateManyArgs>(args: SelectSubset<T, ApplicationRoleUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -41023,7 +42459,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more ApplicationRoles and only return the `id`
      * const applicationRoleWithIdOnly = await prisma.applicationRole.updateManyAndReturn({
      *   select: { id: true },
@@ -41036,7 +42472,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends ApplicationRoleUpdateManyAndReturnArgs>(args: SelectSubset<T, ApplicationRoleUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ApplicationRolePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -41125,7 +42561,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends ApplicationRoleGroupByArgs,
@@ -41234,7 +42670,7 @@ export namespace Prisma {
     readonly permissions: FieldRef<"ApplicationRole", 'Json'>
     readonly assignableBy: FieldRef<"ApplicationRole", 'Json'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -41291,31 +42727,31 @@ export namespace Prisma {
     where?: ApplicationRoleWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ApplicationRoles to fetch.
      */
     orderBy?: ApplicationRoleOrderByWithRelationInput | ApplicationRoleOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for ApplicationRoles.
      */
     cursor?: ApplicationRoleWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ApplicationRoles from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ApplicationRoles.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of ApplicationRoles.
      */
     distinct?: ApplicationRoleScalarFieldEnum | ApplicationRoleScalarFieldEnum[]
@@ -41339,31 +42775,31 @@ export namespace Prisma {
     where?: ApplicationRoleWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ApplicationRoles to fetch.
      */
     orderBy?: ApplicationRoleOrderByWithRelationInput | ApplicationRoleOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for ApplicationRoles.
      */
     cursor?: ApplicationRoleWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ApplicationRoles from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ApplicationRoles.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of ApplicationRoles.
      */
     distinct?: ApplicationRoleScalarFieldEnum | ApplicationRoleScalarFieldEnum[]
@@ -41387,31 +42823,31 @@ export namespace Prisma {
     where?: ApplicationRoleWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ApplicationRoles to fetch.
      */
     orderBy?: ApplicationRoleOrderByWithRelationInput | ApplicationRoleOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing ApplicationRoles.
      */
     cursor?: ApplicationRoleWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ApplicationRoles from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ApplicationRoles.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of ApplicationRoles.
      */
     distinct?: ApplicationRoleScalarFieldEnum | ApplicationRoleScalarFieldEnum[]
@@ -41688,43 +43124,43 @@ export namespace Prisma {
     where?: PermitWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Permits to fetch.
      */
     orderBy?: PermitOrderByWithRelationInput | PermitOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: PermitWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Permits from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Permits.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned Permits
     **/
     _count?: true | PermitCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: PermitMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: PermitMaxAggregateInputType
@@ -41945,13 +43381,13 @@ export namespace Prisma {
      * @example
      * // Get all Permits
      * const permits = await prisma.permit.findMany()
-     * 
+     *
      * // Get first 10 Permits
      * const permits = await prisma.permit.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const permitWithIdOnly = await prisma.permit.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends PermitFindManyArgs>(args?: SelectSubset<T, PermitFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PermitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -41965,7 +43401,7 @@ export namespace Prisma {
      *     // ... data to create a Permit
      *   }
      * })
-     * 
+     *
      */
     create<T extends PermitCreateArgs>(args: SelectSubset<T, PermitCreateArgs<ExtArgs>>): Prisma__PermitClient<$Result.GetResult<Prisma.$PermitPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -41979,7 +43415,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends PermitCreateManyArgs>(args?: SelectSubset<T, PermitCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -41993,7 +43429,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many Permits and only return the `id`
      * const permitWithIdOnly = await prisma.permit.createManyAndReturn({
      *   select: { id: true },
@@ -42003,7 +43439,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends PermitCreateManyAndReturnArgs>(args?: SelectSubset<T, PermitCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PermitPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -42017,7 +43453,7 @@ export namespace Prisma {
      *     // ... filter to delete one Permit
      *   }
      * })
-     * 
+     *
      */
     delete<T extends PermitDeleteArgs>(args: SelectSubset<T, PermitDeleteArgs<ExtArgs>>): Prisma__PermitClient<$Result.GetResult<Prisma.$PermitPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -42034,7 +43470,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends PermitUpdateArgs>(args: SelectSubset<T, PermitUpdateArgs<ExtArgs>>): Prisma__PermitClient<$Result.GetResult<Prisma.$PermitPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -42048,7 +43484,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends PermitDeleteManyArgs>(args?: SelectSubset<T, PermitDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -42067,7 +43503,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends PermitUpdateManyArgs>(args: SelectSubset<T, PermitUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -42084,7 +43520,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more Permits and only return the `id`
      * const permitWithIdOnly = await prisma.permit.updateManyAndReturn({
      *   select: { id: true },
@@ -42097,7 +43533,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends PermitUpdateManyAndReturnArgs>(args: SelectSubset<T, PermitUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PermitPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -42186,7 +43622,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends PermitGroupByArgs,
@@ -42301,7 +43737,7 @@ export namespace Prisma {
     readonly createdAt: FieldRef<"Permit", 'DateTime'>
     readonly updatedAt: FieldRef<"Permit", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -42370,31 +43806,31 @@ export namespace Prisma {
     where?: PermitWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Permits to fetch.
      */
     orderBy?: PermitOrderByWithRelationInput | PermitOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Permits.
      */
     cursor?: PermitWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Permits from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Permits.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Permits.
      */
     distinct?: PermitScalarFieldEnum | PermitScalarFieldEnum[]
@@ -42422,31 +43858,31 @@ export namespace Prisma {
     where?: PermitWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Permits to fetch.
      */
     orderBy?: PermitOrderByWithRelationInput | PermitOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Permits.
      */
     cursor?: PermitWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Permits from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Permits.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Permits.
      */
     distinct?: PermitScalarFieldEnum | PermitScalarFieldEnum[]
@@ -42474,31 +43910,31 @@ export namespace Prisma {
     where?: PermitWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Permits to fetch.
      */
     orderBy?: PermitOrderByWithRelationInput | PermitOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing Permits.
      */
     cursor?: PermitWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Permits from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Permits.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Permits.
      */
     distinct?: PermitScalarFieldEnum | PermitScalarFieldEnum[]
@@ -43062,6 +44498,21 @@ export namespace Prisma {
   export type AccessScalarFieldEnum = (typeof AccessScalarFieldEnum)[keyof typeof AccessScalarFieldEnum]
 
 
+  export const AccountAccessScalarFieldEnum: {
+    id: 'id',
+    assetId: 'assetId',
+    assetAccountId: 'assetAccountId',
+    memberId: 'memberId',
+    memberAccountId: 'memberAccountId',
+    role: 'role',
+    isTemporary: 'isTemporary',
+    parentId: 'parentId',
+    assignedOn: 'assignedOn'
+  };
+
+  export type AccountAccessScalarFieldEnum = (typeof AccountAccessScalarFieldEnum)[keyof typeof AccountAccessScalarFieldEnum]
+
+
   export const ApplicationAccessScalarFieldEnum: {
     id: 'id',
     applicationId: 'applicationId',
@@ -43240,133 +44691,147 @@ export namespace Prisma {
    * Reference to a field of type 'String'
    */
   export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String'>
-    
+
 
 
   /**
    * Reference to a field of type 'String[]'
    */
   export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String[]'>
-    
+
 
 
   /**
    * Reference to a field of type 'Boolean'
    */
   export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
-    
+
 
 
   /**
    * Reference to a field of type 'Json'
    */
   export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
+
 
 
   /**
    * Reference to a field of type 'QueryMode'
    */
   export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
-    
+
 
 
   /**
    * Reference to a field of type 'DateTime'
    */
   export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
-    
+
 
 
   /**
    * Reference to a field of type 'DateTime[]'
    */
   export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
-    
+
 
 
   /**
    * Reference to a field of type 'MemberStatus'
    */
   export type EnumMemberStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MemberStatus'>
-    
+
 
 
   /**
    * Reference to a field of type 'MemberStatus[]'
    */
   export type ListEnumMemberStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MemberStatus[]'>
-    
+
 
 
   /**
    * Reference to a field of type 'MemberRole'
    */
   export type EnumMemberRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MemberRole'>
-    
+
 
 
   /**
    * Reference to a field of type 'MemberRole[]'
    */
   export type ListEnumMemberRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MemberRole[]'>
-    
+
 
 
   /**
    * Reference to a field of type 'GroupType'
    */
   export type EnumGroupTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GroupType'>
-    
+
 
 
   /**
    * Reference to a field of type 'GroupType[]'
    */
   export type ListEnumGroupTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GroupType[]'>
-    
+
 
 
   /**
    * Reference to a field of type 'Int'
    */
   export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
+
 
 
   /**
    * Reference to a field of type 'Int[]'
    */
   export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
-    
+
+
+
+  /**
+   * Reference to a field of type 'AccountAccessRole'
+   */
+  export type EnumAccountAccessRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AccountAccessRole'>
+
+
+
+  /**
+   * Reference to a field of type 'AccountAccessRole[]'
+   */
+  export type ListEnumAccountAccessRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AccountAccessRole[]'>
+
 
 
   /**
    * Reference to a field of type 'TargetType'
    */
   export type EnumTargetTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TargetType'>
-    
+
 
 
   /**
    * Reference to a field of type 'TargetType[]'
    */
   export type ListEnumTargetTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TargetType[]'>
-    
+
 
 
   /**
    * Reference to a field of type 'Float'
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
-    
+
 
 
   /**
    * Reference to a field of type 'Float[]'
    */
   export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
-    
+
   /**
    * Deep Input Types
    */
@@ -43387,6 +44852,7 @@ export namespace Prisma {
     lastActive?: DateTimeFilter<"Account"> | Date | string
     linkedAccountId?: StringNullableFilter<"Account"> | string | null
     assets?: AssetListRelationFilter
+    accountAccessAssets?: AccountAccessListRelationFilter
     groupsMadeFor?: GroupListRelationFilter
     accessAsMember?: AccessListRelationFilter
     developedApplications?: ApplicationListRelationFilter
@@ -43427,6 +44893,7 @@ export namespace Prisma {
     lastActive?: SortOrder
     linkedAccountId?: SortOrderInput | SortOrder
     assets?: AssetOrderByRelationAggregateInput
+    accountAccessAssets?: AccountAccessOrderByRelationAggregateInput
     groupsMadeFor?: GroupOrderByRelationAggregateInput
     accessAsMember?: AccessOrderByRelationAggregateInput
     developedApplications?: ApplicationOrderByRelationAggregateInput
@@ -43470,6 +44937,7 @@ export namespace Prisma {
     lastActive?: DateTimeFilter<"Account"> | Date | string
     linkedAccountId?: StringNullableFilter<"Account"> | string | null
     assets?: AssetListRelationFilter
+    accountAccessAssets?: AccountAccessListRelationFilter
     groupsMadeFor?: GroupListRelationFilter
     accessAsMember?: AccessListRelationFilter
     developedApplications?: ApplicationListRelationFilter
@@ -43611,6 +45079,7 @@ export namespace Prisma {
     parentGroup?: XOR<GroupScalarRelationFilter, GroupWhereInput>
     childAccount?: XOR<AccountNullableScalarRelationFilter, AccountWhereInput> | null
     childConnection?: XOR<ConnectionNullableScalarRelationFilter, ConnectionWhereInput> | null
+    accountSpecificAccessRows?: AccountAccessListRelationFilter
     accessRows?: AccessListRelationFilter
     accountAccessRows?: AccessListRelationFilter
     connectionAccessRows?: AccessListRelationFilter
@@ -43626,6 +45095,7 @@ export namespace Prisma {
     parentGroup?: GroupOrderByWithRelationInput
     childAccount?: AccountOrderByWithRelationInput
     childConnection?: ConnectionOrderByWithRelationInput
+    accountSpecificAccessRows?: AccountAccessOrderByRelationAggregateInput
     accessRows?: AccessOrderByRelationAggregateInput
     accountAccessRows?: AccessOrderByRelationAggregateInput
     connectionAccessRows?: AccessOrderByRelationAggregateInput
@@ -43647,6 +45117,7 @@ export namespace Prisma {
     parentGroup?: XOR<GroupScalarRelationFilter, GroupWhereInput>
     childAccount?: XOR<AccountNullableScalarRelationFilter, AccountWhereInput> | null
     childConnection?: XOR<ConnectionNullableScalarRelationFilter, ConnectionWhereInput> | null
+    accountSpecificAccessRows?: AccountAccessListRelationFilter
     accessRows?: AccessListRelationFilter
     accountAccessRows?: AccessListRelationFilter
     connectionAccessRows?: AccessListRelationFilter
@@ -43692,6 +45163,7 @@ export namespace Prisma {
     accountAccessRows?: AccessListRelationFilter
     memberAccessRows?: AccessListRelationFilter
     applicationAccessRows?: ApplicationAccessListRelationFilter
+    accountSpecificAccessRows?: AccountAccessListRelationFilter
   }
 
   export type MemberOrderByWithRelationInput = {
@@ -43707,6 +45179,7 @@ export namespace Prisma {
     accountAccessRows?: AccessOrderByRelationAggregateInput
     memberAccessRows?: AccessOrderByRelationAggregateInput
     applicationAccessRows?: ApplicationAccessOrderByRelationAggregateInput
+    accountSpecificAccessRows?: AccountAccessOrderByRelationAggregateInput
   }
 
   export type MemberWhereUniqueInput = Prisma.AtLeast<{
@@ -43727,6 +45200,7 @@ export namespace Prisma {
     accountAccessRows?: AccessListRelationFilter
     memberAccessRows?: AccessListRelationFilter
     applicationAccessRows?: ApplicationAccessListRelationFilter
+    accountSpecificAccessRows?: AccountAccessListRelationFilter
   }, "id" | "parentAccountId_id" | "parentAccountId_accountId" | "parentAccountId">
 
   export type MemberOrderByWithAggregationInput = {
@@ -43837,6 +45311,7 @@ export namespace Prisma {
     roleId?: StringNullableFilter<"AccountTypeIndividual"> | string | null
     account?: XOR<AccountScalarRelationFilter, AccountWhereInput>
     memberAccounts?: MemberListRelationFilter
+    accountAccessRows?: AccountAccessListRelationFilter
   }
 
   export type AccountTypeIndividualOrderByWithRelationInput = {
@@ -43850,6 +45325,7 @@ export namespace Prisma {
     roleId?: SortOrderInput | SortOrder
     account?: AccountOrderByWithRelationInput
     memberAccounts?: MemberOrderByRelationAggregateInput
+    accountAccessRows?: AccountAccessOrderByRelationAggregateInput
   }
 
   export type AccountTypeIndividualWhereUniqueInput = Prisma.AtLeast<{
@@ -43866,6 +45342,7 @@ export namespace Prisma {
     roleId?: StringNullableFilter<"AccountTypeIndividual"> | string | null
     account?: XOR<AccountScalarRelationFilter, AccountWhereInput>
     memberAccounts?: MemberListRelationFilter
+    accountAccessRows?: AccountAccessListRelationFilter
   }, "accountId" | "accountId">
 
   export type AccountTypeIndividualOrderByWithAggregationInput = {
@@ -43962,6 +45439,7 @@ export namespace Prisma {
     parentAssets?: AssetListRelationFilter
     parentMembers?: MemberListRelationFilter
     parentAccess?: AccessListRelationFilter
+    accountAccessRows?: AccountAccessListRelationFilter
     applicationAccessRows?: ApplicationAccessListRelationFilter
     applications?: ApplicationListRelationFilter
     connections?: ConnectionListRelationFilter
@@ -43975,6 +45453,7 @@ export namespace Prisma {
     parentAssets?: AssetOrderByRelationAggregateInput
     parentMembers?: MemberOrderByRelationAggregateInput
     parentAccess?: AccessOrderByRelationAggregateInput
+    accountAccessRows?: AccountAccessOrderByRelationAggregateInput
     applicationAccessRows?: ApplicationAccessOrderByRelationAggregateInput
     applications?: ApplicationOrderByRelationAggregateInput
     connections?: ConnectionOrderByRelationAggregateInput
@@ -43991,6 +45470,7 @@ export namespace Prisma {
     parentAssets?: AssetListRelationFilter
     parentMembers?: MemberListRelationFilter
     parentAccess?: AccessListRelationFilter
+    accountAccessRows?: AccountAccessListRelationFilter
     applicationAccessRows?: ApplicationAccessListRelationFilter
     applications?: ApplicationListRelationFilter
     connections?: ConnectionListRelationFilter
@@ -45235,6 +46715,93 @@ export namespace Prisma {
     assignedOn?: DateTimeWithAggregatesFilter<"Access"> | Date | string
   }
 
+  export type AccountAccessWhereInput = {
+    AND?: AccountAccessWhereInput | AccountAccessWhereInput[]
+    OR?: AccountAccessWhereInput[]
+    NOT?: AccountAccessWhereInput | AccountAccessWhereInput[]
+    id?: UuidFilter<"AccountAccess"> | string
+    assetId?: StringFilter<"AccountAccess"> | string
+    assetAccountId?: StringFilter<"AccountAccess"> | string
+    memberId?: StringFilter<"AccountAccess"> | string
+    memberAccountId?: StringFilter<"AccountAccess"> | string
+    role?: EnumAccountAccessRoleFilter<"AccountAccess"> | $Enums.AccountAccessRole
+    isTemporary?: DateTimeNullableFilter<"AccountAccess"> | Date | string | null
+    parentId?: UuidFilter<"AccountAccess"> | string
+    assignedOn?: DateTimeFilter<"AccountAccess"> | Date | string
+    asset?: XOR<AssetScalarRelationFilter, AssetWhereInput>
+    assetAccount?: XOR<AccountScalarRelationFilter, AccountWhereInput>
+    member?: XOR<MemberScalarRelationFilter, MemberWhereInput>
+    memberAccount?: XOR<AccountTypeIndividualScalarRelationFilter, AccountTypeIndividualWhereInput>
+    parentGroup?: XOR<GroupScalarRelationFilter, GroupWhereInput>
+  }
+
+  export type AccountAccessOrderByWithRelationInput = {
+    id?: SortOrder
+    assetId?: SortOrder
+    assetAccountId?: SortOrder
+    memberId?: SortOrder
+    memberAccountId?: SortOrder
+    role?: SortOrder
+    isTemporary?: SortOrderInput | SortOrder
+    parentId?: SortOrder
+    assignedOn?: SortOrder
+    asset?: AssetOrderByWithRelationInput
+    assetAccount?: AccountOrderByWithRelationInput
+    member?: MemberOrderByWithRelationInput
+    memberAccount?: AccountTypeIndividualOrderByWithRelationInput
+    parentGroup?: GroupOrderByWithRelationInput
+  }
+
+  export type AccountAccessWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: AccountAccessWhereInput | AccountAccessWhereInput[]
+    OR?: AccountAccessWhereInput[]
+    NOT?: AccountAccessWhereInput | AccountAccessWhereInput[]
+    assetId?: StringFilter<"AccountAccess"> | string
+    assetAccountId?: StringFilter<"AccountAccess"> | string
+    memberId?: StringFilter<"AccountAccess"> | string
+    memberAccountId?: StringFilter<"AccountAccess"> | string
+    role?: EnumAccountAccessRoleFilter<"AccountAccess"> | $Enums.AccountAccessRole
+    isTemporary?: DateTimeNullableFilter<"AccountAccess"> | Date | string | null
+    parentId?: UuidFilter<"AccountAccess"> | string
+    assignedOn?: DateTimeFilter<"AccountAccess"> | Date | string
+    asset?: XOR<AssetScalarRelationFilter, AssetWhereInput>
+    assetAccount?: XOR<AccountScalarRelationFilter, AccountWhereInput>
+    member?: XOR<MemberScalarRelationFilter, MemberWhereInput>
+    memberAccount?: XOR<AccountTypeIndividualScalarRelationFilter, AccountTypeIndividualWhereInput>
+    parentGroup?: XOR<GroupScalarRelationFilter, GroupWhereInput>
+  }, "id">
+
+  export type AccountAccessOrderByWithAggregationInput = {
+    id?: SortOrder
+    assetId?: SortOrder
+    assetAccountId?: SortOrder
+    memberId?: SortOrder
+    memberAccountId?: SortOrder
+    role?: SortOrder
+    isTemporary?: SortOrderInput | SortOrder
+    parentId?: SortOrder
+    assignedOn?: SortOrder
+    _count?: AccountAccessCountOrderByAggregateInput
+    _max?: AccountAccessMaxOrderByAggregateInput
+    _min?: AccountAccessMinOrderByAggregateInput
+  }
+
+  export type AccountAccessScalarWhereWithAggregatesInput = {
+    AND?: AccountAccessScalarWhereWithAggregatesInput | AccountAccessScalarWhereWithAggregatesInput[]
+    OR?: AccountAccessScalarWhereWithAggregatesInput[]
+    NOT?: AccountAccessScalarWhereWithAggregatesInput | AccountAccessScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"AccountAccess"> | string
+    assetId?: StringWithAggregatesFilter<"AccountAccess"> | string
+    assetAccountId?: StringWithAggregatesFilter<"AccountAccess"> | string
+    memberId?: StringWithAggregatesFilter<"AccountAccess"> | string
+    memberAccountId?: StringWithAggregatesFilter<"AccountAccess"> | string
+    role?: EnumAccountAccessRoleWithAggregatesFilter<"AccountAccess"> | $Enums.AccountAccessRole
+    isTemporary?: DateTimeNullableWithAggregatesFilter<"AccountAccess"> | Date | string | null
+    parentId?: UuidWithAggregatesFilter<"AccountAccess"> | string
+    assignedOn?: DateTimeWithAggregatesFilter<"AccountAccess"> | Date | string
+  }
+
   export type ApplicationAccessWhereInput = {
     AND?: ApplicationAccessWhereInput | ApplicationAccessWhereInput[]
     OR?: ApplicationAccessWhereInput[]
@@ -45892,6 +47459,7 @@ export namespace Prisma {
     createdAt?: Date | string
     lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
@@ -45932,6 +47500,7 @@ export namespace Prisma {
     lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessUncheckedCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
@@ -45970,6 +47539,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
@@ -46010,6 +47580,7 @@ export namespace Prisma {
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUncheckedUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
@@ -46150,6 +47721,7 @@ export namespace Prisma {
     parentGroup: GroupCreateNestedOneWithoutParentAssetsInput
     childAccount?: AccountCreateNestedOneWithoutAssetsInput
     childConnection?: ConnectionCreateNestedOneWithoutAssetsInput
+    accountSpecificAccessRows?: AccountAccessCreateNestedManyWithoutAssetInput
     accessRows?: AccessCreateNestedManyWithoutAssetInput
     accountAccessRows?: AccessCreateNestedManyWithoutAssetAccountInput
     connectionAccessRows?: AccessCreateNestedManyWithoutAssetConnectionInput
@@ -46162,6 +47734,7 @@ export namespace Prisma {
     childConnectionId?: string | null
     status?: string
     addedOn?: Date | string
+    accountSpecificAccessRows?: AccountAccessUncheckedCreateNestedManyWithoutAssetInput
     accessRows?: AccessUncheckedCreateNestedManyWithoutAssetInput
     accountAccessRows?: AccessUncheckedCreateNestedManyWithoutAssetAccountInput
     connectionAccessRows?: AccessUncheckedCreateNestedManyWithoutAssetConnectionInput
@@ -46174,6 +47747,7 @@ export namespace Prisma {
     parentGroup?: GroupUpdateOneRequiredWithoutParentAssetsNestedInput
     childAccount?: AccountUpdateOneWithoutAssetsNestedInput
     childConnection?: ConnectionUpdateOneWithoutAssetsNestedInput
+    accountSpecificAccessRows?: AccountAccessUpdateManyWithoutAssetNestedInput
     accessRows?: AccessUpdateManyWithoutAssetNestedInput
     accountAccessRows?: AccessUpdateManyWithoutAssetAccountNestedInput
     connectionAccessRows?: AccessUpdateManyWithoutAssetConnectionNestedInput
@@ -46186,6 +47760,7 @@ export namespace Prisma {
     childConnectionId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    accountSpecificAccessRows?: AccountAccessUncheckedUpdateManyWithoutAssetNestedInput
     accessRows?: AccessUncheckedUpdateManyWithoutAssetNestedInput
     accountAccessRows?: AccessUncheckedUpdateManyWithoutAssetAccountNestedInput
     connectionAccessRows?: AccessUncheckedUpdateManyWithoutAssetConnectionNestedInput
@@ -46226,6 +47801,7 @@ export namespace Prisma {
     accountAccessRows?: AccessCreateNestedManyWithoutMemberAccountScopeInput
     memberAccessRows?: AccessCreateNestedManyWithoutMemberInput
     applicationAccessRows?: ApplicationAccessCreateNestedManyWithoutMemberInput
+    accountSpecificAccessRows?: AccountAccessCreateNestedManyWithoutMemberInput
   }
 
   export type MemberUncheckedCreateInput = {
@@ -46239,6 +47815,7 @@ export namespace Prisma {
     accountAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberAccountScopeInput
     memberAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberInput
     applicationAccessRows?: ApplicationAccessUncheckedCreateNestedManyWithoutMemberInput
+    accountSpecificAccessRows?: AccountAccessUncheckedCreateNestedManyWithoutMemberInput
   }
 
   export type MemberUpdateInput = {
@@ -46252,6 +47829,7 @@ export namespace Prisma {
     accountAccessRows?: AccessUpdateManyWithoutMemberAccountScopeNestedInput
     memberAccessRows?: AccessUpdateManyWithoutMemberNestedInput
     applicationAccessRows?: ApplicationAccessUpdateManyWithoutMemberNestedInput
+    accountSpecificAccessRows?: AccountAccessUpdateManyWithoutMemberNestedInput
   }
 
   export type MemberUncheckedUpdateInput = {
@@ -46265,6 +47843,7 @@ export namespace Prisma {
     accountAccessRows?: AccessUncheckedUpdateManyWithoutMemberAccountScopeNestedInput
     memberAccessRows?: AccessUncheckedUpdateManyWithoutMemberNestedInput
     applicationAccessRows?: ApplicationAccessUncheckedUpdateManyWithoutMemberNestedInput
+    accountSpecificAccessRows?: AccountAccessUncheckedUpdateManyWithoutMemberNestedInput
   }
 
   export type MemberCreateManyInput = {
@@ -46373,6 +47952,7 @@ export namespace Prisma {
     roleId?: string | null
     account: AccountCreateNestedOneWithoutIndividualProfileInput
     memberAccounts?: MemberCreateNestedManyWithoutIndividualProfileInput
+    accountAccessRows?: AccountAccessCreateNestedManyWithoutMemberAccountInput
   }
 
   export type AccountTypeIndividualUncheckedCreateInput = {
@@ -46385,6 +47965,7 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     roleId?: string | null
     memberAccounts?: MemberUncheckedCreateNestedManyWithoutIndividualProfileInput
+    accountAccessRows?: AccountAccessUncheckedCreateNestedManyWithoutMemberAccountInput
   }
 
   export type AccountTypeIndividualUpdateInput = {
@@ -46397,6 +47978,7 @@ export namespace Prisma {
     roleId?: NullableStringFieldUpdateOperationsInput | string | null
     account?: AccountUpdateOneRequiredWithoutIndividualProfileNestedInput
     memberAccounts?: MemberUpdateManyWithoutIndividualProfileNestedInput
+    accountAccessRows?: AccountAccessUpdateManyWithoutMemberAccountNestedInput
   }
 
   export type AccountTypeIndividualUncheckedUpdateInput = {
@@ -46409,6 +47991,7 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     roleId?: NullableStringFieldUpdateOperationsInput | string | null
     memberAccounts?: MemberUncheckedUpdateManyWithoutIndividualProfileNestedInput
+    accountAccessRows?: AccountAccessUncheckedUpdateManyWithoutMemberAccountNestedInput
   }
 
   export type AccountTypeIndividualCreateManyInput = {
@@ -46505,6 +48088,7 @@ export namespace Prisma {
     parentAssets?: AssetCreateNestedManyWithoutParentGroupInput
     parentMembers?: MemberCreateNestedManyWithoutParentGroupInput
     parentAccess?: AccessCreateNestedManyWithoutParentGroupInput
+    accountAccessRows?: AccountAccessCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: ApplicationAccessCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationCreateNestedManyWithoutGroupInput
     connections?: ConnectionCreateNestedManyWithoutGroupInput
@@ -46517,6 +48101,7 @@ export namespace Prisma {
     parentAssets?: AssetUncheckedCreateNestedManyWithoutParentGroupInput
     parentMembers?: MemberUncheckedCreateNestedManyWithoutParentGroupInput
     parentAccess?: AccessUncheckedCreateNestedManyWithoutParentGroupInput
+    accountAccessRows?: AccountAccessUncheckedCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: ApplicationAccessUncheckedCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationUncheckedCreateNestedManyWithoutGroupInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutGroupInput
@@ -46529,6 +48114,7 @@ export namespace Prisma {
     parentAssets?: AssetUpdateManyWithoutParentGroupNestedInput
     parentMembers?: MemberUpdateManyWithoutParentGroupNestedInput
     parentAccess?: AccessUpdateManyWithoutParentGroupNestedInput
+    accountAccessRows?: AccountAccessUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: ApplicationAccessUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUpdateManyWithoutGroupNestedInput
     connections?: ConnectionUpdateManyWithoutGroupNestedInput
@@ -46541,6 +48127,7 @@ export namespace Prisma {
     parentAssets?: AssetUncheckedUpdateManyWithoutParentGroupNestedInput
     parentMembers?: MemberUncheckedUpdateManyWithoutParentGroupNestedInput
     parentAccess?: AccessUncheckedUpdateManyWithoutParentGroupNestedInput
+    accountAccessRows?: AccountAccessUncheckedUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: ApplicationAccessUncheckedUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUncheckedUpdateManyWithoutGroupNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutGroupNestedInput
@@ -47845,6 +49432,85 @@ export namespace Prisma {
     assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type AccountAccessCreateInput = {
+    id?: string
+    role: $Enums.AccountAccessRole
+    isTemporary?: Date | string | null
+    assignedOn?: Date | string
+    asset: AssetCreateNestedOneWithoutAccountSpecificAccessRowsInput
+    assetAccount: AccountCreateNestedOneWithoutAccountAccessAssetsInput
+    member: MemberCreateNestedOneWithoutAccountSpecificAccessRowsInput
+    memberAccount: AccountTypeIndividualCreateNestedOneWithoutAccountAccessRowsInput
+    parentGroup: GroupCreateNestedOneWithoutAccountAccessRowsInput
+  }
+
+  export type AccountAccessUncheckedCreateInput = {
+    id?: string
+    assetId: string
+    assetAccountId: string
+    memberId: string
+    memberAccountId: string
+    role: $Enums.AccountAccessRole
+    isTemporary?: Date | string | null
+    parentId: string
+    assignedOn?: Date | string
+  }
+
+  export type AccountAccessUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: EnumAccountAccessRoleFieldUpdateOperationsInput | $Enums.AccountAccessRole
+    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    asset?: AssetUpdateOneRequiredWithoutAccountSpecificAccessRowsNestedInput
+    assetAccount?: AccountUpdateOneRequiredWithoutAccountAccessAssetsNestedInput
+    member?: MemberUpdateOneRequiredWithoutAccountSpecificAccessRowsNestedInput
+    memberAccount?: AccountTypeIndividualUpdateOneRequiredWithoutAccountAccessRowsNestedInput
+    parentGroup?: GroupUpdateOneRequiredWithoutAccountAccessRowsNestedInput
+  }
+
+  export type AccountAccessUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    assetId?: StringFieldUpdateOperationsInput | string
+    assetAccountId?: StringFieldUpdateOperationsInput | string
+    memberId?: StringFieldUpdateOperationsInput | string
+    memberAccountId?: StringFieldUpdateOperationsInput | string
+    role?: EnumAccountAccessRoleFieldUpdateOperationsInput | $Enums.AccountAccessRole
+    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parentId?: StringFieldUpdateOperationsInput | string
+    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AccountAccessCreateManyInput = {
+    id?: string
+    assetId: string
+    assetAccountId: string
+    memberId: string
+    memberAccountId: string
+    role: $Enums.AccountAccessRole
+    isTemporary?: Date | string | null
+    parentId: string
+    assignedOn?: Date | string
+  }
+
+  export type AccountAccessUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: EnumAccountAccessRoleFieldUpdateOperationsInput | $Enums.AccountAccessRole
+    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AccountAccessUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    assetId?: StringFieldUpdateOperationsInput | string
+    assetAccountId?: StringFieldUpdateOperationsInput | string
+    memberId?: StringFieldUpdateOperationsInput | string
+    memberAccountId?: StringFieldUpdateOperationsInput | string
+    role?: EnumAccountAccessRoleFieldUpdateOperationsInput | $Enums.AccountAccessRole
+    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parentId?: StringFieldUpdateOperationsInput | string
+    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type ApplicationAccessCreateInput = {
     id?: string
     application: ApplicationCreateNestedOneWithoutAccessAssignmentsInput
@@ -48587,6 +50253,12 @@ export namespace Prisma {
     none?: AssetWhereInput
   }
 
+  export type AccountAccessListRelationFilter = {
+    every?: AccountAccessWhereInput
+    some?: AccountAccessWhereInput
+    none?: AccountAccessWhereInput
+  }
+
   export type GroupListRelationFilter = {
     every?: GroupWhereInput
     some?: GroupWhereInput
@@ -48710,6 +50382,10 @@ export namespace Prisma {
   }
 
   export type AssetOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AccountAccessOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -49970,6 +51646,59 @@ export namespace Prisma {
     assignedOn?: SortOrder
   }
 
+  export type EnumAccountAccessRoleFilter<$PrismaModel = never> = {
+    equals?: $Enums.AccountAccessRole | EnumAccountAccessRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.AccountAccessRole[] | ListEnumAccountAccessRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AccountAccessRole[] | ListEnumAccountAccessRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumAccountAccessRoleFilter<$PrismaModel> | $Enums.AccountAccessRole
+  }
+
+  export type AccountAccessCountOrderByAggregateInput = {
+    id?: SortOrder
+    assetId?: SortOrder
+    assetAccountId?: SortOrder
+    memberId?: SortOrder
+    memberAccountId?: SortOrder
+    role?: SortOrder
+    isTemporary?: SortOrder
+    parentId?: SortOrder
+    assignedOn?: SortOrder
+  }
+
+  export type AccountAccessMaxOrderByAggregateInput = {
+    id?: SortOrder
+    assetId?: SortOrder
+    assetAccountId?: SortOrder
+    memberId?: SortOrder
+    memberAccountId?: SortOrder
+    role?: SortOrder
+    isTemporary?: SortOrder
+    parentId?: SortOrder
+    assignedOn?: SortOrder
+  }
+
+  export type AccountAccessMinOrderByAggregateInput = {
+    id?: SortOrder
+    assetId?: SortOrder
+    assetAccountId?: SortOrder
+    memberId?: SortOrder
+    memberAccountId?: SortOrder
+    role?: SortOrder
+    isTemporary?: SortOrder
+    parentId?: SortOrder
+    assignedOn?: SortOrder
+  }
+
+  export type EnumAccountAccessRoleWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AccountAccessRole | EnumAccountAccessRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.AccountAccessRole[] | ListEnumAccountAccessRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AccountAccessRole[] | ListEnumAccountAccessRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumAccountAccessRoleWithAggregatesFilter<$PrismaModel> | $Enums.AccountAccessRole
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAccountAccessRoleFilter<$PrismaModel>
+    _max?: NestedEnumAccountAccessRoleFilter<$PrismaModel>
+  }
+
   export type ApplicationAccessApplicationIdMemberIdParentIdRoleIdCompoundUniqueInput = {
     applicationId: string
     memberId: string
@@ -50326,6 +52055,13 @@ export namespace Prisma {
     connect?: AssetWhereUniqueInput | AssetWhereUniqueInput[]
   }
 
+  export type AccountAccessCreateNestedManyWithoutAssetAccountInput = {
+    create?: XOR<AccountAccessCreateWithoutAssetAccountInput, AccountAccessUncheckedCreateWithoutAssetAccountInput> | AccountAccessCreateWithoutAssetAccountInput[] | AccountAccessUncheckedCreateWithoutAssetAccountInput[]
+    connectOrCreate?: AccountAccessCreateOrConnectWithoutAssetAccountInput | AccountAccessCreateOrConnectWithoutAssetAccountInput[]
+    createMany?: AccountAccessCreateManyAssetAccountInputEnvelope
+    connect?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+  }
+
   export type GroupCreateNestedManyWithoutMadeForAccountInput = {
     create?: XOR<GroupCreateWithoutMadeForAccountInput, GroupUncheckedCreateWithoutMadeForAccountInput> | GroupCreateWithoutMadeForAccountInput[] | GroupUncheckedCreateWithoutMadeForAccountInput[]
     connectOrCreate?: GroupCreateOrConnectWithoutMadeForAccountInput | GroupCreateOrConnectWithoutMadeForAccountInput[]
@@ -50510,6 +52246,13 @@ export namespace Prisma {
     connectOrCreate?: AssetCreateOrConnectWithoutChildAccountInput | AssetCreateOrConnectWithoutChildAccountInput[]
     createMany?: AssetCreateManyChildAccountInputEnvelope
     connect?: AssetWhereUniqueInput | AssetWhereUniqueInput[]
+  }
+
+  export type AccountAccessUncheckedCreateNestedManyWithoutAssetAccountInput = {
+    create?: XOR<AccountAccessCreateWithoutAssetAccountInput, AccountAccessUncheckedCreateWithoutAssetAccountInput> | AccountAccessCreateWithoutAssetAccountInput[] | AccountAccessUncheckedCreateWithoutAssetAccountInput[]
+    connectOrCreate?: AccountAccessCreateOrConnectWithoutAssetAccountInput | AccountAccessCreateOrConnectWithoutAssetAccountInput[]
+    createMany?: AccountAccessCreateManyAssetAccountInputEnvelope
+    connect?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
   }
 
   export type GroupUncheckedCreateNestedManyWithoutMadeForAccountInput = {
@@ -50713,6 +52456,20 @@ export namespace Prisma {
     update?: AssetUpdateWithWhereUniqueWithoutChildAccountInput | AssetUpdateWithWhereUniqueWithoutChildAccountInput[]
     updateMany?: AssetUpdateManyWithWhereWithoutChildAccountInput | AssetUpdateManyWithWhereWithoutChildAccountInput[]
     deleteMany?: AssetScalarWhereInput | AssetScalarWhereInput[]
+  }
+
+  export type AccountAccessUpdateManyWithoutAssetAccountNestedInput = {
+    create?: XOR<AccountAccessCreateWithoutAssetAccountInput, AccountAccessUncheckedCreateWithoutAssetAccountInput> | AccountAccessCreateWithoutAssetAccountInput[] | AccountAccessUncheckedCreateWithoutAssetAccountInput[]
+    connectOrCreate?: AccountAccessCreateOrConnectWithoutAssetAccountInput | AccountAccessCreateOrConnectWithoutAssetAccountInput[]
+    upsert?: AccountAccessUpsertWithWhereUniqueWithoutAssetAccountInput | AccountAccessUpsertWithWhereUniqueWithoutAssetAccountInput[]
+    createMany?: AccountAccessCreateManyAssetAccountInputEnvelope
+    set?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    disconnect?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    delete?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    connect?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    update?: AccountAccessUpdateWithWhereUniqueWithoutAssetAccountInput | AccountAccessUpdateWithWhereUniqueWithoutAssetAccountInput[]
+    updateMany?: AccountAccessUpdateManyWithWhereWithoutAssetAccountInput | AccountAccessUpdateManyWithWhereWithoutAssetAccountInput[]
+    deleteMany?: AccountAccessScalarWhereInput | AccountAccessScalarWhereInput[]
   }
 
   export type GroupUpdateManyWithoutMadeForAccountNestedInput = {
@@ -51079,6 +52836,20 @@ export namespace Prisma {
     update?: AssetUpdateWithWhereUniqueWithoutChildAccountInput | AssetUpdateWithWhereUniqueWithoutChildAccountInput[]
     updateMany?: AssetUpdateManyWithWhereWithoutChildAccountInput | AssetUpdateManyWithWhereWithoutChildAccountInput[]
     deleteMany?: AssetScalarWhereInput | AssetScalarWhereInput[]
+  }
+
+  export type AccountAccessUncheckedUpdateManyWithoutAssetAccountNestedInput = {
+    create?: XOR<AccountAccessCreateWithoutAssetAccountInput, AccountAccessUncheckedCreateWithoutAssetAccountInput> | AccountAccessCreateWithoutAssetAccountInput[] | AccountAccessUncheckedCreateWithoutAssetAccountInput[]
+    connectOrCreate?: AccountAccessCreateOrConnectWithoutAssetAccountInput | AccountAccessCreateOrConnectWithoutAssetAccountInput[]
+    upsert?: AccountAccessUpsertWithWhereUniqueWithoutAssetAccountInput | AccountAccessUpsertWithWhereUniqueWithoutAssetAccountInput[]
+    createMany?: AccountAccessCreateManyAssetAccountInputEnvelope
+    set?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    disconnect?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    delete?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    connect?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    update?: AccountAccessUpdateWithWhereUniqueWithoutAssetAccountInput | AccountAccessUpdateWithWhereUniqueWithoutAssetAccountInput[]
+    updateMany?: AccountAccessUpdateManyWithWhereWithoutAssetAccountInput | AccountAccessUpdateManyWithWhereWithoutAssetAccountInput[]
+    deleteMany?: AccountAccessScalarWhereInput | AccountAccessScalarWhereInput[]
   }
 
   export type GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput = {
@@ -51469,6 +53240,13 @@ export namespace Prisma {
     connect?: ConnectionWhereUniqueInput
   }
 
+  export type AccountAccessCreateNestedManyWithoutAssetInput = {
+    create?: XOR<AccountAccessCreateWithoutAssetInput, AccountAccessUncheckedCreateWithoutAssetInput> | AccountAccessCreateWithoutAssetInput[] | AccountAccessUncheckedCreateWithoutAssetInput[]
+    connectOrCreate?: AccountAccessCreateOrConnectWithoutAssetInput | AccountAccessCreateOrConnectWithoutAssetInput[]
+    createMany?: AccountAccessCreateManyAssetInputEnvelope
+    connect?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+  }
+
   export type AccessCreateNestedManyWithoutAssetInput = {
     create?: XOR<AccessCreateWithoutAssetInput, AccessUncheckedCreateWithoutAssetInput> | AccessCreateWithoutAssetInput[] | AccessUncheckedCreateWithoutAssetInput[]
     connectOrCreate?: AccessCreateOrConnectWithoutAssetInput | AccessCreateOrConnectWithoutAssetInput[]
@@ -51488,6 +53266,13 @@ export namespace Prisma {
     connectOrCreate?: AccessCreateOrConnectWithoutAssetConnectionInput | AccessCreateOrConnectWithoutAssetConnectionInput[]
     createMany?: AccessCreateManyAssetConnectionInputEnvelope
     connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
+  }
+
+  export type AccountAccessUncheckedCreateNestedManyWithoutAssetInput = {
+    create?: XOR<AccountAccessCreateWithoutAssetInput, AccountAccessUncheckedCreateWithoutAssetInput> | AccountAccessCreateWithoutAssetInput[] | AccountAccessUncheckedCreateWithoutAssetInput[]
+    connectOrCreate?: AccountAccessCreateOrConnectWithoutAssetInput | AccountAccessCreateOrConnectWithoutAssetInput[]
+    createMany?: AccountAccessCreateManyAssetInputEnvelope
+    connect?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
   }
 
   export type AccessUncheckedCreateNestedManyWithoutAssetInput = {
@@ -51539,6 +53324,20 @@ export namespace Prisma {
     update?: XOR<XOR<ConnectionUpdateToOneWithWhereWithoutAssetsInput, ConnectionUpdateWithoutAssetsInput>, ConnectionUncheckedUpdateWithoutAssetsInput>
   }
 
+  export type AccountAccessUpdateManyWithoutAssetNestedInput = {
+    create?: XOR<AccountAccessCreateWithoutAssetInput, AccountAccessUncheckedCreateWithoutAssetInput> | AccountAccessCreateWithoutAssetInput[] | AccountAccessUncheckedCreateWithoutAssetInput[]
+    connectOrCreate?: AccountAccessCreateOrConnectWithoutAssetInput | AccountAccessCreateOrConnectWithoutAssetInput[]
+    upsert?: AccountAccessUpsertWithWhereUniqueWithoutAssetInput | AccountAccessUpsertWithWhereUniqueWithoutAssetInput[]
+    createMany?: AccountAccessCreateManyAssetInputEnvelope
+    set?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    disconnect?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    delete?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    connect?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    update?: AccountAccessUpdateWithWhereUniqueWithoutAssetInput | AccountAccessUpdateWithWhereUniqueWithoutAssetInput[]
+    updateMany?: AccountAccessUpdateManyWithWhereWithoutAssetInput | AccountAccessUpdateManyWithWhereWithoutAssetInput[]
+    deleteMany?: AccountAccessScalarWhereInput | AccountAccessScalarWhereInput[]
+  }
+
   export type AccessUpdateManyWithoutAssetNestedInput = {
     create?: XOR<AccessCreateWithoutAssetInput, AccessUncheckedCreateWithoutAssetInput> | AccessCreateWithoutAssetInput[] | AccessUncheckedCreateWithoutAssetInput[]
     connectOrCreate?: AccessCreateOrConnectWithoutAssetInput | AccessCreateOrConnectWithoutAssetInput[]
@@ -51579,6 +53378,20 @@ export namespace Prisma {
     update?: AccessUpdateWithWhereUniqueWithoutAssetConnectionInput | AccessUpdateWithWhereUniqueWithoutAssetConnectionInput[]
     updateMany?: AccessUpdateManyWithWhereWithoutAssetConnectionInput | AccessUpdateManyWithWhereWithoutAssetConnectionInput[]
     deleteMany?: AccessScalarWhereInput | AccessScalarWhereInput[]
+  }
+
+  export type AccountAccessUncheckedUpdateManyWithoutAssetNestedInput = {
+    create?: XOR<AccountAccessCreateWithoutAssetInput, AccountAccessUncheckedCreateWithoutAssetInput> | AccountAccessCreateWithoutAssetInput[] | AccountAccessUncheckedCreateWithoutAssetInput[]
+    connectOrCreate?: AccountAccessCreateOrConnectWithoutAssetInput | AccountAccessCreateOrConnectWithoutAssetInput[]
+    upsert?: AccountAccessUpsertWithWhereUniqueWithoutAssetInput | AccountAccessUpsertWithWhereUniqueWithoutAssetInput[]
+    createMany?: AccountAccessCreateManyAssetInputEnvelope
+    set?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    disconnect?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    delete?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    connect?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    update?: AccountAccessUpdateWithWhereUniqueWithoutAssetInput | AccountAccessUpdateWithWhereUniqueWithoutAssetInput[]
+    updateMany?: AccountAccessUpdateManyWithWhereWithoutAssetInput | AccountAccessUpdateManyWithWhereWithoutAssetInput[]
+    deleteMany?: AccountAccessScalarWhereInput | AccountAccessScalarWhereInput[]
   }
 
   export type AccessUncheckedUpdateManyWithoutAssetNestedInput = {
@@ -51656,6 +53469,13 @@ export namespace Prisma {
     connect?: ApplicationAccessWhereUniqueInput | ApplicationAccessWhereUniqueInput[]
   }
 
+  export type AccountAccessCreateNestedManyWithoutMemberInput = {
+    create?: XOR<AccountAccessCreateWithoutMemberInput, AccountAccessUncheckedCreateWithoutMemberInput> | AccountAccessCreateWithoutMemberInput[] | AccountAccessUncheckedCreateWithoutMemberInput[]
+    connectOrCreate?: AccountAccessCreateOrConnectWithoutMemberInput | AccountAccessCreateOrConnectWithoutMemberInput[]
+    createMany?: AccountAccessCreateManyMemberInputEnvelope
+    connect?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+  }
+
   export type AccessUncheckedCreateNestedManyWithoutMemberAccountScopeInput = {
     create?: XOR<AccessCreateWithoutMemberAccountScopeInput, AccessUncheckedCreateWithoutMemberAccountScopeInput> | AccessCreateWithoutMemberAccountScopeInput[] | AccessUncheckedCreateWithoutMemberAccountScopeInput[]
     connectOrCreate?: AccessCreateOrConnectWithoutMemberAccountScopeInput | AccessCreateOrConnectWithoutMemberAccountScopeInput[]
@@ -51675,6 +53495,13 @@ export namespace Prisma {
     connectOrCreate?: ApplicationAccessCreateOrConnectWithoutMemberInput | ApplicationAccessCreateOrConnectWithoutMemberInput[]
     createMany?: ApplicationAccessCreateManyMemberInputEnvelope
     connect?: ApplicationAccessWhereUniqueInput | ApplicationAccessWhereUniqueInput[]
+  }
+
+  export type AccountAccessUncheckedCreateNestedManyWithoutMemberInput = {
+    create?: XOR<AccountAccessCreateWithoutMemberInput, AccountAccessUncheckedCreateWithoutMemberInput> | AccountAccessCreateWithoutMemberInput[] | AccountAccessUncheckedCreateWithoutMemberInput[]
+    connectOrCreate?: AccountAccessCreateOrConnectWithoutMemberInput | AccountAccessCreateOrConnectWithoutMemberInput[]
+    createMany?: AccountAccessCreateManyMemberInputEnvelope
+    connect?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
   }
 
   export type EnumMemberStatusFieldUpdateOperationsInput = {
@@ -51743,6 +53570,20 @@ export namespace Prisma {
     deleteMany?: ApplicationAccessScalarWhereInput | ApplicationAccessScalarWhereInput[]
   }
 
+  export type AccountAccessUpdateManyWithoutMemberNestedInput = {
+    create?: XOR<AccountAccessCreateWithoutMemberInput, AccountAccessUncheckedCreateWithoutMemberInput> | AccountAccessCreateWithoutMemberInput[] | AccountAccessUncheckedCreateWithoutMemberInput[]
+    connectOrCreate?: AccountAccessCreateOrConnectWithoutMemberInput | AccountAccessCreateOrConnectWithoutMemberInput[]
+    upsert?: AccountAccessUpsertWithWhereUniqueWithoutMemberInput | AccountAccessUpsertWithWhereUniqueWithoutMemberInput[]
+    createMany?: AccountAccessCreateManyMemberInputEnvelope
+    set?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    disconnect?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    delete?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    connect?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    update?: AccountAccessUpdateWithWhereUniqueWithoutMemberInput | AccountAccessUpdateWithWhereUniqueWithoutMemberInput[]
+    updateMany?: AccountAccessUpdateManyWithWhereWithoutMemberInput | AccountAccessUpdateManyWithWhereWithoutMemberInput[]
+    deleteMany?: AccountAccessScalarWhereInput | AccountAccessScalarWhereInput[]
+  }
+
   export type AccessUncheckedUpdateManyWithoutMemberAccountScopeNestedInput = {
     create?: XOR<AccessCreateWithoutMemberAccountScopeInput, AccessUncheckedCreateWithoutMemberAccountScopeInput> | AccessCreateWithoutMemberAccountScopeInput[] | AccessUncheckedCreateWithoutMemberAccountScopeInput[]
     connectOrCreate?: AccessCreateOrConnectWithoutMemberAccountScopeInput | AccessCreateOrConnectWithoutMemberAccountScopeInput[]
@@ -51783,6 +53624,20 @@ export namespace Prisma {
     update?: ApplicationAccessUpdateWithWhereUniqueWithoutMemberInput | ApplicationAccessUpdateWithWhereUniqueWithoutMemberInput[]
     updateMany?: ApplicationAccessUpdateManyWithWhereWithoutMemberInput | ApplicationAccessUpdateManyWithWhereWithoutMemberInput[]
     deleteMany?: ApplicationAccessScalarWhereInput | ApplicationAccessScalarWhereInput[]
+  }
+
+  export type AccountAccessUncheckedUpdateManyWithoutMemberNestedInput = {
+    create?: XOR<AccountAccessCreateWithoutMemberInput, AccountAccessUncheckedCreateWithoutMemberInput> | AccountAccessCreateWithoutMemberInput[] | AccountAccessUncheckedCreateWithoutMemberInput[]
+    connectOrCreate?: AccountAccessCreateOrConnectWithoutMemberInput | AccountAccessCreateOrConnectWithoutMemberInput[]
+    upsert?: AccountAccessUpsertWithWhereUniqueWithoutMemberInput | AccountAccessUpsertWithWhereUniqueWithoutMemberInput[]
+    createMany?: AccountAccessCreateManyMemberInputEnvelope
+    set?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    disconnect?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    delete?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    connect?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    update?: AccountAccessUpdateWithWhereUniqueWithoutMemberInput | AccountAccessUpdateWithWhereUniqueWithoutMemberInput[]
+    updateMany?: AccountAccessUpdateManyWithWhereWithoutMemberInput | AccountAccessUpdateManyWithWhereWithoutMemberInput[]
+    deleteMany?: AccountAccessScalarWhereInput | AccountAccessScalarWhereInput[]
   }
 
   export type AccountCreateNestedOneWithoutResourcesInput = {
@@ -51828,11 +53683,25 @@ export namespace Prisma {
     connect?: MemberWhereUniqueInput | MemberWhereUniqueInput[]
   }
 
+  export type AccountAccessCreateNestedManyWithoutMemberAccountInput = {
+    create?: XOR<AccountAccessCreateWithoutMemberAccountInput, AccountAccessUncheckedCreateWithoutMemberAccountInput> | AccountAccessCreateWithoutMemberAccountInput[] | AccountAccessUncheckedCreateWithoutMemberAccountInput[]
+    connectOrCreate?: AccountAccessCreateOrConnectWithoutMemberAccountInput | AccountAccessCreateOrConnectWithoutMemberAccountInput[]
+    createMany?: AccountAccessCreateManyMemberAccountInputEnvelope
+    connect?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+  }
+
   export type MemberUncheckedCreateNestedManyWithoutIndividualProfileInput = {
     create?: XOR<MemberCreateWithoutIndividualProfileInput, MemberUncheckedCreateWithoutIndividualProfileInput> | MemberCreateWithoutIndividualProfileInput[] | MemberUncheckedCreateWithoutIndividualProfileInput[]
     connectOrCreate?: MemberCreateOrConnectWithoutIndividualProfileInput | MemberCreateOrConnectWithoutIndividualProfileInput[]
     createMany?: MemberCreateManyIndividualProfileInputEnvelope
     connect?: MemberWhereUniqueInput | MemberWhereUniqueInput[]
+  }
+
+  export type AccountAccessUncheckedCreateNestedManyWithoutMemberAccountInput = {
+    create?: XOR<AccountAccessCreateWithoutMemberAccountInput, AccountAccessUncheckedCreateWithoutMemberAccountInput> | AccountAccessCreateWithoutMemberAccountInput[] | AccountAccessUncheckedCreateWithoutMemberAccountInput[]
+    connectOrCreate?: AccountAccessCreateOrConnectWithoutMemberAccountInput | AccountAccessCreateOrConnectWithoutMemberAccountInput[]
+    createMany?: AccountAccessCreateManyMemberAccountInputEnvelope
+    connect?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
   }
 
   export type NullableDateTimeFieldUpdateOperationsInput = {
@@ -51861,6 +53730,20 @@ export namespace Prisma {
     deleteMany?: MemberScalarWhereInput | MemberScalarWhereInput[]
   }
 
+  export type AccountAccessUpdateManyWithoutMemberAccountNestedInput = {
+    create?: XOR<AccountAccessCreateWithoutMemberAccountInput, AccountAccessUncheckedCreateWithoutMemberAccountInput> | AccountAccessCreateWithoutMemberAccountInput[] | AccountAccessUncheckedCreateWithoutMemberAccountInput[]
+    connectOrCreate?: AccountAccessCreateOrConnectWithoutMemberAccountInput | AccountAccessCreateOrConnectWithoutMemberAccountInput[]
+    upsert?: AccountAccessUpsertWithWhereUniqueWithoutMemberAccountInput | AccountAccessUpsertWithWhereUniqueWithoutMemberAccountInput[]
+    createMany?: AccountAccessCreateManyMemberAccountInputEnvelope
+    set?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    disconnect?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    delete?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    connect?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    update?: AccountAccessUpdateWithWhereUniqueWithoutMemberAccountInput | AccountAccessUpdateWithWhereUniqueWithoutMemberAccountInput[]
+    updateMany?: AccountAccessUpdateManyWithWhereWithoutMemberAccountInput | AccountAccessUpdateManyWithWhereWithoutMemberAccountInput[]
+    deleteMany?: AccountAccessScalarWhereInput | AccountAccessScalarWhereInput[]
+  }
+
   export type MemberUncheckedUpdateManyWithoutIndividualProfileNestedInput = {
     create?: XOR<MemberCreateWithoutIndividualProfileInput, MemberUncheckedCreateWithoutIndividualProfileInput> | MemberCreateWithoutIndividualProfileInput[] | MemberUncheckedCreateWithoutIndividualProfileInput[]
     connectOrCreate?: MemberCreateOrConnectWithoutIndividualProfileInput | MemberCreateOrConnectWithoutIndividualProfileInput[]
@@ -51873,6 +53756,20 @@ export namespace Prisma {
     update?: MemberUpdateWithWhereUniqueWithoutIndividualProfileInput | MemberUpdateWithWhereUniqueWithoutIndividualProfileInput[]
     updateMany?: MemberUpdateManyWithWhereWithoutIndividualProfileInput | MemberUpdateManyWithWhereWithoutIndividualProfileInput[]
     deleteMany?: MemberScalarWhereInput | MemberScalarWhereInput[]
+  }
+
+  export type AccountAccessUncheckedUpdateManyWithoutMemberAccountNestedInput = {
+    create?: XOR<AccountAccessCreateWithoutMemberAccountInput, AccountAccessUncheckedCreateWithoutMemberAccountInput> | AccountAccessCreateWithoutMemberAccountInput[] | AccountAccessUncheckedCreateWithoutMemberAccountInput[]
+    connectOrCreate?: AccountAccessCreateOrConnectWithoutMemberAccountInput | AccountAccessCreateOrConnectWithoutMemberAccountInput[]
+    upsert?: AccountAccessUpsertWithWhereUniqueWithoutMemberAccountInput | AccountAccessUpsertWithWhereUniqueWithoutMemberAccountInput[]
+    createMany?: AccountAccessCreateManyMemberAccountInputEnvelope
+    set?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    disconnect?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    delete?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    connect?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    update?: AccountAccessUpdateWithWhereUniqueWithoutMemberAccountInput | AccountAccessUpdateWithWhereUniqueWithoutMemberAccountInput[]
+    updateMany?: AccountAccessUpdateManyWithWhereWithoutMemberAccountInput | AccountAccessUpdateManyWithWhereWithoutMemberAccountInput[]
+    deleteMany?: AccountAccessScalarWhereInput | AccountAccessScalarWhereInput[]
   }
 
   export type AccountCreateNestedOneWithoutBrandProfileInput = {
@@ -51916,6 +53813,13 @@ export namespace Prisma {
     connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
   }
 
+  export type AccountAccessCreateNestedManyWithoutParentGroupInput = {
+    create?: XOR<AccountAccessCreateWithoutParentGroupInput, AccountAccessUncheckedCreateWithoutParentGroupInput> | AccountAccessCreateWithoutParentGroupInput[] | AccountAccessUncheckedCreateWithoutParentGroupInput[]
+    connectOrCreate?: AccountAccessCreateOrConnectWithoutParentGroupInput | AccountAccessCreateOrConnectWithoutParentGroupInput[]
+    createMany?: AccountAccessCreateManyParentGroupInputEnvelope
+    connect?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+  }
+
   export type ApplicationAccessCreateNestedManyWithoutParentGroupInput = {
     create?: XOR<ApplicationAccessCreateWithoutParentGroupInput, ApplicationAccessUncheckedCreateWithoutParentGroupInput> | ApplicationAccessCreateWithoutParentGroupInput[] | ApplicationAccessUncheckedCreateWithoutParentGroupInput[]
     connectOrCreate?: ApplicationAccessCreateOrConnectWithoutParentGroupInput | ApplicationAccessCreateOrConnectWithoutParentGroupInput[]
@@ -51956,6 +53860,13 @@ export namespace Prisma {
     connectOrCreate?: AccessCreateOrConnectWithoutParentGroupInput | AccessCreateOrConnectWithoutParentGroupInput[]
     createMany?: AccessCreateManyParentGroupInputEnvelope
     connect?: AccessWhereUniqueInput | AccessWhereUniqueInput[]
+  }
+
+  export type AccountAccessUncheckedCreateNestedManyWithoutParentGroupInput = {
+    create?: XOR<AccountAccessCreateWithoutParentGroupInput, AccountAccessUncheckedCreateWithoutParentGroupInput> | AccountAccessCreateWithoutParentGroupInput[] | AccountAccessUncheckedCreateWithoutParentGroupInput[]
+    connectOrCreate?: AccountAccessCreateOrConnectWithoutParentGroupInput | AccountAccessCreateOrConnectWithoutParentGroupInput[]
+    createMany?: AccountAccessCreateManyParentGroupInputEnvelope
+    connect?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
   }
 
   export type ApplicationAccessUncheckedCreateNestedManyWithoutParentGroupInput = {
@@ -52033,6 +53944,20 @@ export namespace Prisma {
     update?: AccessUpdateWithWhereUniqueWithoutParentGroupInput | AccessUpdateWithWhereUniqueWithoutParentGroupInput[]
     updateMany?: AccessUpdateManyWithWhereWithoutParentGroupInput | AccessUpdateManyWithWhereWithoutParentGroupInput[]
     deleteMany?: AccessScalarWhereInput | AccessScalarWhereInput[]
+  }
+
+  export type AccountAccessUpdateManyWithoutParentGroupNestedInput = {
+    create?: XOR<AccountAccessCreateWithoutParentGroupInput, AccountAccessUncheckedCreateWithoutParentGroupInput> | AccountAccessCreateWithoutParentGroupInput[] | AccountAccessUncheckedCreateWithoutParentGroupInput[]
+    connectOrCreate?: AccountAccessCreateOrConnectWithoutParentGroupInput | AccountAccessCreateOrConnectWithoutParentGroupInput[]
+    upsert?: AccountAccessUpsertWithWhereUniqueWithoutParentGroupInput | AccountAccessUpsertWithWhereUniqueWithoutParentGroupInput[]
+    createMany?: AccountAccessCreateManyParentGroupInputEnvelope
+    set?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    disconnect?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    delete?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    connect?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    update?: AccountAccessUpdateWithWhereUniqueWithoutParentGroupInput | AccountAccessUpdateWithWhereUniqueWithoutParentGroupInput[]
+    updateMany?: AccountAccessUpdateManyWithWhereWithoutParentGroupInput | AccountAccessUpdateManyWithWhereWithoutParentGroupInput[]
+    deleteMany?: AccountAccessScalarWhereInput | AccountAccessScalarWhereInput[]
   }
 
   export type ApplicationAccessUpdateManyWithoutParentGroupNestedInput = {
@@ -52117,6 +54042,20 @@ export namespace Prisma {
     update?: AccessUpdateWithWhereUniqueWithoutParentGroupInput | AccessUpdateWithWhereUniqueWithoutParentGroupInput[]
     updateMany?: AccessUpdateManyWithWhereWithoutParentGroupInput | AccessUpdateManyWithWhereWithoutParentGroupInput[]
     deleteMany?: AccessScalarWhereInput | AccessScalarWhereInput[]
+  }
+
+  export type AccountAccessUncheckedUpdateManyWithoutParentGroupNestedInput = {
+    create?: XOR<AccountAccessCreateWithoutParentGroupInput, AccountAccessUncheckedCreateWithoutParentGroupInput> | AccountAccessCreateWithoutParentGroupInput[] | AccountAccessUncheckedCreateWithoutParentGroupInput[]
+    connectOrCreate?: AccountAccessCreateOrConnectWithoutParentGroupInput | AccountAccessCreateOrConnectWithoutParentGroupInput[]
+    upsert?: AccountAccessUpsertWithWhereUniqueWithoutParentGroupInput | AccountAccessUpsertWithWhereUniqueWithoutParentGroupInput[]
+    createMany?: AccountAccessCreateManyParentGroupInputEnvelope
+    set?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    disconnect?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    delete?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    connect?: AccountAccessWhereUniqueInput | AccountAccessWhereUniqueInput[]
+    update?: AccountAccessUpdateWithWhereUniqueWithoutParentGroupInput | AccountAccessUpdateWithWhereUniqueWithoutParentGroupInput[]
+    updateMany?: AccountAccessUpdateManyWithWhereWithoutParentGroupInput | AccountAccessUpdateManyWithWhereWithoutParentGroupInput[]
+    deleteMany?: AccountAccessScalarWhereInput | AccountAccessScalarWhereInput[]
   }
 
   export type ApplicationAccessUncheckedUpdateManyWithoutParentGroupNestedInput = {
@@ -53115,6 +55054,80 @@ export namespace Prisma {
     update?: XOR<XOR<ApplicationUpdateToOneWithWhereWithoutAccessRowsInput, ApplicationUpdateWithoutAccessRowsInput>, ApplicationUncheckedUpdateWithoutAccessRowsInput>
   }
 
+  export type AssetCreateNestedOneWithoutAccountSpecificAccessRowsInput = {
+    create?: XOR<AssetCreateWithoutAccountSpecificAccessRowsInput, AssetUncheckedCreateWithoutAccountSpecificAccessRowsInput>
+    connectOrCreate?: AssetCreateOrConnectWithoutAccountSpecificAccessRowsInput
+    connect?: AssetWhereUniqueInput
+  }
+
+  export type AccountCreateNestedOneWithoutAccountAccessAssetsInput = {
+    create?: XOR<AccountCreateWithoutAccountAccessAssetsInput, AccountUncheckedCreateWithoutAccountAccessAssetsInput>
+    connectOrCreate?: AccountCreateOrConnectWithoutAccountAccessAssetsInput
+    connect?: AccountWhereUniqueInput
+  }
+
+  export type MemberCreateNestedOneWithoutAccountSpecificAccessRowsInput = {
+    create?: XOR<MemberCreateWithoutAccountSpecificAccessRowsInput, MemberUncheckedCreateWithoutAccountSpecificAccessRowsInput>
+    connectOrCreate?: MemberCreateOrConnectWithoutAccountSpecificAccessRowsInput
+    connect?: MemberWhereUniqueInput
+  }
+
+  export type AccountTypeIndividualCreateNestedOneWithoutAccountAccessRowsInput = {
+    create?: XOR<AccountTypeIndividualCreateWithoutAccountAccessRowsInput, AccountTypeIndividualUncheckedCreateWithoutAccountAccessRowsInput>
+    connectOrCreate?: AccountTypeIndividualCreateOrConnectWithoutAccountAccessRowsInput
+    connect?: AccountTypeIndividualWhereUniqueInput
+  }
+
+  export type GroupCreateNestedOneWithoutAccountAccessRowsInput = {
+    create?: XOR<GroupCreateWithoutAccountAccessRowsInput, GroupUncheckedCreateWithoutAccountAccessRowsInput>
+    connectOrCreate?: GroupCreateOrConnectWithoutAccountAccessRowsInput
+    connect?: GroupWhereUniqueInput
+  }
+
+  export type EnumAccountAccessRoleFieldUpdateOperationsInput = {
+    set?: $Enums.AccountAccessRole
+  }
+
+  export type AssetUpdateOneRequiredWithoutAccountSpecificAccessRowsNestedInput = {
+    create?: XOR<AssetCreateWithoutAccountSpecificAccessRowsInput, AssetUncheckedCreateWithoutAccountSpecificAccessRowsInput>
+    connectOrCreate?: AssetCreateOrConnectWithoutAccountSpecificAccessRowsInput
+    upsert?: AssetUpsertWithoutAccountSpecificAccessRowsInput
+    connect?: AssetWhereUniqueInput
+    update?: XOR<XOR<AssetUpdateToOneWithWhereWithoutAccountSpecificAccessRowsInput, AssetUpdateWithoutAccountSpecificAccessRowsInput>, AssetUncheckedUpdateWithoutAccountSpecificAccessRowsInput>
+  }
+
+  export type AccountUpdateOneRequiredWithoutAccountAccessAssetsNestedInput = {
+    create?: XOR<AccountCreateWithoutAccountAccessAssetsInput, AccountUncheckedCreateWithoutAccountAccessAssetsInput>
+    connectOrCreate?: AccountCreateOrConnectWithoutAccountAccessAssetsInput
+    upsert?: AccountUpsertWithoutAccountAccessAssetsInput
+    connect?: AccountWhereUniqueInput
+    update?: XOR<XOR<AccountUpdateToOneWithWhereWithoutAccountAccessAssetsInput, AccountUpdateWithoutAccountAccessAssetsInput>, AccountUncheckedUpdateWithoutAccountAccessAssetsInput>
+  }
+
+  export type MemberUpdateOneRequiredWithoutAccountSpecificAccessRowsNestedInput = {
+    create?: XOR<MemberCreateWithoutAccountSpecificAccessRowsInput, MemberUncheckedCreateWithoutAccountSpecificAccessRowsInput>
+    connectOrCreate?: MemberCreateOrConnectWithoutAccountSpecificAccessRowsInput
+    upsert?: MemberUpsertWithoutAccountSpecificAccessRowsInput
+    connect?: MemberWhereUniqueInput
+    update?: XOR<XOR<MemberUpdateToOneWithWhereWithoutAccountSpecificAccessRowsInput, MemberUpdateWithoutAccountSpecificAccessRowsInput>, MemberUncheckedUpdateWithoutAccountSpecificAccessRowsInput>
+  }
+
+  export type AccountTypeIndividualUpdateOneRequiredWithoutAccountAccessRowsNestedInput = {
+    create?: XOR<AccountTypeIndividualCreateWithoutAccountAccessRowsInput, AccountTypeIndividualUncheckedCreateWithoutAccountAccessRowsInput>
+    connectOrCreate?: AccountTypeIndividualCreateOrConnectWithoutAccountAccessRowsInput
+    upsert?: AccountTypeIndividualUpsertWithoutAccountAccessRowsInput
+    connect?: AccountTypeIndividualWhereUniqueInput
+    update?: XOR<XOR<AccountTypeIndividualUpdateToOneWithWhereWithoutAccountAccessRowsInput, AccountTypeIndividualUpdateWithoutAccountAccessRowsInput>, AccountTypeIndividualUncheckedUpdateWithoutAccountAccessRowsInput>
+  }
+
+  export type GroupUpdateOneRequiredWithoutAccountAccessRowsNestedInput = {
+    create?: XOR<GroupCreateWithoutAccountAccessRowsInput, GroupUncheckedCreateWithoutAccountAccessRowsInput>
+    connectOrCreate?: GroupCreateOrConnectWithoutAccountAccessRowsInput
+    upsert?: GroupUpsertWithoutAccountAccessRowsInput
+    connect?: GroupWhereUniqueInput
+    update?: XOR<XOR<GroupUpdateToOneWithWhereWithoutAccountAccessRowsInput, GroupUpdateWithoutAccountAccessRowsInput>, GroupUncheckedUpdateWithoutAccountAccessRowsInput>
+  }
+
   export type ApplicationCreateNestedOneWithoutAccessAssignmentsInput = {
     create?: XOR<ApplicationCreateWithoutAccessAssignmentsInput, ApplicationUncheckedCreateWithoutAccessAssignmentsInput>
     connectOrCreate?: ApplicationCreateOrConnectWithoutAccessAssignmentsInput
@@ -53901,6 +55914,23 @@ export namespace Prisma {
     not?: NestedFloatFilter<$PrismaModel> | number
   }
 
+  export type NestedEnumAccountAccessRoleFilter<$PrismaModel = never> = {
+    equals?: $Enums.AccountAccessRole | EnumAccountAccessRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.AccountAccessRole[] | ListEnumAccountAccessRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AccountAccessRole[] | ListEnumAccountAccessRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumAccountAccessRoleFilter<$PrismaModel> | $Enums.AccountAccessRole
+  }
+
+  export type NestedEnumAccountAccessRoleWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AccountAccessRole | EnumAccountAccessRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.AccountAccessRole[] | ListEnumAccountAccessRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AccountAccessRole[] | ListEnumAccountAccessRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumAccountAccessRoleWithAggregatesFilter<$PrismaModel> | $Enums.AccountAccessRole
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAccountAccessRoleFilter<$PrismaModel>
+    _max?: NestedEnumAccountAccessRoleFilter<$PrismaModel>
+  }
+
   export type NestedUuidNullableFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
     in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
@@ -53949,6 +55979,7 @@ export namespace Prisma {
     addedOn?: Date | string
     parentGroup: GroupCreateNestedOneWithoutParentAssetsInput
     childConnection?: ConnectionCreateNestedOneWithoutAssetsInput
+    accountSpecificAccessRows?: AccountAccessCreateNestedManyWithoutAssetInput
     accessRows?: AccessCreateNestedManyWithoutAssetInput
     accountAccessRows?: AccessCreateNestedManyWithoutAssetAccountInput
     connectionAccessRows?: AccessCreateNestedManyWithoutAssetConnectionInput
@@ -53960,6 +55991,7 @@ export namespace Prisma {
     childConnectionId?: string | null
     status?: string
     addedOn?: Date | string
+    accountSpecificAccessRows?: AccountAccessUncheckedCreateNestedManyWithoutAssetInput
     accessRows?: AccessUncheckedCreateNestedManyWithoutAssetInput
     accountAccessRows?: AccessUncheckedCreateNestedManyWithoutAssetAccountInput
     connectionAccessRows?: AccessUncheckedCreateNestedManyWithoutAssetConnectionInput
@@ -53975,12 +56007,45 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type AccountAccessCreateWithoutAssetAccountInput = {
+    id?: string
+    role: $Enums.AccountAccessRole
+    isTemporary?: Date | string | null
+    assignedOn?: Date | string
+    asset: AssetCreateNestedOneWithoutAccountSpecificAccessRowsInput
+    member: MemberCreateNestedOneWithoutAccountSpecificAccessRowsInput
+    memberAccount: AccountTypeIndividualCreateNestedOneWithoutAccountAccessRowsInput
+    parentGroup: GroupCreateNestedOneWithoutAccountAccessRowsInput
+  }
+
+  export type AccountAccessUncheckedCreateWithoutAssetAccountInput = {
+    id?: string
+    assetId: string
+    memberId: string
+    memberAccountId: string
+    role: $Enums.AccountAccessRole
+    isTemporary?: Date | string | null
+    parentId: string
+    assignedOn?: Date | string
+  }
+
+  export type AccountAccessCreateOrConnectWithoutAssetAccountInput = {
+    where: AccountAccessWhereUniqueInput
+    create: XOR<AccountAccessCreateWithoutAssetAccountInput, AccountAccessUncheckedCreateWithoutAssetAccountInput>
+  }
+
+  export type AccountAccessCreateManyAssetAccountInputEnvelope = {
+    data: AccountAccessCreateManyAssetAccountInput | AccountAccessCreateManyAssetAccountInput[]
+    skipDuplicates?: boolean
+  }
+
   export type GroupCreateWithoutMadeForAccountInput = {
     id?: string
     type: $Enums.GroupType
     parentAssets?: AssetCreateNestedManyWithoutParentGroupInput
     parentMembers?: MemberCreateNestedManyWithoutParentGroupInput
     parentAccess?: AccessCreateNestedManyWithoutParentGroupInput
+    accountAccessRows?: AccountAccessCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: ApplicationAccessCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationCreateNestedManyWithoutGroupInput
     connections?: ConnectionCreateNestedManyWithoutGroupInput
@@ -53992,6 +56057,7 @@ export namespace Prisma {
     parentAssets?: AssetUncheckedCreateNestedManyWithoutParentGroupInput
     parentMembers?: MemberUncheckedCreateNestedManyWithoutParentGroupInput
     parentAccess?: AccessUncheckedCreateNestedManyWithoutParentGroupInput
+    accountAccessRows?: AccountAccessUncheckedCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: ApplicationAccessUncheckedCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationUncheckedCreateNestedManyWithoutGroupInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutGroupInput
@@ -54146,6 +56212,7 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     roleId?: string | null
     memberAccounts?: MemberCreateNestedManyWithoutIndividualProfileInput
+    accountAccessRows?: AccountAccessCreateNestedManyWithoutMemberAccountInput
   }
 
   export type AccountTypeIndividualUncheckedCreateWithoutAccountInput = {
@@ -54157,6 +56224,7 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     roleId?: string | null
     memberAccounts?: MemberUncheckedCreateNestedManyWithoutIndividualProfileInput
+    accountAccessRows?: AccountAccessUncheckedCreateNestedManyWithoutMemberAccountInput
   }
 
   export type AccountTypeIndividualCreateOrConnectWithoutAccountInput = {
@@ -54533,6 +56601,7 @@ export namespace Prisma {
     createdAt?: Date | string
     lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
@@ -54572,6 +56641,7 @@ export namespace Prisma {
     lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessUncheckedCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
@@ -54614,6 +56684,7 @@ export namespace Prisma {
     createdAt?: Date | string
     lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
@@ -54652,6 +56723,7 @@ export namespace Prisma {
     createdAt?: Date | string
     lastActive: Date | string
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessUncheckedCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
@@ -54925,6 +56997,37 @@ export namespace Prisma {
     addedOn?: DateTimeFilter<"Asset"> | Date | string
   }
 
+  export type AccountAccessUpsertWithWhereUniqueWithoutAssetAccountInput = {
+    where: AccountAccessWhereUniqueInput
+    update: XOR<AccountAccessUpdateWithoutAssetAccountInput, AccountAccessUncheckedUpdateWithoutAssetAccountInput>
+    create: XOR<AccountAccessCreateWithoutAssetAccountInput, AccountAccessUncheckedCreateWithoutAssetAccountInput>
+  }
+
+  export type AccountAccessUpdateWithWhereUniqueWithoutAssetAccountInput = {
+    where: AccountAccessWhereUniqueInput
+    data: XOR<AccountAccessUpdateWithoutAssetAccountInput, AccountAccessUncheckedUpdateWithoutAssetAccountInput>
+  }
+
+  export type AccountAccessUpdateManyWithWhereWithoutAssetAccountInput = {
+    where: AccountAccessScalarWhereInput
+    data: XOR<AccountAccessUpdateManyMutationInput, AccountAccessUncheckedUpdateManyWithoutAssetAccountInput>
+  }
+
+  export type AccountAccessScalarWhereInput = {
+    AND?: AccountAccessScalarWhereInput | AccountAccessScalarWhereInput[]
+    OR?: AccountAccessScalarWhereInput[]
+    NOT?: AccountAccessScalarWhereInput | AccountAccessScalarWhereInput[]
+    id?: UuidFilter<"AccountAccess"> | string
+    assetId?: StringFilter<"AccountAccess"> | string
+    assetAccountId?: StringFilter<"AccountAccess"> | string
+    memberId?: StringFilter<"AccountAccess"> | string
+    memberAccountId?: StringFilter<"AccountAccess"> | string
+    role?: EnumAccountAccessRoleFilter<"AccountAccess"> | $Enums.AccountAccessRole
+    isTemporary?: DateTimeNullableFilter<"AccountAccess"> | Date | string | null
+    parentId?: UuidFilter<"AccountAccess"> | string
+    assignedOn?: DateTimeFilter<"AccountAccess"> | Date | string
+  }
+
   export type GroupUpsertWithWhereUniqueWithoutMadeForAccountInput = {
     where: GroupWhereUniqueInput
     update: XOR<GroupUpdateWithoutMadeForAccountInput, GroupUncheckedUpdateWithoutMadeForAccountInput>
@@ -55070,6 +57173,7 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     roleId?: NullableStringFieldUpdateOperationsInput | string | null
     memberAccounts?: MemberUpdateManyWithoutIndividualProfileNestedInput
+    accountAccessRows?: AccountAccessUpdateManyWithoutMemberAccountNestedInput
   }
 
   export type AccountTypeIndividualUncheckedUpdateWithoutAccountInput = {
@@ -55081,6 +57185,7 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     roleId?: NullableStringFieldUpdateOperationsInput | string | null
     memberAccounts?: MemberUncheckedUpdateManyWithoutIndividualProfileNestedInput
+    accountAccessRows?: AccountAccessUncheckedUpdateManyWithoutMemberAccountNestedInput
   }
 
   export type ConnectionUpsertWithWhereUniqueWithoutAccountInput = {
@@ -55433,6 +57538,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
@@ -55472,6 +57578,7 @@ export namespace Prisma {
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUncheckedUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
@@ -55694,6 +57801,7 @@ export namespace Prisma {
     createdAt?: Date | string
     lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
@@ -55733,6 +57841,7 @@ export namespace Prisma {
     lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessUncheckedCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
@@ -55775,6 +57884,7 @@ export namespace Prisma {
     createdAt?: Date | string
     lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
@@ -55814,6 +57924,7 @@ export namespace Prisma {
     lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessUncheckedCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
@@ -55867,6 +57978,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
@@ -55906,6 +58018,7 @@ export namespace Prisma {
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUncheckedUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
@@ -55954,6 +58067,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
@@ -55993,6 +58107,7 @@ export namespace Prisma {
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUncheckedUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
@@ -56025,6 +58140,7 @@ export namespace Prisma {
     madeForAccount?: AccountCreateNestedOneWithoutGroupsMadeForInput
     parentMembers?: MemberCreateNestedManyWithoutParentGroupInput
     parentAccess?: AccessCreateNestedManyWithoutParentGroupInput
+    accountAccessRows?: AccountAccessCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: ApplicationAccessCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationCreateNestedManyWithoutGroupInput
     connections?: ConnectionCreateNestedManyWithoutGroupInput
@@ -56036,6 +58152,7 @@ export namespace Prisma {
     accountId?: string | null
     parentMembers?: MemberUncheckedCreateNestedManyWithoutParentGroupInput
     parentAccess?: AccessUncheckedCreateNestedManyWithoutParentGroupInput
+    accountAccessRows?: AccountAccessUncheckedCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: ApplicationAccessUncheckedCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationUncheckedCreateNestedManyWithoutGroupInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutGroupInput
@@ -56056,6 +58173,7 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     lastActive: Date | string
+    accountAccessAssets?: AccountAccessCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
@@ -56095,6 +58213,7 @@ export namespace Prisma {
     createdAt?: Date | string
     lastActive: Date | string
     linkedAccountId?: string | null
+    accountAccessAssets?: AccountAccessUncheckedCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
@@ -56150,6 +58269,38 @@ export namespace Prisma {
   export type ConnectionCreateOrConnectWithoutAssetsInput = {
     where: ConnectionWhereUniqueInput
     create: XOR<ConnectionCreateWithoutAssetsInput, ConnectionUncheckedCreateWithoutAssetsInput>
+  }
+
+  export type AccountAccessCreateWithoutAssetInput = {
+    id?: string
+    role: $Enums.AccountAccessRole
+    isTemporary?: Date | string | null
+    assignedOn?: Date | string
+    assetAccount: AccountCreateNestedOneWithoutAccountAccessAssetsInput
+    member: MemberCreateNestedOneWithoutAccountSpecificAccessRowsInput
+    memberAccount: AccountTypeIndividualCreateNestedOneWithoutAccountAccessRowsInput
+    parentGroup: GroupCreateNestedOneWithoutAccountAccessRowsInput
+  }
+
+  export type AccountAccessUncheckedCreateWithoutAssetInput = {
+    id?: string
+    assetAccountId: string
+    memberId: string
+    memberAccountId: string
+    role: $Enums.AccountAccessRole
+    isTemporary?: Date | string | null
+    parentId: string
+    assignedOn?: Date | string
+  }
+
+  export type AccountAccessCreateOrConnectWithoutAssetInput = {
+    where: AccountAccessWhereUniqueInput
+    create: XOR<AccountAccessCreateWithoutAssetInput, AccountAccessUncheckedCreateWithoutAssetInput>
+  }
+
+  export type AccountAccessCreateManyAssetInputEnvelope = {
+    data: AccountAccessCreateManyAssetInput | AccountAccessCreateManyAssetInput[]
+    skipDuplicates?: boolean
   }
 
   export type AccessCreateWithoutAssetInput = {
@@ -56281,6 +58432,7 @@ export namespace Prisma {
     madeForAccount?: AccountUpdateOneWithoutGroupsMadeForNestedInput
     parentMembers?: MemberUpdateManyWithoutParentGroupNestedInput
     parentAccess?: AccessUpdateManyWithoutParentGroupNestedInput
+    accountAccessRows?: AccountAccessUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: ApplicationAccessUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUpdateManyWithoutGroupNestedInput
     connections?: ConnectionUpdateManyWithoutGroupNestedInput
@@ -56292,6 +58444,7 @@ export namespace Prisma {
     accountId?: NullableStringFieldUpdateOperationsInput | string | null
     parentMembers?: MemberUncheckedUpdateManyWithoutParentGroupNestedInput
     parentAccess?: AccessUncheckedUpdateManyWithoutParentGroupNestedInput
+    accountAccessRows?: AccountAccessUncheckedUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: ApplicationAccessUncheckedUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUncheckedUpdateManyWithoutGroupNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutGroupNestedInput
@@ -56318,6 +58471,7 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
+    accountAccessAssets?: AccountAccessUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
@@ -56357,6 +58511,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
+    accountAccessAssets?: AccountAccessUncheckedUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
@@ -56415,6 +58570,22 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
   }
 
+  export type AccountAccessUpsertWithWhereUniqueWithoutAssetInput = {
+    where: AccountAccessWhereUniqueInput
+    update: XOR<AccountAccessUpdateWithoutAssetInput, AccountAccessUncheckedUpdateWithoutAssetInput>
+    create: XOR<AccountAccessCreateWithoutAssetInput, AccountAccessUncheckedCreateWithoutAssetInput>
+  }
+
+  export type AccountAccessUpdateWithWhereUniqueWithoutAssetInput = {
+    where: AccountAccessWhereUniqueInput
+    data: XOR<AccountAccessUpdateWithoutAssetInput, AccountAccessUncheckedUpdateWithoutAssetInput>
+  }
+
+  export type AccountAccessUpdateManyWithWhereWithoutAssetInput = {
+    where: AccountAccessScalarWhereInput
+    data: XOR<AccountAccessUpdateManyMutationInput, AccountAccessUncheckedUpdateManyWithoutAssetInput>
+  }
+
   export type AccessUpsertWithWhereUniqueWithoutAssetInput = {
     where: AccessWhereUniqueInput
     update: XOR<AccessUpdateWithoutAssetInput, AccessUncheckedUpdateWithoutAssetInput>
@@ -56469,6 +58640,7 @@ export namespace Prisma {
     madeForAccount?: AccountCreateNestedOneWithoutGroupsMadeForInput
     parentAssets?: AssetCreateNestedManyWithoutParentGroupInput
     parentAccess?: AccessCreateNestedManyWithoutParentGroupInput
+    accountAccessRows?: AccountAccessCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: ApplicationAccessCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationCreateNestedManyWithoutGroupInput
     connections?: ConnectionCreateNestedManyWithoutGroupInput
@@ -56480,6 +58652,7 @@ export namespace Prisma {
     accountId?: string | null
     parentAssets?: AssetUncheckedCreateNestedManyWithoutParentGroupInput
     parentAccess?: AccessUncheckedCreateNestedManyWithoutParentGroupInput
+    accountAccessRows?: AccountAccessUncheckedCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: ApplicationAccessUncheckedCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationUncheckedCreateNestedManyWithoutGroupInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutGroupInput
@@ -56499,6 +58672,7 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     roleId?: string | null
     account: AccountCreateNestedOneWithoutIndividualProfileInput
+    accountAccessRows?: AccountAccessCreateNestedManyWithoutMemberAccountInput
   }
 
   export type AccountTypeIndividualUncheckedCreateWithoutMemberAccountsInput = {
@@ -56510,6 +58684,7 @@ export namespace Prisma {
     countryOfResidence?: string | null
     details?: NullableJsonNullValueInput | InputJsonValue
     roleId?: string | null
+    accountAccessRows?: AccountAccessUncheckedCreateNestedManyWithoutMemberAccountInput
   }
 
   export type AccountTypeIndividualCreateOrConnectWithoutMemberAccountsInput = {
@@ -56616,6 +58791,38 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type AccountAccessCreateWithoutMemberInput = {
+    id?: string
+    role: $Enums.AccountAccessRole
+    isTemporary?: Date | string | null
+    assignedOn?: Date | string
+    asset: AssetCreateNestedOneWithoutAccountSpecificAccessRowsInput
+    assetAccount: AccountCreateNestedOneWithoutAccountAccessAssetsInput
+    memberAccount: AccountTypeIndividualCreateNestedOneWithoutAccountAccessRowsInput
+    parentGroup: GroupCreateNestedOneWithoutAccountAccessRowsInput
+  }
+
+  export type AccountAccessUncheckedCreateWithoutMemberInput = {
+    id?: string
+    assetId: string
+    assetAccountId: string
+    memberAccountId: string
+    role: $Enums.AccountAccessRole
+    isTemporary?: Date | string | null
+    parentId: string
+    assignedOn?: Date | string
+  }
+
+  export type AccountAccessCreateOrConnectWithoutMemberInput = {
+    where: AccountAccessWhereUniqueInput
+    create: XOR<AccountAccessCreateWithoutMemberInput, AccountAccessUncheckedCreateWithoutMemberInput>
+  }
+
+  export type AccountAccessCreateManyMemberInputEnvelope = {
+    data: AccountAccessCreateManyMemberInput | AccountAccessCreateManyMemberInput[]
+    skipDuplicates?: boolean
+  }
+
   export type GroupUpsertWithoutParentMembersInput = {
     update: XOR<GroupUpdateWithoutParentMembersInput, GroupUncheckedUpdateWithoutParentMembersInput>
     create: XOR<GroupCreateWithoutParentMembersInput, GroupUncheckedCreateWithoutParentMembersInput>
@@ -56633,6 +58840,7 @@ export namespace Prisma {
     madeForAccount?: AccountUpdateOneWithoutGroupsMadeForNestedInput
     parentAssets?: AssetUpdateManyWithoutParentGroupNestedInput
     parentAccess?: AccessUpdateManyWithoutParentGroupNestedInput
+    accountAccessRows?: AccountAccessUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: ApplicationAccessUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUpdateManyWithoutGroupNestedInput
     connections?: ConnectionUpdateManyWithoutGroupNestedInput
@@ -56644,6 +58852,7 @@ export namespace Prisma {
     accountId?: NullableStringFieldUpdateOperationsInput | string | null
     parentAssets?: AssetUncheckedUpdateManyWithoutParentGroupNestedInput
     parentAccess?: AccessUncheckedUpdateManyWithoutParentGroupNestedInput
+    accountAccessRows?: AccountAccessUncheckedUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: ApplicationAccessUncheckedUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUncheckedUpdateManyWithoutGroupNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutGroupNestedInput
@@ -56669,6 +58878,7 @@ export namespace Prisma {
     details?: NullableJsonNullValueInput | InputJsonValue
     roleId?: NullableStringFieldUpdateOperationsInput | string | null
     account?: AccountUpdateOneRequiredWithoutIndividualProfileNestedInput
+    accountAccessRows?: AccountAccessUpdateManyWithoutMemberAccountNestedInput
   }
 
   export type AccountTypeIndividualUncheckedUpdateWithoutMemberAccountsInput = {
@@ -56680,6 +58890,7 @@ export namespace Prisma {
     countryOfResidence?: NullableStringFieldUpdateOperationsInput | string | null
     details?: NullableJsonNullValueInput | InputJsonValue
     roleId?: NullableStringFieldUpdateOperationsInput | string | null
+    accountAccessRows?: AccountAccessUncheckedUpdateManyWithoutMemberAccountNestedInput
   }
 
   export type AccessUpsertWithWhereUniqueWithoutMemberAccountScopeInput = {
@@ -56741,6 +58952,22 @@ export namespace Prisma {
     roleId?: StringFilter<"ApplicationAccess"> | string
   }
 
+  export type AccountAccessUpsertWithWhereUniqueWithoutMemberInput = {
+    where: AccountAccessWhereUniqueInput
+    update: XOR<AccountAccessUpdateWithoutMemberInput, AccountAccessUncheckedUpdateWithoutMemberInput>
+    create: XOR<AccountAccessCreateWithoutMemberInput, AccountAccessUncheckedCreateWithoutMemberInput>
+  }
+
+  export type AccountAccessUpdateWithWhereUniqueWithoutMemberInput = {
+    where: AccountAccessWhereUniqueInput
+    data: XOR<AccountAccessUpdateWithoutMemberInput, AccountAccessUncheckedUpdateWithoutMemberInput>
+  }
+
+  export type AccountAccessUpdateManyWithWhereWithoutMemberInput = {
+    where: AccountAccessScalarWhereInput
+    data: XOR<AccountAccessUpdateManyMutationInput, AccountAccessUncheckedUpdateManyWithoutMemberInput>
+  }
+
   export type AccountCreateWithoutResourcesInput = {
     id?: string
     displayName?: string | null
@@ -56752,6 +58979,7 @@ export namespace Prisma {
     createdAt?: Date | string
     lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
@@ -56791,6 +59019,7 @@ export namespace Prisma {
     lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessUncheckedCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
@@ -56833,6 +59062,7 @@ export namespace Prisma {
     createdAt?: Date | string
     lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
@@ -56872,6 +59102,7 @@ export namespace Prisma {
     lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessUncheckedCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
@@ -56925,6 +59156,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
@@ -56964,6 +59196,7 @@ export namespace Prisma {
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUncheckedUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
@@ -57012,6 +59245,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
@@ -57051,6 +59285,7 @@ export namespace Prisma {
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUncheckedUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
@@ -57088,6 +59323,7 @@ export namespace Prisma {
     createdAt?: Date | string
     lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
@@ -57127,6 +59363,7 @@ export namespace Prisma {
     lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessUncheckedCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
@@ -57168,6 +59405,7 @@ export namespace Prisma {
     accountAccessRows?: AccessCreateNestedManyWithoutMemberAccountScopeInput
     memberAccessRows?: AccessCreateNestedManyWithoutMemberInput
     applicationAccessRows?: ApplicationAccessCreateNestedManyWithoutMemberInput
+    accountSpecificAccessRows?: AccountAccessCreateNestedManyWithoutMemberInput
   }
 
   export type MemberUncheckedCreateWithoutIndividualProfileInput = {
@@ -57180,6 +59418,7 @@ export namespace Prisma {
     accountAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberAccountScopeInput
     memberAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberInput
     applicationAccessRows?: ApplicationAccessUncheckedCreateNestedManyWithoutMemberInput
+    accountSpecificAccessRows?: AccountAccessUncheckedCreateNestedManyWithoutMemberInput
   }
 
   export type MemberCreateOrConnectWithoutIndividualProfileInput = {
@@ -57189,6 +59428,38 @@ export namespace Prisma {
 
   export type MemberCreateManyIndividualProfileInputEnvelope = {
     data: MemberCreateManyIndividualProfileInput | MemberCreateManyIndividualProfileInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AccountAccessCreateWithoutMemberAccountInput = {
+    id?: string
+    role: $Enums.AccountAccessRole
+    isTemporary?: Date | string | null
+    assignedOn?: Date | string
+    asset: AssetCreateNestedOneWithoutAccountSpecificAccessRowsInput
+    assetAccount: AccountCreateNestedOneWithoutAccountAccessAssetsInput
+    member: MemberCreateNestedOneWithoutAccountSpecificAccessRowsInput
+    parentGroup: GroupCreateNestedOneWithoutAccountAccessRowsInput
+  }
+
+  export type AccountAccessUncheckedCreateWithoutMemberAccountInput = {
+    id?: string
+    assetId: string
+    assetAccountId: string
+    memberId: string
+    role: $Enums.AccountAccessRole
+    isTemporary?: Date | string | null
+    parentId: string
+    assignedOn?: Date | string
+  }
+
+  export type AccountAccessCreateOrConnectWithoutMemberAccountInput = {
+    where: AccountAccessWhereUniqueInput
+    create: XOR<AccountAccessCreateWithoutMemberAccountInput, AccountAccessUncheckedCreateWithoutMemberAccountInput>
+  }
+
+  export type AccountAccessCreateManyMemberAccountInputEnvelope = {
+    data: AccountAccessCreateManyMemberAccountInput | AccountAccessCreateManyMemberAccountInput[]
     skipDuplicates?: boolean
   }
 
@@ -57214,6 +59485,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
@@ -57253,6 +59525,7 @@ export namespace Prisma {
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUncheckedUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
@@ -57308,6 +59581,22 @@ export namespace Prisma {
     addedOn?: DateTimeFilter<"Member"> | Date | string
   }
 
+  export type AccountAccessUpsertWithWhereUniqueWithoutMemberAccountInput = {
+    where: AccountAccessWhereUniqueInput
+    update: XOR<AccountAccessUpdateWithoutMemberAccountInput, AccountAccessUncheckedUpdateWithoutMemberAccountInput>
+    create: XOR<AccountAccessCreateWithoutMemberAccountInput, AccountAccessUncheckedCreateWithoutMemberAccountInput>
+  }
+
+  export type AccountAccessUpdateWithWhereUniqueWithoutMemberAccountInput = {
+    where: AccountAccessWhereUniqueInput
+    data: XOR<AccountAccessUpdateWithoutMemberAccountInput, AccountAccessUncheckedUpdateWithoutMemberAccountInput>
+  }
+
+  export type AccountAccessUpdateManyWithWhereWithoutMemberAccountInput = {
+    where: AccountAccessScalarWhereInput
+    data: XOR<AccountAccessUpdateManyMutationInput, AccountAccessUncheckedUpdateManyWithoutMemberAccountInput>
+  }
+
   export type AccountCreateWithoutBrandProfileInput = {
     id?: string
     displayName?: string | null
@@ -57319,6 +59608,7 @@ export namespace Prisma {
     createdAt?: Date | string
     lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
@@ -57358,6 +59648,7 @@ export namespace Prisma {
     lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessUncheckedCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
@@ -57411,6 +59702,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
@@ -57450,6 +59742,7 @@ export namespace Prisma {
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUncheckedUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
@@ -57487,6 +59780,7 @@ export namespace Prisma {
     createdAt?: Date | string
     lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessCreateNestedManyWithoutAssetAccountInput
     accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
@@ -57526,6 +59820,7 @@ export namespace Prisma {
     lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessUncheckedCreateNestedManyWithoutAssetAccountInput
     accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
@@ -57563,6 +59858,7 @@ export namespace Prisma {
     addedOn?: Date | string
     childAccount?: AccountCreateNestedOneWithoutAssetsInput
     childConnection?: ConnectionCreateNestedOneWithoutAssetsInput
+    accountSpecificAccessRows?: AccountAccessCreateNestedManyWithoutAssetInput
     accessRows?: AccessCreateNestedManyWithoutAssetInput
     accountAccessRows?: AccessCreateNestedManyWithoutAssetAccountInput
     connectionAccessRows?: AccessCreateNestedManyWithoutAssetConnectionInput
@@ -57574,6 +59870,7 @@ export namespace Prisma {
     childConnectionId?: string | null
     status?: string
     addedOn?: Date | string
+    accountSpecificAccessRows?: AccountAccessUncheckedCreateNestedManyWithoutAssetInput
     accessRows?: AccessUncheckedCreateNestedManyWithoutAssetInput
     accountAccessRows?: AccessUncheckedCreateNestedManyWithoutAssetAccountInput
     connectionAccessRows?: AccessUncheckedCreateNestedManyWithoutAssetConnectionInput
@@ -57599,6 +59896,7 @@ export namespace Prisma {
     accountAccessRows?: AccessCreateNestedManyWithoutMemberAccountScopeInput
     memberAccessRows?: AccessCreateNestedManyWithoutMemberInput
     applicationAccessRows?: ApplicationAccessCreateNestedManyWithoutMemberInput
+    accountSpecificAccessRows?: AccountAccessCreateNestedManyWithoutMemberInput
   }
 
   export type MemberUncheckedCreateWithoutParentGroupInput = {
@@ -57611,6 +59909,7 @@ export namespace Prisma {
     accountAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberAccountScopeInput
     memberAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberInput
     applicationAccessRows?: ApplicationAccessUncheckedCreateNestedManyWithoutMemberInput
+    accountSpecificAccessRows?: AccountAccessUncheckedCreateNestedManyWithoutMemberInput
   }
 
   export type MemberCreateOrConnectWithoutParentGroupInput = {
@@ -57659,6 +59958,38 @@ export namespace Prisma {
 
   export type AccessCreateManyParentGroupInputEnvelope = {
     data: AccessCreateManyParentGroupInput | AccessCreateManyParentGroupInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AccountAccessCreateWithoutParentGroupInput = {
+    id?: string
+    role: $Enums.AccountAccessRole
+    isTemporary?: Date | string | null
+    assignedOn?: Date | string
+    asset: AssetCreateNestedOneWithoutAccountSpecificAccessRowsInput
+    assetAccount: AccountCreateNestedOneWithoutAccountAccessAssetsInput
+    member: MemberCreateNestedOneWithoutAccountSpecificAccessRowsInput
+    memberAccount: AccountTypeIndividualCreateNestedOneWithoutAccountAccessRowsInput
+  }
+
+  export type AccountAccessUncheckedCreateWithoutParentGroupInput = {
+    id?: string
+    assetId: string
+    assetAccountId: string
+    memberId: string
+    memberAccountId: string
+    role: $Enums.AccountAccessRole
+    isTemporary?: Date | string | null
+    assignedOn?: Date | string
+  }
+
+  export type AccountAccessCreateOrConnectWithoutParentGroupInput = {
+    where: AccountAccessWhereUniqueInput
+    create: XOR<AccountAccessCreateWithoutParentGroupInput, AccountAccessUncheckedCreateWithoutParentGroupInput>
+  }
+
+  export type AccountAccessCreateManyParentGroupInputEnvelope = {
+    data: AccountAccessCreateManyParentGroupInput | AccountAccessCreateManyParentGroupInput[]
     skipDuplicates?: boolean
   }
 
@@ -57810,6 +60141,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUpdateManyWithoutAssetAccountNestedInput
     accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
@@ -57849,6 +60181,7 @@ export namespace Prisma {
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUncheckedUpdateManyWithoutAssetAccountNestedInput
     accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
@@ -57923,6 +60256,22 @@ export namespace Prisma {
     data: XOR<AccessUpdateManyMutationInput, AccessUncheckedUpdateManyWithoutParentGroupInput>
   }
 
+  export type AccountAccessUpsertWithWhereUniqueWithoutParentGroupInput = {
+    where: AccountAccessWhereUniqueInput
+    update: XOR<AccountAccessUpdateWithoutParentGroupInput, AccountAccessUncheckedUpdateWithoutParentGroupInput>
+    create: XOR<AccountAccessCreateWithoutParentGroupInput, AccountAccessUncheckedCreateWithoutParentGroupInput>
+  }
+
+  export type AccountAccessUpdateWithWhereUniqueWithoutParentGroupInput = {
+    where: AccountAccessWhereUniqueInput
+    data: XOR<AccountAccessUpdateWithoutParentGroupInput, AccountAccessUncheckedUpdateWithoutParentGroupInput>
+  }
+
+  export type AccountAccessUpdateManyWithWhereWithoutParentGroupInput = {
+    where: AccountAccessScalarWhereInput
+    data: XOR<AccountAccessUpdateManyMutationInput, AccountAccessUncheckedUpdateManyWithoutParentGroupInput>
+  }
+
   export type ApplicationAccessUpsertWithWhereUniqueWithoutParentGroupInput = {
     where: ApplicationAccessWhereUniqueInput
     update: XOR<ApplicationAccessUpdateWithoutParentGroupInput, ApplicationAccessUncheckedUpdateWithoutParentGroupInput>
@@ -57982,6 +60331,7 @@ export namespace Prisma {
     createdAt?: Date | string
     lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
@@ -58021,6 +60371,7 @@ export namespace Prisma {
     lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessUncheckedCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
@@ -58063,6 +60414,7 @@ export namespace Prisma {
     createdAt?: Date | string
     lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
@@ -58102,6 +60454,7 @@ export namespace Prisma {
     lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessUncheckedCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
@@ -58155,6 +60508,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
@@ -58194,6 +60548,7 @@ export namespace Prisma {
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUncheckedUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
@@ -58242,6 +60597,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
@@ -58281,6 +60637,7 @@ export namespace Prisma {
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUncheckedUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
@@ -58318,6 +60675,7 @@ export namespace Prisma {
     createdAt?: Date | string
     lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
@@ -58357,6 +60715,7 @@ export namespace Prisma {
     lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessUncheckedCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
@@ -58477,6 +60836,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
@@ -58516,6 +60876,7 @@ export namespace Prisma {
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUncheckedUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
@@ -58626,6 +60987,7 @@ export namespace Prisma {
     createdAt?: Date | string
     lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
@@ -58665,6 +61027,7 @@ export namespace Prisma {
     lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessUncheckedCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
@@ -58707,6 +61070,7 @@ export namespace Prisma {
     createdAt?: Date | string
     lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
@@ -58746,6 +61110,7 @@ export namespace Prisma {
     lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessUncheckedCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
@@ -58799,6 +61164,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
@@ -58838,6 +61204,7 @@ export namespace Prisma {
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUncheckedUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
@@ -58886,6 +61253,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
@@ -58925,6 +61293,7 @@ export namespace Prisma {
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUncheckedUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
@@ -59017,6 +61386,7 @@ export namespace Prisma {
     createdAt?: Date | string
     lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
@@ -59056,6 +61426,7 @@ export namespace Prisma {
     lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessUncheckedCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
@@ -59132,6 +61503,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
@@ -59171,6 +61543,7 @@ export namespace Prisma {
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUncheckedUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
@@ -59208,6 +61581,7 @@ export namespace Prisma {
     createdAt?: Date | string
     lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
@@ -59247,6 +61621,7 @@ export namespace Prisma {
     lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessUncheckedCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
@@ -59289,6 +61664,7 @@ export namespace Prisma {
     createdAt?: Date | string
     lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
@@ -59328,6 +61704,7 @@ export namespace Prisma {
     lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessUncheckedCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
@@ -59381,6 +61758,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
@@ -59420,6 +61798,7 @@ export namespace Prisma {
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUncheckedUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
@@ -59468,6 +61847,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
@@ -59507,6 +61887,7 @@ export namespace Prisma {
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUncheckedUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
@@ -59544,6 +61925,7 @@ export namespace Prisma {
     createdAt?: Date | string
     lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
@@ -59583,6 +61965,7 @@ export namespace Prisma {
     lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessUncheckedCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
@@ -59636,6 +62019,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
@@ -59675,6 +62059,7 @@ export namespace Prisma {
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUncheckedUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
@@ -59712,6 +62097,7 @@ export namespace Prisma {
     createdAt?: Date | string
     lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
@@ -59751,6 +62137,7 @@ export namespace Prisma {
     lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessUncheckedCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
@@ -59804,6 +62191,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
@@ -59843,6 +62231,7 @@ export namespace Prisma {
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUncheckedUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
@@ -59880,6 +62269,7 @@ export namespace Prisma {
     createdAt?: Date | string
     lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
@@ -59919,6 +62309,7 @@ export namespace Prisma {
     lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessUncheckedCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
@@ -59972,6 +62363,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
@@ -60011,6 +62403,7 @@ export namespace Prisma {
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUncheckedUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
@@ -60048,6 +62441,7 @@ export namespace Prisma {
     createdAt?: Date | string
     lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
@@ -60087,6 +62481,7 @@ export namespace Prisma {
     lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessUncheckedCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
@@ -60140,6 +62535,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
@@ -60179,6 +62575,7 @@ export namespace Prisma {
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUncheckedUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
@@ -60304,6 +62701,7 @@ export namespace Prisma {
     createdAt?: Date | string
     lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
@@ -60343,6 +62741,7 @@ export namespace Prisma {
     lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessUncheckedCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
@@ -60381,6 +62780,7 @@ export namespace Prisma {
     parentAssets?: AssetCreateNestedManyWithoutParentGroupInput
     parentMembers?: MemberCreateNestedManyWithoutParentGroupInput
     parentAccess?: AccessCreateNestedManyWithoutParentGroupInput
+    accountAccessRows?: AccountAccessCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: ApplicationAccessCreateNestedManyWithoutParentGroupInput
     connections?: ConnectionCreateNestedManyWithoutGroupInput
   }
@@ -60392,6 +62792,7 @@ export namespace Prisma {
     parentAssets?: AssetUncheckedCreateNestedManyWithoutParentGroupInput
     parentMembers?: MemberUncheckedCreateNestedManyWithoutParentGroupInput
     parentAccess?: AccessUncheckedCreateNestedManyWithoutParentGroupInput
+    accountAccessRows?: AccountAccessUncheckedCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: ApplicationAccessUncheckedCreateNestedManyWithoutParentGroupInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutGroupInput
   }
@@ -60931,6 +63332,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
@@ -60970,6 +63372,7 @@ export namespace Prisma {
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUncheckedUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
@@ -61014,6 +63417,7 @@ export namespace Prisma {
     parentAssets?: AssetUpdateManyWithoutParentGroupNestedInput
     parentMembers?: MemberUpdateManyWithoutParentGroupNestedInput
     parentAccess?: AccessUpdateManyWithoutParentGroupNestedInput
+    accountAccessRows?: AccountAccessUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: ApplicationAccessUpdateManyWithoutParentGroupNestedInput
     connections?: ConnectionUpdateManyWithoutGroupNestedInput
   }
@@ -61025,6 +63429,7 @@ export namespace Prisma {
     parentAssets?: AssetUncheckedUpdateManyWithoutParentGroupNestedInput
     parentMembers?: MemberUncheckedUpdateManyWithoutParentGroupNestedInput
     parentAccess?: AccessUncheckedUpdateManyWithoutParentGroupNestedInput
+    accountAccessRows?: AccountAccessUncheckedUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: ApplicationAccessUncheckedUpdateManyWithoutParentGroupNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutGroupNestedInput
   }
@@ -61563,6 +63968,7 @@ export namespace Prisma {
     individualProfile: AccountTypeIndividualCreateNestedOneWithoutMemberAccountsInput
     accountAccessRows?: AccessCreateNestedManyWithoutMemberAccountScopeInput
     applicationAccessRows?: ApplicationAccessCreateNestedManyWithoutMemberInput
+    accountSpecificAccessRows?: AccountAccessCreateNestedManyWithoutMemberInput
   }
 
   export type MemberUncheckedCreateWithoutMemberAccessRowsInput = {
@@ -61575,6 +63981,7 @@ export namespace Prisma {
     addedOn: Date | string
     accountAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberAccountScopeInput
     applicationAccessRows?: ApplicationAccessUncheckedCreateNestedManyWithoutMemberInput
+    accountSpecificAccessRows?: AccountAccessUncheckedCreateNestedManyWithoutMemberInput
   }
 
   export type MemberCreateOrConnectWithoutMemberAccessRowsInput = {
@@ -61592,6 +63999,7 @@ export namespace Prisma {
     individualProfile: AccountTypeIndividualCreateNestedOneWithoutMemberAccountsInput
     memberAccessRows?: AccessCreateNestedManyWithoutMemberInput
     applicationAccessRows?: ApplicationAccessCreateNestedManyWithoutMemberInput
+    accountSpecificAccessRows?: AccountAccessCreateNestedManyWithoutMemberInput
   }
 
   export type MemberUncheckedCreateWithoutAccountAccessRowsInput = {
@@ -61604,6 +64012,7 @@ export namespace Prisma {
     addedOn: Date | string
     memberAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberInput
     applicationAccessRows?: ApplicationAccessUncheckedCreateNestedManyWithoutMemberInput
+    accountSpecificAccessRows?: AccountAccessUncheckedCreateNestedManyWithoutMemberInput
   }
 
   export type MemberCreateOrConnectWithoutAccountAccessRowsInput = {
@@ -61622,6 +64031,7 @@ export namespace Prisma {
     createdAt?: Date | string
     lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
@@ -61661,6 +64071,7 @@ export namespace Prisma {
     lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessUncheckedCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
     brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
@@ -61699,6 +64110,7 @@ export namespace Prisma {
     parentGroup: GroupCreateNestedOneWithoutParentAssetsInput
     childAccount?: AccountCreateNestedOneWithoutAssetsInput
     childConnection?: ConnectionCreateNestedOneWithoutAssetsInput
+    accountSpecificAccessRows?: AccountAccessCreateNestedManyWithoutAssetInput
     accountAccessRows?: AccessCreateNestedManyWithoutAssetAccountInput
     connectionAccessRows?: AccessCreateNestedManyWithoutAssetConnectionInput
   }
@@ -61710,6 +64122,7 @@ export namespace Prisma {
     childConnectionId?: string | null
     status?: string
     addedOn?: Date | string
+    accountSpecificAccessRows?: AccountAccessUncheckedCreateNestedManyWithoutAssetInput
     accountAccessRows?: AccessUncheckedCreateNestedManyWithoutAssetAccountInput
     connectionAccessRows?: AccessUncheckedCreateNestedManyWithoutAssetConnectionInput
   }
@@ -61726,6 +64139,7 @@ export namespace Prisma {
     parentGroup: GroupCreateNestedOneWithoutParentAssetsInput
     childAccount?: AccountCreateNestedOneWithoutAssetsInput
     childConnection?: ConnectionCreateNestedOneWithoutAssetsInput
+    accountSpecificAccessRows?: AccountAccessCreateNestedManyWithoutAssetInput
     accessRows?: AccessCreateNestedManyWithoutAssetInput
     connectionAccessRows?: AccessCreateNestedManyWithoutAssetConnectionInput
   }
@@ -61737,6 +64151,7 @@ export namespace Prisma {
     childConnectionId?: string | null
     status?: string
     addedOn?: Date | string
+    accountSpecificAccessRows?: AccountAccessUncheckedCreateNestedManyWithoutAssetInput
     accessRows?: AccessUncheckedCreateNestedManyWithoutAssetInput
     connectionAccessRows?: AccessUncheckedCreateNestedManyWithoutAssetConnectionInput
   }
@@ -61753,6 +64168,7 @@ export namespace Prisma {
     parentGroup: GroupCreateNestedOneWithoutParentAssetsInput
     childAccount?: AccountCreateNestedOneWithoutAssetsInput
     childConnection?: ConnectionCreateNestedOneWithoutAssetsInput
+    accountSpecificAccessRows?: AccountAccessCreateNestedManyWithoutAssetInput
     accessRows?: AccessCreateNestedManyWithoutAssetInput
     accountAccessRows?: AccessCreateNestedManyWithoutAssetAccountInput
   }
@@ -61764,6 +64180,7 @@ export namespace Prisma {
     childConnectionId?: string | null
     status?: string
     addedOn?: Date | string
+    accountSpecificAccessRows?: AccountAccessUncheckedCreateNestedManyWithoutAssetInput
     accessRows?: AccessUncheckedCreateNestedManyWithoutAssetInput
     accountAccessRows?: AccessUncheckedCreateNestedManyWithoutAssetAccountInput
   }
@@ -61779,6 +64196,7 @@ export namespace Prisma {
     madeForAccount?: AccountCreateNestedOneWithoutGroupsMadeForInput
     parentAssets?: AssetCreateNestedManyWithoutParentGroupInput
     parentMembers?: MemberCreateNestedManyWithoutParentGroupInput
+    accountAccessRows?: AccountAccessCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: ApplicationAccessCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationCreateNestedManyWithoutGroupInput
     connections?: ConnectionCreateNestedManyWithoutGroupInput
@@ -61790,6 +64208,7 @@ export namespace Prisma {
     accountId?: string | null
     parentAssets?: AssetUncheckedCreateNestedManyWithoutParentGroupInput
     parentMembers?: MemberUncheckedCreateNestedManyWithoutParentGroupInput
+    accountAccessRows?: AccountAccessUncheckedCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: ApplicationAccessUncheckedCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationUncheckedCreateNestedManyWithoutGroupInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutGroupInput
@@ -61929,6 +64348,7 @@ export namespace Prisma {
     individualProfile?: AccountTypeIndividualUpdateOneRequiredWithoutMemberAccountsNestedInput
     accountAccessRows?: AccessUpdateManyWithoutMemberAccountScopeNestedInput
     applicationAccessRows?: ApplicationAccessUpdateManyWithoutMemberNestedInput
+    accountSpecificAccessRows?: AccountAccessUpdateManyWithoutMemberNestedInput
   }
 
   export type MemberUncheckedUpdateWithoutMemberAccessRowsInput = {
@@ -61941,6 +64361,7 @@ export namespace Prisma {
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     accountAccessRows?: AccessUncheckedUpdateManyWithoutMemberAccountScopeNestedInput
     applicationAccessRows?: ApplicationAccessUncheckedUpdateManyWithoutMemberNestedInput
+    accountSpecificAccessRows?: AccountAccessUncheckedUpdateManyWithoutMemberNestedInput
   }
 
   export type MemberUpsertWithoutAccountAccessRowsInput = {
@@ -61964,6 +64385,7 @@ export namespace Prisma {
     individualProfile?: AccountTypeIndividualUpdateOneRequiredWithoutMemberAccountsNestedInput
     memberAccessRows?: AccessUpdateManyWithoutMemberNestedInput
     applicationAccessRows?: ApplicationAccessUpdateManyWithoutMemberNestedInput
+    accountSpecificAccessRows?: AccountAccessUpdateManyWithoutMemberNestedInput
   }
 
   export type MemberUncheckedUpdateWithoutAccountAccessRowsInput = {
@@ -61976,6 +64398,7 @@ export namespace Prisma {
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     memberAccessRows?: AccessUncheckedUpdateManyWithoutMemberNestedInput
     applicationAccessRows?: ApplicationAccessUncheckedUpdateManyWithoutMemberNestedInput
+    accountSpecificAccessRows?: AccountAccessUncheckedUpdateManyWithoutMemberNestedInput
   }
 
   export type AccountUpsertWithoutAccessAsMemberInput = {
@@ -62000,6 +64423,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
@@ -62039,6 +64463,7 @@ export namespace Prisma {
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUncheckedUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
     brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
@@ -62083,6 +64508,7 @@ export namespace Prisma {
     parentGroup?: GroupUpdateOneRequiredWithoutParentAssetsNestedInput
     childAccount?: AccountUpdateOneWithoutAssetsNestedInput
     childConnection?: ConnectionUpdateOneWithoutAssetsNestedInput
+    accountSpecificAccessRows?: AccountAccessUpdateManyWithoutAssetNestedInput
     accountAccessRows?: AccessUpdateManyWithoutAssetAccountNestedInput
     connectionAccessRows?: AccessUpdateManyWithoutAssetConnectionNestedInput
   }
@@ -62094,6 +64520,7 @@ export namespace Prisma {
     childConnectionId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    accountSpecificAccessRows?: AccountAccessUncheckedUpdateManyWithoutAssetNestedInput
     accountAccessRows?: AccessUncheckedUpdateManyWithoutAssetAccountNestedInput
     connectionAccessRows?: AccessUncheckedUpdateManyWithoutAssetConnectionNestedInput
   }
@@ -62116,6 +64543,7 @@ export namespace Prisma {
     parentGroup?: GroupUpdateOneRequiredWithoutParentAssetsNestedInput
     childAccount?: AccountUpdateOneWithoutAssetsNestedInput
     childConnection?: ConnectionUpdateOneWithoutAssetsNestedInput
+    accountSpecificAccessRows?: AccountAccessUpdateManyWithoutAssetNestedInput
     accessRows?: AccessUpdateManyWithoutAssetNestedInput
     connectionAccessRows?: AccessUpdateManyWithoutAssetConnectionNestedInput
   }
@@ -62127,6 +64555,7 @@ export namespace Prisma {
     childConnectionId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    accountSpecificAccessRows?: AccountAccessUncheckedUpdateManyWithoutAssetNestedInput
     accessRows?: AccessUncheckedUpdateManyWithoutAssetNestedInput
     connectionAccessRows?: AccessUncheckedUpdateManyWithoutAssetConnectionNestedInput
   }
@@ -62149,6 +64578,7 @@ export namespace Prisma {
     parentGroup?: GroupUpdateOneRequiredWithoutParentAssetsNestedInput
     childAccount?: AccountUpdateOneWithoutAssetsNestedInput
     childConnection?: ConnectionUpdateOneWithoutAssetsNestedInput
+    accountSpecificAccessRows?: AccountAccessUpdateManyWithoutAssetNestedInput
     accessRows?: AccessUpdateManyWithoutAssetNestedInput
     accountAccessRows?: AccessUpdateManyWithoutAssetAccountNestedInput
   }
@@ -62160,6 +64590,7 @@ export namespace Prisma {
     childConnectionId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    accountSpecificAccessRows?: AccountAccessUncheckedUpdateManyWithoutAssetNestedInput
     accessRows?: AccessUncheckedUpdateManyWithoutAssetNestedInput
     accountAccessRows?: AccessUncheckedUpdateManyWithoutAssetAccountNestedInput
   }
@@ -62181,6 +64612,7 @@ export namespace Prisma {
     madeForAccount?: AccountUpdateOneWithoutGroupsMadeForNestedInput
     parentAssets?: AssetUpdateManyWithoutParentGroupNestedInput
     parentMembers?: MemberUpdateManyWithoutParentGroupNestedInput
+    accountAccessRows?: AccountAccessUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: ApplicationAccessUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUpdateManyWithoutGroupNestedInput
     connections?: ConnectionUpdateManyWithoutGroupNestedInput
@@ -62192,6 +64624,7 @@ export namespace Prisma {
     accountId?: NullableStringFieldUpdateOperationsInput | string | null
     parentAssets?: AssetUncheckedUpdateManyWithoutParentGroupNestedInput
     parentMembers?: MemberUncheckedUpdateManyWithoutParentGroupNestedInput
+    accountAccessRows?: AccountAccessUncheckedUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: ApplicationAccessUncheckedUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUncheckedUpdateManyWithoutGroupNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutGroupNestedInput
@@ -62317,6 +64750,438 @@ export namespace Prisma {
     devLogs?: ApplicationDevlogUncheckedUpdateManyWithoutApplicationNestedInput
   }
 
+  export type AssetCreateWithoutAccountSpecificAccessRowsInput = {
+    id?: string
+    status?: string
+    addedOn?: Date | string
+    parentGroup: GroupCreateNestedOneWithoutParentAssetsInput
+    childAccount?: AccountCreateNestedOneWithoutAssetsInput
+    childConnection?: ConnectionCreateNestedOneWithoutAssetsInput
+    accessRows?: AccessCreateNestedManyWithoutAssetInput
+    accountAccessRows?: AccessCreateNestedManyWithoutAssetAccountInput
+    connectionAccessRows?: AccessCreateNestedManyWithoutAssetConnectionInput
+  }
+
+  export type AssetUncheckedCreateWithoutAccountSpecificAccessRowsInput = {
+    id?: string
+    parentAccountId: string
+    childAccountId?: string | null
+    childConnectionId?: string | null
+    status?: string
+    addedOn?: Date | string
+    accessRows?: AccessUncheckedCreateNestedManyWithoutAssetInput
+    accountAccessRows?: AccessUncheckedCreateNestedManyWithoutAssetAccountInput
+    connectionAccessRows?: AccessUncheckedCreateNestedManyWithoutAssetConnectionInput
+  }
+
+  export type AssetCreateOrConnectWithoutAccountSpecificAccessRowsInput = {
+    where: AssetWhereUniqueInput
+    create: XOR<AssetCreateWithoutAccountSpecificAccessRowsInput, AssetUncheckedCreateWithoutAccountSpecificAccessRowsInput>
+  }
+
+  export type AccountCreateWithoutAccountAccessAssetsInput = {
+    id?: string
+    displayName?: string | null
+    accountType?: string
+    displayImage?: string | null
+    status?: string | null
+    isVerified?: boolean
+    details?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    lastActive: Date | string
+    assets?: AssetCreateNestedManyWithoutChildAccountInput
+    groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
+    accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
+    developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
+    brandProfile?: AccountTypeBrandCreateNestedOneWithoutAccountInput
+    individualProfile?: AccountTypeIndividualCreateNestedOneWithoutAccountInput
+    connections?: ConnectionCreateNestedManyWithoutAccountInput
+    authMethods?: AuthnMethodCreateNestedManyWithoutAccountInput
+    sessions?: AuthnSessionCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityCreateNestedManyWithoutActorAccountInput
+    contacts?: ContactCreateNestedManyWithoutAccountInput
+    neupIds?: NeupIdCreateNestedManyWithoutAccountInput
+    notifications?: NotificationCreateNestedManyWithoutAccountInput
+    familyMembers?: FamilyMemberCreateNestedManyWithoutMemberInput
+    verificationActions?: VerificationCreateNestedManyWithoutDoneByAccountInput
+    permits?: PermitCreateNestedManyWithoutAccountInput
+    permitTargets?: PermitCreateNestedManyWithoutTargetAccountInput
+    linkedAccount?: AccountCreateNestedOneWithoutLinkedFromInput
+    linkedFrom?: AccountCreateNestedManyWithoutLinkedAccountInput
+    connectedLinkedAccounts?: IntegrationCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationCreateNestedManyWithoutOwnerAccountInput
+    resources?: ResourceCreateNestedManyWithoutAccountInput
+    uploadedResources?: ResourceCreateNestedManyWithoutUploaderInput
+    receivedRequests?: RequestCreateNestedManyWithoutRecipientInput
+    sentRequests?: RequestCreateNestedManyWithoutSenderInput
+    verifications?: VerificationCreateNestedManyWithoutAccountInput
+  }
+
+  export type AccountUncheckedCreateWithoutAccountAccessAssetsInput = {
+    id?: string
+    displayName?: string | null
+    accountType?: string
+    displayImage?: string | null
+    status?: string | null
+    isVerified?: boolean
+    details?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    lastActive: Date | string
+    linkedAccountId?: string | null
+    assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
+    groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
+    accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
+    developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
+    brandProfile?: AccountTypeBrandUncheckedCreateNestedOneWithoutAccountInput
+    individualProfile?: AccountTypeIndividualUncheckedCreateNestedOneWithoutAccountInput
+    connections?: ConnectionUncheckedCreateNestedManyWithoutAccountInput
+    authMethods?: AuthnMethodUncheckedCreateNestedManyWithoutAccountInput
+    sessions?: AuthnSessionUncheckedCreateNestedManyWithoutAccountInput
+    activitiesAsTarget?: ActivityUncheckedCreateNestedManyWithoutTargetAccountInput
+    activitiesAsActor?: ActivityUncheckedCreateNestedManyWithoutActorAccountInput
+    contacts?: ContactUncheckedCreateNestedManyWithoutAccountInput
+    neupIds?: NeupIdUncheckedCreateNestedManyWithoutAccountInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
+    familyMembers?: FamilyMemberUncheckedCreateNestedManyWithoutMemberInput
+    verificationActions?: VerificationUncheckedCreateNestedManyWithoutDoneByAccountInput
+    permits?: PermitUncheckedCreateNestedManyWithoutAccountInput
+    permitTargets?: PermitUncheckedCreateNestedManyWithoutTargetAccountInput
+    linkedFrom?: AccountUncheckedCreateNestedManyWithoutLinkedAccountInput
+    connectedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutConnectedByAccountInput
+    ownedLinkedAccounts?: IntegrationUncheckedCreateNestedManyWithoutOwnerAccountInput
+    resources?: ResourceUncheckedCreateNestedManyWithoutAccountInput
+    uploadedResources?: ResourceUncheckedCreateNestedManyWithoutUploaderInput
+    receivedRequests?: RequestUncheckedCreateNestedManyWithoutRecipientInput
+    sentRequests?: RequestUncheckedCreateNestedManyWithoutSenderInput
+    verifications?: VerificationUncheckedCreateNestedManyWithoutAccountInput
+  }
+
+  export type AccountCreateOrConnectWithoutAccountAccessAssetsInput = {
+    where: AccountWhereUniqueInput
+    create: XOR<AccountCreateWithoutAccountAccessAssetsInput, AccountUncheckedCreateWithoutAccountAccessAssetsInput>
+  }
+
+  export type MemberCreateWithoutAccountSpecificAccessRowsInput = {
+    id?: string
+    status: $Enums.MemberStatus
+    details: JsonNullValueInput | InputJsonValue
+    role: $Enums.MemberRole
+    addedOn: Date | string
+    parentGroup: GroupCreateNestedOneWithoutParentMembersInput
+    individualProfile: AccountTypeIndividualCreateNestedOneWithoutMemberAccountsInput
+    accountAccessRows?: AccessCreateNestedManyWithoutMemberAccountScopeInput
+    memberAccessRows?: AccessCreateNestedManyWithoutMemberInput
+    applicationAccessRows?: ApplicationAccessCreateNestedManyWithoutMemberInput
+  }
+
+  export type MemberUncheckedCreateWithoutAccountSpecificAccessRowsInput = {
+    id?: string
+    parentAccountId: string
+    accountId: string
+    status: $Enums.MemberStatus
+    details: JsonNullValueInput | InputJsonValue
+    role: $Enums.MemberRole
+    addedOn: Date | string
+    accountAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberAccountScopeInput
+    memberAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberInput
+    applicationAccessRows?: ApplicationAccessUncheckedCreateNestedManyWithoutMemberInput
+  }
+
+  export type MemberCreateOrConnectWithoutAccountSpecificAccessRowsInput = {
+    where: MemberWhereUniqueInput
+    create: XOR<MemberCreateWithoutAccountSpecificAccessRowsInput, MemberUncheckedCreateWithoutAccountSpecificAccessRowsInput>
+  }
+
+  export type AccountTypeIndividualCreateWithoutAccountAccessRowsInput = {
+    firstName?: string | null
+    middleName?: string | null
+    lastName?: string | null
+    dateOfBirth?: Date | string | null
+    countryOfResidence?: string | null
+    details?: NullableJsonNullValueInput | InputJsonValue
+    roleId?: string | null
+    account: AccountCreateNestedOneWithoutIndividualProfileInput
+    memberAccounts?: MemberCreateNestedManyWithoutIndividualProfileInput
+  }
+
+  export type AccountTypeIndividualUncheckedCreateWithoutAccountAccessRowsInput = {
+    accountId: string
+    firstName?: string | null
+    middleName?: string | null
+    lastName?: string | null
+    dateOfBirth?: Date | string | null
+    countryOfResidence?: string | null
+    details?: NullableJsonNullValueInput | InputJsonValue
+    roleId?: string | null
+    memberAccounts?: MemberUncheckedCreateNestedManyWithoutIndividualProfileInput
+  }
+
+  export type AccountTypeIndividualCreateOrConnectWithoutAccountAccessRowsInput = {
+    where: AccountTypeIndividualWhereUniqueInput
+    create: XOR<AccountTypeIndividualCreateWithoutAccountAccessRowsInput, AccountTypeIndividualUncheckedCreateWithoutAccountAccessRowsInput>
+  }
+
+  export type GroupCreateWithoutAccountAccessRowsInput = {
+    id?: string
+    type: $Enums.GroupType
+    madeForAccount?: AccountCreateNestedOneWithoutGroupsMadeForInput
+    parentAssets?: AssetCreateNestedManyWithoutParentGroupInput
+    parentMembers?: MemberCreateNestedManyWithoutParentGroupInput
+    parentAccess?: AccessCreateNestedManyWithoutParentGroupInput
+    applicationAccessRows?: ApplicationAccessCreateNestedManyWithoutParentGroupInput
+    applications?: ApplicationCreateNestedManyWithoutGroupInput
+    connections?: ConnectionCreateNestedManyWithoutGroupInput
+  }
+
+  export type GroupUncheckedCreateWithoutAccountAccessRowsInput = {
+    id?: string
+    type: $Enums.GroupType
+    accountId?: string | null
+    parentAssets?: AssetUncheckedCreateNestedManyWithoutParentGroupInput
+    parentMembers?: MemberUncheckedCreateNestedManyWithoutParentGroupInput
+    parentAccess?: AccessUncheckedCreateNestedManyWithoutParentGroupInput
+    applicationAccessRows?: ApplicationAccessUncheckedCreateNestedManyWithoutParentGroupInput
+    applications?: ApplicationUncheckedCreateNestedManyWithoutGroupInput
+    connections?: ConnectionUncheckedCreateNestedManyWithoutGroupInput
+  }
+
+  export type GroupCreateOrConnectWithoutAccountAccessRowsInput = {
+    where: GroupWhereUniqueInput
+    create: XOR<GroupCreateWithoutAccountAccessRowsInput, GroupUncheckedCreateWithoutAccountAccessRowsInput>
+  }
+
+  export type AssetUpsertWithoutAccountSpecificAccessRowsInput = {
+    update: XOR<AssetUpdateWithoutAccountSpecificAccessRowsInput, AssetUncheckedUpdateWithoutAccountSpecificAccessRowsInput>
+    create: XOR<AssetCreateWithoutAccountSpecificAccessRowsInput, AssetUncheckedCreateWithoutAccountSpecificAccessRowsInput>
+    where?: AssetWhereInput
+  }
+
+  export type AssetUpdateToOneWithWhereWithoutAccountSpecificAccessRowsInput = {
+    where?: AssetWhereInput
+    data: XOR<AssetUpdateWithoutAccountSpecificAccessRowsInput, AssetUncheckedUpdateWithoutAccountSpecificAccessRowsInput>
+  }
+
+  export type AssetUpdateWithoutAccountSpecificAccessRowsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    parentGroup?: GroupUpdateOneRequiredWithoutParentAssetsNestedInput
+    childAccount?: AccountUpdateOneWithoutAssetsNestedInput
+    childConnection?: ConnectionUpdateOneWithoutAssetsNestedInput
+    accessRows?: AccessUpdateManyWithoutAssetNestedInput
+    accountAccessRows?: AccessUpdateManyWithoutAssetAccountNestedInput
+    connectionAccessRows?: AccessUpdateManyWithoutAssetConnectionNestedInput
+  }
+
+  export type AssetUncheckedUpdateWithoutAccountSpecificAccessRowsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    parentAccountId?: StringFieldUpdateOperationsInput | string
+    childAccountId?: NullableStringFieldUpdateOperationsInput | string | null
+    childConnectionId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    accessRows?: AccessUncheckedUpdateManyWithoutAssetNestedInput
+    accountAccessRows?: AccessUncheckedUpdateManyWithoutAssetAccountNestedInput
+    connectionAccessRows?: AccessUncheckedUpdateManyWithoutAssetConnectionNestedInput
+  }
+
+  export type AccountUpsertWithoutAccountAccessAssetsInput = {
+    update: XOR<AccountUpdateWithoutAccountAccessAssetsInput, AccountUncheckedUpdateWithoutAccountAccessAssetsInput>
+    create: XOR<AccountCreateWithoutAccountAccessAssetsInput, AccountUncheckedCreateWithoutAccountAccessAssetsInput>
+    where?: AccountWhereInput
+  }
+
+  export type AccountUpdateToOneWithWhereWithoutAccountAccessAssetsInput = {
+    where?: AccountWhereInput
+    data: XOR<AccountUpdateWithoutAccountAccessAssetsInput, AccountUncheckedUpdateWithoutAccountAccessAssetsInput>
+  }
+
+  export type AccountUpdateWithoutAccountAccessAssetsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: NullableStringFieldUpdateOperationsInput | string | null
+    accountType?: StringFieldUpdateOperationsInput | string
+    displayImage?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    details?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
+    assets?: AssetUpdateManyWithoutChildAccountNestedInput
+    groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
+    accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
+    developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
+    brandProfile?: AccountTypeBrandUpdateOneWithoutAccountNestedInput
+    individualProfile?: AccountTypeIndividualUpdateOneWithoutAccountNestedInput
+    connections?: ConnectionUpdateManyWithoutAccountNestedInput
+    authMethods?: AuthnMethodUpdateManyWithoutAccountNestedInput
+    sessions?: AuthnSessionUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUpdateManyWithoutActorAccountNestedInput
+    contacts?: ContactUpdateManyWithoutAccountNestedInput
+    neupIds?: NeupIdUpdateManyWithoutAccountNestedInput
+    notifications?: NotificationUpdateManyWithoutAccountNestedInput
+    familyMembers?: FamilyMemberUpdateManyWithoutMemberNestedInput
+    verificationActions?: VerificationUpdateManyWithoutDoneByAccountNestedInput
+    permits?: PermitUpdateManyWithoutAccountNestedInput
+    permitTargets?: PermitUpdateManyWithoutTargetAccountNestedInput
+    linkedAccount?: AccountUpdateOneWithoutLinkedFromNestedInput
+    linkedFrom?: AccountUpdateManyWithoutLinkedAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUpdateManyWithoutOwnerAccountNestedInput
+    resources?: ResourceUpdateManyWithoutAccountNestedInput
+    uploadedResources?: ResourceUpdateManyWithoutUploaderNestedInput
+    receivedRequests?: RequestUpdateManyWithoutRecipientNestedInput
+    sentRequests?: RequestUpdateManyWithoutSenderNestedInput
+    verifications?: VerificationUpdateManyWithoutAccountNestedInput
+  }
+
+  export type AccountUncheckedUpdateWithoutAccountAccessAssetsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    displayName?: NullableStringFieldUpdateOperationsInput | string | null
+    accountType?: StringFieldUpdateOperationsInput | string
+    displayImage?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    details?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
+    linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
+    assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
+    groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
+    accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
+    developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
+    brandProfile?: AccountTypeBrandUncheckedUpdateOneWithoutAccountNestedInput
+    individualProfile?: AccountTypeIndividualUncheckedUpdateOneWithoutAccountNestedInput
+    connections?: ConnectionUncheckedUpdateManyWithoutAccountNestedInput
+    authMethods?: AuthnMethodUncheckedUpdateManyWithoutAccountNestedInput
+    sessions?: AuthnSessionUncheckedUpdateManyWithoutAccountNestedInput
+    activitiesAsTarget?: ActivityUncheckedUpdateManyWithoutTargetAccountNestedInput
+    activitiesAsActor?: ActivityUncheckedUpdateManyWithoutActorAccountNestedInput
+    contacts?: ContactUncheckedUpdateManyWithoutAccountNestedInput
+    neupIds?: NeupIdUncheckedUpdateManyWithoutAccountNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
+    familyMembers?: FamilyMemberUncheckedUpdateManyWithoutMemberNestedInput
+    verificationActions?: VerificationUncheckedUpdateManyWithoutDoneByAccountNestedInput
+    permits?: PermitUncheckedUpdateManyWithoutAccountNestedInput
+    permitTargets?: PermitUncheckedUpdateManyWithoutTargetAccountNestedInput
+    linkedFrom?: AccountUncheckedUpdateManyWithoutLinkedAccountNestedInput
+    connectedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutConnectedByAccountNestedInput
+    ownedLinkedAccounts?: IntegrationUncheckedUpdateManyWithoutOwnerAccountNestedInput
+    resources?: ResourceUncheckedUpdateManyWithoutAccountNestedInput
+    uploadedResources?: ResourceUncheckedUpdateManyWithoutUploaderNestedInput
+    receivedRequests?: RequestUncheckedUpdateManyWithoutRecipientNestedInput
+    sentRequests?: RequestUncheckedUpdateManyWithoutSenderNestedInput
+    verifications?: VerificationUncheckedUpdateManyWithoutAccountNestedInput
+  }
+
+  export type MemberUpsertWithoutAccountSpecificAccessRowsInput = {
+    update: XOR<MemberUpdateWithoutAccountSpecificAccessRowsInput, MemberUncheckedUpdateWithoutAccountSpecificAccessRowsInput>
+    create: XOR<MemberCreateWithoutAccountSpecificAccessRowsInput, MemberUncheckedCreateWithoutAccountSpecificAccessRowsInput>
+    where?: MemberWhereInput
+  }
+
+  export type MemberUpdateToOneWithWhereWithoutAccountSpecificAccessRowsInput = {
+    where?: MemberWhereInput
+    data: XOR<MemberUpdateWithoutAccountSpecificAccessRowsInput, MemberUncheckedUpdateWithoutAccountSpecificAccessRowsInput>
+  }
+
+  export type MemberUpdateWithoutAccountSpecificAccessRowsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumMemberStatusFieldUpdateOperationsInput | $Enums.MemberStatus
+    details?: JsonNullValueInput | InputJsonValue
+    role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
+    addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    parentGroup?: GroupUpdateOneRequiredWithoutParentMembersNestedInput
+    individualProfile?: AccountTypeIndividualUpdateOneRequiredWithoutMemberAccountsNestedInput
+    accountAccessRows?: AccessUpdateManyWithoutMemberAccountScopeNestedInput
+    memberAccessRows?: AccessUpdateManyWithoutMemberNestedInput
+    applicationAccessRows?: ApplicationAccessUpdateManyWithoutMemberNestedInput
+  }
+
+  export type MemberUncheckedUpdateWithoutAccountSpecificAccessRowsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    parentAccountId?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    status?: EnumMemberStatusFieldUpdateOperationsInput | $Enums.MemberStatus
+    details?: JsonNullValueInput | InputJsonValue
+    role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
+    addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    accountAccessRows?: AccessUncheckedUpdateManyWithoutMemberAccountScopeNestedInput
+    memberAccessRows?: AccessUncheckedUpdateManyWithoutMemberNestedInput
+    applicationAccessRows?: ApplicationAccessUncheckedUpdateManyWithoutMemberNestedInput
+  }
+
+  export type AccountTypeIndividualUpsertWithoutAccountAccessRowsInput = {
+    update: XOR<AccountTypeIndividualUpdateWithoutAccountAccessRowsInput, AccountTypeIndividualUncheckedUpdateWithoutAccountAccessRowsInput>
+    create: XOR<AccountTypeIndividualCreateWithoutAccountAccessRowsInput, AccountTypeIndividualUncheckedCreateWithoutAccountAccessRowsInput>
+    where?: AccountTypeIndividualWhereInput
+  }
+
+  export type AccountTypeIndividualUpdateToOneWithWhereWithoutAccountAccessRowsInput = {
+    where?: AccountTypeIndividualWhereInput
+    data: XOR<AccountTypeIndividualUpdateWithoutAccountAccessRowsInput, AccountTypeIndividualUncheckedUpdateWithoutAccountAccessRowsInput>
+  }
+
+  export type AccountTypeIndividualUpdateWithoutAccountAccessRowsInput = {
+    firstName?: NullableStringFieldUpdateOperationsInput | string | null
+    middleName?: NullableStringFieldUpdateOperationsInput | string | null
+    lastName?: NullableStringFieldUpdateOperationsInput | string | null
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    countryOfResidence?: NullableStringFieldUpdateOperationsInput | string | null
+    details?: NullableJsonNullValueInput | InputJsonValue
+    roleId?: NullableStringFieldUpdateOperationsInput | string | null
+    account?: AccountUpdateOneRequiredWithoutIndividualProfileNestedInput
+    memberAccounts?: MemberUpdateManyWithoutIndividualProfileNestedInput
+  }
+
+  export type AccountTypeIndividualUncheckedUpdateWithoutAccountAccessRowsInput = {
+    accountId?: StringFieldUpdateOperationsInput | string
+    firstName?: NullableStringFieldUpdateOperationsInput | string | null
+    middleName?: NullableStringFieldUpdateOperationsInput | string | null
+    lastName?: NullableStringFieldUpdateOperationsInput | string | null
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    countryOfResidence?: NullableStringFieldUpdateOperationsInput | string | null
+    details?: NullableJsonNullValueInput | InputJsonValue
+    roleId?: NullableStringFieldUpdateOperationsInput | string | null
+    memberAccounts?: MemberUncheckedUpdateManyWithoutIndividualProfileNestedInput
+  }
+
+  export type GroupUpsertWithoutAccountAccessRowsInput = {
+    update: XOR<GroupUpdateWithoutAccountAccessRowsInput, GroupUncheckedUpdateWithoutAccountAccessRowsInput>
+    create: XOR<GroupCreateWithoutAccountAccessRowsInput, GroupUncheckedCreateWithoutAccountAccessRowsInput>
+    where?: GroupWhereInput
+  }
+
+  export type GroupUpdateToOneWithWhereWithoutAccountAccessRowsInput = {
+    where?: GroupWhereInput
+    data: XOR<GroupUpdateWithoutAccountAccessRowsInput, GroupUncheckedUpdateWithoutAccountAccessRowsInput>
+  }
+
+  export type GroupUpdateWithoutAccountAccessRowsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumGroupTypeFieldUpdateOperationsInput | $Enums.GroupType
+    madeForAccount?: AccountUpdateOneWithoutGroupsMadeForNestedInput
+    parentAssets?: AssetUpdateManyWithoutParentGroupNestedInput
+    parentMembers?: MemberUpdateManyWithoutParentGroupNestedInput
+    parentAccess?: AccessUpdateManyWithoutParentGroupNestedInput
+    applicationAccessRows?: ApplicationAccessUpdateManyWithoutParentGroupNestedInput
+    applications?: ApplicationUpdateManyWithoutGroupNestedInput
+    connections?: ConnectionUpdateManyWithoutGroupNestedInput
+  }
+
+  export type GroupUncheckedUpdateWithoutAccountAccessRowsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: EnumGroupTypeFieldUpdateOperationsInput | $Enums.GroupType
+    accountId?: NullableStringFieldUpdateOperationsInput | string | null
+    parentAssets?: AssetUncheckedUpdateManyWithoutParentGroupNestedInput
+    parentMembers?: MemberUncheckedUpdateManyWithoutParentGroupNestedInput
+    parentAccess?: AccessUncheckedUpdateManyWithoutParentGroupNestedInput
+    applicationAccessRows?: ApplicationAccessUncheckedUpdateManyWithoutParentGroupNestedInput
+    applications?: ApplicationUncheckedUpdateManyWithoutGroupNestedInput
+    connections?: ConnectionUncheckedUpdateManyWithoutGroupNestedInput
+  }
+
   export type ApplicationCreateWithoutAccessAssignmentsInput = {
     id: string
     name: string
@@ -62394,6 +65259,7 @@ export namespace Prisma {
     individualProfile: AccountTypeIndividualCreateNestedOneWithoutMemberAccountsInput
     accountAccessRows?: AccessCreateNestedManyWithoutMemberAccountScopeInput
     memberAccessRows?: AccessCreateNestedManyWithoutMemberInput
+    accountSpecificAccessRows?: AccountAccessCreateNestedManyWithoutMemberInput
   }
 
   export type MemberUncheckedCreateWithoutApplicationAccessRowsInput = {
@@ -62406,6 +65272,7 @@ export namespace Prisma {
     addedOn: Date | string
     accountAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberAccountScopeInput
     memberAccessRows?: AccessUncheckedCreateNestedManyWithoutMemberInput
+    accountSpecificAccessRows?: AccountAccessUncheckedCreateNestedManyWithoutMemberInput
   }
 
   export type MemberCreateOrConnectWithoutApplicationAccessRowsInput = {
@@ -62420,6 +65287,7 @@ export namespace Prisma {
     parentAssets?: AssetCreateNestedManyWithoutParentGroupInput
     parentMembers?: MemberCreateNestedManyWithoutParentGroupInput
     parentAccess?: AccessCreateNestedManyWithoutParentGroupInput
+    accountAccessRows?: AccountAccessCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationCreateNestedManyWithoutGroupInput
     connections?: ConnectionCreateNestedManyWithoutGroupInput
   }
@@ -62431,6 +65299,7 @@ export namespace Prisma {
     parentAssets?: AssetUncheckedCreateNestedManyWithoutParentGroupInput
     parentMembers?: MemberUncheckedCreateNestedManyWithoutParentGroupInput
     parentAccess?: AccessUncheckedCreateNestedManyWithoutParentGroupInput
+    accountAccessRows?: AccountAccessUncheckedCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationUncheckedCreateNestedManyWithoutGroupInput
     connections?: ConnectionUncheckedCreateNestedManyWithoutGroupInput
   }
@@ -62575,6 +65444,7 @@ export namespace Prisma {
     individualProfile?: AccountTypeIndividualUpdateOneRequiredWithoutMemberAccountsNestedInput
     accountAccessRows?: AccessUpdateManyWithoutMemberAccountScopeNestedInput
     memberAccessRows?: AccessUpdateManyWithoutMemberNestedInput
+    accountSpecificAccessRows?: AccountAccessUpdateManyWithoutMemberNestedInput
   }
 
   export type MemberUncheckedUpdateWithoutApplicationAccessRowsInput = {
@@ -62587,6 +65457,7 @@ export namespace Prisma {
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     accountAccessRows?: AccessUncheckedUpdateManyWithoutMemberAccountScopeNestedInput
     memberAccessRows?: AccessUncheckedUpdateManyWithoutMemberNestedInput
+    accountSpecificAccessRows?: AccountAccessUncheckedUpdateManyWithoutMemberNestedInput
   }
 
   export type GroupUpsertWithoutApplicationAccessRowsInput = {
@@ -62607,6 +65478,7 @@ export namespace Prisma {
     parentAssets?: AssetUpdateManyWithoutParentGroupNestedInput
     parentMembers?: MemberUpdateManyWithoutParentGroupNestedInput
     parentAccess?: AccessUpdateManyWithoutParentGroupNestedInput
+    accountAccessRows?: AccountAccessUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUpdateManyWithoutGroupNestedInput
     connections?: ConnectionUpdateManyWithoutGroupNestedInput
   }
@@ -62618,6 +65490,7 @@ export namespace Prisma {
     parentAssets?: AssetUncheckedUpdateManyWithoutParentGroupNestedInput
     parentMembers?: MemberUncheckedUpdateManyWithoutParentGroupNestedInput
     parentAccess?: AccessUncheckedUpdateManyWithoutParentGroupNestedInput
+    accountAccessRows?: AccountAccessUncheckedUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUncheckedUpdateManyWithoutGroupNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutGroupNestedInput
   }
@@ -62680,6 +65553,7 @@ export namespace Prisma {
     createdAt?: Date | string
     lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
@@ -62719,6 +65593,7 @@ export namespace Prisma {
     lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessUncheckedCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
@@ -62824,6 +65699,7 @@ export namespace Prisma {
     parentAssets?: AssetCreateNestedManyWithoutParentGroupInput
     parentMembers?: MemberCreateNestedManyWithoutParentGroupInput
     parentAccess?: AccessCreateNestedManyWithoutParentGroupInput
+    accountAccessRows?: AccountAccessCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: ApplicationAccessCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationCreateNestedManyWithoutGroupInput
   }
@@ -62835,6 +65711,7 @@ export namespace Prisma {
     parentAssets?: AssetUncheckedCreateNestedManyWithoutParentGroupInput
     parentMembers?: MemberUncheckedCreateNestedManyWithoutParentGroupInput
     parentAccess?: AccessUncheckedCreateNestedManyWithoutParentGroupInput
+    accountAccessRows?: AccountAccessUncheckedCreateNestedManyWithoutParentGroupInput
     applicationAccessRows?: ApplicationAccessUncheckedCreateNestedManyWithoutParentGroupInput
     applications?: ApplicationUncheckedCreateNestedManyWithoutGroupInput
   }
@@ -62850,6 +65727,7 @@ export namespace Prisma {
     addedOn?: Date | string
     parentGroup: GroupCreateNestedOneWithoutParentAssetsInput
     childAccount?: AccountCreateNestedOneWithoutAssetsInput
+    accountSpecificAccessRows?: AccountAccessCreateNestedManyWithoutAssetInput
     accessRows?: AccessCreateNestedManyWithoutAssetInput
     accountAccessRows?: AccessCreateNestedManyWithoutAssetAccountInput
     connectionAccessRows?: AccessCreateNestedManyWithoutAssetConnectionInput
@@ -62861,6 +65739,7 @@ export namespace Prisma {
     childAccountId?: string | null
     status?: string
     addedOn?: Date | string
+    accountSpecificAccessRows?: AccountAccessUncheckedCreateNestedManyWithoutAssetInput
     accessRows?: AccessUncheckedCreateNestedManyWithoutAssetInput
     accountAccessRows?: AccessUncheckedCreateNestedManyWithoutAssetAccountInput
     connectionAccessRows?: AccessUncheckedCreateNestedManyWithoutAssetConnectionInput
@@ -62898,6 +65777,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
@@ -62937,6 +65817,7 @@ export namespace Prisma {
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUncheckedUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
@@ -63054,6 +65935,7 @@ export namespace Prisma {
     parentAssets?: AssetUpdateManyWithoutParentGroupNestedInput
     parentMembers?: MemberUpdateManyWithoutParentGroupNestedInput
     parentAccess?: AccessUpdateManyWithoutParentGroupNestedInput
+    accountAccessRows?: AccountAccessUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: ApplicationAccessUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUpdateManyWithoutGroupNestedInput
   }
@@ -63065,6 +65947,7 @@ export namespace Prisma {
     parentAssets?: AssetUncheckedUpdateManyWithoutParentGroupNestedInput
     parentMembers?: MemberUncheckedUpdateManyWithoutParentGroupNestedInput
     parentAccess?: AccessUncheckedUpdateManyWithoutParentGroupNestedInput
+    accountAccessRows?: AccountAccessUncheckedUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: ApplicationAccessUncheckedUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUncheckedUpdateManyWithoutGroupNestedInput
   }
@@ -64100,6 +66983,7 @@ export namespace Prisma {
     createdAt?: Date | string
     lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
@@ -64139,6 +67023,7 @@ export namespace Prisma {
     lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessUncheckedCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
@@ -64181,6 +67066,7 @@ export namespace Prisma {
     createdAt?: Date | string
     lastActive: Date | string
     assets?: AssetCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationCreateNestedManyWithoutDeveloperAccountInput
@@ -64220,6 +67106,7 @@ export namespace Prisma {
     lastActive: Date | string
     linkedAccountId?: string | null
     assets?: AssetUncheckedCreateNestedManyWithoutChildAccountInput
+    accountAccessAssets?: AccountAccessUncheckedCreateNestedManyWithoutAssetAccountInput
     groupsMadeFor?: GroupUncheckedCreateNestedManyWithoutMadeForAccountInput
     accessAsMember?: AccessUncheckedCreateNestedManyWithoutMemberAccountInput
     developedApplications?: ApplicationUncheckedCreateNestedManyWithoutDeveloperAccountInput
@@ -64273,6 +67160,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
@@ -64312,6 +67200,7 @@ export namespace Prisma {
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUncheckedUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
@@ -64360,6 +67249,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
@@ -64399,6 +67289,7 @@ export namespace Prisma {
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     linkedAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUncheckedUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
@@ -64431,6 +67322,17 @@ export namespace Prisma {
     childConnectionId?: string | null
     status?: string
     addedOn?: Date | string
+  }
+
+  export type AccountAccessCreateManyAssetAccountInput = {
+    id?: string
+    assetId: string
+    memberId: string
+    memberAccountId: string
+    role: $Enums.AccountAccessRole
+    isTemporary?: Date | string | null
+    parentId: string
+    assignedOn?: Date | string
   }
 
   export type GroupCreateManyMadeForAccountInput = {
@@ -64678,6 +67580,7 @@ export namespace Prisma {
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     parentGroup?: GroupUpdateOneRequiredWithoutParentAssetsNestedInput
     childConnection?: ConnectionUpdateOneWithoutAssetsNestedInput
+    accountSpecificAccessRows?: AccountAccessUpdateManyWithoutAssetNestedInput
     accessRows?: AccessUpdateManyWithoutAssetNestedInput
     accountAccessRows?: AccessUpdateManyWithoutAssetAccountNestedInput
     connectionAccessRows?: AccessUpdateManyWithoutAssetConnectionNestedInput
@@ -64689,6 +67592,7 @@ export namespace Prisma {
     childConnectionId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    accountSpecificAccessRows?: AccountAccessUncheckedUpdateManyWithoutAssetNestedInput
     accessRows?: AccessUncheckedUpdateManyWithoutAssetNestedInput
     accountAccessRows?: AccessUncheckedUpdateManyWithoutAssetAccountNestedInput
     connectionAccessRows?: AccessUncheckedUpdateManyWithoutAssetConnectionNestedInput
@@ -64702,12 +67606,46 @@ export namespace Prisma {
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type AccountAccessUpdateWithoutAssetAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: EnumAccountAccessRoleFieldUpdateOperationsInput | $Enums.AccountAccessRole
+    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    asset?: AssetUpdateOneRequiredWithoutAccountSpecificAccessRowsNestedInput
+    member?: MemberUpdateOneRequiredWithoutAccountSpecificAccessRowsNestedInput
+    memberAccount?: AccountTypeIndividualUpdateOneRequiredWithoutAccountAccessRowsNestedInput
+    parentGroup?: GroupUpdateOneRequiredWithoutAccountAccessRowsNestedInput
+  }
+
+  export type AccountAccessUncheckedUpdateWithoutAssetAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    assetId?: StringFieldUpdateOperationsInput | string
+    memberId?: StringFieldUpdateOperationsInput | string
+    memberAccountId?: StringFieldUpdateOperationsInput | string
+    role?: EnumAccountAccessRoleFieldUpdateOperationsInput | $Enums.AccountAccessRole
+    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parentId?: StringFieldUpdateOperationsInput | string
+    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AccountAccessUncheckedUpdateManyWithoutAssetAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    assetId?: StringFieldUpdateOperationsInput | string
+    memberId?: StringFieldUpdateOperationsInput | string
+    memberAccountId?: StringFieldUpdateOperationsInput | string
+    role?: EnumAccountAccessRoleFieldUpdateOperationsInput | $Enums.AccountAccessRole
+    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parentId?: StringFieldUpdateOperationsInput | string
+    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type GroupUpdateWithoutMadeForAccountInput = {
     id?: StringFieldUpdateOperationsInput | string
     type?: EnumGroupTypeFieldUpdateOperationsInput | $Enums.GroupType
     parentAssets?: AssetUpdateManyWithoutParentGroupNestedInput
     parentMembers?: MemberUpdateManyWithoutParentGroupNestedInput
     parentAccess?: AccessUpdateManyWithoutParentGroupNestedInput
+    accountAccessRows?: AccountAccessUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: ApplicationAccessUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUpdateManyWithoutGroupNestedInput
     connections?: ConnectionUpdateManyWithoutGroupNestedInput
@@ -64719,6 +67657,7 @@ export namespace Prisma {
     parentAssets?: AssetUncheckedUpdateManyWithoutParentGroupNestedInput
     parentMembers?: MemberUncheckedUpdateManyWithoutParentGroupNestedInput
     parentAccess?: AccessUncheckedUpdateManyWithoutParentGroupNestedInput
+    accountAccessRows?: AccountAccessUncheckedUpdateManyWithoutParentGroupNestedInput
     applicationAccessRows?: ApplicationAccessUncheckedUpdateManyWithoutParentGroupNestedInput
     applications?: ApplicationUncheckedUpdateManyWithoutGroupNestedInput
     connections?: ConnectionUncheckedUpdateManyWithoutGroupNestedInput
@@ -65222,6 +68161,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUpdateManyWithoutDeveloperAccountNestedInput
@@ -65260,6 +68200,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
     assets?: AssetUncheckedUpdateManyWithoutChildAccountNestedInput
+    accountAccessAssets?: AccountAccessUncheckedUpdateManyWithoutAssetAccountNestedInput
     groupsMadeFor?: GroupUncheckedUpdateManyWithoutMadeForAccountNestedInput
     accessAsMember?: AccessUncheckedUpdateManyWithoutMemberAccountNestedInput
     developedApplications?: ApplicationUncheckedUpdateManyWithoutDeveloperAccountNestedInput
@@ -65506,6 +68447,17 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type AccountAccessCreateManyAssetInput = {
+    id?: string
+    assetAccountId: string
+    memberId: string
+    memberAccountId: string
+    role: $Enums.AccountAccessRole
+    isTemporary?: Date | string | null
+    parentId: string
+    assignedOn?: Date | string
+  }
+
   export type AccessCreateManyAssetInput = {
     id?: string
     memberId: string
@@ -65541,6 +68493,39 @@ export namespace Prisma {
     roleId: string
     status?: string
     assignedOn?: Date | string
+  }
+
+  export type AccountAccessUpdateWithoutAssetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: EnumAccountAccessRoleFieldUpdateOperationsInput | $Enums.AccountAccessRole
+    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    assetAccount?: AccountUpdateOneRequiredWithoutAccountAccessAssetsNestedInput
+    member?: MemberUpdateOneRequiredWithoutAccountSpecificAccessRowsNestedInput
+    memberAccount?: AccountTypeIndividualUpdateOneRequiredWithoutAccountAccessRowsNestedInput
+    parentGroup?: GroupUpdateOneRequiredWithoutAccountAccessRowsNestedInput
+  }
+
+  export type AccountAccessUncheckedUpdateWithoutAssetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    assetAccountId?: StringFieldUpdateOperationsInput | string
+    memberId?: StringFieldUpdateOperationsInput | string
+    memberAccountId?: StringFieldUpdateOperationsInput | string
+    role?: EnumAccountAccessRoleFieldUpdateOperationsInput | $Enums.AccountAccessRole
+    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parentId?: StringFieldUpdateOperationsInput | string
+    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AccountAccessUncheckedUpdateManyWithoutAssetInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    assetAccountId?: StringFieldUpdateOperationsInput | string
+    memberId?: StringFieldUpdateOperationsInput | string
+    memberAccountId?: StringFieldUpdateOperationsInput | string
+    role?: EnumAccountAccessRoleFieldUpdateOperationsInput | $Enums.AccountAccessRole
+    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parentId?: StringFieldUpdateOperationsInput | string
+    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AccessUpdateWithoutAssetInput = {
@@ -65694,6 +68679,17 @@ export namespace Prisma {
     roleId: string
   }
 
+  export type AccountAccessCreateManyMemberInput = {
+    id?: string
+    assetId: string
+    assetAccountId: string
+    memberAccountId: string
+    role: $Enums.AccountAccessRole
+    isTemporary?: Date | string | null
+    parentId: string
+    assignedOn?: Date | string
+  }
+
   export type AccessUpdateWithoutMemberAccountScopeInput = {
     id?: StringFieldUpdateOperationsInput | string
     isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -65795,6 +68791,39 @@ export namespace Prisma {
     roleId?: StringFieldUpdateOperationsInput | string
   }
 
+  export type AccountAccessUpdateWithoutMemberInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: EnumAccountAccessRoleFieldUpdateOperationsInput | $Enums.AccountAccessRole
+    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    asset?: AssetUpdateOneRequiredWithoutAccountSpecificAccessRowsNestedInput
+    assetAccount?: AccountUpdateOneRequiredWithoutAccountAccessAssetsNestedInput
+    memberAccount?: AccountTypeIndividualUpdateOneRequiredWithoutAccountAccessRowsNestedInput
+    parentGroup?: GroupUpdateOneRequiredWithoutAccountAccessRowsNestedInput
+  }
+
+  export type AccountAccessUncheckedUpdateWithoutMemberInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    assetId?: StringFieldUpdateOperationsInput | string
+    assetAccountId?: StringFieldUpdateOperationsInput | string
+    memberAccountId?: StringFieldUpdateOperationsInput | string
+    role?: EnumAccountAccessRoleFieldUpdateOperationsInput | $Enums.AccountAccessRole
+    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parentId?: StringFieldUpdateOperationsInput | string
+    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AccountAccessUncheckedUpdateManyWithoutMemberInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    assetId?: StringFieldUpdateOperationsInput | string
+    assetAccountId?: StringFieldUpdateOperationsInput | string
+    memberAccountId?: StringFieldUpdateOperationsInput | string
+    role?: EnumAccountAccessRoleFieldUpdateOperationsInput | $Enums.AccountAccessRole
+    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parentId?: StringFieldUpdateOperationsInput | string
+    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type MemberCreateManyIndividualProfileInput = {
     id?: string
     parentAccountId: string
@@ -65802,6 +68831,17 @@ export namespace Prisma {
     details: JsonNullValueInput | InputJsonValue
     role: $Enums.MemberRole
     addedOn: Date | string
+  }
+
+  export type AccountAccessCreateManyMemberAccountInput = {
+    id?: string
+    assetId: string
+    assetAccountId: string
+    memberId: string
+    role: $Enums.AccountAccessRole
+    isTemporary?: Date | string | null
+    parentId: string
+    assignedOn?: Date | string
   }
 
   export type MemberUpdateWithoutIndividualProfileInput = {
@@ -65814,6 +68854,7 @@ export namespace Prisma {
     accountAccessRows?: AccessUpdateManyWithoutMemberAccountScopeNestedInput
     memberAccessRows?: AccessUpdateManyWithoutMemberNestedInput
     applicationAccessRows?: ApplicationAccessUpdateManyWithoutMemberNestedInput
+    accountSpecificAccessRows?: AccountAccessUpdateManyWithoutMemberNestedInput
   }
 
   export type MemberUncheckedUpdateWithoutIndividualProfileInput = {
@@ -65826,6 +68867,7 @@ export namespace Prisma {
     accountAccessRows?: AccessUncheckedUpdateManyWithoutMemberAccountScopeNestedInput
     memberAccessRows?: AccessUncheckedUpdateManyWithoutMemberNestedInput
     applicationAccessRows?: ApplicationAccessUncheckedUpdateManyWithoutMemberNestedInput
+    accountSpecificAccessRows?: AccountAccessUncheckedUpdateManyWithoutMemberNestedInput
   }
 
   export type MemberUncheckedUpdateManyWithoutIndividualProfileInput = {
@@ -65835,6 +68877,39 @@ export namespace Prisma {
     details?: JsonNullValueInput | InputJsonValue
     role?: EnumMemberRoleFieldUpdateOperationsInput | $Enums.MemberRole
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AccountAccessUpdateWithoutMemberAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: EnumAccountAccessRoleFieldUpdateOperationsInput | $Enums.AccountAccessRole
+    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    asset?: AssetUpdateOneRequiredWithoutAccountSpecificAccessRowsNestedInput
+    assetAccount?: AccountUpdateOneRequiredWithoutAccountAccessAssetsNestedInput
+    member?: MemberUpdateOneRequiredWithoutAccountSpecificAccessRowsNestedInput
+    parentGroup?: GroupUpdateOneRequiredWithoutAccountAccessRowsNestedInput
+  }
+
+  export type AccountAccessUncheckedUpdateWithoutMemberAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    assetId?: StringFieldUpdateOperationsInput | string
+    assetAccountId?: StringFieldUpdateOperationsInput | string
+    memberId?: StringFieldUpdateOperationsInput | string
+    role?: EnumAccountAccessRoleFieldUpdateOperationsInput | $Enums.AccountAccessRole
+    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parentId?: StringFieldUpdateOperationsInput | string
+    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AccountAccessUncheckedUpdateManyWithoutMemberAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    assetId?: StringFieldUpdateOperationsInput | string
+    assetAccountId?: StringFieldUpdateOperationsInput | string
+    memberId?: StringFieldUpdateOperationsInput | string
+    role?: EnumAccountAccessRoleFieldUpdateOperationsInput | $Enums.AccountAccessRole
+    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parentId?: StringFieldUpdateOperationsInput | string
+    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AssetCreateManyParentGroupInput = {
@@ -65865,6 +68940,17 @@ export namespace Prisma {
     isTemporary?: Date | string | null
     roleId: string
     status?: string
+    assignedOn?: Date | string
+  }
+
+  export type AccountAccessCreateManyParentGroupInput = {
+    id?: string
+    assetId: string
+    assetAccountId: string
+    memberId: string
+    memberAccountId: string
+    role: $Enums.AccountAccessRole
+    isTemporary?: Date | string | null
     assignedOn?: Date | string
   }
 
@@ -65911,6 +68997,7 @@ export namespace Prisma {
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     childAccount?: AccountUpdateOneWithoutAssetsNestedInput
     childConnection?: ConnectionUpdateOneWithoutAssetsNestedInput
+    accountSpecificAccessRows?: AccountAccessUpdateManyWithoutAssetNestedInput
     accessRows?: AccessUpdateManyWithoutAssetNestedInput
     accountAccessRows?: AccessUpdateManyWithoutAssetAccountNestedInput
     connectionAccessRows?: AccessUpdateManyWithoutAssetConnectionNestedInput
@@ -65922,6 +69009,7 @@ export namespace Prisma {
     childConnectionId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    accountSpecificAccessRows?: AccountAccessUncheckedUpdateManyWithoutAssetNestedInput
     accessRows?: AccessUncheckedUpdateManyWithoutAssetNestedInput
     accountAccessRows?: AccessUncheckedUpdateManyWithoutAssetAccountNestedInput
     connectionAccessRows?: AccessUncheckedUpdateManyWithoutAssetConnectionNestedInput
@@ -65945,6 +69033,7 @@ export namespace Prisma {
     accountAccessRows?: AccessUpdateManyWithoutMemberAccountScopeNestedInput
     memberAccessRows?: AccessUpdateManyWithoutMemberNestedInput
     applicationAccessRows?: ApplicationAccessUpdateManyWithoutMemberNestedInput
+    accountSpecificAccessRows?: AccountAccessUpdateManyWithoutMemberNestedInput
   }
 
   export type MemberUncheckedUpdateWithoutParentGroupInput = {
@@ -65957,6 +69046,7 @@ export namespace Prisma {
     accountAccessRows?: AccessUncheckedUpdateManyWithoutMemberAccountScopeNestedInput
     memberAccessRows?: AccessUncheckedUpdateManyWithoutMemberNestedInput
     applicationAccessRows?: ApplicationAccessUncheckedUpdateManyWithoutMemberNestedInput
+    accountSpecificAccessRows?: AccountAccessUncheckedUpdateManyWithoutMemberNestedInput
   }
 
   export type MemberUncheckedUpdateManyWithoutParentGroupInput = {
@@ -66008,6 +69098,39 @@ export namespace Prisma {
     isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     roleId?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AccountAccessUpdateWithoutParentGroupInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: EnumAccountAccessRoleFieldUpdateOperationsInput | $Enums.AccountAccessRole
+    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    asset?: AssetUpdateOneRequiredWithoutAccountSpecificAccessRowsNestedInput
+    assetAccount?: AccountUpdateOneRequiredWithoutAccountAccessAssetsNestedInput
+    member?: MemberUpdateOneRequiredWithoutAccountSpecificAccessRowsNestedInput
+    memberAccount?: AccountTypeIndividualUpdateOneRequiredWithoutAccountAccessRowsNestedInput
+  }
+
+  export type AccountAccessUncheckedUpdateWithoutParentGroupInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    assetId?: StringFieldUpdateOperationsInput | string
+    assetAccountId?: StringFieldUpdateOperationsInput | string
+    memberId?: StringFieldUpdateOperationsInput | string
+    memberAccountId?: StringFieldUpdateOperationsInput | string
+    role?: EnumAccountAccessRoleFieldUpdateOperationsInput | $Enums.AccountAccessRole
+    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AccountAccessUncheckedUpdateManyWithoutParentGroupInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    assetId?: StringFieldUpdateOperationsInput | string
+    assetAccountId?: StringFieldUpdateOperationsInput | string
+    memberId?: StringFieldUpdateOperationsInput | string
+    memberAccountId?: StringFieldUpdateOperationsInput | string
+    role?: EnumAccountAccessRoleFieldUpdateOperationsInput | $Enums.AccountAccessRole
+    isTemporary?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     assignedOn?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -66815,6 +69938,7 @@ export namespace Prisma {
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
     parentGroup?: GroupUpdateOneRequiredWithoutParentAssetsNestedInput
     childAccount?: AccountUpdateOneWithoutAssetsNestedInput
+    accountSpecificAccessRows?: AccountAccessUpdateManyWithoutAssetNestedInput
     accessRows?: AccessUpdateManyWithoutAssetNestedInput
     accountAccessRows?: AccessUpdateManyWithoutAssetAccountNestedInput
     connectionAccessRows?: AccessUpdateManyWithoutAssetConnectionNestedInput
@@ -66826,6 +69950,7 @@ export namespace Prisma {
     childAccountId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
     addedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    accountSpecificAccessRows?: AccountAccessUncheckedUpdateManyWithoutAssetNestedInput
     accessRows?: AccessUncheckedUpdateManyWithoutAssetNestedInput
     accountAccessRows?: AccessUncheckedUpdateManyWithoutAssetAccountNestedInput
     connectionAccessRows?: AccessUncheckedUpdateManyWithoutAssetConnectionNestedInput

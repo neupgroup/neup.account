@@ -377,6 +377,18 @@ exports.Prisma.AccessScalarFieldEnum = {
   assignedOn: 'assignedOn'
 };
 
+exports.Prisma.AccountAccessScalarFieldEnum = {
+  id: 'id',
+  assetId: 'assetId',
+  assetAccountId: 'assetAccountId',
+  memberId: 'memberId',
+  memberAccountId: 'memberAccountId',
+  role: 'role',
+  isTemporary: 'isTemporary',
+  parentId: 'parentId',
+  assignedOn: 'assignedOn'
+};
+
 exports.Prisma.ApplicationAccessScalarFieldEnum = {
   id: 'id',
   applicationId: 'applicationId',
@@ -522,6 +534,12 @@ exports.GroupType = exports.$Enums.GroupType = {
   dependent: 'dependent'
 };
 
+exports.AccountAccessRole = exports.$Enums.AccountAccessRole = {
+  viewer: 'viewer',
+  manager: 'manager',
+  administrator: 'administrator'
+};
+
 exports.TargetType = exports.$Enums.TargetType = {
   account: 'account',
   application: 'application'
@@ -552,6 +570,7 @@ exports.Prisma.ModelName = {
   Application: 'Application',
   ApplicationDevlog: 'ApplicationDevlog',
   Access: 'Access',
+  AccountAccess: 'AccountAccess',
   ApplicationAccess: 'ApplicationAccess',
   Connection: 'Connection',
   ApplicationBridge: 'ApplicationBridge',

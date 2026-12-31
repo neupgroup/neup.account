@@ -9,19 +9,20 @@ datasource db {
 }
 
 model Account {
-  id              String   @id(map: "accounts_pkey") @default(uuid())
-  displayName     String?
-  accountType     String   @default("individual")
-  displayImage    String?
-  status          String?
-  isVerified      Boolean  @default(false)
-  details         Json?
-  createdAt       DateTime @default(now())
-  lastActive      DateTime
-  linkedAccountId String?
-  assets          Asset[]  @relation("AssetChildAccount")
-  groupsMadeFor   Group[]  @relation("GroupMadeForAccount")
-  accessAsMember  Access[] @relation("AccessMemberAccount")
+  id                  String          @id(map: "accounts_pkey") @default(uuid())
+  displayName         String?
+  accountType         String          @default("individual")
+  displayImage        String?
+  status              String?
+  isVerified          Boolean         @default(false)
+  details             Json?
+  createdAt           DateTime        @default(now())
+  lastActive          DateTime
+  linkedAccountId     String?
+  assets              Asset[]         @relation("AssetChildAccount")
+  accountAccessAssets AccountAccess[] @relation("AccountAccessAssetAccount")
+  groupsMadeFor       Group[]         @relation("GroupMadeForAccount")
+  accessAsMember      Access[]        @relation("AccessMemberAccount")
 
   developedApplications   Application[]          @relation("ApplicationDeveloper")
   brandProfile            AccountTypeBrand?
@@ -29,8 +30,8 @@ model Account {
   connections             Connection[]
   authMethods             AuthnMethod[]
   sessions                AuthnSession[]
-  activitiesAsTarget      Activity[] @relation("ActivityTargetAccount")
-  activitiesAsActor       Activity[] @relation("ActivityActorAccount")
+  activitiesAsTarget      Activity[]             @relation("ActivityTargetAccount")
+  activitiesAsActor       Activity[]             @relation("ActivityActorAccount")
   contacts                Contact[]
   neupIds                 NeupId[]
   notifications           Notification[]
@@ -78,12 +79,13 @@ model Asset {
   status            String   @default("active")
   addedOn           DateTime @default(now()) @map("added_on")
 
-  parentGroup          Group       @relation("AssetParentGroup", fields: [parentAccountId], references: [id], onDelete: Cascade, map: "assets_parent_id_fkey")
-  childAccount         Account?    @relation("AssetChildAccount", fields: [childAccountId], references: [id], onDelete: Cascade, map: "assets_asset_account_id_fkey")
-  childConnection      Connection? @relation(fields: [childConnectionId], references: [id], onDelete: Cascade, map: "assets_asset_connection_id_fkey")
-  accessRows           Access[]    @relation("AccessAsset")
-  accountAccessRows    Access[]    @relation("AccessAssetAccount")
-  connectionAccessRows Access[]    @relation("AccessAssetConnection")
+  parentGroup               Group           @relation("AssetParentGroup", fields: [parentAccountId], references: [id], onDelete: Cascade, map: "assets_parent_id_fkey")
+  childAccount              Account?        @relation("AssetChildAccount", fields: [childAccountId], references: [id], onDelete: Cascade, map: "assets_asset_account_id_fkey")
+  childConnection           Connection?     @relation(fields: [childConnectionId], references: [id], onDelete: Cascade, map: "assets_asset_connection_id_fkey")
+  accountSpecificAccessRows AccountAccess[] @relation("AccountAccessAsset")
+  accessRows                Access[]        @relation("AccessAsset")
+  accountAccessRows         Access[]        @relation("AccessAssetAccount")
+  connectionAccessRows      Access[]        @relation("AccessAssetConnection")
 
   @@unique([parentAccountId, id], map: "assets_parent_id_id_key")
   @@unique([parentAccountId, id, childAccountId], map: "assets_parent_id_id_asset_account_id_key")
@@ -102,11 +104,12 @@ model Member {
   role            MemberRole
   addedOn         DateTime     @map("added_on")
 
-  parentGroup           Group               @relation("MemberParentGroup", fields: [parentAccountId], references: [id], onDelete: Cascade, map: "members_parent_id_fkey")
-  individualProfile     AccountTypeIndividual @relation("MemberIndividualProfile", fields: [accountId], references: [accountId], onDelete: Cascade, map: "members_account_id_fkey")
-  accountAccessRows     Access[]            @relation("AccessMemberAccountScope")
-  memberAccessRows      Access[]            @relation("AccessMember")
-  applicationAccessRows ApplicationAccess[]
+  parentGroup               Group                 @relation("MemberParentGroup", fields: [parentAccountId], references: [id], onDelete: Cascade, map: "members_parent_id_fkey")
+  individualProfile         AccountTypeIndividual @relation("MemberIndividualProfile", fields: [accountId], references: [accountId], onDelete: Cascade, map: "members_account_id_fkey")
+  accountAccessRows         Access[]              @relation("AccessMemberAccountScope")
+  memberAccessRows          Access[]              @relation("AccessMember")
+  applicationAccessRows     ApplicationAccess[]
+  accountSpecificAccessRows AccountAccess[]
 
   @@unique([parentAccountId, id], map: "members_parent_id_id_key")
   @@unique([parentAccountId, accountId], map: "members_parent_id_account_id_key")
@@ -135,16 +138,17 @@ model Resource {
 }
 
 model AccountTypeIndividual {
-  accountId          String    @id @unique(map: "account_type__individual_accountId_key")
+  accountId          String          @id @unique(map: "account_type__individual_accountId_key")
   firstName          String?
   middleName         String?
   lastName           String?
   dateOfBirth        DateTime?
   countryOfResidence String?
   details            Json?
-  roleId             String?   @map("roleId")
-  account            Account   @relation(fields: [accountId], references: [id], onDelete: Cascade, map: "account_type__individual_accountId_fkey")
-  memberAccounts     Member[]  @relation("MemberIndividualProfile")
+  roleId             String?         @map("roleId")
+  account            Account         @relation(fields: [accountId], references: [id], onDelete: Cascade, map: "account_type__individual_accountId_fkey")
+  memberAccounts     Member[]        @relation("MemberIndividualProfile")
+  accountAccessRows  AccountAccess[]
 
   @@map("account_individual")
 }
@@ -168,6 +172,7 @@ model Group {
   parentAssets          Asset[]             @relation("AssetParentGroup")
   parentMembers         Member[]            @relation("MemberParentGroup")
   parentAccess          Access[]            @relation("AccessParentGroup")
+  accountAccessRows     AccountAccess[]
   applicationAccessRows ApplicationAccess[]
   applications          Application[]
   connections           Connection[]
@@ -196,17 +201,17 @@ model AuthnRequest {
 }
 
 model Activity {
-  id             String   @id(map: "activity_logs_pkey") @default(uuid())
-  targetAccountId String  @map("targetAccountId")
-  actorAccountId String
-  action         String
-  details        Json?
-  status         String
-  ip             String
-  timestamp      DateTime @default(now())
-  geolocation    String?
-  targetAccount  Account  @relation("ActivityTargetAccount", fields: [targetAccountId], references: [id], onDelete: Cascade, map: "activities_targetAccountId_fkey")
-  actorAccount   Account  @relation("ActivityActorAccount", fields: [actorAccountId], references: [id], onDelete: Cascade, map: "activities_actorAccountId_fkey")
+  id              String   @id(map: "activity_logs_pkey") @default(uuid())
+  targetAccountId String   @map("targetAccountId")
+  actorAccountId  String
+  action          String
+  details         Json?
+  status          String
+  ip              String
+  timestamp       DateTime @default(now())
+  geolocation     String?
+  targetAccount   Account  @relation("ActivityTargetAccount", fields: [targetAccountId], references: [id], onDelete: Cascade, map: "activities_targetAccountId_fkey")
+  actorAccount    Account  @relation("ActivityActorAccount", fields: [actorAccountId], references: [id], onDelete: Cascade, map: "activities_actorAccountId_fkey")
 
   @@map("activities")
 }
@@ -448,6 +453,31 @@ model Access {
   @@map("access")
 }
 
+model AccountAccess {
+  id              String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  assetId         String            @map("asset_id")
+  assetAccountId  String            @map("asset_account_id")
+  memberId        String            @map("member_id")
+  memberAccountId String            @map("member_account_id")
+  role            AccountAccessRole
+  isTemporary     DateTime?         @map("is_temporary")
+  parentId        String            @map("parent_id") @db.Uuid
+  assignedOn      DateTime          @default(now()) @map("assigned_on")
+
+  asset         Asset                 @relation("AccountAccessAsset", fields: [assetId], references: [id], onDelete: Cascade, map: "account_access_asset_id_fkey")
+  assetAccount  Account               @relation("AccountAccessAssetAccount", fields: [assetAccountId], references: [id], onDelete: Cascade, map: "account_access_asset_account_id_fkey")
+  member        Member                @relation(fields: [memberId], references: [id], onDelete: Cascade, map: "account_access_member_id_fkey")
+  memberAccount AccountTypeIndividual @relation(fields: [memberAccountId], references: [accountId], onDelete: Cascade, map: "account_access_member_account_id_fkey")
+  parentGroup   Group                 @relation(fields: [parentId], references: [id], onDelete: Cascade, map: "account_access_parent_id_fkey")
+
+  @@index([assetId], map: "account_access_asset_id_idx")
+  @@index([assetAccountId], map: "account_access_asset_account_id_idx")
+  @@index([memberId], map: "account_access_member_id_idx")
+  @@index([memberAccountId], map: "account_access_member_account_id_idx")
+  @@index([parentId], map: "account_access_parent_id_idx")
+  @@map("account_access")
+}
+
 model ApplicationAccess {
   id            String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   applicationId String @map("application_id")
@@ -481,8 +511,8 @@ model Connection {
   group       Group?      @relation(fields: [groupId], references: [id], onDelete: SetNull, map: "connections_group_id_fkey")
   assets      Asset[]
 
-  @@index([groupId], map: "connections_group_id_idx")
   @@unique([accountId, appId], map: "user_app_connections_accountId_appId_key")
+  @@index([groupId], map: "connections_group_id_idx")
   @@map("connections")
 }
 
@@ -537,6 +567,14 @@ enum MemberRole {
   dependent
 
   @@map("member_role")
+}
+
+enum AccountAccessRole {
+  viewer
+  manager
+  administrator
+
+  @@map("account_access_role")
 }
 
 enum MemberAccessFor {

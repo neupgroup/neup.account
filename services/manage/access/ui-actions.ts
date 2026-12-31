@@ -6,7 +6,6 @@ import { Prisma } from '@neup/core/database/prisma';
 import { checkPermissions, getUserProfile } from '@/services/user';
 import { getPersonalAccountId, getActiveAccountId } from '@/services/account/verify';
 import { logError } from '@/services/error-logger';
-import { BRAND_OWNER_ROLE_ID } from '@/inapp/permissions/brand-roles';
 import { resolveNeupAccountPermissionCandidates } from '@/inapp/permissions/permission-catalog';
 import { roleMatchesAccountTypeScopePolicy, roleMatchesAssignmentModesPolicy } from '@/services/applications/authz-scope-policy';
 import {
@@ -201,18 +200,17 @@ async function getBrandAssets(): Promise<SelectableAsset[]> {
     const personalAccountId = await getPersonalAccountId();
     if (!personalAccountId) return [];
 
-    const grants = await prisma.access.findMany({
+    const grants = await prisma.accessAccount.findMany({
       where: {
         memberAccountId: personalAccountId,
-        roleId: BRAND_OWNER_ROLE_ID,
-        status: 'active',
-        role: { appId: 'neup.account' },
+        role: 'administrator',
+        parentGroup: { type: 'brand' },
       },
-      select: { parentAccountId: true },
+      select: { assetAccountId: true },
     });
 
     const ids = grants
-      .map((g) => g.parentAccountId)
+      .map((g) => g.assetAccountId)
       .filter((id): id is string => typeof id === 'string' && id.length > 0);
     if (ids.length === 0) return [];
 
@@ -908,23 +906,14 @@ export async function removeDirectMemberRole(input: {
   }
 
   try {
-    const [removedAccess, removedAccountAccess] = await prisma.$transaction([
-      prisma.access.deleteMany({
-        where: {
-          id: input.accessId,
-          parentAccountId: accessContext.selectedProfile,
-          memberAccountId: input.memberAccountId,
-        },
-      }),
-      prisma.accessAccount.deleteMany({
+    const removedAccountAccess = await prisma.accessAccount.deleteMany({
         where: {
           id: input.accessId,
           parentId: accessContext.selectedProfile,
           memberAccountId: input.memberAccountId,
         },
-      }),
-    ]);
-    if (removedAccess.count + removedAccountAccess.count === 0) return { success: false, error: 'Role assignment not found.' };
+      });
+    if (removedAccountAccess.count === 0) return { success: false, error: 'Role assignment not found.' };
 
     await logActivity(accessContext.selectedProfile, `Removed direct role assignment ${input.accessId} for ${input.memberAccountId}`, 'Success');
     revalidatePath('/access');
@@ -1015,9 +1004,6 @@ export async function removeDirectAccountAsset(input: {
       }));
       if (!allowed) throw new Error('You do not have permission to remove this account.');
 
-      await tx.access.deleteMany({
-        where: { parentAccountId: asset.parentAccountId, assetId: input.assetId },
-      });
       await tx.accessAccount.deleteMany({
         where: { parentId: asset.parentAccountId, assetId: input.assetId },
       });
@@ -1130,12 +1116,6 @@ export async function removeDirectMember(
         },
       });
       if (removedMember.count === 1) {
-        await tx.access.deleteMany({
-          where: {
-            memberAccountId,
-            parentAccountId: accessTo,
-          },
-        });
         await tx.accessAccount.deleteMany({
           where: { memberAccountId, parentId: accessTo },
         });

@@ -255,27 +255,17 @@ export async function getDirectMemberDetail(
   try {
     const [profile, grants, accountGrants, applicationGrants, membership, pendingInvitation] = await Promise.all([
       getUserProfile(memberAccountId),
-      prisma.access.findMany({
-        where: { parentAccountId: parentGroupId, memberAccountId, assetConnectionId: { not: null }, ...(assetId ? { assetId } : {}), ...activeAccessWhere() },
+      prisma.accessConnection.findMany({
+        where: { asset: { parentAccountId: parentGroupId }, memberAccountId, ...(assetId ? { assetId } : {}) },
         select: {
           id: true,
           roleId: true,
           role: { select: { name: true, description: true } },
           asset: {
             select: {
-              childAccount: {
-                select: {
-                  displayName: true,
-                  displayImage: true,
-                  brandProfile: { select: { brandName: true } },
-                  individualProfile: { select: { firstName: true, lastName: true } },
-                },
-              },
+              childAccount: { select: { displayName: true, displayImage: true, brandProfile: { select: { brandName: true } }, individualProfile: { select: { firstName: true, lastName: true } } } },
               childConnection: {
-                select: {
-                  account: { select: { displayName: true, displayImage: true } },
-                  application: { select: { name: true, icon: true } },
-                },
+                select: { account: { select: { displayName: true, displayImage: true } }, application: { select: { name: true, icon: true } } },
               },
             },
           },
@@ -412,8 +402,8 @@ export async function getMyDirectRoles(
     const [ownerProfile, myProfile, grants, accountGrants] = await Promise.all([
       getUserProfile(accessTo),
       getUserProfile(myAccountId),
-      prisma.access.findMany({
-        where: { parentAccountId: parentGroupId, memberAccountId: myAccountId, assetConnectionId: { not: null }, ...activeAccessWhere() },
+      prisma.accessConnection.findMany({
+        where: { asset: { parentAccountId: parentGroupId }, memberAccountId: myAccountId },
         select: {
           roleId: true,
           role: { select: { name: true, description: true } },

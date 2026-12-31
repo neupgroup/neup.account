@@ -1,6 +1,6 @@
 // Server-side authorization webhook validation and persistence.
 import { NextRequest, NextResponse } from 'next/server';
-import prisma from '@neup/core/database/prisma';
+import prisma, { type AccessAccountRole } from '@neup/core/database/prisma';
 import { logError } from '@/services/error-logger';
 import { ensureAccessGrant } from '@/services/access-model';
 import { getCompatibleRolePermissionScopePairs, normalizeAuthzScopeFor, normalizeAuthzScopeLevels, normalizeSingleAuthzScopeLevel } from '@/services/applications/authz-scope-policy';
@@ -41,15 +41,6 @@ type WebhookBody = {
   data?: Record<string, unknown> | Record<string, unknown>[];
   id?: string | string[];
 };
-
-function assetChildRef(asset: {
-  childAccountId?: string | null;
-  childConnectionId?: string | null;
-}) {
-  if (asset.childAccountId) return { childAccountId: asset.childAccountId };
-  if (asset.childConnectionId) return { childConnectionId: asset.childConnectionId };
-  return null;
-}
 
 const VALID_TABLES: Table[] = [
   'role_permissions',
@@ -420,6 +411,7 @@ async function handleAccountAccessGrant(operation: Operation, body: WebhookBody)
 }
 
 async function handleAssetsAccessGrant(operation: Operation, body: WebhookBody): Promise<NextResponse> {
+  const accountRoles = ['member', 'manager', 'administrator', 'ownerSelf', 'ownerDependent', 'guardian'] as const;
   switch (operation) {
     case 'insert': {
       if (!body.data || Array.isArray(body.data)) return err('Missing required field: `data` (object).', 400);
@@ -430,21 +422,54 @@ async function handleAssetsAccessGrant(operation: Operation, body: WebhookBody):
         where: { id: d.assetId as string },
         select: {
           id: true,
+          parentAccountId: true,
           childAccountId: true,
           childConnectionId: true,
         },
       });
       if (!asset) return err('Asset not found.', 404);
-      const childRef = assetChildRef(asset);
-      if (!childRef) return err('Asset has no child reference.', 400);
+      const member = await prisma.member.findFirst({
+        where: { parentAccountId: asset.parentAccountId, accountId: d.accountId as string, status: 'active' },
+        select: { id: true },
+      });
+      if (!member) return err('Active asset-group membership not found.', 404);
 
-      const record = await ensureAccessGrant(prisma, {
-        memberAccountId: d.accountId as string,
-        parentAccountId: (d.accessTo as string) || (d.accountId as string),
-        ...childRef,
-        accessApplicationId: d.appId as string,
-        roleId: d.roleId as string,
-      } as Parameters<typeof ensureAccessGrant>[1]);
+      let record: { id: string };
+      if (asset.childAccountId) {
+        const role = typeof d.role === 'string' ? d.role : d.roleId;
+        if (typeof role !== 'string' || !accountRoles.includes(role as (typeof accountRoles)[number])) return err('Invalid account access role.', 400);
+        record = await prisma.accessAccount.create({
+          data: {
+            assetId: asset.id,
+            assetAccountId: asset.childAccountId,
+            memberId: member.id,
+            memberAccountId: d.accountId as string,
+            parentId: asset.parentAccountId,
+            role: role as AccessAccountRole,
+          },
+          select: { id: true },
+        });
+      } else if (asset.childConnectionId) {
+        const memberConnection = await prisma.connection.findUnique({
+          where: { accountId_appId: { accountId: d.accountId as string, appId: d.appId as string } },
+          select: { id: true },
+        });
+        if (!memberConnection) return err('Member connection not found.', 404);
+        record = await prisma.accessConnection.create({
+          data: {
+            memberId: d.accountId as string,
+            memberAccountId: d.accountId as string,
+            memberConnectionId: memberConnection.id,
+            applicationId: d.appId as string,
+            assetId: asset.id,
+            assetConnectionId: asset.childConnectionId,
+            roleId: d.roleId as string,
+          },
+          select: { id: true },
+        });
+      } else {
+        return err('Asset has no account or connection target.', 400);
+      }
       return ok({ id: record.id }, 201);
     }
 
@@ -452,12 +477,14 @@ async function handleAssetsAccessGrant(operation: Operation, body: WebhookBody):
       if (typeof body.id !== 'string') return err('Missing required field: `id` (string).', 400);
       if (!body.data || Array.isArray(body.data)) return err('Missing required field: `data` (object).', 400);
       const d = body.data;
-      await prisma.access.update({
-        where: { id: body.id },
-        data: {
-          ...(d.roleId !== undefined && { roleId: d.roleId as string }),
-        },
-      });
+      const [connectionGrant, accountGrant] = await Promise.all([
+        prisma.accessConnection.findUnique({ where: { id: body.id }, select: { id: true } }),
+        prisma.accessAccount.findUnique({ where: { id: body.id }, select: { id: true } }),
+      ]);
+      if (connectionGrant && typeof d.roleId === 'string') await prisma.accessConnection.update({ where: { id: body.id }, data: { roleId: d.roleId } });
+      else if (accountGrant && typeof d.role === 'string' && accountRoles.includes(d.role as (typeof accountRoles)[number])) {
+        await prisma.accessAccount.update({ where: { id: body.id }, data: { role: d.role as AccessAccountRole } });
+      } else return err('Grant not found or update role is invalid.', 404);
       return ok({ ok: true });
     }
 
@@ -465,14 +492,9 @@ async function handleAssetsAccessGrant(operation: Operation, body: WebhookBody):
       if (!Array.isArray(body.data)) return err('Missing required field: `data` (array).', 400);
       await Promise.all(
         body.data.map((item) => {
-          const { id, roleId } = item;
-          if (!id) return Promise.resolve();
-          return prisma.access.update({
-            where: { id: id as string },
-            data: {
-              ...(roleId !== undefined && { roleId: roleId as string }),
-            },
-          });
+          const { id, roleId } = item as Record<string, unknown>;
+          if (typeof id !== 'string') return Promise.resolve();
+          return handleAssetsAccessGrant('updateOne', { table: body.table, operation: 'updateOne', id, data: { roleId } });
         })
       );
       return ok({ ok: true, count: body.data.length });
@@ -480,19 +502,30 @@ async function handleAssetsAccessGrant(operation: Operation, body: WebhookBody):
 
     case 'deleteOne': {
       if (typeof body.id !== 'string') return err('Missing required field: `id` (string).', 400);
-      await prisma.access.delete({ where: { id: body.id } });
+      const [connectionGrant, accountGrant] = await Promise.all([
+        prisma.accessConnection.deleteMany({ where: { id: body.id } }),
+        prisma.accessAccount.deleteMany({ where: { id: body.id } }),
+      ]);
+      if (connectionGrant.count + accountGrant.count === 0) return err('Grant not found.', 404);
       return ok({ ok: true });
     }
 
     case 'delete': {
       if (!Array.isArray(body.id)) return err('Missing required field: `id` (array of strings).', 400);
-      const result = await prisma.access.deleteMany({ where: { id: { in: body.id as string[] } } });
-      return ok({ ok: true, count: result.count });
+      const ids = body.id as string[];
+      const [connectionGrants, accountGrants] = await Promise.all([
+        prisma.accessConnection.deleteMany({ where: { id: { in: ids } } }),
+        prisma.accessAccount.deleteMany({ where: { id: { in: ids } } }),
+      ]);
+      return ok({ ok: true, count: connectionGrants.count + accountGrants.count });
     }
 
     case 'deleteAll': {
-      const result = await prisma.access.deleteMany();
-      return ok({ ok: true, count: result.count });
+      const [connectionGrants, accountGrants] = await Promise.all([
+        prisma.accessConnection.deleteMany(),
+        prisma.accessAccount.deleteMany(),
+      ]);
+      return ok({ ok: true, count: connectionGrants.count + accountGrants.count });
     }
   }
 }

@@ -3,17 +3,12 @@
 import { createCipheriv, createHash, createHmac, randomBytes, randomUUID } from 'crypto';
 import prisma from '@neup/core/database/prisma';
 import { logError } from '@/services/error-logger';
-import { activeAccessWhere } from '@/services/access-model';
-import {
-  deriveLegacyRoleScopesFromPolicy,
-  normalizeAuthzScopeFor,
-  normalizeSingleAuthzScopeLevel,
-} from '@/services/applications/authz-scope-policy';
 import {
   getRoleAccessFlags,
   normalizeRoleAcquisitionType,
   normalizeRoleApprovalPolicy,
 } from '@/services/role-scopes';
+import { applicationRolePermissions } from '@/services/applications/access-roles';
 
 const ACCOUNT_UPDATE_WEBHOOK_TYPE = 'accountUpdateWebhook';
 const SOURCE_APP_ID = 'neup.account';
@@ -133,18 +128,6 @@ function signEnvelope(envelope: { iv: string; tag: string; data: string }, appSe
   return createHmac('sha256', appSecret).update(signingInput, 'utf8').digest('hex');
 }
 
-function extractApplicableFor(raw: unknown): string[] {
-  if (!Array.isArray(raw)) return [];
-  return Array.from(
-    new Set(
-      raw
-        .filter((item): item is string => typeof item === 'string')
-        .map((item) => item.trim())
-        .filter(Boolean),
-    ),
-  );
-}
-
 export async function dispatchAccountUpdatedEvent(input: DispatchInput): Promise<{
   sent: number;
   delivered: number;
@@ -203,15 +186,14 @@ export async function dispatchAccountUpdatedEvent(input: DispatchInput): Promise
         : {};
 
     const activeRoleRows = changedFields.includes('role')
-      ? await prisma.access.findMany({
+      ? await prisma.accessApplication.findMany({
           where: {
-            memberAccountId: input.accountId,
-            accessApplicationId: { in: Array.from(new Set(account.connections.map((connection) => connection.appId))) },
-            ...activeAccessWhere(),
+            member: { individualProfile: { accountId: input.accountId } },
+            applicationId: { in: Array.from(new Set(account.connections.map((connection) => connection.appId))) },
           },
           select: {
-            accessApplicationId: true,
-            roleId: true,
+            applicationId: true,
+            role: true,
           },
         })
       : [];
@@ -233,38 +215,21 @@ export async function dispatchAccountUpdatedEvent(input: DispatchInput): Promise
     }>>();
 
     for (const row of activeRoleRows) {
-      if (!row.accessApplicationId) continue;
-      const role = await prisma.role.findUnique({
-        where: { id: row.roleId },
-        select: {
-          id: true, name: true, description: true, scopeFor: true, scopeLevel: true,
-          acquisitionType: true, approvalPolicy: true, applicableFor: true,
-          permissionMappings: { orderBy: { createdAt: 'asc' }, select: { permission: { select: { name: true } } } },
-        },
-      });
-      if (!role) continue;
-      const current = rolesByAppId.get(row.accessApplicationId) ?? [];
+      const applicationId = row.applicationId;
+      const rolePermissions = applicationRolePermissions(row.role);
+      const current = rolesByAppId.get(applicationId) ?? [];
       current.push({
-        ...getRoleAccessFlags(role.acquisitionType, role.approvalPolicy),
-        id: role.id,
-        name: role.name,
-        description: role.description ?? null,
-        scope: deriveLegacyRoleScopesFromPolicy(
-          normalizeAuthzScopeFor(role.scopeFor),
-          normalizeSingleAuthzScopeLevel(role.scopeLevel),
-        ),
-        acquisitionType: normalizeRoleAcquisitionType(role.acquisitionType),
-        approvalPolicy: normalizeRoleApprovalPolicy(role.approvalPolicy),
-        applicableFor: extractApplicableFor(role.applicableFor),
-        permissions: Array.from(
-          new Set(
-            role.permissionMappings
-              .map((mapping) => mapping.permission?.name?.trim() ?? '')
-              .filter(Boolean),
-          ),
-        ),
+        ...getRoleAccessFlags('assignment', 'none'),
+        id: row.role,
+        name: row.role,
+        description: null,
+        scope: ['acMgmt.self'],
+        acquisitionType: normalizeRoleAcquisitionType('assignment'),
+        approvalPolicy: normalizeRoleApprovalPolicy('none'),
+        applicableFor: ['for_individual'],
+        permissions: rolePermissions,
       });
-      rolesByAppId.set(row.accessApplicationId, current);
+      rolesByAppId.set(applicationId, current);
     }
 
     for (const [appId, roles] of rolesByAppId) {

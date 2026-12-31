@@ -30,7 +30,7 @@ import { getActiveAccountId, getPersonalAccountId } from '@/services/account/ver
 import { logError } from '@/services/error-logger';
 import { dispatchAuthzWebhook } from './authz-webhook';
 import { dispatchRoleUpdateWebhook, getRolePayload } from './role-update-events';
-import { activeAccessWhere } from '@/services/access-model';
+import { applicationRolePermissions } from '@/services/applications/access-roles';
 import {
   APPLICATION_PUBLIC_MANAGED_AND_ROOT_PERMISSION_DEFINITIONS,
   APPLICATION_SYSTEM_OWNER_PERMISSION_DEFINITIONS,
@@ -987,26 +987,16 @@ async function assertCanViewAuthz(appId: string): Promise<{ accountId: string } 
     [personalAccountId && personalAccountId === accountId ? 'public' : 'managed'],
   );
 
-  const grants = await prisma.access.findMany({
+  const grants = await prisma.accessApplication.findMany({
     where: {
-      memberAccountId: accountId,
-      accessApplicationId: appId,
-      ...activeAccessWhere(),
+      member: { individualProfile: { accountId } },
+      applicationId: appId,
     },
-    select: {
-      id: true,
-      role: {
-        select: {
-          permissions: true,
-        },
-      },
-    },
+    select: { role: true },
   });
 
   const hasScopedViewPermission = grants.some((grant) => {
-    const permissionNames = Array.isArray(grant.role.permissions)
-      ? grant.role.permissions.filter((permission): permission is string => typeof permission === 'string')
-      : [];
+    const permissionNames = applicationRolePermissions(grant.role);
     return scopedViewPermissions.some((permissionName) => permissionNames.includes(permissionName));
   });
 
@@ -1031,25 +1021,16 @@ async function assertCanManageAuthz(appId: string, allowSharedSourceConfiguratio
     [personalAccountId && personalAccountId === auth.accountId ? 'public' : 'managed'],
   );
 
-  const grants = await prisma.access.findMany({
+  const grants = await prisma.accessApplication.findMany({
     where: {
-      memberAccountId: auth.accountId,
-      accessApplicationId: appId,
-      ...activeAccessWhere(),
+      member: { individualProfile: { accountId: auth.accountId } },
+      applicationId: appId,
     },
-    select: {
-      role: {
-        select: {
-          permissions: true,
-        },
-      },
-    },
+    select: { role: true },
   });
 
   const hasScopedManagePermission = grants.some((grant) => {
-    const permissionNames = Array.isArray(grant.role.permissions)
-      ? grant.role.permissions.filter((permission): permission is string => typeof permission === 'string')
-      : [];
+    const permissionNames = applicationRolePermissions(grant.role);
     return scopedManagePermissions.some((permissionName) => permissionNames.includes(permissionName));
   });
 
@@ -1072,25 +1053,16 @@ async function assertCanResetAuthzPush(appId: string): Promise<{ accountId: stri
     [personalAccountId && personalAccountId === auth.accountId ? 'public' : 'managed'],
   );
 
-  const grants = await prisma.access.findMany({
+  const grants = await prisma.accessApplication.findMany({
     where: {
-      memberAccountId: auth.accountId,
-      accessApplicationId: appId,
-      ...activeAccessWhere(),
+      member: { individualProfile: { accountId: auth.accountId } },
+      applicationId: appId,
     },
-    select: {
-      role: {
-        select: {
-          permissions: true,
-        },
-      },
-    },
+    select: { role: true },
   });
 
   const hasScopedResetPermission = grants.some((grant) => {
-    const permissionNames = Array.isArray(grant.role.permissions)
-      ? grant.role.permissions.filter((permission): permission is string => typeof permission === 'string')
-      : [];
+    const permissionNames = applicationRolePermissions(grant.role);
     return scopedResetPermissions.some((permissionName) => permissionNames.includes(permissionName));
   });
 
@@ -1316,12 +1288,11 @@ export async function getAppRoleAccountCount(appId: string, roleId: string): Pro
   if ('error' in auth) return 0;
 
   try {
-    const legacyGrantedRows = await prisma.access.findMany({
-      where: { roleId, accessApplicationId: appId, ...activeAccessWhere() },
+    const grantedRows = await prisma.accessConnection.findMany({
+      where: { applicationId: appId, roleId },
       select: { memberAccountId: true },
-      distinct: ['memberAccountId'],
     });
-    const grantedAccountIds = Array.from(new Set(legacyGrantedRows.map((row) => row.memberAccountId.trim()).filter(Boolean)));
+    const grantedAccountIds = Array.from(new Set(grantedRows.map((row) => row.memberAccountId.trim()).filter(Boolean)));
 
     return await prisma.connection.count({
       where: {
@@ -1723,7 +1694,7 @@ export async function deleteAppRole(input: {
       const [defaultRoleCount, connectionCount, accessCount] = await Promise.all([
         tx.application.count({ where: { defaultRoleId: input.roleId } }),
         tx.connection.count({ where: { id: '__none__' } }),
-        tx.access.count({ where: { roleId: input.roleId } }),
+        tx.accessConnection.count({ where: { roleId: input.roleId } }),
       ]);
 
       if (defaultRoleCount > 0) {
@@ -1925,23 +1896,19 @@ export async function getAppPermissionSourceSettings(appId: string) {
   const audiences = [personalAccountId === auth.accountId ? 'public' : 'managed'] as const;
   const viewPermissions = getApplicationPermissionNames(['roles.view', 'roles.manage', 'roles.resetPush'], audiences);
   const managePermissions = getApplicationPermissionNames(['roles.manage'], audiences);
-  const grants = await prisma.access.findMany({
+  const grants = await prisma.accessApplication.findMany({
     where: {
-      memberAccountId: auth.accountId,
-      accessApplicationId: { in: candidates.map((candidate) => candidate.id) },
-      ...activeAccessWhere(),
+      member: { individualProfile: { accountId: auth.accountId } },
+      applicationId: { in: candidates.map((candidate) => candidate.id) },
     },
-    select: { accessApplicationId: true, role: { select: { permissions: true } } },
+    select: { applicationId: true, role: true },
   });
   const viewable = new Set<string>();
   const manageable = new Set<string>();
   for (const grant of grants) {
-    if (!grant.accessApplicationId) continue;
-    const names = Array.isArray(grant.role.permissions)
-      ? grant.role.permissions.filter((name): name is string => typeof name === 'string')
-      : [];
-    if (viewPermissions.some((name) => names.includes(name))) viewable.add(grant.accessApplicationId);
-    if (managePermissions.some((name) => names.includes(name))) manageable.add(grant.accessApplicationId);
+    const names = applicationRolePermissions(grant.role);
+    if (viewPermissions.some((name) => names.includes(name))) viewable.add(grant.applicationId);
+    if (managePermissions.some((name) => names.includes(name))) manageable.add(grant.applicationId);
   }
   return {
     ...app,

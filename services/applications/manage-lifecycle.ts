@@ -13,7 +13,7 @@ import { logError } from '@/services/error-logger';
 import { dispatchAccountUpdatedEvent } from '@/services/applications/account-update-events';
 import { logActivity } from '@/services/log-actions';
 import { activityAction } from '@/services/activity-action';
-import { activeAccessWhere, cleanupExpiredAccessModel, ensureAccessGrant } from '@/services/access-model';
+import { cleanupExpiredAccessModel, ensureAccessGrant } from '@/services/access-model';
 import {
   APPLICATION_PUBLIC_MANAGED_AND_ROOT_PERMISSION_DEFINITIONS,
   APPLICATION_SYSTEM_OWNER_PERMISSION_DEFINITIONS,
@@ -362,13 +362,12 @@ export async function getAppOwnershipData(appId: string): Promise<AppOwnershipDa
 
   try {
     // All access grants for this app
-    const grants = await prisma.access.findMany({
+    const grants = await prisma.accessApplication.findMany({
       where: {
-        accessApplicationId: appId,
-        ...activeAccessWhere(),
+        applicationId: appId,
       },
       select: {
-        roleId: true,
+        role: true,
         parentGroup: {
           select: {
             type: true,
@@ -429,7 +428,7 @@ export async function getAppOwnershipData(appId: string): Promise<AppOwnershipDa
         brandProfile: null,
       });
       const neupId = t.neupIds[0]?.neupId;
-      const isOwnerRole = ownerRoleKeys.has(g.roleId.trim().toLowerCase());
+      const isOwnerRole = g.role === 'administrator' || ownerRoleKeys.has(g.role.trim().toLowerCase());
 
       if (isOwnerRole) {
         if (!ownerMap.has(t.id)) {
@@ -454,8 +453,8 @@ export async function getAppOwnershipData(appId: string): Promise<AppOwnershipDa
           });
         }
         const entry = accessMap.get(t.id)!;
-        if (!entry.roles.includes(g.roleId)) {
-          entry.roles.push(g.roleId);
+        if (!entry.roles.includes(g.role)) {
+          entry.roles.push(g.role);
         }
       }
     }

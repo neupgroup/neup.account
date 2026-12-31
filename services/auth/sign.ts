@@ -285,14 +285,13 @@ export async function bridgeConnectionSignAndGet(input: {
     if (selectedFields.has('lastActive') && lastSession?.lastLoggedIn) profilePayload.lastActive = lastSession.lastLoggedIn.toISOString();
 
     const accessRole = selectedFields.has('role')
-      ? await prisma.access.findFirst({
-          where: { memberAccountId: accountId, accessApplicationId: appId },
-          orderBy: { assignedOn: 'desc' },
-          select: { roleId: true, role: { select: { name: true } } },
+      ? await prisma.accessApplication.findFirst({
+          where: { member: { individualProfile: { accountId } }, applicationId: appId },
+          select: { role: true },
         })
       : null;
     const rolePayload = accessRole
-      ? { id: accessRole.roleId, name: accessRole.role.name }
+      ? { id: accessRole.role, name: accessRole.role }
       : null;
 
     const iat = Math.floor(Date.now() / 1000);
@@ -313,8 +312,8 @@ export async function bridgeConnectionSignAndGet(input: {
     }
     if (selectedFields.has('role')) {
       if (accessRole) {
-        tokenPayload.roleId = accessRole.roleId;
-        tokenPayload.roleName = accessRole.role.name;
+        tokenPayload.roleId = accessRole.role;
+        tokenPayload.roleName = accessRole.role;
       }
     }
     const token = jwt.sign(tokenPayload, application.appSecret, { algorithm: 'HS256' });

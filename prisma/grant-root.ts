@@ -55,7 +55,7 @@ async function main() {
   const account = await prisma.account.findUnique({ where: { id: accountId }, select: { id: true, displayName: true } });
   if (!account) throw new Error(`Account "${accountId}" not found.`);
 
-  // Upsert the root role and grant it through the canonical access table.
+  // Ensure the application exists and grant root administration through its fixed application role.
   await prisma.application.upsert({
     where: { id: APP_ID },
     update: {},
@@ -88,28 +88,27 @@ async function main() {
   const grant = await ensureAccessGrant(prisma, {
     memberAccountId: accountId,
     parentAccountId: accountId,
-    childAccountId: accountId,
-    accessApplicationId: 'neup.account',
-    roleId: ROOT_ROLE_ID,
+    childApplicationId: APP_ID,
+    applicationRole: 'administrator',
   });
   const [verifiedRole, verifiedGrant] = await Promise.all([
     prisma.role.findUnique({
       where: { id: ROOT_ROLE_ID },
       select: { id: true, name: true, appId: true, scopeLevel: true, permissions: true },
     }),
-    prisma.access.findUnique({
+    prisma.accessApplication.findUnique({
       where: { id: grant.id },
-      select: { id: true, memberAccountId: true, accessApplicationId: true, roleId: true, status: true },
+      select: { id: true, role: true, member: { select: { accountId: true } }, applicationId: true },
     }),
   ]);
-  if (!verifiedRole || !verifiedGrant || verifiedGrant.memberAccountId !== accountId || verifiedGrant.roleId !== ROOT_ROLE_ID) {
+  if (!verifiedRole || !verifiedGrant || verifiedGrant.member.accountId !== accountId || verifiedGrant.role !== 'administrator') {
     throw new Error('Root grant verification failed.');
   }
 
   console.log(
     `Verified root grant for "${account.displayName}" (${accountId}): ` +
       `${verifiedRole.permissions?.length ?? 0} permissions, role=${verifiedRole.name}, ` +
-      `app=${verifiedGrant.accessApplicationId}, access=${verifiedGrant.id}.`,
+      `app=${verifiedGrant.applicationId}, access=${verifiedGrant.id}.`,
   );
 }
 

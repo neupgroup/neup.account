@@ -158,32 +158,13 @@ async function main() {
       });
     }
 
-    const legacyBrandAccessRows = await tx.access.findMany({
-      where: {
-        roleId: LEGACY_ROLE_ID,
-        parentGroup: { type: 'brand' },
-        role: { appId: APP_ID },
-      },
-      select: { id: true },
-    });
-
-    if (legacyBrandAccessRows.length > 0) {
-      await tx.access.updateMany({
-        where: {
-          id: { in: legacyBrandAccessRows.map((row) => row.id) },
-        },
-        data: {
-          roleId: BRAND_OWNER_ROLE_ID,
-        },
-      });
-    }
   }, {
     maxWait: 10_000,
     timeout: 20_000,
   });
 
   console.log(
-    `Brand owner role ensured (${BRAND_OWNER_ROLE_ID}); brand grants migrated from ${LEGACY_ROLE_ID} to ${BRAND_OWNER_ROLE_ID}.`,
+    `Brand owner role ensured (${BRAND_OWNER_ROLE_ID}).`,
   );
 }
 

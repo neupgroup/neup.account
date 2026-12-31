@@ -569,9 +569,9 @@ export async function getApplicationUsersPaginated(params: {
 
     if (roleFilter) {
       const [directRoleConnections, grantedRoleAccessRows] = await Promise.all([
-        prisma.access.findMany({
+        prisma.accessConnection.findMany({
           where: {
-            accessApplicationId: appId,
+            applicationId: appId,
             role: { appId, OR: [{ id: { equals: roleFilter, mode: 'insensitive' } }, { name: { equals: roleFilter, mode: 'insensitive' } }] },
           },
           select: { memberAccountId: true },
@@ -736,12 +736,11 @@ export async function getApplicationUserConnectionDetails(params: {
 
     if (!row) return null;
 
-    const connectionAccessRows = await prisma.access.findMany({
+    const connectionAccessRows = await prisma.accessConnection.findMany({
         where: {
           memberAccountId: row.accountId,
-          parentAccountId: row.accountId,
-          accessApplicationId: params.appId,
-          ...activeAccessWhere(),
+          applicationId: params.appId,
+          assetConnectionId: row.id,
         },
         select: { roleId: true, role: { select: { appId: true, scopeFor: true, scopeLevel: true } } },
     });
@@ -924,12 +923,11 @@ export async function assignApplicationConnectionRole(input: {
       return { success: false, error: 'One or more selected roles cannot be assigned from this page.' };
     }
 
-    const connectionAssignedRows = await prisma.access.findMany({
+    const connectionAssignedRows = await prisma.accessConnection.findMany({
         where: {
           memberAccountId: connection.accountId,
-          parentAccountId: connection.accountId,
-          accessApplicationId: input.appId,
-          ...activeAccessWhere(),
+          applicationId: input.appId,
+          assetConnectionId: connection.id,
         },
         select: { roleId: true, role: { select: { scopeFor: true, scopeLevel: true, appId: true, acquisitionType: true, approvalPolicy: true } } },
     });
@@ -975,12 +973,11 @@ export async function assignApplicationConnectionRole(input: {
       await cleanupExpiredAccessModel(tx);
 
       if (roleIdsToRemove.length > 0) {
-        await tx.access.deleteMany({
+        await tx.accessConnection.deleteMany({
           where: {
             memberAccountId: connection.accountId,
-            parentAccountId: connection.accountId,
-            accessApplicationId: input.appId,
-            ...activeAccessWhere(),
+            applicationId: input.appId,
+            assetConnectionId: connection.id,
             roleId: { in: roleIdsToRemove },
           },
         });

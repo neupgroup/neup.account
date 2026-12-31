@@ -6,7 +6,7 @@ const mocks = vi.hoisted(() => ({
     permission: { findMany: vi.fn(), upsert: vi.fn() },
     role: { findMany: vi.fn(), findFirst: vi.fn(), upsert: vi.fn(), update: vi.fn(), updateMany: vi.fn() },
     rolePermission: { findMany: vi.fn(), deleteMany: vi.fn(), createMany: vi.fn() },
-    access: { findMany: vi.fn() },
+    accessApplication: { findMany: vi.fn() },
     $queryRaw: vi.fn(), $transaction: vi.fn(),
   },
   root: vi.fn(),
@@ -39,7 +39,7 @@ beforeEach(() => {
   mocks.root.mockResolvedValue(true);
   db.application.findUnique.mockResolvedValue({ usePermissionFrom: null, permissionSource: null });
   db.application.findMany.mockResolvedValue(Array.from({ length: 100 }, (_, index) => ({ id: `app-${index}`, name: `App ${index}` })));
-  db.access.findMany.mockResolvedValue([]);
+  db.accessApplication.findMany.mockResolvedValue([]);
   db.$transaction.mockImplementation(async (callback) => callback(db));
   db.$queryRaw.mockImplementation(async () => {
     permissions = APPLICATION_PUBLIC_MANAGED_AND_ROOT_PERMISSION_DEFINITIONS.map((definition, index) => ({
@@ -70,7 +70,7 @@ describe('permission source settings database work', () => {
     expect(db.$transaction).toHaveBeenCalledTimes(1);
     expect(db.$queryRaw).toHaveBeenCalledTimes(1);
     expect(db.permission.upsert).not.toHaveBeenCalled();
-    expect(db.access.findMany).not.toHaveBeenCalled();
+    expect(db.accessApplication.findMany).not.toHaveBeenCalled();
   });
 
   it('only queries independent source applications, excluding the current app', async () => {
@@ -109,9 +109,9 @@ describe('permission source settings database work', () => {
 
   it('still requires source visibility when the account has only root management permission', async () => {
     mocks.root.mockImplementation(async (name) => name === 'application.roles.manage');
-    db.access.findMany.mockImplementation(async ({ where }) => typeof where.accessApplicationId === 'string'
-      ? [{ role: { permissions: ['application.roles.view'] } }]
-      : [{ accessApplicationId: 'app-2', role: { permissions: ['application.roles.view'] } }]);
+    db.accessApplication.findMany.mockImplementation(async ({ where }) => where.applicationId === 'target'
+      ? [{ role: 'developer' }]
+      : [{ applicationId: 'app-2', role: 'developer' }]);
     const result = await getAppPermissionSourceSettings('target');
     expect(result?.applications.map((app) => app.id)).toEqual(['app-2']);
   });
@@ -125,18 +125,18 @@ describe('permission source settings database work', () => {
 
   it('filters all candidates in one scoped access query and excludes view-only grants', async () => {
     mocks.root.mockResolvedValue(false);
-    db.access.findMany.mockImplementation(async ({ where }) => typeof where.accessApplicationId === 'string'
-      ? [{ role: { permissions: ['application.roles.view'] } }]
+    db.accessApplication.findMany.mockImplementation(async ({ where }) => where.applicationId === 'target'
+      ? [{ role: 'developer' }]
       : [
-        { accessApplicationId: 'app-1', role: { permissions: ['application.roles.manage'] } },
-        { accessApplicationId: 'app-2', role: { permissions: ['application.roles.view'] } },
-        { accessApplicationId: 'app-3', role: { permissions: null } },
+        { applicationId: 'app-1', role: 'developerAdministrator' },
+        { applicationId: 'app-2', role: 'developer' },
+        { applicationId: 'app-3', role: 'viewer' },
       ]);
     const result = await getAppPermissionSourceSettings('target');
     expect(result?.applications.map((app) => app.id)).toEqual(['app-1']);
-    expect(db.access.findMany).toHaveBeenCalledTimes(2); // Target view + all source grants.
-    expect(db.access.findMany).toHaveBeenLastCalledWith(expect.objectContaining({
-      where: expect.objectContaining({ memberAccountId: 'viewer', status: 'active', accessApplicationId: { in: expect.any(Array) } }),
+    expect(db.accessApplication.findMany).toHaveBeenCalledTimes(2); // Target view + all source grants.
+    expect(db.accessApplication.findMany).toHaveBeenLastCalledWith(expect.objectContaining({
+      where: expect.objectContaining({ member: { individualProfile: { accountId: 'viewer' } }, applicationId: { in: expect.any(Array) } }),
     }));
     expect(db.$transaction).toHaveBeenCalledTimes(1);
   });

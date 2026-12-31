@@ -8,6 +8,7 @@ import { getUserProfile } from '@/services/user';
 import { getWorkingProfile } from '@/services/account/access-profile-context';
 import { hasSelectedAccountAnyPermission } from '@/services/account/profile-permissions';
 import { NOTIFICATION_ACTION_PERMISSIONS } from '@/inapp/permissions/profile-permissions';
+import { createNotificationRow, deleteNotificationRow, findNotificationRow, listNotificationRows, markNotificationRowRead } from '@/services/notifications/operations';
 
 /**
  * Type Notification.
@@ -80,8 +81,7 @@ export async function makeNotification(data: NotificationCreate) {
             }
         }
 
-        await prisma.notification.create({
-            data: {
+        await createNotificationRow({
                 accountId: data.recipient_id,
                 action: data.action,
                 message: data.message,
@@ -89,7 +89,6 @@ export async function makeNotification(data: NotificationCreate) {
                 type: data.noticeType || 'info',
                 deletableOn: deletable_on,
                 createdAt: now,
-            },
         });
     } catch (e) {
         await logError('database', e, `makeNotification for ${data.recipient_id}`);
@@ -112,10 +111,7 @@ export async function getNotifications(selectedAccountId?: string): Promise<AllN
     if (await getWorkingProfile(accountId) !== accountId) return { sticky: [], requests: [], other: [] };
 
     try {
-    const notifications = await prisma.notification.findMany({
-        where: { accountId },
-        orderBy: { createdAt: 'desc' }
-    });
+    const notifications = await listNotificationRows({ accountId });
 
     const requests: Notification[] = [];
     const sticky: Notification[] = [];
@@ -204,10 +200,7 @@ export async function markNotificationAsRead(notificationId: string, selectedAcc
     if (!canMarkAsRead) return { success: false };
 
     try {
-        await prisma.notification.updateMany({
-            where: { id: notificationId, accountId },
-            data: { read: true }
-        });
+        await markNotificationRowRead({ id: notificationId, accountId });
         revalidatePath('/manage/notifications');
         return { success: true };
     } catch(error) {
@@ -222,9 +215,7 @@ export async function getNotification(notificationId: string): Promise<Notificat
     if (!accountId) return null;
     if (await getWorkingProfile(accountId) !== accountId) return null;
 
-    const notification = await prisma.notification.findFirst({
-        where: { id: notificationId, accountId },
-    });
+    const notification = await findNotificationRow({ id: notificationId, accountId });
     if (!notification) return null;
 
     const createdAt = dateToISOString(notification.createdAt);
@@ -254,9 +245,7 @@ export async function deleteNotification(notificationId: string): Promise<{ succ
     if (!canDelete) return { success: false, error: "Permission denied." };
     
     try {
-        const deleted = await prisma.notification.deleteMany({
-            where: { id: notificationId, accountId }
-        });
+        const deleted = await deleteNotificationRow({ id: notificationId, accountId });
         if (deleted.count === 0) {
             return { success: false, error: "Could not delete notification." };
         }
@@ -271,10 +260,10 @@ export async function deleteNotification(notificationId: string): Promise<{ succ
 
 /** Lists notifications belonging to an authenticated request session. */
 export async function getMyNotifications(accountId: string) {
-  return prisma.notification.findMany({ where: { accountId }, orderBy: { createdAt: 'desc' } });
+  return listNotificationRows({ accountId });
 }
 
 /** Marks one notification as read only when it belongs to the authenticated account. */
 export async function markMyNotificationRead(accountId: string, notificationId: string) {
-  return prisma.notification.updateMany({ where: { id: notificationId, accountId }, data: { read: true } });
+  return markNotificationRowRead({ id: notificationId, accountId });
 }

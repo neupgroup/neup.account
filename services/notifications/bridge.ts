@@ -2,6 +2,7 @@
 
 import prisma from '@neup/core/database/prisma';
 import type { Prisma } from '@/prisma/client';
+import { countNotificationRows, createNotificationRow, deleteNotificationRow, listNotificationRows, markNotificationRowRead } from '@/services/notifications/operations';
 
 /*
 ::neup.documentation::bridge-notification-service
@@ -221,25 +222,14 @@ export async function bridgeGetNotifications(input: BridgeNotificationInput): Pr
 
     const limit = parseLimit(input.limit);
     const offset = parseOffset(input.offset);
-    const where: Prisma.NotificationWhereInput = {
-      ...(isWildcard
-        ? {
-            ...(resolved.accountId ? { accountId: resolved.accountId } : {}),
-          }
-        : {
-            applicationId: resolved.appId,
-            ...(resolved.accountId ? { accountId: resolved.accountId } : {}),
-          }),
+    const scope = {
+      accountId: resolved.accountId,
+      applicationId: resolved.appId,
+      wildcard: isWildcard,
     };
-
-    const [total, rows] = await prisma.$transaction([
-      prisma.notification.count({ where }),
-      prisma.notification.findMany({
-        where,
-        orderBy: { createdAt: 'desc' },
-        skip: offset,
-        take: limit,
-      }),
+    const [total, rows] = await Promise.all([
+      countNotificationRows(scope),
+      listNotificationRows({ ...scope, offset, limit }),
     ]);
 
     return {
@@ -306,8 +296,7 @@ export async function bridgeCreateNotification(input: BridgeNotificationInput): 
       };
     }
 
-    const row = await prisma.notification.create({
-      data: {
+    const row = await createNotificationRow({
         accountId: resolved.accountId,
         applicationId: resolved.appId,
         action,
@@ -318,7 +307,6 @@ export async function bridgeCreateNotification(input: BridgeNotificationInput): 
         deletableOn,
         detail: input.detail === undefined ? undefined : input.detail as Prisma.InputJsonValue,
         read: input.read ?? false,
-      },
     });
 
     return {
@@ -362,20 +350,13 @@ export async function bridgeMarkNotificationRead(input: BridgeNotificationInput)
     }
 
     if (input.patchAction === 'dismiss') {
-      const deleted = await prisma.notification.deleteMany({ where: { id: notificationId, accountId: resolved.accountId, applicationId: resolved.appId } });
+      const deleted = await deleteNotificationRow({ id: notificationId, accountId: resolved.accountId, applicationId: resolved.appId });
       return deleted.count > 0
         ? { status: 200, body: { success: true } }
         : { status: 404, body: { success: false, error: 'notification_not_found' } };
     }
 
-    const updated = await prisma.notification.updateMany({
-      where: {
-        id: notificationId,
-        accountId: resolved.accountId,
-        applicationId: resolved.appId,
-      },
-      data: { read: true },
-    });
+    const updated = await markNotificationRowRead({ id: notificationId, accountId: resolved.accountId, applicationId: resolved.appId });
 
     if (updated.count === 0) {
       return { status: 404, body: { success: false, error: 'notification_not_found' } };
@@ -411,13 +392,7 @@ export async function bridgeDeleteNotification(input: BridgeNotificationInput): 
       };
     }
 
-    const deleted = await prisma.notification.deleteMany({
-      where: {
-        id: notificationId,
-        accountId: resolved.accountId,
-        applicationId: resolved.appId,
-      },
-    });
+    const deleted = await deleteNotificationRow({ id: notificationId, accountId: resolved.accountId, applicationId: resolved.appId });
 
     if (deleted.count === 0) {
       return { status: 404, body: { success: false, error: 'notification_not_found' } };

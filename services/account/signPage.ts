@@ -9,6 +9,7 @@ import { getSignAccountChoices } from '@/services/account/signAccountChoices';
  * Type AuthSignStep.
  */
 export type AuthSignStep = 'profile' | 'access' | 'terms';
+type AuthSignRouteStep = AuthSignStep | 'chooseAccount';
 
 export const authSignStepOrder: AuthSignStep[] = ['profile', 'access', 'terms'];
 
@@ -99,7 +100,7 @@ function getStep(value: string | string[] | undefined): AuthSignStep {
  */
 function buildSignUrl(
 	context: AuthSignContext,
-	step: AuthSignStep,
+	step: AuthSignRouteStep,
 	extra: Record<string, string> = {}
 ): string {
 	const params = new URLSearchParams(buildAuthQuery(context));
@@ -113,10 +114,11 @@ function buildSignUrl(
 	return query ? `/auth/sign?${query}` : '/auth/sign';
 }
 
-/** Adds the selected account to the registered application callback URL. */
-function appendCallbackAccount(callbackUrl: string, accountId: string): string {
+/** Adds the selected account and authorized fields to the registered callback URL. */
+function appendCallbackAuthorization(callbackUrl: string, accountId: string | null, fields: string[]): string {
 	const callback = new URL(callbackUrl, 'http://localhost');
-	callback.searchParams.set('account', accountId);
+	if (accountId) callback.searchParams.set('account', accountId);
+	callback.searchParams.set('authorizedFields', fields.join(','));
 	return /^https?:\/\//i.test(callbackUrl)
 		? callback.toString()
 		: `${callback.pathname}${callback.search}${callback.hash}`;
@@ -393,7 +395,6 @@ export async function getAuthSignPageData(
 	const denyUrl = buildAuthCallbackWithStatus(context, 'denied');
 	const cancelUrl = buildAuthCallbackWithStatus(context, 'cancelled');
 	const continueUrl = buildAuthCallbackWithStatus(context, 'allowed');
-	const continueUrlWithAccount = authorizedAccountId ? appendCallbackAccount(continueUrl, authorizedAccountId) : continueUrl;
 
 	const stepTitleMap: Record<AuthSignStep, string> = {
 		profile: 'Profile',
@@ -402,6 +403,12 @@ export async function getAuthSignPageData(
 	};
 
 	const accessItems = normalizeAccess(applicationData?.access);
+	const requestedFields = getFirst(searchParams.authorizedFields);
+	const allowedFields = normalizeAccess(applicationData?.access);
+	const selectedFields = requestedFields === undefined
+		? allowedFields
+		: requestedFields.split(',').map((field) => field.trim()).filter((field) => allowedFields.includes(field));
+	const continueUrlWithAuthorization = appendCallbackAuthorization(continueUrl, authorizedAccountId, selectedFields);
 	const policies = normalizePolicies(applicationData?.policies) as Array<{ name: string; policy: string }>;
 	const termsText = getTermsText(applicationData?.policies);
 
@@ -428,7 +435,7 @@ export async function getAuthSignPageData(
 		startPageUrl,
 		denyUrl,
 		cancelUrl,
-		continueUrl: continueUrlWithAccount,
+		continueUrl: continueUrlWithAuthorization,
 		stepTitleMap,
 		accessItems,
 		policies,

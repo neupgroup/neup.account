@@ -9,6 +9,7 @@ import { getSignAccountChoices } from '@/services/account/signAccountChoices';
 import { LetterDisplayImage } from '@/components/elements/letterDisplayImage';
 import { getActiveSession } from '@/services/account/verify';
 import { getServerAuthContext } from '@/inapp/auth/callbacks';
+import { AccessFieldSelection } from '@/components/auth/access-field-selection';
 
 type SignPageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -70,7 +71,9 @@ export default async function AuthSignPage({ searchParams }: SignPageProps) {
     if (session) redirect(buildStepHref(resolvedSearchParams, 'chooseAccount', {}));
   }
 
-  const pageData = await getAuthSignPageData(resolvedSearchParams);
+  const pageData = await getAuthSignPageData(routeStep === 'requestDenied'
+    ? { ...resolvedSearchParams, skipAccountCheck: '1' }
+    : resolvedSearchParams);
 
   if (routeStep === 'requestDenied') {
     redirect(pageData.denyUrl);
@@ -163,13 +166,8 @@ export default async function AuthSignPage({ searchParams }: SignPageProps) {
             </div>
           </CardHeader>
           <CardContent className="grid gap-4">
-            <CardGroup>
-              {accessItems.map((item) => <CardGroupItem key={item} title={item} description={`Allow ${displayAppName} to access this information.`} />)}
-            </CardGroup>
-            <CardGroup>
-              <CardGroupItem href={accessBackUrl} title="Back" description="Return to the account overview." />
-              <CardGroupItem href={accessNextUrl} title="Continue" description="Review the application terms." />
-            </CardGroup>
+            <AccessFieldSelection fields={accessItems} continueUrl={accessNextUrl} />
+            <CardGroup><CardGroupItem href={accessBackUrl} title="Back" description="Return to the account overview." /></CardGroup>
           </CardContent>
         </Card>
       </div>

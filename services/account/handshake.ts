@@ -81,7 +81,9 @@ export async function bridgeBuildGrantRedirect(input: {
       // /auth/sign will then redirect to signin/signup with backsTo parameter
       const signPageUrl = new URL('/auth/sign', requestUrl);
       signPageUrl.searchParams.set('authenticatesTo', authenticatesTo);
-      signPageUrl.searchParams.set('app', appId);
+      signPageUrl.searchParams.set('application', appId);
+      const state = searchParams.get('state');
+      if (state) signPageUrl.searchParams.set('state', state);
       return { redirectTo: signPageUrl.toString() };
     }
 

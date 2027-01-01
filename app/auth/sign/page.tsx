@@ -224,7 +224,7 @@ function buildStepHref(
 ) {
   const query = new URLSearchParams();
   for (const [key, value] of Object.entries(searchParams)) {
-    if (key === 'step' || key in extra || value === undefined) continue;
+    if (key === 'step' || key === 'app' || key === 'appId' || key === 'appid' || key === 'purpose' || key === 'authenticatesto' || key in extra || value === undefined) continue;
     for (const item of Array.isArray(value) ? value : [value]) query.append(key, item);
   }
   query.set('step', step);

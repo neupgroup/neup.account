@@ -10,7 +10,7 @@ import React from 'react';
 import { useToast } from '@neup/core/hooks/useToast';
 import { AccountListItem } from '@/components/elements/account-item';
 import type { StoredAccount } from '@/services/account/session';
-import { appendAuthCallbackContext, appendRedirect, getAppDisplayName, shouldReturnToAuthStartForExternalAuthentication } from '@/inapp/auth/callbacks';
+import { appendAuthCallbackContext, appendRedirect, getAppDisplayName, shouldReturnToAuthStart } from '@/inapp/auth/callbacks';
 import { cleanupExpiredStoredSessions } from '@/services/account/session';
 import { logoutStoredSession, removeStoredAccount } from '@/services/account/startSessions';
 import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
@@ -120,7 +120,7 @@ export function StartPageComponent({ accounts, hasActiveSession, appName, firstP
       return redirects;
     }
 
-    if (shouldReturnToAuthStartForExternalAuthentication(searchParams)) {
+    if (shouldReturnToAuthStart(searchParams)) {
       return appendAuthCallbackContext('/auth/sign', searchParams);
     }
 

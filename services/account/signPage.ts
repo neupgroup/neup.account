@@ -293,7 +293,8 @@ export async function getAuthSignPageData(
 		// Build the current sign URL with all parameters
 		const signUrlParams = new URLSearchParams();
 		signUrlParams.set('authenticatesTo', context.authenticatesTo);
-		signUrlParams.set('appId', context.appId);
+		signUrlParams.set('application', context.appId);
+		if (context.state) signUrlParams.set('state', context.state);
 		if (stepsParam) {
 			signUrlParams.set('steps', stepsParam);
 		}
@@ -303,7 +304,8 @@ export async function getAuthSignPageData(
 		const signinUrl = new URLSearchParams();
 		signinUrl.set('backsTo', backsToUrl);
 		signinUrl.set('authenticatesTo', context.authenticatesTo);
-		signinUrl.set('appId', context.appId);
+		signinUrl.set('application', context.appId);
+		if (context.state) signinUrl.set('state', context.state);
 		if (stepsParam) {
 			signinUrl.set('steps', stepsParam);
 		}

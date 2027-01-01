@@ -11,7 +11,7 @@ import { getSignupStepData } from '@/services/auth/signup';
 import { handleAuthRequest } from '@/app/auth/handleAuthRequest';
 import { verifyTotpFromPost } from '@/services/auth/totp';
 import { redirectInApp } from '@neup/core/helpers/link/redirect';
-import { appendAuthCallbackContext, appendRedirect, hasAuthCallbackContext, shouldReturnToAuthStartForExternalAuthentication, getFlowParams, appendFlowParams } from '@/inapp/auth/callbacks';
+import { appendAuthCallbackContext, appendRedirect, hasAuthCallbackContext, shouldReturnToAuthStart, getFlowParams, appendFlowParams } from '@/inapp/auth/callbacks';
 
 import { Button } from '@neup/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@neup/components/ui/card';
@@ -213,7 +213,7 @@ function PasswordStep() {
       redirectInApp(flowParams.backsTo, null, { hard: true });
       return;
     }
-    if (shouldReturnToAuthStartForExternalAuthentication(searchParams)) {
+    if (shouldReturnToAuthStart(searchParams)) {
       redirectInApp(appendAuthCallbackContext('/auth/start', searchParams), null, { hard: true });
       return;
     }
@@ -541,7 +541,7 @@ function MfaStep() {
             return;
           }
 
-          if (shouldReturnToAuthStartForExternalAuthentication(searchParams)) {
+          if (shouldReturnToAuthStart(searchParams)) {
             redirectInApp(appendAuthCallbackContext('/auth/start', searchParams), router);
             return;
           }

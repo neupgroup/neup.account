@@ -6,7 +6,7 @@
  *
  * ::public
  *
- * This module parses auth callback query params such as `appId`, `authenticatesTo`, `purpose`, `backsTo`, and `steps`, and appends them to in-app auth routes when needed.
+ * This module parses application callback context and appends it to in-app auth routes when needed.
  *
  * ::public end
  *
@@ -25,22 +25,50 @@ type SearchParamsLike = {
 
 export type AuthCallbackContext = {
   appId: string | null;
-  appIdKey: 'appId' | 'appid';
   authenticatesTo: string | null;
-  purpose: 'externalAuthentication' | null;
+  state: string | null;
 };
 
+const ANDROID_CONTEXT_PREFIX = 'android:androidcontenxtlink';
+const IOS_CONTEXT_PREFIX = 'ios:ioscontextlink';
+
+/** Resolves the callback target from the platform-tagged application context. */
+export function getAuthenticatesToTarget(value: string): string {
+  const prefix = value.startsWith(ANDROID_CONTEXT_PREFIX)
+    ? ANDROID_CONTEXT_PREFIX
+    : value.startsWith(IOS_CONTEXT_PREFIX)
+      ? IOS_CONTEXT_PREFIX
+      : null;
+  if (!prefix) return value;
+  const encodedTarget = value.slice(prefix.length);
+  try {
+    return decodeURIComponent(encodedTarget);
+  } catch {
+    return encodedTarget;
+  }
+}
+
+/** Encodes native callback targets while leaving web callback URLs as normal URL values. */
+function normalizeAuthenticatesTo(value: string | null): string | null {
+  if (!value) return null;
+  const prefix = value.startsWith(ANDROID_CONTEXT_PREFIX)
+    ? ANDROID_CONTEXT_PREFIX
+    : value.startsWith(IOS_CONTEXT_PREFIX)
+      ? IOS_CONTEXT_PREFIX
+      : null;
+  if (!prefix) return value;
+  return `${prefix}${encodeURIComponent(getAuthenticatesToTarget(value))}`;
+}
+
 export function getAuthCallbackContext(searchParams: SearchParamsLike): AuthCallbackContext {
-  const appId = searchParams.get('appId') || searchParams.get('appid');
-  const appIdKey = searchParams.get('appid') ? 'appid' : 'appId';
-  const authenticatesTo = searchParams.get('authenticatesTo') || searchParams.get('authenticatesto');
-  const purpose = searchParams.get('purpose') === 'externalAuthentication' ? 'externalAuthentication' : null;
+  const appId = searchParams.get('application');
+  const authenticatesTo = normalizeAuthenticatesTo(searchParams.get('authenticatesTo') || searchParams.get('authenticatesto'));
+  const state = searchParams.get('state');
 
   return {
     appId,
-    appIdKey,
     authenticatesTo,
-    purpose,
+    state,
   };
 }
 
@@ -49,25 +77,22 @@ export function hasAuthCallbackContext(searchParams: SearchParamsLike): boolean 
   return Boolean(appId && authenticatesTo);
 }
 
-export function shouldReturnToAuthStartForExternalAuthentication(searchParams: SearchParamsLike): boolean {
-  const { appId, authenticatesTo, purpose } = getAuthCallbackContext(searchParams);
-  return Boolean(appId && authenticatesTo && purpose === 'externalAuthentication');
+export function shouldReturnToAuthStart(searchParams: SearchParamsLike): boolean {
+  const { appId, authenticatesTo } = getAuthCallbackContext(searchParams);
+  return Boolean(appId && authenticatesTo);
 }
 
 export function appendAuthCallbackContext(path: string, searchParams: SearchParamsLike): string {
-  const { appId, appIdKey, authenticatesTo, purpose } = getAuthCallbackContext(searchParams);
+  const { appId, authenticatesTo, state } = getAuthCallbackContext(searchParams);
 
   if (!appId || !authenticatesTo) {
     return path;
   }
 
   const params = new URLSearchParams();
-  params.set(appIdKey, appId);
+  params.set('application', appId);
   params.set('authenticatesTo', authenticatesTo);
-
-  if (purpose) {
-    params.set('purpose', purpose);
-  }
+  if (state) params.set('state', state);
 
   const separator = path.includes('?') ? '&' : '?';
   return `${path}${separator}${params.toString()}`;
@@ -92,24 +117,27 @@ export function getAppDisplayName(appName: string | null | undefined): string {
 
 export function buildCallbackUrl(
   authenticatesTo: string,
-  context: Pick<AuthCallbackContext, 'appId' | 'appIdKey' | 'authenticatesTo'>,
+  context: Pick<AuthCallbackContext, 'appId' | 'authenticatesTo' | 'state'>,
   status?: 'allowed' | 'denied' | 'cancelled'
 ): string {
-  const target = new URL(authenticatesTo, 'http://localhost');
+  const callbackTarget = getAuthenticatesToTarget(authenticatesTo);
+  const target = new URL(callbackTarget, 'http://localhost');
 
   if (context.appId) {
-    target.searchParams.set(context.appIdKey, context.appId);
+    target.searchParams.set('application', context.appId);
   }
 
   if (context.authenticatesTo) {
     target.searchParams.set('authenticatesTo', context.authenticatesTo);
   }
 
+  if (context.state) target.searchParams.set('state', context.state);
+
   if (status) {
     target.searchParams.set('authStatus', status);
   }
 
-  if (/^https?:\/\//i.test(authenticatesTo)) {
+  if (/^https?:\/\//i.test(callbackTarget)) {
     return target.toString();
   }
 
@@ -120,9 +148,8 @@ type SearchParamsRecord = Record<string, string | string[] | undefined>;
 
 type ServerAuthContext = {
   appId: string | null;
-  appIdKey: 'appId' | 'appid';
   authenticatesTo: string | null;
-  purpose: 'externalAuthentication' | null;
+  state: string | null;
 };
 
 function pickFirst(value: string | string[] | undefined): string | undefined {
@@ -131,18 +158,17 @@ function pickFirst(value: string | string[] | undefined): string | undefined {
 }
 
 export function getServerAuthContext(searchParams: SearchParamsRecord): ServerAuthContext {
-  const appId = pickFirst(searchParams.appId) || pickFirst(searchParams.appid) || null;
-  const appIdKey: 'appId' | 'appid' = pickFirst(searchParams.appid) ? 'appid' : 'appId';
-  const authenticatesTo = pickFirst(searchParams.authenticatesTo) || pickFirst(searchParams.authenticatesto) || null;
-  const purpose = pickFirst(searchParams.purpose) === 'externalAuthentication' ? 'externalAuthentication' : null;
-  return { appId, appIdKey, authenticatesTo, purpose };
+  const appId = pickFirst(searchParams.application) || null;
+  const authenticatesTo = normalizeAuthenticatesTo(pickFirst(searchParams.authenticatesTo) || pickFirst(searchParams.authenticatesto) || null);
+  const state = pickFirst(searchParams.state) || null;
+  return { appId, authenticatesTo, state };
 }
 
 export function buildAuthQuery(context: ServerAuthContext): string {
   const params = new URLSearchParams();
-  if (context.appId) params.set(context.appIdKey, context.appId);
+  if (context.appId) params.set('application', context.appId);
   if (context.authenticatesTo) params.set('authenticatesTo', context.authenticatesTo);
-  if (context.purpose) params.set('purpose', context.purpose);
+  if (context.state) params.set('state', context.state);
   return params.toString();
 }
 

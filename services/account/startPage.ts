@@ -2,6 +2,7 @@ import prisma from '@neup/core/database/prisma';
 import { getActiveSession } from '@/services/account/verify';
 import { getValidatedStoredAccounts } from '@/services/account/session';
 import { extractGenderFromDetails, resolveDisplayImage } from '@/inapp/display-image';
+import { getAuthenticatesToTarget } from '@/inapp/auth/callbacks';
 
 /**
  * Function getFirstValue.
@@ -25,7 +26,7 @@ export async function getAuthStartPageData(searchParams: Record<string, string |
   ]);
   // Guest accounts cannot sign in and should not appear in the account chooser.
   let accounts = validatedAccounts.filter((account) => !account.guest);
-  const appId = getFirstValue(searchParams.app) || getFirstValue(searchParams.appId) || getFirstValue(searchParams.appid);
+  const appId = getFirstValue(searchParams.application);
   const authenticatesTo = getFirstValue(searchParams.authenticatesTo) || getFirstValue(searchParams.authenticatesto);
 
   try {
@@ -82,19 +83,20 @@ export async function getAuthStartPageData(searchParams: Record<string, string |
 
   if (application?.party === 0 && appId && authenticatesTo) {
     try {
-      new URL(authenticatesTo);
+      const callbackTarget = getAuthenticatesToTarget(authenticatesTo);
+      new URL(callbackTarget);
 
       const authenticatesToRecord = await prisma.applicationBridge.findFirst({
         where: {
           appId,
           type: 'authenticatesTo',
-          value: authenticatesTo,
+          value: callbackTarget,
         },
         select: { id: true },
       });
 
       if (authenticatesToRecord) {
-        firstPartyAppRedirectUrl = authenticatesTo;
+        firstPartyAppRedirectUrl = callbackTarget;
       }
     } catch {
       firstPartyAppRedirectUrl = null;

@@ -44,7 +44,7 @@ import { RadioGroup, RadioGroupItem } from "@neup/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@neup/components/ui/select";
 import { countries } from "./countries";
 import { redirectInApp } from "@neup/core/helpers/link/navigation";
-import { appendAuthCallbackContext, hasAuthCallbackContext, shouldReturnToAuthStartForExternalAuthentication, getFlowParams } from "@/inapp/auth/callbacks";
+import { appendAuthCallbackContext, hasAuthCallbackContext, shouldReturnToAuthStart, getFlowParams } from "@/inapp/auth/callbacks";
 import { announceAuthStateChanged } from "@/inapp/auth/events";
 
 const SIGNUP_TIMEOUT_DESCRIPTION = 'Exceeded the time for SignUp.';
@@ -783,7 +783,7 @@ function PasswordStep() {
         NProgress.start();
         const result = await submitPasswordStep(authRequestId, data);
         if (result.success) {
-            if (shouldReturnToAuthStartForExternalAuthentication(searchParams)) {
+            if (shouldReturnToAuthStart(searchParams)) {
                 redirectInApp(router, appendAuthCallbackContext('/auth/start', searchParams));
                 return;
             }

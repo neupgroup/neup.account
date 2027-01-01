@@ -4,8 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@neup
 import { AppWindow } from '@/components/icons';
 import { getAuthSignPageData } from '@/services/account/signPage';
 import Image from 'next/image';
-import { FlowLinkButton } from '@/components/flow-link-button';
-import { LinkButton } from '@neup/components/ui/link-button';
+import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 
 type SignPageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -78,11 +77,7 @@ export default async function AuthSignPage({ searchParams }: SignPageProps) {
               </CardDescription>
             </div>
           </CardHeader>
-          <CardContent>
-            <FlowLinkButton variant="primary" type="solid" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" href={startPageUrl}>
-              Sign In or Create Account
-            </FlowLinkButton>
-          </CardContent>
+          <CardContent><CardGroup><CardGroupItem href={startPageUrl} title="Sign In or Create Account" description="Continue with your NeupID." /></CardGroup></CardContent>
         </Card>
       </div>
     );
@@ -106,14 +101,10 @@ export default async function AuthSignPage({ searchParams }: SignPageProps) {
             </div>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-2 gap-3 mt-6">
-              <LinkButton type="outlined" variant="primary" className="w-full" href={cancelUrl}>
-                Cancel
-              </LinkButton>
-              <FlowLinkButton variant="primary" type="solid" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" href={profileNextUrl}>
-                Continue
-              </FlowLinkButton>
-            </div>
+            <CardGroup>
+              <CardGroupItem href={cancelUrl} title="Cancel" description="Return without continuing." />
+              <CardGroupItem href={profileNextUrl} title="Continue" description="Review the requested account access." />
+            </CardGroup>
           </CardContent>
         </Card>
       </div>
@@ -144,14 +135,10 @@ export default async function AuthSignPage({ searchParams }: SignPageProps) {
                 </li>
               ))}
             </ul>
-            <div className="grid grid-cols-2 gap-3 mt-2">
-              <FlowLinkButton type="outlined" variant="primary" className="w-full" href={accessBackUrl}>
-                Back
-              </FlowLinkButton>
-              <FlowLinkButton variant="primary" type="solid" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" href={accessNextUrl}>
-                Continue
-              </FlowLinkButton>
-            </div>
+            <CardGroup>
+              <CardGroupItem href={accessBackUrl} title="Back" description="Return to the account overview." />
+              <CardGroupItem href={accessNextUrl} title="Continue" description="Review the application terms." />
+            </CardGroup>
           </CardContent>
         </Card>
       </div>
@@ -176,32 +163,21 @@ export default async function AuthSignPage({ searchParams }: SignPageProps) {
             </div>
           </CardHeader>
           <CardContent className="grid gap-4">
-            <div className="max-h-60 overflow-y-auto rounded-lg border divide-y">
+            <div className="max-h-60 overflow-y-auto">
+              <CardGroup>
               {hasPolicies ? (
                 policies.map((p) => (
-                  <div key={p.name} className="px-4 py-3 space-y-1">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                      {p.name}
-                    </p>
-                    <p className="text-sm text-muted-foreground whitespace-pre-wrap leading-relaxed">
-                      {p.policy}
-                    </p>
-                  </div>
+                  <CardGroupItem key={p.name} title={p.name} description={<span className="whitespace-pre-wrap">{p.policy}</span>} />
                 ))
               ) : (
-                <div className="px-4 py-4 text-sm text-muted-foreground">
-                  By continuing, you agree to this application&apos;s terms and data usage rules.
-                </div>
+                <CardGroupItem title="Terms and data usage" description="By continuing, you agree to this application’s terms and data usage rules." />
               )}
+              </CardGroup>
             </div>
-            <div className="grid grid-cols-2 gap-3 mt-2">
-              <FlowLinkButton type="outlined" variant="primary" className="w-full" href={termsBackUrl}>
-                Back
-              </FlowLinkButton>
-              <LinkButton variant="primary" type="solid" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" href={continueUrl}>
-                Agree &amp; Continue
-              </LinkButton>
-            </div>
+            <CardGroup>
+              <CardGroupItem href={termsBackUrl} title="Back" description="Review requested data again." />
+              <CardGroupItem href={continueUrl} title="Agree & Continue" description="Continue with the authorization." />
+            </CardGroup>
           </CardContent>
         </Card>
       </div>

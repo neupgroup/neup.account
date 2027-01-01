@@ -19,6 +19,7 @@ import { Input } from '@neup/components/ui/input';
 import { Label } from '@neup/components/ui/label';
 import { Loader2 } from '@/components/icons';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@neup/components/ui/alert-dialog';
+import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 
 // --- Components ---
 
@@ -176,12 +177,9 @@ function NeupIdStep() {
             <Button variant="primary" type="solid" htmlType="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" disabled={isCheckingNeupId} preIcon={isCheckingNeupId ? (<Loader2 className="animate-spin" />) : (null)}>
               {isCheckingNeupId ? (null) : ('Next')}
             </Button>
-            <div className="mt-4 text-left text-sm">
-              Don&apos;t have an Account?{' '}
-              <FlowLink href={getSignupUrl()} className="underline text-primary">
-                <span>Sign Up</span>
-              </FlowLink>
-            </div>
+            <CardGroup>
+              <CardGroupItem href={getSignupUrl()} title="Create an account" description="Sign up for a NeupID." />
+            </CardGroup>
           </form>
         </CardContent>
       </Card>
@@ -478,14 +476,10 @@ function PasswordStep() {
             <Button variant="primary" type="solid" htmlType="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" disabled={isSubmitting} preIcon={isSubmitting ? (<Loader2 className="animate-spin" />) : (null)}>
               {isSubmitting ? (null) : (mustChangePassword ? 'Change Password & Sign In' : 'Sign In')}
             </Button>
-            <div className="flex justify-between items-center text-sm">
-              <FlowLink href={forgetUrl} className="underline text-primary">
-                Forget Password
-              </FlowLink>
-              <Button type="ghost" variant="tertiary" htmlType="button" onClick={handleBack} className="text-primary p-0 h-auto" disabled={isSubmitting}>
-                Back
-              </Button>
-            </div>
+            <CardGroup>
+              <CardGroupItem href={forgetUrl} title="Forgot password?" description="Reset your NeupID password." />
+              <CardGroupItem onClick={handleBack} title="Back" description="Return to NeupID entry." />
+            </CardGroup>
           </form>
         </CardContent>
       </Card>

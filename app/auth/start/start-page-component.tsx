@@ -1,9 +1,8 @@
 'use client';
 
-import { FlowLink } from '@/components/flow-link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@neup/components/ui/card';
-import { ChevronRight, AlertTriangle, Loader2 } from '@/components/icons';
+import { AlertTriangle, Loader2 } from '@/components/icons';
 import { useEffect, useRef, useTransition } from 'react';
 import { Alert, AlertDescription, AlertTitle } from '@neup/components/ui/alert';
 import { Button } from '@neup/components/ui/button';
@@ -14,6 +13,7 @@ import type { StoredAccount } from '@/services/account/session';
 import { appendAuthCallbackContext, appendRedirect, getAppDisplayName, shouldReturnToAuthStartForExternalAuthentication } from '@/inapp/auth/callbacks';
 import { cleanupExpiredStoredSessions } from '@/services/account/session';
 import { logoutStoredSession, removeStoredAccount } from '@/services/account/startSessions';
+import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 
 // Inline sign-out / remove actions rendered next to each account on the start page.
 export function AccountActions({ account }: { account: StoredAccount }) {
@@ -156,7 +156,7 @@ export function StartPageComponent({ accounts, hasActiveSession, appName, firstP
             )}
 
             {showSignedInChoices ? (
-              <div className="space-y-2">
+              <CardGroup>
                 <AccountListItem
                   account={activeAccount!}
                   isActive
@@ -165,51 +165,19 @@ export function StartPageComponent({ accounts, hasActiveSession, appName, firstP
                   showChevron={false}
                 />
 
-                {firstPartyAppRedirectUrl ? (
-                  <a
-                    href={firstPartyAppRedirectUrl}
-                    className="flex w-full items-center justify-between p-4 border rounded-lg hover:bg-muted/50 transition-colors"
-                  >
-                    <div>
-                      <h3 className="font-semibold text-lg leading-7">Continue</h3>
-                      <p className="text-muted-foreground text-sm leading-6">
-                        {appName ? `Continue to ${displayAppName} with this account.` : 'Continue with this account.'}
-                      </p>
-                    </div>
-                    <ChevronRight className="h-5 w-5 text-muted-foreground" />
-                  </a>
-                ) : (
-                  <FlowLink
-                    href={getContinueUrl()}
-                    className="flex w-full items-center justify-between p-4 border rounded-lg hover:bg-muted/50 transition-colors"
-                  >
-                    <div>
-                      <h3 className="font-semibold text-lg leading-7">Continue</h3>
-                      <p className="text-muted-foreground text-sm leading-6">
-                        {appName ? `Continue to ${displayAppName} with this account.` : 'Continue with this account.'}
-                      </p>
-                    </div>
-                    <ChevronRight className="h-5 w-5 text-muted-foreground" />
-                  </FlowLink>
-                )}
+                <CardGroupItem
+                  href={firstPartyAppRedirectUrl || getContinueUrl()}
+                  external={Boolean(firstPartyAppRedirectUrl)}
+                  title="Continue"
+                  description={appName ? `Continue to ${displayAppName} with this account.` : 'Continue with this account.'}
+                />
 
-                <FlowLink
-                  href={getUrlWithReturn("/auth/signin?step=neupid")}
-                  className="flex w-full items-center justify-between p-4 border rounded-lg hover:bg-muted/50 transition-colors"
-                >
-                  <div>
-                    <h3 className="font-semibold text-lg leading-7">Continue with other account</h3>
-                    <p className="text-muted-foreground text-sm leading-6">
-                      Sign in with a different NeupID.
-                    </p>
-                  </div>
-                  <ChevronRight className="h-5 w-5 text-muted-foreground" />
-                </FlowLink>
-              </div>
+                <CardGroupItem href={getUrlWithReturn('/auth/signin?step=neupid')} title="Continue with other account" description="Sign in with a different NeupID." />
+              </CardGroup>
             ) : (
               <>
                 {visibleAccounts.length > 0 && (
-                  <div className="space-y-2">
+                  <CardGroup>
                     {visibleAccounts.map((acc) => (
                       <AccountListItem
                         key={acc.aid}
@@ -217,43 +185,14 @@ export function StartPageComponent({ accounts, hasActiveSession, appName, firstP
                         isActive={acc.def === 1}
                       />
                     ))}
-                  </div>
+                  </CardGroup>
                 )}
 
-                <FlowLink
-                  href={getUrlWithReturn("/auth/signin?step=neupid")}
-                  className="flex w-full items-center justify-between p-4 border rounded-lg hover:bg-muted/50 transition-colors"
-                >
-                  <div>
-                    <h3 className="font-semibold text-lg leading-7">Sign In</h3>
-                    <p className="text-muted-foreground text-sm leading-6">Sign in with NeupID and continue using NeupID Group Products and Services.</p>
-                  </div>
-                  <ChevronRight className="h-5 w-5 text-muted-foreground" />
-                </FlowLink>
-                <FlowLink
-                  href={getUrlWithReturn("/auth/signup?step=name")}
-                  className="flex w-full items-center justify-between p-4 border rounded-lg hover:bg-muted/50 transition-colors"
-                >
-                  <div>
-                    <h3 className="font-semibold text-lg leading-7">Sign Up</h3>
-                    <p className="text-muted-foreground text-sm leading-6">
-                      Sign up for a NeupID to use NeupID Group Products and Services.
-                    </p>
-                  </div>
-                  <ChevronRight className="h-5 w-5 text-muted-foreground" />
-                </FlowLink>
-                <FlowLink
-                  href={getUrlWithReturn('/auth/forget')}
-                  className="flex w-full items-center justify-between p-4 border rounded-lg hover:bg-muted/50 transition-colors"
-                >
-                  <div>
-                    <h3 className="font-semibold text-lg leading-7">Forget NeupID</h3>
-                    <p className="text-muted-foreground text-sm leading-6">
-                      Can't remember your NeupID? We can help you recover your ID.
-                    </p>
-                  </div>
-                  <ChevronRight className="h-5 w-5 text-muted-foreground" />
-                </FlowLink>
+                <CardGroup>
+                  <CardGroupItem href={getUrlWithReturn('/auth/signin?step=neupid')} iconKey="neupid" title="Sign In" description="Sign in with NeupID and continue using NeupID Group Products and Services." />
+                  <CardGroupItem href={getUrlWithReturn('/auth/signup?step=name')} iconKey="display" title="Sign Up" description="Create a NeupID to use NeupID Group Products and Services." />
+                  <CardGroupItem href={getUrlWithReturn('/auth/forget')} iconKey="neupid" title="Forget NeupID" description="Recover a NeupID you can’t remember." />
+                </CardGroup>
               </>
             )}
 

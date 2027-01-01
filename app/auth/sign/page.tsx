@@ -5,6 +5,10 @@ import { AppWindow } from '@/components/icons';
 import { getAuthSignPageData } from '@/services/account/signPage';
 import Image from 'next/image';
 import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
+import { getSignAccountChoices } from '@/services/account/signAccountChoices';
+import { LetterDisplayImage } from '@/components/elements/letterDisplayImage';
+import { getActiveSession } from '@/services/account/verify';
+import { getServerAuthContext } from '@/inapp/auth/callbacks';
 
 type SignPageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -38,7 +42,39 @@ function AppIdentity({ icon, name }: { icon: string | null; name: string }) {
 
 export default async function AuthSignPage({ searchParams }: SignPageProps) {
   const resolvedSearchParams = await searchParams;
+  const stepValue = resolvedSearchParams.step;
+  const routeStep = Array.isArray(stepValue) ? stepValue[0] : stepValue;
+  if (routeStep === 'chooseAccount' || routeStep === 'consentRequest') {
+    const choicesData = await getSignAccountChoices();
+    if (!choicesData.signedIn) redirect('/auth/start');
+    return (
+      <div className="flex min-h-screen items-start justify-center bg-card md:items-center md:bg-background">
+        <Card className="mx-auto w-full max-w-lg border-0 shadow-none md:border md:shadow-sm">
+          <CardHeader>
+            <CardTitle className="font-headline text-2xl leading-8">Choose an account</CardTitle>
+            <CardDescription className="text-sm leading-6">Select the account you want to authorize for {getServerAuthContext(resolvedSearchParams).appId ? 'this application' : 'this sign-in'}.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {choicesData.choices.length > 0 ? <CardGroup>
+              {choicesData.choices.map((choice) => <CardGroupItem key={choice.id} href={buildStepHref(resolvedSearchParams, 'profile', { account: choice.id, skipAccountCheck: '1' })} leading={<LetterDisplayImage src={choice.image} displayName={choice.name} alt={choice.name} imageClassName="object-cover" className="h-11 w-11 shrink-0 rounded-full ring-1 ring-border/60" />} title={choice.name} description={`Account${choice.role ? ` · ${choice.role}` : ''}`} />)}
+            </CardGroup> : <CardGroup><CardGroupItem title="No eligible accounts were found." description="Sign in with an account that belongs to this group." /></CardGroup>}
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  const authContext = getServerAuthContext(resolvedSearchParams);
+  if (authContext.appId && authContext.authenticatesTo && !resolvedSearchParams.account && routeStep !== 'requestDenied') {
+    const session = await getActiveSession();
+    if (session) redirect(buildStepHref(resolvedSearchParams, 'chooseAccount', {}));
+  }
+
   const pageData = await getAuthSignPageData(resolvedSearchParams);
+
+  if (routeStep === 'requestDenied') {
+    redirect(pageData.denyUrl);
+  }
 
   if (pageData.redirectTo) {
     redirect(pageData.redirectTo);
@@ -127,14 +163,9 @@ export default async function AuthSignPage({ searchParams }: SignPageProps) {
             </div>
           </CardHeader>
           <CardContent className="grid gap-4">
-            <ul className="rounded-lg border divide-y overflow-hidden">
-              {accessItems.map((item) => (
-                <li key={item} className="flex items-center gap-3 px-4 py-2.5 text-sm">
-                  <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground/50 shrink-0" />
-                  {item}
-                </li>
-              ))}
-            </ul>
+            <CardGroup>
+              {accessItems.map((item) => <CardGroupItem key={item} title={item} description={`Allow ${displayAppName} to access this information.`} />)}
+            </CardGroup>
             <CardGroup>
               <CardGroupItem href={accessBackUrl} title="Back" description="Return to the account overview." />
               <CardGroupItem href={accessNextUrl} title="Continue" description="Review the application terms." />
@@ -185,4 +216,20 @@ export default async function AuthSignPage({ searchParams }: SignPageProps) {
   }
 
   redirect(startPageUrl);
+}
+
+/** Builds a same-route auth step URL while preserving the application callback context. */
+function buildStepHref(
+  searchParams: Record<string, string | string[] | undefined>,
+  step: string,
+  extra: Record<string, string>,
+) {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(searchParams)) {
+    if (key === 'step' || key in extra || value === undefined) continue;
+    for (const item of Array.isArray(value) ? value : [value]) query.append(key, item);
+  }
+  query.set('step', step);
+  for (const [key, value] of Object.entries(extra)) query.set(key, value);
+  return `/auth/sign?${query.toString()}`;
 }

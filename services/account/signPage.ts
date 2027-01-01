@@ -3,6 +3,7 @@ import { getActiveSession } from '@/services/account/verify';
 import { getAppDisplayName, buildAuthQuery, getServerAuthContext, buildAuthCallbackWithStatus } from '@/inapp/auth/callbacks';
 import prisma from '@neup/core/database/prisma';
 import { getUserProfile } from '@/services/user';
+import { getSignAccountChoices } from '@/services/account/signAccountChoices';
 
 /**
  * Type AuthSignStep.
@@ -110,6 +111,15 @@ function buildSignUrl(
 
 	const query = params.toString();
 	return query ? `/auth/sign?${query}` : '/auth/sign';
+}
+
+/** Adds the selected account to the registered application callback URL. */
+function appendCallbackAccount(callbackUrl: string, accountId: string): string {
+	const callback = new URL(callbackUrl, 'http://localhost');
+	callback.searchParams.set('account', accountId);
+	return /^https?:\/\//i.test(callbackUrl)
+		? callback.toString()
+		: `${callback.pathname}${callback.search}${callback.hash}`;
 }
 
 
@@ -232,11 +242,42 @@ export async function getAuthSignPageData(
 		getActiveSession(),
 	]);
 	const hasActiveSession = Boolean(activeSession);
-
-	// Resolve the signed-in user's display name
+	const requestedAccountId = getFirst(searchParams.account);
+	let authorizedAccountId = activeSession?.accountId ?? null;
 	let userDisplayName = 'there';
-	if (activeSession) {
-		const profile = await getUserProfile(activeSession.accountId);
+	if (requestedAccountId && activeSession) {
+		const choices = await getSignAccountChoices();
+		if (!choices.signedIn || !choices.choices.some((choice) => choice.id === requestedAccountId)) {
+			return {
+				redirectTo: buildSignUrl(context, 'chooseAccount'),
+				context,
+				step,
+				displayAppName,
+				appIcon,
+				userDisplayName,
+				hasActiveSession,
+				startPageUrl: '/auth/start',
+				denyUrl: '/auth/start',
+				cancelUrl: '/auth/start',
+				continueUrl: '/auth/start',
+				stepTitleMap: { profile: 'Profile', access: 'Access', terms: 'Terms' },
+				accessItems: ['Name', 'Email', 'NeupID', 'Phone'],
+				policies: [],
+				termsText: 'By continuing, you agree to this application\'s terms and data usage rules.',
+				profileNextUrl: '/auth/start',
+				accessNextUrl: '/auth/start',
+				accessBackUrl: '/auth/start',
+				termsBackUrl: '/auth/start',
+				hasBuilderData: false,
+				application: applicationData,
+			};
+		}
+		authorizedAccountId = requestedAccountId;
+	}
+
+	// Resolve the selected account's display name for the consent heading.
+	if (authorizedAccountId) {
+		const profile = await getUserProfile(authorizedAccountId);
 		userDisplayName = profile?.nameDisplay
 			|| (profile?.nameFirst ? profile.nameFirst : null)
 			|| 'there';
@@ -352,6 +393,7 @@ export async function getAuthSignPageData(
 	const denyUrl = buildAuthCallbackWithStatus(context, 'denied');
 	const cancelUrl = buildAuthCallbackWithStatus(context, 'cancelled');
 	const continueUrl = buildAuthCallbackWithStatus(context, 'allowed');
+	const continueUrlWithAccount = authorizedAccountId ? appendCallbackAccount(continueUrl, authorizedAccountId) : continueUrl;
 
 	const stepTitleMap: Record<AuthSignStep, string> = {
 		profile: 'Profile',
@@ -363,10 +405,11 @@ export async function getAuthSignPageData(
 	const policies = normalizePolicies(applicationData?.policies) as Array<{ name: string; policy: string }>;
 	const termsText = getTermsText(applicationData?.policies);
 
-	const profileNextUrl = buildSignUrl(context, 'access');
-	const accessNextUrl = buildSignUrl(context, 'terms');
-	const accessBackUrl = buildSignUrl(context, 'profile');
-	const termsBackUrl = buildSignUrl(context, 'access');
+	const accountStepContext = authorizedAccountId ? { account: authorizedAccountId, skipAccountCheck: '1' } : {};
+	const profileNextUrl = buildSignUrl(context, 'access', accountStepContext);
+	const accessNextUrl = buildSignUrl(context, 'terms', accountStepContext);
+	const accessBackUrl = buildSignUrl(context, 'profile', accountStepContext);
+	const termsBackUrl = buildSignUrl(context, 'access', accountStepContext);
 
 	const hasBuilderData = Boolean(
 			applicationData?.description?.trim() ||
@@ -385,7 +428,7 @@ export async function getAuthSignPageData(
 		startPageUrl,
 		denyUrl,
 		cancelUrl,
-		continueUrl,
+		continueUrl: continueUrlWithAccount,
 		stepTitleMap,
 		accessItems,
 		policies,

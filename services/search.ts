@@ -34,9 +34,9 @@ const servicePermissions = [
 export type SearchResult = {
     id: string;
     type: 'user' | 'permission';
+    target: string;
     title: string;
     description: string;
-    url: string;
 };
 
 
@@ -96,9 +96,9 @@ export async function searchAll(query: string): Promise<SearchResult[]> {
                 results.push({
                     id: `user-${acc.id}`,
                     type: 'user',
+                    target: acc.id,
                     title: displayName || `@${neupId}`,
                     description: neupId ? `@${neupId}` : '',
-                    url: `/manage/${acc.id}`,
                 });
             }
 
@@ -113,9 +113,9 @@ export async function searchAll(query: string): Promise<SearchResult[]> {
                 results.push({
                     id: `user-${acc.id}`,
                     type: 'user',
+                    target: acc.id,
                     title: displayName || `@${n.id}`,
                     description: `@${n.id}`,
-                    url: `/manage/${acc.id}`,
                 });
             }
         } catch (error) {
@@ -140,9 +140,9 @@ export async function searchAll(query: string): Promise<SearchResult[]> {
                 results.push({
                     id: `permission-${cap.name}`,
                     type: 'permission',
+                    target: cap.name,
                     title: cap.name,
                     description: cap.tag === null ? '' : JSON.stringify(cap.tag),
-                    url: `/manage/access/${cap.name}`,
                 });
             }
         } catch (error) {

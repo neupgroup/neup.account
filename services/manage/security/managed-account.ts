@@ -134,12 +134,8 @@ export async function generateManagedPasswordResetLink(accountId: string) {
     }),
   ]);
 
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || process.env.NEXT_PUBLIC_URL || 'https://neupgroup.com';
-  const resetUrl = new URL('/account/auth/reset/password', baseUrl);
-  resetUrl.searchParams.set('token', rawToken);
-
   revalidatePath(`/manage/${accountId}/security`);
-  return { success: true as const, url: resetUrl.toString(), expiresAt: expiresAt.toISOString() };
+  return { success: true as const, token: rawToken, expiresAt: expiresAt.toISOString() };
 }
 
 // Expire all currently valid sessions for a managed account.

@@ -1,22 +1,43 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
-vi.mock('@/services/auth/proof-grant', () => ({ beginProofGrant: vi.fn() }));
+vi.mock('@neup/core/database/prisma', () => ({ default: {
+  application: { findUnique: vi.fn() },
+  applicationBridge: { findMany: vi.fn() },
+} }));
+vi.mock('@/services/account/verify', () => ({ getActiveSession: vi.fn() }));
+vi.mock('@/services/auth/proof-grant', () => ({
+  createProofGrant: vi.fn(),
+  isRegisteredProofGrantCallback: vi.fn(),
+  parseGrantContext: vi.fn(),
+}));
 vi.mock('@/services/auth/grant', () => ({ bridgeIssueGrant: vi.fn() }));
-import { GET, POST } from '@/app/auth/grant/route';
-import { beginProofGrant } from '@/services/auth/proof-grant';
+import prisma from '@neup/core/database/prisma';
+import { getActiveSession } from '@/services/account/verify';
+import { createProofGrant, isRegisteredProofGrantCallback, parseGrantContext } from '@/services/auth/proof-grant';
 import { bridgeIssueGrant } from '@/services/auth/grant';
-beforeEach(() => vi.resetAllMocks());
-const url = 'https://neupgroup.com/account/auth/grant';
+import { GET, POST } from '@/app/auth/grant/route';
+
+beforeEach(() => {
+  vi.resetAllMocks();
+  vi.mocked(parseGrantContext).mockReturnValue({
+    app: 'app', platform: 'android', authorizesTo: 'neupestate://auth/callback', state: 'state', challenge: 'a'.repeat(43),
+  });
+  vi.mocked(prisma.application.findUnique).mockResolvedValue({ appSecret: 'secret' } as any);
+  vi.mocked(isRegisteredProofGrantCallback).mockResolvedValue(true);
+  vi.mocked(getActiveSession).mockResolvedValue({ accountId: 'account' } as any);
+  vi.mocked(createProofGrant).mockResolvedValue('code');
+});
+const url = 'https://neupgroup.com/account/auth/grant?app=app&platform=android&authorizesTo=neupestate%3A%2F%2Fauth%2Fcallback&state=state&challenge=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
 it('returns native callback Location without caching or referrer disclosure', async () => {
-  vi.mocked(beginProofGrant).mockResolvedValue({ redirectTo: 'neupestate://auth/callback?tempcode=code' });
   const response = await GET(new NextRequest(url));
   expect(response.status).toBe(303);
-  expect(response.headers.get('location')).toBe('neupestate://auth/callback?tempcode=code');
+  expect(response.headers.get('location')).toContain('neupestate://auth/callback');
+  expect(response.headers.get('location')).toContain('tempcode=code');
   expect(response.headers.get('cache-control')).toBe('no-store');
   expect(response.headers.get('referrer-policy')).toBe('no-referrer');
 });
 it('returns a local failure on database errors', async () => {
-  vi.mocked(beginProofGrant).mockRejectedValue(new Error('database error'));
+  vi.mocked(prisma.application.findUnique).mockRejectedValue(new Error('database error'));
   expect((await GET(new NextRequest(url))).status).toBe(500);
 });
 it.each(['{', 'null', '[]', '{"tempToken":"legacy"}'])('rejects invalid exchange body %s', async body => {

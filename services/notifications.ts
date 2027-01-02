@@ -3,7 +3,6 @@
 import prisma from '@neup/core/database/prisma';
 import { getActiveAccountId } from '@/services/account/verify';
 import { logError } from '@/services/error-logger';
-import { revalidatePath } from 'next/cache';
 import { getUserProfile } from '@/services/user';
 import { getWorkingProfile } from '@/services/account/access-profile-context';
 import { hasSelectedAccountAnyPermission } from '@/services/account/profile-permissions';
@@ -201,7 +200,6 @@ export async function markNotificationAsRead(notificationId: string, selectedAcc
 
     try {
         await markNotificationRowRead({ id: notificationId, accountId });
-        revalidatePath('/manage/notifications');
         return { success: true };
     } catch(error) {
         logError('database', error, 'markNotificationAsRead');
@@ -249,7 +247,6 @@ export async function deleteNotification(notificationId: string): Promise<{ succ
         if (deleted.count === 0) {
             return { success: false, error: "Could not delete notification." };
         }
-        revalidatePath('/manage/notifications');
         return { success: true };
     } catch (error) {
         logError('database', error, 'deleteNotification');

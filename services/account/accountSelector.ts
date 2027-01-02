@@ -2,7 +2,6 @@
 
 import prisma from '@neup/core/database/prisma';
 import { getSessionCookies } from '@/services/auth/session-cookies';
-import { getUrlParam } from '@neup/core/helpers/link/url';
 
 export type AccountSelectorContext = {
   personalAccountId: string | null;
@@ -15,7 +14,7 @@ export type AccountSelectorContext = {
 async function resolveRequestedSelectedAccountId(
   selectedAccountId?: string | null,
 ): Promise<string | null> {
-  return getUrlParam('workingProfile', selectedAccountId);
+  return selectedAccountId?.trim() || null;
 }
 
 async function canManageSelectedAccount(

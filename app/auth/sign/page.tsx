@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@neup/components/ui/card';
 import { AppWindow } from '@/components/icons';
-import { getAuthSignPageData } from '@/services/account/signPage';
+import { getAuthSignPageData } from '@/app/auth/sign/_lib/page-data';
 import Image from 'next/image';
 import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { getSignAccountChoices } from '@/services/account/signAccountChoices';

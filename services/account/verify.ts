@@ -4,7 +4,6 @@
 // These are the lowest-level auth primitives — everything that needs to know
 // "who is logged in" calls into this file.
 
-import { redirect } from 'next/navigation';
 import { verifyActiveSession } from '@/services/auth/verify';
 import { getSessionCookies } from '@/services/auth/session-cookies';
 import { getAccountSelectorContext } from '@/services/account/accountSelector';
@@ -59,18 +58,6 @@ export async function getActiveSession(options: GetActiveSessionOptions = {}): P
     sessionId: result.sessionId,
     sessionKey: result.sessionKey,
   };
-}
-
-// Validates the current session and redirects to signout if it is invalid.
-// Use this in server components or route handlers that require authentication.
-export async function validateCurrentSession() {
-  const session = await getActiveSession();
-  
-  if (!session) {
-    redirect('/auth/signout?error=session_expired&error_description=Your session has expired. Please sign in again.');
-  }
-  
-  return session;
 }
 
 export async function getActiveAccountId(selectedAccountId?: string | null): Promise<string | null> {

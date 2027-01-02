@@ -1,6 +1,5 @@
 'use server';
 
-import { getUrlParam } from '@neup/core/helpers/link/url';
 import { getActiveSession, getPersonalAccountId } from '@/services/account/verify';
 import prisma from '@neup/core/database/prisma';
 import {
@@ -114,7 +113,7 @@ async function resolveWorkingProfileForSignedInAccount(
   allowAssistantTeamRole = false,
 ): Promise<string | null> {
   const requestedWorkingProfile = normalizeProfileId(
-    await getUrlParam('workingProfile', explicitWorkingProfile),
+    explicitWorkingProfile,
   );
   const workingProfile = requestedWorkingProfile ?? signedInProfile;
   const [hasGrant, hasTeamManagementRole] = await Promise.all([
@@ -175,7 +174,7 @@ export async function resolveAccessProfileContext(
   if (!workingProfile) return null;
 
   const selectedProfile =
-    normalizeProfileId(await getUrlParam('selectedProfile', input.selectedProfile)) ??
+    normalizeProfileId(input.selectedProfile) ??
     workingProfile;
 
   if (workingProfile !== signedInProfile && workingProfile !== selectedProfile) {

@@ -8,6 +8,7 @@ import { AlertTriangle, X, Bell } from '@/components/icons';
 import { cn } from '@neup/core/utils';
 import { Skeleton } from '@neup/components/ui/skeleton';
 import { usePathname, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { cva, type VariantProps } from 'class-variance-authority';
 import type { Notification as NotificationType } from '@/services/notifications';
 
@@ -16,6 +17,7 @@ export function NotificationBell({ className }: { className?: string}) {
     const [loading, setLoading] = useState(true);
     const pathname = usePathname();
     const searchParams = useSearchParams();
+    const router = useRouter();
     const workingProfile = searchParams.get('workingProfile')?.trim() || undefined;
 
     useEffect(() => {
@@ -89,6 +91,7 @@ export function WarningDisplay({ accountId }: { accountId?: string } = {}) {
         startTransition(async () => {
             await markNotificationAsRead(warningId, accountId);
             setWarnings(prev => prev.filter(w => w.id !== warningId));
+            router.refresh();
         });
     };
 

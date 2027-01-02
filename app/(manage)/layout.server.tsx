@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { authenticateAppSession } from '@/services/auth/sessionCheck';
+import { redirect } from 'next/navigation';
+import { getActiveSession } from '@/services/account/verify';
 import { getUserProfile, getGrantedAccountPermission, getAccountPermission } from '@/services/user';
 import { getAccountSelectorContext } from '@/services/account/accountSelector';
 import type { WorkingProfileSummary } from '@/components/working-profile-summary';
@@ -7,7 +8,8 @@ import { DashboardLayoutClient } from './layout.client';
 
 // Resolve the initial active account before rendering the interactive dashboard shell.
 export async function DashboardLayoutServer({ children, requestedWorkingProfile }: { children: ReactNode; requestedWorkingProfile?: string }) {
-  const session = await authenticateAppSession();
+  const session = await getActiveSession();
+  if (!session) redirect('/auth/start');
   const { activeAccountId, personalAccountId, isManagingOtherAccount } = await getAccountSelectorContext(
     requestedWorkingProfile,
     session.accountId,

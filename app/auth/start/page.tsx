@@ -1,7 +1,7 @@
 import React from 'react';
 import { StartPageComponent } from './start-page-component';
 import { GuestAccountInitializer } from './guest-initializer';
-import { getAuthStartPageData } from '@/services/account/startPage';
+import { getAuthStartPageData } from '@/app/auth/start/_lib/page-data';
 
 type StartPageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -9,7 +9,11 @@ type StartPageProps = {
 
 export default async function StartPage({ searchParams }: StartPageProps) {
   const resolvedSearchParams = await searchParams;
-  const pageData = await getAuthStartPageData(resolvedSearchParams);
+  const firstValue = (value: string | string[] | undefined) => Array.isArray(value) ? value[0] : value;
+  const pageData = await getAuthStartPageData({
+    application: firstValue(resolvedSearchParams.application),
+    authenticatesTo: firstValue(resolvedSearchParams.authenticatesTo) || firstValue(resolvedSearchParams.authenticatesto),
+  });
   
   return (
     <React.Suspense fallback={<div>Loading...</div>}>

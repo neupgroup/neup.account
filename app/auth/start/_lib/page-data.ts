@@ -5,29 +5,17 @@ import { extractGenderFromDetails, resolveDisplayImage } from '@/inapp/display-i
 import { getAuthenticatesToTarget } from '@/inapp/auth/callbacks';
 
 /**
- * Function getFirstValue.
- */
-function getFirstValue(value: string | string[] | undefined) {
-  if (Array.isArray(value)) {
-    return value[0] ?? undefined;
-  }
-
-  return value;
-}
-
-
-/**
  * Function getAuthStartPageData.
  */
-export async function getAuthStartPageData(searchParams: Record<string, string | string[] | undefined>) {
+export async function getAuthStartPageData(input: { application?: string; authenticatesTo?: string }) {
   const [validatedAccounts, activeSession] = await Promise.all([
     getValidatedStoredAccounts(),
     getActiveSession(),
   ]);
   // Guest accounts cannot sign in and should not appear in the account chooser.
   let accounts = validatedAccounts.filter((account) => !account.guest);
-  const appId = getFirstValue(searchParams.application);
-  const authenticatesTo = getFirstValue(searchParams.authenticatesTo) || getFirstValue(searchParams.authenticatesto);
+  const appId = input.application;
+  const authenticatesTo = input.authenticatesTo;
 
   try {
     const uniqueIds = Array.from(new Set(accounts.map((account) => account.aid).filter(Boolean)));

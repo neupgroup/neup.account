@@ -71,7 +71,9 @@ export function ResetLinkManager({ accountId, groupPosition }: ResetLinkManagerP
         toast({ variant: 'destructive', title: 'Could not generate link', description: result.error });
         return;
       }
-      setResetUrl(result.url);
+      const resetLink = new URL('/account/auth/reset/password', process.env.NEXT_PUBLIC_APP_URL || process.env.NEXT_PUBLIC_URL || window.location.origin);
+      resetLink.searchParams.set('token', result.token);
+      setResetUrl(resetLink.toString());
       setExpiresAt(new Date(result.expiresAt).toLocaleString());
       await refreshRequestStatus();
       toast({ title: 'Reset link generated', description: 'The link expires in 30 minutes.' });

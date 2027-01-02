@@ -172,11 +172,11 @@ export async function getSelectedProfilePageData(input: {
      * ::neup.documentation::profile-service-get-selected-profile-page-data
      * ::function getSelectedProfilePageData(input)
      *
-     * Resolves the profile data and permission snapshot for a URL-selected profile page.
+     * Resolves profile data and permissions for an explicitly selected profile.
      *
      * ::public
      *
-     * Use this from `/profile?selectedProfile=[id]` to render a selected account without switching the active account.
+     * Use this from the profile page after it reads and passes the selected account IDs.
      *
      * ::public end
      *

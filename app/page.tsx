@@ -1,9 +1,14 @@
-import { redirect } from "next/navigation";
-import { requireValidSession } from "@/services/account/guard";
+import { redirect } from 'next/navigation';
+import { getSessionCookies } from '@/services/auth/session-cookies';
+import { getActiveSession } from '@/services/account/verify';
 
-/** Keeps a delegated working profile when redirecting the root route to home. */
+/** Validates the current session and sends the root request to the home page. */
 export default async function RootPage({ searchParams }: { searchParams: Promise<{ workingProfile?: string }> }) {
-  await requireValidSession({ redirectTo: "/auth/start" });
+  const { allAccounts } = await getSessionCookies();
+  const expectedGuest = Boolean(allAccounts[0]?.guest);
+  const session = await getActiveSession({ expectedGuest });
+  if (!session) redirect('/auth/start');
+
   const { workingProfile } = await searchParams;
-  redirect(workingProfile ? `/home?workingProfile=${encodeURIComponent(workingProfile)}` : "/home");
+  redirect(workingProfile ? `/home?workingProfile=${encodeURIComponent(workingProfile)}` : '/home');
 }

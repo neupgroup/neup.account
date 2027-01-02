@@ -12,6 +12,11 @@ export function SearchResultCards({ results, placeholderCount = 0, workingProfil
   placeholderCount?: number;
   workingProfile?: string;
 }) {
+  /** Builds the manage-page destination for a search result. */
+  const resultHref = (item: SearchResult) => item.type === 'user'
+    ? `/manage/${encodeURIComponent(item.target)}`
+    : `/manage/access/${encodeURIComponent(item.target)}`;
+
   return (
     <CardGroup>
       {results.map((item) => (
@@ -20,7 +25,7 @@ export function SearchResultCards({ results, placeholderCount = 0, workingProfil
           className="search-result-card-enter"
         >
           <CardGroupItem
-            href={withWorkingProfile(item.url, workingProfile ?? null)}
+            href={withWorkingProfile(resultHref(item), workingProfile ?? null)}
             icon={item.type === 'permission' ? ShieldCheck : UserCircle}
             title={item.title}
             description={item.description}

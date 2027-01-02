@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getApplicationsManagePageData } from '@/services/applications/form-actions';
+import { getApplicationsManagePageData } from '@/services/applications/application-page-data';
 import { Alert, AlertDescription, AlertTitle } from '@neup/components/ui/alert';
 import { AlertTriangle } from '@/components/icons';
 import { Suspense } from 'react';

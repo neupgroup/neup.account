@@ -11,8 +11,8 @@ import { ACCESS_APPLICATION_VIEW_PERMISSIONS } from '@/inapp/permissions/access-
 import { checkPermissions } from '@/services/user';
 import { logError } from '@/services/error-logger';
 import { dispatchAccountUpdatedEvent } from '@/services/applications/account-update-events';
-import { logActivity } from '@/services/log-actions';
-import { activityAction } from '@/services/activity-action';
+import { logActivity } from '@/services/activity/log';
+import { activityAction } from '@/services/activity/format';
 import { activeAccessWhere, cleanupExpiredAccessModel, ensureAccessGrant } from '@/services/access-model';
 import {
   APPLICATION_PUBLIC_MANAGED_AND_ROOT_PERMISSION_DEFINITIONS,

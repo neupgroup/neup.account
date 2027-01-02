@@ -5,14 +5,14 @@ import { permission } from '@neup/logica/permission';
 import { z } from 'zod';
 import prisma from '@neup/core/database/prisma';
 import { getPersonalAccountId } from '@/services/account/verify';
-import { logActivity } from '@/services/log-actions';
+import { logActivity } from '@/services/activity/log';
 import { logError } from '@/services/error-logger';
 import { revalidatePath } from 'next/cache';
 import bcrypt from 'bcryptjs';
 import { dependentFormSchema } from '@/services/manage/accounts/schema';
 import { ensureAccessGrant } from '@/services/access-model';
 import { checkPermissions, getUserProfile, getUserNeupIds } from '@/services/user';
-import { activityAction } from '@/services/activity-action';
+import { activityAction } from '@/services/activity/format';
 import { requireAnyPermission404 } from '@/services/account/permission-guards';
 import {
   ACCESS_LINKED_ACCOUNT_VIEW_PERMISSIONS,

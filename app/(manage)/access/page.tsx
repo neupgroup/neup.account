@@ -10,8 +10,8 @@ import { getDirectAccountAssets } from '@/services/manage/account-assets';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
 import { formMetadata } from '@neup/core/metadata';
 import { getPersonalAccountId } from '@/services/account/verify';
-import { logActivity } from '@/services/log-actions';
-import { activityAction } from '@/services/activity-action';
+import { logActivity } from '@/services/activity/log';
+import { activityAction } from '@/services/activity/format';
 
 type PageProps = {
   searchParams: Promise<{ selectedProfile?: string; mode?: string; workingProfile?: string }>;

@@ -7,7 +7,7 @@ import { Prisma } from '@neup/core/database/prisma';
 import { getUserNeupIds, getUserProfile as fetchUserProfile, checkPermissions } from '@/services/user';
 import { getPersonalAccountId } from '@/services/account/verify';
 import { revalidatePath } from 'next/cache';
-import { logActivity } from '@/services/log-actions';
+import { logActivity } from '@/services/activity/log';
 import { logError } from '@/services/error-logger';
 import crypto from 'crypto';
 import { z } from 'zod';

@@ -1,7 +1,7 @@
 'use server';
 
 import { permission } from '@neup/logica/permission';
-import { logActivity } from '@/services/log-actions';
+import { logActivity } from '@/services/activity/log';
 import { logError } from '@/services/error-logger';
 import { z } from 'zod';
 import { revalidatePath } from 'next/cache';

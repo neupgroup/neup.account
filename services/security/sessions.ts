@@ -3,7 +3,7 @@
 import prisma from '@neup/core/database/prisma';
 import { getActiveSession } from '@/services/account/verify';
 import { getAccountSelectorContext } from '@/services/account/accountSelector';
-import { logActivity } from '@/services/log-actions';
+import { logActivity } from '@/services/activity/log';
 import { logError } from '@/services/error-logger';
 
 async function resolveAuthorizedSessionAccountId(targetAccountId?: string): Promise<string | null> {

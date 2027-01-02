@@ -10,8 +10,8 @@ import { z } from 'zod';
 import { revalidatePath } from 'next/cache';
 import { brandCreationSchema } from '@/services/manage/accounts/schema';
 import { ensureAccessAsset, ensureAccessMember } from '@/services/access-model';
-import { logActivity } from '@/services/log-actions';
-import { activityAction } from '@/services/activity-action';
+import { logActivity } from '@/services/activity/log';
+import { activityAction } from '@/services/activity/format';
 import { requireAnyPermission404 } from '@/services/account/permission-guards';
 import { BRAND_OWNER_PERMISSION_NAMES, BRAND_OWNER_ROLE_ID, BRAND_OWNER_ROLE_NAME } from '@/inapp/permissions/brand-roles';
 import {

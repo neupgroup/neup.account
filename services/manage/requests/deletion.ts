@@ -6,7 +6,7 @@ import { logError } from '@/services/error-logger';
 import { revalidatePath } from 'next/cache';
 import { deleteUserAccount } from '@/services/manage/users';
 import { getPersonalAccountId } from '@/services/account/verify';
-import { logActivity } from '@/services/log-actions';
+import { logActivity } from '@/services/activity/log';
 import { z } from 'zod';
 import { permission } from '@neup/logica/permission';
 

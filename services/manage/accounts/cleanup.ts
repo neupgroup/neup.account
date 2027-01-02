@@ -5,7 +5,7 @@ import type { Prisma } from '@neup/core/database/prisma';
 import { checkPermissions } from '@/services/user';
 import { getPersonalAccountId } from '@/services/account/verify';
 import { logError } from '@/services/error-logger';
-import { logActivity } from '@/services/log-actions';
+import { logActivity } from '@/services/activity/log';
 import { revalidatePath } from 'next/cache';
 import { permission } from '@neup/logica/permission';
 import { getGuestDeletionCutoff } from '@/services/manage/accounts/guest-retention';

@@ -4,7 +4,7 @@ import { permission } from '@neup/logica/permission';
 import prisma from '@neup/core/database/prisma';
 import { Prisma } from '@neup/core/database/prisma';
 import { getUserProfile, getUserNeupIds, checkPermissions } from '@/services/user';
-import { logActivity } from '@/services/log-actions';
+import { logActivity } from '@/services/activity/log';
 import { logError } from '@/services/error-logger';
 
 const servicePermissions = [

@@ -8,15 +8,15 @@ Back-navigation and management links preserve the selected working profile.
 ::end
 */
 
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
 import { Badge } from '@neup/components/ui/badge';
 import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { ApplicationDangerZone } from '@/app/(manage)/application/_components/application-danger-zone';
 import {
   getApplicationDetailPageData,
+  deleteManagedApplication,
 } from '@/services/applications/manage';
-import { deleteManagedApplicationFromDetailsPage } from '@/services/applications/form-actions';
 import { AppWindow, Building, BarChart, Share2, ExternalLink, Users, UserPlus, type LucideIcon } from '@/components/icons';
 import { applicationHref } from '@/app/(manage)/application/_lib/query-param';
 
@@ -62,11 +62,12 @@ export async function ApplicationDetailPage({ applicationId, workingProfile }: P
   const { details, userStats, logPermissions, permissions } = pageData;
 
   const Icon = iconFor(details.icon);
-  const deleteAction = deleteManagedApplicationFromDetailsPage.bind(
-    null,
-    applicationId,
-    applicationListHref,
-  );
+  /** Deletes this application and returns to its list when deletion succeeds. */
+  async function deleteAction(_formData: FormData) {
+    'use server';
+    const result = await deleteManagedApplication(applicationId);
+    if (result.success) redirect(applicationListHref);
+  }
 
   const managementCards = [
     permissions.canEditBasics

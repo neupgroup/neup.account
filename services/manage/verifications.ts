@@ -3,12 +3,12 @@
 import { permission } from '@neup/logica/permission';
 import prisma from '@neup/core/database/prisma';
 import { getUserProfile, checkPermissions } from '@/services/user';
-import { logActivity } from '@/services/log-actions';
+import { logActivity } from '@/services/activity/log';
 import { logError } from '@/services/error-logger';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { getPersonalAccountId } from '@/services/account/verify';
-import { activityAction } from '@/services/activity-action';
+import { activityAction } from '@/services/activity/format';
 
 const servicePermissions = [
     permission('requests.root_approval.view', 'for_individual', 'service'),

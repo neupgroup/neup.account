@@ -4,7 +4,7 @@ import { BackButton } from '@neup/components/elements/backButton';
 import { Card, CardContent } from '@neup/components/ui/card';
 import { AppWindow, Users } from '@/components/icons';
 import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
-import { getConnectionPageData } from '@/services/manage/access/connection-actions';
+import { getConnectionPageData } from '@/services/manage/access/connections';
 import { formMetadata } from '@neup/core/metadata';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
 import { isSelfIndividualOrDependentAccount } from '@/services/manage/people/access-policy';

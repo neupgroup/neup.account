@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@neup/components/ui/ca
 import { AppWindow, UserCircle, UserPlus, Users } from '@/components/icons';
 import { formMetadata } from '@neup/core/metadata';
 import { getActiveAccountId } from '@/services/account/verify';
-import { getApplicationAccessPageData } from '@/services/manage/access/connection-actions';
+import { getApplicationAccessPageData } from '@/services/manage/access/connections';
 import { AssignAppAccessForm } from '@/app/(manage)/access/assetConnections/assign-app-access-form';
 import { RevokeAppAccessButton } from '@/app/(manage)/access/assetConnections/revoke-app-access-form';
 

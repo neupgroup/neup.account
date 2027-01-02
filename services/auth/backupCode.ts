@@ -4,7 +4,7 @@ import { permission } from '@neup/logica/permission';
 import prisma, { Prisma } from '@neup/core/database/prisma';
 import crypto from 'crypto';
 import { getPersonalAccountId } from '@/services/account/verify';
-import { logActivity } from '@/services/log-actions';
+import { logActivity } from '@/services/activity/log';
 import { logError } from '@/services/error-logger';
 import { createNotification } from '@/services/notifications';
 import { requireAnyPermission404 } from '@/services/account/permission-guards';

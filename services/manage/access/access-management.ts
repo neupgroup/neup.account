@@ -356,7 +356,7 @@ export async function getSelectableAssets(
 // ── Member removal & invitation cancellation ──────────────────────────────────
 
 import { revalidatePath } from 'next/cache';
-import { logActivity } from '@/services/log-actions';
+import { logActivity } from '@/services/activity/log';
 
 const APPLICATION_ACCESS_ROLE_NAMES = [
   'administrator', 'manager', 'developerAdministrator', 'developerManager', 'developer', 'analyst', 'reporter',

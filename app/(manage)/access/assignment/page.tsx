@@ -7,7 +7,7 @@ import { ChevronLeft, Clock } from '@/components/icons';
 import { RoleAssignmentWorkflow } from '../_components/role-assignment-workflow';
 import { getUserProfile } from '@/services/user';
 import { hasPendingDirectAccessInvitation } from '@/services/manage/access/page-data';
-import { getConnectionDetail } from '@/services/manage/access/connection-actions';
+import { getConnectionDetail } from '@/services/manage/access/connections';
 import { AssignAppAccessForm } from '../assetConnections/assign-app-access-form';
 import { getDirectMemberAccountId, getDirectMemberDetail, getDirectMemberRoleAssignments, getDirectMembers } from '@/services/manage/access';
 import { getApplicationGroupMembers, getDirectAccountApplication, getDirectAccountApplications, getDirectAccountAsset, getDirectAccountAssetByChildAccount, getDirectAccountAssets } from '@/services/manage/account-assets';

@@ -3,8 +3,8 @@
 import { permission } from '@neup/logica/permission';
 import { z } from 'zod';
 import { getActiveAccountId } from '@/services/account/verify';
-import { logActivity } from '@/services/log-actions';
-import { activityAction } from '@/services/activity-action';
+import { logActivity } from '@/services/activity/log';
+import { activityAction } from '@/services/activity/format';
 import { logError } from '@/services/error-logger';
 import { changePasswordSchema } from '@/services/security/schema';
 import { createNotification } from '../notifications';

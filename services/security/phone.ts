@@ -2,7 +2,7 @@
 
 import { permission } from '@neup/logica/permission';
 import prisma from '@neup/core/database/prisma';
-import { logActivity } from '@/services/log-actions';
+import { logActivity } from '@/services/activity/log';
 import { logError } from '@/services/error-logger';
 import { phoneFormSchema } from '@/services/security/schema';
 import { z } from 'zod';

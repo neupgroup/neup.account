@@ -6,8 +6,8 @@ import prisma from '@neup/core/database/prisma';
 import { getPersonalAccountId } from '@/services/account/verify';
 import { logError } from '@/services/error-logger';
 import { dispatchAccountUpdatedEvent } from '@/services/applications/account-update-events';
-import { logActivity } from '@/services/log-actions';
-import { activityAction } from '@/services/activity-action';
+import { logActivity } from '@/services/activity/log';
+import { activityAction } from '@/services/activity/format';
 import { cleanupExpiredAccessModel, ensureAccessGrant } from '@/services/access-model';
 import { normalizeApplicationId } from '@/services/applications/identifiers';
 import {

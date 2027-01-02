@@ -6,7 +6,7 @@ import { z } from 'zod';
 import prisma from '@neup/core/database/prisma';
 import { makeSessionFromRequest } from '@/services/account/makeSession';
 import { getPersonalAccountId } from '@/services/account/verify';
-import { activityAction } from '@/services/activity-action';
+import { activityAction } from '@/services/activity/format';
 
 const resetPasswordSchema = z.object({
   token: z.string().min(32),

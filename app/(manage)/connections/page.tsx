@@ -2,7 +2,7 @@ import ApplicationsPage from './page.client';
 import { notFound } from 'next/navigation';
 import { getPersonalAccountId } from '@/services/account/verify';
 import { getConnectionsViewContext } from '@/services/applications/connections-view';
-import { logActivity } from '@/services/log-actions';
+import { logActivity } from '@/services/activity/log';
 
 export default async function ApplicationConnectionsDataPage({ searchParams }: { searchParams: Promise<{ workingProfile?: string }> }) {
   const { workingProfile } = await searchParams;

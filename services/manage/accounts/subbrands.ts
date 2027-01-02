@@ -4,12 +4,12 @@
  import { permission } from '@neup/logica/permission';
  import { z } from 'zod';
  import prisma from '@neup/core/database/prisma';
-import { logActivity } from '@/services/log-actions';
+import { logActivity } from '@/services/activity/log';
 import { logError } from '@/services/error-logger';
 import { revalidatePath } from 'next/cache';
 import { getUserNeupIds, getUserProfile, checkPermissions } from '@/services/user';
 import { getActiveAccountId, getPersonalAccountId } from '@/services/account/verify';
-import { activityAction } from '@/services/activity-action';
+import { activityAction } from '@/services/activity/format';
 import { ensureAccessAsset, ensureAccessGrant, ensureAccessMember } from '@/services/access-model';
 import { requireAnyPermission404 } from '@/services/account/permission-guards';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';

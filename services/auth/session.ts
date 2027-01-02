@@ -4,8 +4,8 @@ import prisma from '@neup/core/database/prisma';
 import { createAndSetSession } from '@/services/account/session';
 import { getActiveSession } from '@/services/account/verify';
 import { makeNotification } from '@/services/notifications';
-import { logActivity } from '@/services/log-actions';
-import { activityAction } from '@/services/activity-action';
+import { logActivity } from '@/services/activity/log';
+import { activityAction } from '@/services/activity/format';
 import { verifyActiveSession } from '@/services/auth/verify';
 
 /*

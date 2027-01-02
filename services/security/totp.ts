@@ -7,12 +7,12 @@ import { getUserNeupIds } from '@/services/user';
 import { authenticator } from 'otplib';
 import qrcode from 'qrcode';
 import bcrypt from 'bcryptjs';
-import { logActivity } from '@/services/log-actions';
+import { logActivity } from '@/services/activity/log';
 import { logError } from '@/services/error-logger';
 import { z } from 'zod';
 import { totpEnableSchema, totpDisableSchema } from '@/services/security/schema';
 import { createNotification } from '../notifications';
-import { activityAction } from '@/services/activity-action';
+import { activityAction } from '@/services/activity/format';
 import { requireAnyPermission404 } from '@/services/account/permission-guards';
 import { encryptTotpSecret } from '@/services/security/totp-crypto';
 

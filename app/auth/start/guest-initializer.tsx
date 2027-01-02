@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useTransition } from 'react';
-import { initGuestAccount } from './actions';
+import { initGuestAccount } from './initialize-guest-account';
 
 /**
  * Fires initGuestAccount() as a Server Action on first mount.

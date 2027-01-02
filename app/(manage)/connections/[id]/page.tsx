@@ -2,7 +2,7 @@ import ApplicationDetailPage from './page.client';
 import { notFound } from 'next/navigation';
 import { getPersonalAccountId } from '@/services/account/verify';
 import { getConnectionsViewContext } from '@/services/applications/connections-view';
-import { logActivity } from '@/services/log-actions';
+import { logActivity } from '@/services/activity/log';
 
 type ApplicationDetailPageProps = {
   params: Promise<{ id: string }>;

@@ -5,8 +5,8 @@ import { logError } from '@/services/error-logger';
 import { getPersonalAccountId } from '@/services/account/verify';
 import { revalidatePath } from 'next/cache';
 import { cleanupExpiredAccessModel } from '@/services/access-model';
-import { logActivity } from '@/services/log-actions';
-import { activityAction } from '@/services/activity-action';
+import { logActivity } from '@/services/activity/log';
+import { activityAction } from '@/services/activity/format';
 
 /** Checks explicit asset access or elevated membership in the asset's parent group. */
 async function canSwitchToManagedAccount(memberAccountId: string, targetAccountId: string): Promise<boolean> {

@@ -2,13 +2,13 @@
 
 import { headers } from 'next/headers';
 import { clearSessionCookies } from '@/services/auth/session-cookies';
-import { logActivity } from '@/services/log-actions';
+import { logActivity } from '@/services/activity/log';
 import { logError } from '@/services/error-logger';
 import { expireSession } from '@/services/auth/session';
 import { getActiveSession } from '@/services/account/verify';
 import { getAccount, addAccount } from '@/services/account/accounts';
 import { rotateGuestAccountOnLogout as rotateGuestAccount } from '@/services/auth/guestAccount';
-import { activityAction } from '@/services/activity-action';
+import { activityAction } from '@/services/activity/format';
 
 /** Ends the authenticated session and starts a fresh anonymous session for the browser. */
 export async function logoutActiveSession(): Promise<void> {

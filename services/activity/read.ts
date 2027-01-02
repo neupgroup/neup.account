@@ -5,7 +5,7 @@ import { logError } from '@/services/error-logger';
 import { getActiveAccountId } from '@/services/account/verify';
 import { getCurrentAccountPermission } from '@/services/user';
 import { hasAnyPermission } from '@/inapp/permissions/profile-permissions';
-import { compileActivityAction } from '@/services/activity-action';
+import { compileActivityAction } from '@/services/activity/format';
 import { canCurrentAccountViewApplicationLogs } from '@/services/applications/manage';
 import { getAccountSelectorContext } from '@/services/account/accountSelector';
 

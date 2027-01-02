@@ -8,7 +8,7 @@ import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { LetterDisplayImage } from '@/components/elements/letterDisplayImage';
 import { Check, Loader2, ShieldCheck } from '@/components/icons';
 import { useToast } from '@neup/core/hooks/useToast';
-import { updateApplicationMemberAccess, type ApplicationAccessAssignableRole } from '@/services/manage/access/ui-actions';
+import { updateApplicationMemberAccess, type ApplicationAccessAssignableRole } from '@/services/manage/access/access-management';
 
 type ApplicationAssignmentMember = {
   accountId: string;

@@ -8,7 +8,7 @@ import { Input } from "@neup/components/ui/input";
 import { CardGroup, CardGroupItem, CardGroupSkeleton } from '@/components/ui/card-group';
 import { LetterDisplayImage } from '@/components/elements/letterDisplayImage';
 import { Loader2, UserPlus } from "@/components/icons";
-import { resolveNeupId, suggestDirectMemberNeupIds, type DirectMemberNeupIdSuggestion } from '@/services/manage/access/ui-actions';
+import { resolveNeupId, suggestDirectMemberNeupIds, type DirectMemberNeupIdSuggestion } from '@/services/manage/access/access-management';
 import { redirectInApp } from "@neup/core/helpers/link/navigation";
 
 export type NeupIdSuggestionState = {

@@ -11,7 +11,7 @@ import { AssetAccessSection } from '../../_components/asset-access-section';
 import { extractGenderFromDetails, resolveDisplayImage } from '@/inapp/display-image';
 import { formatAccountType } from '@/lib/format-account-type';
 import { getUserProfile } from '@/services/user';
-import { canRemoveAssetFromGroup, removeDirectAccountAsset } from '@/services/manage/access/ui-actions';
+import { canRemoveAssetFromGroup, removeDirectAccountAsset } from '@/services/manage/access/access-management';
 import { RemoveMemberButton } from '../../_components/remove-member-button';
 import { Card, CardContent } from '@neup/components/ui/card';
 

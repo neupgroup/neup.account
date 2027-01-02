@@ -12,7 +12,7 @@ import { AssignAppAccessForm } from '../assetConnections/assign-app-access-form'
 import { getDirectMemberAccountId, getDirectMemberDetail, getDirectMemberRoleAssignments, getDirectMembers } from '@/services/manage/access';
 import { getApplicationGroupMembers, getDirectAccountApplication, getDirectAccountApplications, getDirectAccountAsset, getDirectAccountAssetByChildAccount, getDirectAccountAssets } from '@/services/manage/account-assets';
 import { InviteButton } from '../_components/invite-button';
-import { canManageDirectTeamMembers, getApplicationAssignmentPolicy, getDirectAccessAssignmentOptions, inviteDirectMember } from '@/services/manage/access/ui-actions';
+import { canManageDirectTeamMembers, getApplicationAssignmentPolicy, getDirectAccessAssignmentOptions, inviteDirectMember } from '@/services/manage/access/access-management';
 import { AddUserForm } from '../add-user-form';
 import { InviteTeamCard } from '../memberTeam/invite-team-card';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
@@ -21,10 +21,10 @@ import {
 } from '@/inapp/permissions/access-view-permissions';
 import { formMetadata } from '@neup/core/metadata';
 import { formatAccountType } from '@/lib/format-account-type';
-import { canUpdateDirectMemberRole } from '@/services/manage/access/ui-actions';
+import { canUpdateDirectMemberRole } from '@/services/manage/access/access-management';
 import { MemberRoleEditor } from '../_components/member-role-editor';
 import { ApplicationAssignmentWorkflow } from '../assetApplications/application-assignment-workflow';
-import { getApplicationAccessAssignmentOptions } from '@/services/manage/access/ui-actions';
+import { getApplicationAccessAssignmentOptions } from '@/services/manage/access/access-management';
 
 export const metadata: Metadata = formMetadata({ title: 'Access Assignment' });
 

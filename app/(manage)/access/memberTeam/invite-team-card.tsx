@@ -7,7 +7,7 @@ import { CardGroup, CardGroupItem, CardGroupSkeleton } from '@/components/ui/car
 import { AddUserForm, type NeupIdSuggestionState } from '../add-user-form';
 import { Check, Loader2, UserPlus } from '@/components/icons';
 import { LetterDisplayImage } from '@/components/elements/letterDisplayImage';
-import { inviteDirectMember } from '@/services/manage/access/ui-actions';
+import { inviteDirectMember } from '@/services/manage/access/access-management';
 
 /** Shows the team invite navigation card or the always-visible NeupID form. */
 export function InviteTeamCard({ canInvite, href }: {

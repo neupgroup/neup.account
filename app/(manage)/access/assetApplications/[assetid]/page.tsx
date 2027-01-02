@@ -7,7 +7,7 @@ import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { formMetadata } from '@neup/core/metadata';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
 import { getDirectAccountApplication } from '@/services/manage/account-assets';
-import { getApplicationAssignmentPolicy } from '@/services/manage/access/ui-actions';
+import { getApplicationAssignmentPolicy } from '@/services/manage/access/access-management';
 import { AssetAccessSection } from '../../_components/asset-access-section';
 import { formatAccountType } from '@/lib/format-account-type';
 

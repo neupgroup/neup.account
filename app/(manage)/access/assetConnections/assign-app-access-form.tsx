@@ -7,7 +7,7 @@ import { Input } from '@neup/components/ui/input';
 import { Checkbox } from '@neup/components/ui/checkbox';
 import { Check, Loader2, UserCircle, X } from '@/components/icons';
 import { resolveNeupIdForApp, assignAppAccessToAccount, type ResolvedAccount } from '@/services/manage/access/connection-actions';
-import { inviteDirectMember } from '@/services/manage/access/ui-actions';
+import { inviteDirectMember } from '@/services/manage/access/access-management';
 
 type Role = { id: string; name: string; description: string | null };
 

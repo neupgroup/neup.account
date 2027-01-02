@@ -10,7 +10,7 @@ import { formMetadata } from '@neup/core/metadata';
 import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
 import { logActivity } from '@/services/log-actions';
 import { activityAction } from '@/services/activity-action';
-import { canManageDirectTeamMembers } from '@/services/manage/access/ui-actions';
+import { canManageDirectTeamMembers } from '@/services/manage/access/access-management';
 import { InviteTeamCard } from './invite-team-card';
 import { canViewFullAssetGroup, getAssetPageMembershipRole } from '@/services/manage/access/asset-page-visibility';
 

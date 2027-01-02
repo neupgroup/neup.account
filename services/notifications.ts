@@ -256,14 +256,3 @@ export async function deleteNotification(notificationId: string): Promise<{ succ
         return { success: false, error: "Could not delete notification." };
     }
 }
-
-
-/** Lists notifications belonging to an authenticated request session. */
-export async function getMyNotifications(accountId: string) {
-  return listNotificationRows({ accountId });
-}
-
-/** Marks one notification as read only when it belongs to the authenticated account. */
-export async function markMyNotificationRead(accountId: string, notificationId: string) {
-  return markNotificationRowRead({ id: notificationId, accountId });
-}

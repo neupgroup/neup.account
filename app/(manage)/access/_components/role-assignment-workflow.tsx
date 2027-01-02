@@ -13,7 +13,7 @@ import {
   removeDirectMemberRole,
   updateDirectMemberAccess,
   type DirectAccessAssignableRole,
-} from '@/services/manage/access/ui-actions';
+} from '@/services/manage/access/access-management';
 
 type AssignmentMemberOption = {
   accountId: string;

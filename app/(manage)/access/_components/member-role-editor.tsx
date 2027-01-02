@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { CardGroup, CardGroupItem } from '@/components/ui/card-group';
 import { Button } from '@neup/components/ui/button';
 import { Check, ShieldCheck } from '@/components/icons';
-import { updateDirectMemberRole, type DirectMemberRoleUpdate } from '@/services/manage/access/ui-actions';
+import { updateDirectMemberRole, type DirectMemberRoleUpdate } from '@/services/manage/access/access-management';
 
 export const AssignmentWizardVisibilityContext = createContext<((isOpen: boolean) => void) | null>(null);
 

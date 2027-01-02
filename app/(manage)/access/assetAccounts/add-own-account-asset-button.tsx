@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { CardGroupItem } from '@/components/ui/card-group';
 import { Loader2 } from '@/components/icons';
 import { useToast } from '@neup/core/hooks/useToast';
-import { addOwnAccountAsAsset } from '@/services/manage/access/ui-actions';
+import { addOwnAccountAsAsset } from '@/services/manage/access/access-management';
 
 /** Adds the signed-in individual's own account as a delegatable asset. */
 export function AddOwnAccountAssetButton({ accountId }: { accountId: string }) {

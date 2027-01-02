@@ -1,8 +1,11 @@
-import { notFound } from 'next/navigation';
-import { getAccountPermission, getCurrentAccountPermission } from '@/services/user';
-import { hasAnyPermission } from '@/inapp/permissions/profile-permissions';
-import { getAccountSelectorContext } from '@/services/account/accountSelector';
-import { getActiveSession } from '@/services/account/verify';
+import { notFound } from "next/navigation";
+import {
+  getAccountPermission,
+  getCurrentAccountPermission,
+} from "@/services/user";
+import { hasAnyPermission } from "@/inapp/permissions/profile-permissions";
+import { getAccountSelectorContext } from "@/services/account/accountSelector";
+import { getActiveSession } from "@/services/account/verify";
 
 /** Checks delegated permissions for managed accounts and skips permission lookups for self-scoped account settings. */
 export async function requireAnyPermission404(
@@ -14,14 +17,25 @@ export async function requireAnyPermission404(
   const session = await getActiveSession();
   if (!session) notFound();
 
-  const securityPermissions = requiredPermissions.filter((name) => name.startsWith('neup_account.security.'));
-  const personalPermissions = requiredPermissions.filter((name) =>
-    name.startsWith('neup_account.data.') || name === 'access.connection.view.self',
+  const securityPermissions = requiredPermissions.filter((name) =>
+    name.startsWith("neup_account.security."),
   );
-  const selfScopedPermissions = [...securityPermissions, ...personalPermissions];
+  const personalPermissions = requiredPermissions.filter(
+    (name) =>
+      name.startsWith("neup_account.data.") ||
+      name === "access.connection.view.self",
+  );
+  const selfScopedPermissions = [
+    ...securityPermissions,
+    ...personalPermissions,
+  ];
   if (selfScopedPermissions.length === requiredPermissions.length) {
-    const { activeAccountId, isSelf } = await getAccountSelectorContext(accountId, session.accountId);
-    if (!activeAccountId || (accountId && activeAccountId !== accountId)) notFound();
+    const { activeAccountId, isSelf } = await getAccountSelectorContext(
+      accountId,
+      session.accountId,
+    );
+    if (!activeAccountId || (accountId && activeAccountId !== accountId))
+      notFound();
     if (isSelf) return;
   }
 
@@ -40,9 +54,8 @@ export async function requireAnyPermission404(
 export async function requirePersonalAccount404(): Promise<void> {
   const session = await getActiveSession();
   if (!session) notFound();
-  const { personalAccountId, activeAccountId, isSelf } = await getAccountSelectorContext(
-    undefined,
-    session.accountId,
-  );
-  if (!personalAccountId || !isSelf || activeAccountId !== personalAccountId) notFound();
+  const { personalAccountId, activeAccountId, isSelf } =
+    await getAccountSelectorContext(undefined, session.accountId);
+  if (!personalAccountId || !isSelf || activeAccountId !== personalAccountId)
+    notFound();
 }

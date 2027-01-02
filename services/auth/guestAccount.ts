@@ -1,15 +1,16 @@
-import prisma from '@neup/core/database/prisma';
-import { logError } from '@/services/error-logger';
-import crypto from 'crypto';
-import { readFile } from 'node:fs/promises';
-import fs from 'node:fs';
-import path from 'node:path';
-import type { StoredAccount } from '@/services/account/session';
+import prisma from "@neup/core/database/prisma";
+import { logError } from "@/services/error-logger";
+import crypto from "crypto";
+import { readFile } from "node:fs/promises";
+import fs from "node:fs";
+import path from "node:path";
+import type { StoredAccount } from "@/services/account/session";
 
 const GUEST_SESSION_DURATION_DAYS = 365;
 const ONE_MONTH_MS = 30 * 24 * 60 * 60 * 1000;
-const BOT_DEFINITIONS_URL = 'https://raw.githubusercontent.com/neupgroup/BotDefinitions/refs/heads/main/bots.txt';
-const BOT_DEFINITIONS_PATH = path.join(process.cwd(), 'local', 'bots.txt');
+const BOT_DEFINITIONS_URL =
+  "https://raw.githubusercontent.com/neupgroup/BotDefinitions/refs/heads/main/bots.txt";
+const BOT_DEFINITIONS_PATH = path.join(process.cwd(), "local", "bots.txt");
 const BOT_DEFINITIONS_CACHE_MS = 24 * 60 * 60 * 1000;
 
 let botPatterns: RegExp[] | null = null;
@@ -17,28 +18,41 @@ let botPatternsLoadedAt = 0;
 
 /** Loads crawler patterns from the mounted file, refreshing from the source repo when needed. */
 async function getBotPatterns(): Promise<RegExp[]> {
-  if (botPatterns && Date.now() - botPatternsLoadedAt < BOT_DEFINITIONS_CACHE_MS) return botPatterns;
+  if (
+    botPatterns &&
+    Date.now() - botPatternsLoadedAt < BOT_DEFINITIONS_CACHE_MS
+  )
+    return botPatterns;
 
   try {
     let contents: string;
     try {
-      contents = await readFile(BOT_DEFINITIONS_PATH, 'utf8');
+      contents = await readFile(BOT_DEFINITIONS_PATH, "utf8");
     } catch {
-      const response = await fetch(BOT_DEFINITIONS_URL, { cache: 'no-store', signal: AbortSignal.timeout(5_000) });
-      if (!response.ok) throw new Error(`Bot definitions fetch failed (${response.status})`);
+      const response = await fetch(BOT_DEFINITIONS_URL, {
+        cache: "no-store",
+        signal: AbortSignal.timeout(5_000),
+      });
+      if (!response.ok)
+        throw new Error(`Bot definitions fetch failed (${response.status})`);
       contents = await response.text();
     }
 
-    const parsed = contents.split(/\r?\n/).map((line) => line.trim()).filter(Boolean).map((line) => {
-      if (!line.startsWith('/') || line.lastIndexOf('/') === 0) throw new Error('Invalid bot definition line');
-      const delimiter = line.lastIndexOf('/');
-      return new RegExp(line.slice(1, delimiter), line.slice(delimiter + 1));
-    });
-    if (parsed.length === 0) throw new Error('Bot definitions are empty');
+    const parsed = contents
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .map((line) => {
+        if (!line.startsWith("/") || line.lastIndexOf("/") === 0)
+          throw new Error("Invalid bot definition line");
+        const delimiter = line.lastIndexOf("/");
+        return new RegExp(line.slice(1, delimiter), line.slice(delimiter + 1));
+      });
+    if (parsed.length === 0) throw new Error("Bot definitions are empty");
     botPatterns = parsed;
     botPatternsLoadedAt = Date.now();
   } catch (error) {
-    await logError('auth', error, 'load_bot_definitions');
+    await logError("auth", error, "load_bot_definitions");
     if (!botPatterns) botPatterns = [];
     botPatternsLoadedAt = Date.now();
   }
@@ -56,7 +70,9 @@ export async function isNamedBotUserAgent(userAgent: string): Promise<boolean> {
 }
 
 /** Returns the configured crawler name for a matching request user agent. */
-export async function getNamedBotForUserAgent(userAgent: string): Promise<string | null> {
+export async function getNamedBotForUserAgent(
+  userAgent: string,
+): Promise<string | null> {
   if (!userAgent.trim()) return null;
   const patterns = await getBotPatterns();
   for (const pattern of patterns) {
@@ -68,10 +84,18 @@ export async function getNamedBotForUserAgent(userAgent: string): Promise<string
 }
 
 /** Writes a recognized crawler request to the bot request log. */
-function logBotRequest(botName: string, method: string, requestPath: string): void {
-  const logPath = path.join(process.cwd(), '@logs', 'requests', 'bot.log');
+function logBotRequest(
+  botName: string,
+  method: string,
+  requestPath: string,
+): void {
+  const logPath = path.join(process.cwd(), "@logs", "requests", "bot.log");
   fs.mkdirSync(path.dirname(logPath), { recursive: true });
-  fs.appendFileSync(logPath, `${botName} requested ${method} ${requestPath}\n`, 'utf8');
+  fs.appendFileSync(
+    logPath,
+    `${botName} requested ${method} ${requestPath}\n`,
+    "utf8",
+  );
 }
 
 /**
@@ -86,15 +110,15 @@ function logBotRequest(botName: string, method: string, requestPath: string): vo
 async function createGuestAccountWithSession(
   linkedAccountId: string | null,
   ipAddress: string,
-  userAgent: string
+  userAgent: string,
 ): Promise<{ accountId: string; sessionId: string; sessionKey: string }> {
-  const sessionKey = crypto.randomBytes(32).toString('hex');
+  const sessionKey = crypto.randomBytes(32).toString("hex");
   const validTill = new Date();
   validTill.setDate(validTill.getDate() + GUEST_SESSION_DURATION_DAYS);
 
   const result = await prisma.$transaction(async (tx) => {
     const account = await tx.account.create({
-      data: { accountType: 'guest', linkedAccountId, lastActive: new Date() },
+      data: { accountType: "guest", linkedAccountId, lastActive: new Date() },
       select: { id: true },
     });
 
@@ -105,7 +129,7 @@ async function createGuestAccountWithSession(
         ipAddress,
         userAgent,
         lastLoggedIn: new Date(),
-        loginType: 'guest',
+        loginType: "guest",
         validTill,
       },
       select: { id: true },
@@ -133,16 +157,18 @@ async function createGuestAccountWithSession(
  *
  * @param linkedAccountId - Real account to link to (pass null for anonymous)
  */
-export async function resolveGuestAccount(
-  input: {
-    linkedAccountId?: string | null;
-    activeAccount?: StoredAccount | null;
-    ipAddress: string;
-    userAgent: string;
-    requestMethod?: string;
-    requestPath?: string;
-  }
-): Promise<{ accountId: string; sessionId: string; sessionKey: string } | null> {
+export async function resolveGuestAccount(input: {
+  linkedAccountId?: string | null;
+  activeAccount?: StoredAccount | null;
+  ipAddress: string;
+  userAgent: string;
+  requestMethod?: string;
+  requestPath?: string;
+}): Promise<{
+  accountId: string;
+  sessionId: string;
+  sessionKey: string;
+} | null> {
   try {
     const botName = await getNamedBotForUserAgent(input.userAgent);
     if (botName) {
@@ -150,7 +176,7 @@ export async function resolveGuestAccount(
         try {
           logBotRequest(botName, input.requestMethod, input.requestPath);
         } catch (error) {
-          console.error('Could not write bot request log.', error);
+          console.error("Could not write bot request log.", error);
         }
       }
       return null;
@@ -167,13 +193,18 @@ export async function resolveGuestAccount(
     if (activeAccount && !activeAccount.nid && activeAccount.aid) {
       const existing = await prisma.account.findUnique({
         where: { id: activeAccount.aid },
-        select: { accountType: true, status: true, createdAt: true, linkedAccountId: true },
+        select: {
+          accountType: true,
+          status: true,
+          createdAt: true,
+          linkedAccountId: true,
+        },
       });
 
       const isValidGuest =
         existing &&
-        existing.accountType === 'guest' &&
-        existing.status !== 'expired';
+        existing.accountType === "guest" &&
+        existing.status !== "expired";
 
       if (isValidGuest) {
         const ageMs = Date.now() - existing.createdAt.getTime();
@@ -192,7 +223,7 @@ export async function resolveGuestAccount(
           // Stale guest — expire it
           await prisma.account.update({
             where: { id: activeAccount.aid },
-            data: { status: 'expired' },
+            data: { status: "expired" },
           });
           // Fall through to create a new guest below
         }
@@ -207,7 +238,7 @@ export async function resolveGuestAccount(
     );
     return created;
   } catch (error) {
-    await logError('auth', error, 'resolve_guest_account');
+    await logError("auth", error, "resolve_guest_account");
     return null;
   }
 }
@@ -227,15 +258,23 @@ export async function rotateGuestAccountOnLogout(input: {
     // Expire the current guest account if it exists
     if (activeAccount && !activeAccount.nid && activeAccount.aid) {
       await prisma.account.updateMany({
-        where: { id: activeAccount.aid, accountType: 'guest' },
-        data: { status: 'expired' },
+        where: { id: activeAccount.aid, accountType: "guest" },
+        data: { status: "expired" },
       });
     }
 
     // Create a new anonymous guest account and write to auth_acc
-    return await createGuestAccountWithSession(null, input.ipAddress, input.userAgent);
+    return await createGuestAccountWithSession(
+      null,
+      input.ipAddress,
+      input.userAgent,
+    );
   } catch (error) {
-    await logError('auth', error, 'rotate_guest_account_on_logout');
-    return await createGuestAccountWithSession(null, input.ipAddress, input.userAgent);
+    await logError("auth", error, "rotate_guest_account_on_logout");
+    return await createGuestAccountWithSession(
+      null,
+      input.ipAddress,
+      input.userAgent,
+    );
   }
 }

@@ -1,13 +1,13 @@
-'use server';
+"use server";
 
 // Manages the auth_accounts cookie array and all account-switching logic.
 // This is the main session layer — it creates sessions, validates stored accounts,
 // and handles switching between personal, brand, dependent, and delegated contexts.
 
-import prisma from '@neup/core/database/prisma';
-import crypto from 'crypto';
+import prisma from "@neup/core/database/prisma";
+import crypto from "crypto";
 
-import { logError } from '@/services/error-logger';
+import { logError } from "@/services/error-logger";
 
 // Represents an active session with both shorthand and legacy field names.
 export type Session = {
@@ -28,7 +28,7 @@ export type StoredAccount = {
   skey?: string;
   def: 0 | 1;
   nid?: string;
-  guest?: 1;       // only present on guest accounts (accountType = 'guest', no nid)
+  guest?: 1; // only present on guest accounts (accountType = 'guest', no nid)
   isBrand?: boolean;
   isUnknown?: boolean;
   // legacy aliases — kept for backward compat with callers that use the old field names
@@ -42,9 +42,13 @@ export type StoredAccount = {
   accountType?: string;
 };
 
-import { clearSessionCookies, setStoredAccountsCookie, getSessionCookies } from '@/services/auth/session-cookies';
-import { getAccount } from '@/services/account/accounts';
-import { getUserNeupIds, validateNeupId } from '@/services/user';
+import {
+  clearSessionCookies,
+  setStoredAccountsCookie,
+  getSessionCookies,
+} from "@/services/auth/session-cookies";
+import { getAccount } from "@/services/account/accounts";
+import { getUserNeupIds, validateNeupId } from "@/services/user";
 
 const SESSION_DURATION_DAYS = 30;
 
@@ -52,8 +56,8 @@ const SESSION_DURATION_DAYS = 30;
 function normalizeStoredAccount(account: StoredAccount): StoredAccount {
   const sid = account.sid ?? account.sessionId;
   const skey = account.skey ?? account.sessionKey;
-  const aid = account.aid ?? account.accountId ?? '';
-  const nid = account.nid || '';
+  const aid = account.aid ?? account.accountId ?? "";
+  const nid = account.nid || "";
 
   return {
     ...account,
@@ -73,7 +77,7 @@ export async function createAndSetSession(
   loginType: string,
   ipAddress: string,
   userAgent: string,
-  geolocation?: string
+  geolocation?: string,
 ) {
   try {
     const expiresOn = new Date();
@@ -96,12 +100,11 @@ export async function createAndSetSession(
     const neupIds = await getUserNeupIds(accountId);
     const primaryNeupId = neupIds[0];
 
-    const { setAccount } = await import('@/services/account/accounts');
-    await setAccount(accountId, session.id, sessionKey, primaryNeupId ?? '');
-
+    const { setAccount } = await import("@/services/account/accounts");
+    await setAccount(accountId, session.id, sessionKey, primaryNeupId ?? "");
   } catch (error) {
-    await logError('auth', error, `createAndSetSession for ${accountId}`);
-    throw new Error('Failed to create session.');
+    await logError("auth", error, `createAndSetSession for ${accountId}`);
+    throw new Error("Failed to create session.");
   }
 }
 
@@ -134,7 +137,13 @@ export async function cleanupExpiredStoredSessions(): Promise<StoredAccount[]> {
         return account;
       }
       // Strip session keys from accounts with no valid session
-      const { sid: _sid, skey: _skey, sessionId: _sessionId, sessionKey: _sessionKey, ...rest } = account;
+      const {
+        sid: _sid,
+        skey: _skey,
+        sessionId: _sessionId,
+        sessionKey: _sessionKey,
+        ...rest
+      } = account;
       return { ...rest, def: 0 as const } as StoredAccount;
     })
     .filter((account) => Boolean(account?.aid));
@@ -142,17 +151,21 @@ export async function cleanupExpiredStoredSessions(): Promise<StoredAccount[]> {
   let prunedAccounts = cleanedAccounts;
   try {
     // Remove accounts whose IDs no longer exist in the database
-    const uniqueIds = Array.from(new Set(prunedAccounts.map((account) => account.aid).filter(Boolean)));
+    const uniqueIds = Array.from(
+      new Set(prunedAccounts.map((account) => account.aid).filter(Boolean)),
+    );
     if (uniqueIds.length > 0) {
       const existing = await prisma.account.findMany({
         where: { id: { in: uniqueIds } },
         select: { id: true },
       });
       const existingIds = new Set(existing.map((entry) => entry.id));
-      prunedAccounts = prunedAccounts.filter((account) => existingIds.has(account.aid));
+      prunedAccounts = prunedAccounts.filter((account) =>
+        existingIds.has(account.aid),
+      );
     }
   } catch (error) {
-    await logError('database', error, 'cleanupExpiredStoredSessions');
+    await logError("database", error, "cleanupExpiredStoredSessions");
   }
 
   await setStoredAccountsCookie(prunedAccounts);
@@ -162,69 +175,77 @@ export async function cleanupExpiredStoredSessions(): Promise<StoredAccount[]> {
 // Validates the given account's session against the DB, then sets it as the active
 // account (def: 1) in the cookie.
 export async function switchToAccount(account: StoredAccount) {
-    if (!account.sid || !account.skey) {
-        return { success: false, error: 'Invalid session information. Please sign in.' };
+  if (!account.sid || !account.skey) {
+    return {
+      success: false,
+      error: "Invalid session information. Please sign in.",
+    };
+  }
+
+  const expiresOn = new Date();
+  expiresOn.setDate(expiresOn.getDate() + SESSION_DURATION_DAYS);
+
+  try {
+    const session = await prisma.authnSession.findUnique({
+      where: { id: account.sid },
+      select: {
+        id: true,
+        accountId: true,
+        key: true,
+        validTill: true,
+      },
+    });
+
+    if (
+      !session ||
+      session.accountId !== account.aid ||
+      !session.key ||
+      session.key !== account.skey ||
+      !session.validTill ||
+      session.validTill < new Date()
+    ) {
+      return { success: false, error: "Invalid or expired session." };
     }
-    
-    const expiresOn = new Date();
-    expiresOn.setDate(expiresOn.getDate() + SESSION_DURATION_DAYS);
-    
-    try {
-        const session = await prisma.authnSession.findUnique({
-          where: { id: account.sid },
-          select: {
-            id: true,
-            accountId: true,
-            key: true,
-            validTill: true,
-          },
-        });
 
-        if (
-          !session ||
-          session.accountId !== account.aid ||
-          !session.key ||
-          session.key !== account.skey ||
-          !session.validTill ||
-          session.validTill < new Date()
-        ) {
-            return { success: false, error: 'Invalid or expired session.' };
-        }
+    const { allAccounts } = await getSessionCookies();
+    const updatedAccounts = allAccounts.map((acc: StoredAccount) => ({
+      ...acc,
+      def: (acc.aid === account.aid ? 1 : 0) as 0 | 1,
+    }));
+    await setStoredAccountsCookie(updatedAccounts);
 
-        const { allAccounts } = await getSessionCookies();
-        const updatedAccounts = allAccounts.map((acc: StoredAccount) => ({
-            ...acc,
-            def: (acc.aid === account.aid ? 1 : 0) as 0 | 1,
-        }));
-        await setStoredAccountsCookie(updatedAccounts);
-
-        return { success: true };
-    } catch (error) {
-        await logError('database', error, `switchActiveAccount: ${account.aid}`);
-        return { success: false, error: 'An unexpected error occurred.' };
-    }
+    return { success: true };
+  } catch (error) {
+    await logError("database", error, `switchActiveAccount: ${account.aid}`);
+    return { success: false, error: "An unexpected error occurred." };
+  }
 }
 
 // Looks up a stored account by NeupID and switches to it if the session is valid.
-export async function switchToAccountByNeupId(neupId: string): Promise<{ success: boolean; error?: string }> {
+export async function switchToAccountByNeupId(
+  neupId: string,
+): Promise<{ success: boolean; error?: string }> {
   const normalizedNeupId = neupId.toLowerCase().trim();
 
   const validity = await validateNeupId(normalizedNeupId);
   if (!validity.success) {
-    return { success: false, error: validity.error || 'Invalid NeupID.' };
+    return { success: false, error: validity.error || "Invalid NeupID." };
   }
 
   const accounts = await getValidatedStoredAccounts();
   const matchedAccount = accounts.find(
-    (account) => account.nid?.toLowerCase() === normalizedNeupId
+    (account) => account.nid?.toLowerCase() === normalizedNeupId,
   );
 
   if (!matchedAccount) {
-    return { success: false, error: 'No stored session found for this NeupID.' };
+    return {
+      success: false,
+      error: "No stored session found for this NeupID.",
+    };
   }
 
   if (!matchedAccount.sid || !matchedAccount.skey || matchedAccount.def !== 1) {
-    return { success: false, error: 'Stored session is missing or expired.' };
+    return { success: false, error: "Stored session is missing or expired." };
   }
 
   return switchToAccount(matchedAccount);

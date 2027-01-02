@@ -1,19 +1,27 @@
-'use server';
+"use server";
 
-import { permission } from '@neup/logica/permission';
-import prisma from '@neup/core/database/prisma';
-import { verifyAccountToken } from '@/services/auth/account-token';
-import { logError } from '@/services/error-logger';
-import { listApplicationAccessGrants } from '@/services/applications/access-grants';
-import { getGroupIdForAccount } from '@/services/group-lookup';
-import { validateAuthSession } from '@/services/auth/session';
-import { deriveLegacyRoleScopesFromPolicy, normalizeAuthzScopeFor, normalizeSingleAuthzScopeLevel } from '@/services/applications/authz-scope-policy';
-import { checkGrantedPermissions, getUserNeupIds, getUserProfile } from '@/services/user';
-import { normalizeApplicationId } from '@/services/applications/identifiers';
+import { permission } from "@neup/logica/permission";
+import prisma from "@neup/core/database/prisma";
+import { verifyAccountToken } from "@/services/auth/account-token";
+import { logError } from "@/services/error-logger";
+import { listApplicationAccessGrants } from "@/services/applications/access-grants";
+import { getGroupIdForAccount } from "@/services/group-lookup";
+import { validateAuthSession } from "@/services/auth/session";
+import {
+  deriveLegacyRoleScopesFromPolicy,
+  normalizeAuthzScopeFor,
+  normalizeSingleAuthzScopeLevel,
+} from "@/services/applications/authz-scope-policy";
+import {
+  checkGrantedPermissions,
+  getUserNeupIds,
+  getUserProfile,
+} from "@/services/user";
+import { normalizeApplicationId } from "@/services/applications/identifiers";
 
 const servicePermissions = [
-  permission('access.view', 'for_individual', 'service'),
-  permission('access.team.view', 'for_individual', 'service'),
+  permission("access.view", "for_individual", "service"),
+  permission("access.team.view", "for_individual", "service"),
 ];
 
 /**
@@ -104,7 +112,7 @@ function resolveDisplayName(
    */
   return (
     profile?.nameDisplay ||
-    `${profile?.nameFirst ?? ''} ${profile?.nameLast ?? ''}`.trim() ||
+    `${profile?.nameFirst ?? ""} ${profile?.nameLast ?? ""}`.trim() ||
     accountId
   );
 }
@@ -134,8 +142,16 @@ async function canAccessManagedProfile(
    * ::end
    */
   const [canViewAccess, canViewTeam] = await Promise.all([
-    checkGrantedPermissions(['access.view'], requesterAccountId, profileAccountId),
-    checkGrantedPermissions(['access.team.view'], requesterAccountId, profileAccountId),
+    checkGrantedPermissions(
+      ["access.view"],
+      requesterAccountId,
+      profileAccountId,
+    ),
+    checkGrantedPermissions(
+      ["access.team.view"],
+      requesterAccountId,
+      profileAccountId,
+    ),
   ]);
 
   return canViewAccess || canViewTeam;
@@ -160,7 +176,7 @@ export async function getApplicationTeamMembers(input: {
    *
    * ::private
    *
- * Grants are read from the shared application-access service, which reads `AccessApplication` rows and resolves their fixed application roles.
+   * Grants are read from the shared application-access service, which reads `AccessApplication` rows and resolves their fixed application roles.
    *
    * ::private end
    *
@@ -176,8 +192,8 @@ export async function getApplicationTeamMembers(input: {
    *
    * ::end
    */
-  const appId = normalizeApplicationId(input.appId) || '';
-  const authToken = input.authToken?.trim() || '';
+  const appId = normalizeApplicationId(input.appId) || "";
+  const authToken = input.authToken?.trim() || "";
   const requestedProfileAccountId = input.profileAccountId?.trim() || null;
 
   if (!appId) {
@@ -185,8 +201,8 @@ export async function getApplicationTeamMembers(input: {
       status: 400,
       body: {
         success: false,
-        error: 'invalid_request',
-        error_description: '`app` is required.',
+        error: "invalid_request",
+        error_description: "`app` is required.",
       },
     };
   }
@@ -196,8 +212,8 @@ export async function getApplicationTeamMembers(input: {
       status: 401,
       body: {
         success: false,
-        error: 'unauthorized',
-        error_description: 'An `x-auth` header or `auth` cookie is required.',
+        error: "unauthorized",
+        error_description: "An `x-auth` header or `auth` cookie is required.",
       },
     };
   }
@@ -209,8 +225,8 @@ export async function getApplicationTeamMembers(input: {
         status: 401,
         body: {
           success: false,
-          error: 'unauthorized',
-          error_description: 'Invalid auth token.',
+          error: "unauthorized",
+          error_description: "Invalid auth token.",
         },
       };
     }
@@ -221,13 +237,13 @@ export async function getApplicationTeamMembers(input: {
       skey: payload.skey,
     });
 
-    if (session.status !== 'valid') {
+    if (session.status !== "valid") {
       return {
         status: 401,
         body: {
           success: false,
-          error: 'unauthorized',
-          error_description: 'Session is invalid or expired.',
+          error: "unauthorized",
+          error_description: "Session is invalid or expired.",
         },
       };
     }
@@ -242,8 +258,8 @@ export async function getApplicationTeamMembers(input: {
         status: 404,
         body: {
           success: false,
-          error: 'app_not_found',
-          error_description: 'Application not found.',
+          error: "app_not_found",
+          error_description: "Application not found.",
         },
       };
     }
@@ -253,14 +269,18 @@ export async function getApplicationTeamMembers(input: {
     const isManagedProfile = profileAccountId !== requesterAccountId;
 
     if (isManagedProfile) {
-      const allowed = await canAccessManagedProfile(requesterAccountId, profileAccountId);
+      const allowed = await canAccessManagedProfile(
+        requesterAccountId,
+        profileAccountId,
+      );
       if (!allowed) {
         return {
           status: 403,
           body: {
             success: false,
-            error: 'forbidden',
-            error_description: 'You do not have access to the requested profile.',
+            error: "forbidden",
+            error_description:
+              "You do not have access to the requested profile.",
           },
         };
       }
@@ -284,11 +304,25 @@ export async function getApplicationTeamMembers(input: {
     const roleIds = Array.from(new Set(accessRows.map((row) => row.roleId)));
     const roleRecords = roleIds.length
       ? await prisma.role.findMany({
-          where: { appId, OR: [{ id: { in: roleIds } }, { name: { in: roleIds } }] },
-          select: { id: true, name: true, description: true, scopeFor: true, scopeLevel: true },
+          where: {
+            appId,
+            OR: [{ id: { in: roleIds } }, { name: { in: roleIds } }],
+          },
+          select: {
+            id: true,
+            name: true,
+            description: true,
+            scopeFor: true,
+            scopeLevel: true,
+          },
         })
       : [];
-    const roleByKey = new Map(roleRecords.flatMap((role) => [[role.id, role] as const, [role.name, role] as const]));
+    const roleByKey = new Map(
+      roleRecords.flatMap((role) => [
+        [role.id, role] as const,
+        [role.name, role] as const,
+      ]),
+    );
 
     const members = await Promise.all(
       Array.from(grouped.entries()).map(async ([memberAccountId, rows]) => {
@@ -304,7 +338,9 @@ export async function getApplicationTeamMembers(input: {
           const permissionNames = row.permissions;
 
           if (existing) {
-            existing.permissions = Array.from(new Set([...existing.permissions, ...permissionNames]));
+            existing.permissions = Array.from(
+              new Set([...existing.permissions, ...permissionNames]),
+            );
             existing.grantCount += 1;
             continue;
           }
@@ -332,7 +368,7 @@ export async function getApplicationTeamMembers(input: {
         return {
           accountId: memberAccountId,
           displayName: resolveDisplayName(memberAccountId, profile),
-          neupId: neupIds[0] || 'N/A',
+          neupId: neupIds[0] || "N/A",
           accountPhoto: profile?.accountPhoto,
           accountType: profile?.accountType,
           roles,
@@ -358,15 +394,15 @@ export async function getApplicationTeamMembers(input: {
     };
   } catch (error) {
     await logError(
-      'database',
+      "database",
       error,
-      `getApplicationTeamMembers:${appId}:${requestedProfileAccountId ?? 'self'}`,
+      `getApplicationTeamMembers:${appId}:${requestedProfileAccountId ?? "self"}`,
     );
     return {
       status: 500,
       body: {
         success: false,
-        error: 'internal_server_error',
+        error: "internal_server_error",
       },
     };
   }

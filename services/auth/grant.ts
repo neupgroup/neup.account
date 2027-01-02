@@ -1,12 +1,15 @@
-import prisma from '@neup/core/database/prisma';
-import crypto from 'crypto';
-import { consumeProofGrant, type ProofGrantInput } from '@/services/auth/proof-grant';
-import jwt from 'jsonwebtoken';
-import { logError } from '@/services/error-logger';
-import { makeNotification } from '@/services/notifications';
-import { getAccountPermission, isRootUser } from '@/services/user';
-import { getApplicationDefaultRoleId } from '@/services/applications/default-role';
-import { normalizeApplicationId } from '@/services/applications/identifiers';
+import prisma from "@neup/core/database/prisma";
+import crypto from "crypto";
+import {
+  consumeProofGrant,
+  type ProofGrantInput,
+} from "@/services/auth/proof-grant";
+import jwt from "jsonwebtoken";
+import { logError } from "@/services/error-logger";
+import { makeNotification } from "@/services/notifications";
+import { getAccountPermission, isRootUser } from "@/services/user";
+import { getApplicationDefaultRoleId } from "@/services/applications/default-role";
+import { normalizeApplicationId } from "@/services/applications/identifiers";
 
 /*
 ::neup.documentation::grant-service
@@ -29,24 +32,36 @@ Route files own the HTTP surface. This file owns one-time token consumption, app
 ::end
 */
 
-const EXTERNAL_LOGIN_PREFIX = 'external_app:';
+const EXTERNAL_LOGIN_PREFIX = "external_app:";
 function externalLoginType(appId: string) {
   return `${EXTERNAL_LOGIN_PREFIX}${appId}`;
 }
 
 function resolveAppId(input: { app?: string }): string | null {
-  return typeof input.app === 'string' ? normalizeApplicationId(input.app) : null;
+  return typeof input.app === "string"
+    ? normalizeApplicationId(input.app)
+    : null;
 }
 
 // Resolves the role name and permission set for an account in the context of an external app.
-async function resolveAccountGrant(accountId: string, appId: string): Promise<{ role: string; permissions: string[]; accountType: string | null }> {
+async function resolveAccountGrant(
+  accountId: string,
+  appId: string,
+): Promise<{
+  role: string;
+  permissions: string[];
+  accountType: string | null;
+}> {
   const [account, permissions, isRoot] = await Promise.all([
-    prisma.account.findUnique({ where: { id: accountId }, select: { accountType: true } }),
+    prisma.account.findUnique({
+      where: { id: accountId },
+      select: { accountType: true },
+    }),
     getAccountPermission(accountId),
     isRootUser(accountId),
   ]);
 
-  const role = isRoot ? 'root' : (account?.accountType ?? 'individual');
+  const role = isRoot ? "root" : (account?.accountType ?? "individual");
   return { role, permissions, accountType: account?.accountType ?? null };
 }
 
@@ -73,19 +88,32 @@ async function resolveAccountGrant(accountId: string, appId: string): Promise<{ 
 /**
  * Function bridgeIssueGrant.
  */
-export async function bridgeIssueGrant(input: {
-  tempToken?: string;
-  app?: string;
-} & ProofGrantInput): Promise<{ status: number; body: Record<string, any> }> {
-  if (!input || typeof input !== 'object' || Array.isArray(input)) {
-    return { status: 400, body: { success: false, error: 'invalid_request' } };
+export async function bridgeIssueGrant(
+  input: {
+    tempToken?: string;
+    app?: string;
+  } & ProofGrantInput,
+): Promise<{ status: number; body: Record<string, any> }> {
+  if (!input || typeof input !== "object" || Array.isArray(input)) {
+    return { status: 400, body: { success: false, error: "invalid_request" } };
   }
-  const proofFlow = ['tempcode', 'proof', 'challenge', 'state', 'platform', 'authorizesTo'].some(key => key in input);
+  const proofFlow = [
+    "tempcode",
+    "proof",
+    "challenge",
+    "state",
+    "platform",
+    "authorizesTo",
+  ].some((key) => key in input);
   const { tempToken } = input;
   if ((input as any).appId) {
     return {
       status: 400,
-      body: { success: false, error: 'invalid_request', error_description: 'Use `app` (not `appId`).' },
+      body: {
+        success: false,
+        error: "invalid_request",
+        error_description: "Use `app` (not `appId`).",
+      },
     };
   }
   const appId = resolveAppId(input);
@@ -93,7 +121,11 @@ export async function bridgeIssueGrant(input: {
   if ((!proofFlow && !tempToken) || !appId || (proofFlow && tempToken)) {
     return {
       status: 400,
-      body: { success: false, error: 'invalid_request', error_description: 'Missing tempToken or app' },
+      body: {
+        success: false,
+        error: "invalid_request",
+        error_description: "Missing tempToken or app",
+      },
     };
   }
 
@@ -102,49 +134,86 @@ export async function bridgeIssueGrant(input: {
 
     // Proof grants validate stored bindings before atomic consumption.
     // Legacy grants retain their existing one-time consumption behavior.
-    let request: { id: string; type: string; data: unknown; accountId: string | null; expiresAt: Date };
+    let request: {
+      id: string;
+      type: string;
+      data: unknown;
+      accountId: string | null;
+      expiresAt: Date;
+    };
     try {
       if (proofFlow) {
         const consumed = await consumeProofGrant(input);
-        if (!consumed) return { status: 401, body: { success: false, error: 'invalid_grant' } };
+        if (!consumed)
+          return {
+            status: 401,
+            body: { success: false, error: "invalid_grant" },
+          };
         request = consumed;
       } else {
         request = await prisma.authnRequest.update({
           where: {
             id: tempToken,
-            type: 'bridge_grant',
-            status: 'pending',
+            type: "bridge_grant",
+            status: "pending",
           },
-          data: { status: 'used' },
-          select: { id: true, type: true, data: true, accountId: true, expiresAt: true },
+          data: { status: "used" },
+          select: {
+            id: true,
+            type: true,
+            data: true,
+            accountId: true,
+            expiresAt: true,
+          },
         });
       }
     } catch {
       return {
         status: 401,
-        body: { error: 'invalid_token', error_description: 'Token not found, expired, or already used' },
+        body: {
+          error: "invalid_token",
+          error_description: "Token not found, expired, or already used",
+        },
       };
     }
 
     const requestData = (request.data as Record<string, any> | null) || {};
-    const requestAppId = proofFlow ? requestData.app : normalizeApplicationId(typeof requestData.appId === 'string' ? requestData.appId : null);
+    const requestAppId = proofFlow
+      ? requestData.app
+      : normalizeApplicationId(
+          typeof requestData.appId === "string" ? requestData.appId : null,
+        );
 
     // Validate expiry and appId after consumption — if invalid, the token is still
     // marked used so it cannot be replayed.
-    if (!request.accountId || request.expiresAt <= now || requestAppId !== appId) {
+    if (
+      !request.accountId ||
+      request.expiresAt <= now ||
+      requestAppId !== appId
+    ) {
       return {
         status: 401,
-        body: { success: false, error: 'invalid_token', error_description: 'Token not found, expired, or already used' },
+        body: {
+          success: false,
+          error: "invalid_token",
+          error_description: "Token not found, expired, or already used",
+        },
       };
     }
 
-    const { role: roleName, permissions, accountType } = await resolveAccountGrant(request.accountId, appId);
+    const {
+      role: roleName,
+      permissions,
+      accountType,
+    } = await resolveAccountGrant(request.accountId, appId);
 
-    const skey = crypto.randomBytes(32).toString('hex');
+    const skey = crypto.randomBytes(32).toString("hex");
 
     const sessionExpSeconds = 60 * 60 * 24 * 7;
     const sessionExpiresOn = new Date();
-    sessionExpiresOn.setSeconds(sessionExpiresOn.getSeconds() + sessionExpSeconds);
+    sessionExpiresOn.setSeconds(
+      sessionExpiresOn.getSeconds() + sessionExpSeconds,
+    );
 
     const jwtExpSeconds = 60 * 7;
     const iat = Math.floor(Date.now() / 1000);
@@ -168,11 +237,17 @@ export async function bridgeIssueGrant(input: {
     if (!application || !application.appSecret) {
       return {
         status: 500,
-        body: { success: false, error: 'invalid_app', error_description: 'Application configuration error' },
+        body: {
+          success: false,
+          error: "invalid_app",
+          error_description: "Application configuration error",
+        },
       };
     }
 
-    const defaultRoleId = await getApplicationDefaultRoleId(appId, { accountType });
+    const defaultRoleId = await getApplicationDefaultRoleId(appId, {
+      accountType,
+    });
     await prisma.connection.upsert({
       where: {
         accountId_appId: {
@@ -190,8 +265,8 @@ export async function bridgeIssueGrant(input: {
     const externalSession = await prisma.authnSession.create({
       data: {
         accountId: request.accountId,
-        ipAddress: 'bridge',
-        userAgent: 'External Application',
+        ipAddress: "bridge",
+        userAgent: "External Application",
         lastLoggedIn: new Date(),
         loginType: externalLoginType(appId),
         validTill: sessionExpiresOn,
@@ -205,7 +280,7 @@ export async function bridgeIssueGrant(input: {
 
     await makeNotification({
       recipient_id: request.accountId,
-      action: 'informative.application_authorized',
+      action: "informative.application_authorized",
       message: `Application ${application.name} was authorized.`,
     });
 
@@ -225,14 +300,17 @@ export async function bridgeIssueGrant(input: {
       },
     };
   } catch (error) {
-    await logError('auth', error, 'bridge_issue_grant');
+    await logError("auth", error, "bridge_issue_grant");
     return {
       status: 500,
-      body: { success: false, error: 'internal_server_error', error_description: 'An unexpected error occurred' },
+      body: {
+        success: false,
+        error: "internal_server_error",
+        error_description: "An unexpected error occurred",
+      },
     };
   }
 }
-
 
 /**
  * ::neup.documentation::bridge-refresh-grant-service
@@ -267,7 +345,11 @@ export async function bridgeRefreshGrant(input: {
   if ((input as any).appId) {
     return {
       status: 400,
-      body: { success: false, error: 'invalid_request', error_description: 'Use `app` (not `appId`).' },
+      body: {
+        success: false,
+        error: "invalid_request",
+        error_description: "Use `app` (not `appId`).",
+      },
     };
   }
   const appId = resolveAppId(input);
@@ -279,22 +361,37 @@ export async function bridgeRefreshGrant(input: {
       let resolvedAppId = appId;
       if (!resolvedAppId) {
         const decodedUnverified = jwt.decode(input.token) as any;
-        const tokenAppId = typeof decodedUnverified?.appId === 'string' ? decodedUnverified.appId : null;
+        const tokenAppId =
+          typeof decodedUnverified?.appId === "string"
+            ? decodedUnverified.appId
+            : null;
         resolvedAppId = tokenAppId || null;
       }
 
       if (!resolvedAppId) {
         return {
           status: 400,
-          body: { success: false, error: 'invalid_request', error_description: 'Missing app' },
+          body: {
+            success: false,
+            error: "invalid_request",
+            error_description: "Missing app",
+          },
         };
       }
 
-      const application = await prisma.application.findUnique({ where: { id: resolvedAppId }, select: { appSecret: true } });
+      const application = await prisma.application.findUnique({
+        where: { id: resolvedAppId },
+        select: { appSecret: true },
+      });
       if (!application?.appSecret) {
         return {
           status: 404,
-          body: { success: false, error: 'app_not_found', error_description: 'Application not found or has no secret configured' },
+          body: {
+            success: false,
+            error: "app_not_found",
+            error_description:
+              "Application not found or has no secret configured",
+          },
         };
       }
 
@@ -304,18 +401,27 @@ export async function bridgeRefreshGrant(input: {
       } catch {
         return {
           status: 401,
-          body: { success: false, error: 'invalid_grant', error_description: 'Grant not found, expired, or tampered' },
+          body: {
+            success: false,
+            error: "invalid_grant",
+            error_description: "Grant not found, expired, or tampered",
+          },
         };
       }
 
-      const aid = typeof payload?.aid === 'string' ? payload.aid : null;
-      const sid = typeof payload?.sid === 'string' ? payload.sid : null;
-      const tokenAppId = typeof payload?.appId === 'string' ? payload.appId : null;
+      const aid = typeof payload?.aid === "string" ? payload.aid : null;
+      const sid = typeof payload?.sid === "string" ? payload.sid : null;
+      const tokenAppId =
+        typeof payload?.appId === "string" ? payload.appId : null;
 
       if (!aid || !sid || (tokenAppId && tokenAppId !== resolvedAppId)) {
         return {
           status: 401,
-          body: { success: false, error: 'invalid_grant', error_description: 'Grant not found, expired, or tampered' },
+          body: {
+            success: false,
+            error: "invalid_grant",
+            error_description: "Grant not found, expired, or tampered",
+          },
         };
       }
 
@@ -326,21 +432,35 @@ export async function bridgeRefreshGrant(input: {
           loginType: externalLoginType(resolvedAppId),
           validTill: { gt: new Date() },
         },
-        select: { id: true, accountId: true, validTill: true, lastLoggedIn: true },
+        select: {
+          id: true,
+          accountId: true,
+          validTill: true,
+          lastLoggedIn: true,
+        },
       });
 
       if (!appSession) {
         return {
           status: 401,
-          body: { success: false, error: 'invalid_session', error_description: 'Session not found or expired' },
+          body: {
+            success: false,
+            error: "invalid_session",
+            error_description: "Session not found or expired",
+          },
         };
       }
 
-      const { role: roleName, permissions } = await resolveAccountGrant(aid, resolvedAppId);
+      const { role: roleName, permissions } = await resolveAccountGrant(
+        aid,
+        resolvedAppId,
+      );
 
       const sessionExpSeconds = 60 * 60 * 24 * 7;
       const newSessionExpiresOn = new Date();
-      newSessionExpiresOn.setSeconds(newSessionExpiresOn.getSeconds() + sessionExpSeconds);
+      newSessionExpiresOn.setSeconds(
+        newSessionExpiresOn.getSeconds() + sessionExpSeconds,
+      );
 
       const jwtExpSeconds = 60 * 7;
       const iat = Math.floor(Date.now() / 1000);
@@ -389,7 +509,11 @@ export async function bridgeRefreshGrant(input: {
     if (!sid || !aid || !skey || !appId) {
       return {
         status: 400,
-        body: { success: false, error: 'invalid_request', error_description: 'Missing sid, aid, skey, or app' },
+        body: {
+          success: false,
+          error: "invalid_request",
+          error_description: "Missing sid, aid, skey, or app",
+        },
       };
     }
 
@@ -401,21 +525,35 @@ export async function bridgeRefreshGrant(input: {
         loginType: externalLoginType(appId),
         validTill: { gt: new Date() },
       },
-      select: { id: true, accountId: true, validTill: true, lastLoggedIn: true },
+      select: {
+        id: true,
+        accountId: true,
+        validTill: true,
+        lastLoggedIn: true,
+      },
     });
 
     if (!appSession) {
       return {
         status: 401,
-        body: { success: false, error: 'invalid_session', error_description: 'Session not found or expired' },
+        body: {
+          success: false,
+          error: "invalid_session",
+          error_description: "Session not found or expired",
+        },
       };
     }
 
-    const { role: roleName, permissions } = await resolveAccountGrant(aid, appId);
+    const { role: roleName, permissions } = await resolveAccountGrant(
+      aid,
+      appId,
+    );
 
     const sessionExpSeconds = 60 * 60 * 24 * 7;
     const newSessionExpiresOn = new Date();
-    newSessionExpiresOn.setSeconds(newSessionExpiresOn.getSeconds() + sessionExpSeconds);
+    newSessionExpiresOn.setSeconds(
+      newSessionExpiresOn.getSeconds() + sessionExpSeconds,
+    );
 
     const jwtExpSeconds = 60 * 7;
     const iat = Math.floor(Date.now() / 1000);
@@ -434,11 +572,17 @@ export async function bridgeRefreshGrant(input: {
       payload.per = permissions;
     }
 
-    const application = await prisma.application.findUnique({ where: { id: appId } });
+    const application = await prisma.application.findUnique({
+      where: { id: appId },
+    });
     if (!application?.appSecret) {
       return {
         status: 500,
-        body: { success: false, error: 'invalid_app', error_description: 'Application configuration error' },
+        body: {
+          success: false,
+          error: "invalid_app",
+          error_description: "Application configuration error",
+        },
       };
     }
 
@@ -466,14 +610,17 @@ export async function bridgeRefreshGrant(input: {
       },
     };
   } catch (error) {
-    await logError('auth', error, 'bridge_refresh_grant');
+    await logError("auth", error, "bridge_refresh_grant");
     return {
       status: 500,
-      body: { success: false, error: 'internal_server_error', error_description: 'An unexpected error occurred' },
+      body: {
+        success: false,
+        error: "internal_server_error",
+        error_description: "An unexpected error occurred",
+      },
     };
   }
 }
-
 
 /**
  * Function bridgeCheckGrant.
@@ -487,7 +634,11 @@ export async function bridgeCheckGrant(input: {
   if ((input as any).appId) {
     return {
       status: 400,
-      body: { success: false, error: 'invalid_request', error_description: 'Use `app` (not `appId`).' },
+      body: {
+        success: false,
+        error: "invalid_request",
+        error_description: "Use `app` (not `appId`).",
+      },
     };
   }
   const { aid, sid, skey } = input;
@@ -496,7 +647,11 @@ export async function bridgeCheckGrant(input: {
   if (!aid || !sid || !skey || !appId) {
     return {
       status: 400,
-      body: { success: false, error: 'invalid_request', error_description: 'Missing aid, sid, skey, or app' },
+      body: {
+        success: false,
+        error: "invalid_request",
+        error_description: "Missing aid, sid, skey, or app",
+      },
     };
   }
 
@@ -515,7 +670,11 @@ export async function bridgeCheckGrant(input: {
     if (!appSession) {
       return {
         status: 401,
-        body: { success: false, error: 'invalid_grant', error_description: 'Grant not found or expired' },
+        body: {
+          success: false,
+          error: "invalid_grant",
+          error_description: "Grant not found or expired",
+        },
       };
     }
 
@@ -530,7 +689,7 @@ export async function bridgeCheckGrant(input: {
       },
     };
   } catch (error) {
-    await logError('auth', error, 'bridge_check_grant');
-    return { status: 500, body: { error: 'internal_server_error' } };
+    await logError("auth", error, "bridge_check_grant");
+    return { status: 500, body: { error: "internal_server_error" } };
   }
 }

@@ -1,8 +1,11 @@
-import type { ApplicationSection, FlatAppItem } from '@/services/applications/types';
+import type {
+  ApplicationSection,
+  FlatAppItem,
+} from "@/services/applications/types";
 import {
   canCurrentAccountCreateApplication,
   getManagedApplications,
-} from '@/services/applications/manage';
+} from "@/services/applications/manage";
 
 /** Loads the current account's application management sections. */
 export async function getApplicationsManagePageData(): Promise<{
@@ -19,18 +22,18 @@ export async function getApplicationsManagePageData(): Promise<{
   let hasPartialError = false;
   const managedSettled = managedResult[0];
 
-  if (managedSettled.status === 'fulfilled') {
+  if (managedSettled.status === "fulfilled") {
     const apps: FlatAppItem[] = managedSettled.value.map((app) => ({
       id: app.id,
       name: app.name,
       icon: app.icon || undefined,
-      source: 'managed',
+      source: "managed",
       status: app.status,
     }));
-    sections.push({ label: 'Development', apps });
+    sections.push({ label: "Development", apps });
   } else {
     hasPartialError = true;
-    sections.push({ label: 'Development', apps: [], error: true });
+    sections.push({ label: "Development", apps: [], error: true });
   }
 
   return { sections, canCreateApplication, hasPartialError };

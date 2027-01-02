@@ -1,17 +1,22 @@
-'use server';
+"use server";
 
-import { permission } from '@neup/logica/permission';
-import prisma from '@neup/core/database/prisma';
-import { verifyAccountToken } from '@/services/auth/account-token';
-import { logError } from '@/services/error-logger';
-import { listApplicationConnectionGrants } from '@/services/applications/connection-grants';
-import { getGroupIdForAccount } from '@/services/group-lookup';
-import { validateAuthSession } from '@/services/auth/session';
-import { checkGrantedPermissions, checkPermissions, getUserNeupIds, getUserProfile } from '@/services/user';
-import { ACCESS_CONNECTION_VIEW_PERMISSIONS } from '@/inapp/permissions/access-view-permissions';
+import { permission } from "@neup/logica/permission";
+import prisma from "@neup/core/database/prisma";
+import { verifyAccountToken } from "@/services/auth/account-token";
+import { logError } from "@/services/error-logger";
+import { listApplicationConnectionGrants } from "@/services/applications/connection-grants";
+import { getGroupIdForAccount } from "@/services/group-lookup";
+import { validateAuthSession } from "@/services/auth/session";
+import {
+  checkGrantedPermissions,
+  checkPermissions,
+  getUserNeupIds,
+  getUserProfile,
+} from "@/services/user";
+import { ACCESS_CONNECTION_VIEW_PERMISSIONS } from "@/inapp/permissions/access-view-permissions";
 
 const servicePermissions = [
-  permission('access.connection.view.self', 'for_individual', 'service'),
+  permission("access.connection.view.self", "for_individual", "service"),
 ];
 
 /*
@@ -111,7 +116,7 @@ function resolveDisplayName(
   */
   return (
     profile?.nameDisplay ||
-    `${profile?.nameFirst ?? ''} ${profile?.nameLast ?? ''}`.trim() ||
+    `${profile?.nameFirst ?? ""} ${profile?.nameLast ?? ""}`.trim() ||
     accountId
   );
 }
@@ -141,7 +146,10 @@ async function canViewConnectionsForProfile(
   ::end
   */
   if (requesterAccountId === profileAccountId) {
-    return checkPermissions([...ACCESS_CONNECTION_VIEW_PERMISSIONS], requesterAccountId);
+    return checkPermissions(
+      [...ACCESS_CONNECTION_VIEW_PERMISSIONS],
+      requesterAccountId,
+    );
   }
 
   return checkGrantedPermissions(
@@ -176,8 +184,8 @@ export async function getConnectionMembers(input: {
 
   ::end
   */
-  const connectionId = input.connectionId?.trim() || '';
-  const authToken = input.authToken?.trim() || '';
+  const connectionId = input.connectionId?.trim() || "";
+  const authToken = input.authToken?.trim() || "";
   const requestedProfileAccountId = input.profileAccountId?.trim() || null;
 
   if (!connectionId) {
@@ -185,8 +193,8 @@ export async function getConnectionMembers(input: {
       status: 400,
       body: {
         success: false,
-        error: 'invalid_request',
-        error_description: '`connection` is required.',
+        error: "invalid_request",
+        error_description: "`connection` is required.",
       },
     };
   }
@@ -196,8 +204,8 @@ export async function getConnectionMembers(input: {
       status: 401,
       body: {
         success: false,
-        error: 'unauthorized',
-        error_description: 'An `x-auth` header or `auth` cookie is required.',
+        error: "unauthorized",
+        error_description: "An `x-auth` header or `auth` cookie is required.",
       },
     };
   }
@@ -209,8 +217,8 @@ export async function getConnectionMembers(input: {
         status: 401,
         body: {
           success: false,
-          error: 'unauthorized',
-          error_description: 'Invalid auth token.',
+          error: "unauthorized",
+          error_description: "Invalid auth token.",
         },
       };
     }
@@ -221,13 +229,13 @@ export async function getConnectionMembers(input: {
       skey: payload.skey,
     });
 
-    if (session.status !== 'valid') {
+    if (session.status !== "valid") {
       return {
         status: 401,
         body: {
           success: false,
-          error: 'unauthorized',
-          error_description: 'Session is invalid or expired.',
+          error: "unauthorized",
+          error_description: "Session is invalid or expired.",
         },
       };
     }
@@ -246,8 +254,9 @@ export async function getConnectionMembers(input: {
         status: 403,
         body: {
           success: false,
-          error: 'forbidden',
-          error_description: 'You do not have permission to view connections for the requested profile.',
+          error: "forbidden",
+          error_description:
+            "You do not have permission to view connections for the requested profile.",
         },
       };
     }
@@ -256,7 +265,7 @@ export async function getConnectionMembers(input: {
       where: {
         id: connectionId,
         accountId: profileAccountId,
-        appId: { not: 'neup.account' },
+        appId: { not: "neup.account" },
       },
       select: {
         id: true,
@@ -280,8 +289,8 @@ export async function getConnectionMembers(input: {
         status: 404,
         body: {
           success: false,
-          error: 'connection_not_found',
-          error_description: 'Connection not found for the requested profile.',
+          error: "connection_not_found",
+          error_description: "Connection not found for the requested profile.",
         },
       };
     }
@@ -325,7 +334,7 @@ export async function getConnectionMembers(input: {
         return {
           accountId: memberAccountId,
           displayName: resolveDisplayName(memberAccountId, profile),
-          neupId: neupIds[0] || 'N/A',
+          neupId: neupIds[0] || "N/A",
           accountPhoto: profile?.accountPhoto,
           accountType: profile?.accountType,
           roles: Array.from(roleMap.values()),
@@ -359,13 +368,13 @@ export async function getConnectionMembers(input: {
       },
     };
   } catch (error) {
-    await logError('auth', error, `access/connection:${connectionId}`);
+    await logError("auth", error, `access/connection:${connectionId}`);
     return {
       status: 500,
       body: {
         success: false,
-        error: 'internal_server_error',
-        error_description: 'Internal server error.',
+        error: "internal_server_error",
+        error_description: "Internal server error.",
       },
     };
   }

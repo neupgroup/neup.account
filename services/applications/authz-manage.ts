@@ -1,4 +1,4 @@
-'use server';
+"use server";
 
 /*
 ::neup.documentation::application-authz-manage
@@ -21,16 +21,25 @@ The service stores `scope_for` / `scope_level` directly while deriving legacy ap
 ::end
 */
 
-import { resolvePermissionSourceId, getLocalAuthzManagementError } from '@/services/applications/permission-source';
-import { revalidatePath } from 'next/cache';
-import { permission } from '@neup/logica/permission';
-import { Prisma } from '@neup/core/database/prisma';
-import prisma from '@neup/core/database/prisma';
-import { getActiveAccountId, getPersonalAccountId } from '@/services/account/verify';
-import { logError } from '@/services/error-logger';
-import { dispatchAuthzWebhook } from './authz-webhook';
-import { dispatchRoleUpdateWebhook, getRolePayload } from './role-update-events';
-import { applicationRolePermissions } from '@/services/applications/access-roles';
+import {
+  resolvePermissionSourceId,
+  getLocalAuthzManagementError,
+} from "@/services/applications/permission-source";
+import { revalidatePath } from "next/cache";
+import { permission } from "@neup/logica/permission";
+import { Prisma } from "@neup/core/database/prisma";
+import prisma from "@neup/core/database/prisma";
+import {
+  getActiveAccountId,
+  getPersonalAccountId,
+} from "@/services/account/verify";
+import { logError } from "@/services/error-logger";
+import { dispatchAuthzWebhook } from "./authz-webhook";
+import {
+  dispatchRoleUpdateWebhook,
+  getRolePayload,
+} from "./role-update-events";
+import { applicationRolePermissions } from "@/services/applications/access-roles";
 import {
   APPLICATION_PUBLIC_MANAGED_AND_ROOT_PERMISSION_DEFINITIONS,
   APPLICATION_SYSTEM_OWNER_PERMISSION_DEFINITIONS,
@@ -39,23 +48,23 @@ import {
   ROOT_APPLICATION_ROLES_VIEW_PERMISSION,
   getApplicationPermissionNames,
   isBuiltInApplicationManagementPermissionName,
-} from '@/services/applications/permission-definitions';
+} from "@/services/applications/permission-definitions";
 import {
   PERMISSION_ACQUISITION_TYPES,
   PERMISSION_APPROVAL_POLICIES,
-} from '@/inapp/permissions/permission-catalog';
-import { hasRootApplicationPermission } from '@/services/applications/manage';
+} from "@/inapp/permissions/permission-catalog";
+import { hasRootApplicationPermission } from "@/services/applications/manage";
 import {
   revalidateApplicationConfigRoutes,
   revalidateApplicationPermissionsRoutes,
   revalidateApplicationRoleRoutes,
-} from '@/services/applications/revalidate-routes';
-import { buildAuthzEntityId } from '@/services/applications/identifiers';
+} from "@/services/applications/revalidate-routes";
+import { buildAuthzEntityId } from "@/services/applications/identifiers";
 import {
   extractApplicationAuthzConfig,
   normalizeConfiguredSelection,
   type ApplicationAuthzConfig,
-} from '@/services/applications/authz-config';
+} from "@/services/applications/authz-config";
 import {
   AUTHZ_SCOPE_FOR_VALUES,
   AUTHZ_SCOPE_LEVEL_VALUES,
@@ -68,16 +77,16 @@ import {
   normalizeSingleAuthzScopeLevel,
   type AuthzScopeFor,
   type AuthzScopeLevel,
-} from '@/services/applications/authz-scope-policy';
+} from "@/services/applications/authz-scope-policy";
 import {
   getAuthzScopePolicyColumnSupport,
   isMissingAuthzScopePolicyColumnError,
-} from '@/services/applications/authz-scope-policy-columns';
+} from "@/services/applications/authz-scope-policy-columns";
 
 const servicePermissions = [
-  permission('application.roles.view.root', 'for_individual', 'service'),
-  permission('application.roles.manage.root', 'for_individual', 'service'),
-  permission('application.roles.resetPush.root', 'for_individual', 'service'),
+  permission("application.roles.view.root", "for_individual", "service"),
+  permission("application.roles.manage.root", "for_individual", "service"),
+  permission("application.roles.resetPush.root", "for_individual", "service"),
 ];
 
 // ---------------------------------------------------------------------------
@@ -141,7 +150,9 @@ type RawAppPermissionRow = {
   status: string | null;
 };
 
-function parseStoredJsonText(value: string | null | undefined): Prisma.JsonValue | null {
+function parseStoredJsonText(
+  value: string | null | undefined,
+): Prisma.JsonValue | null {
   const trimmed = value?.trim();
   if (!trimmed) return null;
 
@@ -152,24 +163,31 @@ function parseStoredJsonText(value: string | null | undefined): Prisma.JsonValue
   }
 }
 
-function normalizeApplicableFor(value: Prisma.JsonValue | null | undefined): string[] {
+function normalizeApplicableFor(
+  value: Prisma.JsonValue | null | undefined,
+): string[] {
   if (!Array.isArray(value)) return [];
 
   return Array.from(
     new Set(
       value
-        .filter((item): item is string => typeof item === 'string')
+        .filter((item): item is string => typeof item === "string")
         .map((item) => item.trim())
         .filter(Boolean),
     ),
   );
 }
 
-function formatScopeFor(value: Prisma.JsonValue | null | undefined, allowMultiple = true): AuthzScopeFor[] {
+function formatScopeFor(
+  value: Prisma.JsonValue | null | undefined,
+  allowMultiple = true,
+): AuthzScopeFor[] {
   return normalizeAuthzScopeFor(value, allowMultiple);
 }
 
-function formatScopeLevels(value: Prisma.JsonValue | null | undefined): AuthzScopeLevel[] {
+function formatScopeLevels(
+  value: Prisma.JsonValue | null | undefined,
+): AuthzScopeLevel[] {
   return normalizeAuthzScopeLevels(value, true);
 }
 
@@ -238,11 +256,14 @@ function formatRoleScopeLevel(
   approvalPolicy?: string | null,
 ): AuthzScopeLevel {
   const normalized = normalizeSingleAuthzScopeLevel(value);
-  if (normalized !== 'assignable.byTeam' || value === 'assignable.byTeam') {
+  if (normalized !== "assignable.byTeam" || value === "assignable.byTeam") {
     return normalized;
   }
 
-  return getScopeLevelsFromStoredPolicy(acquisitionType, approvalPolicy)[0] ?? 'assignable.byTeam';
+  return (
+    getScopeLevelsFromStoredPolicy(acquisitionType, approvalPolicy)[0] ??
+    "assignable.byTeam"
+  );
 }
 
 function getPermissionScopeFor(record: {
@@ -257,7 +278,12 @@ function getPermissionScopeLevel(record: {
   approvalPolicy?: string | null;
 }): AuthzScopeLevel[] {
   const parsed = formatScopeLevels(record.scopeLevel);
-  return parsed.length > 0 ? parsed : getScopeLevelsFromStoredPolicy(record.acquisitionType, record.approvalPolicy);
+  return parsed.length > 0
+    ? parsed
+    : getScopeLevelsFromStoredPolicy(
+        record.acquisitionType,
+        record.approvalPolicy,
+      );
 }
 
 function getRoleScopeFor(record: {
@@ -273,32 +299,36 @@ function mapPermissionRecord(record: any): AppPermission {
     description: record.description ?? null,
     scopeFor: getPermissionScopeFor(record),
     scopeLevel: getPermissionScopeLevel(record),
-    acquisitionType: record.acquisitionType ?? 'assignment',
-    approvalPolicy: record.approvalPolicy ?? 'none',
+    acquisitionType: record.acquisitionType ?? "assignment",
+    approvalPolicy: record.approvalPolicy ?? "none",
     rules: record.rules ?? null,
     status: record.status ?? null,
   };
 }
 
-function getAppPermissionSelect(columnSupport: Awaited<ReturnType<typeof getAuthzScopePolicyColumnSupport>>) {
-  return columnSupport.permission ? {
-    id: true,
-    name: true,
-    description: true,
-    scopeFor: true,
-    scopeLevel: true,
-    approvalPolicy: true,
-    rules: true,
-    status: true,
-  } as any : {
-    id: true,
-    name: true,
-    description: true,
-    acquisitionType: true,
-    approvalPolicy: true,
-    rules: true,
-    status: true,
-  } as any;
+function getAppPermissionSelect(
+  columnSupport: Awaited<ReturnType<typeof getAuthzScopePolicyColumnSupport>>,
+) {
+  return columnSupport.permission
+    ? ({
+        id: true,
+        name: true,
+        description: true,
+        scopeFor: true,
+        scopeLevel: true,
+        approvalPolicy: true,
+        rules: true,
+        status: true,
+      } as any)
+    : ({
+        id: true,
+        name: true,
+        description: true,
+        acquisitionType: true,
+        approvalPolicy: true,
+        rules: true,
+        status: true,
+      } as any);
 }
 
 async function getExistingAppPermission(input: {
@@ -307,16 +337,13 @@ async function getExistingAppPermission(input: {
   name: string;
 }): Promise<AppPermission | null> {
   const columnSupport = await getAuthzScopePolicyColumnSupport();
-  const record = await prisma.permission.findFirst({
+  const record = (await prisma.permission.findFirst({
     where: {
       appId: input.appId,
-      OR: [
-        { id: input.permissionId },
-        { name: input.name },
-      ],
+      OR: [{ id: input.permissionId }, { name: input.name }],
     },
     select: getAppPermissionSelect(columnSupport),
-  }) as any;
+  })) as any;
 
   return record ? mapPermissionRecord(record) : null;
 }
@@ -327,15 +354,21 @@ function mapRoleRecord(record: any): AppRole {
     name: record.name,
     description: record.description,
     scopeFor: getRoleScopeFor(record),
-    scopeLevel: formatRoleScopeLevel(record.scopeLevel, record.acquisitionType, record.approvalPolicy),
-    acquisitionType: record.acquisitionType ?? 'assignment',
-    approvalPolicy: record.approvalPolicy ?? 'none',
+    scopeLevel: formatRoleScopeLevel(
+      record.scopeLevel,
+      record.acquisitionType,
+      record.approvalPolicy,
+    ),
+    acquisitionType: record.acquisitionType ?? "assignment",
+    approvalPolicy: record.approvalPolicy ?? "none",
     applicableFor: normalizeApplicableFor(record.applicableFor),
-    permissions: record.permissionMappings.flatMap((mapping: any): AppPermission[] => {
-      const permission = mapping.permission;
-      if (!permission?.id || !permission?.name) return [];
-      return [mapPermissionRecord(permission)];
-    }),
+    permissions: record.permissionMappings.flatMap(
+      (mapping: any): AppPermission[] => {
+        const permission = mapping.permission;
+        if (!permission?.id || !permission?.name) return [];
+        return [mapPermissionRecord(permission)];
+      },
+    ),
   };
 }
 
@@ -365,8 +398,9 @@ async function loadAppRolesWithMalformedJsonFallback(
   `);
 
   const roleIds = roleRows.map((row) => row.id);
-  const permissionRows = roleIds.length > 0
-    ? await prisma.$queryRaw<RawAppPermissionRow[]>(Prisma.sql`
+  const permissionRows =
+    roleIds.length > 0
+      ? await prisma.$queryRaw<RawAppPermissionRow[]>(Prisma.sql`
         SELECT
           rpm."role_id" AS "roleId",
           p."id",
@@ -382,7 +416,7 @@ async function loadAppRolesWithMalformedJsonFallback(
         WHERE rpm."role_id" IN (${Prisma.join(roleIds)})
         ORDER BY rpm."created_at" ASC
       `)
-    : [];
+      : [];
 
   const permissionsByRoleId = new Map<string, AppPermission[]>();
   for (const row of permissionRows) {
@@ -412,19 +446,30 @@ async function loadAppRolesWithMalformedJsonFallback(
     scopeFor: getRoleScopeFor({
       scopeFor: parseStoredJsonText(row.scopeForText),
     }),
-    scopeLevel: formatRoleScopeLevel(row.scopeLevel, row.acquisitionType, row.approvalPolicy),
-    acquisitionType: row.acquisitionType ?? 'assignment',
-    approvalPolicy: row.approvalPolicy ?? 'none',
-    applicableFor: normalizeApplicableFor(parseStoredJsonText(row.applicableForText)),
+    scopeLevel: formatRoleScopeLevel(
+      row.scopeLevel,
+      row.acquisitionType,
+      row.approvalPolicy,
+    ),
+    acquisitionType: row.acquisitionType ?? "assignment",
+    approvalPolicy: row.approvalPolicy ?? "none",
+    applicableFor: normalizeApplicableFor(
+      parseStoredJsonText(row.applicableForText),
+    ),
     permissions: permissionsByRoleId.get(row.id) ?? [],
   }));
 }
 
-function parseScopeForInput(value: string[] | undefined, allowMultiple = true): AuthzScopeFor[] {
+function parseScopeForInput(
+  value: string[] | undefined,
+  allowMultiple = true,
+): AuthzScopeFor[] {
   return normalizeAuthzScopeFor(value, allowMultiple);
 }
 
-function parsePermissionScopeLevelInput(value: string[] | undefined): AuthzScopeLevel[] {
+function parsePermissionScopeLevelInput(
+  value: string[] | undefined,
+): AuthzScopeLevel[] {
   return normalizeAuthzScopeLevels(value, true);
 }
 
@@ -432,53 +477,79 @@ function parseRoleScopeLevelInput(value: string | undefined): AuthzScopeLevel {
   return normalizeSingleAuthzScopeLevel(value);
 }
 
-function validatePermissionScopeForInput(value: string[] | undefined): AuthzScopeFor[] {
+function validatePermissionScopeForInput(
+  value: string[] | undefined,
+): AuthzScopeFor[] {
   const tokens = parseScopeForInput(value, true);
   if (tokens.length === 0) {
-    throw new Error(`Permission scope_for must use one or more of: ${AUTHZ_SCOPE_FOR_VALUES.join(', ')}.`);
+    throw new Error(
+      `Permission scope_for must use one or more of: ${AUTHZ_SCOPE_FOR_VALUES.join(", ")}.`,
+    );
   }
   return tokens;
 }
 
-function validatePermissionScopeLevelInput(value: string[] | undefined): AuthzScopeLevel[] {
+function validatePermissionScopeLevelInput(
+  value: string[] | undefined,
+): AuthzScopeLevel[] {
   const tokens = parsePermissionScopeLevelInput(value);
   if (tokens.length === 0) {
-    throw new Error(`Permission scope_level must use one or more of: ${AUTHZ_SCOPE_LEVEL_VALUES.join(', ')}.`);
+    throw new Error(
+      `Permission scope_level must use one or more of: ${AUTHZ_SCOPE_LEVEL_VALUES.join(", ")}.`,
+    );
   }
   return tokens;
 }
 
-function validateRoleScopeForInput(value: string[] | undefined): AuthzScopeFor[] {
+function validateRoleScopeForInput(
+  value: string[] | undefined,
+): AuthzScopeFor[] {
   const tokens = parseScopeForInput(value, true);
   if (tokens.length === 0) {
-    throw new Error(`Role scope_for must use one or more of: ${AUTHZ_SCOPE_FOR_VALUES.join(', ')}.`);
+    throw new Error(
+      `Role scope_for must use one or more of: ${AUTHZ_SCOPE_FOR_VALUES.join(", ")}.`,
+    );
   }
   return tokens;
 }
 
-function validateRoleScopeLevelInput(value: string | undefined): AuthzScopeLevel {
+function validateRoleScopeLevelInput(
+  value: string | undefined,
+): AuthzScopeLevel {
   const token = parseRoleScopeLevelInput(value);
   if (!AUTHZ_SCOPE_LEVEL_VALUES.includes(token)) {
-    throw new Error(`Role scope_level must use one of: ${AUTHZ_SCOPE_LEVEL_VALUES.join(', ')}.`);
+    throw new Error(
+      `Role scope_level must use one of: ${AUTHZ_SCOPE_LEVEL_VALUES.join(", ")}.`,
+    );
   }
   return token;
 }
 
-function normalizePermissionAcquisitionType(value: string | null | undefined): string {
-  const normalized = (value ?? '').trim();
-  return PERMISSION_ACQUISITION_TYPES.includes(normalized as (typeof PERMISSION_ACQUISITION_TYPES)[number])
+function normalizePermissionAcquisitionType(
+  value: string | null | undefined,
+): string {
+  const normalized = (value ?? "").trim();
+  return PERMISSION_ACQUISITION_TYPES.includes(
+    normalized as (typeof PERMISSION_ACQUISITION_TYPES)[number],
+  )
     ? normalized
-    : 'assignment';
+    : "assignment";
 }
 
-function normalizePermissionApprovalPolicy(value: string | null | undefined): string {
-  const normalized = (value ?? '').trim();
-  return PERMISSION_APPROVAL_POLICIES.includes(normalized as (typeof PERMISSION_APPROVAL_POLICIES)[number])
+function normalizePermissionApprovalPolicy(
+  value: string | null | undefined,
+): string {
+  const normalized = (value ?? "").trim();
+  return PERMISSION_APPROVAL_POLICIES.includes(
+    normalized as (typeof PERMISSION_APPROVAL_POLICIES)[number],
+  )
     ? normalized
-    : 'none';
+    : "none";
 }
 
-async function getApplicationAuthzConfigForValidation(appId: string): Promise<ApplicationAuthzConfig> {
+async function getApplicationAuthzConfigForValidation(
+  appId: string,
+): Promise<ApplicationAuthzConfig> {
   const application = await prisma.application.findUnique({
     where: { id: appId },
     select: { details: true },
@@ -487,9 +558,11 @@ async function getApplicationAuthzConfigForValidation(appId: string): Promise<Ap
   return extractApplicationAuthzConfig(application?.details);
 }
 
-export async function getAppDefaultRoleId(appId: string): Promise<string | null> {
+export async function getAppDefaultRoleId(
+  appId: string,
+): Promise<string | null> {
   const auth = await assertCanViewAuthz(appId);
-  if ('error' in auth) return null;
+  if ("error" in auth) return null;
 
   try {
     const app = await prisma.application.findUnique({
@@ -498,7 +571,7 @@ export async function getAppDefaultRoleId(appId: string): Promise<string | null>
     });
     return app?.defaultRoleId ?? null;
   } catch (error) {
-    await logError('database', error, `getAppDefaultRoleId:${appId}`);
+    await logError("database", error, `getAppDefaultRoleId:${appId}`);
     return null;
   }
 }
@@ -507,8 +580,11 @@ export async function getAppDefaultRoleId(appId: string): Promise<string | null>
 // Auth guard
 // ---------------------------------------------------------------------------
 
-const GLOBAL_AUTHZ_APP_ID = 'neup.account';
-const GLOBAL_AUTHZ_SYSTEM_ROLE_IDS = new Set(['application.owner', 'application.manage']);
+const GLOBAL_AUTHZ_APP_ID = "neup.account";
+const GLOBAL_AUTHZ_SYSTEM_ROLE_IDS = new Set([
+  "application.owner",
+  "application.manage",
+]);
 const AUTHZ_SYSTEM_SYNC_TRANSACTION_OPTIONS = {
   maxWait: 10_000,
   timeout: 20_000,
@@ -529,22 +605,30 @@ type RolePermissionMappingRow = {
 };
 
 function getApplicationManagementPermissionDefinitions(): ApplicationManagementPermissionDefinition[] {
-  return APPLICATION_PUBLIC_MANAGED_AND_ROOT_PERMISSION_DEFINITIONS.map((permission, index) => ({
-    id: `cap-appmanage-${index + 1}-${permission.name.replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-+|-+@base/g, '').toLowerCase()}`,
-    ...permission,
-  }));
+  return APPLICATION_PUBLIC_MANAGED_AND_ROOT_PERMISSION_DEFINITIONS.map(
+    (permission, index) => ({
+      id: `cap-appmanage-${index + 1}-${permission.name
+        .replace(/[^a-zA-Z0-9]+/g, "-")
+        .replace(/^-+|-+@base/g, "")
+        .toLowerCase()}`,
+      ...permission,
+    }),
+  );
 }
 
 function normalizeStringSet(value: unknown): Set<string> {
   const values = Array.isArray(value) ? value : [];
   return new Set(
     values
-      .map((item) => (typeof item === 'string' ? item.trim() : ''))
+      .map((item) => (typeof item === "string" ? item.trim() : ""))
       .filter(Boolean),
   );
 }
 
-function equalStringSets(actual: unknown, expected: readonly string[]): boolean {
+function equalStringSets(
+  actual: unknown,
+  expected: readonly string[],
+): boolean {
   const actualSet = normalizeStringSet(actual);
   const expectedSet = new Set(expected);
   if (actualSet.size !== expectedSet.size) return false;
@@ -567,19 +651,22 @@ function rolePermissionMappingKey(row: {
 
 function getSystemRoleScopeFor(roleId: string): AuthzScopeFor[] {
   void roleId;
-  return ['for_individual'];
+  return ["for_individual"];
 }
 
 function getSystemRoleScopeLevel(roleId: string): AuthzScopeLevel {
-  if (roleId === 'application.manage') return 'assignable.byRoot';
-  return 'assignable.byTeam';
+  if (roleId === "application.manage") return "assignable.byRoot";
+  return "assignable.byTeam";
 }
 
 function isGlobalAuthzSystemRole(roleId: string): boolean {
   return GLOBAL_AUTHZ_SYSTEM_ROLE_IDS.has(roleId);
 }
 
-async function isSystemManagedPermission(appId: string, permissionId: string): Promise<boolean> {
+async function isSystemManagedPermission(
+  appId: string,
+  permissionId: string,
+): Promise<boolean> {
   if (appId !== GLOBAL_AUTHZ_APP_ID) return false;
 
   const permission = await prisma.permission.findFirst({
@@ -587,7 +674,10 @@ async function isSystemManagedPermission(appId: string, permissionId: string): P
     select: { name: true },
   });
 
-  return !!permission && isBuiltInApplicationManagementPermissionName(permission.name);
+  return (
+    !!permission &&
+    isBuiltInApplicationManagementPermissionName(permission.name)
+  );
 }
 
 async function upsertPermissionsForApp(
@@ -604,7 +694,9 @@ async function upsertPermissionsForApp(
   if (definitions.length === 0) return [];
   const columnSupport = await getAuthzScopePolicyColumnSupport();
   const rows = definitions.map((definition) => {
-    const policy = getStoredPolicyForScopeLevel(definition.scopeLevel[0] ?? 'assignable.byTeam');
+    const policy = getStoredPolicyForScopeLevel(
+      definition.scopeLevel[0] ?? "assignable.byTeam",
+    );
     return columnSupport.permission
       ? Prisma.sql`(${definition.id}, ${definition.name}, ${definition.description}, ${appId}, ${JSON.stringify(definition.scopeFor)}::jsonb, ${JSON.stringify(definition.scopeLevel)}::jsonb, ${policy.approvalPolicy})`
       : Prisma.sql`(${definition.id}, ${definition.name}, ${definition.description}, ${appId}, ${policy.approvalPolicy})`;
@@ -624,7 +716,11 @@ async function upsertPermissionsForApp(
   `);
 }
 
-async function syncRolePermissionMappings(tx: any, roleId: string, permissionIds: string[]): Promise<void> {
+async function syncRolePermissionMappings(
+  tx: any,
+  roleId: string,
+  permissionIds: string[],
+): Promise<void> {
   const columnSupport = await getAuthzScopePolicyColumnSupport();
   const role = await loadManagedRoleRecord(tx, { roleId });
 
@@ -634,7 +730,11 @@ async function syncRolePermissionMappings(tx: any, roleId: string, permissionIds
   }
 
   const roleScopeFor = getRoleScopeFor(role);
-  const roleScopeLevel = formatRoleScopeLevel((role as any).scopeLevel, role.acquisitionType, role.approvalPolicy);
+  const roleScopeLevel = formatRoleScopeLevel(
+    (role as any).scopeLevel,
+    role.acquisitionType,
+    role.approvalPolicy,
+  );
   const permissions = await tx.permission.findMany({
     where: { id: { in: permissionIds } },
     select: columnSupport.permission
@@ -642,18 +742,19 @@ async function syncRolePermissionMappings(tx: any, roleId: string, permissionIds
       : { id: true, acquisitionType: true, approvalPolicy: true },
   });
 
-  const rows: RolePermissionMappingRow[] = permissions.flatMap((permission: any) =>
-    getCompatibleRolePermissionScopePairs({
-      roleScopeFor,
-      roleScopeLevel,
-      permissionScopeFor: getPermissionScopeFor(permission),
-      permissionScopeLevels: getPermissionScopeLevel(permission),
-    }).map((pair) => ({
-      roleId,
-      permissionId: permission.id,
-      scopeFor: pair.scopeFor,
-      scopeLevel: pair.scopeLevel,
-    })),
+  const rows: RolePermissionMappingRow[] = permissions.flatMap(
+    (permission: any) =>
+      getCompatibleRolePermissionScopePairs({
+        roleScopeFor,
+        roleScopeLevel,
+        permissionScopeFor: getPermissionScopeFor(permission),
+        permissionScopeLevels: getPermissionScopeLevel(permission),
+      }).map((pair) => ({
+        roleId,
+        permissionId: permission.id,
+        scopeFor: pair.scopeFor,
+        scopeLevel: pair.scopeLevel,
+      })),
   );
 
   const existingRows = await tx.rolePermission.findMany({
@@ -667,7 +768,9 @@ async function syncRolePermissionMappings(tx: any, roleId: string, permissionIds
   });
   const existingKeys = new Set(existingRows.map(rolePermissionMappingKey));
   const nextKeys = new Set(rows.map(rolePermissionMappingKey));
-  const mappingsCurrent = existingKeys.size === nextKeys.size && Array.from(nextKeys).every((key) => existingKeys.has(key));
+  const mappingsCurrent =
+    existingKeys.size === nextKeys.size &&
+    Array.from(nextKeys).every((key) => existingKeys.has(key));
 
   if (mappingsCurrent) return;
 
@@ -680,7 +783,10 @@ async function syncRolePermissionMappings(tx: any, roleId: string, permissionIds
   });
 }
 
-async function syncRolePermissionsDenormalized(tx: any, roleId: string): Promise<void> {
+async function syncRolePermissionsDenormalized(
+  tx: any,
+  roleId: string,
+): Promise<void> {
   const mappedPermissions = await tx.rolePermission.findMany({
     where: { roleId },
     select: {
@@ -688,14 +794,17 @@ async function syncRolePermissionsDenormalized(tx: any, roleId: string): Promise
         select: { name: true },
       },
     },
-    orderBy: { createdAt: 'asc' },
+    orderBy: { createdAt: "asc" },
   });
 
   const permissions = Array.from(
     new Set(
       mappedPermissions
         .map((row: { permission: { name: string } }) => row.permission?.name)
-        .filter((permissionValue: unknown): permissionValue is string => typeof permissionValue === 'string' && permissionValue.length > 0),
+        .filter(
+          (permissionValue: unknown): permissionValue is string =>
+            typeof permissionValue === "string" && permissionValue.length > 0,
+        ),
     ),
   );
 
@@ -703,10 +812,12 @@ async function syncRolePermissionsDenormalized(tx: any, roleId: string): Promise
     where: { id: roleId },
     data: { permissions },
   });
-
 }
 
-async function syncAllRolePermissionsDenormalized(tx: any, appId: string): Promise<void> {
+async function syncAllRolePermissionsDenormalized(
+  tx: any,
+  appId: string,
+): Promise<void> {
   const roles = await tx.role.findMany({
     where: { appId },
     select: { id: true },
@@ -717,30 +828,45 @@ async function syncAllRolePermissionsDenormalized(tx: any, appId: string): Promi
   }
 }
 
-async function getMappedRoleIdsForPermission(permissionId: string): Promise<string[]> {
+async function getMappedRoleIdsForPermission(
+  permissionId: string,
+): Promise<string[]> {
   const mappings = await prisma.rolePermission.findMany({
     where: { permissionId },
     select: { roleId: true },
   });
 
-  return Array.from(new Set(mappings.map((mapping) => mapping.roleId).filter(Boolean)));
+  return Array.from(
+    new Set(mappings.map((mapping) => mapping.roleId).filter(Boolean)),
+  );
 }
 
 async function areApplicationManagementRolesCurrent(
   permissionDefinitions: ApplicationManagementPermissionDefinition[],
 ): Promise<boolean> {
   const columnSupport = await getAuthzScopePolicyColumnSupport();
-  const expectedPermissionNames = permissionDefinitions.map((permission) => permission.name);
-  const expectedPermissionByName = new Map(permissionDefinitions.map((permission) => [permission.name, permission]));
-  const permissions = await prisma.permission.findMany({
+  const expectedPermissionNames = permissionDefinitions.map(
+    (permission) => permission.name,
+  );
+  const expectedPermissionByName = new Map(
+    permissionDefinitions.map((permission) => [permission.name, permission]),
+  );
+  const permissions = (await prisma.permission.findMany({
     where: {
       appId: GLOBAL_AUTHZ_APP_ID,
       name: { in: expectedPermissionNames },
     },
     select: columnSupport.permission
-      ? { id: true, name: true, description: true, scopeFor: true, scopeLevel: true, approvalPolicy: true }
+      ? {
+          id: true,
+          name: true,
+          description: true,
+          scopeFor: true,
+          scopeLevel: true,
+          approvalPolicy: true,
+        }
       : { id: true, name: true, description: true, approvalPolicy: true },
-  }) as any[];
+  })) as any[];
 
   if (permissions.length !== expectedPermissionNames.length) return false;
 
@@ -749,42 +875,49 @@ async function areApplicationManagementRolesCurrent(
     const expected = expectedPermissionByName.get(permissionRecord.name);
     if (!expected) return false;
     if (permissionRecord.description !== expected.description) return false;
-    if (permissionRecord.approvalPolicy !== getStoredPolicyForScopeLevel(expected.scopeLevel[0] ?? 'assignable.byTeam').approvalPolicy) {
+    if (
+      permissionRecord.approvalPolicy !==
+      getStoredPolicyForScopeLevel(
+        expected.scopeLevel[0] ?? "assignable.byTeam",
+      ).approvalPolicy
+    ) {
       return false;
     }
     if (columnSupport.permission) {
-      if (!equalStringSets(permissionRecord.scopeFor, expected.scopeFor)) return false;
-      if (!equalStringSets(permissionRecord.scopeLevel, expected.scopeLevel)) return false;
+      if (!equalStringSets(permissionRecord.scopeFor, expected.scopeFor))
+        return false;
+      if (!equalStringSets(permissionRecord.scopeLevel, expected.scopeLevel))
+        return false;
     }
     permissionIdByName.set(permissionRecord.name, permissionRecord.id);
   }
 
   const roleIds = Array.from(GLOBAL_AUTHZ_SYSTEM_ROLE_IDS);
-  const roles = await prisma.role.findMany({
+  const roles = (await prisma.role.findMany({
     where: {
       id: { in: roleIds },
       appId: GLOBAL_AUTHZ_APP_ID,
     },
     select: columnSupport.role
       ? {
-        id: true,
-        name: true,
-        description: true,
-        scopeFor: true,
-        scopeLevel: true,
-        acquisitionType: true,
-        approvalPolicy: true,
-        permissions: true,
-      }
+          id: true,
+          name: true,
+          description: true,
+          scopeFor: true,
+          scopeLevel: true,
+          acquisitionType: true,
+          approvalPolicy: true,
+          permissions: true,
+        }
       : {
-        id: true,
-        name: true,
-        description: true,
-        acquisitionType: true,
-        approvalPolicy: true,
-        permissions: true,
-      },
-  }) as any[];
+          id: true,
+          name: true,
+          description: true,
+          acquisitionType: true,
+          approvalPolicy: true,
+          permissions: true,
+        },
+  })) as any[];
 
   if (roles.length !== roleIds.length) return false;
 
@@ -792,28 +925,33 @@ async function areApplicationManagementRolesCurrent(
   for (const role of roles) {
     const roleScopeFor = getSystemRoleScopeFor(role.id);
     const roleScopeLevel = getSystemRoleScopeLevel(role.id);
-    const allowedDefinitions = role.id === 'application.owner'
-      ? APPLICATION_SYSTEM_OWNER_PERMISSION_DEFINITIONS
-      : permissionDefinitions;
+    const allowedDefinitions =
+      role.id === "application.owner"
+        ? APPLICATION_SYSTEM_OWNER_PERMISSION_DEFINITIONS
+        : permissionDefinitions;
     // The writer keeps only permissions with a compatible mapping for this role.
-    const expectedPermissionNamesForRole = allowedDefinitions.filter((permission) =>
-      getCompatibleRolePermissionScopePairs({
-        roleScopeFor,
-        roleScopeLevel,
-        permissionScopeFor: permission.scopeFor,
-        permissionScopeLevels: permission.scopeLevel,
-      }).length > 0,
-    ).map((permission) => permission.name);
+    const expectedPermissionNamesForRole = allowedDefinitions
+      .filter(
+        (permission) =>
+          getCompatibleRolePermissionScopePairs({
+            roleScopeFor,
+            roleScopeLevel,
+            permissionScopeFor: permission.scopeFor,
+            permissionScopeLevels: permission.scopeLevel,
+          }).length > 0,
+      )
+      .map((permission) => permission.name);
     const expectedDescription =
-      role.id === 'application.owner'
-        ? 'Full ownership of an application.'
-        : 'Manage application settings, roles, and permissions.';
+      role.id === "application.owner"
+        ? "Full ownership of an application."
+        : "Manage application settings, roles, and permissions.";
 
     if (role.name !== role.id) return false;
     if (role.description !== expectedDescription) return false;
-    if (role.acquisitionType !== 'system_generated') return false;
-    if (role.approvalPolicy !== 'none') return false;
-    if (!equalStringSets(role.permissions, expectedPermissionNamesForRole)) return false;
+    if (role.acquisitionType !== "system_generated") return false;
+    if (role.approvalPolicy !== "none") return false;
+    if (!equalStringSets(role.permissions, expectedPermissionNamesForRole))
+      return false;
     if (columnSupport.role) {
       if (!equalStringSets(role.scopeFor, roleScopeFor)) return false;
       if (role.scopeLevel !== roleScopeLevel) return false;
@@ -830,12 +968,14 @@ async function areApplicationManagementRolesCurrent(
         permissionScopeFor: permission.scopeFor,
         permissionScopeLevels: permission.scopeLevel,
       })) {
-        expectedMappingKeys.add(rolePermissionMappingKey({
-          roleId: role.id,
-          permissionId,
-          scopeFor: pair.scopeFor,
-          scopeLevel: pair.scopeLevel,
-        }));
+        expectedMappingKeys.add(
+          rolePermissionMappingKey({
+            roleId: role.id,
+            permissionId,
+            scopeFor: pair.scopeFor,
+            scopeLevel: pair.scopeLevel,
+          }),
+        );
       }
     }
   }
@@ -850,11 +990,17 @@ async function areApplicationManagementRolesCurrent(
     },
   });
   const actualMappingKeys = new Set(mappings.map(rolePermissionMappingKey));
-  return actualMappingKeys.size === expectedMappingKeys.size && Array.from(expectedMappingKeys).every((key) => actualMappingKeys.has(key));
+  return (
+    actualMappingKeys.size === expectedMappingKeys.size &&
+    Array.from(expectedMappingKeys).every((key) => actualMappingKeys.has(key))
+  );
 }
 
 function isUniqueConstraintError(error: unknown): boolean {
-  return error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002';
+  return (
+    error instanceof Prisma.PrismaClientKnownRequestError &&
+    error.code === "P2002"
+  );
 }
 
 async function validateRolePermissionSelection(
@@ -867,29 +1013,39 @@ async function validateRolePermissionSelection(
   const columnSupport = await getAuthzScopePolicyColumnSupport();
 
   const permissions = await tx.permission.findMany({
-    where: { id: { in: permissionIds }, appId: await resolvePermissionSourceId(appId, tx) },
+    where: {
+      id: { in: permissionIds },
+      appId: await resolvePermissionSourceId(appId, tx),
+    },
     select: columnSupport.permission
-      ? { id: true, name: true, scopeFor: true, scopeLevel: true, approvalPolicy: true }
+      ? {
+          id: true,
+          name: true,
+          scopeFor: true,
+          scopeLevel: true,
+          approvalPolicy: true,
+        }
       : { id: true, name: true, acquisitionType: true, approvalPolicy: true },
   });
 
   if (permissions.length !== permissionIds.length) {
-    return 'One or more permissions do not belong to this application.';
+    return "One or more permissions do not belong to this application.";
   }
 
   if (!rolePolicy) return null;
 
-  const incompatible = permissions.filter((permission: any) =>
-    getCompatibleRolePermissionScopePairs({
-      roleScopeFor: rolePolicy.scopeFor,
-      roleScopeLevel: rolePolicy.scopeLevel,
-      permissionScopeFor: getPermissionScopeFor(permission),
-      permissionScopeLevels: getPermissionScopeLevel(permission),
-    }).length === 0,
+  const incompatible = permissions.filter(
+    (permission: any) =>
+      getCompatibleRolePermissionScopePairs({
+        roleScopeFor: rolePolicy.scopeFor,
+        roleScopeLevel: rolePolicy.scopeLevel,
+        permissionScopeFor: getPermissionScopeFor(permission),
+        permissionScopeLevels: getPermissionScopeLevel(permission),
+      }).length === 0,
   );
 
   if (incompatible.length > 0) {
-    return `Role scope_for and scope_level are incompatible with: ${incompatible.map((permission: any) => permission.name).join(', ')}.`;
+    return `Role scope_for and scope_level are incompatible with: ${incompatible.map((permission: any) => permission.name).join(", ")}.`;
   }
 
   return null;
@@ -900,9 +1056,10 @@ let applicationManagementRolesInFlight: Promise<void> | null = null;
 async function ensureApplicationManagementRoles(): Promise<void> {
   // Share only in-flight work, not authorization results or a permanent success cache.
   if (!applicationManagementRolesInFlight) {
-    applicationManagementRolesInFlight = syncApplicationManagementRoles().finally(() => {
-      applicationManagementRolesInFlight = null;
-    });
+    applicationManagementRolesInFlight =
+      syncApplicationManagementRoles().finally(() => {
+        applicationManagementRolesInFlight = null;
+      });
   }
   return applicationManagementRolesInFlight;
 }
@@ -912,23 +1069,29 @@ async function syncApplicationManagementRoles(): Promise<void> {
   if (await areApplicationManagementRolesCurrent(permissionDefinitions)) return;
 
   await prisma.$transaction(async (tx) => {
-    const permissions = await upsertPermissionsForApp(tx, GLOBAL_AUTHZ_APP_ID, permissionDefinitions);
+    const permissions = await upsertPermissionsForApp(
+      tx,
+      GLOBAL_AUTHZ_APP_ID,
+      permissionDefinitions,
+    );
     let columnSupport = await getAuthzScopePolicyColumnSupport();
 
-    for (const roleId of ['application.owner', 'application.manage']) {
+    for (const roleId of ["application.owner", "application.manage"]) {
       const buildData = (includeScopePolicyColumns: boolean) => ({
         name: roleId,
         description:
-          roleId === 'application.owner'
-            ? 'Full ownership of an application.'
-            : 'Manage application settings, roles, and permissions.',
+          roleId === "application.owner"
+            ? "Full ownership of an application."
+            : "Manage application settings, roles, and permissions.",
         appId: GLOBAL_AUTHZ_APP_ID,
-        ...(includeScopePolicyColumns ? {
-          scopeFor: getSystemRoleScopeFor(roleId),
-          scopeLevel: getSystemRoleScopeLevel(roleId),
-        } : {}),
-        acquisitionType: 'system_generated',
-        approvalPolicy: 'none',
+        ...(includeScopePolicyColumns
+          ? {
+              scopeFor: getSystemRoleScopeFor(roleId),
+              scopeLevel: getSystemRoleScopeLevel(roleId),
+            }
+          : {}),
+        acquisitionType: "system_generated",
+        approvalPolicy: "none",
       });
 
       try {
@@ -941,7 +1104,10 @@ async function syncApplicationManagementRoles(): Promise<void> {
           } as any,
         });
       } catch (error) {
-        if (!columnSupport.role || !isMissingAuthzScopePolicyColumnError(error)) {
+        if (
+          !columnSupport.role ||
+          !isMissingAuthzScopePolicyColumnError(error)
+        ) {
           throw error;
         }
 
@@ -957,13 +1123,21 @@ async function syncApplicationManagementRoles(): Promise<void> {
       }
     }
 
-    for (const roleId of ['application.owner', 'application.manage']) {
+    for (const roleId of ["application.owner", "application.manage"]) {
       const allowedPermissionNames =
-        roleId === 'application.owner'
-          ? new Set(APPLICATION_SYSTEM_OWNER_PERMISSION_DEFINITIONS.map((permission) => permission.name))
+        roleId === "application.owner"
+          ? new Set(
+              APPLICATION_SYSTEM_OWNER_PERMISSION_DEFINITIONS.map(
+                (permission) => permission.name,
+              ),
+            )
           : null;
       const permissionIds = permissions
-        .filter((permission) => !allowedPermissionNames || allowedPermissionNames.has(permission.name))
+        .filter(
+          (permission) =>
+            !allowedPermissionNames ||
+            allowedPermissionNames.has(permission.name),
+        )
         .map((permission) => permission.id);
       await syncRolePermissionMappings(tx, roleId, permissionIds);
       await syncRolePermissionsDenormalized(tx, roleId);
@@ -971,20 +1145,28 @@ async function syncApplicationManagementRoles(): Promise<void> {
   }, AUTHZ_SYSTEM_SYNC_TRANSACTION_OPTIONS);
 }
 
-async function assertCanViewAuthz(appId: string): Promise<{ accountId: string } | { error: string }> {
+async function assertCanViewAuthz(
+  appId: string,
+): Promise<{ accountId: string } | { error: string }> {
   const accountId = await getActiveAccountId();
-  if (!accountId) return { error: 'Not signed in.' };
+  if (!accountId) return { error: "Not signed in." };
 
   // Ensure management roles/permissions are always present in authz tables.
   await ensureApplicationManagementRoles();
 
-  const isRootViewer = await hasRootApplicationPermission(ROOT_APPLICATION_ROLES_VIEW_PERMISSION);
+  const isRootViewer = await hasRootApplicationPermission(
+    ROOT_APPLICATION_ROLES_VIEW_PERMISSION,
+  );
   if (isRootViewer) return { accountId };
 
   const personalAccountId = await getPersonalAccountId();
   const scopedViewPermissions = getApplicationPermissionNames(
-    ['roles.view', 'roles.manage', 'roles.resetPush'],
-    [personalAccountId && personalAccountId === accountId ? 'public' : 'managed'],
+    ["roles.view", "roles.manage", "roles.resetPush"],
+    [
+      personalAccountId && personalAccountId === accountId
+        ? "public"
+        : "managed",
+    ],
   );
 
   const grants = await prisma.accessApplication.findMany({
@@ -997,28 +1179,39 @@ async function assertCanViewAuthz(appId: string): Promise<{ accountId: string } 
 
   const hasScopedViewPermission = grants.some((grant) => {
     const permissionNames = applicationRolePermissions(grant.role);
-    return scopedViewPermissions.some((permissionName) => permissionNames.includes(permissionName));
+    return scopedViewPermissions.some((permissionName) =>
+      permissionNames.includes(permissionName),
+    );
   });
 
-  if (!hasScopedViewPermission) return { error: 'Permission denied.' };
+  if (!hasScopedViewPermission) return { error: "Permission denied." };
   return { accountId };
 }
 
-async function assertCanManageAuthz(appId: string, allowSharedSourceConfiguration = false): Promise<{ accountId: string } | { error: string }> {
+async function assertCanManageAuthz(
+  appId: string,
+  allowSharedSourceConfiguration = false,
+): Promise<{ accountId: string } | { error: string }> {
   const auth = await assertCanViewAuthz(appId);
-  if ('error' in auth) return auth;
+  if ("error" in auth) return auth;
   if (!allowSharedSourceConfiguration) {
     const error = await getLocalAuthzManagementError(appId);
     if (error) return { error };
   }
 
-  const isRootManager = await hasRootApplicationPermission(ROOT_APPLICATION_ROLES_MANAGE_PERMISSION);
+  const isRootManager = await hasRootApplicationPermission(
+    ROOT_APPLICATION_ROLES_MANAGE_PERMISSION,
+  );
   if (isRootManager) return auth;
 
   const personalAccountId = await getPersonalAccountId();
   const scopedManagePermissions = getApplicationPermissionNames(
-    ['roles.manage'],
-    [personalAccountId && personalAccountId === auth.accountId ? 'public' : 'managed'],
+    ["roles.manage"],
+    [
+      personalAccountId && personalAccountId === auth.accountId
+        ? "public"
+        : "managed",
+    ],
   );
 
   const grants = await prisma.accessApplication.findMany({
@@ -1031,26 +1224,36 @@ async function assertCanManageAuthz(appId: string, allowSharedSourceConfiguratio
 
   const hasScopedManagePermission = grants.some((grant) => {
     const permissionNames = applicationRolePermissions(grant.role);
-    return scopedManagePermissions.some((permissionName) => permissionNames.includes(permissionName));
+    return scopedManagePermissions.some((permissionName) =>
+      permissionNames.includes(permissionName),
+    );
   });
 
-  if (!hasScopedManagePermission) return { error: 'Permission denied.' };
+  if (!hasScopedManagePermission) return { error: "Permission denied." };
   return auth;
 }
 
-async function assertCanResetAuthzPush(appId: string): Promise<{ accountId: string } | { error: string }> {
+async function assertCanResetAuthzPush(
+  appId: string,
+): Promise<{ accountId: string } | { error: string }> {
   const auth = await assertCanViewAuthz(appId);
-  if ('error' in auth) return auth;
+  if ("error" in auth) return auth;
   const error = await getLocalAuthzManagementError(appId);
   if (error) return { error };
 
-  const isRootManager = await hasRootApplicationPermission(ROOT_APPLICATION_ROLES_RESET_PUSH_PERMISSION);
+  const isRootManager = await hasRootApplicationPermission(
+    ROOT_APPLICATION_ROLES_RESET_PUSH_PERMISSION,
+  );
   if (isRootManager) return auth;
 
   const personalAccountId = await getPersonalAccountId();
   const scopedResetPermissions = getApplicationPermissionNames(
-    ['roles.resetPush'],
-    [personalAccountId && personalAccountId === auth.accountId ? 'public' : 'managed'],
+    ["roles.resetPush"],
+    [
+      personalAccountId && personalAccountId === auth.accountId
+        ? "public"
+        : "managed",
+    ],
   );
 
   const grants = await prisma.accessApplication.findMany({
@@ -1063,10 +1266,12 @@ async function assertCanResetAuthzPush(appId: string): Promise<{ accountId: stri
 
   const hasScopedResetPermission = grants.some((grant) => {
     const permissionNames = applicationRolePermissions(grant.role);
-    return scopedResetPermissions.some((permissionName) => permissionNames.includes(permissionName));
+    return scopedResetPermissions.some((permissionName) =>
+      permissionNames.includes(permissionName),
+    );
   });
 
-  if (!hasScopedResetPermission) return { error: 'Permission denied.' };
+  if (!hasScopedResetPermission) return { error: "Permission denied." };
   return auth;
 }
 
@@ -1074,20 +1279,22 @@ async function assertCanResetAuthzPush(appId: string): Promise<{ accountId: stri
 // Permissions
 // ---------------------------------------------------------------------------
 
-export async function getAppPermissions(appId: string): Promise<AppPermission[]> {
+export async function getAppPermissions(
+  appId: string,
+): Promise<AppPermission[]> {
   const auth = await assertCanViewAuthz(appId);
-  if ('error' in auth) return [];
+  if ("error" in auth) return [];
 
   try {
     const columnSupport = await getAuthzScopePolicyColumnSupport();
-    const records = await prisma.permission.findMany({
+    const records = (await prisma.permission.findMany({
       where: { appId: await resolvePermissionSourceId(appId) },
-      orderBy: { name: 'asc' },
+      orderBy: { name: "asc" },
       select: getAppPermissionSelect(columnSupport),
-    }) as Array<any>;
+    })) as Array<any>;
     return records.map(mapPermissionRecord);
   } catch (error) {
-    await logError('database', error, `getAppPermissions:${appId}`);
+    await logError("database", error, `getAppPermissions:${appId}`);
     return [];
   }
 }
@@ -1100,20 +1307,32 @@ export async function createAppPermission(input: {
   scopeLevel?: string[];
   rules?: string;
   status?: string;
-}): Promise<{ success: boolean; permission?: AppPermission; existing?: boolean; error?: string }> {
+}): Promise<{
+  success: boolean;
+  permission?: AppPermission;
+  existing?: boolean;
+  error?: string;
+}> {
   const auth = await assertCanManageAuthz(input.appId);
-  if ('error' in auth) return { success: false, error: auth.error };
+  if ("error" in auth) return { success: false, error: auth.error };
 
   const name = input.name.trim();
-  if (!name) return { success: false, error: 'Permission title is required.' };
-  let permissionId = '';
+  if (!name) return { success: false, error: "Permission title is required." };
+  let permissionId = "";
   try {
     permissionId = buildAuthzEntityId(input.appId, name);
   } catch {
-    return { success: false, error: 'Permission title must include letters or numbers.' };
+    return {
+      success: false,
+      error: "Permission title must include letters or numbers.",
+    };
   }
 
-  const existing = await getExistingAppPermission({ appId: input.appId, permissionId, name });
+  const existing = await getExistingAppPermission({
+    appId: input.appId,
+    permissionId,
+    name,
+  });
   if (existing) {
     return { success: true, permission: existing, existing: true };
   }
@@ -1121,10 +1340,12 @@ export async function createAppPermission(input: {
   try {
     const scopeFor = validatePermissionScopeForInput(input.scopeFor);
     const scopeLevel = validatePermissionScopeLevelInput(input.scopeLevel);
-    const storedPolicy = getStoredPolicyForScopeLevel(scopeLevel[0] ?? 'assignable.byTeam');
+    const storedPolicy = getStoredPolicyForScopeLevel(
+      scopeLevel[0] ?? "assignable.byTeam",
+    );
     const columnSupport = await getAuthzScopePolicyColumnSupport();
 
-    const record = await prisma.permission.create({
+    const record = (await prisma.permission.create({
       data: {
         id: permissionId,
         name,
@@ -1136,24 +1357,33 @@ export async function createAppPermission(input: {
         appId: input.appId,
       } as any,
       select: getAppPermissionSelect(columnSupport),
-    }) as any;
+    })) as any;
 
     revalidatePath(`/connections/${input.appId}`);
-    revalidatePath('/application', 'layout');
+    revalidatePath("/application", "layout");
     return {
       success: true,
       permission: mapPermissionRecord(record),
     };
   } catch (error) {
     if (isUniqueConstraintError(error)) {
-      const existingAfterRace = await getExistingAppPermission({ appId: input.appId, permissionId, name });
-      if (existingAfterRace) return { success: true, permission: existingAfterRace, existing: true };
+      const existingAfterRace = await getExistingAppPermission({
+        appId: input.appId,
+        permissionId,
+        name,
+      });
+      if (existingAfterRace)
+        return { success: true, permission: existingAfterRace, existing: true };
 
-      return { success: false, error: 'A permission with this title already exists for this application.' };
+      return {
+        success: false,
+        error:
+          "A permission with this title already exists for this application.",
+      };
     }
 
-    await logError('database', error, `createAppPermission:${input.appId}`);
-    return { success: false, error: 'Failed to create permission.' };
+    await logError("database", error, `createAppPermission:${input.appId}`);
+    return { success: false, error: "Failed to create permission." };
   }
 }
 
@@ -1171,19 +1401,21 @@ export async function updateAppPermission(input: {
   error?: string;
 }> {
   const auth = await assertCanManageAuthz(input.appId);
-  if ('error' in auth) return { success: false, error: auth.error };
+  if ("error" in auth) return { success: false, error: auth.error };
 
   try {
     if (await isSystemManagedPermission(input.appId, input.permissionId)) {
       return {
         success: false,
-        error: 'This system-managed permission cannot be edited.',
+        error: "This system-managed permission cannot be edited.",
       };
     }
 
     const scopeFor = validatePermissionScopeForInput(input.scopeFor);
     const scopeLevel = validatePermissionScopeLevelInput(input.scopeLevel);
-    const storedPolicy = getStoredPolicyForScopeLevel(scopeLevel[0] ?? 'assignable.byTeam');
+    const storedPolicy = getStoredPolicyForScopeLevel(
+      scopeLevel[0] ?? "assignable.byTeam",
+    );
     const columnSupport = await getAuthzScopePolicyColumnSupport();
 
     const record = await prisma.$transaction(async (tx) => {
@@ -1191,9 +1423,9 @@ export async function updateAppPermission(input: {
         where: { id: input.permissionId, appId: input.appId },
         select: { id: true },
       });
-      if (!existing) throw new Error('Permission not found.');
+      if (!existing) throw new Error("Permission not found.");
 
-      const updated = await tx.permission.update({
+      const updated = (await tx.permission.update({
         where: { id: input.permissionId },
         data: {
           description: input.description?.trim() || null,
@@ -1202,48 +1434,62 @@ export async function updateAppPermission(input: {
           rules: input.rules?.trim() || null,
           status: input.status?.trim() || null,
         } as any,
-        select: columnSupport.permission ? {
-          id: true,
-          name: true,
-          description: true,
-          scopeFor: true,
-          scopeLevel: true,
-          approvalPolicy: true,
-          rules: true,
-          status: true,
-        } as any : {
-          id: true,
-          name: true,
-          description: true,
-          acquisitionType: true,
-          approvalPolicy: true,
-          rules: true,
-          status: true,
-        } as any,
-      }) as any;
+        select: columnSupport.permission
+          ? ({
+              id: true,
+              name: true,
+              description: true,
+              scopeFor: true,
+              scopeLevel: true,
+              approvalPolicy: true,
+              rules: true,
+              status: true,
+            } as any)
+          : ({
+              id: true,
+              name: true,
+              description: true,
+              acquisitionType: true,
+              approvalPolicy: true,
+              rules: true,
+              status: true,
+            } as any),
+      })) as any;
 
       const affectedRoles = await tx.rolePermission.findMany({
-        where: { permissionId: input.permissionId }, select: { roleId: true }, distinct: ['roleId'],
+        where: { permissionId: input.permissionId },
+        select: { roleId: true },
+        distinct: ["roleId"],
       });
       for (const { roleId } of affectedRoles) {
-        const mappings = await tx.rolePermission.findMany({ where: { roleId }, select: { permissionId: true } });
-        await syncRolePermissionMappings(tx, roleId, Array.from(new Set(mappings.map((row) => row.permissionId))));
+        const mappings = await tx.rolePermission.findMany({
+          where: { roleId },
+          select: { permissionId: true },
+        });
+        await syncRolePermissionMappings(
+          tx,
+          roleId,
+          Array.from(new Set(mappings.map((row) => row.permissionId))),
+        );
         await syncRolePermissionsDenormalized(tx, roleId);
-        await tx.role.update({ where: { id: roleId }, data: { pushed: false } });
+        await tx.role.update({
+          where: { id: roleId },
+          data: { pushed: false },
+        });
       }
       return updated;
     });
 
     revalidatePath(`/connections/${input.appId}`);
-    revalidatePath('/application', 'layout');
+    revalidatePath("/application", "layout");
     return {
       success: true,
       permission: mapPermissionRecord(record),
     };
   } catch (error) {
-    const message = error instanceof Error ? error.message : '';
-    await logError('database', error, `updateAppPermission:${input.appId}`);
-    return { success: false, error: message || 'Failed to update permission.' };
+    const message = error instanceof Error ? error.message : "";
+    await logError("database", error, `updateAppPermission:${input.appId}`);
+    return { success: false, error: message || "Failed to update permission." };
   }
 }
 
@@ -1252,56 +1498,74 @@ export async function deleteAppPermission(input: {
   permissionId: string;
 }): Promise<{ success: boolean; error?: string }> {
   const auth = await assertCanManageAuthz(input.appId);
-  if ('error' in auth) return { success: false, error: auth.error };
+  if ("error" in auth) return { success: false, error: auth.error };
 
   try {
     if (await isSystemManagedPermission(input.appId, input.permissionId)) {
       return {
         success: false,
-        error: 'This system-managed permission cannot be removed.',
+        error: "This system-managed permission cannot be removed.",
       };
     }
 
-    const affectedRoleIds = await getMappedRoleIdsForPermission(input.permissionId);
+    const affectedRoleIds = await getMappedRoleIdsForPermission(
+      input.permissionId,
+    );
 
     await prisma.$transaction(async (tx) => {
-      await tx.permission.delete({ where: { id: input.permissionId, appId: input.appId } });
+      await tx.permission.delete({
+        where: { id: input.permissionId, appId: input.appId },
+      });
       for (const roleId of affectedRoleIds) {
         await syncRolePermissionsDenormalized(tx, roleId);
-        await tx.role.update({ where: { id: roleId }, data: { pushed: false } });
+        await tx.role.update({
+          where: { id: roleId },
+          data: { pushed: false },
+        });
       }
     });
 
-
-
     revalidatePath(`/connections/${input.appId}`);
-    revalidatePath('/application', 'layout');
+    revalidatePath("/application", "layout");
     return { success: true };
   } catch (error) {
-    await logError('database', error, `deleteAppPermission:${input.appId}`);
-    return { success: false, error: 'Failed to delete permission.' };
+    await logError("database", error, `deleteAppPermission:${input.appId}`);
+    return { success: false, error: "Failed to delete permission." };
   }
 }
 
-export async function getAppRoleAccountCount(appId: string, roleId: string): Promise<number> {
+export async function getAppRoleAccountCount(
+  appId: string,
+  roleId: string,
+): Promise<number> {
   const auth = await assertCanViewAuthz(appId);
-  if ('error' in auth) return 0;
+  if ("error" in auth) return 0;
 
   try {
     const grantedRows = await prisma.accessConnection.findMany({
       where: { applicationId: appId, roleId },
       select: { memberAccountId: true },
     });
-    const grantedAccountIds = Array.from(new Set(grantedRows.map((row) => row.memberAccountId.trim()).filter(Boolean)));
+    const grantedAccountIds = Array.from(
+      new Set(
+        grantedRows.map((row) => row.memberAccountId.trim()).filter(Boolean),
+      ),
+    );
 
     return await prisma.connection.count({
       where: {
         appId,
-        ...(grantedAccountIds.length > 0 ? { accountId: { in: grantedAccountIds } } : { id: '__none__' }),
+        ...(grantedAccountIds.length > 0
+          ? { accountId: { in: grantedAccountIds } }
+          : { id: "__none__" }),
       },
     });
   } catch (error) {
-    await logError('database', error, `getAppRoleAccountCount:${appId}:${roleId}`);
+    await logError(
+      "database",
+      error,
+      `getAppRoleAccountCount:${appId}:${roleId}`,
+    );
     return 0;
   }
 }
@@ -1312,68 +1576,70 @@ export async function getAppRoleAccountCount(appId: string, roleId: string): Pro
 
 export async function getAppRoles(appId: string): Promise<AppRole[]> {
   const auth = await assertCanViewAuthz(appId);
-  if ('error' in auth) return [];
+  if ("error" in auth) return [];
 
   try {
     const columnSupport = await getAuthzScopePolicyColumnSupport();
-    const roles = await prisma.role.findMany({
+    const roles = (await prisma.role.findMany({
       where: { appId },
-      orderBy: { name: 'asc' },
-      select: columnSupport.role ? {
-        id: true,
-        name: true,
-        description: true,
-        scopeFor: true,
-        scopeLevel: true,
-        acquisitionType: true,
-        approvalPolicy: true,
-        applicableFor: true,
-        permissionMappings: {
-          orderBy: { createdAt: 'asc' },
-          select: {
-            permission: {
+      orderBy: { name: "asc" },
+      select: columnSupport.role
+        ? {
+            id: true,
+            name: true,
+            description: true,
+            scopeFor: true,
+            scopeLevel: true,
+            acquisitionType: true,
+            approvalPolicy: true,
+            applicableFor: true,
+            permissionMappings: {
+              orderBy: { createdAt: "asc" },
               select: {
-                id: true,
-                name: true,
-                description: true,
-                scopeFor: true,
-                scopeLevel: true,
-                approvalPolicy: true,
-                rules: true,
-                status: true,
-              } as any,
+                permission: {
+                  select: {
+                    id: true,
+                    name: true,
+                    description: true,
+                    scopeFor: true,
+                    scopeLevel: true,
+                    approvalPolicy: true,
+                    rules: true,
+                    status: true,
+                  } as any,
+                },
+              },
+            },
+          }
+        : {
+            id: true,
+            name: true,
+            description: true,
+            acquisitionType: true,
+            approvalPolicy: true,
+            applicableFor: true,
+            permissionMappings: {
+              orderBy: { createdAt: "asc" },
+              select: {
+                permission: {
+                  select: {
+                    id: true,
+                    name: true,
+                    description: true,
+                    acquisitionType: true,
+                    approvalPolicy: true,
+                    rules: true,
+                    status: true,
+                  } as any,
+                },
+              },
             },
           },
-        },
-      } : {
-        id: true,
-        name: true,
-        description: true,
-        acquisitionType: true,
-        approvalPolicy: true,
-        applicableFor: true,
-        permissionMappings: {
-          orderBy: { createdAt: 'asc' },
-          select: {
-            permission: {
-              select: {
-                id: true,
-                name: true,
-                description: true,
-                acquisitionType: true,
-                approvalPolicy: true,
-                rules: true,
-                status: true,
-              } as any,
-            },
-          },
-        },
-      },
-    }) as Array<any>;
+    })) as Array<any>;
 
     return roles.map(mapRoleRecord);
   } catch (error) {
-    await logError('database', error, `getAppRoles:${appId}`);
+    await logError("database", error, `getAppRoles:${appId}`);
     return [];
   }
 }
@@ -1388,15 +1654,18 @@ export async function createAppRole(input: {
   permissionIds?: string[];
 }): Promise<{ success: boolean; role?: AppRole; error?: string }> {
   const auth = await assertCanManageAuthz(input.appId);
-  if ('error' in auth) return { success: false, error: auth.error };
+  if ("error" in auth) return { success: false, error: auth.error };
 
   const name = input.name.trim();
-  if (!name) return { success: false, error: 'Role title is required.' };
-  let roleId = '';
+  if (!name) return { success: false, error: "Role title is required." };
+  let roleId = "";
   try {
     roleId = buildAuthzEntityId(input.appId, name);
   } catch {
-    return { success: false, error: 'Role title must include letters or numbers.' };
+    return {
+      success: false,
+      error: "Role title must include letters or numbers.",
+    };
   }
 
   const existing = await prisma.role.findUnique({
@@ -1404,7 +1673,10 @@ export async function createAppRole(input: {
     select: { id: true },
   });
   if (existing) {
-    return { success: false, error: `A role with this title already exists for this application.` };
+    return {
+      success: false,
+      error: `A role with this title already exists for this application.`,
+    };
   }
 
   try {
@@ -1412,13 +1684,35 @@ export async function createAppRole(input: {
     const scopeLevel = validateRoleScopeLevelInput(input.scopeLevel);
     const storedPolicy = getStoredPolicyForScopeLevel(scopeLevel);
     const columnSupport = await getAuthzScopePolicyColumnSupport();
-    const authzConfig = await getApplicationAuthzConfigForValidation(input.appId);
-    const allowedApplicableForKeys = authzConfig.applicableForDefinitions.map(([, key]) => key);
-    const applicableFor = allowedApplicableForKeys.length > 0
-      ? normalizeConfiguredSelection(input.applicableFor, allowedApplicableForKeys, true)
-      : Array.from(new Set((input.applicableFor ?? []).map((item) => item.trim()).filter(Boolean)));
-    if (allowedApplicableForKeys.length > 0 && (input.applicableFor?.length ?? 0) !== applicableFor.length) {
-      return { success: false, error: 'Selected applicable-for values are invalid for this application.' };
+    const authzConfig = await getApplicationAuthzConfigForValidation(
+      input.appId,
+    );
+    const allowedApplicableForKeys = authzConfig.applicableForDefinitions.map(
+      ([, key]) => key,
+    );
+    const applicableFor =
+      allowedApplicableForKeys.length > 0
+        ? normalizeConfiguredSelection(
+            input.applicableFor,
+            allowedApplicableForKeys,
+            true,
+          )
+        : Array.from(
+            new Set(
+              (input.applicableFor ?? [])
+                .map((item) => item.trim())
+                .filter(Boolean),
+            ),
+          );
+    if (
+      allowedApplicableForKeys.length > 0 &&
+      (input.applicableFor?.length ?? 0) !== applicableFor.length
+    ) {
+      return {
+        success: false,
+        error:
+          "Selected applicable-for values are invalid for this application.",
+      };
     }
 
     const createdRoleRecord: any = await prisma.$transaction(async (tx) => {
@@ -1433,36 +1727,50 @@ export async function createAppRole(input: {
           appId: input.appId,
           applicableFor,
         } as any,
-        select: columnSupport.role ? {
-          id: true,
-          name: true,
-          description: true,
-          scopeFor: true,
-          scopeLevel: true,
-          acquisitionType: true,
-          approvalPolicy: true,
-          applicableFor: true,
-        } as any : {
-          id: true,
-          name: true,
-          description: true,
-          acquisitionType: true,
-          approvalPolicy: true,
-          applicableFor: true,
-        } as any,
+        select: columnSupport.role
+          ? ({
+              id: true,
+              name: true,
+              description: true,
+              scopeFor: true,
+              scopeLevel: true,
+              acquisitionType: true,
+              approvalPolicy: true,
+              applicableFor: true,
+            } as any)
+          : ({
+              id: true,
+              name: true,
+              description: true,
+              acquisitionType: true,
+              approvalPolicy: true,
+              applicableFor: true,
+            } as any),
       });
 
       const permissionIds = input.permissionIds ?? [];
       if (permissionIds.length > 0) {
-        const selectionError = await validateRolePermissionSelection(tx, input.appId, permissionIds, { scopeFor, scopeLevel });
+        const selectionError = await validateRolePermissionSelection(
+          tx,
+          input.appId,
+          permissionIds,
+          { scopeFor, scopeLevel },
+        );
         if (selectionError) throw new Error(selectionError);
 
         const caps = await tx.permission.findMany({
-          where: { id: { in: permissionIds }, appId: await resolvePermissionSourceId(input.appId, tx) },
+          where: {
+            id: { in: permissionIds },
+            appId: await resolvePermissionSourceId(input.appId, tx),
+          },
           select: { id: true, name: true },
         });
 
-        await syncRolePermissionMappings(tx, created.id, caps.map((cap) => cap.id));
+        await syncRolePermissionMappings(
+          tx,
+          created.id,
+          caps.map((cap) => cap.id),
+        );
         await syncRolePermissionsDenormalized(tx, created.id);
       } else {
         await syncRolePermissionMappings(tx, created.id, []);
@@ -1473,21 +1781,28 @@ export async function createAppRole(input: {
     });
 
     // Dispatch webhook
-    const fullRole = await getAppRoles(input.appId).then((roles) =>
-      roles.find((r) => r.id === createdRoleRecord.id) ?? {
-        ...createdRoleRecord,
-        scopeFor: getRoleScopeFor(createdRoleRecord),
-        scopeLevel: formatRoleScopeLevel(createdRoleRecord.scopeLevel, createdRoleRecord.acquisitionType, createdRoleRecord.approvalPolicy),
-        acquisitionType: createdRoleRecord.acquisitionType ?? 'assignment',
-        approvalPolicy: createdRoleRecord.approvalPolicy ?? 'none',
-        applicableFor: normalizeApplicableFor(createdRoleRecord.applicableFor),
-        permissions: [],
-      }
-    ) as AppRole;
+    const fullRole = (await getAppRoles(input.appId).then(
+      (roles) =>
+        roles.find((r) => r.id === createdRoleRecord.id) ?? {
+          ...createdRoleRecord,
+          scopeFor: getRoleScopeFor(createdRoleRecord),
+          scopeLevel: formatRoleScopeLevel(
+            createdRoleRecord.scopeLevel,
+            createdRoleRecord.acquisitionType,
+            createdRoleRecord.approvalPolicy,
+          ),
+          acquisitionType: createdRoleRecord.acquisitionType ?? "assignment",
+          approvalPolicy: createdRoleRecord.approvalPolicy ?? "none",
+          applicableFor: normalizeApplicableFor(
+            createdRoleRecord.applicableFor,
+          ),
+          permissions: [],
+        },
+    )) as AppRole;
 
     await dispatchRoleUpdateWebhook({
       appId: input.appId,
-      eventType: 'role.updated',
+      eventType: "role.updated",
       role: {
         id: fullRole.id,
         name: fullRole.name,
@@ -1504,9 +1819,9 @@ export async function createAppRole(input: {
     revalidatePath(`/connections/${input.appId}`);
     return { success: true, role: fullRole };
   } catch (error) {
-    const message = error instanceof Error ? error.message : '';
-    await logError('database', error, `createAppRole:${input.appId}`);
-    return { success: false, error: message || 'Failed to create role.' };
+    const message = error instanceof Error ? error.message : "";
+    await logError("database", error, `createAppRole:${input.appId}`);
+    return { success: false, error: message || "Failed to create role." };
   }
 }
 
@@ -1516,34 +1831,52 @@ export async function updateAppRolePermissions(input: {
   permissionIds: string[];
 }): Promise<{ success: boolean; error?: string }> {
   const auth = await assertCanManageAuthz(input.appId);
-  if ('error' in auth) return { success: false, error: auth.error };
+  if ("error" in auth) return { success: false, error: auth.error };
 
   try {
-    if (input.appId === GLOBAL_AUTHZ_APP_ID && isGlobalAuthzSystemRole(input.roleId)) {
-      return { success: false, error: 'This system role cannot be modified.' };
+    if (
+      input.appId === GLOBAL_AUTHZ_APP_ID &&
+      isGlobalAuthzSystemRole(input.roleId)
+    ) {
+      return { success: false, error: "This system role cannot be modified." };
     }
 
     await prisma.$transaction(async (tx) => {
-      const role = await loadManagedRoleRecord(tx, { roleId: input.roleId, appId: input.appId });
-      if (!role) throw new Error('Role not found.');
+      const role = await loadManagedRoleRecord(tx, {
+        roleId: input.roleId,
+        appId: input.appId,
+      });
+      if (!role) throw new Error("Role not found.");
 
       if (input.permissionIds.length > 0) {
-        const selectionError = await validateRolePermissionSelection(tx, input.appId, input.permissionIds, {
-          scopeFor: getRoleScopeFor(role),
-          scopeLevel: formatRoleScopeLevel(
-            typeof role.scopeLevel === 'string' ? role.scopeLevel : null,
-            role.acquisitionType,
-            role.approvalPolicy,
-          ),
-        });
+        const selectionError = await validateRolePermissionSelection(
+          tx,
+          input.appId,
+          input.permissionIds,
+          {
+            scopeFor: getRoleScopeFor(role),
+            scopeLevel: formatRoleScopeLevel(
+              typeof role.scopeLevel === "string" ? role.scopeLevel : null,
+              role.acquisitionType,
+              role.approvalPolicy,
+            ),
+          },
+        );
         if (selectionError) throw new Error(selectionError);
 
         const caps = await tx.permission.findMany({
-          where: { id: { in: input.permissionIds }, appId: await resolvePermissionSourceId(input.appId, tx) },
+          where: {
+            id: { in: input.permissionIds },
+            appId: await resolvePermissionSourceId(input.appId, tx),
+          },
           select: { id: true, name: true },
         });
 
-        await syncRolePermissionMappings(tx, input.roleId, caps.map((cap) => cap.id));
+        await syncRolePermissionMappings(
+          tx,
+          input.roleId,
+          caps.map((cap) => cap.id),
+        );
         await syncRolePermissionsDenormalized(tx, input.roleId);
       } else {
         await syncRolePermissionMappings(tx, input.roleId, []);
@@ -1555,7 +1888,7 @@ export async function updateAppRolePermissions(input: {
     if (rolePayload) {
       await dispatchRoleUpdateWebhook({
         appId: input.appId,
-        eventType: 'role.updated',
+        eventType: "role.updated",
         role: rolePayload,
       });
     }
@@ -1563,9 +1896,16 @@ export async function updateAppRolePermissions(input: {
     revalidatePath(`/connections/${input.appId}`);
     return { success: true };
   } catch (error) {
-    const message = error instanceof Error ? error.message : '';
-    await logError('database', error, `updateAppRolePermissions:${input.appId}`);
-    return { success: false, error: message || 'Failed to update role permissions.' };
+    const message = error instanceof Error ? error.message : "";
+    await logError(
+      "database",
+      error,
+      `updateAppRolePermissions:${input.appId}`,
+    );
+    return {
+      success: false,
+      error: message || "Failed to update role permissions.",
+    };
   }
 }
 
@@ -1580,46 +1920,82 @@ export async function updateAppRole(input: {
   permissionIds: string[];
 }): Promise<{ success: boolean; role?: AppRole; error?: string }> {
   const auth = await assertCanManageAuthz(input.appId);
-  if ('error' in auth) return { success: false, error: auth.error };
+  if ("error" in auth) return { success: false, error: auth.error };
 
   try {
-    if (input.appId === GLOBAL_AUTHZ_APP_ID && isGlobalAuthzSystemRole(input.roleId)) {
-      return { success: false, error: 'This system role cannot be modified.' };
+    if (
+      input.appId === GLOBAL_AUTHZ_APP_ID &&
+      isGlobalAuthzSystemRole(input.roleId)
+    ) {
+      return { success: false, error: "This system role cannot be modified." };
     }
-    const authzConfig = await getApplicationAuthzConfigForValidation(input.appId);
-    const allowedApplicableForKeys = authzConfig.applicableForDefinitions.map(([, key]) => key);
-    const applicableFor = allowedApplicableForKeys.length > 0
-      ? normalizeConfiguredSelection(input.applicableFor, allowedApplicableForKeys, true)
-      : Array.from(new Set((input.applicableFor ?? []).map((item) => item.trim()).filter(Boolean)));
-    if (allowedApplicableForKeys.length > 0 && (input.applicableFor?.length ?? 0) !== applicableFor.length) {
-      return { success: false, error: 'Selected applicable-for values are invalid for this application.' };
+    const authzConfig = await getApplicationAuthzConfigForValidation(
+      input.appId,
+    );
+    const allowedApplicableForKeys = authzConfig.applicableForDefinitions.map(
+      ([, key]) => key,
+    );
+    const applicableFor =
+      allowedApplicableForKeys.length > 0
+        ? normalizeConfiguredSelection(
+            input.applicableFor,
+            allowedApplicableForKeys,
+            true,
+          )
+        : Array.from(
+            new Set(
+              (input.applicableFor ?? [])
+                .map((item) => item.trim())
+                .filter(Boolean),
+            ),
+          );
+    if (
+      allowedApplicableForKeys.length > 0 &&
+      (input.applicableFor?.length ?? 0) !== applicableFor.length
+    ) {
+      return {
+        success: false,
+        error:
+          "Selected applicable-for values are invalid for this application.",
+      };
     }
 
     await prisma.$transaction(async (tx) => {
       const columnSupport = await getAuthzScopePolicyColumnSupport();
-      const role = await loadManagedRoleRecord(tx, { roleId: input.roleId, appId: input.appId });
-      if (!role) throw new Error('Role not found.');
+      const role = await loadManagedRoleRecord(tx, {
+        roleId: input.roleId,
+        appId: input.appId,
+      });
+      if (!role) throw new Error("Role not found.");
       const currentScopeFor = validateRoleScopeForInput(getRoleScopeFor(role));
       const currentScopeLevel = formatRoleScopeLevel(
-        typeof role.scopeLevel === 'string' ? role.scopeLevel : null,
+        typeof role.scopeLevel === "string" ? role.scopeLevel : null,
         role.acquisitionType,
         role.approvalPolicy,
       );
-      const nextScopeFor = Array.isArray(input.scopeFor) && input.scopeFor.length > 0
-        ? validateRoleScopeForInput(input.scopeFor)
-        : currentScopeFor;
-      const nextScopeLevel = typeof input.scopeLevel === 'string' && input.scopeLevel.trim().length > 0
-        ? validateRoleScopeLevelInput(input.scopeLevel)
-        : currentScopeLevel;
-      if (typeof input.name === 'string' && input.name.trim() !== role.name) {
-        throw new Error('Role title cannot be changed after creation.');
+      const nextScopeFor =
+        Array.isArray(input.scopeFor) && input.scopeFor.length > 0
+          ? validateRoleScopeForInput(input.scopeFor)
+          : currentScopeFor;
+      const nextScopeLevel =
+        typeof input.scopeLevel === "string" &&
+        input.scopeLevel.trim().length > 0
+          ? validateRoleScopeLevelInput(input.scopeLevel)
+          : currentScopeLevel;
+      if (typeof input.name === "string" && input.name.trim() !== role.name) {
+        throw new Error("Role title cannot be changed after creation.");
       }
 
       if (input.permissionIds.length > 0) {
-        const selectionError = await validateRolePermissionSelection(tx, input.appId, input.permissionIds, {
-          scopeFor: nextScopeFor,
-          scopeLevel: nextScopeLevel,
-        });
+        const selectionError = await validateRolePermissionSelection(
+          tx,
+          input.appId,
+          input.permissionIds,
+          {
+            scopeFor: nextScopeFor,
+            scopeLevel: nextScopeLevel,
+          },
+        );
         if (selectionError) throw new Error(selectionError);
       }
 
@@ -1629,7 +2005,9 @@ export async function updateAppRole(input: {
         where: { id: input.roleId },
         data: {
           description: input.description?.trim() || null,
-          ...(columnSupport.role ? { scopeFor: nextScopeFor, scopeLevel: nextScopeLevel } : {}),
+          ...(columnSupport.role
+            ? { scopeFor: nextScopeFor, scopeLevel: nextScopeLevel }
+            : {}),
           acquisitionType: storedPolicy.acquisitionType,
           approvalPolicy: storedPolicy.approvalPolicy,
           applicableFor,
@@ -1637,12 +2015,18 @@ export async function updateAppRole(input: {
       });
 
       if (input.permissionIds.length > 0) {
-
         const caps = await tx.permission.findMany({
-          where: { id: { in: input.permissionIds }, appId: await resolvePermissionSourceId(input.appId, tx) },
+          where: {
+            id: { in: input.permissionIds },
+            appId: await resolvePermissionSourceId(input.appId, tx),
+          },
           select: { id: true },
         });
-        await syncRolePermissionMappings(tx, input.roleId, caps.map((cap) => cap.id));
+        await syncRolePermissionMappings(
+          tx,
+          input.roleId,
+          caps.map((cap) => cap.id),
+        );
       } else {
         await syncRolePermissionMappings(tx, input.roleId, []);
       }
@@ -1654,18 +2038,20 @@ export async function updateAppRole(input: {
     if (rolePayload) {
       await dispatchRoleUpdateWebhook({
         appId: input.appId,
-        eventType: 'role.updated',
+        eventType: "role.updated",
         role: rolePayload,
       });
     }
 
-    const role = await getAppRoles(input.appId).then((roles) => roles.find((item) => item.id === input.roleId));
+    const role = await getAppRoles(input.appId).then((roles) =>
+      roles.find((item) => item.id === input.roleId),
+    );
     revalidatePath(`/connections/${input.appId}`);
     return role ? { success: true, role } : { success: true };
   } catch (error) {
-    const message = error instanceof Error ? error.message : '';
-    await logError('database', error, `updateAppRole:${input.appId}`);
-    return { success: false, error: message || 'Failed to update role.' };
+    const message = error instanceof Error ? error.message : "";
+    await logError("database", error, `updateAppRole:${input.appId}`);
+    return { success: false, error: message || "Failed to update role." };
   }
 }
 
@@ -1674,11 +2060,14 @@ export async function deleteAppRole(input: {
   roleId: string;
 }): Promise<{ success: boolean; error?: string }> {
   const auth = await assertCanManageAuthz(input.appId);
-  if ('error' in auth) return { success: false, error: auth.error };
+  if ("error" in auth) return { success: false, error: auth.error };
 
   try {
-    if (input.appId === GLOBAL_AUTHZ_APP_ID && isGlobalAuthzSystemRole(input.roleId)) {
-      return { success: false, error: 'This system role cannot be deleted.' };
+    if (
+      input.appId === GLOBAL_AUTHZ_APP_ID &&
+      isGlobalAuthzSystemRole(input.roleId)
+    ) {
+      return { success: false, error: "This system role cannot be deleted." };
     }
 
     const rolePayload = await getRolePayload(input.appId, input.roleId);
@@ -1688,19 +2077,21 @@ export async function deleteAppRole(input: {
         select: { id: true, name: true },
       });
       if (!role) {
-        return { canDelete: false as const, error: 'Role not found.' };
+        return { canDelete: false as const, error: "Role not found." };
       }
 
-      const [defaultRoleCount, connectionCount, accessCount] = await Promise.all([
-        tx.application.count({ where: { defaultRoleId: input.roleId } }),
-        tx.connection.count({ where: { id: '__none__' } }),
-        tx.accessConnection.count({ where: { roleId: input.roleId } }),
-      ]);
+      const [defaultRoleCount, connectionCount, accessCount] =
+        await Promise.all([
+          tx.application.count({ where: { defaultRoleId: input.roleId } }),
+          tx.connection.count({ where: { id: "__none__" } }),
+          tx.accessConnection.count({ where: { roleId: input.roleId } }),
+        ]);
 
       if (defaultRoleCount > 0) {
         return {
           canDelete: false as const,
-          error: 'This role is the default role for one or more applications. Clear it as the default role first.',
+          error:
+            "This role is the default role for one or more applications. Clear it as the default role first.",
         };
       }
 
@@ -1708,16 +2099,16 @@ export async function deleteAppRole(input: {
       if (totalAssignments > 0) {
         const blockers = [
           connectionCount > 0
-            ? `${connectionCount} connection assignment${connectionCount === 1 ? '' : 's'}`
+            ? `${connectionCount} connection assignment${connectionCount === 1 ? "" : "s"}`
             : null,
           accessCount > 0
-            ? `${accessCount} access row${accessCount === 1 ? '' : 's'}`
+            ? `${accessCount} access row${accessCount === 1 ? "" : "s"}`
             : null,
         ].filter((value): value is string => Boolean(value));
 
         return {
           canDelete: false as const,
-          error: `This role is still referenced by ${blockers.join(', ')}. Remove those references first.`,
+          error: `This role is still referenced by ${blockers.join(", ")}. Remove those references first.`,
         };
       }
 
@@ -1732,7 +2123,7 @@ export async function deleteAppRole(input: {
     if (rolePayload) {
       await dispatchRoleUpdateWebhook({
         appId: input.appId,
-        eventType: 'role.deleted',
+        eventType: "role.deleted",
         role: rolePayload,
       });
     }
@@ -1740,8 +2131,8 @@ export async function deleteAppRole(input: {
     revalidatePath(`/connections/${input.appId}`);
     return { success: true };
   } catch (error) {
-    await logError('database', error, `deleteAppRole:${input.appId}`);
-    return { success: false, error: 'Failed to delete role.' };
+    await logError("database", error, `deleteAppRole:${input.appId}`);
+    return { success: false, error: "Failed to delete role." };
   }
 }
 
@@ -1750,7 +2141,7 @@ export async function setAppDefaultRole(input: {
   roleId: string | null;
 }): Promise<{ success: boolean; error?: string }> {
   const auth = await assertCanManageAuthz(input.appId);
-  if ('error' in auth) return { success: false, error: auth.error };
+  if ("error" in auth) return { success: false, error: auth.error };
 
   try {
     if (input.roleId) {
@@ -1758,7 +2149,11 @@ export async function setAppDefaultRole(input: {
         where: { id: input.roleId, appId: input.appId },
         select: { id: true },
       });
-      if (!role) return { success: false, error: 'Role does not belong to this application.' };
+      if (!role)
+        return {
+          success: false,
+          error: "Role does not belong to this application.",
+        };
     }
 
     await prisma.application.update({
@@ -1770,8 +2165,8 @@ export async function setAppDefaultRole(input: {
     revalidateApplicationConfigRoutes(input.appId);
     return { success: true };
   } catch (error) {
-    await logError('database', error, `setAppDefaultRole:${input.appId}`);
-    return { success: false, error: 'Failed to set default role.' };
+    await logError("database", error, `setAppDefaultRole:${input.appId}`);
+    return { success: false, error: "Failed to set default role." };
   }
 }
 
@@ -1785,7 +2180,7 @@ export async function pushAuthzToWebhook(appId: string): Promise<{
   error?: string;
 }> {
   const auth = await assertCanManageAuthz(appId);
-  if ('error' in auth) return { success: false, pushed: 0, error: auth.error };
+  if ("error" in auth) return { success: false, pushed: 0, error: auth.error };
 
   try {
     const roles = await prisma.role.findMany({
@@ -1822,8 +2217,8 @@ export async function pushAuthzToWebhook(appId: string): Promise<{
       if (!role) continue;
 
       await dispatchAuthzWebhook(appId, {
-        table: 'role_permissions',
-        operation: 'insert',
+        table: "role_permissions",
+        operation: "insert",
         data: {
           roleId: map.roleId,
           permissionId: map.permissionId,
@@ -1840,8 +2235,8 @@ export async function pushAuthzToWebhook(appId: string): Promise<{
 
     return { success: true, pushed: roleMaps.length };
   } catch (error) {
-    await logError('webhook', error, `pushAuthzToWebhook:${appId}`);
-    return { success: false, pushed: 0, error: 'Failed to push data.' };
+    await logError("webhook", error, `pushAuthzToWebhook:${appId}`);
+    return { success: false, pushed: 0, error: "Failed to push data." };
   }
 }
 
@@ -1855,7 +2250,12 @@ export async function clearAuthzPushStatus(appId: string): Promise<{
   error?: string;
 }> {
   const auth = await assertCanResetAuthzPush(appId);
-  if ('error' in auth) return { success: false, cleared: { roles: 0, access: 0 }, error: auth.error };
+  if ("error" in auth)
+    return {
+      success: false,
+      cleared: { roles: 0, access: 0 },
+      error: auth.error,
+    };
 
   try {
     const [rolesResult] = await prisma.$transaction([
@@ -1867,23 +2267,30 @@ export async function clearAuthzPushStatus(appId: string): Promise<{
 
     return { success: true, cleared: { roles: rolesResult.count, access: 0 } };
   } catch (error) {
-    await logError('database', error, `clearAuthzPushStatus:${appId}`);
-    return { success: false, cleared: { roles: 0, access: 0 }, error: 'Failed to clear push status.' };
+    await logError("database", error, `clearAuthzPushStatus:${appId}`);
+    return {
+      success: false,
+      cleared: { roles: 0, access: 0 },
+      error: "Failed to clear push status.",
+    };
   }
 }
 
 export async function getAppPermissionSourceSettings(appId: string) {
   const auth = await assertCanViewAuthz(appId);
-  if ('error' in auth) return null;
+  if ("error" in auth) return null;
   const app = await prisma.application.findUnique({
     where: { id: appId },
-    select: { usePermissionFrom: true, permissionSource: { select: { id: true, name: true } } },
+    select: {
+      usePermissionFrom: true,
+      permissionSource: { select: { id: true, name: true } },
+    },
   });
   if (!app) return null;
   const candidates = await prisma.application.findMany({
     where: { id: { not: appId }, usePermissionFrom: null },
     select: { id: true, name: true },
-    orderBy: { name: 'asc' },
+    orderBy: { name: "asc" },
   });
   if (candidates.length === 0) return { ...app, applications: [] };
   const [isRootViewer, isRootManager, personalAccountId] = await Promise.all([
@@ -1891,11 +2298,20 @@ export async function getAppPermissionSourceSettings(appId: string) {
     hasRootApplicationPermission(ROOT_APPLICATION_ROLES_MANAGE_PERMISSION),
     getPersonalAccountId(),
   ]);
-  if (isRootViewer && isRootManager) return { ...app, applications: candidates };
+  if (isRootViewer && isRootManager)
+    return { ...app, applications: candidates };
 
-  const audiences = [personalAccountId === auth.accountId ? 'public' : 'managed'] as const;
-  const viewPermissions = getApplicationPermissionNames(['roles.view', 'roles.manage', 'roles.resetPush'], audiences);
-  const managePermissions = getApplicationPermissionNames(['roles.manage'], audiences);
+  const audiences = [
+    personalAccountId === auth.accountId ? "public" : "managed",
+  ] as const;
+  const viewPermissions = getApplicationPermissionNames(
+    ["roles.view", "roles.manage", "roles.resetPush"],
+    audiences,
+  );
+  const managePermissions = getApplicationPermissionNames(
+    ["roles.manage"],
+    audiences,
+  );
   const grants = await prisma.accessApplication.findMany({
     where: {
       member: { individualProfile: { accountId: auth.accountId } },
@@ -1907,63 +2323,141 @@ export async function getAppPermissionSourceSettings(appId: string) {
   const manageable = new Set<string>();
   for (const grant of grants) {
     const names = applicationRolePermissions(grant.role);
-    if (viewPermissions.some((name) => names.includes(name))) viewable.add(grant.applicationId);
-    if (managePermissions.some((name) => names.includes(name))) manageable.add(grant.applicationId);
+    if (viewPermissions.some((name) => names.includes(name)))
+      viewable.add(grant.applicationId);
+    if (managePermissions.some((name) => names.includes(name)))
+      manageable.add(grant.applicationId);
   }
   return {
     ...app,
-    applications: candidates.filter((candidate) =>
-      (isRootViewer || viewable.has(candidate.id)) && (isRootManager || manageable.has(candidate.id)),
+    applications: candidates.filter(
+      (candidate) =>
+        (isRootViewer || viewable.has(candidate.id)) &&
+        (isRootManager || manageable.has(candidate.id)),
     ),
   };
 }
 
-export async function updateAppPermissionSource(appId: string, sourceId: string | null) {
+export async function updateAppPermissionSource(
+  appId: string,
+  sourceId: string | null,
+) {
   const auth = await assertCanManageAuthz(appId, true);
-  if ('error' in auth) return { success: false, error: auth.error };
-  if (sourceId === appId) return { success: false, error: 'An application cannot use itself as a permission source.' };
-  if (sourceId && 'error' in await assertCanManageAuthz(sourceId, true)) {
-    return { success: false, error: 'You must be allowed to manage permissions in the source application.' };
+  if ("error" in auth) return { success: false, error: auth.error };
+  if (sourceId === appId)
+    return {
+      success: false,
+      error: "An application cannot use itself as a permission source.",
+    };
+  if (sourceId && "error" in (await assertCanManageAuthz(sourceId, true))) {
+    return {
+      success: false,
+      error:
+        "You must be allowed to manage permissions in the source application.",
+    };
   }
   try {
-    await prisma.$transaction(async (tx) => {
-      const app = await tx.application.findUniqueOrThrow({ where: { id: appId } });
-      if (sourceId) {
-        const source = await tx.application.findUniqueOrThrow({ where: { id: sourceId } });
-        if (source.usePermissionFrom) throw new Error('Choose an application that defines its own permissions.');
-      }
-      if (app.usePermissionFrom === sourceId) return;
-      if (await tx.application.count({ where: { usePermissionFrom: appId } })) {
-        throw new Error('Other applications use these permissions. Disconnect them before changing this source.');
-      }
-      const definitions = await tx.permission.findMany({ where: { appId: sourceId ?? appId }, select: { id: true, name: true } });
-      const byName = new Map(definitions.map((item) => [item.name, item.id]));
-      const roles = await tx.role.findMany({ where: { appId }, select: { id: true, permissions: true, permissionMappings: { select: { permission: { select: { name: true } } } } } });
-      await tx.application.update({ where: { id: appId }, data: { usePermissionFrom: sourceId } });
-      for (const role of roles) {
-        const names = Array.from(new Set([
-          ...role.permissionMappings.map((mapping) => mapping.permission.name),
-          ...(Array.isArray(role.permissions) ? role.permissions.filter((name): name is string => typeof name === 'string') : []),
-        ]));
-        const missing = names.filter((name) => !byName.has(name));
-        if (missing.length) throw new Error(`The selected permission set is missing permissions used by existing roles: ${missing.join(', ')}.`);
-        const ids = names.map((name) => byName.get(name)!);
-        const record = await loadManagedRoleRecord(tx, { roleId: role.id, appId });
-        if (!record) throw new Error('Role not found.');
-        const selectionError = await validateRolePermissionSelection(tx, appId, ids, {
-          scopeFor: getRoleScopeFor(record),
-          scopeLevel: formatRoleScopeLevel(typeof record.scopeLevel === 'string' ? record.scopeLevel : null, record.acquisitionType, record.approvalPolicy),
+    await prisma.$transaction(
+      async (tx) => {
+        const app = await tx.application.findUniqueOrThrow({
+          where: { id: appId },
         });
-        if (selectionError) throw new Error(selectionError);
-        await syncRolePermissionMappings(tx, role.id, ids);
-        await syncRolePermissionsDenormalized(tx, role.id);
-        await tx.role.update({ where: { id: role.id }, data: { pushed: false } });
-      }
-    }, { isolationLevel: 'Serializable' });
-    revalidatePath(`/application/${appId}`, 'layout');
+        if (sourceId) {
+          const source = await tx.application.findUniqueOrThrow({
+            where: { id: sourceId },
+          });
+          if (source.usePermissionFrom)
+            throw new Error(
+              "Choose an application that defines its own permissions.",
+            );
+        }
+        if (app.usePermissionFrom === sourceId) return;
+        if (
+          await tx.application.count({ where: { usePermissionFrom: appId } })
+        ) {
+          throw new Error(
+            "Other applications use these permissions. Disconnect them before changing this source.",
+          );
+        }
+        const definitions = await tx.permission.findMany({
+          where: { appId: sourceId ?? appId },
+          select: { id: true, name: true },
+        });
+        const byName = new Map(definitions.map((item) => [item.name, item.id]));
+        const roles = await tx.role.findMany({
+          where: { appId },
+          select: {
+            id: true,
+            permissions: true,
+            permissionMappings: {
+              select: { permission: { select: { name: true } } },
+            },
+          },
+        });
+        await tx.application.update({
+          where: { id: appId },
+          data: { usePermissionFrom: sourceId },
+        });
+        for (const role of roles) {
+          const names = Array.from(
+            new Set([
+              ...role.permissionMappings.map(
+                (mapping) => mapping.permission.name,
+              ),
+              ...(Array.isArray(role.permissions)
+                ? role.permissions.filter(
+                    (name): name is string => typeof name === "string",
+                  )
+                : []),
+            ]),
+          );
+          const missing = names.filter((name) => !byName.has(name));
+          if (missing.length)
+            throw new Error(
+              `The selected permission set is missing permissions used by existing roles: ${missing.join(", ")}.`,
+            );
+          const ids = names.map((name) => byName.get(name)!);
+          const record = await loadManagedRoleRecord(tx, {
+            roleId: role.id,
+            appId,
+          });
+          if (!record) throw new Error("Role not found.");
+          const selectionError = await validateRolePermissionSelection(
+            tx,
+            appId,
+            ids,
+            {
+              scopeFor: getRoleScopeFor(record),
+              scopeLevel: formatRoleScopeLevel(
+                typeof record.scopeLevel === "string"
+                  ? record.scopeLevel
+                  : null,
+                record.acquisitionType,
+                record.approvalPolicy,
+              ),
+            },
+          );
+          if (selectionError) throw new Error(selectionError);
+          await syncRolePermissionMappings(tx, role.id, ids);
+          await syncRolePermissionsDenormalized(tx, role.id);
+          await tx.role.update({
+            where: { id: role.id },
+            data: { pushed: false },
+          });
+        }
+      },
+      { isolationLevel: "Serializable" },
+    );
+    revalidatePath(`/application/${appId}`, "layout");
     return { success: true };
   } catch (error) {
-    await logError('database', error, `updateAppPermissionSource:${appId}`);
-    return { success: false, error: error instanceof Error ? error.message : 'Could not update permission source.' };
+    await logError("database", error, `updateAppPermissionSource:${appId}`);
+    return {
+      success: false,
+      error:
+        error instanceof Error
+          ? error.message
+          : "Could not update permission source.",
+    };
   }
 }

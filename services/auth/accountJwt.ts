@@ -11,11 +11,11 @@
  *   GET /account/bridge/api.v1/accounts         — all accessible accounts with permissions
  */
 
-import jwt from 'jsonwebtoken';
-import prisma from '@neup/core/database/prisma';
-import { logError } from '@/services/error-logger';
-import { getApplicationDefaultRoleId } from '@/services/applications/default-role';
-import { normalizeApplicationId } from '@/services/applications/identifiers';
+import jwt from "jsonwebtoken";
+import prisma from "@neup/core/database/prisma";
+import { logError } from "@/services/error-logger";
+import { getApplicationDefaultRoleId } from "@/services/applications/default-role";
+import { normalizeApplicationId } from "@/services/applications/identifiers";
 
 /*
 ::neup.documentation::account-jwt-service
@@ -44,14 +44,17 @@ The service validates the session triplet, ensures the account-to-app connection
 
 /** What's inside the JWT — minimal by design. */
 export type AccountJwtPayload = {
-  cid: string;   // Connection.id
+  cid: string; // Connection.id
   iat?: number;
   exp?: number;
 };
 
 export type IssueTokenResult =
   | { status: 200; body: { success: true; token: string; exp: number } }
-  | { status: 400 | 401 | 404 | 500; body: { success: false; error: string; error_description?: string } };
+  | {
+      status: 400 | 401 | 404 | 500;
+      body: { success: false; error: string; error_description?: string };
+    };
 
 // ---------------------------------------------------------------------------
 // Token lifetime
@@ -72,7 +75,11 @@ async function resolveAppSecret(appId: string): Promise<string | null> {
   return app?.appSecret ?? null;
 }
 
-async function validateSession(aid: string, sid: string, skey: string): Promise<boolean> {
+async function validateSession(
+  aid: string,
+  sid: string,
+  skey: string,
+): Promise<boolean> {
   const session = await prisma.authnSession.findUnique({
     where: { id: sid },
     select: { accountId: true, key: true, validTill: true },
@@ -137,8 +144,8 @@ export async function issueAccountToken(input: {
       status: 400,
       body: {
         success: false,
-        error: 'invalid_request',
-        error_description: 'aid, sid, skey, and appId are all required',
+        error: "invalid_request",
+        error_description: "aid, sid, skey, and appId are all required",
       },
     };
   }
@@ -151,8 +158,9 @@ export async function issueAccountToken(input: {
         status: 401,
         body: {
           success: false,
-          error: 'invalid_session',
-          error_description: 'Session not found, expired, or credentials do not match',
+          error: "invalid_session",
+          error_description:
+            "Session not found, expired, or credentials do not match",
         },
       };
     }
@@ -164,8 +172,9 @@ export async function issueAccountToken(input: {
         status: 404,
         body: {
           success: false,
-          error: 'app_not_found',
-          error_description: 'Application not found or has no secret configured',
+          error: "app_not_found",
+          error_description:
+            "Application not found or has no secret configured",
         },
       };
     }
@@ -179,18 +188,20 @@ export async function issueAccountToken(input: {
         status: 404,
         body: {
           success: false,
-          error: 'account_not_found',
-          error_description: 'Account not found',
+          error: "account_not_found",
+          error_description: "Account not found",
         },
       };
     }
 
     // 3. Ensure Connection exists — get its ID
-    const defaultRoleId = await getApplicationDefaultRoleId(appId, { accountType: account.accountType });
+    const defaultRoleId = await getApplicationDefaultRoleId(appId, {
+      accountType: account.accountType,
+    });
     const connection = await prisma.connection.upsert({
       where: { accountId_appId: { accountId: aid, appId } },
       update: {},
-      create: { accountId: aid, appId, status: 'active' },
+      create: { accountId: aid, appId, status: "active" },
       select: { id: true },
     });
 
@@ -199,11 +210,14 @@ export async function issueAccountToken(input: {
     const exp = iat + TOKEN_TTL_SECONDS;
 
     const payload: AccountJwtPayload = { cid: connection.id, iat, exp };
-    const token = jwt.sign(payload, appSecret, { algorithm: 'HS256' });
+    const token = jwt.sign(payload, appSecret, { algorithm: "HS256" });
 
     return { status: 200, body: { success: true, token, exp } };
   } catch (error) {
-    await logError('auth', error, `issueAccountToken:${aid}:${appId}`);
-    return { status: 500, body: { success: false, error: 'internal_server_error' } };
+    await logError("auth", error, `issueAccountToken:${aid}:${appId}`);
+    return {
+      status: 500,
+      body: { success: false, error: "internal_server_error" },
+    };
   }
 }

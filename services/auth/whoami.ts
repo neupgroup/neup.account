@@ -1,6 +1,9 @@
-import prisma from '@neup/core/database/prisma';
-import { logError } from '@/services/error-logger';
-import { extractGenderFromDetails, resolveDisplayImage } from '@/inapp/display-image';
+import prisma from "@neup/core/database/prisma";
+import { logError } from "@/services/error-logger";
+import {
+  extractGenderFromDetails,
+  resolveDisplayImage,
+} from "@/inapp/display-image";
 
 /*
 ::neup.documentation::whoami-service
@@ -75,7 +78,10 @@ export async function resolveWhoAmI(input: {
   if (!accountId || !sessionId || !sessionKey) {
     return {
       status: 401,
-      body: { error: 'unauthorized', error_description: 'Missing session credentials' },
+      body: {
+        error: "unauthorized",
+        error_description: "Missing session credentials",
+      },
     };
   }
 
@@ -94,7 +100,10 @@ export async function resolveWhoAmI(input: {
     ) {
       return {
         status: 401,
-        body: { error: 'unauthorized', error_description: 'Invalid or expired session' },
+        body: {
+          error: "unauthorized",
+          error_description: "Invalid or expired session",
+        },
       };
     }
 
@@ -109,7 +118,9 @@ export async function resolveWhoAmI(input: {
         accountType: true,
         details: true,
         neupIds: { where: { isPrimary: true }, take: 1, select: { id: true } },
-        individualProfile: { select: { firstName: true, lastName: true, details: true } },
+        individualProfile: {
+          select: { firstName: true, lastName: true, details: true },
+        },
         brandProfile: { select: { brandName: true } },
       },
     });
@@ -117,20 +128,26 @@ export async function resolveWhoAmI(input: {
     if (!account) {
       return {
         status: 401,
-        body: { error: 'unauthorized', error_description: 'Account not found' },
+        body: { error: "unauthorized", error_description: "Account not found" },
       };
     }
 
     // Check for active block
     const details = account.details as Record<string, any> | null;
-    const block = details?.block as { is_permanent?: boolean; until?: string | Date } | null;
-    if (account.status === 'blocked' && block) {
+    const block = details?.block as {
+      is_permanent?: boolean;
+      until?: string | Date;
+    } | null;
+    if (account.status === "blocked" && block) {
       const isPermanent = block.is_permanent;
       const isTemporary = block.until && new Date(block.until) > new Date();
       if (isPermanent || isTemporary) {
         return {
           status: 403,
-          body: { error: 'account_blocked', error_description: 'This account is currently blocked' },
+          body: {
+            error: "account_blocked",
+            error_description: "This account is currently blocked",
+          },
         };
       }
     }
@@ -139,9 +156,12 @@ export async function resolveWhoAmI(input: {
     const displayName =
       account.brandProfile?.brandName ||
       account.displayName ||
-      [account.individualProfile?.firstName, account.individualProfile?.lastName]
+      [
+        account.individualProfile?.firstName,
+        account.individualProfile?.lastName,
+      ]
         .filter(Boolean)
-        .join(' ') ||
+        .join(" ") ||
       null;
     const gender = extractGenderFromDetails({
       accountDetails: account.details,
@@ -165,10 +185,13 @@ export async function resolveWhoAmI(input: {
       },
     };
   } catch (error) {
-    await logError('auth', error, 'resolve_whoami');
+    await logError("auth", error, "resolve_whoami");
     return {
       status: 500,
-      body: { error: 'internal_server_error', error_description: 'An unexpected error occurred' },
+      body: {
+        error: "internal_server_error",
+        error_description: "An unexpected error occurred",
+      },
     };
   }
 }

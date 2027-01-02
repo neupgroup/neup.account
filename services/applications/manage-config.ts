@@ -1,19 +1,26 @@
-import { isIP } from 'node:net';
-import { revalidatePath } from 'next/cache';
-import { notFound } from 'next/navigation';
-import { z } from 'zod';
-import { permission } from '@neup/logica/permission';
-import { Prisma } from '@neup/core/database/prisma';
-import prisma from '@neup/core/database/prisma';
-import { getAccountSelectorContext } from '@/services/account/accountSelector';
-import { getActiveAccountId, getPersonalAccountId } from '@/services/account/verify';
-import { ACCESS_APPLICATION_VIEW_PERMISSIONS } from '@/inapp/permissions/access-view-permissions';
-import { checkPermissions } from '@/services/user';
-import { logError } from '@/services/error-logger';
-import { dispatchAccountUpdatedEvent } from '@/services/applications/account-update-events';
-import { logActivity } from '@/services/activity/log';
-import { activityAction } from '@/services/activity/format';
-import { activeAccessWhere, cleanupExpiredAccessModel, ensureAccessGrant } from '@/services/access-model';
+import { isIP } from "node:net";
+import { revalidatePath } from "next/cache";
+import { notFound } from "next/navigation";
+import { z } from "zod";
+import { permission } from "@neup/logica/permission";
+import { Prisma } from "@neup/core/database/prisma";
+import prisma from "@neup/core/database/prisma";
+import { getAccountSelectorContext } from "@/services/account/accountSelector";
+import {
+  getActiveAccountId,
+  getPersonalAccountId,
+} from "@/services/account/verify";
+import { ACCESS_APPLICATION_VIEW_PERMISSIONS } from "@/inapp/permissions/access-view-permissions";
+import { checkPermissions } from "@/services/user";
+import { logError } from "@/services/error-logger";
+import { dispatchAccountUpdatedEvent } from "@/services/applications/account-update-events";
+import { logActivity } from "@/services/activity/log";
+import { activityAction } from "@/services/activity/format";
+import {
+  activeAccessWhere,
+  cleanupExpiredAccessModel,
+  ensureAccessGrant,
+} from "@/services/access-model";
 import {
   APPLICATION_PUBLIC_MANAGED_AND_ROOT_PERMISSION_DEFINITIONS,
   APPLICATION_SYSTEM_OWNER_PERMISSION_DEFINITIONS,
@@ -37,18 +44,18 @@ import {
   getApplicationPermissionNames,
   type ApplicationPermissionBase,
   type ApplicationPermissionAudience,
-} from '@/services/applications/permission-definitions';
+} from "@/services/applications/permission-definitions";
 import {
   getRoleAccessFlags,
   isRoleDirectlyAssignable,
   roleRequestTarget,
-} from '@/services/role-scopes';
+} from "@/services/role-scopes";
 import {
   deriveLegacyRoleScopesFromPolicy,
   normalizeAuthzScopeFor,
   normalizeSingleAuthzScopeLevel,
   roleMatchesAssignmentModesPolicy,
-} from '@/services/applications/authz-scope-policy';
+} from "@/services/applications/authz-scope-policy";
 import {
   revalidateApplicationConfigRoutes,
   revalidateApplicationDetailRoutes,
@@ -56,7 +63,7 @@ import {
   revalidateApplicationLogsRoutes,
   revalidateApplicationRequestsRoutes,
   revalidateApplicationUsersRoutes,
-} from '@/services/applications/revalidate-routes';
+} from "@/services/applications/revalidate-routes";
 import {
   applicationAccessFields,
   applicationResponseFields,
@@ -69,7 +76,7 @@ import {
   type ApplicationDetailsV2,
   applicationPartyValues,
   type ApplicationParty,
-} from '@/services/applications/types';
+} from "@/services/applications/types";
 import {
   buildApplicationId,
   camelCaseApplicationIdSegment,
@@ -78,13 +85,16 @@ import {
   isValidApplicationIdSegment,
   normalizeApplicationIdSegment,
   normalizeApplicationIdPrefix,
-} from '@/services/applications/identifiers';
+} from "@/services/applications/identifiers";
 import {
   extractApplicationAuthzConfig,
   normalizeApplicationAuthzDefinitions,
   type ApplicationAuthzConfig,
-} from '@/services/applications/authz-config';
-import { extractGenderFromDetails, resolveDisplayImage } from '@/inapp/display-image';
+} from "@/services/applications/authz-config";
+import {
+  extractGenderFromDetails,
+  resolveDisplayImage,
+} from "@/inapp/display-image";
 import {
   APPLICATION_MUTATION_BASES,
   APPLICATION_VIEW_BASES,
@@ -106,7 +116,7 @@ import {
   resolveApplicationAccessForAccount,
   responseAccessSet,
   tokenFieldSet,
-} from '@/services/applications/manage-shared';
+} from "@/services/applications/manage-shared";
 import {
   canCurrentAccountClearApplicationDevLogs,
   canCurrentAccountDeleteApplication,
@@ -122,24 +132,43 @@ import {
   canCurrentAccountViewApplicationLogs,
   canCurrentAccountViewApplicationRoles,
   canCurrentAccountViewApplicationUsers,
-} from '@/services/applications/manage-permissions';
+} from "@/services/applications/manage-permissions";
 
 const updateAppEditSchema = z.object({
   appId: z.string().min(1),
-  name: z.string().trim().min(1, 'Name is required.').max(120, 'Name must be 120 characters or fewer.'),
-  description: z.string().trim().max(1000, 'Description must be 1000 characters or fewer.').optional().or(z.literal('')),
-  icon: z.string().trim().max(50).optional().or(z.literal('')),
+  name: z
+    .string()
+    .trim()
+    .min(1, "Name is required.")
+    .max(120, "Name must be 120 characters or fewer."),
+  description: z
+    .string()
+    .trim()
+    .max(1000, "Description must be 1000 characters or fewer.")
+    .optional()
+    .or(z.literal("")),
+  icon: z.string().trim().max(50).optional().or(z.literal("")),
   website: z
     .string()
     .trim()
-    .max(500, 'Website must be 500 characters or fewer.')
+    .max(500, "Website must be 500 characters or fewer.")
     .refine(
-      (val) => !val || val === '' || (() => { try { new URL(val); return true; } catch { return false; } })(),
-      { message: 'Website must be a valid URL.' },
+      (val) =>
+        !val ||
+        val === "" ||
+        (() => {
+          try {
+            new URL(val);
+            return true;
+          } catch {
+            return false;
+          }
+        })(),
+      { message: "Website must be a valid URL." },
     )
     .optional()
-    .or(z.literal('')),
-  status: z.enum(['development', 'active', 'hold', 'blocked']),
+    .or(z.literal("")),
+  status: z.enum(["development", "active", "hold", "blocked"]),
 });
 
 /**
@@ -149,15 +178,21 @@ const updateAppEditSchema = z.object({
  */
 export async function updateAppEdit(
   input: z.infer<typeof updateAppEditSchema>,
-): Promise<{ success: boolean; error?: string; fieldErrors?: Record<string, string> }> {
+): Promise<{
+  success: boolean;
+  error?: string;
+  fieldErrors?: Record<string, string>;
+}> {
   const accountId = await getActiveAccountId();
-  if (!accountId) return { success: false, error: 'Not signed in.' };
+  if (!accountId) return { success: false, error: "Not signed in." };
 
   const parsed = updateAppEditSchema.safeParse(input);
   if (!parsed.success) {
     const fieldErrors: Record<string, string> = {};
-    for (const [field, messages] of Object.entries(parsed.error.flatten().fieldErrors)) {
-      fieldErrors[field] = messages?.[0] ?? 'Invalid value.';
+    for (const [field, messages] of Object.entries(
+      parsed.error.flatten().fieldErrors,
+    )) {
+      fieldErrors[field] = messages?.[0] ?? "Invalid value.";
     }
     return { success: false, fieldErrors };
   }
@@ -165,7 +200,11 @@ export async function updateAppEdit(
   const { appId, name, description, icon, website, status } = parsed.data;
 
   const canEdit = await canCurrentAccountEditApplicationBasics(appId);
-  if (!canEdit) return { success: false, error: 'You do not have permission to edit this application.' };
+  if (!canEdit)
+    return {
+      success: false,
+      error: "You do not have permission to edit this application.",
+    };
 
   try {
     await prisma.application.update({
@@ -181,8 +220,8 @@ export async function updateAppEdit(
     revalidateApplicationEditRoutes(appId);
     return { success: true };
   } catch (error) {
-    await logError('database', error, `updateAppEdit:${appId}`);
-    return { success: false, error: 'Failed to save. Please try again.' };
+    await logError("database", error, `updateAppEdit:${appId}`);
+    return { success: false, error: "Failed to save. Please try again." };
   }
 }
 
@@ -192,28 +231,40 @@ export async function updateAppEdit(
 
 const saveAppConfigSchema = z.object({
   appId: z.string().min(1),
-  secretKey: z.string().min(16, 'Secret must be at least 16 characters.').optional().or(z.literal('')),
+  secretKey: z
+    .string()
+    .min(16, "Secret must be at least 16 characters.")
+    .optional()
+    .or(z.literal("")),
   access: z.array(z.enum(applicationAccessFields)).default([]),
-  party: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]).default(1),
+  party: z
+    .union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)])
+    .default(1),
   allowDevMode: z.boolean().optional().default(false),
   allowDevIpMode: z.boolean().optional().default(false),
   definedScopes: z.array(applicationAuthzDefinitionTupleSchema).default([]),
   allowMultipleDefinedScopes: z.boolean().optional().default(false),
-  applicableForDefinitions: z.array(applicationAuthzDefinitionTupleSchema).default([]),
+  applicableForDefinitions: z
+    .array(applicationAuthzDefinitionTupleSchema)
+    .default([]),
 });
 
 function enforcePartyFieldRules(
   party: ApplicationParty,
   fields: ApplicationAccessField[],
 ): ApplicationAccessField[] {
-  const normalized = fields.filter((field, idx) => fields.indexOf(field) === idx);
+  const normalized = fields.filter(
+    (field, idx) => fields.indexOf(field) === idx,
+  );
   if (party === 0 || party === 1) {
     return normalized;
   }
   if (party === 2) {
-    return normalized.filter((field) => field !== 'accountId');
+    return normalized.filter((field) => field !== "accountId");
   }
-  return normalized.filter((field) => field !== 'accountId' && field !== 'neupid');
+  return normalized.filter(
+    (field) => field !== "accountId" && field !== "neupid",
+  );
 }
 
 /**
@@ -224,15 +275,21 @@ function enforcePartyFieldRules(
  */
 export async function saveAppConfig(
   input: z.infer<typeof saveAppConfigSchema>,
-): Promise<{ success: boolean; error?: string; fieldErrors?: Record<string, string> }> {
+): Promise<{
+  success: boolean;
+  error?: string;
+  fieldErrors?: Record<string, string>;
+}> {
   const accountId = await getActiveAccountId();
-  if (!accountId) return { success: false, error: 'Not signed in.' };
+  if (!accountId) return { success: false, error: "Not signed in." };
 
   const parsed = saveAppConfigSchema.safeParse(input);
   if (!parsed.success) {
     const fieldErrors: Record<string, string> = {};
-    for (const [field, messages] of Object.entries(parsed.error.flatten().fieldErrors)) {
-      fieldErrors[field] = messages?.[0] ?? 'Invalid value.';
+    for (const [field, messages] of Object.entries(
+      parsed.error.flatten().fieldErrors,
+    )) {
+      fieldErrors[field] = messages?.[0] ?? "Invalid value.";
     }
     return { success: false, fieldErrors };
   }
@@ -253,11 +310,17 @@ export async function saveAppConfig(
     access.filter((field) => responseAccessSet.has(field)),
   );
   const fixedTokenFields: ApplicationAccessField[] = [];
-  const normalizedDefinedScopes = normalizeApplicationAuthzDefinitions(definedScopes);
-  const normalizedApplicableForDefinitions = normalizeApplicationAuthzDefinitions(applicableForDefinitions);
+  const normalizedDefinedScopes =
+    normalizeApplicationAuthzDefinitions(definedScopes);
+  const normalizedApplicableForDefinitions =
+    normalizeApplicationAuthzDefinitions(applicableForDefinitions);
 
   const canEdit = await canCurrentAccountUpdateApplicationConfig(appId);
-  if (!canEdit) return { success: false, error: 'You do not have permission to configure this application.' };
+  if (!canEdit)
+    return {
+      success: false,
+      error: "You do not have permission to configure this application.",
+    };
 
   try {
     const existing = await prisma.application.findUnique({
@@ -266,7 +329,7 @@ export async function saveAppConfig(
     });
 
     const existingDetails =
-      existing?.details && typeof existing.details === 'object'
+      existing?.details && typeof existing.details === "object"
         ? (existing.details as Record<string, unknown>)
         : {};
 
@@ -298,8 +361,8 @@ export async function saveAppConfig(
     revalidateApplicationConfigRoutes(appId);
     return { success: true };
   } catch (error) {
-    await logError('database', error, `saveAppConfig:${appId}`);
-    return { success: false, error: 'Failed to save configuration.' };
+    await logError("database", error, `saveAppConfig:${appId}`);
+    return { success: false, error: "Failed to save configuration." };
   }
 }
 
@@ -319,9 +382,9 @@ export async function getAppConfigData(appId: string): Promise<{
   roleUpdateWebhookUrl: string | null;
   allowDevMode: boolean;
   allowDevIpMode: boolean;
-  definedScopes: ApplicationAuthzConfig['definedScopes'];
+  definedScopes: ApplicationAuthzConfig["definedScopes"];
   allowMultipleDefinedScopes: boolean;
-  applicableForDefinitions: ApplicationAuthzConfig['applicableForDefinitions'];
+  applicableForDefinitions: ApplicationAuthzConfig["applicableForDefinitions"];
   status: string;
 } | null> {
   const accountId = await getActiveAccountId();
@@ -331,42 +394,60 @@ export async function getAppConfigData(appId: string): Promise<{
   if (!canEdit) return null;
 
   try {
-    const [app, originRows, serverIpRows, accountUpdateWebhookRecord, roleUpdateWebhookRecord] = await Promise.all([
+    const [
+      app,
+      originRows,
+      serverIpRows,
+      accountUpdateWebhookRecord,
+      roleUpdateWebhookRecord,
+    ] = await Promise.all([
       prisma.application.findUnique({
         where: { id: appId },
-        select: { appSecret: true, responseFields: true, tokenFields: true, party: true, details: true, status: true },
+        select: {
+          appSecret: true,
+          responseFields: true,
+          tokenFields: true,
+          party: true,
+          details: true,
+          status: true,
+        },
       }),
       prisma.applicationBridge.findMany({
-        where: { appId, type: 'silentSsoOrigin' },
+        where: { appId, type: "silentSsoOrigin" },
         select: { id: true, value: true },
-        orderBy: { createdAt: 'asc' },
+        orderBy: { createdAt: "asc" },
       }),
       prisma.applicationBridge.findMany({
-        where: { appId, type: 'serverIp' },
+        where: { appId, type: "serverIp" },
         select: { id: true, value: true },
-        orderBy: { createdAt: 'asc' },
+        orderBy: { createdAt: "asc" },
       }),
       prisma.applicationBridge.findFirst({
-        where: { appId, type: 'accountUpdateWebhook' },
+        where: { appId, type: "accountUpdateWebhook" },
         select: { value: true },
       }),
       prisma.applicationBridge.findFirst({
-        where: { appId, type: 'roleUpdateWebhook' },
+        where: { appId, type: "roleUpdateWebhook" },
         select: { value: true },
       }),
     ]);
 
     if (!app) return null;
 
-    const legacyDetails = app.details && typeof app.details === 'object'
-      ? (app.details as Record<string, unknown>)
-      : {};
+    const legacyDetails =
+      app.details && typeof app.details === "object"
+        ? (app.details as Record<string, unknown>)
+        : {};
     const authzConfig = extractApplicationAuthzConfig(app.details);
 
     const responseFieldSource =
-      app.responseFields.length > 0 ? app.responseFields : (legacyDetails as any).access ?? [];
+      app.responseFields.length > 0
+        ? app.responseFields
+        : ((legacyDetails as any).access ?? []);
     const tokenFieldSource =
-      app.tokenFields.length > 0 ? app.tokenFields : (legacyDetails as any).token_fields ?? [];
+      app.tokenFields.length > 0
+        ? app.tokenFields
+        : ((legacyDetails as any).token_fields ?? []);
     const allowDevMode = Boolean((legacyDetails as any).allowDevMode);
     const allowDevIpMode = Boolean((legacyDetails as any).allowDevIpMode);
     const party = applicationPartyValues.includes(app.party as ApplicationParty)
@@ -377,11 +458,15 @@ export async function getAppConfigData(appId: string): Promise<{
       hasSecretKey: Boolean(app.appSecret),
       access: enforcePartyFieldRules(
         party,
-        normalizeAccess(responseFieldSource).filter((field) => responseAccessSet.has(field)),
+        normalizeAccess(responseFieldSource).filter((field) =>
+          responseAccessSet.has(field),
+        ),
       ),
       tokenFields: enforcePartyFieldRules(
         party,
-        normalizeAccess(tokenFieldSource).filter((field) => tokenFieldSet.has(field)),
+        normalizeAccess(tokenFieldSource).filter((field) =>
+          tokenFieldSet.has(field),
+        ),
       ),
       party,
       silentSsoOrigins: originRows,
@@ -393,15 +478,17 @@ export async function getAppConfigData(appId: string): Promise<{
       definedScopes: authzConfig.definedScopes,
       allowMultipleDefinedScopes: authzConfig.allowMultipleDefinedScopes,
       applicableForDefinitions: authzConfig.applicableForDefinitions,
-      status: app.status ?? 'development',
+      status: app.status ?? "development",
     };
   } catch (error) {
-    await logError('database', error, `getAppConfigData:${appId}`);
+    await logError("database", error, `getAppConfigData:${appId}`);
     return null;
   }
 }
 
-export async function getApplicationAuthzConfig(appId: string): Promise<ApplicationAuthzConfig | null> {
+export async function getApplicationAuthzConfig(
+  appId: string,
+): Promise<ApplicationAuthzConfig | null> {
   const accountId = await getActiveAccountId();
   if (!accountId) return null;
 
@@ -417,7 +504,7 @@ export async function getApplicationAuthzConfig(appId: string): Promise<Applicat
     if (!app) return null;
     return extractApplicationAuthzConfig(app.details);
   } catch (error) {
-    await logError('database', error, `getApplicationAuthzConfig:${appId}`);
+    await logError("database", error, `getApplicationAuthzConfig:${appId}`);
     return null;
   }
 }
@@ -427,32 +514,36 @@ export async function saveAccountUpdateWebhookUrl(input: {
   url: string;
 }): Promise<{ success: boolean; error?: string }> {
   const accountId = await getActiveAccountId();
-  if (!accountId) return { success: false, error: 'Not signed in.' };
+  if (!accountId) return { success: false, error: "Not signed in." };
 
   const canEdit = await canCurrentAccountUpdateApplicationConfig(input.appId);
-  if (!canEdit) return { success: false, error: 'You do not have permission to configure this application.' };
+  if (!canEdit)
+    return {
+      success: false,
+      error: "You do not have permission to configure this application.",
+    };
 
   const url = input.url.trim();
 
   if (url) {
     try {
       const parsed = new URL(url);
-      if (parsed.protocol !== 'https:') {
-        return { success: false, error: 'Webhook URL must use HTTPS.' };
+      if (parsed.protocol !== "https:") {
+        return { success: false, error: "Webhook URL must use HTTPS." };
       }
     } catch {
-      return { success: false, error: 'Invalid webhook URL.' };
+      return { success: false, error: "Invalid webhook URL." };
     }
   }
 
   try {
     if (!url) {
       await prisma.applicationBridge.deleteMany({
-        where: { appId: input.appId, type: 'accountUpdateWebhook' },
+        where: { appId: input.appId, type: "accountUpdateWebhook" },
       });
     } else {
       const existing = await prisma.applicationBridge.findFirst({
-        where: { appId: input.appId, type: 'accountUpdateWebhook' },
+        where: { appId: input.appId, type: "accountUpdateWebhook" },
         select: { id: true },
       });
 
@@ -463,7 +554,11 @@ export async function saveAccountUpdateWebhookUrl(input: {
         });
       } else {
         await prisma.applicationBridge.create({
-          data: { appId: input.appId, type: 'accountUpdateWebhook', value: url },
+          data: {
+            appId: input.appId,
+            type: "accountUpdateWebhook",
+            value: url,
+          },
         });
       }
     }
@@ -471,8 +566,12 @@ export async function saveAccountUpdateWebhookUrl(input: {
     revalidateApplicationConfigRoutes(input.appId);
     return { success: true };
   } catch (error) {
-    await logError('database', error, `saveAccountUpdateWebhookUrl:${input.appId}`);
-    return { success: false, error: 'Failed to save webhook URL.' };
+    await logError(
+      "database",
+      error,
+      `saveAccountUpdateWebhookUrl:${input.appId}`,
+    );
+    return { success: false, error: "Failed to save webhook URL." };
   }
 }
 
@@ -481,32 +580,36 @@ export async function saveRoleUpdateWebhookUrl(input: {
   url: string;
 }): Promise<{ success: boolean; error?: string }> {
   const accountId = await getActiveAccountId();
-  if (!accountId) return { success: false, error: 'Not signed in.' };
+  if (!accountId) return { success: false, error: "Not signed in." };
 
   const canEdit = await canCurrentAccountUpdateApplicationConfig(input.appId);
-  if (!canEdit) return { success: false, error: 'You do not have permission to configure this application.' };
+  if (!canEdit)
+    return {
+      success: false,
+      error: "You do not have permission to configure this application.",
+    };
 
   const url = input.url.trim();
 
   if (url) {
     try {
       const parsed = new URL(url);
-      if (parsed.protocol !== 'https:') {
-        return { success: false, error: 'Webhook URL must use HTTPS.' };
+      if (parsed.protocol !== "https:") {
+        return { success: false, error: "Webhook URL must use HTTPS." };
       }
     } catch {
-      return { success: false, error: 'Invalid webhook URL.' };
+      return { success: false, error: "Invalid webhook URL." };
     }
   }
 
   try {
     if (!url) {
       await prisma.applicationBridge.deleteMany({
-        where: { appId: input.appId, type: 'roleUpdateWebhook' },
+        where: { appId: input.appId, type: "roleUpdateWebhook" },
       });
     } else {
       const existing = await prisma.applicationBridge.findFirst({
-        where: { appId: input.appId, type: 'roleUpdateWebhook' },
+        where: { appId: input.appId, type: "roleUpdateWebhook" },
         select: { id: true },
       });
 
@@ -517,7 +620,7 @@ export async function saveRoleUpdateWebhookUrl(input: {
         });
       } else {
         await prisma.applicationBridge.create({
-          data: { appId: input.appId, type: 'roleUpdateWebhook', value: url },
+          data: { appId: input.appId, type: "roleUpdateWebhook", value: url },
         });
       }
     }
@@ -525,7 +628,11 @@ export async function saveRoleUpdateWebhookUrl(input: {
     revalidateApplicationConfigRoutes(input.appId);
     return { success: true };
   } catch (error) {
-    await logError('database', error, `saveRoleUpdateWebhookUrl:${input.appId}`);
-    return { success: false, error: 'Failed to save webhook URL.' };
+    await logError(
+      "database",
+      error,
+      `saveRoleUpdateWebhookUrl:${input.appId}`,
+    );
+    return { success: false, error: "Failed to save webhook URL." };
   }
 }

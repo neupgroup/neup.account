@@ -1,23 +1,29 @@
-'use server';
+"use server";
 
-import { permission } from '@neup/logica/permission';
-import prisma from '@neup/core/database/prisma';
-import { Prisma } from '@neup/core/database/prisma';
-import { checkPermissions, getUserProfile } from '@/services/user';
-import { getPersonalAccountId, getActiveAccountId } from '@/services/account/verify';
-import { logError } from '@/services/error-logger';
-import { resolveNeupAccountPermissionCandidates } from '@/inapp/permissions/permission-catalog';
-import { roleMatchesAccountTypeScopePolicy, roleMatchesAssignmentModesPolicy } from '@/services/applications/authz-scope-policy';
+import { permission } from "@neup/logica/permission";
+import prisma from "@neup/core/database/prisma";
+import { Prisma } from "@neup/core/database/prisma";
+import { checkPermissions, getUserProfile } from "@/services/user";
+import {
+  getPersonalAccountId,
+  getActiveAccountId,
+} from "@/services/account/verify";
+import { logError } from "@/services/error-logger";
+import { resolveNeupAccountPermissionCandidates } from "@/inapp/permissions/permission-catalog";
+import {
+  roleMatchesAccountTypeScopePolicy,
+  roleMatchesAssignmentModesPolicy,
+} from "@/services/applications/authz-scope-policy";
 import {
   ACCESS_TEAM_ADD_PERMISSIONS,
   ACCESS_TEAM_REMOVE_PERMISSIONS,
-} from '@/inapp/permissions/access-view-permissions';
-import { resolveAccessProfileContext } from '@/services/account/access-profile-context';
-import { getGroupIdForAccount } from '@/services/group-lookup';
+} from "@/inapp/permissions/access-view-permissions";
+import { resolveAccessProfileContext } from "@/services/account/access-profile-context";
+import { getGroupIdForAccount } from "@/services/group-lookup";
 
 const servicePermissions = [
-  permission('access.team.add.self', 'for_individual', 'service'),
-  permission('access.team.remove.self', 'for_individual', 'service'),
+  permission("access.team.add.self", "for_individual", "service"),
+  permission("access.team.remove.self", "for_individual", "service"),
 ];
 
 function hasAllContextPermissions(
@@ -28,8 +34,11 @@ function hasAllContextPermissions(
 
   return requiredPermissions.every((requiredPermission) => {
     const candidates = new Set([
-      ...resolveNeupAccountPermissionCandidates(requiredPermission, 'managed'),
-      ...resolveNeupAccountPermissionCandidates(requiredPermission, 'selfOrRoot'),
+      ...resolveNeupAccountPermissionCandidates(requiredPermission, "managed"),
+      ...resolveNeupAccountPermissionCandidates(
+        requiredPermission,
+        "selfOrRoot",
+      ),
     ]);
 
     return Array.from(candidates).some((candidate) => granted.has(candidate));
@@ -69,15 +78,17 @@ export type DirectMemberNeupIdSuggestion = {
 };
 
 /** Returns the five closest individual-account NeupID matches for the typed fragment. */
-export async function suggestDirectMemberNeupIds(query: string): Promise<DirectMemberNeupIdSuggestion[]> {
+export async function suggestDirectMemberNeupIds(
+  query: string,
+): Promise<DirectMemberNeupIdSuggestion[]> {
   const normalized = query.trim().toLowerCase();
   if (normalized.length < 3) return [];
 
   try {
     const matches = await prisma.neupId.findMany({
       where: {
-        id: { contains: normalized, mode: 'insensitive' },
-        account: { accountType: 'individual' },
+        id: { contains: normalized, mode: "insensitive" },
+        account: { accountType: "individual" },
       },
       select: {
         id: true,
@@ -90,7 +101,7 @@ export async function suggestDirectMemberNeupIds(query: string): Promise<DirectM
           },
         },
       },
-      orderBy: { id: 'asc' },
+      orderBy: { id: "asc" },
     });
 
     const closestMatches = matches
@@ -99,7 +110,8 @@ export async function suggestDirectMemberNeupIds(query: string): Promise<DirectM
         const rightId = right.id.toLowerCase();
         const leftStartsWithQuery = leftId.startsWith(normalized);
         const rightStartsWithQuery = rightId.startsWith(normalized);
-        if (leftStartsWithQuery !== rightStartsWithQuery) return leftStartsWithQuery ? -1 : 1;
+        if (leftStartsWithQuery !== rightStartsWithQuery)
+          return leftStartsWithQuery ? -1 : 1;
 
         const leftIndex = leftId.indexOf(normalized);
         const rightIndex = rightId.indexOf(normalized);
@@ -111,20 +123,33 @@ export async function suggestDirectMemberNeupIds(query: string): Promise<DirectM
     return closestMatches.map((match) => ({
       accountId: match.account.id,
       neupId: match.id,
-      displayName: match.account.displayName ||
-        [match.account.individualProfile?.firstName, match.account.individualProfile?.lastName].filter(Boolean).join(' ') ||
+      displayName:
+        match.account.displayName ||
+        [
+          match.account.individualProfile?.firstName,
+          match.account.individualProfile?.lastName,
+        ]
+          .filter(Boolean)
+          .join(" ") ||
         match.id,
       image: match.account.displayImage ?? undefined,
     }));
   } catch (error) {
-    await logError('database', error, `suggestDirectMemberNeupIds:${normalized}`);
+    await logError(
+      "database",
+      error,
+      `suggestDirectMemberNeupIds:${normalized}`,
+    );
     return [];
   }
 }
 
 export async function resolveNeupId(
   neupId: string,
-): Promise<{ success: true; account: ResolvedAccount } | { success: false; error: string }> {
+): Promise<
+  | { success: true; account: ResolvedAccount }
+  | { success: false; error: string }
+> {
   /**
    * ::neup.documentation::manage-access-actions-resolve-neup-id
    * ::function resolveNeupId(neupId)
@@ -147,7 +172,7 @@ export async function resolveNeupId(
    */
   const normalized = neupId.trim().toLowerCase();
   if (!normalized || normalized.length < 3) {
-    return { success: false, error: 'NeupID must be at least 3 characters.' };
+    return { success: false, error: "NeupID must be at least 3 characters." };
   }
 
   const record = await prisma.neupId.findUnique({
@@ -159,17 +184,20 @@ export async function resolveNeupId(
   });
 
   if (!record) {
-    return { success: false, error: 'No account found with that NeupID.' };
+    return { success: false, error: "No account found with that NeupID." };
   }
-  if (record.account.accountType !== 'individual') {
-    return { success: false, error: 'Only individual accounts can be invited to a team.' };
+  if (record.account.accountType !== "individual") {
+    return {
+      success: false,
+      error: "Only individual accounts can be invited to a team.",
+    };
   }
 
   const profile = await getUserProfile(record.accountId);
   const displayName =
     profile?.nameDisplay ||
     (profile?.nameFirst || profile?.nameLast
-      ? `${profile.nameFirst ?? ''} ${profile.nameLast ?? ''}`.trim()
+      ? `${profile.nameFirst ?? ""} ${profile.nameLast ?? ""}`.trim()
       : null) ||
     normalized;
 
@@ -203,29 +231,29 @@ async function getBrandAssets(): Promise<SelectableAsset[]> {
     const grants = await prisma.accessAccount.findMany({
       where: {
         memberAccountId: personalAccountId,
-        role: 'administrator',
-        parentGroup: { type: 'brand' },
+        role: "administrator",
+        parentGroup: { type: "brand" },
       },
       select: { assetAccountId: true },
     });
 
     const ids = grants
       .map((g) => g.assetAccountId)
-      .filter((id): id is string => typeof id === 'string' && id.length > 0);
+      .filter((id): id is string => typeof id === "string" && id.length > 0);
     if (ids.length === 0) return [];
 
     const accounts = await prisma.account.findMany({
-      where: { id: { in: ids }, accountType: 'brand' },
+      where: { id: { in: ids }, accountType: "brand" },
       select: { id: true, displayName: true },
     });
 
     return accounts.map((a) => ({
       assetId: a.id,
-      name: a.displayName || 'Unnamed Brand',
-      assetType: 'brand_account',
+      name: a.displayName || "Unnamed Brand",
+      assetType: "brand_account",
     }));
   } catch (error) {
-    await logError('database', error, 'getBrandAssets');
+    await logError("database", error, "getBrandAssets");
     return [];
   }
 }
@@ -241,23 +269,30 @@ async function getSubbrandAssets(): Promise<SelectableAsset[]> {
     const memberships = await prisma.member.findMany({
       where: {
         parentAccountId: activeAccountId,
-        status: 'active',
+        status: "active",
       },
       select: { accountId: true },
     });
     const accounts = await prisma.account.findMany({
-      where: { id: { in: memberships.map((membership) => membership.accountId) }, accountType: { in: ['branch', 'subbrand'] } },
-      select: { id: true, displayName: true, neupIds: { where: { isPrimary: true }, select: { id: true } } },
+      where: {
+        id: { in: memberships.map((membership) => membership.accountId) },
+        accountType: { in: ["branch", "subbrand"] },
+      },
+      select: {
+        id: true,
+        displayName: true,
+        neupIds: { where: { isPrimary: true }, select: { id: true } },
+      },
     });
 
     return accounts.map((account) => ({
       assetId: account.id,
-      name: account.displayName || 'Unnamed Subbrand',
-      assetType: 'subbrand_account',
+      name: account.displayName || "Unnamed Subbrand",
+      assetType: "subbrand_account",
       subtitle: account.neupIds[0]?.id,
     }));
   } catch (error) {
-    await logError('database', error, 'getSubbrandAssets');
+    await logError("database", error, "getSubbrandAssets");
     return [];
   }
 }
@@ -272,7 +307,7 @@ async function getApplicationAssets(): Promise<SelectableAsset[]> {
 
     const grants = await prisma.accessApplication.findMany({
       where: {
-        role: 'administrator',
+        role: "administrator",
         member: { individualProfile: { accountId } },
       },
       select: {
@@ -280,12 +315,7 @@ async function getApplicationAssets(): Promise<SelectableAsset[]> {
       },
     });
 
-    const appIds = Array.from(
-      new Set(
-        grants
-          .map((g) => g.applicationId),
-      ),
-    );
+    const appIds = Array.from(new Set(grants.map((g) => g.applicationId)));
 
     if (appIds.length === 0) return [];
 
@@ -295,18 +325,18 @@ async function getApplicationAssets(): Promise<SelectableAsset[]> {
     });
 
     return apps.map((app) => ({
-        assetId: app.id,
-        name: app.name,
-        assetType: 'application',
-        subtitle: app.status ?? undefined,
-      }));
+      assetId: app.id,
+      name: app.name,
+      assetType: "application",
+      subtitle: app.status ?? undefined,
+    }));
   } catch (error) {
-    await logError('database', error, 'getApplicationAssets');
+    await logError("database", error, "getApplicationAssets");
     return [];
   }
 }
 
-export type AssetType = 'brand_account' | 'subbrand_account' | 'application';
+export type AssetType = "brand_account" | "subbrand_account" | "application";
 
 export async function getSelectableAssets(
   type: AssetType,
@@ -334,13 +364,13 @@ export async function getSelectableAssets(
    */
   let assets: SelectableAsset[];
   switch (type) {
-    case 'brand_account':
+    case "brand_account":
       assets = await getBrandAssets();
       break;
-    case 'subbrand_account':
+    case "subbrand_account":
       assets = await getSubbrandAssets();
       break;
-    case 'application':
+    case "application":
       assets = await getApplicationAssets();
       break;
   }
@@ -355,23 +385,46 @@ export async function getSelectableAssets(
 
 // ── Member removal & invitation cancellation ──────────────────────────────────
 
-import { revalidatePath } from 'next/cache';
-import { logActivity } from '@/services/activity/log';
+import { revalidatePath } from "next/cache";
+import { logActivity } from "@/services/activity/log";
 
 const APPLICATION_ACCESS_ROLE_NAMES = [
-  'administrator', 'manager', 'developerAdministrator', 'developerManager', 'developer', 'analyst', 'reporter',
-  'userAdministrator', 'userManager', 'userReporter', 'planAdministrator', 'planManager', 'planReporter',
-  'financeAdministrator', 'financeManager', 'financeReporter', 'viewer',
+  "administrator",
+  "manager",
+  "developerAdministrator",
+  "developerManager",
+  "developer",
+  "analyst",
+  "reporter",
+  "userAdministrator",
+  "userManager",
+  "userReporter",
+  "planAdministrator",
+  "planManager",
+  "planReporter",
+  "financeAdministrator",
+  "financeManager",
+  "financeReporter",
+  "viewer",
 ] as const;
-import { ensureAccessAsset, ensureAccessMember, extractRolePermissionNames } from '@/services/access-model';
+import {
+  ensureAccessAsset,
+  ensureAccessMember,
+  extractRolePermissionNames,
+} from "@/services/access-model";
 
-const DIRECT_CUSTOM_ROLE_PREFIX = 'account.access.';
+const DIRECT_CUSTOM_ROLE_PREFIX = "account.access.";
 
 /** Adds the signed-in individual's account to its own asset group for later delegation. */
-export async function addOwnAccountAsAsset(selectedAccountId: string): Promise<{ success: boolean; error?: string }> {
+export async function addOwnAccountAsAsset(
+  selectedAccountId: string,
+): Promise<{ success: boolean; error?: string }> {
   const authenticatedAccountId = await getPersonalAccountId();
   if (!authenticatedAccountId || authenticatedAccountId !== selectedAccountId) {
-    return { success: false, error: 'Only the signed-in account can add itself as an asset.' };
+    return {
+      success: false,
+      error: "Only the signed-in account can add itself as an asset.",
+    };
   }
 
   try {
@@ -380,21 +433,28 @@ export async function addOwnAccountAsAsset(selectedAccountId: string): Promise<{
         where: { id: authenticatedAccountId },
         select: { accountType: true },
       });
-      if (account?.accountType !== 'individual') {
-        throw new Error('Only an individual account can add itself as an asset.');
+      if (account?.accountType !== "individual") {
+        throw new Error(
+          "Only an individual account can add itself as an asset.",
+        );
       }
 
       const member = await ensureAccessMember(tx, {
         parentAccountId: authenticatedAccountId,
         childAccountId: authenticatedAccountId,
-        role: 'self',
+        role: "self",
       });
       const asset = await ensureAccessAsset(tx, {
         parentAccountId: authenticatedAccountId,
         childAccountId: authenticatedAccountId,
       });
       const ownerSelfGrant = await tx.accessAccount.findFirst({
-        where: { parentId: authenticatedAccountId, assetId: asset.id, memberAccountId: authenticatedAccountId, role: 'ownerSelf' },
+        where: {
+          parentId: authenticatedAccountId,
+          assetId: asset.id,
+          memberAccountId: authenticatedAccountId,
+          role: "ownerSelf",
+        },
         select: { id: true },
       });
       if (!ownerSelfGrant) {
@@ -405,27 +465,45 @@ export async function addOwnAccountAsAsset(selectedAccountId: string): Promise<{
             assetId: asset.id,
             assetAccountId: authenticatedAccountId,
             parentId: authenticatedAccountId,
-            role: 'ownerSelf',
+            role: "ownerSelf",
           },
         });
       }
     });
 
-    await logActivity(authenticatedAccountId, 'Added own account as an asset', 'Success');
-    revalidatePath('/access/assetAccounts');
-    revalidatePath('/access/memberTeam');
+    await logActivity(
+      authenticatedAccountId,
+      "Added own account as an asset",
+      "Success",
+    );
+    revalidatePath("/access/assetAccounts");
+    revalidatePath("/access/memberTeam");
     return { success: true };
   } catch (error) {
-    await logError('database', error, `addOwnAccountAsAsset:${authenticatedAccountId}`);
-    return { success: false, error: error instanceof Error ? error.message : 'Could not add your account as an asset.' };
+    await logError(
+      "database",
+      error,
+      `addOwnAccountAsAsset:${authenticatedAccountId}`,
+    );
+    return {
+      success: false,
+      error:
+        error instanceof Error
+          ? error.message
+          : "Could not add your account as an asset.",
+    };
   }
 }
 
 function normalizeStringList(values: string[]): string[] {
-  return Array.from(new Set(values.map((value) => value.trim()).filter(Boolean)));
+  return Array.from(
+    new Set(values.map((value) => value.trim()).filter(Boolean)),
+  );
 }
 
-async function rolePermissionNames(roleIds: string[]): Promise<Map<string, string[]>> {
+async function rolePermissionNames(
+  roleIds: string[],
+): Promise<Map<string, string[]>> {
   if (roleIds.length === 0) return new Map();
 
   const mappings = await prisma.rolePermission.findMany({
@@ -447,7 +525,7 @@ async function rolePermissionNames(roleIds: string[]): Promise<Map<string, strin
 }
 
 export type DirectAccessAssignableRole = {
-  role: 'member' | 'manager' | 'administrator';
+  role: "member" | "manager" | "administrator";
   name: string;
   description?: string;
 };
@@ -460,7 +538,7 @@ export type ApplicationAccessAssignableRole = {
 
 export type ApplicationAssignmentPolicy = {
   actorAccountId: string | null;
-  actorRole: 'owner' | 'manager' | null;
+  actorRole: "owner" | "manager" | null;
 };
 
 /** Resolves the active owner or manager who may assign roles for one group application. */
@@ -469,12 +547,18 @@ export async function getApplicationAssignmentPolicy(
   applicationId: string,
 ): Promise<ApplicationAssignmentPolicy> {
   const actorAccountId = await getPersonalAccountId();
-  if (!actorAccountId || !selectedAccountId) return { actorAccountId: null, actorRole: null };
+  if (!actorAccountId || !selectedAccountId)
+    return { actorAccountId: null, actorRole: null };
 
   const isManagingOwnGroup = actorAccountId === selectedAccountId;
 
   const groupId = await getGroupIdForAccount(selectedAccountId);
-  const group = groupId ? await prisma.group.findUnique({ where: { id: groupId }, select: { id: true, type: true } }) : null;
+  const group = groupId
+    ? await prisma.group.findUnique({
+        where: { id: groupId },
+        select: { id: true, type: true },
+      })
+    : null;
   if (!group) return { actorAccountId, actorRole: null };
 
   const application = await prisma.application.findFirst({
@@ -483,21 +567,24 @@ export async function getApplicationAssignmentPolicy(
   });
   if (!application) return { actorAccountId, actorRole: null };
 
-  if (isManagingOwnGroup) return { actorAccountId, actorRole: 'owner' };
+  if (isManagingOwnGroup) return { actorAccountId, actorRole: "owner" };
 
   const membership = await prisma.member.findFirst({
     where: {
       parentAccountId: group.id,
       accountId: actorAccountId,
-      status: 'active',
-      role: { in: ['owner', 'manager'] },
+      status: "active",
+      role: { in: ["owner", "manager"] },
     },
     select: { role: true },
   });
 
   return {
     actorAccountId,
-    actorRole: membership?.role === 'owner' || membership?.role === 'manager' ? membership.role : null,
+    actorRole:
+      membership?.role === "owner" || membership?.role === "manager"
+        ? membership.role
+        : null,
   };
 }
 
@@ -506,7 +593,10 @@ export async function getApplicationAccessAssignmentOptions(
   selectedAccountId: string | null | undefined,
   applicationId: string,
 ): Promise<{ roles: ApplicationAccessAssignableRole[] }> {
-  const policy = await getApplicationAssignmentPolicy(selectedAccountId, applicationId);
+  const policy = await getApplicationAssignmentPolicy(
+    selectedAccountId,
+    applicationId,
+  );
   if (!policy.actorRole || !selectedAccountId) return { roles: [] };
   const groupId = await getGroupIdForAccount(selectedAccountId);
   if (!groupId) return { roles: [] };
@@ -517,7 +607,11 @@ export async function getApplicationAccessAssignmentOptions(
   if (!application) return { roles: [] };
 
   return {
-    roles: APPLICATION_ACCESS_ROLE_NAMES.map((role) => ({ id: role, name: role, description: undefined })),
+    roles: APPLICATION_ACCESS_ROLE_NAMES.map((role) => ({
+      id: role,
+      name: role,
+      description: undefined,
+    })),
   };
 }
 
@@ -527,58 +621,96 @@ export async function updateApplicationMemberAccess(input: {
   assignments: Array<{ memberAccountId: string; roleIds: string[] }>;
   selectedAccountId?: string | null;
 }): Promise<{ success: boolean; error?: string }> {
-  const policy = await getApplicationAssignmentPolicy(input.selectedAccountId, input.applicationId);
-  if (!policy.actorRole || !policy.actorAccountId || !input.selectedAccountId) return { success: false, error: 'Only this group’s owner or manager can assign application roles.' };
+  const policy = await getApplicationAssignmentPolicy(
+    input.selectedAccountId,
+    input.applicationId,
+  );
+  if (!policy.actorRole || !policy.actorAccountId || !input.selectedAccountId)
+    return {
+      success: false,
+      error: "Only this group’s owner or manager can assign application roles.",
+    };
 
   const assignments = input.assignments.map((assignment) => ({
     memberAccountId: assignment.memberAccountId,
     roleIds: Array.from(new Set(assignment.roleIds)),
   }));
-  const memberAccountIds = Array.from(new Set(assignments.map((assignment) => assignment.memberAccountId)));
-  const roleIds = Array.from(new Set(assignments.flatMap((assignment) => assignment.roleIds)));
-  if (memberAccountIds.length === 0) return { success: false, error: 'No active group members were provided.' };
-  if (roleIds.some((role) => !APPLICATION_ACCESS_ROLE_NAMES.includes(role as (typeof APPLICATION_ACCESS_ROLE_NAMES)[number]))) {
-    return { success: false, error: 'One or more selected application access roles are invalid.' };
+  const memberAccountIds = Array.from(
+    new Set(assignments.map((assignment) => assignment.memberAccountId)),
+  );
+  const roleIds = Array.from(
+    new Set(assignments.flatMap((assignment) => assignment.roleIds)),
+  );
+  if (memberAccountIds.length === 0)
+    return { success: false, error: "No active group members were provided." };
+  if (
+    roleIds.some(
+      (role) =>
+        !APPLICATION_ACCESS_ROLE_NAMES.includes(
+          role as (typeof APPLICATION_ACCESS_ROLE_NAMES)[number],
+        ),
+    )
+  ) {
+    return {
+      success: false,
+      error: "One or more selected application access roles are invalid.",
+    };
   }
 
   try {
     const parentGroupId = await getGroupIdForAccount(input.selectedAccountId);
-    if (!parentGroupId) return { success: false, error: 'Group not found.' };
+    if (!parentGroupId) return { success: false, error: "Group not found." };
 
     const application = await prisma.application.findFirst({
       where: { id: input.applicationId, groupId: parentGroupId },
       select: { id: true },
     });
-    if (!application) return { success: false, error: 'Application not found for this group.' };
+    if (!application)
+      return { success: false, error: "Application not found for this group." };
 
     const [members] = await Promise.all([
       prisma.member.findMany({
         where: {
           parentAccountId: parentGroupId,
           accountId: { in: memberAccountIds },
-          status: 'active',
+          status: "active",
         },
         select: { id: true, accountId: true },
       }),
     ]);
-    if (members.length !== memberAccountIds.length) return { success: false, error: 'One or more selected members are no longer active in this group.' };
+    if (members.length !== memberAccountIds.length)
+      return {
+        success: false,
+        error:
+          "One or more selected members are no longer active in this group.",
+      };
 
-    const membersByAccountId = new Map(members.map((member) => [member.accountId, member]));
+    const membersByAccountId = new Map(
+      members.map((member) => [member.accountId, member]),
+    );
     const targetMemberships = await prisma.member.findMany({
       where: {
         parentAccountId: parentGroupId,
         accountId: { in: memberAccountIds },
-        status: 'active',
+        status: "active",
       },
       select: { accountId: true, role: true },
     });
     const canAssignTarget = (target: (typeof targetMemberships)[number]) => {
       if (target.accountId === policy.actorAccountId) return true;
-      if (policy.actorRole === 'owner') return ['manager', 'assistant', 'dependent'].includes(target.role);
-      return ['assistant', 'dependent'].includes(target.role);
+      if (policy.actorRole === "owner")
+        return ["manager", "assistant", "dependent"].includes(target.role);
+      return ["assistant", "dependent"].includes(target.role);
     };
-    if (targetMemberships.length !== memberAccountIds.length || targetMemberships.some((target) => !canAssignTarget(target))) {
-      return { success: false, error: 'Your group role does not allow assigning application access to one or more selected members.' };
+    if (
+      targetMemberships.length !== memberAccountIds.length ||
+      targetMemberships.some((target) => !canAssignTarget(target))
+    ) {
+      return {
+        success: false,
+        error:
+          "Your group role does not allow assigning application access to one or more selected members.",
+      };
     }
 
     await prisma.$transaction(async (tx) => {
@@ -596,9 +728,9 @@ export async function updateApplicationMemberAccess(input: {
           await tx.accessApplication.createMany({
             data: assignment.roleIds.map((roleId) => ({
               applicationId: application.id,
-            parentId: parentGroupId,
+              parentId: parentGroupId,
               memberId: member.id,
-              role: roleId as import('@neup/core/database/prisma').AccessApplicationRole,
+              role: roleId as import("@neup/core/database/prisma").AccessApplicationRole,
             })),
             skipDuplicates: true,
           });
@@ -608,35 +740,56 @@ export async function updateApplicationMemberAccess(input: {
 
     await logActivity(
       input.selectedAccountId,
-      `Updated application access for ${application.id}: [${memberAccountIds.join(', ')}]`,
-      'Success',
+      `Updated application access for ${application.id}: [${memberAccountIds.join(", ")}]`,
+      "Success",
     );
-    revalidatePath('/access/assetApplications');
-    revalidatePath('/access/assignment');
+    revalidatePath("/access/assetApplications");
+    revalidatePath("/access/assignment");
     return { success: true };
   } catch (error) {
-    await logError('database', error, `updateApplicationMemberAccess:${input.applicationId}`);
-    return { success: false, error: 'Failed to update application access.' };
+    await logError(
+      "database",
+      error,
+      `updateApplicationMemberAccess:${input.applicationId}`,
+    );
+    return { success: false, error: "Failed to update application access." };
   }
 }
 
 /** Checks whether the signed-in account can invite assistant members to the selected account. */
-export async function canManageDirectTeamMembers(selectedAccountId?: string | null, _workingProfile?: string | null): Promise<boolean> {
+export async function canManageDirectTeamMembers(
+  selectedAccountId?: string | null,
+  _workingProfile?: string | null,
+): Promise<boolean> {
   const authenticatedAccountId = await getPersonalAccountId();
   if (!authenticatedAccountId || !selectedAccountId) return false;
 
-  const targetAccount = await prisma.account.findUnique({ where: { id: selectedAccountId }, select: { accountType: true } });
+  const targetAccount = await prisma.account.findUnique({
+    where: { id: selectedAccountId },
+    select: { accountType: true },
+  });
   if (!targetAccount) return false;
-  if (targetAccount.accountType === 'individual' && authenticatedAccountId === selectedAccountId) return true;
+  if (
+    targetAccount.accountType === "individual" &&
+    authenticatedAccountId === selectedAccountId
+  )
+    return true;
 
   const membership = await prisma.member.findFirst({
-    where: { parentAccountId: selectedAccountId, accountId: authenticatedAccountId, status: 'active' },
+    where: {
+      parentAccountId: selectedAccountId,
+      accountId: authenticatedAccountId,
+      status: "active",
+    },
     select: { role: true },
   });
   if (!membership) return false;
-  if (targetAccount.accountType === 'individual') return membership.role === 'manager';
-  if (targetAccount.accountType === 'brand') return membership.role === 'owner' || membership.role === 'manager';
-  if (targetAccount.accountType === 'dependent') return membership.role === 'guardian' || membership.role === 'manager';
+  if (targetAccount.accountType === "individual")
+    return membership.role === "manager";
+  if (targetAccount.accountType === "brand")
+    return membership.role === "owner" || membership.role === "manager";
+  if (targetAccount.accountType === "dependent")
+    return membership.role === "guardian" || membership.role === "manager";
   return false;
 }
 
@@ -649,7 +802,9 @@ type RawDirectAssignableRoleRow = {
   permissionsText: string | null;
 };
 
-function parseStoredJsonText(value: string | null | undefined): Prisma.JsonValue | null {
+function parseStoredJsonText(
+  value: string | null | undefined,
+): Prisma.JsonValue | null {
   const trimmed = value?.trim();
   if (!trimmed) return null;
 
@@ -663,21 +818,25 @@ function parseStoredJsonText(value: string | null | undefined): Prisma.JsonValue
 function isInvalidStoredJsonReadError(error: unknown): boolean {
   if (!(error instanceof Error)) return false;
 
-  return error.message.includes('is not valid JSON')
-    || error.message.includes('Unexpected token');
+  return (
+    error.message.includes("is not valid JSON") ||
+    error.message.includes("Unexpected token")
+  );
 }
 
 async function loadAuthzRolesWithMalformedJsonFallback(input: {
   roleIds?: string[];
   allowedRoleIds?: Set<string> | null;
-}): Promise<Array<{
-  id: string;
-  name: string;
-  description: string | null;
-  scopeFor: Prisma.JsonValue | null;
-  scopeLevel: Prisma.JsonValue | null;
-  permissions: Prisma.JsonValue | null;
-}>> {
+}): Promise<
+  Array<{
+    id: string;
+    name: string;
+    description: string | null;
+    scopeFor: Prisma.JsonValue | null;
+    scopeLevel: Prisma.JsonValue | null;
+    permissions: Prisma.JsonValue | null;
+  }>
+> {
   const filters: Prisma.Sql[] = [
     Prisma.sql`r."app_id" = 'neup.account'`,
     Prisma.sql`r."name" NOT LIKE ${`${DIRECT_CUSTOM_ROLE_PREFIX}%`}`,
@@ -704,7 +863,7 @@ async function loadAuthzRolesWithMalformedJsonFallback(input: {
       r."scope_level"::text AS "scopeLevelText",
       r."permissions"::text AS "permissionsText"
     FROM "roles" r
-    WHERE ${Prisma.join(filters, ' AND ')}
+    WHERE ${Prisma.join(filters, " AND ")}
     ORDER BY r."name" ASC
   `);
 
@@ -720,20 +879,24 @@ async function loadAuthzRolesWithMalformedJsonFallback(input: {
 
 async function loadDirectAccessAssignableRolesWithMalformedJsonFallback(input: {
   allowedRoleIds: Set<string> | null;
-}): Promise<Array<{
-  id: string;
-  name: string;
-  description: string | null;
-  scopeFor: Prisma.JsonValue | null;
-  scopeLevel: Prisma.JsonValue | null;
-  permissions: Prisma.JsonValue | null;
-}>> {
+}): Promise<
+  Array<{
+    id: string;
+    name: string;
+    description: string | null;
+    scopeFor: Prisma.JsonValue | null;
+    scopeLevel: Prisma.JsonValue | null;
+    permissions: Prisma.JsonValue | null;
+  }>
+> {
   return loadAuthzRolesWithMalformedJsonFallback({
     allowedRoleIds: input.allowedRoleIds,
   });
 }
 
-export async function getDirectAccessAssignmentOptions(selectedAccountId?: string | null): Promise<{
+export async function getDirectAccessAssignmentOptions(
+  selectedAccountId?: string | null,
+): Promise<{
   roles: DirectAccessAssignableRole[];
 }> {
   const accessContext = await resolveAccessProfileContext({
@@ -744,9 +907,17 @@ export async function getDirectAccessAssignmentOptions(selectedAccountId?: strin
 
   return {
     roles: [
-      { role: 'member', name: 'Member', description: 'Can view the account.' },
-      { role: 'manager', name: 'Manager', description: 'Can manage the account.' },
-      { role: 'administrator', name: 'Administrator', description: 'Can administer the account.' },
+      { role: "member", name: "Member", description: "Can view the account." },
+      {
+        role: "manager",
+        name: "Manager",
+        description: "Can manage the account.",
+      },
+      {
+        role: "administrator",
+        name: "Administrator",
+        description: "Can administer the account.",
+      },
     ],
   };
 }
@@ -773,7 +944,7 @@ export async function getDirectAccessAssignmentOptions(selectedAccountId?: strin
  */
 export async function updateDirectMemberAccess(input: {
   memberAccountId: string;
-  roles: Array<'member' | 'manager' | 'administrator'>;
+  roles: Array<"member" | "manager" | "administrator">;
   assetAccountId?: string;
   selectedAccountId?: string | null;
 }): Promise<{ success: boolean; error?: string }> {
@@ -781,23 +952,30 @@ export async function updateDirectMemberAccess(input: {
     selectedProfile: input.selectedAccountId,
     requiredPermissions: ACCESS_TEAM_ADD_PERMISSIONS,
   });
-  if (!accessContext) return { success: false, error: 'Permission denied.' };
+  if (!accessContext) return { success: false, error: "Permission denied." };
 
   const accountId = accessContext.selectedProfile;
   if (input.memberAccountId === accountId) {
-    return { success: false, error: 'The account owner cannot be changed through an access assignment.' };
+    return {
+      success: false,
+      error:
+        "The account owner cannot be changed through an access assignment.",
+    };
   }
 
-  const roles = Array.from(new Set(input.roles)).filter((role): role is 'member' | 'manager' | 'administrator' =>
-    role === 'member' || role === 'manager' || role === 'administrator');
+  const roles = Array.from(new Set(input.roles)).filter(
+    (role): role is "member" | "manager" | "administrator" =>
+      role === "member" || role === "manager" || role === "administrator",
+  );
 
   if (!input.memberAccountId) {
-    return { success: false, error: 'Missing member account.' };
+    return { success: false, error: "Missing member account." };
   }
 
   try {
     const parentGroupId = await getGroupIdForAccount(accountId);
-    if (!parentGroupId) return { success: false, error: 'Selected group not found.' };
+    if (!parentGroupId)
+      return { success: false, error: "Selected group not found." };
     const [targetMember, activeMembership, asset] = await Promise.all([
       prisma.account.findUnique({
         where: { id: input.memberAccountId },
@@ -807,25 +985,36 @@ export async function updateDirectMemberAccess(input: {
         where: {
           parentAccountId: parentGroupId,
           accountId: input.memberAccountId,
-          status: 'active',
+          status: "active",
         },
         select: { id: true },
       }),
       prisma.asset.findFirst({
-        where: { parentAccountId: parentGroupId, childAccountId: input.assetAccountId ?? accountId },
+        where: {
+          parentAccountId: parentGroupId,
+          childAccountId: input.assetAccountId ?? accountId,
+        },
         select: { id: true },
       }),
     ]);
 
-    if (!targetMember) return { success: false, error: 'Member account not found.' };
-    if (targetMember.accountType !== 'individual') {
-      return { success: false, error: 'Only individual accounts can be team members.' };
+    if (!targetMember)
+      return { success: false, error: "Member account not found." };
+    if (targetMember.accountType !== "individual") {
+      return {
+        success: false,
+        error: "Only individual accounts can be team members.",
+      };
     }
     if (!activeMembership) {
-      return { success: false, error: 'The invitation must be accepted before roles can be assigned.' };
+      return {
+        success: false,
+        error: "The invitation must be accepted before roles can be assigned.",
+      };
     }
-    if (input.assetAccountId && !asset) return { success: false, error: 'Account asset not found.' };
-    if (!asset) return { success: false, error: 'Account asset not found.' };
+    if (input.assetAccountId && !asset)
+      return { success: false, error: "Account asset not found." };
+    if (!asset) return { success: false, error: "Account asset not found." };
 
     await prisma.$transaction(async (tx) => {
       if (asset) {
@@ -854,15 +1043,14 @@ export async function updateDirectMemberAccess(input: {
       if (roles.length > 0) {
         const pendingRequests = await tx.request.findMany({
           where: {
-            action: 'access_invitation',
+            action: "access_invitation",
             senderId: accountId,
             recipientId: input.memberAccountId,
-            status: 'pending',
+            status: "pending",
           },
           select: { id: true, data: true },
         });
-        const directRequestIds = pendingRequests
-          .map((request) => request.id);
+        const directRequestIds = pendingRequests.map((request) => request.id);
 
         if (directRequestIds.length > 0) {
           await tx.request.deleteMany({
@@ -874,19 +1062,25 @@ export async function updateDirectMemberAccess(input: {
 
     await logActivity(
       accountId,
-      `Updated direct account access for ${input.memberAccountId}: [${roles.join(', ')}]`,
-      'Success',
+      `Updated direct account access for ${input.memberAccountId}: [${roles.join(", ")}]`,
+      "Success",
     );
 
-    revalidatePath('/access');
-    revalidatePath('/access/memberTeam');
-    revalidatePath(input.assetAccountId
-      ? `/access/assignment?asset_id=${asset?.id}&member_id=${activeMembership.id}`
-      : `/access/assignment?member_id=${activeMembership.id}`);
+    revalidatePath("/access");
+    revalidatePath("/access/memberTeam");
+    revalidatePath(
+      input.assetAccountId
+        ? `/access/assignment?asset_id=${asset?.id}&member_id=${activeMembership.id}`
+        : `/access/assignment?member_id=${activeMembership.id}`,
+    );
     return { success: true };
   } catch (error) {
-    await logError('database', error, `updateDirectMemberAccess:${accountId}:${input.memberAccountId}`);
-    return { success: false, error: 'Failed to update direct access.' };
+    await logError(
+      "database",
+      error,
+      `updateDirectMemberAccess:${accountId}:${input.memberAccountId}`,
+    );
+    return { success: false, error: "Failed to update direct access." };
   }
 }
 
@@ -900,41 +1094,56 @@ export async function removeDirectMemberRole(input: {
     selectedProfile: input.selectedAccountId,
     requiredPermissions: ACCESS_TEAM_ADD_PERMISSIONS,
   });
-  if (!accessContext) return { success: false, error: 'Permission denied.' };
+  if (!accessContext) return { success: false, error: "Permission denied." };
   if (input.memberAccountId === accessContext.selectedProfile) {
-    return { success: false, error: 'The account owner role cannot be removed.' };
+    return {
+      success: false,
+      error: "The account owner role cannot be removed.",
+    };
   }
 
   try {
     const removedAccountAccess = await prisma.accessAccount.deleteMany({
-        where: {
-          id: input.accessId,
-          parentId: accessContext.selectedProfile,
-          memberAccountId: input.memberAccountId,
-        },
-      });
-    if (removedAccountAccess.count === 0) return { success: false, error: 'Role assignment not found.' };
+      where: {
+        id: input.accessId,
+        parentId: accessContext.selectedProfile,
+        memberAccountId: input.memberAccountId,
+      },
+    });
+    if (removedAccountAccess.count === 0)
+      return { success: false, error: "Role assignment not found." };
 
-    await logActivity(accessContext.selectedProfile, `Removed direct role assignment ${input.accessId} for ${input.memberAccountId}`, 'Success');
-    revalidatePath('/access');
-    revalidatePath('/access/memberTeam');
-    revalidatePath('/access/assignment');
+    await logActivity(
+      accessContext.selectedProfile,
+      `Removed direct role assignment ${input.accessId} for ${input.memberAccountId}`,
+      "Success",
+    );
+    revalidatePath("/access");
+    revalidatePath("/access/memberTeam");
+    revalidatePath("/access/assignment");
     return { success: true };
   } catch (error) {
-    await logError('database', error, `removeDirectMemberRole:${input.accessId}`);
-    return { success: false, error: 'Failed to remove role assignment.' };
+    await logError(
+      "database",
+      error,
+      `removeDirectMemberRole:${input.accessId}`,
+    );
+    return { success: false, error: "Failed to remove role assignment." };
   }
 }
 
 /** Checks group membership or direct ownership for a known parent account. */
-async function canRemoveFromParentGroup(parentAccountId: string, memberId: string): Promise<boolean> {
+async function canRemoveFromParentGroup(
+  parentAccountId: string,
+  memberId: string,
+): Promise<boolean> {
   if (parentAccountId === memberId) return true;
   const membership = await prisma.member.findFirst({
     where: {
       parentAccountId,
       accountId: memberId,
-      status: 'active',
-      role: 'owner',
+      status: "active",
+      role: "owner",
     },
     select: { id: true },
   });
@@ -942,17 +1151,28 @@ async function canRemoveFromParentGroup(parentAccountId: string, memberId: strin
 }
 
 /** Checks whether a member can remove an asset from its parent group. */
-export async function canRemoveAssetFromGroup(asset_id: string, member_id: string): Promise<boolean> {
+export async function canRemoveAssetFromGroup(
+  asset_id: string,
+  member_id: string,
+): Promise<boolean> {
   const asset = await prisma.asset.findUnique({
     where: { id: asset_id },
     select: { parentAccountId: true, childAccountId: true },
   });
-  if (!asset || !asset.childAccountId || asset.parentAccountId === asset.childAccountId) return false;
+  if (
+    !asset ||
+    !asset.childAccountId ||
+    asset.parentAccountId === asset.childAccountId
+  )
+    return false;
   return canRemoveFromParentGroup(asset.parentAccountId, member_id);
 }
 
 /** Checks whether an account can remove an application from its parent group. */
-export async function canRemoveApplicationFromGroup(application_id: string, account_id: string): Promise<boolean> {
+export async function canRemoveApplicationFromGroup(
+  application_id: string,
+  account_id: string,
+): Promise<boolean> {
   const application = await prisma.application.findUnique({
     where: { id: application_id },
     select: { groupId: true },
@@ -962,13 +1182,21 @@ export async function canRemoveApplicationFromGroup(application_id: string, acco
 }
 
 /** Checks whether an account can remove an account asset from its parent group. */
-export async function canRemoveAccountFromGroup(asset_account_id: string, remover_account_id: string): Promise<boolean> {
+export async function canRemoveAccountFromGroup(
+  asset_account_id: string,
+  remover_account_id: string,
+): Promise<boolean> {
   const assets = await prisma.asset.findMany({
     where: { childAccountId: asset_account_id },
     select: { parentAccountId: true },
   });
-  return (await Promise.all(assets.map((asset) => canRemoveFromParentGroup(asset.parentAccountId, remover_account_id))))
-    .some(Boolean);
+  return (
+    await Promise.all(
+      assets.map((asset) =>
+        canRemoveFromParentGroup(asset.parentAccountId, remover_account_id),
+      ),
+    )
+  ).some(Boolean);
 }
 
 export async function removeDirectAccountAsset(input: {
@@ -976,7 +1204,8 @@ export async function removeDirectAccountAsset(input: {
   selectedAccountId: string;
 }): Promise<{ success: boolean; error?: string }> {
   const authenticatedAccountId = await getPersonalAccountId();
-  if (!authenticatedAccountId) return { success: false, error: 'Permission denied.' };
+  if (!authenticatedAccountId)
+    return { success: false, error: "Permission denied." };
 
   try {
     const removedAccountId = await prisma.$transaction(async (tx) => {
@@ -988,35 +1217,44 @@ export async function removeDirectAccountAsset(input: {
         },
         select: { parentAccountId: true, childAccountId: true },
       });
-      if (!asset?.childAccountId) throw new Error('Account asset not found.');
+      if (!asset?.childAccountId) throw new Error("Account asset not found.");
       if (asset.parentAccountId === asset.childAccountId) {
-        throw new Error('Your own account must remain attached as an asset.');
+        throw new Error("Your own account must remain attached as an asset.");
       }
 
-      const allowed = asset.parentAccountId === authenticatedAccountId || Boolean(await tx.member.findFirst({
-        where: {
-          parentAccountId: asset.parentAccountId,
-          accountId: authenticatedAccountId,
-          status: 'active',
-          role: 'owner',
-        },
-        select: { id: true },
-      }));
-      if (!allowed) throw new Error('You do not have permission to remove this account.');
+      const allowed =
+        asset.parentAccountId === authenticatedAccountId ||
+        Boolean(
+          await tx.member.findFirst({
+            where: {
+              parentAccountId: asset.parentAccountId,
+              accountId: authenticatedAccountId,
+              status: "active",
+              role: "owner",
+            },
+            select: { id: true },
+          }),
+        );
+      if (!allowed)
+        throw new Error("You do not have permission to remove this account.");
 
       await tx.accessAccount.deleteMany({
         where: { parentId: asset.parentAccountId, assetId: input.assetId },
       });
       const removedAsset = await tx.asset.deleteMany({
-        where: { id: input.assetId, parentAccountId: asset.parentAccountId, childAccountId: asset.childAccountId },
+        where: {
+          id: input.assetId,
+          parentAccountId: asset.parentAccountId,
+          childAccountId: asset.childAccountId,
+        },
       });
-      if (removedAsset.count !== 1) throw new Error('Account asset not found.');
+      if (removedAsset.count !== 1) throw new Error("Account asset not found.");
 
       await tx.asset.create({
         data: {
           parentAccountId: asset.childAccountId,
           childAccountId: asset.childAccountId,
-          status: 'active',
+          status: "active",
         },
       });
 
@@ -1024,9 +1262,9 @@ export async function removeDirectAccountAsset(input: {
         where: {
           parentAccountId: asset.childAccountId,
           accountId: { not: authenticatedAccountId },
-          role: 'owner',
+          role: "owner",
         },
-        data: { role: 'manager' },
+        data: { role: "manager" },
       });
       await tx.member.upsert({
         where: {
@@ -1035,12 +1273,12 @@ export async function removeDirectAccountAsset(input: {
             accountId: authenticatedAccountId,
           },
         },
-        update: { status: 'active', role: 'owner' },
+        update: { status: "active", role: "owner" },
         create: {
           parentAccountId: asset.childAccountId,
           accountId: authenticatedAccountId,
-          status: 'active',
-          role: 'owner',
+          status: "active",
+          role: "owner",
           details: {},
           addedOn: new Date(),
         },
@@ -1050,15 +1288,25 @@ export async function removeDirectAccountAsset(input: {
       return asset.childAccountId;
     });
 
-    revalidatePath('/access/assetAccounts');
+    revalidatePath("/access/assetAccounts");
     revalidatePath(`/access/assetAccounts/${input.assetId}`);
-    revalidatePath('/access/memberTeam');
-    revalidatePath('/access/assignment');
+    revalidatePath("/access/memberTeam");
+    revalidatePath("/access/assignment");
     revalidatePath(`/access/assetAccounts/${removedAccountId}`);
     return { success: true };
   } catch (error) {
-    await logError('database', error, `removeDirectAccountAsset:${input.assetId}`);
-    return { success: false, error: error instanceof Error ? error.message : 'Failed to remove this account from the group.' };
+    await logError(
+      "database",
+      error,
+      `removeDirectAccountAsset:${input.assetId}`,
+    );
+    return {
+      success: false,
+      error:
+        error instanceof Error
+          ? error.message
+          : "Failed to remove this account from the group.",
+    };
   }
 }
 
@@ -1077,31 +1325,63 @@ export async function removeDirectMember(
   selectedAccountId?: string | null,
 ): Promise<{ success: boolean; error?: string }> {
   const authenticatedAccountId = await getPersonalAccountId();
-  if (!authenticatedAccountId || !selectedAccountId || memberAccountId === selectedAccountId) return { success: false, error: 'Permission denied.' };
-  const targetAccount = await prisma.account.findUnique({ where: { id: selectedAccountId }, select: { accountType: true } });
-  if (!targetAccount) return { success: false, error: 'Permission denied.' };
+  if (
+    !authenticatedAccountId ||
+    !selectedAccountId ||
+    memberAccountId === selectedAccountId
+  )
+    return { success: false, error: "Permission denied." };
+  const targetAccount = await prisma.account.findUnique({
+    where: { id: selectedAccountId },
+    select: { accountType: true },
+  });
+  if (!targetAccount) return { success: false, error: "Permission denied." };
 
   let actorRole: string | null = null;
-  if (targetAccount.accountType === 'individual' && authenticatedAccountId === selectedAccountId) {
-    actorRole = 'self';
+  if (
+    targetAccount.accountType === "individual" &&
+    authenticatedAccountId === selectedAccountId
+  ) {
+    actorRole = "self";
   } else {
     const actorMembership = await prisma.member.findFirst({
-      where: { parentAccountId: selectedAccountId, accountId: authenticatedAccountId, status: 'active' },
+      where: {
+        parentAccountId: selectedAccountId,
+        accountId: authenticatedAccountId,
+        status: "active",
+      },
       select: { role: true },
     });
     actorRole = actorMembership?.role ?? null;
   }
-  if (!actorRole || !['self', 'owner', 'guardian', 'manager'].includes(actorRole)) return { success: false, error: 'Permission denied.' };
+  if (
+    !actorRole ||
+    !["self", "owner", "guardian", "manager"].includes(actorRole)
+  )
+    return { success: false, error: "Permission denied." };
 
   const targetMembership = await prisma.member.findFirst({
-    where: { parentAccountId: selectedAccountId, accountId: memberAccountId, status: { in: ['active', 'invited'] } },
+    where: {
+      parentAccountId: selectedAccountId,
+      accountId: memberAccountId,
+      status: { in: ["active", "invited"] },
+    },
     select: { role: true },
   });
-  if (!targetMembership || ['self', 'owner', 'guardian', 'dependent'].includes(targetMembership.role)) {
-    return { success: false, error: 'This account role cannot be removed.' };
+  if (
+    !targetMembership ||
+    ["self", "owner", "guardian", "dependent"].includes(targetMembership.role)
+  ) {
+    return { success: false, error: "This account role cannot be removed." };
   }
-  if (actorRole === 'manager' && !['manager', 'assistant'].includes(targetMembership.role)) {
-    return { success: false, error: 'Managers can remove managers or assistants only.' };
+  if (
+    actorRole === "manager" &&
+    !["manager", "assistant"].includes(targetMembership.role)
+  ) {
+    return {
+      success: false,
+      error: "Managers can remove managers or assistants only.",
+    };
   }
 
   const accessTo = selectedAccountId;
@@ -1112,7 +1392,7 @@ export async function removeDirectMember(
         where: {
           parentAccountId: accessTo,
           accountId: memberAccountId,
-          role: { notIn: ['self', 'owner', 'guardian', 'dependent'] },
+          role: { notIn: ["self", "owner", "guardian", "dependent"] },
         },
       });
       if (removedMember.count === 1) {
@@ -1122,42 +1402,61 @@ export async function removeDirectMember(
       }
       return removedMember;
     });
-    if (removal.count !== 1) return { success: false, error: 'This account role cannot be removed.' };
+    if (removal.count !== 1)
+      return { success: false, error: "This account role cannot be removed." };
 
-    await logActivity(accessTo, `Removed all direct access for ${memberAccountId}`, 'Success');
-    revalidatePath('/access');
-    revalidatePath('/access/memberTeam');
+    await logActivity(
+      accessTo,
+      `Removed all direct access for ${memberAccountId}`,
+      "Success",
+    );
+    revalidatePath("/access");
+    revalidatePath("/access/memberTeam");
     return { success: true };
   } catch (error) {
-    await logError('database', error, `removeDirectMember:${memberAccountId}`);
-    return { success: false, error: 'Failed to remove access.' };
+    await logError("database", error, `removeDirectMember:${memberAccountId}`);
+    return { success: false, error: "Failed to remove access." };
   }
 }
 
-export type DirectMemberRoleUpdate = 'manager' | 'member' | 'assistant';
+export type DirectMemberRoleUpdate = "manager" | "member" | "assistant";
 
 /** Checks whether the signed-in active team member may update a member's assignable role. */
 export async function canUpdateDirectMemberRole(
   parentAccountId: string,
   memberId: string,
-): Promise<{ allowed: boolean; actorRole: string | null; memberRole: string | null }> {
+): Promise<{
+  allowed: boolean;
+  actorRole: string | null;
+  memberRole: string | null;
+}> {
   const authenticatedAccountId = await getPersonalAccountId();
-  if (!authenticatedAccountId) return { allowed: false, actorRole: null, memberRole: null };
+  if (!authenticatedAccountId)
+    return { allowed: false, actorRole: null, memberRole: null };
 
   const [actor, target] = await Promise.all([
     prisma.member.findFirst({
-      where: { parentAccountId, accountId: authenticatedAccountId, status: 'active' },
+      where: {
+        parentAccountId,
+        accountId: authenticatedAccountId,
+        status: "active",
+      },
       select: { role: true },
     }),
     prisma.member.findFirst({
-      where: { parentAccountId, id: memberId, status: 'active' },
+      where: { parentAccountId, id: memberId, status: "active" },
       select: { role: true },
     }),
   ]);
   const actorRole = actor?.role ?? null;
   const memberRole = target?.role ?? null;
-  const canManageTeamRole = actorRole !== null && ['self', 'owner', 'manager', 'guardian'].includes(actorRole);
-  const canUpdateAssignableRole = memberRole === 'manager' || memberRole === 'member' || memberRole === 'assistant';
+  const canManageTeamRole =
+    actorRole !== null &&
+    ["self", "owner", "manager", "guardian"].includes(actorRole);
+  const canUpdateAssignableRole =
+    memberRole === "manager" ||
+    memberRole === "member" ||
+    memberRole === "assistant";
   return {
     allowed: canManageTeamRole && canUpdateAssignableRole,
     actorRole,
@@ -1171,28 +1470,44 @@ export async function updateDirectMemberRole(input: {
   memberId: string;
   role: DirectMemberRoleUpdate;
 }): Promise<{ success: boolean; error?: string }> {
-  const eligibility = await canUpdateDirectMemberRole(input.parentAccountId, input.memberId);
-  if (!eligibility.allowed) return { success: false, error: 'You cannot update this member role.' };
+  const eligibility = await canUpdateDirectMemberRole(
+    input.parentAccountId,
+    input.memberId,
+  );
+  if (!eligibility.allowed)
+    return { success: false, error: "You cannot update this member role." };
 
   try {
     const updated = await prisma.member.updateMany({
       where: {
         parentAccountId: input.parentAccountId,
         id: input.memberId,
-        status: 'active',
-        role: { in: ['manager', 'member', 'assistant'] },
+        status: "active",
+        role: { in: ["manager", "member", "assistant"] },
       },
       data: { role: input.role },
     });
-    if (updated.count !== 1) return { success: false, error: 'This member role could not be updated.' };
+    if (updated.count !== 1)
+      return {
+        success: false,
+        error: "This member role could not be updated.",
+      };
 
-    await logActivity(input.parentAccountId, `Updated team member role to ${input.role}`, 'Success');
-    revalidatePath('/access/memberTeam');
-    revalidatePath('/access/assignment');
+    await logActivity(
+      input.parentAccountId,
+      `Updated team member role to ${input.role}`,
+      "Success",
+    );
+    revalidatePath("/access/memberTeam");
+    revalidatePath("/access/assignment");
     return { success: true };
   } catch (error) {
-    await logError('database', error, `updateDirectMemberRole:${input.memberId}`);
-    return { success: false, error: 'Failed to update this member role.' };
+    await logError(
+      "database",
+      error,
+      `updateDirectMemberRole:${input.memberId}`,
+    );
+    return { success: false, error: "Failed to update this member role." };
   }
 }
 
@@ -1207,17 +1522,17 @@ export async function cancelDirectInvitation(
     selectedProfile: selectedAccountId,
     requiredPermissions: ACCESS_TEAM_REMOVE_PERMISSIONS,
   });
-  if (!accessContext) return { success: false, error: 'Permission denied.' };
+  if (!accessContext) return { success: false, error: "Permission denied." };
 
   const senderAccountId = accessContext.selectedProfile;
 
   try {
     const requests = await prisma.request.findMany({
       where: {
-        action: 'access_invitation',
+        action: "access_invitation",
         senderId: senderAccountId,
         recipientId: recipientAccountId,
-        status: 'pending',
+        status: "pending",
       },
       select: { id: true, data: true },
     });
@@ -1228,19 +1543,23 @@ export async function cancelDirectInvitation(
         prisma.notification.deleteMany({
           where: {
             OR: directRequestIds.map((requestId) => ({
-              detail: { path: ['requestId'], equals: requestId },
+              detail: { path: ["requestId"], equals: requestId },
             })),
           },
         }),
       ]);
     }
 
-    revalidatePath('/access');
-    revalidatePath('/access/memberTeam');
+    revalidatePath("/access");
+    revalidatePath("/access/memberTeam");
     return { success: true };
   } catch (error) {
-    await logError('database', error, `cancelDirectInvitation:${recipientAccountId}`);
-    return { success: false, error: 'Failed to cancel invitation.' };
+    await logError(
+      "database",
+      error,
+      `cancelDirectInvitation:${recipientAccountId}`,
+    );
+    return { success: false, error: "Failed to cancel invitation." };
   }
 }
 
@@ -1251,37 +1570,43 @@ export async function inviteDirectMember(
   _workingProfile?: string | null,
 ): Promise<{ success: boolean; error?: string }> {
   const authenticatedAccountId = await getPersonalAccountId();
-  if (!authenticatedAccountId || !selectedAccountId) return { success: false, error: 'Permission denied.' };
+  if (!authenticatedAccountId || !selectedAccountId)
+    return { success: false, error: "Permission denied." };
 
   const targetAccount = await prisma.account.findUnique({
     where: { id: selectedAccountId },
     select: { accountType: true },
   });
-  if (!targetAccount) return { success: false, error: 'Permission denied.' };
+  if (!targetAccount) return { success: false, error: "Permission denied." };
 
-  const invitationMemberRole: 'member' = 'member';
-  let actorRole: string | null = targetAccount.accountType === 'individual' && authenticatedAccountId === selectedAccountId ? 'self' : null;
+  const invitationMemberRole: "member" = "member";
+  let actorRole: string | null =
+    targetAccount.accountType === "individual" &&
+    authenticatedAccountId === selectedAccountId
+      ? "self"
+      : null;
   if (!actorRole) {
     const membership = await prisma.member.findFirst({
       where: {
         parentAccountId: selectedAccountId,
         accountId: authenticatedAccountId,
-        status: 'active',
+        status: "active",
       },
       select: { role: true },
     });
     actorRole = membership?.role ?? null;
   }
 
-  const canInviteAssistant = targetAccount.accountType === 'individual'
-    ? actorRole === 'self' || actorRole === 'manager'
-    : targetAccount.accountType === 'brand'
-      ? actorRole === 'owner' || actorRole === 'manager'
-      : targetAccount.accountType === 'dependent'
-        ? actorRole === 'guardian' || actorRole === 'manager'
-        : false;
+  const canInviteAssistant =
+    targetAccount.accountType === "individual"
+      ? actorRole === "self" || actorRole === "manager"
+      : targetAccount.accountType === "brand"
+        ? actorRole === "owner" || actorRole === "manager"
+        : targetAccount.accountType === "dependent"
+          ? actorRole === "guardian" || actorRole === "manager"
+          : false;
   if (!canInviteAssistant) {
-    return { success: false, error: 'Permission denied.' };
+    return { success: false, error: "Permission denied." };
   }
 
   const senderAccountId = selectedAccountId;
@@ -1289,16 +1614,19 @@ export async function inviteDirectMember(
   try {
     // Prevent inviting self
     if (recipientAccountId === senderAccountId) {
-      return { success: false, error: 'You cannot invite yourself.' };
+      return { success: false, error: "You cannot invite yourself." };
     }
 
     const recipient = await prisma.account.findUnique({
       where: { id: recipientAccountId },
       select: { accountType: true },
     });
-    if (!recipient) return { success: false, error: 'Account not found.' };
-    if (recipient.accountType !== 'individual') {
-      return { success: false, error: 'Only individual accounts can be invited to a team.' };
+    if (!recipient) return { success: false, error: "Account not found." };
+    if (recipient.accountType !== "individual") {
+      return {
+        success: false,
+        error: "Only individual accounts can be invited to a team.",
+      };
     }
 
     // Check for existing grants
@@ -1310,21 +1638,24 @@ export async function inviteDirectMember(
       select: { id: true },
     });
     if (existingGrant) {
-      return { success: false, error: 'This account already has access.' };
+      return { success: false, error: "This account already has access." };
     }
 
     // Check for existing pending invitation
     const existingInvitation = await prisma.request.findFirst({
       where: {
-        action: 'access_invitation',
+        action: "access_invitation",
         senderId: senderAccountId,
         recipientId: recipientAccountId,
-        status: 'pending',
+        status: "pending",
       },
       select: { id: true },
     });
     if (existingInvitation) {
-      return { success: false, error: 'An invitation has already been sent to this account.' };
+      return {
+        success: false,
+        error: "An invitation has already been sent to this account.",
+      };
     }
 
     // Invitation expires 7 days from now
@@ -1334,10 +1665,10 @@ export async function inviteDirectMember(
     await prisma.$transaction(async (tx) => {
       const request = await tx.request.create({
         data: {
-          action: 'access_invitation',
+          action: "access_invitation",
           senderId: senderAccountId,
           recipientId: recipientAccountId,
-          status: 'pending',
+          status: "pending",
           data: {
             parentAccountId: senderAccountId,
             invitationMemberRole,
@@ -1349,10 +1680,10 @@ export async function inviteDirectMember(
       await tx.notification.create({
         data: {
           accountId: recipientAccountId,
-          action: 'access_invitation',
-          title: 'Access Invitation',
-          message: 'You have received an access invitation.',
-          type: 'info',
+          action: "access_invitation",
+          title: "Access Invitation",
+          message: "You have received an access invitation.",
+          type: "info",
           read: false,
           deletableOn: expiresOn,
           detail: {
@@ -1362,13 +1693,25 @@ export async function inviteDirectMember(
       });
     });
 
-    revalidatePath('/access');
-    revalidatePath('/access/memberTeam');
+    revalidatePath("/access");
+    revalidatePath("/access/memberTeam");
     revalidatePath(`/access/assignment?account=${recipientAccountId}`);
-    await logActivity(recipientAccountId, 'access.team.add', 'Success', undefined, authenticatedAccountId, undefined, [{ targetAccountId: senderAccountId }]);
+    await logActivity(
+      recipientAccountId,
+      "access.team.add",
+      "Success",
+      undefined,
+      authenticatedAccountId,
+      undefined,
+      [{ targetAccountId: senderAccountId }],
+    );
     return { success: true };
   } catch (error) {
-    await logError('database', error, `inviteDirectMember:${recipientAccountId}`);
-    return { success: false, error: 'Failed to send invitation.' };
+    await logError(
+      "database",
+      error,
+      `inviteDirectMember:${recipientAccountId}`,
+    );
+    return { success: false, error: "Failed to send invitation." };
   }
 }

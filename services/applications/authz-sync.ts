@@ -1,8 +1,11 @@
-import { resolvePermissionSourceId, getLocalAuthzManagementError } from '@/services/applications/permission-source';
-import prisma from '@neup/core/database/prisma';
-import { logError } from '@/services/error-logger';
-import { Prisma } from '@neup/core/database/prisma';
-import { normalizeApplicationId } from '@/services/applications/identifiers';
+import {
+  resolvePermissionSourceId,
+  getLocalAuthzManagementError,
+} from "@/services/applications/permission-source";
+import prisma from "@neup/core/database/prisma";
+import { logError } from "@/services/error-logger";
+import { Prisma } from "@neup/core/database/prisma";
+import { normalizeApplicationId } from "@/services/applications/identifiers";
 
 /*
 ::neup.documentation::app-authz-sync-service
@@ -75,9 +78,12 @@ function normalizeJsonValue(value: unknown): unknown {
   if (value === undefined) return null;
   if (value instanceof Date) return value.toISOString();
   if (Array.isArray(value)) return value.map(normalizeJsonValue);
-  if (value && typeof value === 'object') {
+  if (value && typeof value === "object") {
     return Object.fromEntries(
-      Object.entries(value).map(([key, entry]) => [key, normalizeJsonValue(entry)]),
+      Object.entries(value).map(([key, entry]) => [
+        key,
+        normalizeJsonValue(entry),
+      ]),
     );
   }
 
@@ -85,7 +91,7 @@ function normalizeJsonValue(value: unknown): unknown {
 }
 
 function normalizeString(value: unknown): string | null {
-  return typeof value === 'string' && value.trim() ? value.trim() : null;
+  return typeof value === "string" && value.trim() ? value.trim() : null;
 }
 
 function normalizeStringArray(value: unknown): string[] {
@@ -93,39 +99,53 @@ function normalizeStringArray(value: unknown): string[] {
   return Array.from(
     new Set(
       value
-        .map((item) => (typeof item === 'string' ? item.trim() : ''))
+        .map((item) => (typeof item === "string" ? item.trim() : ""))
         .filter(Boolean),
     ),
   );
 }
 
-function toNullableJsonInput(value: unknown): Prisma.InputJsonValue | typeof Prisma.JsonNull {
-  return value === null || value === undefined ? Prisma.JsonNull : value as Prisma.InputJsonValue;
+function toNullableJsonInput(
+  value: unknown,
+): Prisma.InputJsonValue | typeof Prisma.JsonNull {
+  return value === null || value === undefined
+    ? Prisma.JsonNull
+    : (value as Prisma.InputJsonValue);
 }
 
-function toJsonInput(value: unknown, fallback: Prisma.InputJsonValue): Prisma.InputJsonValue {
-  return value === null || value === undefined ? fallback : value as Prisma.InputJsonValue;
+function toJsonInput(
+  value: unknown,
+  fallback: Prisma.InputJsonValue,
+): Prisma.InputJsonValue {
+  return value === null || value === undefined
+    ? fallback
+    : (value as Prisma.InputJsonValue);
 }
 
 function normalizeRoleScopeLevel(value: unknown): string {
   const first = Array.isArray(value) ? value[0] : value;
-  if (typeof first !== 'string') return 'assignable.byTeam';
+  if (typeof first !== "string") return "assignable.byTeam";
   const normalized = first.trim();
-  if (!normalized) return 'assignable.byTeam';
-  if (normalized === 'assignable' || normalized === 'selfAssigned') return 'assignable.byTeam';
-  if (normalized === 'assignable.publicly') return 'assignable.toSelf.publicly';
-  if (normalized === 'assignable.publicly.byRequest') return 'assignable.toSelf.publicly.byRequest';
-  if (normalized === 'publiclyEnrollable') return 'assignable.toSelf.publicly';
-  if (normalized === 'publiclyRequestable') return 'assignable.toSelf.publicly.byRequest';
-  if (normalized === 'requestableToOwner' || normalized === 'requestToOwner') return 'assignable.byTeam.fromRequest';
-  if (normalized === 'rootAssigned' || normalized === 'rootManaged') return 'assignable.byRoot';
-  if (normalized === 'assignable.byTeam') return 'assignable.byTeam';
-  if (normalized === 'assignable.byRoot') return 'assignable.byRoot';
+  if (!normalized) return "assignable.byTeam";
+  if (normalized === "assignable" || normalized === "selfAssigned")
+    return "assignable.byTeam";
+  if (normalized === "assignable.publicly") return "assignable.toSelf.publicly";
+  if (normalized === "assignable.publicly.byRequest")
+    return "assignable.toSelf.publicly.byRequest";
+  if (normalized === "publiclyEnrollable") return "assignable.toSelf.publicly";
+  if (normalized === "publiclyRequestable")
+    return "assignable.toSelf.publicly.byRequest";
+  if (normalized === "requestableToOwner" || normalized === "requestToOwner")
+    return "assignable.byTeam.fromRequest";
+  if (normalized === "rootAssigned" || normalized === "rootManaged")
+    return "assignable.byRoot";
+  if (normalized === "assignable.byTeam") return "assignable.byTeam";
+  if (normalized === "assignable.byRoot") return "assignable.byRoot";
   return normalized;
 }
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
-  return !!value && typeof value === 'object' && !Array.isArray(value);
+  return !!value && typeof value === "object" && !Array.isArray(value);
 }
 
 function readPermissionName(permission: PermissionInput): string | null {
@@ -142,7 +162,7 @@ function validateAuthzId(id: string, entity: string): SyncFailure | null {
       status: 400,
       body: {
         success: false,
-        error: 'invalid_id',
+        error: "invalid_id",
         error_description: `${entity} id may only contain 0-9, a-z, A-Z, ".", "-", and "_".`,
       },
     };
@@ -150,11 +170,18 @@ function validateAuthzId(id: string, entity: string): SyncFailure | null {
   return null;
 }
 
-async function validateApplicationCredentials(credentials: AppCredentials): Promise<
+async function validateApplicationCredentials(
+  credentials: AppCredentials,
+): Promise<
   | SyncFailure
   | {
       status: 200;
-      app: { id: string; name: string; description: string | null; appSecret: string | null };
+      app: {
+        id: string;
+        name: string;
+        description: string | null;
+        appSecret: string | null;
+      };
     }
 > {
   const appId = normalizeApplicationId(credentials.neupAppId);
@@ -165,8 +192,8 @@ async function validateApplicationCredentials(credentials: AppCredentials): Prom
       status: 400,
       body: {
         success: false,
-        error: 'invalid_request',
-        error_description: 'neup_app_id and neup_app_secret are required.',
+        error: "invalid_request",
+        error_description: "neup_app_id and neup_app_secret are required.",
       },
     };
   }
@@ -179,21 +206,25 @@ async function validateApplicationCredentials(credentials: AppCredentials): Prom
   if (!app) {
     return {
       status: 404,
-      body: { success: false, error: 'app_not_found' },
+      body: { success: false, error: "app_not_found" },
     };
   }
 
   if (!app.appSecret || app.appSecret !== appSecret) {
     return {
       status: 401,
-      body: { success: false, error: 'invalid_app_credentials' },
+      body: { success: false, error: "invalid_app_credentials" },
     };
   }
 
   return { status: 200, app };
 }
 
-function appInfo(app: { id: string; name: string; description: string | null }) {
+function appInfo(app: {
+  id: string;
+  name: string;
+  description: string | null;
+}) {
   return {
     id: app.id,
     name: app.name,
@@ -253,8 +284,14 @@ function serializeRole(role: {
   };
 }
 
-export async function getSyncedAppPermissions(credentials: AppCredentials): Promise<
-  SyncFailure | SyncSuccess<{ appinfo: ReturnType<typeof appInfo>; permissions: ReturnType<typeof serializePermission>[] }>
+export async function getSyncedAppPermissions(
+  credentials: AppCredentials,
+): Promise<
+  | SyncFailure
+  | SyncSuccess<{
+      appinfo: ReturnType<typeof appInfo>;
+      permissions: ReturnType<typeof serializePermission>[];
+    }>
 > {
   const auth = await validateApplicationCredentials(credentials);
   if (auth.status !== 200) return auth;
@@ -262,7 +299,7 @@ export async function getSyncedAppPermissions(credentials: AppCredentials): Prom
   try {
     const permissions = await prisma.permission.findMany({
       where: { appId: await resolvePermissionSourceId(auth.app.id) },
-      orderBy: { name: 'asc' },
+      orderBy: { name: "asc" },
     });
 
     return {
@@ -274,13 +311,20 @@ export async function getSyncedAppPermissions(credentials: AppCredentials): Prom
       },
     };
   } catch (error) {
-    await logError('auth', error, `app/permissions:get:${auth.app.id}`);
-    return { status: 500, body: { success: false, error: 'internal_server_error' } };
+    await logError("auth", error, `app/permissions:get:${auth.app.id}`);
+    return {
+      status: 500,
+      body: { success: false, error: "internal_server_error" },
+    };
   }
 }
 
 export async function getSyncedAppRoles(credentials: AppCredentials): Promise<
-  SyncFailure | SyncSuccess<{ appinfo: ReturnType<typeof appInfo>; roles: ReturnType<typeof serializeRole>[] }>
+  | SyncFailure
+  | SyncSuccess<{
+      appinfo: ReturnType<typeof appInfo>;
+      roles: ReturnType<typeof serializeRole>[];
+    }>
 > {
   const auth = await validateApplicationCredentials(credentials);
   if (auth.status !== 200) return auth;
@@ -288,7 +332,7 @@ export async function getSyncedAppRoles(credentials: AppCredentials): Promise<
   try {
     const roles = await prisma.role.findMany({
       where: { appId: auth.app.id },
-      orderBy: { name: 'asc' },
+      orderBy: { name: "asc" },
     });
 
     return {
@@ -300,20 +344,31 @@ export async function getSyncedAppRoles(credentials: AppCredentials): Promise<
       },
     };
   } catch (error) {
-    await logError('auth', error, `app/roles:get:${auth.app.id}`);
-    return { status: 500, body: { success: false, error: 'internal_server_error' } };
+    await logError("auth", error, `app/roles:get:${auth.app.id}`);
+    return {
+      status: 500,
+      body: { success: false, error: "internal_server_error" },
+    };
   }
 }
 
-export async function postSyncedAppPermissions(credentials: AppCredentials, input: unknown): Promise<
-  SyncFailure | SyncSuccess<{ imported: number }>
-> {
+export async function postSyncedAppPermissions(
+  credentials: AppCredentials,
+  input: unknown,
+): Promise<SyncFailure | SyncSuccess<{ imported: number }>> {
   const auth = await validateApplicationCredentials(credentials);
   if (auth.status !== 200) return auth;
 
   const managementError = await getLocalAuthzManagementError(auth.app.id);
   if (managementError) {
-    return { status: 403, body: { success: false, error: 'shared_permissions_read_only', error_description: managementError } };
+    return {
+      status: 403,
+      body: {
+        success: false,
+        error: "shared_permissions_read_only",
+        error_description: managementError,
+      },
+    };
   }
 
   const permissionsInput = Array.isArray(input)
@@ -327,8 +382,9 @@ export async function postSyncedAppPermissions(credentials: AppCredentials, inpu
       status: 400,
       body: {
         success: false,
-        error: 'invalid_request',
-        error_description: 'Request body must be an array or an object with a permissions array.',
+        error: "invalid_request",
+        error_description:
+          "Request body must be an array or an object with a permissions array.",
       },
     };
   }
@@ -336,7 +392,10 @@ export async function postSyncedAppPermissions(credentials: AppCredentials, inpu
   const permissions = permissionsInput as PermissionInput[];
   for (const permission of permissions) {
     if (!isPlainObject(permission)) {
-      return { status: 400, body: { success: false, error: 'invalid_permission' } };
+      return {
+        status: 400,
+        body: { success: false, error: "invalid_permission" },
+      };
     }
 
     const id = normalizeString(permission.id);
@@ -344,11 +403,15 @@ export async function postSyncedAppPermissions(credentials: AppCredentials, inpu
     if (!id || !name) {
       return {
         status: 400,
-        body: { success: false, error: 'invalid_permission', error_description: 'Each permission requires id and title.' },
+        body: {
+          success: false,
+          error: "invalid_permission",
+          error_description: "Each permission requires id and title.",
+        },
       };
     }
 
-    const idError = validateAuthzId(id, 'Permission');
+    const idError = validateAuthzId(id, "Permission");
     if (idError) return idError;
   }
 
@@ -380,7 +443,7 @@ export async function postSyncedAppPermissions(credentials: AppCredentials, inpu
             description: permission.description?.trim() || null,
             scopeFor: toJsonInput(permission.scopeFor, []),
             scopeLevel: toJsonInput(permission.scopeLevel, []),
-            approvalPolicy: permission.approvalPolicy?.trim() || 'none',
+            approvalPolicy: permission.approvalPolicy?.trim() || "none",
             rules: permission.rules?.trim() || null,
             status: permission.status?.trim() || null,
             tag: toNullableJsonInput(permission.tag),
@@ -392,7 +455,7 @@ export async function postSyncedAppPermissions(credentials: AppCredentials, inpu
             description: permission.description?.trim() || null,
             scopeFor: toJsonInput(permission.scopeFor, []),
             scopeLevel: toJsonInput(permission.scopeLevel, []),
-            approvalPolicy: permission.approvalPolicy?.trim() || 'none',
+            approvalPolicy: permission.approvalPolicy?.trim() || "none",
             rules: permission.rules?.trim() || null,
             status: permission.status?.trim() || null,
             tag: toNullableJsonInput(permission.tag),
@@ -402,54 +465,79 @@ export async function postSyncedAppPermissions(credentials: AppCredentials, inpu
       }
       // Shared definitions may be used by roles belonging to other applications.
       const affected = await tx.rolePermission.findMany({
-        where: { permissionId: { in: permissions.map((permission) => permission.id.trim()) } },
-        select: { roleId: true }, distinct: ['roleId'],
+        where: {
+          permissionId: {
+            in: permissions.map((permission) => permission.id.trim()),
+          },
+        },
+        select: { roleId: true },
+        distinct: ["roleId"],
       });
       for (const { roleId } of affected) {
         const mappings = await tx.rolePermission.findMany({
-          where: { roleId }, select: { permission: { select: { name: true } } },
+          where: { roleId },
+          select: { permission: { select: { name: true } } },
         });
-        const names = Array.from(new Set(mappings.map((mapping) => mapping.permission.name)));
-        await tx.role.update({ where: { id: roleId }, data: { permissions: names, pushed: false } });
+        const names = Array.from(
+          new Set(mappings.map((mapping) => mapping.permission.name)),
+        );
+        await tx.role.update({
+          where: { id: roleId },
+          data: { permissions: names, pushed: false },
+        });
       }
     });
 
-    return { status: 200, body: { success: true, imported: permissions.length } };
+    return {
+      status: 200,
+      body: { success: true, imported: permissions.length },
+    };
   } catch (error) {
-    const message = error instanceof Error ? error.message : '';
-    if (message.startsWith('permission_name_conflict:')) {
+    const message = error instanceof Error ? error.message : "";
+    if (message.startsWith("permission_name_conflict:")) {
       return {
         status: 409,
         body: {
           success: false,
-          error: 'permission_name_conflict',
-          error_description: `Permission title already exists with another id: ${message.replace('permission_name_conflict:', '')}`,
+          error: "permission_name_conflict",
+          error_description: `Permission title already exists with another id: ${message.replace("permission_name_conflict:", "")}`,
         },
       };
     }
-    if (message.startsWith('permission_id_conflict:')) {
+    if (message.startsWith("permission_id_conflict:")) {
       return {
         status: 409,
         body: {
           success: false,
-          error: 'permission_id_conflict',
-          error_description: `Permission id already belongs to another app: ${message.replace('permission_id_conflict:', '')}`,
+          error: "permission_id_conflict",
+          error_description: `Permission id already belongs to another app: ${message.replace("permission_id_conflict:", "")}`,
         },
       };
     }
-    await logError('auth', error, `app/permissions:post:${auth.app.id}`);
-    return { status: 500, body: { success: false, error: 'internal_server_error' } };
+    await logError("auth", error, `app/permissions:post:${auth.app.id}`);
+    return {
+      status: 500,
+      body: { success: false, error: "internal_server_error" },
+    };
   }
 }
 
-export async function postSyncedAppRoles(credentials: AppCredentials, input: unknown): Promise<
-  SyncFailure | SyncSuccess<{ imported: number }>
-> {
+export async function postSyncedAppRoles(
+  credentials: AppCredentials,
+  input: unknown,
+): Promise<SyncFailure | SyncSuccess<{ imported: number }>> {
   const auth = await validateApplicationCredentials(credentials);
   if (auth.status !== 200) return auth;
   const managementError = await getLocalAuthzManagementError(auth.app.id);
   if (managementError) {
-    return { status: 403, body: { success: false, error: 'shared_permissions_read_only', error_description: managementError } };
+    return {
+      status: 403,
+      body: {
+        success: false,
+        error: "shared_permissions_read_only",
+        error_description: managementError,
+      },
+    };
   }
 
   const rolesInput = Array.isArray(input)
@@ -463,8 +551,9 @@ export async function postSyncedAppRoles(credentials: AppCredentials, input: unk
       status: 400,
       body: {
         success: false,
-        error: 'invalid_request',
-        error_description: 'Request body must be an array or an object with a roles array.',
+        error: "invalid_request",
+        error_description:
+          "Request body must be an array or an object with a roles array.",
       },
     };
   }
@@ -472,7 +561,7 @@ export async function postSyncedAppRoles(credentials: AppCredentials, input: unk
   const roles = rolesInput as RoleInput[];
   for (const role of roles) {
     if (!isPlainObject(role)) {
-      return { status: 400, body: { success: false, error: 'invalid_role' } };
+      return { status: 400, body: { success: false, error: "invalid_role" } };
     }
 
     const id = normalizeString(role.id);
@@ -480,11 +569,15 @@ export async function postSyncedAppRoles(credentials: AppCredentials, input: unk
     if (!id || !name) {
       return {
         status: 400,
-        body: { success: false, error: 'invalid_role', error_description: 'Each role requires id and title.' },
+        body: {
+          success: false,
+          error: "invalid_role",
+          error_description: "Each role requires id and title.",
+        },
       };
     }
 
-    const idError = validateAuthzId(id, 'Role');
+    const idError = validateAuthzId(id, "Role");
     if (idError) return idError;
   }
 
@@ -510,16 +603,26 @@ export async function postSyncedAppRoles(credentials: AppCredentials, input: unk
         }
 
         const permissionNames = normalizeStringArray(role.permissions);
-        const matchedPermissions = permissionNames.length > 0
-          ? await tx.permission.findMany({
-              where: { appId: await resolvePermissionSourceId(auth.app.id, tx), name: { in: permissionNames } },
-              select: { id: true, name: true },
-            })
-          : [];
-        const matchedNames = new Set(matchedPermissions.map((permission) => permission.name));
-        const missingPermissions = permissionNames.filter((permission) => !matchedNames.has(permission));
+        const matchedPermissions =
+          permissionNames.length > 0
+            ? await tx.permission.findMany({
+                where: {
+                  appId: await resolvePermissionSourceId(auth.app.id, tx),
+                  name: { in: permissionNames },
+                },
+                select: { id: true, name: true },
+              })
+            : [];
+        const matchedNames = new Set(
+          matchedPermissions.map((permission) => permission.name),
+        );
+        const missingPermissions = permissionNames.filter(
+          (permission) => !matchedNames.has(permission),
+        );
         if (missingPermissions.length > 0) {
-          throw new Error(`missing_permissions:${name}:${missingPermissions.join(', ')}`);
+          throw new Error(
+            `missing_permissions:${name}:${missingPermissions.join(", ")}`,
+          );
         }
 
         const scopeFor = normalizeStringArray(role.scopeFor);
@@ -531,10 +634,12 @@ export async function postSyncedAppRoles(credentials: AppCredentials, input: unk
             description: role.description?.trim() || null,
             scopeFor,
             scopeLevel,
-            acquisitionType: role.acquisitionType?.trim() || 'assignment',
-            approvalPolicy: role.approvalPolicy?.trim() || 'none',
+            acquisitionType: role.acquisitionType?.trim() || "assignment",
+            approvalPolicy: role.approvalPolicy?.trim() || "none",
             pushed: Boolean(role.pushed),
-            applicableFor: Array.isArray(role.applicableFor) ? role.applicableFor : [],
+            applicableFor: Array.isArray(role.applicableFor)
+              ? role.applicableFor
+              : [],
             permissions: permissionNames,
             appId: auth.app.id,
           },
@@ -544,17 +649,20 @@ export async function postSyncedAppRoles(credentials: AppCredentials, input: unk
             description: role.description?.trim() || null,
             scopeFor,
             scopeLevel,
-            acquisitionType: role.acquisitionType?.trim() || 'assignment',
-            approvalPolicy: role.approvalPolicy?.trim() || 'none',
+            acquisitionType: role.acquisitionType?.trim() || "assignment",
+            approvalPolicy: role.approvalPolicy?.trim() || "none",
             pushed: Boolean(role.pushed),
-            applicableFor: Array.isArray(role.applicableFor) ? role.applicableFor : [],
+            applicableFor: Array.isArray(role.applicableFor)
+              ? role.applicableFor
+              : [],
             permissions: permissionNames,
             appId: auth.app.id,
           },
         });
 
         await tx.rolePermission.deleteMany({ where: { roleId: id } });
-        const mappingScopeFor = scopeFor.length > 0 ? scopeFor : ['for_individual'];
+        const mappingScopeFor =
+          scopeFor.length > 0 ? scopeFor : ["for_individual"];
         if (matchedPermissions.length > 0) {
           await tx.rolePermission.createMany({
             data: matchedPermissions.flatMap((permission) =>
@@ -573,38 +681,41 @@ export async function postSyncedAppRoles(credentials: AppCredentials, input: unk
 
     return { status: 200, body: { success: true, imported: roles.length } };
   } catch (error) {
-    const message = error instanceof Error ? error.message : '';
-    if (message.startsWith('role_name_conflict:')) {
+    const message = error instanceof Error ? error.message : "";
+    if (message.startsWith("role_name_conflict:")) {
       return {
         status: 409,
         body: {
           success: false,
-          error: 'role_name_conflict',
-          error_description: `Role title already exists with another id: ${message.replace('role_name_conflict:', '')}`,
+          error: "role_name_conflict",
+          error_description: `Role title already exists with another id: ${message.replace("role_name_conflict:", "")}`,
         },
       };
     }
-    if (message.startsWith('role_id_conflict:')) {
+    if (message.startsWith("role_id_conflict:")) {
       return {
         status: 409,
         body: {
           success: false,
-          error: 'role_id_conflict',
-          error_description: `Role id already belongs to another app: ${message.replace('role_id_conflict:', '')}`,
+          error: "role_id_conflict",
+          error_description: `Role id already belongs to another app: ${message.replace("role_id_conflict:", "")}`,
         },
       };
     }
-    if (message.startsWith('missing_permissions:')) {
+    if (message.startsWith("missing_permissions:")) {
       return {
         status: 400,
         body: {
           success: false,
-          error: 'missing_permissions',
-          error_description: message.replace('missing_permissions:', ''),
+          error: "missing_permissions",
+          error_description: message.replace("missing_permissions:", ""),
         },
       };
     }
-    await logError('auth', error, `app/roles:post:${auth.app.id}`);
-    return { status: 500, body: { success: false, error: 'internal_server_error' } };
+    await logError("auth", error, `app/roles:post:${auth.app.id}`);
+    return {
+      status: 500,
+      body: { success: false, error: "internal_server_error" },
+    };
   }
 }

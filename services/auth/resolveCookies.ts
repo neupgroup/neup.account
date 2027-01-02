@@ -1,1 +1,1 @@
-export { resolveGuestAccount as resolveCookies } from '@/services/account/guestAccount';
+export { resolveGuestAccount as resolveCookies } from "@/services/account/guestAccount";

@@ -1,4 +1,4 @@
-'use server';
+"use server";
 
 // Provides read/write access to the auth cookie.
 // The cookie stores a single signed JWT (RS256) representing the current account.
@@ -7,19 +7,22 @@
 // Guest accounts have guest: 1 in the payload (and no nid).
 // Permanent accounts have a nid.
 
-import { cookieProvider } from '@neup/core/providers/cookies';
-import { headers } from 'next/headers';
-import type { StoredAccount } from '@/services/account/session';
-import { getActiveSession } from '@/services/account/verify';
-import { verifyActiveSession } from '@/services/auth/verify';
-import { getContextAuthToken } from '@/services/auth/request-auth-context';
-import { clearSessionCookies, setStoredAccountsCookie } from '@/services/auth/session-cookies';
+import { cookieProvider } from "@neup/core/providers/cookies";
+import { headers } from "next/headers";
+import type { StoredAccount } from "@/services/account/session";
+import { getActiveSession } from "@/services/account/verify";
+import { verifyActiveSession } from "@/services/auth/verify";
+import { getContextAuthToken } from "@/services/auth/request-auth-context";
+import {
+  clearSessionCookies,
+  setStoredAccountsCookie,
+} from "@/services/auth/session-cookies";
 import {
   verifyAccountToken,
   type AccountTokenPayload,
-} from '@/services/auth/account-token';
+} from "@/services/auth/account-token";
 
-const COOKIE_NAME = 'auth';
+const COOKIE_NAME = "auth";
 
 // ---------------------------------------------------------------------------
 // Internal helpers
@@ -39,8 +42,11 @@ function payloadToStoredAccount(p: AccountTokenPayload): StoredAccount {
 /** Resolves the token attached to this server request before falling back to its cookie. */
 async function getCurrentAccountToken(): Promise<string | null> {
   const requestHeaders = await headers().catch(() => null);
-  const forwardedToken = requestHeaders?.get('x-auth-token')?.trim();
-  const rawToken = getContextAuthToken() || forwardedToken || await cookieProvider.getCookie(COOKIE_NAME);
+  const forwardedToken = requestHeaders?.get("x-auth-token")?.trim();
+  const rawToken =
+    getContextAuthToken() ||
+    forwardedToken ||
+    (await cookieProvider.getCookie(COOKIE_NAME));
   return rawToken?.trim() || null;
 }
 
@@ -64,7 +70,8 @@ export async function getAccount(): Promise<StoredAccount | null> {
     !session ||
     session.accountId !== payload.aid ||
     session.sessionId !== payload.sid
-  ) return null;
+  )
+    return null;
 
   return payloadToStoredAccount(payload);
 }
@@ -98,7 +105,7 @@ export async function setAccount(
   aid: string,
   sid: string,
   skey: string,
-  nid: string
+  nid: string,
 ): Promise<void> {
   const normalizedAid = aid.trim();
   const normalizedSid = sid.trim();
@@ -110,16 +117,19 @@ export async function setAccount(
     sessionId: normalizedSid,
     sessionKey: normalizedSkey,
   });
-  if (!session.valid) throw new Error('Cannot set an account cookie for an invalid session.');
+  if (!session.valid)
+    throw new Error("Cannot set an account cookie for an invalid session.");
 
-  await setStoredAccountsCookie([{
-    aid: normalizedAid,
-    sid: normalizedSid,
-    skey: normalizedSkey,
-    nid: isGuest ? undefined : normalizedNid,
-    guest: isGuest ? 1 : undefined,
-    def: 1,
-  }]);
+  await setStoredAccountsCookie([
+    {
+      aid: normalizedAid,
+      sid: normalizedSid,
+      skey: normalizedSkey,
+      nid: isGuest ? undefined : normalizedNid,
+      guest: isGuest ? 1 : undefined,
+      def: 1,
+    },
+  ]);
 }
 
 /**
@@ -138,7 +148,7 @@ export async function addAccount(
   aid: string,
   sid: string,
   skey: string,
-  nid: string
+  nid: string,
 ): Promise<void> {
   return setAccount(aid, sid, skey, nid);
 }

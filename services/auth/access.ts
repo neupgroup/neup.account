@@ -1,7 +1,11 @@
-import prisma from '@neup/core/database/prisma';
-import { logError } from '@/services/error-logger';
-import { cleanupExpiredAccessModel, ensureAccessGrant, extractRolePermissionNames } from '@/services/access-model';
-import { applicationRolePermissions } from '@/services/applications/access-roles';
+import prisma from "@neup/core/database/prisma";
+import { logError } from "@/services/error-logger";
+import {
+  cleanupExpiredAccessModel,
+  ensureAccessGrant,
+  extractRolePermissionNames,
+} from "@/services/access-model";
+import { applicationRolePermissions } from "@/services/applications/access-roles";
 
 /*
 ::neup.documentation::auth-access-service
@@ -24,13 +28,18 @@ The route file owns HTTP shape. This file owns session validation, shared access
 ::end
 */
 
-const INTERNAL_APP_PREFIX = 'neup.';
+const INTERNAL_APP_PREFIX = "neup.";
 
 function isInternalApp(appId: string) {
   return appId.startsWith(INTERNAL_APP_PREFIX);
 }
 
-async function resolveSession(input: { aid?: string | null; sid?: string | null; skey?: string | null; appId?: string | null }) {
+async function resolveSession(input: {
+  aid?: string | null;
+  sid?: string | null;
+  skey?: string | null;
+  appId?: string | null;
+}) {
   const { aid, sid, skey } = input;
   if (!aid || !sid || !skey) return null;
 
@@ -75,7 +84,10 @@ export async function bridgeGetAuthAccess(input: {
   if (!aid || !input.sid || !input.skey) {
     return {
       status: 400,
-      body: { error: 'invalid_request', error_description: 'Missing aid, sid, or skey' },
+      body: {
+        error: "invalid_request",
+        error_description: "Missing aid, sid, or skey",
+      },
     };
   }
 
@@ -84,11 +96,14 @@ export async function bridgeGetAuthAccess(input: {
     if (!session) {
       return {
         status: 401,
-        body: { error: 'invalid_session', error_description: 'Session not found or expired' },
+        body: {
+          error: "invalid_session",
+          error_description: "Session not found or expired",
+        },
       };
     }
 
-    const resolvedAppId = appId || 'neup.account';
+    const resolvedAppId = appId || "neup.account";
 
     await cleanupExpiredAccessModel();
 
@@ -101,7 +116,11 @@ export async function bridgeGetAuthAccess(input: {
     });
 
     const roles = Array.from(new Set(accessRows.map((row) => row.role)));
-    const permissions = Array.from(new Set(accessRows.flatMap((row) => applicationRolePermissions(row.role))));
+    const permissions = Array.from(
+      new Set(
+        accessRows.flatMap((row) => applicationRolePermissions(row.role)),
+      ),
+    );
 
     return {
       status: 200,
@@ -110,7 +129,7 @@ export async function bridgeGetAuthAccess(input: {
         aid,
         appId: resolvedAppId,
         isInternal: isInternalApp(resolvedAppId),
-        role: 'user',
+        role: "user",
         roles,
         teams: [],
         permissions,
@@ -121,8 +140,8 @@ export async function bridgeGetAuthAccess(input: {
       },
     };
   } catch (error) {
-    await logError('auth', error, 'bridge_get_auth_access');
-    return { status: 500, body: { error: 'internal_server_error' } };
+    await logError("auth", error, "bridge_get_auth_access");
+    return { status: 500, body: { error: "internal_server_error" } };
   }
 }
 
@@ -146,24 +165,49 @@ The function ensures the `access.member` role exists and then applies the grant 
 
 ::end
 */
-export async function bridgeCreateAuthAccess(input: Record<string, any>): Promise<{ status: number; body: Record<string, any> }> {
-  const { aid, sid, skey, recipientId, isPermanent, appId: appIdOverride } = input;
+export async function bridgeCreateAuthAccess(
+  input: Record<string, any>,
+): Promise<{ status: number; body: Record<string, any> }> {
+  const {
+    aid,
+    sid,
+    skey,
+    recipientId,
+    isPermanent,
+    appId: appIdOverride,
+  } = input;
 
   if (!aid || !sid || !skey || !recipientId) {
-    return { status: 400, body: { error: 'missing_parameters' } };
+    return { status: 400, body: { error: "missing_parameters" } };
   }
 
   try {
-    const session = await resolveSession({ aid, sid, skey, appId: appIdOverride || null });
-    if (!session) return { status: 401, body: { error: 'unauthorized' } };
+    const session = await resolveSession({
+      aid,
+      sid,
+      skey,
+      appId: appIdOverride || null,
+    });
+    if (!session) return { status: 401, body: { error: "unauthorized" } };
 
-    const appId = appIdOverride || 'neup.account';
+    const appId = appIdOverride || "neup.account";
 
     // Ensure the access.member role exists
     await prisma.role.upsert({
-      where: { id: 'access.member' },
-      update: { name: 'access.member', scopeFor: ['for_individual'], scopeLevel: 'assignable.byTeam', appId: 'neup.account' },
-      create: { id: 'access.member', name: 'access.member', scopeFor: ['for_individual'], scopeLevel: 'assignable.byTeam', appId: 'neup.account' },
+      where: { id: "access.member" },
+      update: {
+        name: "access.member",
+        scopeFor: ["for_individual"],
+        scopeLevel: "assignable.byTeam",
+        appId: "neup.account",
+      },
+      create: {
+        id: "access.member",
+        name: "access.member",
+        scopeFor: ["for_individual"],
+        scopeLevel: "assignable.byTeam",
+        appId: "neup.account",
+      },
     });
 
     await prisma.$transaction(async (tx) => {
@@ -173,14 +217,14 @@ export async function bridgeCreateAuthAccess(input: Record<string, any>): Promis
         parentAccountId: aid,
         childApplicationId: appId,
         accessApplicationId: appId,
-        roleId: 'access.member',
+        roleId: "access.member",
       });
     });
 
-    return { status: 200, body: { success: true, message: 'Access granted.' } };
+    return { status: 200, body: { success: true, message: "Access granted." } };
   } catch (error) {
-    await logError('auth', error, 'bridge_create_auth_access');
-    return { status: 500, body: { error: 'internal_server_error' } };
+    await logError("auth", error, "bridge_create_auth_access");
+    return { status: 500, body: { error: "internal_server_error" } };
   }
 }
 
@@ -204,14 +248,30 @@ The function accepts `add` and `remove`, normalizes them to arrays, and mutates 
 
 ::end
 */
-export async function bridgeUpdateAuthAccess(input: Record<string, any>): Promise<{ status: number; body: Record<string, any> }> {
-  const { aid, sid, skey, add, remove, appId: appIdOverride, recipientId: targetId } = input;
+export async function bridgeUpdateAuthAccess(
+  input: Record<string, any>,
+): Promise<{ status: number; body: Record<string, any> }> {
+  const {
+    aid,
+    sid,
+    skey,
+    add,
+    remove,
+    appId: appIdOverride,
+    recipientId: targetId,
+  } = input;
 
   try {
-    const session = await resolveSession({ aid, sid, skey, appId: appIdOverride || null });
-    if (!session || !aid) return { status: 401, body: { error: 'unauthorized' } };
+    const session = await resolveSession({
+      aid,
+      sid,
+      skey,
+      appId: appIdOverride || null,
+    });
+    if (!session || !aid)
+      return { status: 401, body: { error: "unauthorized" } };
 
-    const appId = appIdOverride || 'neup.account';
+    const appId = appIdOverride || "neup.account";
     const recipientId = targetId || aid;
 
     const addRoles = Array.isArray(add) ? add : add ? [add] : [];
@@ -223,7 +283,9 @@ export async function bridgeUpdateAuthAccess(input: Record<string, any>): Promis
       if (removeRoles.length > 0) {
         await tx.accessApplication.deleteMany({
           where: {
-            role: { in: removeRoles as import('@neup/core/database/prisma').AccessApplicationRole[] },
+            role: {
+              in: removeRoles as import("@neup/core/database/prisma").AccessApplicationRole[],
+            },
             applicationId: appId,
             member: { individualProfile: { accountId: recipientId } },
           },
@@ -237,14 +299,15 @@ export async function bridgeUpdateAuthAccess(input: Record<string, any>): Promis
           childApplicationId: appId,
           accessApplicationId: appId,
           roleId,
-          applicationRole: roleId as import('@neup/core/database/prisma').AccessApplicationRole,
+          applicationRole:
+            roleId as import("@neup/core/database/prisma").AccessApplicationRole,
         });
       }
     });
 
     return { status: 200, body: { success: true } };
   } catch (error) {
-    await logError('auth', error, 'bridge_update_auth_access');
-    return { status: 500, body: { error: 'internal_server_error' } };
+    await logError("auth", error, "bridge_update_auth_access");
+    return { status: 500, body: { error: "internal_server_error" } };
   }
 }

@@ -13,11 +13,14 @@
  * Auth: appId + appSecret as query params (same pattern as /accounts/lookup).
  */
 
-import prisma from '@neup/core/database/prisma';
-import { logError } from '@/services/error-logger';
-import { extractGenderFromDetails, resolveDisplayImage } from '@/inapp/display-image';
-import { normalizeApplicationId } from '@/services/applications/identifiers';
-import { validateSilentSsoOrigin } from '@/services/auth/silent-sso';
+import prisma from "@neup/core/database/prisma";
+import { logError } from "@/services/error-logger";
+import {
+  extractGenderFromDetails,
+  resolveDisplayImage,
+} from "@/inapp/display-image";
+import { normalizeApplicationId } from "@/services/applications/identifiers";
+import { validateSilentSsoOrigin } from "@/services/auth/silent-sso";
 
 /*
 ::neup.documentation::application-users-service
@@ -111,13 +114,14 @@ export async function getApplicationUsers(params: {
   toDate: string | null;
 }): Promise<ApplicationUsersResult> {
   const appId = normalizeApplicationId(params.appId);
-  const { appSecret, offset, start, end, startFrom, limit, fromDate, toDate } = params;
+  const { appSecret, offset, start, end, startFrom, limit, fromDate, toDate } =
+    params;
 
   // 1. Validate credentials
   if (!appId || !appSecret) {
     return {
       status: 400,
-      body: { success: false, error: 'forbidden_missingAppCredentails' },
+      body: { success: false, error: "forbidden_missingAppCredentails" },
     };
   }
 
@@ -130,7 +134,7 @@ export async function getApplicationUsers(params: {
     if (!application || application.appSecret !== appSecret) {
       return {
         status: 401,
-        body: { success: false, error: 'forbidden_invalidAppCredentials' },
+        body: { success: false, error: "forbidden_invalidAppCredentials" },
       };
     }
 
@@ -145,7 +149,8 @@ export async function getApplicationUsers(params: {
       if (!isNaN(d.getTime())) dateFilter.lte = d;
     }
 
-    const connectedAtFilter = Object.keys(dateFilter).length > 0 ? dateFilter : undefined;
+    const connectedAtFilter =
+      Object.keys(dateFilter).length > 0 ? dateFilter : undefined;
 
     // 3. Resolve pagination
     let take: number;
@@ -166,7 +171,10 @@ export async function getApplicationUsers(params: {
         take = clampLimit(limit);
       } else {
         const endIdx = end ? parseInt(end, 10) : PAGE_LIMIT;
-        take = Number.isFinite(endIdx) && endIdx > skip ? Math.min(endIdx - skip, PAGE_LIMIT) : PAGE_LIMIT;
+        take =
+          Number.isFinite(endIdx) && endIdx > skip
+            ? Math.min(endIdx - skip, PAGE_LIMIT)
+            : PAGE_LIMIT;
       }
     }
 
@@ -184,11 +192,9 @@ export async function getApplicationUsers(params: {
         appId,
         ...(connectedAtFilter ? { connectedAt: connectedAtFilter } : {}),
       },
-      ...(cursorId
-        ? { cursor: { id: cursorId }, skip: 1 }
-        : { skip }),
+      ...(cursorId ? { cursor: { id: cursorId }, skip: 1 } : { skip }),
       take,
-      orderBy: { connectedAt: 'asc' },
+      orderBy: { connectedAt: "asc" },
       select: {
         id: true,
         accountId: true,
@@ -220,16 +226,16 @@ export async function getApplicationUsers(params: {
 
     // 6. Shape rows
     const columns = [
-      'connectionId',
-      'accountId',
-      'neupId',
-      'displayName',
-      'displayImage',
-      'accountType',
-      'isVerified',
-      'accountCreatedAt',
-      'connectedAt',
-      'connectionStatus',
+      "connectionId",
+      "accountId",
+      "neupId",
+      "displayName",
+      "displayImage",
+      "accountType",
+      "isVerified",
+      "accountCreatedAt",
+      "connectedAt",
+      "connectionStatus",
     ];
 
     const data = connections.map((c) => {
@@ -237,26 +243,27 @@ export async function getApplicationUsers(params: {
         accountDetails: c.account.details,
         individualDetails: c.account.individualProfile?.details,
       });
-      return ({
-      connectionId: c.id,
-      accountId: c.account.id,
-      neupId: c.account.neupIds[0]?.id ?? null,
-      displayName: c.account.displayName,
-      displayImage: resolveDisplayImage({
-        displayImage: c.account.displayImage,
+      return {
+        connectionId: c.id,
+        accountId: c.account.id,
+        neupId: c.account.neupIds[0]?.id ?? null,
+        displayName: c.account.displayName,
+        displayImage: resolveDisplayImage({
+          displayImage: c.account.displayImage,
+          accountType: c.account.accountType,
+          gender,
+        }),
         accountType: c.account.accountType,
-        gender,
-      }),
-      accountType: c.account.accountType,
-      isVerified: c.account.isVerified,
-      accountCreatedAt: c.account.createdAt.toISOString(),
-      connectedAt: c.connectedAt.toISOString(),
-      connectionStatus: c.status,
-    });
+        isVerified: c.account.isVerified,
+        accountCreatedAt: c.account.createdAt.toISOString(),
+        connectedAt: c.connectedAt.toISOString(),
+        connectionStatus: c.status,
+      };
     });
 
     const startedAt = connections.length > 0 ? connections[0].id : null;
-    const endedAt = connections.length > 0 ? connections[connections.length - 1].id : null;
+    const endedAt =
+      connections.length > 0 ? connections[connections.length - 1].id : null;
 
     return {
       status: 200,
@@ -273,14 +280,13 @@ export async function getApplicationUsers(params: {
       },
     };
   } catch (error) {
-    await logError('auth', error, `application/users:${appId}`);
+    await logError("auth", error, `application/users:${appId}`);
     return {
       status: 500,
-      body: { success: false, error: 'Internal server error.' },
+      body: { success: false, error: "Internal server error." },
     };
   }
 }
-
 
 /** Validates the configured origin or server-IP caller policy for the app users export. */
 export async function validateApplicationUsersCaller(input: {
@@ -292,25 +298,31 @@ export async function validateApplicationUsersCaller(input: {
     where: { id: input.appId },
     select: { details: true },
   });
-  const details = app?.details && typeof app.details === 'object'
-    ? app.details as Record<string, unknown>
-    : {};
+  const details =
+    app?.details && typeof app.details === "object"
+      ? (app.details as Record<string, unknown>)
+      : {};
 
   if (Boolean(details.allowDevMode)) return { valid: true };
   if (input.origin) {
     const result = await validateSilentSsoOrigin(input.origin);
     return result.valid && result.appId === input.appId
       ? { valid: true }
-      : { valid: false, status: 403, error: 'forbidden_invalidOrigin' };
+      : { valid: false, status: 403, error: "forbidden_invalidOrigin" };
   }
   if (Boolean(details.allowDevIpMode)) return { valid: true };
-  if (!input.clientIp) return { valid: false, status: 403, error: 'forbidden_invalidServerIp' };
+  if (!input.clientIp)
+    return { valid: false, status: 403, error: "forbidden_invalidServerIp" };
 
   const serverIp = await prisma.applicationBridge.findFirst({
-    where: { appId: input.appId, type: 'serverIp', value: input.clientIp.toLowerCase() },
+    where: {
+      appId: input.appId,
+      type: "serverIp",
+      value: input.clientIp.toLowerCase(),
+    },
     select: { id: true },
   });
   return serverIp
     ? { valid: true }
-    : { valid: false, status: 403, error: 'forbidden_invalidServerIp' };
+    : { valid: false, status: 403, error: "forbidden_invalidServerIp" };
 }

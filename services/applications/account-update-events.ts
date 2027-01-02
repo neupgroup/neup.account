@@ -1,17 +1,23 @@
-'use server';
+"use server";
 
-import { createCipheriv, createHash, createHmac, randomBytes, randomUUID } from 'crypto';
-import prisma from '@neup/core/database/prisma';
-import { logError } from '@/services/error-logger';
+import {
+  createCipheriv,
+  createHash,
+  createHmac,
+  randomBytes,
+  randomUUID,
+} from "crypto";
+import prisma from "@neup/core/database/prisma";
+import { logError } from "@/services/error-logger";
 import {
   getRoleAccessFlags,
   normalizeRoleAcquisitionType,
   normalizeRoleApprovalPolicy,
-} from '@/services/role-scopes';
-import { applicationRolePermissions } from '@/services/applications/access-roles';
+} from "@/services/role-scopes";
+import { applicationRolePermissions } from "@/services/applications/access-roles";
 
-const ACCOUNT_UPDATE_WEBHOOK_TYPE = 'accountUpdateWebhook';
-const SOURCE_APP_ID = 'neup.account';
+const ACCOUNT_UPDATE_WEBHOOK_TYPE = "accountUpdateWebhook";
+const SOURCE_APP_ID = "neup.account";
 
 /*
 ::neup.documentation::account-updated-webhook-dispatcher
@@ -45,15 +51,15 @@ The implementation gathers the receiving app connections, resolves role state wh
 */
 
 export type AccountUpdateEventField =
-  | 'neupId'
-  | 'displayName'
-  | 'displayImage'
-  | 'gender'
-  | 'dateOfBirth'
-  | 'role'
-  | 'access'
-  | 'isMinor'
-  | 'accountType';
+  | "neupId"
+  | "displayName"
+  | "displayImage"
+  | "gender"
+  | "dateOfBirth"
+  | "role"
+  | "access"
+  | "isMinor"
+  | "accountType";
 
 type DispatchInput = {
   accountId: string;
@@ -82,21 +88,25 @@ async function logAccountUpdateWebhookDispatch(input: {
     await prisma.applicationDevlog.create({
       data: {
         appId: input.appId,
-        endpoint: '/bridge/webhook.v1/account/updated',
-        method: 'POST',
+        endpoint: "/bridge/webhook.v1/account/updated",
+        method: "POST",
         statusCode: input.statusCode,
         requestBody: input.requestBody as any,
         responseBody: (input.responseBody ?? null) as any,
         requestMeta: {
           webhookUrl: input.webhookUrl,
           source: SOURCE_APP_ID,
-          eventType: 'account.updated',
+          eventType: "account.updated",
         } as any,
         error: input.error ?? null,
       },
     });
   } catch (error) {
-    await logError('database', error, `logAccountUpdateWebhookDispatch:${input.appId}`);
+    await logError(
+      "database",
+      error,
+      `logAccountUpdateWebhookDispatch:${input.appId}`,
+    );
   }
 }
 
@@ -106,37 +116,51 @@ function toIsoDateOnly(value: Date | null | undefined): string | null {
 }
 
 function deriveAesKey(secret: string): Buffer {
-  return createHash('sha256').update(secret, 'utf8').digest();
+  return createHash("sha256").update(secret, "utf8").digest();
 }
 
-function encryptForApp(plainText: string, appSecret: string): { iv: string; tag: string; data: string } {
+function encryptForApp(
+  plainText: string,
+  appSecret: string,
+): { iv: string; tag: string; data: string } {
   const key = deriveAesKey(appSecret);
   const iv = randomBytes(12);
-  const cipher = createCipheriv('aes-256-gcm', key, iv);
-  const encrypted = Buffer.concat([cipher.update(plainText, 'utf8'), cipher.final()]);
+  const cipher = createCipheriv("aes-256-gcm", key, iv);
+  const encrypted = Buffer.concat([
+    cipher.update(plainText, "utf8"),
+    cipher.final(),
+  ]);
   const tag = cipher.getAuthTag();
 
   return {
-    iv: iv.toString('base64'),
-    tag: tag.toString('base64'),
-    data: encrypted.toString('base64'),
+    iv: iv.toString("base64"),
+    tag: tag.toString("base64"),
+    data: encrypted.toString("base64"),
   };
 }
 
-function signEnvelope(envelope: { iv: string; tag: string; data: string }, appSecret: string): string {
+function signEnvelope(
+  envelope: { iv: string; tag: string; data: string },
+  appSecret: string,
+): string {
   const signingInput = `${envelope.iv}.${envelope.tag}.${envelope.data}`;
-  return createHmac('sha256', appSecret).update(signingInput, 'utf8').digest('hex');
+  return createHmac("sha256", appSecret)
+    .update(signingInput, "utf8")
+    .digest("hex");
 }
 
-export async function dispatchAccountUpdatedEvent(input: DispatchInput): Promise<{
+export async function dispatchAccountUpdatedEvent(
+  input: DispatchInput,
+): Promise<{
   sent: number;
   delivered: number;
   succeeded: number;
   results: DispatchResult[];
 }> {
   const changedFields = Array.from(new Set(input.changedFields));
-  if (changedFields.length === 0) return { sent: 0, delivered: 0, succeeded: 0, results: [] };
-  console.log('[account.updated] checking if it requires event dispatch', {
+  if (changedFields.length === 0)
+    return { sent: 0, delivered: 0, succeeded: 0, results: [] };
+  console.log("[account.updated] checking if it requires event dispatch", {
     accountId: input.accountId,
     changedFields,
   });
@@ -181,15 +205,21 @@ export async function dispatchAccountUpdatedEvent(input: DispatchInput): Promise
     if (!account) return { sent: 0, delivered: 0, succeeded: 0, results: [] };
 
     const detailsRecord =
-      account.details && typeof account.details === 'object'
+      account.details && typeof account.details === "object"
         ? (account.details as Record<string, unknown>)
         : {};
 
-    const activeRoleRows = changedFields.includes('role')
+    const activeRoleRows = changedFields.includes("role")
       ? await prisma.accessApplication.findMany({
           where: {
             member: { individualProfile: { accountId: input.accountId } },
-            applicationId: { in: Array.from(new Set(account.connections.map((connection) => connection.appId))) },
+            applicationId: {
+              in: Array.from(
+                new Set(
+                  account.connections.map((connection) => connection.appId),
+                ),
+              ),
+            },
           },
           select: {
             applicationId: true,
@@ -198,35 +228,38 @@ export async function dispatchAccountUpdatedEvent(input: DispatchInput): Promise
         })
       : [];
 
-    const rolesByAppId = new Map<string, Array<{
-      id: string;
-      name: string;
-      description: string | null;
-      scope: string[];
-      acquisitionType: string;
-      approvalPolicy: string;
-      assignable: boolean;
-      publiclyEnrollable: boolean;
-      rootAssigned: boolean;
-      publiclyRequestable: boolean;
-      requestableToOwner: boolean;
-      applicableFor: string[];
-      permissions: string[];
-    }>>();
+    const rolesByAppId = new Map<
+      string,
+      Array<{
+        id: string;
+        name: string;
+        description: string | null;
+        scope: string[];
+        acquisitionType: string;
+        approvalPolicy: string;
+        assignable: boolean;
+        publiclyEnrollable: boolean;
+        rootAssigned: boolean;
+        publiclyRequestable: boolean;
+        requestableToOwner: boolean;
+        applicableFor: string[];
+        permissions: string[];
+      }>
+    >();
 
     for (const row of activeRoleRows) {
       const applicationId = row.applicationId;
       const rolePermissions = applicationRolePermissions(row.role);
       const current = rolesByAppId.get(applicationId) ?? [];
       current.push({
-        ...getRoleAccessFlags('assignment', 'none'),
+        ...getRoleAccessFlags("assignment", "none"),
         id: row.role,
         name: row.role,
         description: null,
-        scope: ['acMgmt.self'],
-        acquisitionType: normalizeRoleAcquisitionType('assignment'),
-        approvalPolicy: normalizeRoleApprovalPolicy('none'),
-        applicableFor: ['for_individual'],
+        scope: ["acMgmt.self"],
+        acquisitionType: normalizeRoleAcquisitionType("assignment"),
+        approvalPolicy: normalizeRoleApprovalPolicy("none"),
+        applicableFor: ["for_individual"],
         permissions: rolePermissions,
       });
       rolesByAppId.set(applicationId, current);
@@ -235,19 +268,21 @@ export async function dispatchAccountUpdatedEvent(input: DispatchInput): Promise
     for (const [appId, roles] of rolesByAppId) {
       rolesByAppId.set(
         appId,
-        Array.from(new Map(roles.map((role) => [role.id, role])).values()).sort((a, b) => a.name.localeCompare(b.name)),
+        Array.from(new Map(roles.map((role) => [role.id, role])).values()).sort(
+          (a, b) => a.name.localeCompare(b.name),
+        ),
       );
     }
 
     const scannedTargets = account.connections.map((connection) => ({
-        connectionId: connection.id,
-        appId: connection.appId,
-        appSecret: connection.application.appSecret?.trim() ?? '',
-        appStatus: connection.application.status,
-        webhookUrl: connection.application.bridge[0]?.value?.trim() ?? '',
-      }));
+      connectionId: connection.id,
+      appId: connection.appId,
+      appSecret: connection.application.appSecret?.trim() ?? "",
+      appStatus: connection.application.status,
+      webhookUrl: connection.application.bridge[0]?.value?.trim() ?? "",
+    }));
 
-    console.log('[account.updated] scanned target connections', {
+    console.log("[account.updated] scanned target connections", {
       accountId: input.accountId,
       totalConnections: scannedTargets.length,
       targets: scannedTargets.map((t) => ({
@@ -258,12 +293,13 @@ export async function dispatchAccountUpdatedEvent(input: DispatchInput): Promise
       })),
     });
 
-    const targets = scannedTargets
-      .filter((target) => target.webhookUrl.length > 0 && target.appSecret.length > 0);
+    const targets = scannedTargets.filter(
+      (target) => target.webhookUrl.length > 0 && target.appSecret.length > 0,
+    );
 
     if (targets.length === 0) {
       console.log('[account.updated] found "does not requires dispatch"', {
-        reason: 'No target with both webhookUrl and appSecret.',
+        reason: "No target with both webhookUrl and appSecret.",
         accountId: input.accountId,
       });
       return { sent: 0, delivered: 0, succeeded: 0, results: [] };
@@ -278,24 +314,34 @@ export async function dispatchAccountUpdatedEvent(input: DispatchInput): Promise
     const eventId = randomUUID();
 
     const profileChanges: Record<string, unknown> = {};
-    if (changedFields.includes('displayName')) profileChanges.displayName = account.displayName;
-    if (changedFields.includes('displayImage')) profileChanges.displayImage = account.displayImage;
-    if (changedFields.includes('gender')) {
-      profileChanges.gender = typeof detailsRecord.gender === 'string' ? detailsRecord.gender : null;
+    if (changedFields.includes("displayName"))
+      profileChanges.displayName = account.displayName;
+    if (changedFields.includes("displayImage"))
+      profileChanges.displayImage = account.displayImage;
+    if (changedFields.includes("gender")) {
+      profileChanges.gender =
+        typeof detailsRecord.gender === "string" ? detailsRecord.gender : null;
     }
 
     const accountChanges: Record<string, unknown> = {};
-    if (changedFields.includes('neupId')) accountChanges.neupId = account.neupIds[0]?.neupId ?? null;
-    if (changedFields.includes('dateOfBirth')) {
-      accountChanges.dateOfBirth = toIsoDateOnly(account.individualProfile?.dateOfBirth);
+    if (changedFields.includes("neupId"))
+      accountChanges.neupId = account.neupIds[0]?.neupId ?? null;
+    if (changedFields.includes("dateOfBirth")) {
+      accountChanges.dateOfBirth = toIsoDateOnly(
+        account.individualProfile?.dateOfBirth,
+      );
     }
-    if (changedFields.includes('isMinor')) {
-      accountChanges.isMinor = typeof detailsRecord.isMinor === 'boolean' ? detailsRecord.isMinor : null;
+    if (changedFields.includes("isMinor")) {
+      accountChanges.isMinor =
+        typeof detailsRecord.isMinor === "boolean"
+          ? detailsRecord.isMinor
+          : null;
     }
-    if (changedFields.includes('accountType')) accountChanges.accountType = account.accountType ?? null;
+    if (changedFields.includes("accountType"))
+      accountChanges.accountType = account.accountType ?? null;
     const basePayload = {
       eventId,
-      eventType: 'account.updated',
+      eventType: "account.updated",
       sourceAppId: SOURCE_APP_ID,
       occurredAt,
       changedFields,
@@ -318,46 +364,53 @@ export async function dispatchAccountUpdatedEvent(input: DispatchInput): Promise
             ...accountChanges,
           };
         }
-        if (Object.keys(profileChanges).length > 0) payload.profile = profileChanges;
-        if (changedFields.includes('role')) {
+        if (Object.keys(profileChanges).length > 0)
+          payload.profile = profileChanges;
+        if (changedFields.includes("role")) {
           payload.account = {
             ...(payload.account as Record<string, unknown>),
             roles: rolesByAppId.get(target.appId) ?? [],
           };
         }
-        const encrypted = encryptForApp(JSON.stringify(payload), target.appSecret);
+        const encrypted = encryptForApp(
+          JSON.stringify(payload),
+          target.appSecret,
+        );
         const signature = signEnvelope(encrypted, target.appSecret);
         const requestBody = {
-          eventType: 'account.updated',
+          eventType: "account.updated",
           encrypted: true,
           iv: encrypted.iv,
           tag: encrypted.tag,
           data: encrypted.data,
         } as const;
 
-        console.log(`[account.updated] sending events to webhook at "${target.webhookUrl}"`, {
-          appId: target.appId,
-          connectionId: target.connectionId,
-          changedFields,
-          occurredAt,
-          encrypted: true,
-          iv: requestBody.iv,
-          tag: requestBody.tag,
-          dataLength: requestBody.data.length,
-        });
-        console.log('[account.updated] awaiting for response', {
+        console.log(
+          `[account.updated] sending events to webhook at "${target.webhookUrl}"`,
+          {
+            appId: target.appId,
+            connectionId: target.connectionId,
+            changedFields,
+            occurredAt,
+            encrypted: true,
+            iv: requestBody.iv,
+            tag: requestBody.tag,
+            dataLength: requestBody.data.length,
+          },
+        );
+        console.log("[account.updated] awaiting for response", {
           appId: target.appId,
           connectionId: target.connectionId,
           webhookUrl: target.webhookUrl,
         });
 
         const response = await fetch(target.webhookUrl, {
-          method: 'POST',
+          method: "POST",
           headers: {
-            'Content-Type': 'application/json',
-            'x-bridge-signature': signature,
-            'x-bridge-encryption': 'aes-256-gcm',
-            'x-bridge-signature-alg': 'hmac-sha256',
+            "Content-Type": "application/json",
+            "x-bridge-signature": signature,
+            "x-bridge-encryption": "aes-256-gcm",
+            "x-bridge-signature-alg": "hmac-sha256",
           },
           body: JSON.stringify(requestBody),
         });
@@ -369,8 +422,8 @@ export async function dispatchAccountUpdatedEvent(input: DispatchInput): Promise
           responseBody = await response.json();
           if (
             responseBody &&
-            typeof responseBody === 'object' &&
-            'success' in responseBody &&
+            typeof responseBody === "object" &&
+            "success" in responseBody &&
             (responseBody as { success?: unknown }).success === true
           ) {
             success = true;
@@ -379,7 +432,7 @@ export async function dispatchAccountUpdatedEvent(input: DispatchInput): Promise
           responseBody = null;
         }
 
-        console.log('[account.updated] got response', {
+        console.log("[account.updated] got response", {
           appId: target.appId,
           connectionId: target.connectionId,
           webhookUrl: target.webhookUrl,
@@ -399,7 +452,9 @@ export async function dispatchAccountUpdatedEvent(input: DispatchInput): Promise
           responseBody,
           error: success
             ? undefined
-            : responseBody && typeof responseBody === 'object' && 'error' in responseBody
+            : responseBody &&
+                typeof responseBody === "object" &&
+                "error" in responseBody
               ? String((responseBody as { error?: unknown }).error)
               : `Webhook did not return success:true (HTTP ${response.status}).`,
         });
@@ -415,38 +470,53 @@ export async function dispatchAccountUpdatedEvent(input: DispatchInput): Promise
       }),
     );
 
-    const results: DispatchResult[] = await Promise.all(settled.map(async (entry, index) => {
-      if (entry.status === 'fulfilled') return entry.value;
+    const results: DispatchResult[] = await Promise.all(
+      settled.map(async (entry, index) => {
+        if (entry.status === "fulfilled") return entry.value;
 
-      const target = targets[index];
-      console.error('[account.updated] dispatch:error', {
-        appId: target.appId,
-        connectionId: target.connectionId,
-        webhookUrl: target.webhookUrl,
-        error: entry.reason instanceof Error ? entry.reason.message : 'Webhook request failed.',
-      });
-      await logAccountUpdateWebhookDispatch({
-        appId: target.appId,
-        webhookUrl: target.webhookUrl,
-        statusCode: 0,
-        requestBody: { eventType: 'account.updated', encrypted: true },
-        error: entry.reason instanceof Error ? entry.reason.message : 'Webhook request failed.',
-      });
+        const target = targets[index];
+        console.error("[account.updated] dispatch:error", {
+          appId: target.appId,
+          connectionId: target.connectionId,
+          webhookUrl: target.webhookUrl,
+          error:
+            entry.reason instanceof Error
+              ? entry.reason.message
+              : "Webhook request failed.",
+        });
+        await logAccountUpdateWebhookDispatch({
+          appId: target.appId,
+          webhookUrl: target.webhookUrl,
+          statusCode: 0,
+          requestBody: { eventType: "account.updated", encrypted: true },
+          error:
+            entry.reason instanceof Error
+              ? entry.reason.message
+              : "Webhook request failed.",
+        });
 
-      return {
-        appId: targets[index].appId,
-        webhookUrl: targets[index].webhookUrl,
-        ok: false,
-        error: entry.reason instanceof Error ? entry.reason.message : 'Webhook request failed.',
-      };
-    }));
+        return {
+          appId: targets[index].appId,
+          webhookUrl: targets[index].webhookUrl,
+          ok: false,
+          error:
+            entry.reason instanceof Error
+              ? entry.reason.message
+              : "Webhook request failed.",
+        };
+      }),
+    );
 
     const delivered = results.filter((result) => result.ok).length;
     const succeeded = results.filter((result) => result.success).length;
 
     return { sent: targets.length, delivered, succeeded, results };
   } catch (error) {
-    await logError('webhook', error, `dispatchAccountUpdatedEvent:${input.accountId}`);
+    await logError(
+      "webhook",
+      error,
+      `dispatchAccountUpdatedEvent:${input.accountId}`,
+    );
     return { sent: 0, delivered: 0, succeeded: 0, results: [] };
   }
 }

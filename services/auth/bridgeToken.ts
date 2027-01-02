@@ -1,10 +1,10 @@
-'use server';
+"use server";
 
-import prisma from '@neup/core/database/prisma';
-import jwt from 'jsonwebtoken';
-import { verifyAccountToken } from '@/services/auth/account-token';
-import { validateAuthSession, expireSession } from '@/services/auth/session';
-import { normalizeApplicationId } from '@/services/applications/identifiers';
+import prisma from "@neup/core/database/prisma";
+import jwt from "jsonwebtoken";
+import { verifyAccountToken } from "@/services/auth/account-token";
+import { validateAuthSession, expireSession } from "@/services/auth/session";
+import { normalizeApplicationId } from "@/services/applications/identifiers";
 
 /*
 ::neup.documentation::bridge-token-service
@@ -27,7 +27,7 @@ The service chooses between RS256 base-account token handling and HS256 app-toke
 ::end
 */
 
-const EXTERNAL_LOGIN_PREFIX = 'external_app:';
+const EXTERNAL_LOGIN_PREFIX = "external_app:";
 function externalLoginType(appId: string) {
   return `${EXTERNAL_LOGIN_PREFIX}${appId}`;
 }
@@ -63,13 +63,16 @@ Base tokens are validated through `verifyAccountToken()` and `validateAuthSessio
 export async function bridgeValidateToken(input: {
   token?: string;
   app?: string;
-}): Promise<{ status: number; body: { success: boolean; error?: string; reason?: string } }> {
+}): Promise<{
+  status: number;
+  body: { success: boolean; error?: string; reason?: string };
+}> {
   if ((input as any).appId) {
-    return { status: 400, body: { success: false, error: 'invalid_request' } };
+    return { status: 400, body: { success: false, error: "invalid_request" } };
   }
   const token = input.token?.trim();
   if (!token) {
-    return { status: 400, body: { success: false, error: 'invalid_request' } };
+    return { status: 400, body: { success: false, error: "invalid_request" } };
   }
 
   const appId = resolveAppId(input);
@@ -78,7 +81,7 @@ export async function bridgeValidateToken(input: {
   if (!appId) {
     const payload = await verifyAccountToken(token);
     if (!payload) {
-      return { status: 401, body: { success: false, error: 'invalid_grant' } };
+      return { status: 401, body: { success: false, error: "invalid_grant" } };
     }
 
     const result = await validateAuthSession({
@@ -87,11 +90,14 @@ export async function bridgeValidateToken(input: {
       skey: payload.skey,
     });
 
-    if (result.status === 'valid') {
+    if (result.status === "valid") {
       return { status: 200, body: { success: true } };
     }
 
-    return { status: 401, body: { success: false, error: 'invalid_grant', reason: result.reason } };
+    return {
+      status: 401,
+      body: { success: false, error: "invalid_grant", reason: result.reason },
+    };
   }
 
   // Secondary/external apps: token is HS256 signed with Application.appSecret.
@@ -101,22 +107,24 @@ export async function bridgeValidateToken(input: {
   });
 
   if (!application?.appSecret) {
-    return { status: 404, body: { success: false, error: 'app_not_found' } };
+    return { status: 404, body: { success: false, error: "app_not_found" } };
   }
 
   let decoded: any;
   try {
     decoded = jwt.verify(token, application.appSecret);
   } catch {
-    return { status: 401, body: { success: false, error: 'invalid_grant' } };
+    return { status: 401, body: { success: false, error: "invalid_grant" } };
   }
 
-  const aid = typeof decoded?.aid === 'string' ? decoded.aid : null;
-  const sid = typeof decoded?.sid === 'string' ? decoded.sid : null;
-  const tokenAppId = normalizeApplicationId(typeof decoded?.appId === 'string' ? decoded.appId : null);
+  const aid = typeof decoded?.aid === "string" ? decoded.aid : null;
+  const sid = typeof decoded?.sid === "string" ? decoded.sid : null;
+  const tokenAppId = normalizeApplicationId(
+    typeof decoded?.appId === "string" ? decoded.appId : null,
+  );
 
   if (!aid || !sid || (tokenAppId && tokenAppId !== appId)) {
-    return { status: 401, body: { success: false, error: 'invalid_grant' } };
+    return { status: 401, body: { success: false, error: "invalid_grant" } };
   }
 
   const session = await prisma.authnSession.findFirst({
@@ -130,7 +138,7 @@ export async function bridgeValidateToken(input: {
   });
 
   if (!session) {
-    return { status: 401, body: { success: false, error: 'invalid_grant' } };
+    return { status: 401, body: { success: false, error: "invalid_grant" } };
   }
 
   return { status: 200, body: { success: true } };
@@ -163,13 +171,16 @@ Base-token expiry delegates to `expireSession()`. App-token expiry updates the m
 export async function bridgeExpireToken(input: {
   token?: string;
   app?: string;
-}): Promise<{ status: number; body: { success: boolean; error?: string; message?: string } }> {
+}): Promise<{
+  status: number;
+  body: { success: boolean; error?: string; message?: string };
+}> {
   if ((input as any).appId) {
-    return { status: 400, body: { success: false, error: 'invalid_request' } };
+    return { status: 400, body: { success: false, error: "invalid_request" } };
   }
   const token = input.token?.trim();
   if (!token) {
-    return { status: 400, body: { success: false, error: 'invalid_request' } };
+    return { status: 400, body: { success: false, error: "invalid_request" } };
   }
 
   const appId = resolveAppId(input);
@@ -178,7 +189,7 @@ export async function bridgeExpireToken(input: {
   if (!appId) {
     const payload = await verifyAccountToken(token);
     if (!payload) {
-      return { status: 401, body: { success: false, error: 'invalid_grant' } };
+      return { status: 401, body: { success: false, error: "invalid_grant" } };
     }
 
     const result = await expireSession({
@@ -188,10 +199,13 @@ export async function bridgeExpireToken(input: {
     });
 
     if (result.success) {
-      return { status: 200, body: { success: true, message: 'Signed out successfully.' } };
+      return {
+        status: 200,
+        body: { success: true, message: "Signed out successfully." },
+      };
     }
 
-    return { status: 401, body: { success: false, error: 'invalid_grant' } };
+    return { status: 401, body: { success: false, error: "invalid_grant" } };
   }
 
   // Secondary/external apps: token is HS256 signed with Application.appSecret.
@@ -201,22 +215,24 @@ export async function bridgeExpireToken(input: {
   });
 
   if (!application?.appSecret) {
-    return { status: 404, body: { success: false, error: 'app_not_found' } };
+    return { status: 404, body: { success: false, error: "app_not_found" } };
   }
 
   let decoded: any;
   try {
     decoded = jwt.verify(token, application.appSecret);
   } catch {
-    return { status: 401, body: { success: false, error: 'invalid_grant' } };
+    return { status: 401, body: { success: false, error: "invalid_grant" } };
   }
 
-  const aid = typeof decoded?.aid === 'string' ? decoded.aid : null;
-  const sid = typeof decoded?.sid === 'string' ? decoded.sid : null;
-  const tokenAppId = normalizeApplicationId(typeof decoded?.appId === 'string' ? decoded.appId : null);
+  const aid = typeof decoded?.aid === "string" ? decoded.aid : null;
+  const sid = typeof decoded?.sid === "string" ? decoded.sid : null;
+  const tokenAppId = normalizeApplicationId(
+    typeof decoded?.appId === "string" ? decoded.appId : null,
+  );
 
   if (!aid || !sid || (tokenAppId && tokenAppId !== appId)) {
-    return { status: 401, body: { success: false, error: 'invalid_grant' } };
+    return { status: 401, body: { success: false, error: "invalid_grant" } };
   }
 
   try {
@@ -230,8 +246,14 @@ export async function bridgeExpireToken(input: {
       data: { validTill: new Date() },
     });
   } catch {
-    return { status: 500, body: { success: false, error: 'internal_server_error' } };
+    return {
+      status: 500,
+      body: { success: false, error: "internal_server_error" },
+    };
   }
 
-  return { status: 200, body: { success: true, message: 'Signed out successfully.' } };
+  return {
+    status: 200,
+    body: { success: true, message: "Signed out successfully." },
+  };
 }

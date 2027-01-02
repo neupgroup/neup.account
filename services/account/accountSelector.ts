@@ -1,7 +1,7 @@
-'use server';
+"use server";
 
-import prisma from '@neup/core/database/prisma';
-import { getSessionCookies } from '@/services/auth/session-cookies';
+import prisma from "@neup/core/database/prisma";
+import { getSessionCookies } from "@/services/auth/session-cookies";
 
 export type AccountSelectorContext = {
   personalAccountId: string | null;
@@ -35,19 +35,21 @@ async function canManageSelectedAccount(
   if (grant) return true;
 
   const assets = await prisma.asset.findMany({
-    where: { childAccountId: requestedAccountId, status: 'active' },
+    where: { childAccountId: requestedAccountId, status: "active" },
     select: { parentAccountId: true },
   });
-  const parentAccountIds = Array.from(new Set([
-    requestedAccountId,
-    ...assets.map((asset) => asset.parentAccountId),
-  ]));
+  const parentAccountIds = Array.from(
+    new Set([
+      requestedAccountId,
+      ...assets.map((asset) => asset.parentAccountId),
+    ]),
+  );
   const membership = await prisma.member.findFirst({
     where: {
       parentAccountId: { in: parentAccountIds },
       accountId: personalAccountId,
-      status: 'active',
-      role: { in: ['manager', 'owner', 'guardian'] },
+      status: "active",
+      role: { in: ["manager", "owner", "guardian"] },
     },
     select: { id: true },
   });
@@ -58,10 +60,13 @@ export async function getAccountSelectorContext(
   selectedAccountId?: string | null,
   authenticatedAccountId?: string | null,
 ): Promise<AccountSelectorContext> {
-  const [{ accountId: cookieAccountId }, requestedSelectedAccountId] = await Promise.all([
-    authenticatedAccountId ? Promise.resolve({ accountId: authenticatedAccountId }) : getSessionCookies(),
-    resolveRequestedSelectedAccountId(selectedAccountId),
-  ]);
+  const [{ accountId: cookieAccountId }, requestedSelectedAccountId] =
+    await Promise.all([
+      authenticatedAccountId
+        ? Promise.resolve({ accountId: authenticatedAccountId })
+        : getSessionCookies(),
+      resolveRequestedSelectedAccountId(selectedAccountId),
+    ]);
   const personalAccountId = authenticatedAccountId || cookieAccountId || null;
 
   if (!personalAccountId) {
@@ -78,7 +83,10 @@ export async function getAccountSelectorContext(
 
   if (
     requestedSelectedAccountId &&
-    (await canManageSelectedAccount(personalAccountId, requestedSelectedAccountId))
+    (await canManageSelectedAccount(
+      personalAccountId,
+      requestedSelectedAccountId,
+    ))
   ) {
     activeAccountId = requestedSelectedAccountId;
   }

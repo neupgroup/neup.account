@@ -1,7 +1,7 @@
-'use server';
+"use server";
 
-import prisma from '@neup/core/database/prisma';
-import { logError } from '@/services/error-logger';
+import prisma from "@neup/core/database/prisma";
+import { logError } from "@/services/error-logger";
 
 export type ResolvedAsset = {
   name: string;
@@ -13,7 +13,9 @@ export type ResolvedAsset = {
 /**
  * Resolves an application asset by its application ID.
  */
-async function resolveApplicationAsset(assetId: string): Promise<ResolvedAsset | null> {
+async function resolveApplicationAsset(
+  assetId: string,
+): Promise<ResolvedAsset | null> {
   try {
     const app = await prisma.application.findUnique({
       where: { id: assetId },
@@ -25,7 +27,7 @@ async function resolveApplicationAsset(assetId: string): Promise<ResolvedAsset |
       subtitle: app.status ?? undefined,
     };
   } catch (error) {
-    await logError('database', error, `resolveApplicationAsset:${assetId}`);
+    await logError("database", error, `resolveApplicationAsset:${assetId}`);
     return null;
   }
 }
@@ -33,14 +35,21 @@ async function resolveApplicationAsset(assetId: string): Promise<ResolvedAsset |
 /**
  * Resolves an account asset (individual, brand, subbrand, dependent) by account ID.
  */
-async function resolveAccountAsset(assetId: string, assetType: string): Promise<ResolvedAsset | null> {
+async function resolveAccountAsset(
+  assetId: string,
+  assetType: string,
+): Promise<ResolvedAsset | null> {
   try {
     const account = await prisma.account.findUnique({
       where: { id: assetId },
       select: {
         displayName: true,
         accountType: true,
-        neupIds: { where: { isPrimary: true }, select: { neupId: true }, take: 1 },
+        neupIds: {
+          where: { isPrimary: true },
+          select: { neupId: true },
+          take: 1,
+        },
       },
     });
     if (!account) return null;
@@ -49,26 +58,26 @@ async function resolveAccountAsset(assetId: string, assetType: string): Promise<
       subtitle: assetType,
     };
   } catch (error) {
-    await logError('database', error, `resolveAccountAsset:${assetId}`);
+    await logError("database", error, `resolveAccountAsset:${assetId}`);
     return null;
   }
 }
 
 // ── Dispatcher ────────────────────────────────────────────────────────────────
 
-const APPLICATION_TYPES = new Set(['app_in_acc', 'application', 'app']);
+const APPLICATION_TYPES = new Set(["app_in_acc", "application", "app"]);
 const ACCOUNT_TYPES = new Set([
-  'acc_in_acc',
-  'account.individual',
-  'account.brand',
-  'account.branch',
-  'account.subbrand',
-  'account.dependent',
-  'brand_account',
-  'branch_account',
-  'subbrand_account',
+  "acc_in_acc",
+  "account.individual",
+  "account.brand",
+  "account.branch",
+  "account.subbrand",
+  "account.dependent",
+  "brand_account",
+  "branch_account",
+  "subbrand_account",
 ]);
-const CONNECTION_TYPES = new Set(['conn_in_acc', 'connection']);
+const CONNECTION_TYPES = new Set(["conn_in_acc", "connection"]);
 
 /**
  * Resolves a human-readable name for any asset.
@@ -91,19 +100,22 @@ export async function resolveAssetName(
   }
 
   if (CONNECTION_TYPES.has(type)) {
-    const result = await prisma.connection.findUnique({
-      where: { id: assetId },
-      select: { application: { select: { name: true } }, status: true },
-    }).then((connection) => {
-      if (!connection) return null;
-      return {
-        name: connection.application.name,
-        subtitle: connection.status,
-      } satisfies ResolvedAsset;
-    }).catch(async (error) => {
-      await logError('database', error, `resolveConnectionAsset:${assetId}`);
-      return null;
-    });
+    const result = await prisma.connection
+      .findUnique({
+        where: { id: assetId },
+        select: { application: { select: { name: true } }, status: true },
+      })
+      .then((connection) => {
+        if (!connection) return null;
+        return {
+          name: connection.application.name,
+          subtitle: connection.status,
+        } satisfies ResolvedAsset;
+      })
+      .catch(async (error) => {
+        await logError("database", error, `resolveConnectionAsset:${assetId}`);
+        return null;
+      });
 
     if (result) return result;
   }

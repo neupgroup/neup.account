@@ -1,144 +1,150 @@
-'use server';
+"use server";
 
-import { permission } from '@neup/logica/permission';
-import prisma from '@neup/core/database/prisma';
-import { getActiveAccountId } from '@/services/account/verify';
-import { logActivity } from '@/services/activity/log';
-import { logError } from '@/services/error-logger';
-import { revalidatePath } from 'next/cache';
-import crypto from 'crypto';
-import { createNotification } from '../notifications';
-import { requireAnyPermission404 } from '@/services/account/permission-guards';
+import { permission } from "@neup/logica/permission";
+import prisma from "@neup/core/database/prisma";
+import { getActiveAccountId } from "@/services/account/verify";
+import { logActivity } from "@/services/activity/log";
+import { logError } from "@/services/error-logger";
+import { revalidatePath } from "next/cache";
+import crypto from "crypto";
+import { createNotification } from "../notifications";
+import { requireAnyPermission404 } from "@/services/account/permission-guards";
 
 /**
  * Type BackupCode.
  */
 export type BackupCode = {
-    code: string;
-    used: boolean;
+  code: string;
+  used: boolean;
 };
-
 
 /**
  * Function generateSingleCode.
  */
 function generateSingleCode(): string {
-    // Generates an 8-character alphanumeric code.
-    return crypto.randomBytes(4).toString('hex').toUpperCase();
+  // Generates an 8-character alphanumeric code.
+  return crypto.randomBytes(4).toString("hex").toUpperCase();
 }
 
-const AUTH_METHOD_BACKUP_TYPE = 'backupCodes';
+const AUTH_METHOD_BACKUP_TYPE = "backupCodes";
 
 const servicePermissions = [
-    permission('neup_account.security.backup_codes.view', 'for_individual', 'service'),
-    permission('neup_account.security.backup_codes.create', 'for_individual', 'service'),
+  permission(
+    "neup_account.security.backup_codes.view",
+    "for_individual",
+    "service",
+  ),
+  permission(
+    "neup_account.security.backup_codes.create",
+    "for_individual",
+    "service",
+  ),
 ];
 
 function readBackupCodes(detail: unknown): BackupCode[] {
-    if (!detail || typeof detail !== 'object') return [];
-    const codes = (detail as { codes?: Array<{ code?: string; status?: string }> }).codes;
-    if (!Array.isArray(codes)) return [];
+  if (!detail || typeof detail !== "object") return [];
+  const codes = (
+    detail as { codes?: Array<{ code?: string; status?: string }> }
+  ).codes;
+  if (!Array.isArray(codes)) return [];
 
-    return codes
-        .filter((item) => typeof item?.code === 'string')
-        .map((item) => ({
-            code: item.code as string,
-            used: item.status === 'used',
-        }));
+  return codes
+    .filter((item) => typeof item?.code === "string")
+    .map((item) => ({
+      code: item.code as string,
+      used: item.status === "used",
+    }));
 }
 
 function writeBackupCodes(codes: BackupCode[]) {
-    return {
-        codes: codes.map((item) => ({
-            code: item.code,
-            status: item.used ? 'used' : 'active',
-        })),
-    };
+  return {
+    codes: codes.map((item) => ({
+      code: item.code,
+      status: item.used ? "used" : "active",
+    })),
+  };
 }
-
 
 /**
  * Function getBackupCodes.
  */
 export async function getBackupCodes(): Promise<BackupCode[]> {
-    await requireAnyPermission404(['neup_account.security.backup_codes.view']);
+  await requireAnyPermission404(["neup_account.security.backup_codes.view"]);
 
-    const accountId = await getActiveAccountId();
-    if (!accountId) return [];
+  const accountId = await getActiveAccountId();
+  if (!accountId) return [];
 
-    try {
-        const row = await prisma.authnMethod.findFirst({
-            where: {
-                accountId,
-                type: AUTH_METHOD_BACKUP_TYPE,
-                order: 'backup',
-                status: 'active',
-            },
-            select: { detail: true },
-        });
+  try {
+    const row = await prisma.authnMethod.findFirst({
+      where: {
+        accountId,
+        type: AUTH_METHOD_BACKUP_TYPE,
+        order: "backup",
+        status: "active",
+      },
+      select: { detail: true },
+    });
 
-        return readBackupCodes(row?.detail);
-
-    } catch (error) {
-        await logError('database', error, `getBackupCodes: ${accountId}`);
-        return [];
-    }
+    return readBackupCodes(row?.detail);
+  } catch (error) {
+    await logError("database", error, `getBackupCodes: ${accountId}`);
+    return [];
+  }
 }
-
 
 /**
  * Function generateBackupCodes.
  */
 export async function generateBackupCodes(): Promise<BackupCode[]> {
-    await requireAnyPermission404(['neup_account.security.backup_codes.create']);
+  await requireAnyPermission404(["neup_account.security.backup_codes.create"]);
 
-    const accountId = await getActiveAccountId();
-    if (!accountId) {
-        throw new Error("User not authenticated.");
-    }
+  const accountId = await getActiveAccountId();
+  if (!accountId) {
+    throw new Error("User not authenticated.");
+  }
 
-    try {
-        const newCodes: BackupCode[] = Array.from({ length: 10 }, () => ({
-            code: generateSingleCode(),
-            used: false,
-        }));
+  try {
+    const newCodes: BackupCode[] = Array.from({ length: 10 }, () => ({
+      code: generateSingleCode(),
+      used: false,
+    }));
 
-        await prisma.authnMethod.upsert({
-            where: {
-                accountId_type_order: {
-                    accountId,
-                    type: AUTH_METHOD_BACKUP_TYPE,
-                    order: 'backup',
-                },
-            },
-            update: {
-                status: 'active',
-                value: 'backupCodes',
-                detail: writeBackupCodes(newCodes) as any,
-            },
-            create: {
-                accountId,
-                type: AUTH_METHOD_BACKUP_TYPE,
-                order: 'backup',
-                status: 'active',
-                value: 'backupCodes',
-                detail: writeBackupCodes(newCodes) as any,
-            },
-        });
+    await prisma.authnMethod.upsert({
+      where: {
+        accountId_type_order: {
+          accountId,
+          type: AUTH_METHOD_BACKUP_TYPE,
+          order: "backup",
+        },
+      },
+      update: {
+        status: "active",
+        value: "backupCodes",
+        detail: writeBackupCodes(newCodes) as any,
+      },
+      create: {
+        accountId,
+        type: AUTH_METHOD_BACKUP_TYPE,
+        order: "backup",
+        status: "active",
+        value: "backupCodes",
+        detail: writeBackupCodes(newCodes) as any,
+      },
+    });
 
-        await logActivity(accountId, 'Generated new backup codes', 'Success');
-        
-        await createNotification({
-            recipient_id: accountId,
-            action: 'informative.security',
-            message: 'New backup codes were generated for your account. Your old codes are now invalid.',
-        });
+    await logActivity(accountId, "Generated new backup codes", "Success");
 
-        revalidatePath('/manage/security/backup');
-        return newCodes;
+    await createNotification({
+      recipient_id: accountId,
+      action: "informative.security",
+      message:
+        "New backup codes were generated for your account. Your old codes are now invalid.",
+    });
 
-    } catch (error) {
-        await logError('database', error, `generateBackupCodes: ${accountId}`);
-        throw new Error('Could not generate backup codes.');
-    }
+    revalidatePath("/manage/security/backup");
+    return newCodes;
+  } catch (error) {
+    await logError("database", error, `generateBackupCodes: ${accountId}`);
+    throw new Error("Could not generate backup codes.");
+  }
 }

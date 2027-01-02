@@ -1,21 +1,21 @@
 // All shared types and constants for the application domain.
 
 export const applicationAccessFields = [
-  'connectionId',
-  'accountId',
-  'displayName',
-  'displayImage',
-  'accountType',
-  'role',
-  'lastActive',
-  'neupid',
-  'firstName',
-  'lastName',
-  'middleName',
-  'dateBirth',
-  'age',
-  'isMinor',
-  'gender',
+  "connectionId",
+  "accountId",
+  "displayName",
+  "displayImage",
+  "accountType",
+  "role",
+  "lastActive",
+  "neupid",
+  "firstName",
+  "lastName",
+  "middleName",
+  "dateBirth",
+  "age",
+  "isMinor",
+  "gender",
 ] as const;
 
 export type ApplicationAccessField = (typeof applicationAccessFields)[number];
@@ -26,27 +26,28 @@ export type ApplicationAccessField = (typeof applicationAccessFields)[number];
 
 // Fields the application owner can toggle for API "response" payloads.
 export const applicationResponseFields = [
-  'accountId',
-  'neupid',
-  'displayName',
-  'displayImage',
-  'role',
-  'lastActive',
-  'dateBirth',
-  'age',
-  'gender',
-  'isMinor',
+  "accountId",
+  "neupid",
+  "displayName",
+  "displayImage",
+  "role",
+  "lastActive",
+  "dateBirth",
+  "age",
+  "gender",
+  "isMinor",
 ] as const satisfies readonly ApplicationAccessField[];
 
-export type ApplicationResponseField = (typeof applicationResponseFields)[number];
+export type ApplicationResponseField =
+  (typeof applicationResponseFields)[number];
 
 // JWT fields an application can request to be included in issued tokens.
 // Note: issuedOn/expiresOn are always included and are not configurable.
 export const applicationTokenFields = [
-  'connectionId',
-  'accountId',
-  'accountType',
-  'neupid',
+  "connectionId",
+  "accountId",
+  "accountType",
+  "neupid",
 ] as const satisfies readonly ApplicationAccessField[];
 
 export type ApplicationTokenField = (typeof applicationTokenFields)[number];
@@ -54,22 +55,28 @@ export type ApplicationTokenField = (typeof applicationTokenFields)[number];
 export const applicationPartyValues = [0, 1, 2, 3] as const;
 export type ApplicationParty = (typeof applicationPartyValues)[number];
 
-export const applicationPartyMeta: Record<ApplicationParty, { label: string; description: string }> = {
+export const applicationPartyMeta: Record<
+  ApplicationParty,
+  { label: string; description: string }
+> = {
   0: {
-    label: 'Internal',
-    description: 'Internal Applications by NeupGroup',
+    label: "Internal",
+    description: "Internal Applications by NeupGroup",
   },
   1: {
-    label: 'Partnerships',
-    description: 'Applications that have partnered with NeupGroup and can access account_ids and certain extra data.',
+    label: "Partnerships",
+    description:
+      "Applications that have partnered with NeupGroup and can access account_ids and certain extra data.",
   },
   2: {
-    label: 'Second Party',
-    description: 'Apps made using Neup.Site. Access to controlled amount of data.',
+    label: "Second Party",
+    description:
+      "Apps made using Neup.Site. Access to controlled amount of data.",
   },
   3: {
-    label: 'Third Party',
-    description: 'Customs apps made by developers. Provide data and compliance documentation to get access to data.',
+    label: "Third Party",
+    description:
+      "Customs apps made by developers. Provide data and compliance documentation to get access to data.",
   },
 };
 
@@ -78,10 +85,10 @@ export type Application = {
   name: string;
   description: string;
   appSecret?: string;
-  party?: 'first' | 'third';
+  party?: "first" | "third";
   slug?: string;
   dataAccessed?: string[];
-  icon?: 'app-window' | 'building' | 'bar-chart' | 'share-2';
+  icon?: "app-window" | "building" | "bar-chart" | "share-2";
   access?: ApplicationAccessField[];
   policies?: Array<{ name: string; policy: string }>;
   endpoints?: ApplicationEndpointConfig;
@@ -119,14 +126,14 @@ export type FlatAppItem = {
   name: string;
   slug?: string;
   icon?: string;
-  source: 'managed' | 'connected';
+  source: "managed" | "connected";
   status?: string;
   connectedAt?: string; // ISO string, populated for Using section entries
 };
 
 // ApplicationSection — one named group on the list page.
 export type ApplicationSection = {
-  label: 'Using' | 'Development';
+  label: "Using" | "Development";
   apps: FlatAppItem[];
   error?: boolean; // true when this section failed to load
 };
@@ -142,12 +149,12 @@ export type ApplicationDetailsV2 = {
   website?: string;
   status?: string;
   isInternal: boolean;
-  connectedAt?: string;       // ISO string — present when user has an ApplicationConnection
+  connectedAt?: string; // ISO string — present when user has an ApplicationConnection
   configuredAccess: ApplicationAccessField[];
   accessedData: string[];
   hasUsedApp: boolean;
   policies: ApplicationPolicyEntry[];
   endpoints: ApplicationEndpointConfig;
-  canEdit: boolean;           // true for app owner/developer
-  canDelete: boolean;         // true for app owner
+  canEdit: boolean; // true for app owner/developer
+  canDelete: boolean; // true for app owner
 };

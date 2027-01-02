@@ -1,4 +1,8 @@
-export type ApplicationAuthzDefinitionTuple = [name: string, key: string, description: string];
+export type ApplicationAuthzDefinitionTuple = [
+  name: string,
+  key: string,
+  description: string,
+];
 
 export type ApplicationAuthzDefinitionOption = {
   name: string;
@@ -33,10 +37,12 @@ export type ApplicationAuthzConfig = {
  * ::end
  */
 function toTrimmedString(value: unknown): string {
-  return typeof value === 'string' ? value.trim() : '';
+  return typeof value === "string" ? value.trim() : "";
 }
 
-export function normalizeApplicationAuthzDefinitions(value: unknown): ApplicationAuthzDefinitionTuple[] {
+export function normalizeApplicationAuthzDefinitions(
+  value: unknown,
+): ApplicationAuthzDefinitionTuple[] {
   /**
    * ::neup.documentation::application-authz-config-normalize-definitions
    * ::function normalizeApplicationAuthzDefinitions(value)
@@ -80,7 +86,11 @@ export function normalizeApplicationAuthzDefinitions(value: unknown): Applicatio
 export function toApplicationAuthzDefinitionOptions(
   definitions: ApplicationAuthzDefinitionTuple[],
 ): ApplicationAuthzDefinitionOption[] {
-  return definitions.map(([name, key, description]) => ({ name, key, description }));
+  return definitions.map(([name, key, description]) => ({
+    name,
+    key,
+    description,
+  }));
 }
 
 export function formatApplicationAuthzScopeHint(
@@ -88,18 +98,20 @@ export function formatApplicationAuthzScopeHint(
   allowMultiple: boolean,
 ): string {
   if (options.length === 0) {
-    return 'No configured scopes on the application configuration page yet.';
+    return "No configured scopes on the application configuration page yet.";
   }
 
-  const configuredScopes = options.map((option) => option.key).join(', ');
+  const configuredScopes = options.map((option) => option.key).join(", ");
   const selectionHint = allowMultiple
-    ? 'Multiple configured scopes are allowed.'
-    : 'Use one configured scope per permission.';
+    ? "Multiple configured scopes are allowed."
+    : "Use one configured scope per permission.";
 
   return `Configured scopes: ${configuredScopes}. ${selectionHint}`;
 }
 
-export function extractApplicationAuthzConfig(details: unknown): ApplicationAuthzConfig {
+export function extractApplicationAuthzConfig(
+  details: unknown,
+): ApplicationAuthzConfig {
   /**
    * ::neup.documentation::application-authz-config-extract-config
    * ::function extractApplicationAuthzConfig(details)
@@ -120,12 +132,17 @@ export function extractApplicationAuthzConfig(details: unknown): ApplicationAuth
    *
    * ::end
    */
-  const record = details && typeof details === 'object' ? (details as Record<string, unknown>) : {};
+  const record =
+    details && typeof details === "object"
+      ? (details as Record<string, unknown>)
+      : {};
 
   return {
     definedScopes: normalizeApplicationAuthzDefinitions(record.definedScopes),
     allowMultipleDefinedScopes: Boolean(record.allowMultipleDefinedScopes),
-    applicableForDefinitions: normalizeApplicationAuthzDefinitions(record.applicableForDefinitions),
+    applicableForDefinitions: normalizeApplicationAuthzDefinitions(
+      record.applicableForDefinitions,
+    ),
   };
 }
 

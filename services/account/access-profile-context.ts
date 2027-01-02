@@ -1,17 +1,20 @@
-'use server';
+"use server";
 
-import { getActiveSession, getPersonalAccountId } from '@/services/account/verify';
-import prisma from '@neup/core/database/prisma';
+import {
+  getActiveSession,
+  getPersonalAccountId,
+} from "@/services/account/verify";
+import prisma from "@neup/core/database/prisma";
 import {
   getAccountPermission,
   getGrantedAccountPermission,
-} from '@/services/user';
-import { hasAnyPermission } from '@/inapp/permissions/profile-permissions';
+} from "@/services/user";
+import { hasAnyPermission } from "@/inapp/permissions/profile-permissions";
 import {
   getCanonicalPermissionAudience,
   resolveNeupAccountPermissionCandidates,
   stripPermissionAudience,
-} from '@/inapp/permissions/permission-catalog';
+} from "@/inapp/permissions/permission-catalog";
 
 /**
  * ::neup.documentation::access-profile-context
@@ -41,7 +44,7 @@ export type AccessProfileContext = {
   permissions: string[];
   isSelf: boolean;
   isWorkingAsSignedIn: boolean;
-  accessMode: 'self' | 'managed' | 'root';
+  accessMode: "self" | "managed" | "root";
 };
 
 type ResolveAccessProfileContextInput = {
@@ -83,23 +86,32 @@ async function hasActiveTeamManagementRole(
   allowAssistant = false,
 ): Promise<boolean> {
   const [groupMemberships, assets] = await Promise.all([
-    prisma.member.findMany({ where: { accountId: targetProfile }, select: { parentAccountId: true } }),
+    prisma.member.findMany({
+      where: { accountId: targetProfile },
+      select: { parentAccountId: true },
+    }),
     prisma.asset.findMany({
-      where: { childAccountId: targetProfile, status: 'active' },
+      where: { childAccountId: targetProfile, status: "active" },
       select: { parentAccountId: true },
     }),
   ]);
-  const parentAccountIds = Array.from(new Set([
-    targetProfile,
-    ...groupMemberships.map((membership) => membership.parentAccountId),
-    ...assets.map((asset) => asset.parentAccountId),
-  ]));
+  const parentAccountIds = Array.from(
+    new Set([
+      targetProfile,
+      ...groupMemberships.map((membership) => membership.parentAccountId),
+      ...assets.map((asset) => asset.parentAccountId),
+    ]),
+  );
   const membership = await prisma.member.findFirst({
     where: {
       parentAccountId: { in: parentAccountIds },
       accountId: signedInProfile,
-      status: 'active',
-      role: { in: allowAssistant ? ['manager', 'owner', 'guardian', 'assistant'] : ['manager', 'owner', 'guardian'] },
+      status: "active",
+      role: {
+        in: allowAssistant
+          ? ["manager", "owner", "guardian", "assistant"]
+          : ["manager", "owner", "guardian"],
+      },
     },
     select: { id: true },
   });
@@ -112,17 +124,17 @@ async function resolveWorkingProfileForSignedInAccount(
   explicitWorkingProfile?: string | null,
   allowAssistantTeamRole = false,
 ): Promise<string | null> {
-  const requestedWorkingProfile = normalizeProfileId(
-    explicitWorkingProfile,
-  );
+  const requestedWorkingProfile = normalizeProfileId(explicitWorkingProfile);
   const workingProfile = requestedWorkingProfile ?? signedInProfile;
   const [hasGrant, hasTeamManagementRole] = await Promise.all([
     hasActiveAccountManagementGrant(signedInProfile, workingProfile),
-    hasActiveTeamManagementRole(signedInProfile, workingProfile, allowAssistantTeamRole),
+    hasActiveTeamManagementRole(
+      signedInProfile,
+      workingProfile,
+      allowAssistantTeamRole,
+    ),
   ]);
-  return hasGrant || hasTeamManagementRole
-    ? workingProfile
-    : null;
+  return hasGrant || hasTeamManagementRole ? workingProfile : null;
 }
 
 function hasAnyRootPermission(
@@ -137,8 +149,9 @@ function hasAnyRootPermission(
       ? stripPermissionAudience(requiredPermission)
       : requiredPermission;
 
-    return resolveNeupAccountPermissionCandidates(permissionBase, 'root')
-      .some((candidate) => granted.has(candidate));
+    return resolveNeupAccountPermissionCandidates(permissionBase, "root").some(
+      (candidate) => granted.has(candidate),
+    );
   });
 }
 
@@ -156,7 +169,10 @@ export async function getWorkingProfile(
 
   const signedIn = signedInProfile ?? authenticatedSession.accountId;
   if (signedIn !== authenticatedSession.accountId) return null;
-  return resolveWorkingProfileForSignedInAccount(signedIn, explicitWorkingProfile);
+  return resolveWorkingProfileForSignedInAccount(
+    signedIn,
+    explicitWorkingProfile,
+  );
 }
 
 export async function resolveAccessProfileContext(
@@ -174,10 +190,12 @@ export async function resolveAccessProfileContext(
   if (!workingProfile) return null;
 
   const selectedProfile =
-    normalizeProfileId(input.selectedProfile) ??
-    workingProfile;
+    normalizeProfileId(input.selectedProfile) ?? workingProfile;
 
-  if (workingProfile !== signedInProfile && workingProfile !== selectedProfile) {
+  if (
+    workingProfile !== signedInProfile &&
+    workingProfile !== selectedProfile
+  ) {
     return null;
   }
 
@@ -189,14 +207,15 @@ export async function resolveAccessProfileContext(
       permissions: [],
       isSelf: true,
       isWorkingAsSignedIn: workingProfile === signedInProfile,
-      accessMode: 'self',
+      accessMode: "self",
     };
   }
 
   const signedInPermissions = await getAccountPermission(signedInProfile);
 
   if (selectedProfile === signedInProfile) {
-    if (!hasAnyPermission(signedInPermissions, requiredPermissions)) return null;
+    if (!hasAnyPermission(signedInPermissions, requiredPermissions))
+      return null;
 
     return {
       signedInProfile,
@@ -205,21 +224,37 @@ export async function resolveAccessProfileContext(
       permissions: signedInPermissions,
       isSelf: true,
       isWorkingAsSignedIn: workingProfile === signedInProfile,
-      accessMode: 'self',
+      accessMode: "self",
     };
   }
 
-  const managedPermissions = await getGrantedAccountPermission(signedInProfile, selectedProfile);
-  const hasManagedAccess = requiredPermissions.length > 0 && hasAnyPermission(managedPermissions, requiredPermissions);
-  const hasRootAccess = requiredPermissions.length > 0 && hasAnyRootPermission(signedInPermissions, requiredPermissions);
+  const managedPermissions = await getGrantedAccountPermission(
+    signedInProfile,
+    selectedProfile,
+  );
+  const hasManagedAccess =
+    requiredPermissions.length > 0 &&
+    hasAnyPermission(managedPermissions, requiredPermissions);
+  const hasRootAccess =
+    requiredPermissions.length > 0 &&
+    hasAnyRootPermission(signedInPermissions, requiredPermissions);
   const hasManagedAccountGrant = input.allowManagedAccountGrant
     ? await hasActiveAccountManagementGrant(signedInProfile, selectedProfile)
     : false;
   const hasTeamManagementRole = input.allowTeamManagementRole
-    ? await hasActiveTeamManagementRole(signedInProfile, selectedProfile, input.allowAssistantTeamRole)
+    ? await hasActiveTeamManagementRole(
+        signedInProfile,
+        selectedProfile,
+        input.allowAssistantTeamRole,
+      )
     : false;
 
-  if (!hasManagedAccess && !hasRootAccess && !hasManagedAccountGrant && !hasTeamManagementRole) {
+  if (
+    !hasManagedAccess &&
+    !hasRootAccess &&
+    !hasManagedAccountGrant &&
+    !hasTeamManagementRole
+  ) {
     return null;
   }
 
@@ -230,6 +265,9 @@ export async function resolveAccessProfileContext(
     permissions: hasManagedAccess ? managedPermissions : signedInPermissions,
     isSelf: false,
     isWorkingAsSignedIn: workingProfile === signedInProfile,
-    accessMode: hasManagedAccess || hasManagedAccountGrant || hasTeamManagementRole ? 'managed' : 'root',
+    accessMode:
+      hasManagedAccess || hasManagedAccountGrant || hasTeamManagementRole
+        ? "managed"
+        : "root",
   };
 }

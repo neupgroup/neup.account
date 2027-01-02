@@ -32,19 +32,29 @@ export type AccountTokenPayload = {
 function decodePayload(body: string): AccountTokenPayload | null {
   try {
     const parsed: unknown = JSON.parse(base64urlDecode(body));
-    if (!parsed || typeof parsed !== 'object') return null;
+    if (!parsed || typeof parsed !== "object") return null;
 
     const payload = parsed as Record<string, unknown>;
     if (
-      typeof payload.aid !== 'string' || !payload.aid.trim() ||
-      typeof payload.sid !== 'string' || !payload.sid.trim() ||
-      typeof payload.skey !== 'string' || !payload.skey.trim()
-    ) return null;
-    if (payload.nid !== undefined && typeof payload.nid !== 'string') return null;
+      typeof payload.aid !== "string" ||
+      !payload.aid.trim() ||
+      typeof payload.sid !== "string" ||
+      !payload.sid.trim() ||
+      typeof payload.skey !== "string" ||
+      !payload.skey.trim()
+    )
+      return null;
+    if (payload.nid !== undefined && typeof payload.nid !== "string")
+      return null;
     if (payload.guest !== undefined && payload.guest !== 1) return null;
-    if (payload.exp !== undefined && (typeof payload.exp !== 'number' || !Number.isFinite(payload.exp))) return null;
+    if (
+      payload.exp !== undefined &&
+      (typeof payload.exp !== "number" || !Number.isFinite(payload.exp))
+    )
+      return null;
     if (payload.guest === 1 && payload.nid) return null;
-    if (typeof payload.exp === 'number' && payload.exp * 1000 <= Date.now()) return null;
+    if (typeof payload.exp === "number" && payload.exp * 1000 <= Date.now())
+      return null;
 
     return payload as AccountTokenPayload;
   } catch {
@@ -53,9 +63,9 @@ function decodePayload(body: string): AccountTokenPayload | null {
 }
 
 function normalizePem(pem: string): string {
-  const normalized = pem.trim().replace(/\\n/g, '\n');
-  return normalized.includes('-----/n') || normalized.includes('/n-----')
-    ? normalized.replace(/\/n/g, '\n')
+  const normalized = pem.trim().replace(/\\n/g, "\n");
+  return normalized.includes("-----/n") || normalized.includes("/n-----")
+    ? normalized.replace(/\/n/g, "\n")
     : normalized;
 }
 
@@ -70,60 +80,67 @@ function loadPublicKey(): string | null {
 }
 
 function requireKeys(): boolean {
-  return process.env.NODE_ENV === 'production';
+  return process.env.NODE_ENV === "production";
 }
 
 function base64urlEncode(str: string): string {
   return Buffer.from(str)
-    .toString('base64')
-    .replace(/\+/g, '-')
-    .replace(/\//g, '_')
-    .replace(/=/g, '');
+    .toString("base64")
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=/g, "");
 }
 
 function base64urlDecode(str: string): string {
-  const padded = str.replace(/-/g, '+').replace(/_/g, '/');
+  const padded = str.replace(/-/g, "+").replace(/_/g, "/");
   const pad = padded.length % 4;
-  const padded2 = pad ? padded + '='.repeat(4 - pad) : padded;
-  return Buffer.from(padded2, 'base64').toString('utf8');
+  const padded2 = pad ? padded + "=".repeat(4 - pad) : padded;
+  return Buffer.from(padded2, "base64").toString("utf8");
 }
 
-export async function signAccountToken(payload: AccountTokenPayload): Promise<string> {
+export async function signAccountToken(
+  payload: AccountTokenPayload,
+): Promise<string> {
   const privateKey = loadPrivateKey();
 
   if (!privateKey) {
     if (requireKeys()) {
-      throw new Error('AUTH_PRIVATE_KEY is required in production to sign auth cookies.');
+      throw new Error(
+        "AUTH_PRIVATE_KEY is required in production to sign auth cookies.",
+      );
     }
 
     return `unsigned.${base64urlEncode(JSON.stringify(payload))}.nosig`;
   }
 
-  const header = base64urlEncode(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
+  const header = base64urlEncode(JSON.stringify({ alg: "RS256", typ: "JWT" }));
   const body = base64urlEncode(JSON.stringify(payload));
   const signingInput = `${header}.${body}`;
 
-  const { createSign } = await import('crypto');
-  const sign = createSign('RSA-SHA256');
+  const { createSign } = await import("crypto");
+  const sign = createSign("RSA-SHA256");
   sign.update(signingInput);
   sign.end();
-  const signature = sign.sign(privateKey, 'base64')
-    .replace(/\+/g, '-')
-    .replace(/\//g, '_')
-    .replace(/=/g, '');
+  const signature = sign
+    .sign(privateKey, "base64")
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=/g, "");
 
   return `${signingInput}.${signature}`;
 }
 
-export async function verifyAccountToken(token: string): Promise<AccountTokenPayload | null> {
+export async function verifyAccountToken(
+  token: string,
+): Promise<AccountTokenPayload | null> {
   if (!token) return null;
 
-  const parts = token.split('.');
+  const parts = token.split(".");
   if (parts.length !== 3) return null;
 
   const [header, body, signature] = parts;
 
-  if (header === 'unsigned' && signature === 'nosig') {
+  if (header === "unsigned" && signature === "nosig") {
     if (requireKeys()) {
       return null;
     }
@@ -141,17 +158,21 @@ export async function verifyAccountToken(token: string): Promise<AccountTokenPay
 
   try {
     const parsedHeader: unknown = JSON.parse(base64urlDecode(header));
-    if (!parsedHeader || typeof parsedHeader !== 'object' || (parsedHeader as Record<string, unknown>).alg !== 'RS256') {
+    if (
+      !parsedHeader ||
+      typeof parsedHeader !== "object" ||
+      (parsedHeader as Record<string, unknown>).alg !== "RS256"
+    ) {
       return null;
     }
-    const { createVerify } = await import('crypto');
+    const { createVerify } = await import("crypto");
     const signingInput = `${header}.${body}`;
-    const verify = createVerify('RSA-SHA256');
+    const verify = createVerify("RSA-SHA256");
     verify.update(signingInput);
     verify.end();
     const sigBuffer = Buffer.from(
-      signature.replace(/-/g, '+').replace(/_/g, '/'),
-      'base64'
+      signature.replace(/-/g, "+").replace(/_/g, "/"),
+      "base64",
     );
     const valid = verify.verify(publicKey, sigBuffer);
     if (!valid) return null;
@@ -171,7 +192,7 @@ export function deserializeAccountToken(raw: string): string {
 }
 
 export function serializeAccountTokens(tokens: string[]): string {
-  return tokens[0] ?? '';
+  return tokens[0] ?? "";
 }
 
 export function deserializeAccountTokens(raw: string): string[] {

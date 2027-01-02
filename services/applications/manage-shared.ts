@@ -1,20 +1,27 @@
-import { isIP } from 'node:net';
-import { revalidatePath } from 'next/cache';
-import { notFound } from 'next/navigation';
-import { z } from 'zod';
-import { permission } from '@neup/logica/permission';
-import { Prisma } from '@neup/core/database/prisma';
-import prisma from '@neup/core/database/prisma';
-import { getGroupIdForAccount } from '@/services/group-lookup';
-import { getAccountSelectorContext } from '@/services/account/accountSelector';
-import { getActiveAccountId, getPersonalAccountId } from '@/services/account/verify';
-import { ACCESS_APPLICATION_VIEW_PERMISSIONS } from '@/inapp/permissions/access-view-permissions';
-import { checkPermissions } from '@/services/user';
-import { logError } from '@/services/error-logger';
-import { dispatchAccountUpdatedEvent } from '@/services/applications/account-update-events';
-import { logActivity } from '@/services/activity/log';
-import { activityAction } from '@/services/activity/format';
-import { activeAccessWhere, cleanupExpiredAccessModel, ensureAccessGrant } from '@/services/access-model';
+import { isIP } from "node:net";
+import { revalidatePath } from "next/cache";
+import { notFound } from "next/navigation";
+import { z } from "zod";
+import { permission } from "@neup/logica/permission";
+import { Prisma } from "@neup/core/database/prisma";
+import prisma from "@neup/core/database/prisma";
+import { getGroupIdForAccount } from "@/services/group-lookup";
+import { getAccountSelectorContext } from "@/services/account/accountSelector";
+import {
+  getActiveAccountId,
+  getPersonalAccountId,
+} from "@/services/account/verify";
+import { ACCESS_APPLICATION_VIEW_PERMISSIONS } from "@/inapp/permissions/access-view-permissions";
+import { checkPermissions } from "@/services/user";
+import { logError } from "@/services/error-logger";
+import { dispatchAccountUpdatedEvent } from "@/services/applications/account-update-events";
+import { logActivity } from "@/services/activity/log";
+import { activityAction } from "@/services/activity/format";
+import {
+  activeAccessWhere,
+  cleanupExpiredAccessModel,
+  ensureAccessGrant,
+} from "@/services/access-model";
 import {
   APPLICATION_PUBLIC_MANAGED_AND_ROOT_PERMISSION_DEFINITIONS,
   APPLICATION_SYSTEM_OWNER_PERMISSION_DEFINITIONS,
@@ -40,18 +47,18 @@ import {
   getApplicationPermissionNames,
   type ApplicationPermissionBase,
   type ApplicationPermissionAudience,
-} from '@/services/applications/permission-definitions';
+} from "@/services/applications/permission-definitions";
 import {
   getRoleAccessFlags,
   isRoleDirectlyAssignable,
   roleRequestTarget,
-} from '@/services/role-scopes';
+} from "@/services/role-scopes";
 import {
   deriveLegacyRoleScopesFromPolicy,
   normalizeAuthzScopeFor,
   normalizeSingleAuthzScopeLevel,
   roleMatchesAssignmentModesPolicy,
-} from '@/services/applications/authz-scope-policy';
+} from "@/services/applications/authz-scope-policy";
 import {
   revalidateApplicationConfigRoutes,
   revalidateApplicationDetailRoutes,
@@ -59,7 +66,7 @@ import {
   revalidateApplicationLogsRoutes,
   revalidateApplicationRequestsRoutes,
   revalidateApplicationUsersRoutes,
-} from '@/services/applications/revalidate-routes';
+} from "@/services/applications/revalidate-routes";
 import {
   applicationAccessFields,
   applicationResponseFields,
@@ -72,140 +79,199 @@ import {
   type ApplicationDetailsV2,
   applicationPartyValues,
   type ApplicationParty,
-} from '@/services/applications/types';
-import { isValidApplicationId } from '@/services/applications/identifiers';
+} from "@/services/applications/types";
+import { isValidApplicationId } from "@/services/applications/identifiers";
 import {
   extractApplicationAuthzConfig,
   normalizeApplicationAuthzDefinitions,
   type ApplicationAuthzConfig,
-} from '@/services/applications/authz-config';
-import { extractGenderFromDetails, resolveDisplayImage } from '@/inapp/display-image';
-import { listApplicationAccessGrants, type ApplicationAccessGrant } from '@/services/applications/access-grants';
+} from "@/services/applications/authz-config";
+import {
+  extractGenderFromDetails,
+  resolveDisplayImage,
+} from "@/inapp/display-image";
+import {
+  listApplicationAccessGrants,
+  type ApplicationAccessGrant,
+} from "@/services/applications/access-grants";
 
 export const servicePermissions = [
-  permission('application.view.root', 'for_individual', 'service'),
-  permission('application.basics.edit.root', 'for_individual', 'service'),
-  permission('application.config.view.root', 'for_individual', 'service'),
-  permission('application.config.update.root', 'for_individual', 'service'),
-  permission('application.logs.view.root', 'for_individual', 'service'),
-  permission('application.devlogs.clear.root', 'for_individual', 'service'),
-  permission('application.roles.view.root', 'for_individual', 'service'),
-  permission('application.roles.manage.root', 'for_individual', 'service'),
-  permission('application.roles.resetPush.root', 'for_individual', 'service'),
-  permission('application.account.view.root', 'for_individual', 'service'),
-  permission('application.account.delete.root', 'for_individual', 'service'),
-  permission('application.account.profile.update.root', 'for_individual', 'service'),
-  permission('application.account.role.update.root', 'for_individual', 'service'),
-  permission('application.account.connection.assign.root', 'for_individual', 'service'),
-  permission('application.user.view.root', 'for_individual', 'service'),
-  permission('application.user.remove.root', 'for_individual', 'service'),
-  permission('application.user.updateBasics.root', 'for_individual', 'service'),
-  permission('application.user.updateRole.root', 'for_individual', 'service'),
-  permission(APPLICATION_USER_ROLE_ASSIGN_PUBLIC_ROLES_PERMISSION, 'for_individual', 'service'),
-  permission(APPLICATION_USER_ROLE_ASSIGN_PUBLIC_REQUESTABLE_ROLES_PERMISSION, 'for_individual', 'service'),
-  permission(APPLICATION_USER_ROLE_ASSIGN_ROOT_ROLES_PERMISSION, 'for_individual', 'service'),
+  permission("application.view.root", "for_individual", "service"),
+  permission("application.basics.edit.root", "for_individual", "service"),
+  permission("application.config.view.root", "for_individual", "service"),
+  permission("application.config.update.root", "for_individual", "service"),
+  permission("application.logs.view.root", "for_individual", "service"),
+  permission("application.devlogs.clear.root", "for_individual", "service"),
+  permission("application.roles.view.root", "for_individual", "service"),
+  permission("application.roles.manage.root", "for_individual", "service"),
+  permission("application.roles.resetPush.root", "for_individual", "service"),
+  permission("application.account.view.root", "for_individual", "service"),
+  permission("application.account.delete.root", "for_individual", "service"),
+  permission(
+    "application.account.profile.update.root",
+    "for_individual",
+    "service",
+  ),
+  permission(
+    "application.account.role.update.root",
+    "for_individual",
+    "service",
+  ),
+  permission(
+    "application.account.connection.assign.root",
+    "for_individual",
+    "service",
+  ),
+  permission("application.user.view.root", "for_individual", "service"),
+  permission("application.user.remove.root", "for_individual", "service"),
+  permission("application.user.updateBasics.root", "for_individual", "service"),
+  permission("application.user.updateRole.root", "for_individual", "service"),
+  permission(
+    APPLICATION_USER_ROLE_ASSIGN_PUBLIC_ROLES_PERMISSION,
+    "for_individual",
+    "service",
+  ),
+  permission(
+    APPLICATION_USER_ROLE_ASSIGN_PUBLIC_REQUESTABLE_ROLES_PERMISSION,
+    "for_individual",
+    "service",
+  ),
+  permission(
+    APPLICATION_USER_ROLE_ASSIGN_ROOT_ROLES_PERMISSION,
+    "for_individual",
+    "service",
+  ),
 ];
 
-export const responseAccessSet = new Set<ApplicationAccessField>(applicationResponseFields);
-export const tokenFieldSet = new Set<ApplicationAccessField>(applicationTokenFields);
-export const ROOT_PERMISSION_SCOPE = 'root.individual';
+export const responseAccessSet = new Set<ApplicationAccessField>(
+  applicationResponseFields,
+);
+export const tokenFieldSet = new Set<ApplicationAccessField>(
+  applicationTokenFields,
+);
+export const ROOT_PERMISSION_SCOPE = "root.individual";
 export const applicationAuthzDefinitionTupleSchema = z.tuple([
-  z.string().trim().min(1, 'Name is required.'),
-  z.string().trim().min(1, 'Key is required.'),
+  z.string().trim().min(1, "Name is required."),
+  z.string().trim().min(1, "Key is required."),
   z.string().trim(),
 ]);
 
 export const createApplicationSchema = z.object({
-  name: z.string().trim().min(1, 'Application name is required.').max(120, 'Application name is too long.'),
-  appId: z.string().trim().min(1, 'Application identifier is required.').max(200, 'Application identifier is too long.'),
+  name: z
+    .string()
+    .trim()
+    .min(1, "Application name is required.")
+    .max(120, "Application name is too long."),
+  appId: z
+    .string()
+    .trim()
+    .min(1, "Application identifier is required.")
+    .max(200, "Application identifier is too long."),
 });
 
 export const saveSecretSchema = z.object({
-  appId: z.string().min(1, 'Application ID is required.'),
-  secretKey: z.string().min(16, 'Secret key is required.'),
+  appId: z.string().min(1, "Application ID is required."),
+  secretKey: z.string().min(16, "Secret key is required."),
 });
 
 export const saveAccessSchema = z.object({
-  appId: z.string().min(1, 'Application ID is required.'),
+  appId: z.string().min(1, "Application ID is required."),
   access: z.array(z.enum(applicationAccessFields)).default([]),
 });
 
 export const policyEntrySchema = z.object({
-  name: z.string().trim().min(1, 'Policy name is required.').max(120, 'Policy name is too long.'),
-  policy: z.string().trim().min(1, 'Policy content is required.'),
+  name: z
+    .string()
+    .trim()
+    .min(1, "Policy name is required.")
+    .max(120, "Policy name is too long."),
+  policy: z.string().trim().min(1, "Policy content is required."),
 });
 
 export const savePoliciesSchema = z.object({
-  appId: z.string().min(1, 'Application ID is required.'),
+  appId: z.string().min(1, "Application ID is required."),
   policies: z.array(policyEntrySchema).default([]),
 });
 
 export const saveEndpointsSchema = z.object({
-  appId: z.string().min(1, 'Application ID is required.'),
-  dataDeletionApi: z.string().trim().max(500).optional().or(z.literal('')),
-  dataDeletionPage: z.string().trim().max(500).optional().or(z.literal('')),
-  accountBlock: z.string().trim().max(4000).optional().or(z.literal('')),
-  accountBlockApi: z.string().trim().max(500).optional().or(z.literal('')),
-  logoutPage: z.string().trim().max(500).optional().or(z.literal('')),
-  logoutApi: z.string().trim().max(500).optional().or(z.literal('')),
+  appId: z.string().min(1, "Application ID is required."),
+  dataDeletionApi: z.string().trim().max(500).optional().or(z.literal("")),
+  dataDeletionPage: z.string().trim().max(500).optional().or(z.literal("")),
+  accountBlock: z.string().trim().max(4000).optional().or(z.literal("")),
+  accountBlockApi: z.string().trim().max(500).optional().or(z.literal("")),
+  logoutPage: z.string().trim().max(500).optional().or(z.literal("")),
+  logoutApi: z.string().trim().max(500).optional().or(z.literal("")),
 });
 
 export const updateApplicationStatusSchema = z.object({
-  appId: z.string().min(1, 'Application ID is required.'),
-  status: z.enum(['development', 'active', 'rejected', 'blocked']),
+  appId: z.string().min(1, "Application ID is required."),
+  status: z.enum(["development", "active", "rejected", "blocked"]),
 });
 
-export const ownerRoleKeys = new Set(['application.owner', 'app.owner', 'owner', '*']);
+export const ownerRoleKeys = new Set([
+  "application.owner",
+  "app.owner",
+  "owner",
+  "*",
+]);
 export const APPLICATION_VIEW_BASES: ApplicationPermissionBase[] = [
-  'view',
-  'basics.edit',
-  'config.view',
-  'config.update',
-  'logs.view',
-  'devlogs.view',
-  'devlogs.clear',
-  'roles.view',
-  'roles.manage',
-  'roles.resetPush',
-  'account.view',
-  'account.delete',
-  'account.profile.update',
-  'account.role.update',
-  'account.connection.assign',
-  'user.view',
-  'user.remove',
-  'user.updateBasics',
-  'user.updateRole',
+  "view",
+  "basics.edit",
+  "config.view",
+  "config.update",
+  "logs.view",
+  "devlogs.view",
+  "devlogs.clear",
+  "roles.view",
+  "roles.manage",
+  "roles.resetPush",
+  "account.view",
+  "account.delete",
+  "account.profile.update",
+  "account.role.update",
+  "account.connection.assign",
+  "user.view",
+  "user.remove",
+  "user.updateBasics",
+  "user.updateRole",
 ];
 export const APPLICATION_MUTATION_BASES: ApplicationPermissionBase[] = [
-  'basics.edit',
-  'config.update',
-  'devlogs.clear',
-  'roles.manage',
-  'roles.resetPush',
-  'account.delete',
-  'account.profile.update',
-  'account.role.update',
-  'account.connection.assign',
-  'user.remove',
-  'user.role.assignPublicRoles',
-  'user.role.assignPublicRequestableRoles',
-  'user.role.assignRootRoles',
-  'user.updateBasics',
-  'user.updateRole',
+  "basics.edit",
+  "config.update",
+  "devlogs.clear",
+  "roles.manage",
+  "roles.resetPush",
+  "account.delete",
+  "account.profile.update",
+  "account.role.update",
+  "account.connection.assign",
+  "user.remove",
+  "user.role.assignPublicRoles",
+  "user.role.assignPublicRequestableRoles",
+  "user.role.assignRootRoles",
+  "user.updateBasics",
+  "user.updateRole",
 ];
 
-export async function hasRootApplicationPermission(permissionName: string): Promise<boolean> {
+export async function hasRootApplicationPermission(
+  permissionName: string,
+): Promise<boolean> {
   const { personalAccountId } = await getAccountSelectorContext();
   if (!personalAccountId) return false;
-  return checkPermissions([permissionName], personalAccountId, { roleScope: ROOT_PERMISSION_SCOPE });
+  return checkPermissions([permissionName], personalAccountId, {
+    roleScope: ROOT_PERMISSION_SCOPE,
+  });
 }
 
-export async function hasAnyRootApplicationPermission(permissionNames: readonly string[]): Promise<boolean> {
+export async function hasAnyRootApplicationPermission(
+  permissionNames: readonly string[],
+): Promise<boolean> {
   if (permissionNames.length === 0) return false;
 
   const results = await Promise.all(
-    Array.from(new Set(permissionNames)).map((permissionName) => hasRootApplicationPermission(permissionName)),
+    Array.from(new Set(permissionNames)).map((permissionName) =>
+      hasRootApplicationPermission(permissionName),
+    ),
   );
 
   return results.some(Boolean);
@@ -213,13 +279,20 @@ export async function hasAnyRootApplicationPermission(permissionNames: readonly 
 
 export async function canCurrentAccountCreateApplication(): Promise<boolean> {
   const activeAccountId = await getActiveAccountId();
-  return activeAccountId ? canActorManageGroupAccount(activeAccountId, ['self', 'owner', 'guardian', 'manager']) : false;
+  return activeAccountId
+    ? canActorManageGroupAccount(activeAccountId, [
+        "self",
+        "owner",
+        "guardian",
+        "manager",
+      ])
+    : false;
 }
 
 /** Checks whether the signed-in account has one of the allowed roles in the target account's group. */
 export async function canActorManageGroupAccount(
   targetAccountId: string,
-  allowedRoles: readonly ('self' | 'owner' | 'guardian' | 'manager')[],
+  allowedRoles: readonly ("self" | "owner" | "guardian" | "manager")[],
 ): Promise<boolean> {
   const actorAccountId = await getPersonalAccountId();
   if (!actorAccountId) return false;
@@ -232,16 +305,16 @@ export async function canActorManageGroupAccount(
 /** Checks whether an account has an allowed active member role in one exact group. */
 export async function canActorManageGroup(
   groupId: string,
-  allowedRoles: readonly ('self' | 'owner' | 'guardian' | 'manager')[],
+  allowedRoles: readonly ("self" | "owner" | "guardian" | "manager")[],
   actorAccountId?: string,
 ): Promise<boolean> {
-  const actorId = actorAccountId ?? await getPersonalAccountId();
+  const actorId = actorAccountId ?? (await getPersonalAccountId());
   if (!actorId) return false;
   const membership = await prisma.member.findFirst({
     where: {
       parentAccountId: groupId,
       accountId: actorId,
-      status: 'active',
+      status: "active",
       role: { in: [...allowedRoles] },
     },
     select: { id: true },
@@ -251,24 +324,34 @@ export async function canActorManageGroup(
 
 export async function resolveApplicationCreateOwnerAccountId(
   requestedOwnerAccountId?: string | null,
-): Promise<{ success: true; accountId: string; actorAccountId: string } | { success: false; error: string }> {
-  const { activeAccountId, personalAccountId } = await getAccountSelectorContext(requestedOwnerAccountId);
+): Promise<
+  | { success: true; accountId: string; actorAccountId: string }
+  | { success: false; error: string }
+> {
+  const { activeAccountId, personalAccountId } =
+    await getAccountSelectorContext(requestedOwnerAccountId);
   if (!activeAccountId || !personalAccountId) {
-    return { success: false, error: 'Not signed in.' };
+    return { success: false, error: "Not signed in." };
   }
 
   const requested = requestedOwnerAccountId?.trim();
   let ownerAccountId = activeAccountId;
   if (requested && requested !== activeAccountId) {
-    const canCreateForOtherAccount = await canActorManageGroupAccount(requested, ['self', 'owner', 'guardian', 'manager']);
+    const canCreateForOtherAccount = await canActorManageGroupAccount(
+      requested,
+      ["self", "owner", "guardian", "manager"],
+    );
     if (!canCreateForOtherAccount) {
-      return { success: false, error: 'Permission denied.' };
+      return { success: false, error: "Permission denied." };
     }
     ownerAccountId = requested;
   } else {
-    const canCreateForActiveAccount = await canActorManageGroupAccount(activeAccountId, ['self', 'owner', 'guardian', 'manager']);
+    const canCreateForActiveAccount = await canActorManageGroupAccount(
+      activeAccountId,
+      ["self", "owner", "guardian", "manager"],
+    );
     if (!canCreateForActiveAccount) {
-      return { success: false, error: 'Permission denied.' };
+      return { success: false, error: "Permission denied." };
     }
   }
 
@@ -277,11 +360,19 @@ export async function resolveApplicationCreateOwnerAccountId(
     select: { accountType: true },
   });
 
-  if (!account || !['individual', 'dependent'].includes(account.accountType)) {
-    return { success: false, error: 'Applications can only be created for individual or dependent accounts.' };
+  if (!account || !["individual", "dependent"].includes(account.accountType)) {
+    return {
+      success: false,
+      error:
+        "Applications can only be created for individual or dependent accounts.",
+    };
   }
 
-  return { success: true, accountId: ownerAccountId, actorAccountId: personalAccountId };
+  return {
+    success: true,
+    accountId: ownerAccountId,
+    actorAccountId: personalAccountId,
+  };
 }
 
 export async function reserveAvailableApplicationId(
@@ -289,8 +380,11 @@ export async function reserveAvailableApplicationId(
   appId: string,
 ): Promise<{ appId: string }> {
   const normalizedAppId = appId.trim().toLowerCase();
-  const existing = await tx.application.findUnique({ where: { id: normalizedAppId }, select: { id: true } });
-  if (existing) throw new Error('Application identifier is already in use.');
+  const existing = await tx.application.findUnique({
+    where: { id: normalizedAppId },
+    select: { id: true },
+  });
+  if (existing) throw new Error("Application identifier is already in use.");
   return { appId: normalizedAppId };
 }
 
@@ -303,12 +397,16 @@ export async function resolveAvailableApplicationId(input: {
 }> {
   const canCreateApplication = await canCurrentAccountCreateApplication();
   if (!canCreateApplication) {
-    return { success: false, error: 'Permission denied.' };
+    return { success: false, error: "Permission denied." };
   }
 
   const normalizedAppId = input.appId.trim().toLowerCase();
   if (!isValidApplicationId(normalizedAppId)) {
-    return { success: false, error: 'Use lowercase letters and numbers with at most one dot. Single hyphens and underscores are also allowed.' };
+    return {
+      success: false,
+      error:
+        "Use lowercase letters and numbers with at most one dot. Single hyphens and underscores are also allowed.",
+    };
   }
 
   try {
@@ -321,8 +419,15 @@ export async function resolveAvailableApplicationId(input: {
       appId: resolved.appId,
     };
   } catch (error) {
-    await logError('database', error, `resolveAvailableApplicationId:${normalizedAppId}`);
-    return { success: false, error: 'Could not resolve an application identifier.' };
+    await logError(
+      "database",
+      error,
+      `resolveAvailableApplicationId:${normalizedAppId}`,
+    );
+    return {
+      success: false,
+      error: "Could not resolve an application identifier.",
+    };
   }
 }
 
@@ -331,20 +436,23 @@ export function extractPermissionNames(raw: unknown): string[] {
   const out: string[] = [];
 
   for (const item of raw) {
-    if (typeof item === 'string') {
+    if (typeof item === "string") {
       out.push(item);
       continue;
     }
-    if (item && typeof item === 'object') {
+    if (item && typeof item === "object") {
       const record = item as Record<string, unknown>;
-      if (typeof record.name === 'string') out.push(record.name);
+      if (typeof record.name === "string") out.push(record.name);
     }
   }
 
   return out;
 }
 
-export function hasAnyPermissionName(granted: Set<string>, permissionNames: readonly string[]): boolean {
+export function hasAnyPermissionName(
+  granted: Set<string>,
+  permissionNames: readonly string[],
+): boolean {
   return permissionNames.some((permissionName) => granted.has(permissionName));
 }
 
@@ -352,7 +460,9 @@ export function resolveApplicationPermissionAudience(
   activeAccountId: string,
   personalAccountId: string | null,
 ): ApplicationPermissionAudience {
-  return personalAccountId && activeAccountId === personalAccountId ? 'public' : 'managed';
+  return personalAccountId && activeAccountId === personalAccountId
+    ? "public"
+    : "managed";
 }
 
 export async function getCurrentScopedApplicationPermissionNames(
@@ -360,7 +470,10 @@ export async function getCurrentScopedApplicationPermissionNames(
   bases: readonly ApplicationPermissionBase[],
 ): Promise<string[]> {
   const personalAccountId = await getPersonalAccountId();
-  const audience = resolveApplicationPermissionAudience(activeAccountId, personalAccountId);
+  const audience = resolveApplicationPermissionAudience(
+    activeAccountId,
+    personalAccountId,
+  );
   return getApplicationPermissionNames(bases, [audience]);
 }
 
@@ -370,26 +483,36 @@ export async function canCurrentAccountAccessApplicationByBase(
 ): Promise<boolean> {
   const accountId = await getActiveAccountId();
   if (!accountId) return false;
-  const permissionNames = await getCurrentScopedApplicationPermissionNames(accountId, appBases);
+  const permissionNames = await getCurrentScopedApplicationPermissionNames(
+    accountId,
+    appBases,
+  );
   return hasApplicationPermission(accountId, appId, permissionNames);
 }
 
 /** Returns groups where the account has an active application-viewing leadership role. */
-export async function getApplicationViewGroupIdsForAccount(accountId: string): Promise<string[]> {
+export async function getApplicationViewGroupIdsForAccount(
+  accountId: string,
+): Promise<string[]> {
   const memberships = await prisma.member.findMany({
     where: {
       accountId,
-      status: 'active',
-      role: { in: ['owner', 'guardian', 'manager'] },
+      status: "active",
+      role: { in: ["owner", "guardian", "manager"] },
     },
     select: { parentAccountId: true },
   });
 
-  return Array.from(new Set(memberships.map((membership) => membership.parentAccountId)));
+  return Array.from(
+    new Set(memberships.map((membership) => membership.parentAccountId)),
+  );
 }
 
 /** Checks whether an account can view an application's details through its group role. */
-export async function canAccountViewApplicationThroughGroup(accountId: string, appId: string): Promise<boolean> {
+export async function canAccountViewApplicationThroughGroup(
+  accountId: string,
+  appId: string,
+): Promise<boolean> {
   const application = await prisma.application.findUnique({
     where: { id: appId },
     select: { groupId: true },
@@ -400,8 +523,8 @@ export async function canAccountViewApplicationThroughGroup(accountId: string, a
     where: {
       accountId,
       parentAccountId: application.groupId,
-      status: 'active',
-      role: { in: ['owner', 'guardian', 'manager'] },
+      status: "active",
+      role: { in: ["owner", "guardian", "manager"] },
     },
     select: { id: true },
   });
@@ -413,7 +536,7 @@ export async function canAccountViewApplicationThroughGroup(accountId: string, a
  * Function normalizeText.
  */
 export function normalizeText(value: unknown): string | undefined {
-  if (typeof value !== 'string') {
+  if (typeof value !== "string") {
     return undefined;
   }
 
@@ -429,8 +552,10 @@ export function normalizeAccess(value: unknown): ApplicationAccessField[] {
     return [];
   }
 
-  return value.filter((entry): entry is ApplicationAccessField =>
-    typeof entry === 'string' && (applicationAccessFields as readonly string[]).includes(entry)
+  return value.filter(
+    (entry): entry is ApplicationAccessField =>
+      typeof entry === "string" &&
+      (applicationAccessFields as readonly string[]).includes(entry),
   );
 }
 
@@ -445,7 +570,7 @@ export function normalizePolicies(value: unknown): ApplicationPolicyEntry[] {
   // Handle legacy array shape: { name, policy }
   const legacy = value
     .map((entry) => {
-      if (!entry || typeof entry !== 'object') return null;
+      if (!entry || typeof entry !== "object") return null;
       const record = entry as Record<string, unknown>;
       const name = normalizeText(record.name);
       const policy = normalizeText(record.policy);
@@ -459,11 +584,12 @@ export function normalizePolicies(value: unknown): ApplicationPolicyEntry[] {
   // Handle relational ApplicationPolicy shape: { policyType, policyValue }
   return value
     .map((entry) => {
-      if (!entry || typeof entry !== 'object') return null;
+      if (!entry || typeof entry !== "object") return null;
       const record = entry as Record<string, unknown>;
       const name = normalizeText(record.policyType ?? record.name);
       const policyVal = record.policyValue ?? record.policy;
-      const policy = typeof policyVal === 'string' ? policyVal : JSON.stringify(policyVal);
+      const policy =
+        typeof policyVal === "string" ? policyVal : JSON.stringify(policyVal);
       const policyText = normalizeText(policy);
       if (!name || !policyText) return null;
       return { name, policy: policyText };
@@ -475,7 +601,7 @@ export function normalizePolicies(value: unknown): ApplicationPolicyEntry[] {
  * Function normalizeEndpoints.
  */
 export function normalizeEndpoints(value: unknown): ApplicationEndpointConfig {
-  if (!value || typeof value !== 'object') {
+  if (!value || typeof value !== "object") {
     return {};
   }
 
@@ -490,15 +616,24 @@ export function normalizeEndpoints(value: unknown): ApplicationEndpointConfig {
   };
 }
 
-export async function getApplicationRoleGrantsForAccount(accountId: string, appId: string): Promise<ApplicationAccessGrant[]> {
-  return listApplicationAccessGrants({ applicationId: appId, memberAccountId: accountId });
+export async function getApplicationRoleGrantsForAccount(
+  accountId: string,
+  appId: string,
+): Promise<ApplicationAccessGrant[]> {
+  return listApplicationAccessGrants({
+    applicationId: appId,
+    memberAccountId: accountId,
+  });
 }
 
 /** Resolves fixed application access roles to the application permission names they grant. */
 /**
  * Function resolveApplicationAccessForAccount.
  */
-export async function resolveApplicationAccessForAccount(accountId: string, appId: string): Promise<{ canView: boolean; canEdit: boolean }> {
+export async function resolveApplicationAccessForAccount(
+  accountId: string,
+  appId: string,
+): Promise<{ canView: boolean; canEdit: boolean }> {
   try {
     const roleRows = await getApplicationRoleGrantsForAccount(accountId, appId);
 
@@ -506,22 +641,34 @@ export async function resolveApplicationAccessForAccount(accountId: string, appI
       return { canView: false, canEdit: false };
     }
 
-    const grantedPermissions = new Set(roleRows.flatMap((row) => extractPermissionNames(row.permissions)));
+    const grantedPermissions = new Set(
+      roleRows.flatMap((row) => extractPermissionNames(row.permissions)),
+    );
     const permissionDrivenEdit = hasAnyPermissionName(
       grantedPermissions,
-      getApplicationPermissionNames(APPLICATION_MUTATION_BASES, ['public', 'managed']),
+      getApplicationPermissionNames(APPLICATION_MUTATION_BASES, [
+        "public",
+        "managed",
+      ]),
     );
     const permissionDrivenView = hasAnyPermissionName(
       grantedPermissions,
-      getApplicationPermissionNames(APPLICATION_VIEW_BASES, ['public', 'managed']),
+      getApplicationPermissionNames(APPLICATION_VIEW_BASES, [
+        "public",
+        "managed",
+      ]),
     );
-    const isOwner = roleRows.some((row) => row.roleId === 'administrator');
+    const isOwner = roleRows.some((row) => row.roleId === "administrator");
     const canEdit = permissionDrivenEdit || isOwner;
     const canView = canEdit || permissionDrivenView || isOwner;
 
     return { canView, canEdit };
   } catch (error) {
-    await logError('database', error, `resolveApplicationAccessForAccount:${accountId}:${appId}`);
+    await logError(
+      "database",
+      error,
+      `resolveApplicationAccessForAccount:${accountId}:${appId}`,
+    );
     return { canView: false, canEdit: false };
   }
 }
@@ -536,7 +683,7 @@ export async function hasApplicationPermission(
   const grants = await getApplicationRoleGrantsForAccount(accountId, appId);
 
   const granted = new Set(
-    grants.flatMap((g) => extractPermissionNames(g.permissions))
+    grants.flatMap((g) => extractPermissionNames(g.permissions)),
   );
 
   return permissionNames.some((permission) => granted.has(permission));
@@ -545,8 +692,14 @@ export async function hasApplicationPermission(
 /**
  * Function getApplicationAuthorization.
  */
-export async function getApplicationAuthorization(accountId: string, appId: string): Promise<{ exists: boolean; canView: boolean; canEdit: boolean }> {
-  const application = await prisma.application.findUnique({ where: { id: appId }, select: { id: true } });
+export async function getApplicationAuthorization(
+  accountId: string,
+  appId: string,
+): Promise<{ exists: boolean; canView: boolean; canEdit: boolean }> {
+  const application = await prisma.application.findUnique({
+    where: { id: appId },
+    select: { id: true },
+  });
   if (!application) return { exists: false, canView: false, canEdit: false };
 
   const access = await resolveApplicationAccessForAccount(accountId, appId);
@@ -556,7 +709,10 @@ export async function getApplicationAuthorization(accountId: string, appId: stri
 /**
  * Function isApplicationOwnerForAccount.
  */
-export async function isApplicationOwnerForAccount(accountId: string, appId: string): Promise<boolean> {
+export async function isApplicationOwnerForAccount(
+  accountId: string,
+  appId: string,
+): Promise<boolean> {
   const app = await prisma.application.findUnique({
     where: { id: appId },
     select: { id: true },
@@ -564,7 +720,10 @@ export async function isApplicationOwnerForAccount(accountId: string, appId: str
 
   if (!app) return false;
 
-  const ownerRoleRows = await getApplicationRoleGrantsForAccount(accountId, appId);
+  const ownerRoleRows = await getApplicationRoleGrantsForAccount(
+    accountId,
+    appId,
+  );
 
-  return ownerRoleRows.some((row) => row.roleId === 'administrator');
+  return ownerRoleRows.some((row) => row.roleId === "administrator");
 }

@@ -1,4 +1,4 @@
-import prisma from '@neup/core/database/prisma';
+import prisma from "@neup/core/database/prisma";
 
 /** Canonical connection-grant row shape shared by application and bridge services. */
 export type ApplicationConnectionGrant = {
@@ -23,8 +23,12 @@ export async function listApplicationConnectionGrants(input: {
   const rows = await prisma.accessConnection.findMany({
     where: {
       ...(input.applicationId ? { applicationId: input.applicationId } : {}),
-      ...(input.assetConnectionId ? { assetConnectionId: input.assetConnectionId } : {}),
-      ...(input.memberAccountId ? { memberAccountId: input.memberAccountId } : {}),
+      ...(input.assetConnectionId
+        ? { assetConnectionId: input.assetConnectionId }
+        : {}),
+      ...(input.memberAccountId
+        ? { memberAccountId: input.memberAccountId }
+        : {}),
       ...(input.parentId ? { asset: { parentAccountId: input.parentId } } : {}),
     },
     select: {
@@ -38,7 +42,7 @@ export async function listApplicationConnectionGrants(input: {
       roleId: true,
       status: true,
     },
-    orderBy: [{ memberAccountId: 'asc' }, { roleId: 'asc' }, { id: 'asc' }],
+    orderBy: [{ memberAccountId: "asc" }, { roleId: "asc" }, { id: "asc" }],
   });
   return rows;
 }

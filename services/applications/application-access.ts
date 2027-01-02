@@ -14,12 +14,16 @@
  * Auth: appId + appSecret as query params.
  */
 
-import prisma from '@neup/core/database/prisma';
-import { logError } from '@/services/error-logger';
-import { deriveLegacyRoleScopesFromPolicy, normalizeAuthzScopeFor, normalizeSingleAuthzScopeLevel } from '@/services/applications/authz-scope-policy';
-import { normalizeApplicationId } from '@/services/applications/identifiers';
-import { listApplicationAccessGrants } from '@/services/applications/access-grants';
-import { getGroupIdForAccount } from '@/services/group-lookup';
+import prisma from "@neup/core/database/prisma";
+import { logError } from "@/services/error-logger";
+import {
+  deriveLegacyRoleScopesFromPolicy,
+  normalizeAuthzScopeFor,
+  normalizeSingleAuthzScopeLevel,
+} from "@/services/applications/authz-scope-policy";
+import { normalizeApplicationId } from "@/services/applications/identifiers";
+import { listApplicationAccessGrants } from "@/services/applications/access-grants";
+import { getGroupIdForAccount } from "@/services/group-lookup";
 
 /*
 ::neup.documentation::application-access-service
@@ -114,13 +118,14 @@ export async function getApplicationAccess(params: {
   toDate: string | null;
 }): Promise<ApplicationAccessResult> {
   const appId = normalizeApplicationId(params.appId);
-  const { appSecret, accountId, forAccount, start, end, startFrom, limit } = params;
+  const { appSecret, accountId, forAccount, start, end, startFrom, limit } =
+    params;
 
   // 1. Validate credentials
   if (!appId || !appSecret) {
     return {
       status: 400,
-      body: { success: false, error: 'appId and appSecret are required.' },
+      body: { success: false, error: "appId and appSecret are required." },
     };
   }
 
@@ -133,7 +138,7 @@ export async function getApplicationAccess(params: {
     if (!application || application.appSecret !== appSecret) {
       return {
         status: 401,
-        body: { success: false, error: 'Invalid application credentials.' },
+        body: { success: false, error: "Invalid application credentials." },
       };
     }
 
@@ -149,7 +154,10 @@ export async function getApplicationAccess(params: {
       const startIdx = start ? parseInt(start, 10) : 0;
       const endIdx = end ? parseInt(end, 10) : PAGE_LIMIT;
       skip = Number.isFinite(startIdx) && startIdx >= 0 ? startIdx : 0;
-      take = Number.isFinite(endIdx) && endIdx > skip ? Math.min(endIdx - skip, PAGE_LIMIT) : PAGE_LIMIT;
+      take =
+        Number.isFinite(endIdx) && endIdx > skip
+          ? Math.min(endIdx - skip, PAGE_LIMIT)
+          : PAGE_LIMIT;
     }
 
     const anyOf: Array<{ parentId?: string; memberAccountId?: string }> = [];
@@ -158,8 +166,13 @@ export async function getApplicationAccess(params: {
         getGroupIdForAccount(accountId),
         getGroupIdForAccount(forAccount),
       ]);
-      if (forAccountParentId) anyOf.push({ memberAccountId: accountId, parentId: forAccountParentId });
-      if (accountParentId) anyOf.push({ memberAccountId: forAccount, parentId: accountParentId });
+      if (forAccountParentId)
+        anyOf.push({
+          memberAccountId: accountId,
+          parentId: forAccountParentId,
+        });
+      if (accountParentId)
+        anyOf.push({ memberAccountId: forAccount, parentId: accountParentId });
     } else if (accountId) {
       const parentId = await getGroupIdForAccount(accountId);
       anyOf.push({ memberAccountId: accountId });
@@ -170,12 +183,13 @@ export async function getApplicationAccess(params: {
     }
 
     const hasRelationshipFilter = Boolean(accountId || forAccount);
-    const allGrants = hasRelationshipFilter && anyOf.length === 0
-      ? []
-      : await listApplicationAccessGrants({
-          applicationId: appId,
-          ...(anyOf.length ? { anyOf } : {}),
-        });
+    const allGrants =
+      hasRelationshipFilter && anyOf.length === 0
+        ? []
+        : await listApplicationAccessGrants({
+            applicationId: appId,
+            ...(anyOf.length ? { anyOf } : {}),
+          });
     const total = allGrants.length;
     let pageStart = skip ?? 0;
     if (cursorId) {
@@ -185,47 +199,83 @@ export async function getApplicationAccess(params: {
     const grants = allGrants.slice(pageStart, pageStart + take);
     const [groups, accounts, roles] = await Promise.all([
       prisma.group.findMany({
-        where: { id: { in: Array.from(new Set(grants.map((grant) => grant.parentId))) } },
+        where: {
+          id: {
+            in: Array.from(new Set(grants.map((grant) => grant.parentId))),
+          },
+        },
         select: {
           id: true,
           type: true,
           parentMembers: {
-            where: { role: { in: ['self', 'owner', 'ownerDependent', 'guardian'] } },
-            orderBy: { addedOn: 'asc' },
+            where: {
+              role: { in: ["self", "owner", "ownerDependent", "guardian"] },
+            },
+            orderBy: { addedOn: "asc" },
             take: 1,
-            select: { accountId: true, individualProfile: { select: { account: { select: { displayName: true } } } } },
+            select: {
+              accountId: true,
+              individualProfile: {
+                select: { account: { select: { displayName: true } } },
+              },
+            },
           },
         },
       }),
       prisma.account.findMany({
-        where: { id: { in: Array.from(new Set(grants.map((grant) => grant.memberAccountId))) } },
+        where: {
+          id: {
+            in: Array.from(
+              new Set(grants.map((grant) => grant.memberAccountId)),
+            ),
+          },
+        },
         select: { id: true, displayName: true, accountType: true },
       }),
       prisma.role.findMany({
-        where: { appId, OR: [{ id: { in: grants.map((grant) => grant.roleId) } }, { name: { in: grants.map((grant) => grant.roleName) } }] },
-        select: { id: true, name: true, description: true, scopeFor: true, scopeLevel: true },
+        where: {
+          appId,
+          OR: [
+            { id: { in: grants.map((grant) => grant.roleId) } },
+            { name: { in: grants.map((grant) => grant.roleName) } },
+          ],
+        },
+        select: {
+          id: true,
+          name: true,
+          description: true,
+          scopeFor: true,
+          scopeLevel: true,
+        },
       }),
     ]);
     const groupById = new Map(groups.map((group) => [group.id, group]));
-    const accountById = new Map(accounts.map((account) => [account.id, account]));
-    const roleByKey = new Map(roles.flatMap((role) => [[role.id, role] as const, [role.name, role] as const]));
+    const accountById = new Map(
+      accounts.map((account) => [account.id, account]),
+    );
+    const roleByKey = new Map(
+      roles.flatMap((role) => [
+        [role.id, role] as const,
+        [role.name, role] as const,
+      ]),
+    );
 
     // 5. Shape rows
     const columns = [
-      'grantId',
-      'status',
-      'pushed',
-      'accessTo',
-      'ownerDisplayName',
-      'ownerAccountType',
-      'memberId',
-      'targetDisplayName',
-      'targetAccountType',
-      'roleId',
-      'roleName',
-      'roleDescription',
-      'roleScope',
-      'permissions',
+      "grantId",
+      "status",
+      "pushed",
+      "accessTo",
+      "ownerDisplayName",
+      "ownerAccountType",
+      "memberId",
+      "targetDisplayName",
+      "targetAccountType",
+      "roleId",
+      "roleName",
+      "roleDescription",
+      "roleScope",
+      "permissions",
     ];
 
     const data = grants.map((g) => {
@@ -234,10 +284,12 @@ export async function getApplicationAccess(params: {
       const role = roleByKey.get(g.roleId);
       return {
         grantId: g.id,
-        status: 'active',
+        status: "active",
         pushed: false,
         accessTo: group?.parentMembers[0]?.accountId ?? null,
-        ownerDisplayName: group?.parentMembers[0]?.individualProfile.account.displayName ?? null,
+        ownerDisplayName:
+          group?.parentMembers[0]?.individualProfile.account.displayName ??
+          null,
         ownerAccountType: group?.type ?? null,
         memberId: memberAccount?.id ?? null,
         targetDisplayName: memberAccount?.displayName ?? null,
@@ -278,10 +330,10 @@ export async function getApplicationAccess(params: {
       },
     };
   } catch (error) {
-    await logError('auth', error, `application/access:${appId}`);
+    await logError("auth", error, `application/access:${appId}`);
     return {
       status: 500,
-      body: { success: false, error: 'Internal server error.' },
+      body: { success: false, error: "Internal server error." },
     };
   }
 }

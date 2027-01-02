@@ -1,9 +1,9 @@
-import prisma from '@neup/core/database/prisma';
-import { logError } from '@/services/error-logger';
+import prisma from "@neup/core/database/prisma";
+import { logError } from "@/services/error-logger";
 
 export const SYSTEM_CONFIG_KEYS = {
-  socials: 'socials',
-  payments: 'payments',
+  socials: "socials",
+  payments: "payments",
 } as const;
 
 export async function readSystemConfigData<T>(
@@ -12,13 +12,13 @@ export async function readSystemConfigData<T>(
 ): Promise<T> {
   try {
     const row = await prisma.systemConfig.findUnique({ where: { key } });
-    if (!row || !row.data || typeof row.data !== 'object') {
+    if (!row || !row.data || typeof row.data !== "object") {
       return fallback;
     }
 
     return row.data as T;
   } catch (error) {
-    await logError('database', error, `readSystemConfigData:${key}`);
+    await logError("database", error, `readSystemConfigData:${key}`);
     return fallback;
   }
 }
@@ -39,7 +39,7 @@ export async function writeSystemConfigData<T>(
 
     return true;
   } catch (error) {
-    await logError('database', error, `writeSystemConfigData:${key}`);
+    await logError("database", error, `writeSystemConfigData:${key}`);
     return false;
   }
 }

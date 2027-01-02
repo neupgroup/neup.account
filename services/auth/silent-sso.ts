@@ -1,9 +1,12 @@
-import prisma from '@neup/core/database/prisma';
-import { logError } from '@/services/error-logger';
-import crypto from 'crypto';
-import jwt from 'jsonwebtoken';
-import { getApplicationDefaultRoleId } from '@/services/applications/default-role';
-import { extractGenderFromDetails, resolveDisplayImage } from '@/inapp/display-image';
+import prisma from "@neup/core/database/prisma";
+import { logError } from "@/services/error-logger";
+import crypto from "crypto";
+import jwt from "jsonwebtoken";
+import { getApplicationDefaultRoleId } from "@/services/applications/default-role";
+import {
+  extractGenderFromDetails,
+  resolveDisplayImage,
+} from "@/inapp/display-image";
 
 /*
 ::neup.documentation::silent-sso-service
@@ -104,11 +107,11 @@ export function checkRateLimit(origin: string): boolean {
  * Matches by scheme + host only (ignoring path and query string).
  */
 export async function validateSilentSsoOrigin(
-  origin: string
+  origin: string,
 ): Promise<{ valid: boolean; appId: string | null }> {
   try {
     const records = await prisma.applicationBridge.findMany({
-      where: { type: 'silentSsoOrigin' },
+      where: { type: "silentSsoOrigin" },
     });
 
     for (const record of records) {
@@ -125,7 +128,7 @@ export async function validateSilentSsoOrigin(
 
     return { valid: false, appId: null };
   } catch (error) {
-    await logError('auth', error, 'validate_silent_sso_origin');
+    await logError("auth", error, "validate_silent_sso_origin");
     return { valid: false, appId: null };
   }
 }
@@ -141,7 +144,7 @@ export async function validateSilentSsoOrigin(
  */
 export async function resolveOrCreateIdentity(
   guestAccountId: string,
-  appId: string
+  appId: string,
 ): Promise<Identity> {
   const now = new Date();
   const refreshesOn = new Date(now.getTime() + 3_600_000);
@@ -218,7 +221,7 @@ export type IdentityDetail = { key: string; value: string };
 export async function signIdentityJwt(
   identity: Identity,
   appId: string,
-  details: IdentityDetail[] = []
+  details: IdentityDetail[] = [],
 ): Promise<string> {
   const application = await prisma.application.findUnique({
     where: { id: appId },
@@ -236,7 +239,7 @@ export async function signIdentityJwt(
     details,
   };
 
-  return jwt.sign(payload, application.appSecret, { algorithm: 'HS256' });
+  return jwt.sign(payload, application.appSecret, { algorithm: "HS256" });
 }
 
 // ---------------------------------------------------------------------------
@@ -254,7 +257,9 @@ export async function signIdentityJwt(
  *   { key: 'account.type',    value: 'individual' }
  *   { key: 'account.verified', value: 'true' }
  */
-export async function buildIdentityDetails(accountId: string): Promise<IdentityDetail[]> {
+export async function buildIdentityDetails(
+  accountId: string,
+): Promise<IdentityDetail[]> {
   try {
     const account = await prisma.account.findUnique({
       where: { id: accountId },
@@ -262,7 +267,9 @@ export async function buildIdentityDetails(accountId: string): Promise<IdentityD
         displayName: true,
         accountType: true,
         isVerified: true,
-        individualProfile: { select: { firstName: true, lastName: true, details: true } },
+        individualProfile: {
+          select: { firstName: true, lastName: true, details: true },
+        },
         brandProfile: { select: { brandName: true } },
         contacts: { select: { contactType: true, value: true } },
       },
@@ -276,28 +283,40 @@ export async function buildIdentityDetails(accountId: string): Promise<IdentityD
     const displayName =
       account.brandProfile?.brandName ||
       account.displayName ||
-      [account.individualProfile?.firstName, account.individualProfile?.lastName]
+      [
+        account.individualProfile?.firstName,
+        account.individualProfile?.lastName,
+      ]
         .filter(Boolean)
-        .join(' ') ||
+        .join(" ") ||
       null;
 
     if (displayName) {
-      details.push({ key: 'name.display', value: displayName });
+      details.push({ key: "name.display", value: displayName });
     }
 
     // First / last name (individual accounts only)
     if (account.individualProfile?.firstName) {
-      details.push({ key: 'name.first', value: account.individualProfile.firstName });
+      details.push({
+        key: "name.first",
+        value: account.individualProfile.firstName,
+      });
     }
     if (account.individualProfile?.lastName) {
-      details.push({ key: 'name.last', value: account.individualProfile.lastName });
+      details.push({
+        key: "name.last",
+        value: account.individualProfile.lastName,
+      });
     }
 
     // Account metadata
     if (account.accountType) {
-      details.push({ key: 'account.type', value: account.accountType });
+      details.push({ key: "account.type", value: account.accountType });
     }
-    details.push({ key: 'account.verified', value: String(account.isVerified ?? false) });
+    details.push({
+      key: "account.verified",
+      value: String(account.isVerified ?? false),
+    });
 
     // Contacts — one entry per contact record
     for (const contact of account.contacts) {
@@ -307,7 +326,7 @@ export async function buildIdentityDetails(accountId: string): Promise<IdentityD
 
     return details;
   } catch (error) {
-    await logError('auth', error, 'build_identity_details');
+    await logError("auth", error, "build_identity_details");
     return [];
   }
 }
@@ -325,7 +344,7 @@ export async function buildIdentityDetails(accountId: string): Promise<IdentityD
  */
 export async function ensureApplicationConnection(
   accountId: string,
-  appId: string
+  appId: string,
 ): Promise<void> {
   try {
     const account = await prisma.account.findUnique({
@@ -338,11 +357,15 @@ export async function ensureApplicationConnection(
     await prisma.connection.upsert({
       where: { accountId_appId: { accountId, appId } },
       update: {},
-      create: { accountId, appId, status: 'active' },
+      create: { accountId, appId, status: "active" },
     });
   } catch (error) {
     // Non-fatal — log but don't block the auth response
-    await logError('auth', error, `ensureApplicationConnection:${accountId}:${appId}`);
+    await logError(
+      "auth",
+      error,
+      `ensureApplicationConnection:${accountId}:${appId}`,
+    );
   }
 }
 
@@ -397,22 +420,22 @@ export async function issueSilentAuthCode(
   guestAccountId: string,
   appId: string,
   codeChallenge?: string,
-  codeChallengeMethod?: string
+  codeChallengeMethod?: string,
 ): Promise<{ code: string; identity: Identity }> {
-  const code = crypto.randomBytes(48).toString('base64url');
+  const code = crypto.randomBytes(48).toString("base64url");
 
   await prisma.authnRequest.create({
     data: {
       id: code,
-      type: 'silent_auth_code',
-      status: 'pending',
+      type: "silent_auth_code",
+      status: "pending",
       data: {
         appId,
         guestAccountId,
         ...(codeChallenge
           ? {
               codeChallenge,
-              codeChallengeMethod: codeChallengeMethod ?? 'S256',
+              codeChallengeMethod: codeChallengeMethod ?? "S256",
             }
           : {}),
       },
@@ -438,20 +461,20 @@ export async function exchangeSilentAuthCode(
   appId: string,
   appSecret: string,
   code: string,
-  codeVerifier?: string
+  codeVerifier?: string,
 ): Promise<{ status: number; body: Record<string, unknown> }> {
   try {
     // Look up the pending code
     const record = await prisma.authnRequest.findFirst({
-      where: { id: code, type: 'silent_auth_code', status: 'pending' },
+      where: { id: code, type: "silent_auth_code", status: "pending" },
     });
 
     if (!record) {
-      return { status: 400, body: { success: false, error: 'invalid_code' } };
+      return { status: 400, body: { success: false, error: "invalid_code" } };
     }
 
     if (record.expiresAt <= new Date()) {
-      return { status: 400, body: { success: false, error: 'invalid_code' } };
+      return { status: 400, body: { success: false, error: "invalid_code" } };
     }
 
     const data = record.data as {
@@ -463,7 +486,7 @@ export async function exchangeSilentAuthCode(
 
     // Validate appId binding
     if (data.appId !== appId) {
-      return { status: 400, body: { success: false, error: 'app_mismatch' } };
+      return { status: 400, body: { success: false, error: "app_mismatch" } };
     }
 
     // Validate appSecret
@@ -473,26 +496,32 @@ export async function exchangeSilentAuthCode(
     });
 
     if (!application || application.appSecret !== appSecret) {
-      return { status: 401, body: { success: false, error: 'unauthorized' } };
+      return { status: 401, body: { success: false, error: "unauthorized" } };
     }
 
     // PKCE verification
     if (data.codeChallenge && codeVerifier) {
-      const hash = crypto.createHash('sha256').update(codeVerifier).digest('base64url');
+      const hash = crypto
+        .createHash("sha256")
+        .update(codeVerifier)
+        .digest("base64url");
       if (hash !== data.codeChallenge) {
-        return { status: 400, body: { success: false, error: 'invalid_code_verifier' } };
+        return {
+          status: 400,
+          body: { success: false, error: "invalid_code_verifier" },
+        };
       }
     }
 
     // Atomically mark the code as used
     const updated = await prisma.authnRequest.updateMany({
-      where: { id: code, status: 'pending' },
-      data: { status: 'used' },
+      where: { id: code, status: "pending" },
+      data: { status: "used" },
     });
 
     // If nothing was updated, the code was consumed by a concurrent request
     if (updated.count === 0) {
-      return { status: 400, body: { success: false, error: 'invalid_code' } };
+      return { status: 400, body: { success: false, error: "invalid_code" } };
     }
 
     // Fetch the account details (same shape as resolveWhoAmI)
@@ -507,22 +536,27 @@ export async function exchangeSilentAuthCode(
         accountType: true,
         details: true,
         neupIds: { where: { isPrimary: true }, take: 1, select: { id: true } },
-        individualProfile: { select: { firstName: true, lastName: true, details: true } },
+        individualProfile: {
+          select: { firstName: true, lastName: true, details: true },
+        },
         brandProfile: { select: { brandName: true } },
       },
     });
 
     if (!account) {
-      return { status: 400, body: { success: false, error: 'invalid_code' } };
+      return { status: 400, body: { success: false, error: "invalid_code" } };
     }
 
     const neupId = account.neupIds[0]?.id ?? null;
     const displayName =
       account.brandProfile?.brandName ||
       account.displayName ||
-      [account.individualProfile?.firstName, account.individualProfile?.lastName]
+      [
+        account.individualProfile?.firstName,
+        account.individualProfile?.lastName,
+      ]
         .filter(Boolean)
-        .join(' ') ||
+        .join(" ") ||
       null;
     const gender = extractGenderFromDetails({
       accountDetails: account.details,
@@ -530,7 +564,11 @@ export async function exchangeSilentAuthCode(
     });
 
     // Log the exchange event (without the code value)
-    await logError('auth', `silent_auth_code exchanged for appId=${appId}, outcome=success`, 'exchange_silent_auth_code');
+    await logError(
+      "auth",
+      `silent_auth_code exchanged for appId=${appId}, outcome=success`,
+      "exchange_silent_auth_code",
+    );
 
     return {
       status: 200,
@@ -549,7 +587,10 @@ export async function exchangeSilentAuthCode(
       },
     };
   } catch (error) {
-    await logError('auth', error, 'exchange_silent_auth_code');
-    return { status: 500, body: { success: false, error: 'internal_server_error' } };
+    await logError("auth", error, "exchange_silent_auth_code");
+    return {
+      status: 500,
+      body: { success: false, error: "internal_server_error" },
+    };
   }
 }

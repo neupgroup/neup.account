@@ -1,8 +1,8 @@
-'use server';
+"use server";
 
-import prisma from '@neup/core/database/prisma';
-import { logError } from '@/services/error-logger';
-import { assignOwnApplicationRole } from '@/services/applications/access';
+import prisma from "@neup/core/database/prisma";
+import { logError } from "@/services/error-logger";
+import { assignOwnApplicationRole } from "@/services/applications/access";
 
 /*
 ::neup.documentation::bridge-roles-enroll-service
@@ -58,7 +58,7 @@ async function resolveApplicationFromSecret(
     return {
       ok: false,
       status: 401,
-      body: { success: false, error: 'invalid_app_secret' },
+      body: { success: false, error: "invalid_app_secret" },
     };
   }
 
@@ -68,8 +68,9 @@ async function resolveApplicationFromSecret(
       status: 409,
       body: {
         success: false,
-        error: 'ambiguous_app_secret',
-        error_description: 'This appSecret matches multiple applications. Supply connectionId to disambiguate.',
+        error: "ambiguous_app_secret",
+        error_description:
+          "This appSecret matches multiple applications. Supply connectionId to disambiguate.",
       },
     };
   }
@@ -83,13 +84,15 @@ async function resolveApplicationFromSecret(
 
 function mapAssignmentErrorToStatus(error: string): number {
   const normalized = error.toLowerCase();
-  if (normalized.includes('not found')) return 404;
-  if (normalized.includes('cannot be requested')) return 403;
-  if (normalized.includes('failed')) return 500;
+  if (normalized.includes("not found")) return 404;
+  if (normalized.includes("cannot be requested")) return 403;
+  if (normalized.includes("failed")) return 500;
   return 400;
 }
 
-export async function bridgeEnrollPublicRole(input: BridgeRoleEnrollInput): Promise<BridgeRoleEnrollResponse> {
+export async function bridgeEnrollPublicRole(
+  input: BridgeRoleEnrollInput,
+): Promise<BridgeRoleEnrollResponse> {
   const appSecret = normalizeValue(input.appSecret);
   const accountIdInput = normalizeValue(input.accountId);
   const connectionId = normalizeValue(input.connectionId);
@@ -100,8 +103,8 @@ export async function bridgeEnrollPublicRole(input: BridgeRoleEnrollInput): Prom
       status: 400,
       body: {
         success: false,
-        error: 'invalid_request',
-        error_description: 'appSecret and roleId are required.',
+        error: "invalid_request",
+        error_description: "appSecret and roleId are required.",
       },
     };
   }
@@ -111,8 +114,8 @@ export async function bridgeEnrollPublicRole(input: BridgeRoleEnrollInput): Prom
       status: 400,
       body: {
         success: false,
-        error: 'invalid_request',
-        error_description: 'Either accountId or connectionId is required.',
+        error: "invalid_request",
+        error_description: "Either accountId or connectionId is required.",
       },
     };
   }
@@ -138,14 +141,17 @@ export async function bridgeEnrollPublicRole(input: BridgeRoleEnrollInput): Prom
       if (!connection) {
         return {
           status: 404,
-          body: { success: false, error: 'connection_not_found' },
+          body: { success: false, error: "connection_not_found" },
         };
       }
 
-      if (!connection.application.appSecret || connection.application.appSecret !== appSecret) {
+      if (
+        !connection.application.appSecret ||
+        connection.application.appSecret !== appSecret
+      ) {
         return {
           status: 401,
-          body: { success: false, error: 'invalid_app_secret' },
+          body: { success: false, error: "invalid_app_secret" },
         };
       }
 
@@ -154,8 +160,9 @@ export async function bridgeEnrollPublicRole(input: BridgeRoleEnrollInput): Prom
           status: 409,
           body: {
             success: false,
-            error: 'account_connection_mismatch',
-            error_description: 'accountId does not match the supplied connectionId.',
+            error: "account_connection_mismatch",
+            error_description:
+              "accountId does not match the supplied connectionId.",
           },
         };
       }
@@ -177,10 +184,10 @@ export async function bridgeEnrollPublicRole(input: BridgeRoleEnrollInput): Prom
       accountId = accountIdInput!;
     }
 
-    if (applicationStatus === 'blocked' || applicationStatus === 'rejected') {
+    if (applicationStatus === "blocked" || applicationStatus === "rejected") {
       return {
         status: 403,
-        body: { success: false, error: 'application_not_active' },
+        body: { success: false, error: "application_not_active" },
       };
     }
 
@@ -188,7 +195,7 @@ export async function bridgeEnrollPublicRole(input: BridgeRoleEnrollInput): Prom
       accountId,
       appId,
       roleReference: roleId,
-      requestSource: 'bridge.api.v1.roles.enroll',
+      requestSource: "bridge.api.v1.roles.enroll",
     });
 
     if (!result.success) {
@@ -203,7 +210,7 @@ export async function bridgeEnrollPublicRole(input: BridgeRoleEnrollInput): Prom
       select: { id: true },
     });
 
-    if (result.mode === 'assigned') {
+    if (result.mode === "assigned") {
       return {
         status: 200,
         body: {
@@ -235,13 +242,13 @@ export async function bridgeEnrollPublicRole(input: BridgeRoleEnrollInput): Prom
     };
   } catch (error) {
     await logError(
-      'auth',
+      "auth",
       error,
-      `bridgeEnrollPublicRole:${accountIdInput ?? 'unknown-account'}:${connectionId ?? 'no-connection'}:${roleId}`,
+      `bridgeEnrollPublicRole:${accountIdInput ?? "unknown-account"}:${connectionId ?? "no-connection"}:${roleId}`,
     );
     return {
       status: 500,
-      body: { success: false, error: 'internal_server_error' },
+      body: { success: false, error: "internal_server_error" },
     };
   }
 }

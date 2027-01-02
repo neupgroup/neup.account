@@ -1,6 +1,6 @@
-import prisma from '@neup/core/database/prisma';
-import type { AccessApplicationRole } from '@neup/core/database/prisma';
-import { applicationRolePermissions } from '@/services/applications/access-roles';
+import prisma from "@neup/core/database/prisma";
+import type { AccessApplicationRole } from "@neup/core/database/prisma";
+import { applicationRolePermissions } from "@/services/applications/access-roles";
 
 /** Normalized application grant data shared by application and bridge services. */
 export type ApplicationAccessGrant = {
@@ -23,13 +23,19 @@ export async function listApplicationAccessGrants(input: {
   anyOf?: Array<{ parentId?: string; memberAccountId?: string }>;
 }): Promise<ApplicationAccessGrant[]> {
   const scopeWhere = input.anyOf?.length
-    ? { OR: input.anyOf.map((scope) => ({
-        ...(scope.parentId ? { parentId: scope.parentId } : {}),
-        ...(scope.memberAccountId ? { member: { accountId: scope.memberAccountId } } : {}),
-      })) }
+    ? {
+        OR: input.anyOf.map((scope) => ({
+          ...(scope.parentId ? { parentId: scope.parentId } : {}),
+          ...(scope.memberAccountId
+            ? { member: { accountId: scope.memberAccountId } }
+            : {}),
+        })),
+      }
     : {
         ...(input.parentId ? { parentId: input.parentId } : {}),
-        ...(input.memberAccountId ? { member: { accountId: input.memberAccountId } } : {}),
+        ...(input.memberAccountId
+          ? { member: { accountId: input.memberAccountId } }
+          : {}),
       };
   const rows = await prisma.accessApplication.findMany({
     where: {
@@ -44,7 +50,7 @@ export async function listApplicationAccessGrants(input: {
       role: true,
       member: { select: { accountId: true } },
     },
-    orderBy: [{ memberId: 'asc' }, { role: 'asc' }, { id: 'asc' }],
+    orderBy: [{ memberId: "asc" }, { role: "asc" }, { id: "asc" }],
   });
 
   return rows.map((row) => ({
@@ -61,7 +67,13 @@ export async function listApplicationAccessGrants(input: {
 }
 
 /** Returns the distinct fixed application roles granted to one account. */
-export async function listApplicationRolesForAccount(accountId: string, applicationId: string): Promise<AccessApplicationRole[]> {
-  const grants = await listApplicationAccessGrants({ applicationId, memberAccountId: accountId });
+export async function listApplicationRolesForAccount(
+  accountId: string,
+  applicationId: string,
+): Promise<AccessApplicationRole[]> {
+  const grants = await listApplicationAccessGrants({
+    applicationId,
+    memberAccountId: accountId,
+  });
   return Array.from(new Set(grants.map((grant) => grant.role)));
 }

@@ -1,15 +1,15 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 /**
  * Schema profileFormSchema.
  */
 export const profileFormSchema = z.object({
-  nameFirst: z.string().min(1, 'First name is required'),
+  nameFirst: z.string().min(1, "First name is required"),
   nameMiddle: z.string().optional(),
-  nameLast: z.string().min(1, 'Last name is required'),
+  nameLast: z.string().min(1, "Last name is required"),
   nameDisplay: z.string().optional(),
-  accountPhoto: z.string().url().optional().or(z.literal('')),
-  gender: z.enum(['male', 'female', 'custom', 'prefer_not_to_say']),
+  accountPhoto: z.string().url().optional().or(z.literal("")),
+  gender: z.enum(["male", "female", "custom", "prefer_not_to_say"]),
   customGender: z.string().optional(),
   dateBirth: z.date().optional(),
   primaryPhone: z.string().optional(),
@@ -19,13 +19,12 @@ export const profileFormSchema = z.object({
   newNeupIdRequest: z.string().optional(),
 });
 
-
 /**
  * Schema brandProfileFormSchema.
  */
 export const brandProfileFormSchema = z.object({
-  nameDisplay: z.string().min(1, 'Display name is required'),
-  accountPhoto: z.string().url().optional().or(z.literal('')),
+  nameDisplay: z.string().min(1, "Display name is required"),
+  accountPhoto: z.string().url().optional().or(z.literal("")),
   isLegalEntity: z.boolean(),
   nameLegal: z.string().optional(),
   registrationId: z.string().optional(),

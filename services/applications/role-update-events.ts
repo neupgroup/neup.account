@@ -1,19 +1,25 @@
-'use server';
+"use server";
 
-import { createCipheriv, createHash, createHmac, randomBytes, randomUUID } from 'crypto';
-import prisma from '@neup/core/database/prisma';
-import { logError } from '@/services/error-logger';
+import {
+  createCipheriv,
+  createHash,
+  createHmac,
+  randomBytes,
+  randomUUID,
+} from "crypto";
+import prisma from "@neup/core/database/prisma";
+import { logError } from "@/services/error-logger";
 import {
   getScopeLevelsFromStoredPolicy,
   normalizeAuthzScopeFor,
   normalizeSingleAuthzScopeLevel,
   type AuthzScopeFor,
   type AuthzScopeLevel,
-} from '@/services/applications/authz-scope-policy';
-import { getAuthzScopePolicyColumnSupport } from '@/services/applications/authz-scope-policy-columns';
+} from "@/services/applications/authz-scope-policy";
+import { getAuthzScopePolicyColumnSupport } from "@/services/applications/authz-scope-policy-columns";
 
-const BRIDGE_TYPE = 'roleUpdateWebhook';
-const SOURCE_APP_ID = 'neup.account';
+const BRIDGE_TYPE = "roleUpdateWebhook";
+const SOURCE_APP_ID = "neup.account";
 
 /*
 ::neup.documentation::role-updated-webhook-dispatcher
@@ -46,7 +52,7 @@ The public contract is defined by the payload construction in this file. Receive
 ::end
 */
 
-type RoleEventType = 'role.updated' | 'role.deleted';
+type RoleEventType = "role.updated" | "role.deleted";
 
 type RolePayload = {
   id: string;
@@ -61,39 +67,51 @@ type RolePayload = {
 };
 
 function deriveAesKey(secret: string): Buffer {
-  return createHash('sha256').update(secret, 'utf8').digest();
+  return createHash("sha256").update(secret, "utf8").digest();
 }
 
-function encryptForApp(plainText: string, appSecret: string): { iv: string; tag: string; data: string } {
+function encryptForApp(
+  plainText: string,
+  appSecret: string,
+): { iv: string; tag: string; data: string } {
   const key = deriveAesKey(appSecret);
   const iv = randomBytes(12);
-  const cipher = createCipheriv('aes-256-gcm', key, iv);
-  const encrypted = Buffer.concat([cipher.update(plainText, 'utf8'), cipher.final()]);
+  const cipher = createCipheriv("aes-256-gcm", key, iv);
+  const encrypted = Buffer.concat([
+    cipher.update(plainText, "utf8"),
+    cipher.final(),
+  ]);
   const tag = cipher.getAuthTag();
 
   return {
-    iv: iv.toString('base64'),
-    tag: tag.toString('base64'),
-    data: encrypted.toString('base64'),
+    iv: iv.toString("base64"),
+    tag: tag.toString("base64"),
+    data: encrypted.toString("base64"),
   };
 }
 
-function signEnvelope(envelope: { iv: string; tag: string; data: string }, appSecret: string): string {
+function signEnvelope(
+  envelope: { iv: string; tag: string; data: string },
+  appSecret: string,
+): string {
   const signingInput = `${envelope.iv}.${envelope.tag}.${envelope.data}`;
-  return createHmac('sha256', appSecret).update(signingInput, 'utf8').digest('hex');
+  return createHmac("sha256", appSecret)
+    .update(signingInput, "utf8")
+    .digest("hex");
 }
 
 function extractPermissionNames(raw: unknown): string[] {
   if (!Array.isArray(raw)) return [];
   const out: string[] = [];
   for (const item of raw) {
-    if (typeof item === 'string') {
+    if (typeof item === "string") {
       out.push(item);
       continue;
     }
-    if (item && typeof item === 'object') {
+    if (item && typeof item === "object") {
       const maybeName = (item as Record<string, unknown>).name;
-      if (typeof maybeName === 'string' && maybeName.trim().length > 0) out.push(maybeName);
+      if (typeof maybeName === "string" && maybeName.trim().length > 0)
+        out.push(maybeName);
     }
   }
   return Array.from(new Set(out));
@@ -104,20 +122,30 @@ function extractApplicableFor(raw: unknown): string[] {
   return Array.from(
     new Set(
       raw
-        .filter((item): item is string => typeof item === 'string')
+        .filter((item): item is string => typeof item === "string")
         .map((item) => item.trim())
         .filter(Boolean),
     ),
   );
 }
 
-function deriveScopeLevelFromLegacyPolicy(scopeLevel: unknown, acquisitionType: string | null | undefined, approvalPolicy: string | null | undefined): AuthzScopeLevel {
+function deriveScopeLevelFromLegacyPolicy(
+  scopeLevel: unknown,
+  acquisitionType: string | null | undefined,
+  approvalPolicy: string | null | undefined,
+): AuthzScopeLevel {
   const normalized = normalizeSingleAuthzScopeLevel(scopeLevel);
-  if (normalized !== 'assignable.byTeam' || scopeLevel === 'assignable.byTeam') {
+  if (
+    normalized !== "assignable.byTeam" ||
+    scopeLevel === "assignable.byTeam"
+  ) {
     return normalized;
   }
 
-  return getScopeLevelsFromStoredPolicy(acquisitionType, approvalPolicy)[0] ?? 'assignable.byTeam';
+  return (
+    getScopeLevelsFromStoredPolicy(acquisitionType, approvalPolicy)[0] ??
+    "assignable.byTeam"
+  );
 }
 
 export async function dispatchRoleUpdateWebhook(input: {
@@ -139,8 +167,8 @@ export async function dispatchRoleUpdateWebhook(input: {
       },
     });
 
-    const webhookUrl = app?.bridge[0]?.value?.trim() ?? '';
-    const appSecret = app?.appSecret?.trim() ?? '';
+    const webhookUrl = app?.bridge[0]?.value?.trim() ?? "";
+    const appSecret = app?.appSecret?.trim() ?? "";
     if (!app || !webhookUrl || !appSecret) return;
 
     const payload: Record<string, unknown> = {
@@ -152,7 +180,7 @@ export async function dispatchRoleUpdateWebhook(input: {
       occurredAt: new Date().toISOString(),
       role: { id: input.role.id, name: input.role.name },
     };
-    if (input.eventType === 'role.updated') {
+    if (input.eventType === "role.updated") {
       payload.role = {
         id: input.role.id,
         name: input.role.name,
@@ -177,12 +205,12 @@ export async function dispatchRoleUpdateWebhook(input: {
     };
 
     const response = await fetch(webhookUrl, {
-      method: 'POST',
+      method: "POST",
       headers: {
-        'Content-Type': 'application/json',
-        'x-bridge-signature': signature,
-        'x-bridge-encryption': 'aes-256-gcm',
-        'x-bridge-signature-alg': 'hmac-sha256',
+        "Content-Type": "application/json",
+        "x-bridge-signature": signature,
+        "x-bridge-encryption": "aes-256-gcm",
+        "x-bridge-signature-alg": "hmac-sha256",
       },
       body: JSON.stringify(requestBody),
     });
@@ -194,20 +222,20 @@ export async function dispatchRoleUpdateWebhook(input: {
       responseBody = await response.json();
       success = Boolean(
         responseBody &&
-        typeof responseBody === 'object' &&
-        'success' in responseBody &&
+        typeof responseBody === "object" &&
+        "success" in responseBody &&
         (responseBody as { success?: unknown }).success === true,
       );
     } catch {
       responseBody = null;
     }
 
-    if (app.status === 'development') {
+    if (app.status === "development") {
       await prisma.applicationDevlog.create({
         data: {
           appId: input.appId,
           endpoint: `/bridge/webhook.v1/role/${input.eventType}`,
-          method: 'POST',
+          method: "POST",
           statusCode: response.status,
           requestBody: requestBody as any,
           responseBody: (responseBody ?? null) as any,
@@ -218,80 +246,95 @@ export async function dispatchRoleUpdateWebhook(input: {
           } as any,
           error: success
             ? null
-            : responseBody && typeof responseBody === 'object' && 'error' in responseBody
+            : responseBody &&
+                typeof responseBody === "object" &&
+                "error" in responseBody
               ? String((responseBody as { error?: unknown }).error)
               : `Webhook did not return success:true (HTTP ${response.status}).`,
         },
       });
     }
   } catch (error) {
-    await logError('webhook', error, `dispatchRoleUpdateWebhook:${input.appId}`);
+    await logError(
+      "webhook",
+      error,
+      `dispatchRoleUpdateWebhook:${input.appId}`,
+    );
   }
 }
 
-export async function getRolePayload(appId: string, roleId: string): Promise<RolePayload | null> {
+export async function getRolePayload(
+  appId: string,
+  roleId: string,
+): Promise<RolePayload | null> {
   try {
     const columnSupport = await getAuthzScopePolicyColumnSupport();
-    const role = await prisma.role.findFirst({
+    const role = (await prisma.role.findFirst({
       where: { id: roleId, appId },
-      select: columnSupport.role ? {
-        id: true,
-        name: true,
-        description: true,
-        scopeFor: true,
-        scopeLevel: true,
-        acquisitionType: true,
-        approvalPolicy: true,
-        applicableFor: true,
-        permissionMappings: {
-          orderBy: { createdAt: 'asc' },
-          select: {
-            permission: {
+      select: columnSupport.role
+        ? ({
+            id: true,
+            name: true,
+            description: true,
+            scopeFor: true,
+            scopeLevel: true,
+            acquisitionType: true,
+            approvalPolicy: true,
+            applicableFor: true,
+            permissionMappings: {
+              orderBy: { createdAt: "asc" },
               select: {
-                name: true,
+                permission: {
+                  select: {
+                    name: true,
+                  },
+                },
               },
             },
-          },
-        },
-      } as any : {
-        id: true,
-        name: true,
-        description: true,
-        acquisitionType: true,
-        approvalPolicy: true,
-        applicableFor: true,
-        permissionMappings: {
-          orderBy: { createdAt: 'asc' },
-          select: {
-            permission: {
+          } as any)
+        : ({
+            id: true,
+            name: true,
+            description: true,
+            acquisitionType: true,
+            approvalPolicy: true,
+            applicableFor: true,
+            permissionMappings: {
+              orderBy: { createdAt: "asc" },
               select: {
-                name: true,
+                permission: {
+                  select: {
+                    name: true,
+                  },
+                },
               },
             },
-          },
-        },
-      } as any,
-    }) as any;
+          } as any),
+    })) as any;
     if (!role) return null;
     return {
       id: role.id,
       name: role.name,
       description: role.description ?? null,
       scopeFor: normalizeAuthzScopeFor(role.scopeFor),
-      scopeLevel: deriveScopeLevelFromLegacyPolicy(role.scopeLevel, role.acquisitionType, role.approvalPolicy),
-      acquisitionType: role.acquisitionType ?? 'assignment',
-      approvalPolicy: role.approvalPolicy ?? 'none',
+      scopeLevel: deriveScopeLevelFromLegacyPolicy(
+        role.scopeLevel,
+        role.acquisitionType,
+        role.approvalPolicy,
+      ),
+      acquisitionType: role.acquisitionType ?? "assignment",
+      approvalPolicy: role.approvalPolicy ?? "none",
       applicableFor: extractApplicableFor(role.applicableFor),
       permissions: Array.from(
         new Set(
           role.permissionMappings
-            .map((mapping: any) => mapping.permission?.name?.trim() ?? '')
+            .map((mapping: any) => mapping.permission?.name?.trim() ?? "")
             .filter(Boolean),
         ),
       ),
     };
   } catch (error) {
-    await logError('database', error, `getRolePayload:${appId}:${roleId}`);
+    await logError("database", error, `getRolePayload:${appId}:${roleId}`);
     return null;
   }
 }

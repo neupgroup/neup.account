@@ -1,4 +1,4 @@
-'use server';
+"use server";
 
 /**
  * ::neup.documentation::account-session-cookies-service
@@ -21,10 +21,13 @@
  * ::end
  */
 
-import { cookies, headers } from 'next/headers';
-import { getCookie, setCookies } from '@neup/core/helpers/cookie';
-import { signAccountToken, verifyAccountToken } from '@/services/auth/account-token';
-import { getContextAuthToken } from '@/services/auth/request-auth-context';
+import { cookies, headers } from "next/headers";
+import { getCookie, setCookies } from "@neup/core/helpers/cookie";
+import {
+  signAccountToken,
+  verifyAccountToken,
+} from "@/services/auth/account-token";
+import { getContextAuthToken } from "@/services/auth/request-auth-context";
 
 export type StoredAccount = {
   aid: string;
@@ -56,9 +59,9 @@ type SessionCookiePayload = {
 };
 
 const COOKIE_OPTIONS = {
-  domain: '.neupgroup.com',
-  path: '/',
-  sameSite: 'lax' as const,
+  domain: ".neupgroup.com",
+  path: "/",
+  sameSite: "lax" as const,
   secure: true,
   httpOnly: true,
 };
@@ -70,21 +73,22 @@ const LONG_LIVED_COOKIE_OPTIONS = {
 
 function getEmptySessionCookiePayload(): SessionCookiePayload {
   return {
-    aid: '',
-    sid: '',
-    skey: '',
+    aid: "",
+    sid: "",
+    skey: "",
     jwt: undefined,
-    accountId: '',
-    sessionId: '',
-    sessionKey: '',
+    accountId: "",
+    sessionId: "",
+    sessionKey: "",
     allAccounts: [],
   };
 }
 
 export async function getSessionCookies(): Promise<SessionCookiePayload> {
   const requestHeaders = await headers().catch(() => null);
-  const forwardedToken = requestHeaders?.get('x-auth-token')?.trim();
-  const raw = getContextAuthToken() || forwardedToken || await getCookie('auth');
+  const forwardedToken = requestHeaders?.get("x-auth-token")?.trim();
+  const raw =
+    getContextAuthToken() || forwardedToken || (await getCookie("auth"));
   if (!raw) {
     return getEmptySessionCookiePayload();
   }
@@ -101,18 +105,18 @@ export async function getSessionCookies(): Promise<SessionCookiePayload> {
       sid: payload.sid,
       skey: payload.skey,
       def: 1 as const,
-      nid: payload.nid ?? '',
+      nid: payload.nid ?? "",
       guest: payload.guest,
     } satisfies StoredAccount;
 
     return {
       aid: account.aid,
-      sid: account.sid ?? '',
-      skey: account.skey ?? '',
+      sid: account.sid ?? "",
+      skey: account.skey ?? "",
       jwt: undefined,
       accountId: account.aid,
-      sessionId: account.sid ?? '',
-      sessionKey: account.skey ?? '',
+      sessionId: account.sid ?? "",
+      sessionKey: account.skey ?? "",
       allAccounts: [account],
     };
   } catch {
@@ -120,21 +124,26 @@ export async function getSessionCookies(): Promise<SessionCookiePayload> {
   }
 }
 
-export async function setSessionCookies(session: Session, _expires: Date): Promise<void> {
+export async function setSessionCookies(
+  session: Session,
+  _expires: Date,
+): Promise<void> {
   const aid = session.aid || session.accountId;
   const sid = session.sid || session.sessionId;
   const skey = session.skey || session.sessionKey;
 
   if (!aid || !sid || !skey) {
-    throw new Error('Missing session values for cookie set.');
+    throw new Error("Missing session values for cookie set.");
   }
 
   const existing = await getSessionCookies();
-  const nid = existing.allAccounts[0]?.nid || '';
+  const nid = existing.allAccounts[0]?.nid || "";
   await setStoredAccountsCookie([{ aid, sid, skey, nid, def: 1 }]);
 }
 
-export async function setStoredAccountsCookie(accounts: StoredAccount[]): Promise<void> {
+export async function setStoredAccountsCookie(
+  accounts: StoredAccount[],
+): Promise<void> {
   const active = accounts.find((account) => account.def === 1) ?? accounts[0];
   if (!active) return;
 
@@ -142,32 +151,42 @@ export async function setStoredAccountsCookie(accounts: StoredAccount[]): Promis
 
   const token = await signAccountToken(
     isGuest
-      ? { aid: active.aid, sid: active.sid ?? '', skey: active.skey ?? '', guest: 1 }
-      : { aid: active.aid, sid: active.sid ?? '', skey: active.skey ?? '', nid: active.nid ?? '' },
+      ? {
+          aid: active.aid,
+          sid: active.sid ?? "",
+          skey: active.skey ?? "",
+          guest: 1,
+        }
+      : {
+          aid: active.aid,
+          sid: active.sid ?? "",
+          skey: active.skey ?? "",
+          nid: active.nid ?? "",
+        },
   );
 
-  await setCookies('auth', token, LONG_LIVED_COOKIE_OPTIONS);
+  await setCookies("auth", token, LONG_LIVED_COOKIE_OPTIONS);
 }
 
 export async function clearSessionCookies(): Promise<void> {
   const store = await cookies();
 
-  store.delete('auth');
-  store.delete('auth_account');
+  store.delete("auth");
+  store.delete("auth_account");
 
   const legacyCookieNames = [
-    'auth_account_switch',
-    'auth_acc',
-    'auth_aid',
-    'auth_sid',
-    'auth_skey',
-    'auth_jwt',
-    'auth_account_id',
-    'auth_session_id',
-    'auth_session_key',
-    'auth_permit',
-    'profile_name',
-    'profile_neupid',
+    "auth_account_switch",
+    "auth_acc",
+    "auth_aid",
+    "auth_sid",
+    "auth_skey",
+    "auth_jwt",
+    "auth_account_id",
+    "auth_session_id",
+    "auth_session_key",
+    "auth_permit",
+    "profile_name",
+    "profile_neupid",
   ] as const;
 
   legacyCookieNames.forEach((name) => {

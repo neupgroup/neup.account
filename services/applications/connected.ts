@@ -1,15 +1,18 @@
-'use server';
+"use server";
 
 // Handles applications the user has connected to or signed into.
 
-import prisma from '@neup/core/database/prisma';
-import { getActiveAccountId, getPersonalAccountId } from '@/services/account/verify';
-import { logError } from '@/services/error-logger';
-import type { Application } from '@/services/applications/types';
+import prisma from "@neup/core/database/prisma";
+import {
+  getActiveAccountId,
+  getPersonalAccountId,
+} from "@/services/account/verify";
+import { logError } from "@/services/error-logger";
+import type { Application } from "@/services/applications/types";
 
 type ConnectedApplications = {
-    firstParty: Application[];
-    thirdParty: Application[];
+  firstParty: Application[];
+  thirdParty: Application[];
 };
 
 type SignedApplication = {
@@ -28,70 +31,74 @@ type SignedApplicationsResult = {
 };
 
 function isInternalApp(appId: string): boolean {
-  return appId.startsWith('neup.');
+  return appId.startsWith("neup.");
 }
 
 // Returns applications the user is connected to, split by first/third party.
-export async function getConnectedApplications(targetAccountId?: string): Promise<ConnectedApplications> {
-    const accountId = await getActiveAccountId(targetAccountId);
-    if (!accountId) return { firstParty: [], thirdParty: [] };
+export async function getConnectedApplications(
+  targetAccountId?: string,
+): Promise<ConnectedApplications> {
+  const accountId = await getActiveAccountId(targetAccountId);
+  if (!accountId) return { firstParty: [], thirdParty: [] };
 
-    try {
-        const connections = await prisma.connection.findMany({
-            where: { accountId },
-            select: {
-              connectedAt: true,
-              application: {
-                select: {
-                  id: true,
-                  name: true,
-                  description: true,
-                  icon: true,
-                  website: true,
-                  isInternal: true,
-                },
-              },
-            },
-        });
+  try {
+    const connections = await prisma.connection.findMany({
+      where: { accountId },
+      select: {
+        connectedAt: true,
+        application: {
+          select: {
+            id: true,
+            name: true,
+            description: true,
+            icon: true,
+            website: true,
+            isInternal: true,
+          },
+        },
+      },
+    });
 
-        const allApps: Application[] = connections.map((conn: any) => ({
-          id: conn.application.id,
-          name: conn.application.name,
-          party: conn.application.isInternal ? 'first' : 'third',
-          description: conn.application.description || '',
-          icon: conn.application.icon as any || undefined,
-          website: conn.application.website || undefined,
-        }));
+    const allApps: Application[] = connections.map((conn: any) => ({
+      id: conn.application.id,
+      name: conn.application.name,
+      party: conn.application.isInternal ? "first" : "third",
+      description: conn.application.description || "",
+      icon: (conn.application.icon as any) || undefined,
+      website: conn.application.website || undefined,
+    }));
 
-        return {
-            firstParty: allApps.filter(app => app.party === 'first'),
-            thirdParty: allApps.filter(app => app.party === 'third'),
-        };
-    } catch (error) {
-        await logError('database', error, 'getConnectedApplications');
-        return { firstParty: [], thirdParty: [] };
-    }
+    return {
+      firstParty: allApps.filter((app) => app.party === "first"),
+      thirdParty: allApps.filter((app) => app.party === "third"),
+    };
+  } catch (error) {
+    await logError("database", error, "getConnectedApplications");
+    return { firstParty: [], thirdParty: [] };
+  }
 }
 
 // Returns details for a single application by ID.
-export async function getApplicationDetails(appId: string): Promise<Application | null> {
-    try {
-        const app = await prisma.application.findUnique({ where: { id: appId } });
-        if (app) {
-          return {
-            id: app.id,
-            name: app.name,
-            party: app.isInternal ? 'first' : 'third',
-            description: app.description || '',
-            icon: app.icon as any || undefined,
-            website: (app as any).website || undefined,
-          } as Application;
-        }
-        return null;
-    } catch (error) {
-        await logError('database', error, `getApplicationDetails: ${appId}`);
-        return null;
+export async function getApplicationDetails(
+  appId: string,
+): Promise<Application | null> {
+  try {
+    const app = await prisma.application.findUnique({ where: { id: appId } });
+    if (app) {
+      return {
+        id: app.id,
+        name: app.name,
+        party: app.isInternal ? "first" : "third",
+        description: app.description || "",
+        icon: (app.icon as any) || undefined,
+        website: (app as any).website || undefined,
+      } as Application;
     }
+    return null;
+  } catch (error) {
+    await logError("database", error, `getApplicationDetails: ${appId}`);
+    return null;
+  }
 }
 
 // Returns all applications the user has signed into, split by internal/external.
@@ -114,7 +121,7 @@ export async function getSignedApplications(): Promise<SignedApplicationsResult>
           },
         },
       },
-      orderBy: { connectedAt: 'desc' },
+      orderBy: { connectedAt: "desc" },
     });
 
     const resolved = connections
@@ -122,7 +129,7 @@ export async function getSignedApplications(): Promise<SignedApplicationsResult>
         id: conn.application.id,
         name: conn.application.name,
         icon: conn.application.icon || undefined,
-        description: conn.application.description || '',
+        description: conn.application.description || "",
         website: conn.application.website || undefined,
         signedAt: conn.connectedAt,
       }))
@@ -133,7 +140,7 @@ export async function getSignedApplications(): Promise<SignedApplicationsResult>
       external: resolved.filter((app) => !isInternalApp(app.id)),
     };
   } catch (error) {
-    await logError('database', error, 'getSignedApplications');
+    await logError("database", error, "getSignedApplications");
     return { internal: [], external: [] };
   }
 }

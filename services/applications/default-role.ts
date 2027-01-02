@@ -1,8 +1,8 @@
-'use server';
+"use server";
 
-import prisma from '@neup/core/database/prisma';
-import { logError } from '@/services/error-logger';
-import { roleMatchesAssignmentModesPolicy } from '@/services/applications/authz-scope-policy';
+import prisma from "@neup/core/database/prisma";
+import { logError } from "@/services/error-logger";
+import { roleMatchesAssignmentModesPolicy } from "@/services/applications/authz-scope-policy";
 
 type GetApplicationDefaultRoleIdOptions = {
   accountType?: string | null;
@@ -38,12 +38,12 @@ export async function getApplicationDefaultRoleId(
       accountType: options.accountType,
       scopeFor: app.defaultRole.scopeFor,
       scopeLevel: app.defaultRole.scopeLevel,
-      modes: ['manageable', 'public', 'toApprove'],
+      modes: ["manageable", "public", "toApprove"],
     })
       ? app.defaultRoleId
       : null;
   } catch (error) {
-    await logError('database', error, `getApplicationDefaultRoleId:${appId}`);
+    await logError("database", error, `getApplicationDefaultRoleId:${appId}`);
     return null;
   }
 }

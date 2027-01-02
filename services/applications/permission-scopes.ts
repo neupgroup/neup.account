@@ -1,4 +1,4 @@
-import { expandRoleScope, type RoleScope } from '@/services/role-scopes';
+import { expandRoleScope, type RoleScope } from "@/services/role-scopes";
 
 export const PERMISSION_SCOPE_OPTIONS = [] as const;
 
@@ -24,15 +24,19 @@ export type PermissionScopeOption = RoleScope;
  *
  * ::end
  */
-export function isKnownPermissionScope(scope: string): scope is PermissionScopeOption {
+export function isKnownPermissionScope(
+  scope: string,
+): scope is PermissionScopeOption {
   return expandRoleScope(scope).length > 0;
 }
 
 export function permissionScopeError() {
-  return 'Permission scope entries must use one of the known role scopes such as acMgmt.self or rootMgmt.self.';
+  return "Permission scope entries must use one of the known role scopes such as acMgmt.self or rootMgmt.self.";
 }
 
-export function normalizePermissionScopes(value: unknown): PermissionScopeOption[] {
+export function normalizePermissionScopes(
+  value: unknown,
+): PermissionScopeOption[] {
   /**
    * ::neup.documentation::permission-scopes-normalize-scopes
    * ::function normalizePermissionScopes(value)
@@ -53,12 +57,16 @@ export function normalizePermissionScopes(value: unknown): PermissionScopeOption
    *
    * ::end
    */
-  const rawValues = Array.isArray(value) ? value : typeof value === 'string' ? [value] : [];
+  const rawValues = Array.isArray(value)
+    ? value
+    : typeof value === "string"
+      ? [value]
+      : [];
   const normalized: PermissionScopeOption[] = [];
   const seen = new Set<string>();
 
   for (const rawValue of rawValues) {
-    if (typeof rawValue !== 'string') continue;
+    if (typeof rawValue !== "string") continue;
     for (const next of expandRoleScope(rawValue)) {
       if (seen.has(next)) continue;
       seen.add(next);

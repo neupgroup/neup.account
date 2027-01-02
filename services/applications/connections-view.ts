@@ -1,8 +1,15 @@
-import 'server-only';
+import "server-only";
 
-import prisma from '@neup/core/database/prisma';
-import type { ApplicationDetailsV2, FlatAppItem } from '@/services/applications/types';
-import { normalizeAccess, normalizeEndpoints, normalizePolicies } from '@/services/applications/manage-shared';
+import prisma from "@neup/core/database/prisma";
+import type {
+  ApplicationDetailsV2,
+  FlatAppItem,
+} from "@/services/applications/types";
+import {
+  normalizeAccess,
+  normalizeEndpoints,
+  normalizePolicies,
+} from "@/services/applications/manage-shared";
 
 type ConnectionViewContext = {
   actorAccountId: string;
@@ -21,53 +28,58 @@ export async function getConnectionsViewContext(
       select: { accountType: true },
     }),
     prisma.asset.findMany({
-      where: { childAccountId: selectedAccountId, status: 'active' },
+      where: { childAccountId: selectedAccountId, status: "active" },
       select: { parentAccountId: true },
     }),
   ]);
   if (!selectedAccount) return null;
 
-  const parentAccountIds = Array.from(new Set([
-    selectedAccountId,
-    ...parentAssets.map((asset) => asset.parentAccountId),
-  ]));
+  const parentAccountIds = Array.from(
+    new Set([
+      selectedAccountId,
+      ...parentAssets.map((asset) => asset.parentAccountId),
+    ]),
+  );
   const memberships = await prisma.member.findMany({
     where: {
       parentAccountId: { in: parentAccountIds },
       accountId: actorAccountId,
-      status: 'active',
+      status: "active",
     },
     select: { role: true },
   });
   const roles = new Set(memberships.map(({ role }) => role));
 
-  const canView = selectedAccount.accountType === 'dependent'
-    ? roles.has('guardian') || roles.has('dependent') || roles.has('manager')
-    : selectedAccount.accountType === 'brand'
-      ? roles.has('owner') || roles.has('manager')
-      : selectedAccount.accountType === 'individual'
-        ? selectedAccountId === actorAccountId || roles.has('manager')
-        : false;
+  const canView =
+    selectedAccount.accountType === "dependent"
+      ? roles.has("guardian") || roles.has("dependent") || roles.has("manager")
+      : selectedAccount.accountType === "brand"
+        ? roles.has("owner") || roles.has("manager")
+        : selectedAccount.accountType === "individual"
+          ? selectedAccountId === actorAccountId || roles.has("manager")
+          : false;
 
   return canView ? { actorAccountId, selectedAccountId } : null;
 }
 
 /** Lists connected applications for an already authorized account. */
-export async function getConnectionsForAccount(accountId: string): Promise<FlatAppItem[]> {
+export async function getConnectionsForAccount(
+  accountId: string,
+): Promise<FlatAppItem[]> {
   const connections = await prisma.connection.findMany({
     where: { accountId },
     select: {
       connectedAt: true,
       application: { select: { id: true, name: true, icon: true } },
     },
-    orderBy: { connectedAt: 'desc' },
+    orderBy: { connectedAt: "desc" },
   });
 
   return connections.map((connection) => ({
     id: connection.application.id,
     name: connection.application.name,
     icon: connection.application.icon || undefined,
-    source: 'connected',
+    source: "connected",
     connectedAt: connection.connectedAt.toISOString(),
   }));
 }

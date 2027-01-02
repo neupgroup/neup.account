@@ -1,7 +1,7 @@
-import 'server-only';
+import "server-only";
 
-import prisma from '@neup/core/database/prisma';
-import { logError } from '@/services/error-logger';
+import prisma from "@neup/core/database/prisma";
+import { logError } from "@/services/error-logger";
 
 export type ActivityDetail = Record<string, string>;
 
@@ -9,7 +9,7 @@ export type ActivityDetail = Record<string, string>;
 export async function logActivity(
   targetAccountId: string,
   action: string,
-  status: 'Success' | 'Failed' | 'Pending' | 'Alert',
+  status: "Success" | "Failed" | "Pending" | "Alert",
   ipAddress?: string,
   actorAccountId?: string,
   geolocation?: string,
@@ -27,12 +27,12 @@ export async function logActivity(
         action: normalizedAction,
         details,
         status,
-        ip: ipAddress?.trim().slice(0, 128) || 'Unknown IP',
+        ip: ipAddress?.trim().slice(0, 128) || "Unknown IP",
         timestamp: new Date(),
         geolocation: geolocation?.trim().slice(0, 128) || undefined,
       },
     });
   } catch (error) {
-    await logError('database', error, 'logActivity:create');
+    await logError("database", error, "logActivity:create");
   }
 }

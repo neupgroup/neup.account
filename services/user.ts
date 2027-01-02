@@ -3,30 +3,41 @@
 // Server-side user data layer. Fetches profile, contacts, NeupIDs, and permissions
 // for a given account. All functions fall back to the active account if no ID is passed.
 
-import prisma from '@neup/core/database/prisma';
-import { Prisma } from '@neup/core/database/prisma';
+import prisma from "@neup/core/database/prisma";
+import { Prisma } from "@neup/core/database/prisma";
 import { logError } from "@/services/error-logger";
-import { getActiveAccountId, getPersonalAccountId } from "@/services/account/verify";
-import { extractGenderFromDetails, resolveDisplayImage } from "@/inapp/display-image";
+import {
+  getActiveAccountId,
+  getPersonalAccountId,
+} from "@/services/account/verify";
+import {
+  extractGenderFromDetails,
+  resolveDisplayImage,
+} from "@/inapp/display-image";
 import { getAccountSelectorContext } from "@/services/account/accountSelector";
-import { cleanupExpiredAccessModel, extractRolePermissionNames } from "@/services/access-model";
-import { permission } from '@neup/logica/permission';
-import { isRootRoleScope, normalizeRoleScope, normalizeRoleScopes } from '@/services/role-scopes';
+import {
+  cleanupExpiredAccessModel,
+  extractRolePermissionNames,
+} from "@/services/access-model";
+import { permission } from "@neup/logica/permission";
+import {
+  isRootRoleScope,
+  normalizeRoleScope,
+  normalizeRoleScopes,
+} from "@/services/role-scopes";
 import {
   deriveLegacyRoleScopesFromPolicy,
   normalizeAuthzScopeFor,
   normalizeSingleAuthzScopeLevel,
-} from '@/services/applications/authz-scope-policy';
-import {
-  resolveNeupAccountPermissionCandidates,
-} from '@/inapp/permissions/permission-catalog';
-import { applicationRolePermissions } from '@/services/applications/access-roles';
+} from "@/services/applications/authz-scope-policy";
+import { resolveNeupAccountPermissionCandidates } from "@/inapp/permissions/permission-catalog";
+import { applicationRolePermissions } from "@/services/applications/access-roles";
 
 const servicePermissions = [
-  permission('root.account.view', 'for_individual', 'service'),
-  permission('profile.display.view.self', 'for_individual', 'service'),
-  permission('profile.display.view.managed', 'for_individual', 'service'),
-  permission('profile.display.view.root', 'for_individual', 'service'),
+  permission("root.account.view", "for_individual", "service"),
+  permission("profile.display.view.self", "for_individual", "service"),
+  permission("profile.display.view.managed", "for_individual", "service"),
+  permission("profile.display.view.root", "for_individual", "service"),
 ];
 
 /**
@@ -111,9 +122,13 @@ type PermissionGrantEntry = {
   roleScope: string[] | null;
 };
 
-export type AccountRolePermissionsEntry = [roleId: string, roleName: string | null, permissionNames: string[]];
+export type AccountRolePermissionsEntry = [
+  roleId: string,
+  roleName: string | null,
+  permissionNames: string[],
+];
 
-type PermissionMatchContext = 'managed' | 'root' | 'self' | 'selfOrRoot';
+type PermissionMatchContext = "managed" | "root" | "self" | "selfOrRoot";
 
 function shouldIgnoreManagedRoleScope(scope: unknown): boolean {
   return isRootRoleScope(scope);
@@ -142,23 +157,24 @@ function permissionMatches(
   requiredPermission: string,
   context: PermissionMatchContext,
 ): boolean {
-  return resolveNeupAccountPermissionCandidates(requiredPermission, context).includes(grantedPermission);
+  return resolveNeupAccountPermissionCandidates(
+    requiredPermission,
+    context,
+  ).includes(grantedPermission);
 }
 
 function roleScopeToPermissionContext(
   roleScope?: readonly string[] | string,
 ): PermissionMatchContext {
-  if (!roleScope) return 'selfOrRoot';
+  if (!roleScope) return "selfOrRoot";
   const scopes = Array.isArray(roleScope) ? roleScope : [roleScope];
-  return scopes.some((scope) => isRootRoleScope(scope))
-    ? 'root'
-    : 'self';
+  return scopes.some((scope) => isRootRoleScope(scope)) ? "root" : "self";
 }
 
 type AppAccessGrantQuery = {
   memberAccountId: string;
   appId: string;
-  accessType?: 'acc_self' | 'acc_self_root';
+  accessType?: "acc_self" | "acc_self_root";
   parentAccountId?: string;
 };
 
@@ -177,10 +193,10 @@ type RawAccessRoleRow = {
 async function queryAccessRoleRows(input: {
   memberAccountId: string;
   appId: string;
-  accessType?: 'acc_self' | 'acc_self_root';
+  accessType?: "acc_self" | "acc_self_root";
   parentAccountId?: string;
 }): Promise<RawAccessRoleRow[]> {
-  const isAccountPermission = input.appId === 'neup.account';
+  const isAccountPermission = input.appId === "neup.account";
   const targetAccountId = input.parentAccountId ?? input.memberAccountId;
   if (!isAccountPermission) {
     const applicationRows = await prisma.accessApplication.findMany({
@@ -193,8 +209,8 @@ async function queryAccessRoleRows(input: {
     });
     return applicationRows.map((row) => ({
       accessId: row.id,
-      accessType: 'acc_self',
-      status: 'active',
+      accessType: "acc_self",
+      status: "active",
       roleId: row.role,
       roleName: row.role,
       roleScopeForText: null,
@@ -203,15 +219,17 @@ async function queryAccessRoleRows(input: {
       expiresAt: null,
     }));
   }
-  const accessRows = await prisma.$queryRaw<Array<{
-    accessId: string;
-    status: string;
-    roleId: string;
-    roleName: string | null;
-    roleScopeForText: string | null;
-    roleScopeLevel: string | null;
-    rolePermissions: Prisma.JsonValue | null;
-  }>>`
+  const accessRows = await prisma.$queryRaw<
+    Array<{
+      accessId: string;
+      status: string;
+      roleId: string;
+      roleName: string | null;
+      roleScopeForText: string | null;
+      roleScopeLevel: string | null;
+      rolePermissions: Prisma.JsonValue | null;
+    }>
+  >`
     WITH matching_access AS (
       SELECT
         access_row.id,
@@ -248,21 +266,26 @@ async function queryAccessRoleRows(input: {
 
   return accessRows.flatMap((access) => {
     const scopeLevel = normalizeSingleAuthzScopeLevel(access.roleScopeLevel);
-    const accessType = scopeLevel === 'assignable.byRoot' ? 'acc_self.root' : 'acc_self';
-    if (input.accessType === 'acc_self_root' && accessType !== 'acc_self.root') return [];
-    if (input.accessType === 'acc_self' && accessType === 'acc_self.root') return [];
+    const accessType =
+      scopeLevel === "assignable.byRoot" ? "acc_self.root" : "acc_self";
+    if (input.accessType === "acc_self_root" && accessType !== "acc_self.root")
+      return [];
+    if (input.accessType === "acc_self" && accessType === "acc_self.root")
+      return [];
 
-    return [{
-      accessId: access.accessId,
-      accessType,
-      status: access.status,
-      roleId: access.roleId,
-      roleName: access.roleName,
-      roleScopeForText: access.roleScopeForText,
-      roleScopeLevel: scopeLevel ?? null,
-      rolePermissions: access.rolePermissions,
-      expiresAt: null,
-    }];
+    return [
+      {
+        accessId: access.accessId,
+        accessType,
+        status: access.status,
+        roleId: access.roleId,
+        roleName: access.roleName,
+        roleScopeForText: access.roleScopeForText,
+        roleScopeLevel: scopeLevel ?? null,
+        rolePermissions: access.rolePermissions,
+        expiresAt: null,
+      },
+    ];
   });
 }
 
@@ -287,7 +310,14 @@ async function getAppAccessRoleRows({
   appId,
   accessType,
   parentAccountId,
-}: AppAccessGrantQuery): Promise<Array<{ roleId: string; roleName: string | null; roleScope: string[] | null; permissionNames: string[] }>> {
+}: AppAccessGrantQuery): Promise<
+  Array<{
+    roleId: string;
+    roleName: string | null;
+    roleScope: string[] | null;
+    permissionNames: string[];
+  }>
+> {
   if (!memberAccountId || !appId) return [];
 
   try {
@@ -306,10 +336,10 @@ async function getAppAccessRoleRows({
       permissionNames: extractRolePermissionNames(row.rolePermissions),
     }));
   } catch (error) {
-    const scopeLabel = accessType ?? 'all';
-    const parentLabel = parentAccountId ?? 'self';
+    const scopeLabel = accessType ?? "all";
+    const parentLabel = parentAccountId ?? "self";
     await logError(
-      'database',
+      "database",
       error,
       `getAppAccessRoleRows:${memberAccountId}:${appId}:${scopeLabel}:${parentLabel}`,
     );
@@ -322,28 +352,39 @@ function flattenPermissionNames(
   options?: { ignoreManagedRootScope?: boolean },
 ): string[] {
   const permissions = rows.flatMap((row) =>
-    options?.ignoreManagedRootScope && shouldIgnoreManagedRoleScope(row.roleScope)
+    options?.ignoreManagedRootScope &&
+    shouldIgnoreManagedRoleScope(row.roleScope)
       ? []
-      : row.permissionNames
+      : row.permissionNames,
   );
 
   return Array.from(new Set(permissions));
 }
 
 function toRolePermissionEntries(
-  rows: Array<{ roleId: string; roleName: string | null; roleScope: string[] | null; permissionNames: string[] }>,
+  rows: Array<{
+    roleId: string;
+    roleName: string | null;
+    roleScope: string[] | null;
+    permissionNames: string[];
+  }>,
   options?: { ignoreManagedRootScope?: boolean },
 ): AccountRolePermissionsEntry[] {
   const grouped = new Map<string, AccountRolePermissionsEntry>();
 
   for (const row of rows) {
-    if (options?.ignoreManagedRootScope && shouldIgnoreManagedRoleScope(row.roleScope)) {
+    if (
+      options?.ignoreManagedRootScope &&
+      shouldIgnoreManagedRoleScope(row.roleScope)
+    ) {
       continue;
     }
 
     const existing = grouped.get(row.roleId);
     if (existing) {
-      existing[2] = Array.from(new Set([...existing[2], ...row.permissionNames]));
+      existing[2] = Array.from(
+        new Set([...existing[2], ...row.permissionNames]),
+      );
       continue;
     }
 
@@ -394,7 +435,7 @@ export async function getUserProfile(
         brandProfile: true,
         contacts: {
           where: {
-            contactType: 'headOfficeLocation',
+            contactType: "headOfficeLocation",
           },
           select: {
             value: true,
@@ -411,7 +452,8 @@ export async function getUserProfile(
 
     if (account) {
       const brandDetails =
-        account.brandProfile?.details && typeof account.brandProfile.details === 'object'
+        account.brandProfile?.details &&
+        typeof account.brandProfile.details === "object"
           ? (account.brandProfile.details as Record<string, unknown>)
           : {};
 
@@ -429,12 +471,16 @@ export async function getUserProfile(
         nationality: account.individualProfile?.countryOfResidence || undefined,
         isLegalEntity: account.brandProfile?.isLegalEntity || undefined,
         nameLegal:
-          typeof brandDetails.nameLegal === 'string' ? brandDetails.nameLegal : undefined,
+          typeof brandDetails.nameLegal === "string"
+            ? brandDetails.nameLegal
+            : undefined,
         registrationId:
-          typeof brandDetails.registrationId === 'string' ? brandDetails.registrationId : undefined,
+          typeof brandDetails.registrationId === "string"
+            ? brandDetails.registrationId
+            : undefined,
         countryOfOrigin: account.brandProfile?.originCountry || undefined,
         dateEstablished:
-          typeof brandDetails.dateEstablished === 'string'
+          typeof brandDetails.dateEstablished === "string"
             ? brandDetails.dateEstablished
             : account.brandProfile
               ? dateToISOString(account.createdAt)
@@ -568,10 +614,12 @@ export async function getAccountPermission(
 
     const accessRows = await queryAccessRoleRows({
       memberAccountId: activeId,
-      appId: 'neup.account',
+      appId: "neup.account",
     });
 
-    const permissions = accessRows.flatMap((row) => extractRolePermissionNames(row.rolePermissions));
+    const permissions = accessRows.flatMap((row) =>
+      extractRolePermissionNames(row.rolePermissions),
+    );
 
     return Array.from(new Set(permissions));
   } catch (error) {
@@ -591,18 +639,18 @@ async function getAccountPermissionEntries(
     await cleanupExpiredAccessModel();
     const accessRows = await queryAccessRoleRows({
       memberAccountId: accountId,
-      appId: 'neup.account',
+      appId: "neup.account",
     });
 
     return accessRows.flatMap((row) =>
       extractRolePermissionNames(row.rolePermissions).map((name) => ({
         name,
         roleScope: getRoleScopeFromAccessRow(row),
-      }))
+      })),
     );
   } catch (error) {
     await logError(
-      'database',
+      "database",
       error,
       `getAccountPermissionEntries — grant/permission query failed for ${accountId}`,
     );
@@ -643,13 +691,13 @@ export async function getGrantedAccountPermission(
     const accessRows = await queryAccessRoleRows({
       memberAccountId,
       parentAccountId,
-      appId: 'neup.account',
+      appId: "neup.account",
     });
 
     const permissions = accessRows.flatMap((row) =>
       shouldIgnoreManagedRoleScope(getRoleScopeFromAccessRow(row))
         ? []
-        : extractRolePermissionNames(row.rolePermissions)
+        : extractRolePermissionNames(row.rolePermissions),
     );
 
     return Array.from(new Set(permissions));
@@ -670,7 +718,7 @@ export async function getAccountsPermission(
   const rows = await getAppAccessRoleRows({
     memberAccountId: accountId,
     appId,
-    accessType: 'acc_self',
+    accessType: "acc_self",
   });
 
   return flattenPermissionNames(rows);
@@ -683,7 +731,7 @@ export async function getAccountsRole(
   const rows = await getAppAccessRoleRows({
     memberAccountId: accountId,
     appId,
-    accessType: 'acc_self',
+    accessType: "acc_self",
   });
 
   return toRolePermissionEntries(rows);
@@ -724,7 +772,7 @@ export async function getRootPermissions(
   const rows = await getAppAccessRoleRows({
     memberAccountId: accountId,
     appId,
-    accessType: 'acc_self_root',
+    accessType: "acc_self_root",
   });
 
   return flattenPermissionNames(rows);
@@ -737,7 +785,7 @@ export async function getRootRoles(
   const rows = await getAppAccessRoleRows({
     memberAccountId: accountId,
     appId,
-    accessType: 'acc_self_root',
+    accessType: "acc_self_root",
   });
 
   return toRolePermissionEntries(rows);
@@ -754,7 +802,7 @@ async function getGrantedAccountPermissionEntries(
     const accessRows = await queryAccessRoleRows({
       memberAccountId,
       parentAccountId,
-      appId: 'neup.account',
+      appId: "neup.account",
     });
 
     return accessRows.flatMap((row) => {
@@ -770,7 +818,7 @@ async function getGrantedAccountPermissionEntries(
     });
   } catch (error) {
     await logError(
-      'database',
+      "database",
       error,
       `getGrantedAccountPermissionEntries — grant/permission query failed for ${memberAccountId}:${parentAccountId}`,
     );
@@ -778,7 +826,9 @@ async function getGrantedAccountPermissionEntries(
   }
 }
 
-export async function getCurrentAccountPermission(selectedAccountId?: string | null): Promise<string[]> {
+export async function getCurrentAccountPermission(
+  selectedAccountId?: string | null,
+): Promise<string[]> {
   /**
    * ::neup.documentation::user-service-get-current-account-permission
    * ::function getCurrentAccountPermission(selectedAccountId)
@@ -799,11 +849,8 @@ export async function getCurrentAccountPermission(selectedAccountId?: string | n
    *
    * ::end
    */
-  const {
-    activeAccountId,
-    personalAccountId,
-    isManagingOtherAccount,
-  } = await getAccountSelectorContext(selectedAccountId);
+  const { activeAccountId, personalAccountId, isManagingOtherAccount } =
+    await getAccountSelectorContext(selectedAccountId);
 
   if (!activeAccountId || !personalAccountId) {
     return [];
@@ -814,12 +861,11 @@ export async function getCurrentAccountPermission(selectedAccountId?: string | n
     : getAccountPermission(activeAccountId);
 }
 
-async function getCurrentAccountPermissionEntries(): Promise<PermissionGrantEntry[]> {
-  const {
-    activeAccountId,
-    personalAccountId,
-    isManagingOtherAccount,
-  } = await getAccountSelectorContext();
+async function getCurrentAccountPermissionEntries(): Promise<
+  PermissionGrantEntry[]
+> {
+  const { activeAccountId, personalAccountId, isManagingOtherAccount } =
+    await getAccountSelectorContext();
 
   if (!activeAccountId || !personalAccountId) {
     return [];
@@ -858,10 +904,15 @@ export async function checkGrantedPermissions(
    */
   if (!requiredPermissions || requiredPermissions.length === 0) return true;
 
-  const entries = await getGrantedAccountPermissionEntries(memberAccountId, parentAccountId);
+  const entries = await getGrantedAccountPermissionEntries(
+    memberAccountId,
+    parentAccountId,
+  );
 
   return requiredPermissions.every((requiredPermission) =>
-    entries.some((entry) => permissionMatches(entry.name, requiredPermission, 'managed')),
+    entries.some((entry) =>
+      permissionMatches(entry.name, requiredPermission, "managed"),
+    ),
   );
 }
 
@@ -906,7 +957,7 @@ export async function checkPermissions(
         (entry) =>
           permissionMatches(entry.name, permission, permissionContext) &&
           matchesRoleScope(entry.roleScope, options.roleScope),
-      )
+      ),
     );
   }
 
@@ -914,13 +965,19 @@ export async function checkPermissions(
     ? await getAccountPermission(accountId)
     : await getCurrentAccountPermission();
   const permissionContext: PermissionMatchContext = accountId
-    ? 'selfOrRoot'
+    ? "selfOrRoot"
     : (await getAccountSelectorContext()).isManagingOtherAccount
-      ? 'managed'
-      : 'selfOrRoot';
+      ? "managed"
+      : "selfOrRoot";
 
   return requiredPermissions.every((requiredPermission) =>
-    userPermissions.some((grantedPermission) => permissionMatches(grantedPermission, requiredPermission, permissionContext)),
+    userPermissions.some((grantedPermission) =>
+      permissionMatches(
+        grantedPermission,
+        requiredPermission,
+        permissionContext,
+      ),
+    ),
   );
 }
 
@@ -939,7 +996,7 @@ export async function getHomeSelectedAccountAccessLog(): Promise<HomeSelectedAcc
     const grants = await queryAccessRoleRows({
       memberAccountId: personalAccountId,
       parentAccountId: activeAccountId,
-      appId: 'neup.account',
+      appId: "neup.account",
     });
 
     return {
@@ -1058,8 +1115,8 @@ export async function isRootUser(accountId: string): Promise<boolean> {
     await cleanupExpiredAccessModel();
     const rootGrants = await queryAccessRoleRows({
       memberAccountId: accountId,
-      appId: 'neup.account',
-      accessType: 'acc_self_root',
+      appId: "neup.account",
+      accessType: "acc_self_root",
     });
     return rootGrants.length > 0;
   } catch (error) {
@@ -1068,11 +1125,13 @@ export async function isRootUser(accountId: string): Promise<boolean> {
   }
 }
 
-
 /** Resolves permission names for an authenticated bridge session token. */
 export async function getBridgePermissions(authToken: string | null) {
-  const { getActiveSession } = await import('@/services/account/verify');
+  const { getActiveSession } = await import("@/services/account/verify");
   const session = await getActiveSession({ authToken });
   if (!session) return { valid: false as const, permissions: [] as string[] };
-  return { valid: true as const, permissions: await getAccountPermission(session.accountId) };
+  return {
+    valid: true as const,
+    permissions: await getAccountPermission(session.accountId),
+  };
 }

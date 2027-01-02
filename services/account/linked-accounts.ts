@@ -1,6 +1,6 @@
-import { randomUUID } from 'node:crypto';
-import prisma, { Prisma } from '@neup/core/database/prisma';
-import { logError } from '@/services/error-logger';
+import { randomUUID } from "node:crypto";
+import prisma, { Prisma } from "@neup/core/database/prisma";
+import { logError } from "@/services/error-logger";
 
 /*
 ::neup.documentation::bridge-linked-accounts-service
@@ -60,8 +60,8 @@ function toJsonb(value: unknown) {
 }
 
 function readJsonRecord(value: unknown): JsonRecord {
-  return value && typeof value === 'object' && !Array.isArray(value)
-    ? value as JsonRecord
+  return value && typeof value === "object" && !Array.isArray(value)
+    ? (value as JsonRecord)
     : {};
 }
 
@@ -69,32 +69,32 @@ function readNestedString(value: unknown, path: string[]): string | null {
   let current: unknown = value;
 
   for (const key of path) {
-    if (!current || typeof current !== 'object' || Array.isArray(current)) {
+    if (!current || typeof current !== "object" || Array.isArray(current)) {
       return null;
     }
     current = (current as JsonRecord)[key];
   }
 
-  if (typeof current !== 'string') return null;
+  if (typeof current !== "string") return null;
   const trimmed = current.trim();
   return trimmed || null;
 }
 
 function extractLinkedAccountLabel(tokenData: unknown): string | null {
   const sources = [
-    ['login'],
-    ['username'],
-    ['name'],
-    ['email'],
-    ['user', 'login'],
-    ['user', 'name'],
-    ['user', 'email'],
-    ['account', 'login'],
-    ['account', 'name'],
-    ['account', 'email'],
-    ['profile', 'login'],
-    ['profile', 'name'],
-    ['profile', 'email'],
+    ["login"],
+    ["username"],
+    ["name"],
+    ["email"],
+    ["user", "login"],
+    ["user", "name"],
+    ["user", "email"],
+    ["account", "login"],
+    ["account", "name"],
+    ["account", "email"],
+    ["profile", "login"],
+    ["profile", "name"],
+    ["profile", "email"],
   ] as const;
 
   for (const source of sources) {
@@ -107,19 +107,19 @@ function extractLinkedAccountLabel(tokenData: unknown): string | null {
 
 function extractOauthToken(tokenData: unknown): string | null {
   const sources = [
-    ['access_token'],
-    ['accessToken'],
-    ['token'],
-    ['oauth_token'],
-    ['oauthToken'],
-    ['data', 'access_token'],
-    ['data', 'accessToken'],
-    ['data', 'token'],
-    ['payload', 'access_token'],
-    ['payload', 'accessToken'],
-    ['payload', 'token'],
-    ['github', 'access_token'],
-    ['github', 'accessToken'],
+    ["access_token"],
+    ["accessToken"],
+    ["token"],
+    ["oauth_token"],
+    ["oauthToken"],
+    ["data", "access_token"],
+    ["data", "accessToken"],
+    ["data", "token"],
+    ["payload", "access_token"],
+    ["payload", "accessToken"],
+    ["payload", "token"],
+    ["github", "access_token"],
+    ["github", "accessToken"],
   ] as const;
 
   for (const source of sources) {
@@ -130,7 +130,9 @@ function extractOauthToken(tokenData: unknown): string | null {
   return null;
 }
 
-export async function storeLinkedAccount(input: StoreLinkedAccountInput): Promise<StoreLinkedAccountResult> {
+export async function storeLinkedAccount(
+  input: StoreLinkedAccountInput,
+): Promise<StoreLinkedAccountResult> {
   /**
    * ::neup.documentation::store-linked-account
    * ::function storeLinkedAccount(input)
@@ -153,16 +155,30 @@ export async function storeLinkedAccount(input: StoreLinkedAccountInput): Promis
    */
   try {
     const [ownerAccount, connectedByAccount] = await Promise.all([
-      prisma.account.findUnique({ where: { id: input.ownerId }, select: { id: true } }),
-      prisma.account.findUnique({ where: { id: input.connectedBy }, select: { id: true } }),
+      prisma.account.findUnique({
+        where: { id: input.ownerId },
+        select: { id: true },
+      }),
+      prisma.account.findUnique({
+        where: { id: input.connectedBy },
+        select: { id: true },
+      }),
     ]);
 
     if (!ownerAccount) {
-      return { success: false, status: 404, error: 'ownerId does not reference an existing account.' };
+      return {
+        success: false,
+        status: 404,
+        error: "ownerId does not reference an existing account.",
+      };
     }
 
     if (!connectedByAccount) {
-      return { success: false, status: 404, error: 'connectedBy does not reference an existing account.' };
+      return {
+        success: false,
+        status: 404,
+        error: "connectedBy does not reference an existing account.",
+      };
     }
 
     const id = randomUUID();
@@ -190,8 +206,16 @@ export async function storeLinkedAccount(input: StoreLinkedAccountInput): Promis
 
     return { success: true, id: rows[0]?.id ?? id };
   } catch (error) {
-    await logError('database', error, `storeLinkedAccount:${input.platform}:${input.ownerId}:${input.connectedBy}`);
-    return { success: false, status: 500, error: 'Failed to store linked account payload.' };
+    await logError(
+      "database",
+      error,
+      `storeLinkedAccount:${input.platform}:${input.ownerId}:${input.connectedBy}`,
+    );
+    return {
+      success: false,
+      status: 500,
+      error: "Failed to store linked account payload.",
+    };
   }
 }
 
@@ -222,7 +246,7 @@ export async function getLatestLinkedAccount(
   try {
     const record = await prisma.integration.findFirst({
       where: { ownerId, platform },
-      orderBy: { createdOn: 'desc' },
+      orderBy: { createdOn: "desc" },
       select: {
         id: true,
         platform: true,
@@ -244,7 +268,11 @@ export async function getLatestLinkedAccount(
       accountLabel: extractLinkedAccountLabel(readJsonRecord(record.tokenData)),
     };
   } catch (error) {
-    await logError('database', error, `getLatestLinkedAccount:${ownerId}:${platform}`);
+    await logError(
+      "database",
+      error,
+      `getLatestLinkedAccount:${ownerId}:${platform}`,
+    );
     return null;
   }
 }
@@ -276,7 +304,7 @@ export async function getLatestLinkedAccountTokenRecord(
   try {
     const record = await prisma.integration.findFirst({
       where: { ownerId, platform },
-      orderBy: { createdOn: 'desc' },
+      orderBy: { createdOn: "desc" },
       select: {
         id: true,
         platform: true,
@@ -298,7 +326,11 @@ export async function getLatestLinkedAccountTokenRecord(
       tokenData: readJsonRecord(record.tokenData),
     };
   } catch (error) {
-    await logError('database', error, `getLatestLinkedAccountTokenRecord:${ownerId}:${platform}`);
+    await logError(
+      "database",
+      error,
+      `getLatestLinkedAccountTokenRecord:${ownerId}:${platform}`,
+    );
     return null;
   }
 }

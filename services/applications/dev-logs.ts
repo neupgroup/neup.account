@@ -1,5 +1,5 @@
-import prisma from '@neup/core/database/prisma';
-import { logError } from '@/services/error-logger';
+import prisma from "@neup/core/database/prisma";
+import { logError } from "@/services/error-logger";
 
 /*
 ::neup.documentation::bridge-dev-log-service
@@ -22,18 +22,25 @@ Secret-bearing keys such as `appSecret`, `authorization`, and `token` are redact
 ::end
 */
 
-type JsonLike = Record<string, unknown> | unknown[] | string | number | boolean | null;
+type JsonLike =
+  Record<string, unknown> | unknown[] | string | number | boolean | null;
 
-const SECRET_KEYS = new Set(['appsecret', 'app_secret', 'secret', 'authorization', 'token']);
+const SECRET_KEYS = new Set([
+  "appsecret",
+  "app_secret",
+  "secret",
+  "authorization",
+  "token",
+]);
 
 function sanitizeValue(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(sanitizeValue);
-  if (!value || typeof value !== 'object') return value;
+  if (!value || typeof value !== "object") return value;
 
   const output: Record<string, unknown> = {};
   for (const [key, child] of Object.entries(value as Record<string, unknown>)) {
     if (SECRET_KEYS.has(key.toLowerCase())) {
-      output[key] = '[REDACTED]';
+      output[key] = "[REDACTED]";
       continue;
     }
     output[key] = sanitizeValue(child);
@@ -41,15 +48,17 @@ function sanitizeValue(value: unknown): unknown {
   return output;
 }
 
-function getClientIp(headers: Record<string, string | null | undefined>): string | null {
-  const forwarded = headers['x-forwarded-for'];
+function getClientIp(
+  headers: Record<string, string | null | undefined>,
+): string | null {
+  const forwarded = headers["x-forwarded-for"];
   if (forwarded) {
-    const first = forwarded.split(',')[0]?.trim();
+    const first = forwarded.split(",")[0]?.trim();
     if (first) return first;
   }
-  const cfIp = headers['cf-connecting-ip']?.trim();
+  const cfIp = headers["cf-connecting-ip"]?.trim();
   if (cfIp) return cfIp;
-  const realIp = headers['x-real-ip']?.trim();
+  const realIp = headers["x-real-ip"]?.trim();
   if (realIp) return realIp;
   return null;
 }
@@ -93,12 +102,12 @@ export async function writeApplicationDevLog(input: {
       where: { id: input.appId },
       select: { status: true },
     });
-    if (!app || app.status !== 'development') return;
+    if (!app || app.status !== "development") return;
 
     const requestMeta = {
       headers: sanitizeValue({
-        'content-type': input.requestHeaders['content-type'],
-        'x-forwarded-for': input.requestHeaders['x-forwarded-for'],
+        "content-type": input.requestHeaders["content-type"],
+        "x-forwarded-for": input.requestHeaders["x-forwarded-for"],
       }),
       url: input.requestPath,
       search: input.requestQuery ?? {},
@@ -113,15 +122,19 @@ export async function writeApplicationDevLog(input: {
         requesterIp: getClientIp(input.requestHeaders),
         origin: input.requestHeaders.origin ?? null,
         referer: input.requestHeaders.referer ?? null,
-        userAgent: input.requestHeaders['user-agent'] ?? null,
-        requestBody: input.requestBody ? (sanitizeValue(input.requestBody) as any) : undefined,
-        responseBody: input.responseBody ? (sanitizeValue(input.responseBody) as any) : undefined,
+        userAgent: input.requestHeaders["user-agent"] ?? null,
+        requestBody: input.requestBody
+          ? (sanitizeValue(input.requestBody) as any)
+          : undefined,
+        responseBody: input.responseBody
+          ? (sanitizeValue(input.responseBody) as any)
+          : undefined,
         query: sanitizeValue(input.requestQuery ?? {}) as any,
         requestMeta: sanitizeValue(requestMeta) as any,
         error: input.error ?? null,
       },
     });
   } catch (error) {
-    await logError('database', error, `writeApplicationDevLog:${input.appId}`);
+    await logError("database", error, `writeApplicationDevLog:${input.appId}`);
   }
 }

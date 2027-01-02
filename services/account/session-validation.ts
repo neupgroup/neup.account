@@ -32,7 +32,9 @@ export type AuthAccountCookiePayload = {
   expiresAt?: string | number | Date;
 };
 
-type NormalizedAuthAccountCookiePayload<TPayload extends AuthAccountCookiePayload> = {
+type NormalizedAuthAccountCookiePayload<
+  TPayload extends AuthAccountCookiePayload,
+> = {
   payload: TPayload;
   accountId: string;
   sessionId: string;
@@ -40,7 +42,9 @@ type NormalizedAuthAccountCookiePayload<TPayload extends AuthAccountCookiePayloa
   isGuest: boolean;
 };
 
-type ReadAuthAccountCookiePayloadOptions<TPayload extends AuthAccountCookiePayload> = {
+type ReadAuthAccountCookiePayloadOptions<
+  TPayload extends AuthAccountCookiePayload,
+> = {
   token: string | null | undefined;
   verifyToken: (token: string) => Promise<TPayload | null> | TPayload | null;
   now?: Date;
@@ -59,9 +63,12 @@ type ValidateAuthAccountCookieSessionOptions<
   }) => Promise<TValidationResult> | TValidationResult;
 };
 
-function normalizeExpiryDate(expiresAt: string | number | Date | undefined): Date | null {
+function normalizeExpiryDate(
+  expiresAt: string | number | Date | undefined,
+): Date | null {
   if (!expiresAt) return null;
-  const normalized = expiresAt instanceof Date ? expiresAt : new Date(expiresAt);
+  const normalized =
+    expiresAt instanceof Date ? expiresAt : new Date(expiresAt);
   return Number.isNaN(normalized.getTime()) ? null : normalized;
 }
 
@@ -69,7 +76,7 @@ export function isAuthAccountCookiePayloadExpired(
   payload: AuthAccountCookiePayload,
   now: Date = new Date(),
 ): boolean {
-  if (typeof payload.exp === 'number' && payload.exp * 1000 <= now.getTime()) {
+  if (typeof payload.exp === "number" && payload.exp * 1000 <= now.getTime()) {
     return true;
   }
 
@@ -77,7 +84,9 @@ export function isAuthAccountCookiePayloadExpired(
   return expiresAt ? expiresAt.getTime() <= now.getTime() : false;
 }
 
-export async function readValidAuthAccountCookiePayload<TPayload extends AuthAccountCookiePayload>(
+export async function readValidAuthAccountCookiePayload<
+  TPayload extends AuthAccountCookiePayload,
+>(
   options: ReadAuthAccountCookiePayloadOptions<TPayload>,
 ): Promise<NormalizedAuthAccountCookiePayload<TPayload> | null> {
   const token = options.token?.trim();
@@ -93,9 +102,9 @@ export async function readValidAuthAccountCookiePayload<TPayload extends AuthAcc
     return null;
   }
 
-  const accountId = payload.accountId ?? payload.aid ?? '';
-  const sessionId = payload.sessionId ?? payload.sid ?? '';
-  const sessionKey = payload.sessionKey ?? payload.skey ?? '';
+  const accountId = payload.accountId ?? payload.aid ?? "";
+  const sessionId = payload.sessionId ?? payload.sid ?? "";
+  const sessionKey = payload.sessionKey ?? payload.skey ?? "";
 
   if (!accountId || !sessionId || !sessionKey) {
     return null;

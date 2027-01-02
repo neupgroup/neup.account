@@ -1,227 +1,255 @@
-import 'server-only';
+import "server-only";
 
-import { permission } from '@neup/logica/permission';
-import prisma, { Prisma } from '@neup/core/database/prisma';
-import crypto from 'crypto';
-import { getPersonalAccountId } from '@/services/account/verify';
-import { logActivity } from '@/services/activity/log';
-import { logError } from '@/services/error-logger';
-import { createNotification } from '@/services/notifications';
-import { requireAnyPermission404 } from '@/services/account/permission-guards';
+import { permission } from "@neup/logica/permission";
+import prisma, { Prisma } from "@neup/core/database/prisma";
+import crypto from "crypto";
+import { getPersonalAccountId } from "@/services/account/verify";
+import { logActivity } from "@/services/activity/log";
+import { logError } from "@/services/error-logger";
+import { createNotification } from "@/services/notifications";
+import { requireAnyPermission404 } from "@/services/account/permission-guards";
 
 /**
  * Public backup code shape.
  */
 export type BackupCode = {
-	code: string;
-	used: boolean;
+  code: string;
+  used: boolean;
 };
-
 
 /**
  * Generic backup operation result.
  */
 export type BackupCodeActionResult = {
-	success: boolean;
-	error?: string;
-	code?: string;
-	codes?: BackupCode[];
+  success: boolean;
+  error?: string;
+  code?: string;
+  codes?: BackupCode[];
 };
-
 
 /**
  * Input for verifying a backup code.
  */
 export type VerifyBackupCodeInput = {
-	accountId: string;
-	code: string;
+  accountId: string;
+  code: string;
 };
-
 
 /**
  * Input for expiring a backup code.
  */
 export type ExpireBackupCodeInput = {
-	accountId: string;
-	code: string;
+  accountId: string;
+  code: string;
 };
-
 
 /**
  * Function generateSingleCode.
  */
 function generateSingleCode(): string {
-	return crypto.randomBytes(4).toString('hex').toUpperCase();
+  return crypto.randomBytes(4).toString("hex").toUpperCase();
 }
 
-const AUTH_METHOD_BACKUP_TYPE = 'backupCodes';
+const AUTH_METHOD_BACKUP_TYPE = "backupCodes";
 
 const servicePermissions = [
-    permission('neup_account.security.backup_codes.create', 'for_individual', 'service'),
-    permission('neup_account.security.backup_codes.view', 'for_individual', 'service'),
+  permission(
+    "neup_account.security.backup_codes.create",
+    "for_individual",
+    "service",
+  ),
+  permission(
+    "neup_account.security.backup_codes.view",
+    "for_individual",
+    "service",
+  ),
 ];
 
 function readBackupCodes(detail: unknown): BackupCode[] {
-	if (!detail || typeof detail !== 'object') return [];
-	const codes = (detail as { codes?: Array<{ code?: string; status?: string }> }).codes;
-	if (!Array.isArray(codes)) return [];
-	return codes
-		.filter((item) => typeof item?.code === 'string')
-		.map((item) => ({ code: item.code as string, used: item.status === 'used' }));
+  if (!detail || typeof detail !== "object") return [];
+  const codes = (
+    detail as { codes?: Array<{ code?: string; status?: string }> }
+  ).codes;
+  if (!Array.isArray(codes)) return [];
+  return codes
+    .filter((item) => typeof item?.code === "string")
+    .map((item) => ({
+      code: item.code as string,
+      used: item.status === "used",
+    }));
 }
 
 function writeBackupCodes(codes: BackupCode[]) {
-	return {
-		codes: codes.map((item) => ({
-			code: item.code,
-			status: item.used ? 'used' : 'active',
-		})),
-	};
+  return {
+    codes: codes.map((item) => ({
+      code: item.code,
+      status: item.used ? "used" : "active",
+    })),
+  };
 }
 
 /** Atomically consumes one code so concurrent verification cannot reuse it. */
-async function consumeBackupCode(accountId: string, code: string): Promise<boolean> {
-	const existing = await prisma.authnMethod.findFirst({
-		where: { accountId, type: AUTH_METHOD_BACKUP_TYPE, order: 'backup', status: 'active' },
-		select: { id: true, detail: true },
-	});
-	if (!existing) return false;
+async function consumeBackupCode(
+  accountId: string,
+  code: string,
+): Promise<boolean> {
+  const existing = await prisma.authnMethod.findFirst({
+    where: {
+      accountId,
+      type: AUTH_METHOD_BACKUP_TYPE,
+      order: "backup",
+      status: "active",
+    },
+    select: { id: true, detail: true },
+  });
+  if (!existing) return false;
 
-	const currentCodes = readBackupCodes(existing.detail);
-	if (!currentCodes.some((item) => item.code === code && !item.used)) return false;
+  const currentCodes = readBackupCodes(existing.detail);
+  if (!currentCodes.some((item) => item.code === code && !item.used))
+    return false;
 
-	const nextCodes = currentCodes.map((item) => item.code === code ? { ...item, used: true } : item);
-	const result = await prisma.authnMethod.updateMany({
-		where: { id: existing.id, detail: { equals: existing.detail as Prisma.InputJsonValue } },
-		data: { detail: writeBackupCodes(nextCodes) as Prisma.InputJsonValue },
-	});
-	return result.count === 1;
+  const nextCodes = currentCodes.map((item) =>
+    item.code === code ? { ...item, used: true } : item,
+  );
+  const result = await prisma.authnMethod.updateMany({
+    where: {
+      id: existing.id,
+      detail: { equals: existing.detail as Prisma.InputJsonValue },
+    },
+    data: { detail: writeBackupCodes(nextCodes) as Prisma.InputJsonValue },
+  });
+  return result.count === 1;
 }
-
 
 /**
  * Verifies a backup code and marks it used when valid.
  */
-export async function verifyBackupCode(input: VerifyBackupCodeInput): Promise<BackupCodeActionResult> {
-	const accountId = input.accountId?.trim();
-	const code = input.code?.trim().toUpperCase();
+export async function verifyBackupCode(
+  input: VerifyBackupCodeInput,
+): Promise<BackupCodeActionResult> {
+  const accountId = input.accountId?.trim();
+  const code = input.code?.trim().toUpperCase();
 
-	if (!accountId || !code) {
-		return { success: false, error: 'Missing accountId or code.' };
-	}
+  if (!accountId || !code) {
+    return { success: false, error: "Missing accountId or code." };
+  }
 
-	try {
-		if (!(await consumeBackupCode(accountId, code))) return { success: false, error: 'Invalid backup code.' };
-		return { success: true };
-	} catch (error) {
-		await logError('database', error, `verifyBackupCode:${accountId}`);
-		return { success: false, error: 'Could not verify backup code.' };
-	}
+  try {
+    if (!(await consumeBackupCode(accountId, code)))
+      return { success: false, error: "Invalid backup code." };
+    return { success: true };
+  } catch (error) {
+    await logError("database", error, `verifyBackupCode:${accountId}`);
+    return { success: false, error: "Could not verify backup code." };
+  }
 }
-
 
 /**
  * Generates and stores a new set of backup codes for the active account.
  */
 export async function generateBackupCode(): Promise<BackupCodeActionResult> {
-	await requireAnyPermission404(['neup_account.security.backup_codes.create']);
+  await requireAnyPermission404(["neup_account.security.backup_codes.create"]);
 
-	const accountId = await getPersonalAccountId();
-	if (!accountId) return { success: false, error: 'User not authenticated.' };
+  const accountId = await getPersonalAccountId();
+  if (!accountId) return { success: false, error: "User not authenticated." };
 
-	try {
-		const newCodes: BackupCode[] = Array.from({ length: 10 }, () => ({
-			code: generateSingleCode(),
-			used: false,
-		}));
+  try {
+    const newCodes: BackupCode[] = Array.from({ length: 10 }, () => ({
+      code: generateSingleCode(),
+      used: false,
+    }));
 
-		await prisma.authnMethod.upsert({
-			where: {
-				accountId_type_order: {
-					accountId,
-					type: AUTH_METHOD_BACKUP_TYPE,
-					order: 'backup',
-				},
-			},
-			update: {
-				status: 'active',
-				detail: writeBackupCodes(newCodes) as any,
-				value: 'backupCodes',
-			},
-			create: {
-				accountId,
-				type: AUTH_METHOD_BACKUP_TYPE,
-				order: 'backup',
-				status: 'active',
-				value: 'backupCodes',
-				detail: writeBackupCodes(newCodes) as any,
-			},
-		});
+    await prisma.authnMethod.upsert({
+      where: {
+        accountId_type_order: {
+          accountId,
+          type: AUTH_METHOD_BACKUP_TYPE,
+          order: "backup",
+        },
+      },
+      update: {
+        status: "active",
+        detail: writeBackupCodes(newCodes) as any,
+        value: "backupCodes",
+      },
+      create: {
+        accountId,
+        type: AUTH_METHOD_BACKUP_TYPE,
+        order: "backup",
+        status: "active",
+        value: "backupCodes",
+        detail: writeBackupCodes(newCodes) as any,
+      },
+    });
 
-		await logActivity(accountId, 'Generated new backup codes', 'Success');
-		await createNotification({
-			recipient_id: accountId,
-			action: 'informative.security',
-			message: 'New backup codes were generated for your account. Your old codes are now invalid.',
-		});
+    await logActivity(accountId, "Generated new backup codes", "Success");
+    await createNotification({
+      recipient_id: accountId,
+      action: "informative.security",
+      message:
+        "New backup codes were generated for your account. Your old codes are now invalid.",
+    });
 
-		return { success: true, codes: newCodes };
-	} catch (error) {
-		await logError('database', error, `generateBackupCode:${accountId}`);
-		return { success: false, error: 'Could not generate backup codes.' };
-	}
+    return { success: true, codes: newCodes };
+  } catch (error) {
+    await logError("database", error, `generateBackupCode:${accountId}`);
+    return { success: false, error: "Could not generate backup codes." };
+  }
 }
-
 
 /**
  * Returns backup codes for the active account.
  */
 export async function getBackupCode(): Promise<BackupCodeActionResult> {
-	await requireAnyPermission404(['neup_account.security.backup_codes.view']);
+  await requireAnyPermission404(["neup_account.security.backup_codes.view"]);
 
-	const accountId = await getPersonalAccountId();
-	if (!accountId) return { success: false, error: 'User not authenticated.' };
+  const accountId = await getPersonalAccountId();
+  if (!accountId) return { success: false, error: "User not authenticated." };
 
-	try {
-		const row = await prisma.authnMethod.findFirst({
-			where: {
-				accountId,
-				type: AUTH_METHOD_BACKUP_TYPE,
-				order: 'backup',
-				status: 'active',
-			},
-			select: { detail: true },
-		});
+  try {
+    const row = await prisma.authnMethod.findFirst({
+      where: {
+        accountId,
+        type: AUTH_METHOD_BACKUP_TYPE,
+        order: "backup",
+        status: "active",
+      },
+      select: { detail: true },
+    });
 
-		return {
-			success: true,
-			codes: readBackupCodes(row?.detail),
-		};
-	} catch (error) {
-		await logError('database', error, `getBackupCode:${accountId}`);
-		return { success: false, error: 'Could not fetch backup codes.' };
-	}
+    return {
+      success: true,
+      codes: readBackupCodes(row?.detail),
+    };
+  } catch (error) {
+    await logError("database", error, `getBackupCode:${accountId}`);
+    return { success: false, error: "Could not fetch backup codes." };
+  }
 }
-
 
 /**
  * Expires a backup code by marking it as used.
  */
-export async function expireBackupCode(input: ExpireBackupCodeInput): Promise<BackupCodeActionResult> {
-	const accountId = input.accountId?.trim();
-	const code = input.code?.trim().toUpperCase();
+export async function expireBackupCode(
+  input: ExpireBackupCodeInput,
+): Promise<BackupCodeActionResult> {
+  const accountId = input.accountId?.trim();
+  const code = input.code?.trim().toUpperCase();
 
-	if (!accountId || !code) {
-		return { success: false, error: 'Missing accountId or code.' };
-	}
+  if (!accountId || !code) {
+    return { success: false, error: "Missing accountId or code." };
+  }
 
-	try {
-		if (!(await consumeBackupCode(accountId, code))) {
-			return { success: false, error: 'Backup code not found or already expired.' };
-		}
-		return { success: true, code };
-	} catch (error) {
-		await logError('database', error, `expireBackupCode:${accountId}`);
-		return { success: false, error: 'Could not expire backup code.' };
-	}
+  try {
+    if (!(await consumeBackupCode(accountId, code))) {
+      return {
+        success: false,
+        error: "Backup code not found or already expired.",
+      };
+    }
+    return { success: true, code };
+  } catch (error) {
+    await logError("database", error, `expireBackupCode:${accountId}`);
+    return { success: false, error: "Could not expire backup code." };
+  }
 }

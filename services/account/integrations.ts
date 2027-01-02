@@ -1,6 +1,6 @@
-'use server';
+"use server";
 
-import prisma from '@neup/core/database/prisma';
+import prisma from "@neup/core/database/prisma";
 
 /** Validate the application secret and return the fields needed by bridge routes. */
 export async function getBridgeApplicationCredentials(appId: string) {
@@ -17,12 +17,14 @@ export async function ensureBridgeAccountConnection(input: {
   defaultRoleId: string | null;
 }) {
   return prisma.connection.upsert({
-    where: { accountId_appId: { accountId: input.accountId, appId: input.appId } },
+    where: {
+      accountId_appId: { accountId: input.accountId, appId: input.appId },
+    },
     update: {},
     create: {
       accountId: input.accountId,
       appId: input.appId,
-      status: 'active',
+      status: "active",
       ...(input.defaultRoleId ? { roleId: input.defaultRoleId } : {}),
     },
     select: { id: true, status: true },
@@ -41,10 +43,20 @@ export async function getBridgeLookupAccount(accountId: string) {
       details: true,
       createdAt: true,
       individualProfile: {
-        select: { firstName: true, middleName: true, lastName: true, dateOfBirth: true, details: true },
+        select: {
+          firstName: true,
+          middleName: true,
+          lastName: true,
+          dateOfBirth: true,
+          details: true,
+        },
       },
       brandProfile: { select: { brandName: true } },
-      neupIds: { where: { isPrimary: true }, select: { neupId: true }, take: 1 },
+      neupIds: {
+        where: { isPrimary: true },
+        select: { neupId: true },
+        take: 1,
+      },
     },
   });
 }
@@ -58,21 +70,37 @@ export async function getBridgeLookupConnection(input: {
   if (input.connectionId) {
     return prisma.connection.findUnique({
       where: { id: input.connectionId },
-      select: { id: true, accountId: true, appId: true, status: true, connectedAt: true },
+      select: {
+        id: true,
+        accountId: true,
+        appId: true,
+        status: true,
+        connectedAt: true,
+      },
     });
   }
   if (!input.accountId) return null;
   return prisma.connection.findUnique({
-    where: { accountId_appId: { accountId: input.accountId, appId: input.appId } },
-    select: { id: true, accountId: true, appId: true, status: true, connectedAt: true },
+    where: {
+      accountId_appId: { accountId: input.accountId, appId: input.appId },
+    },
+    select: {
+      id: true,
+      accountId: true,
+      appId: true,
+      status: true,
+      connectedAt: true,
+    },
   });
 }
 
 /** Return the timestamp of the latest account session, if one exists. */
-export async function getBridgeLookupLastActive(accountId: string): Promise<string | null> {
+export async function getBridgeLookupLastActive(
+  accountId: string,
+): Promise<string | null> {
   const session = await prisma.authnSession.findFirst({
     where: { accountId },
-    orderBy: { lastLoggedIn: 'desc' },
+    orderBy: { lastLoggedIn: "desc" },
     select: { lastLoggedIn: true },
   });
   return session?.lastLoggedIn?.toISOString() ?? null;

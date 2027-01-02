@@ -1,19 +1,26 @@
-import { isIP } from 'node:net';
-import { revalidatePath } from 'next/cache';
-import { notFound } from 'next/navigation';
-import { z } from 'zod';
-import { permission } from '@neup/logica/permission';
-import { Prisma } from '@neup/core/database/prisma';
-import prisma from '@neup/core/database/prisma';
-import { getAccountSelectorContext } from '@/services/account/accountSelector';
-import { getActiveAccountId, getPersonalAccountId } from '@/services/account/verify';
-import { ACCESS_APPLICATION_VIEW_PERMISSIONS } from '@/inapp/permissions/access-view-permissions';
-import { checkPermissions } from '@/services/user';
-import { logError } from '@/services/error-logger';
-import { dispatchAccountUpdatedEvent } from '@/services/applications/account-update-events';
-import { logActivity } from '@/services/activity/log';
-import { activityAction } from '@/services/activity/format';
-import { activeAccessWhere, cleanupExpiredAccessModel, ensureAccessGrant } from '@/services/access-model';
+import { isIP } from "node:net";
+import { revalidatePath } from "next/cache";
+import { notFound } from "next/navigation";
+import { z } from "zod";
+import { permission } from "@neup/logica/permission";
+import { Prisma } from "@neup/core/database/prisma";
+import prisma from "@neup/core/database/prisma";
+import { getAccountSelectorContext } from "@/services/account/accountSelector";
+import {
+  getActiveAccountId,
+  getPersonalAccountId,
+} from "@/services/account/verify";
+import { ACCESS_APPLICATION_VIEW_PERMISSIONS } from "@/inapp/permissions/access-view-permissions";
+import { checkPermissions } from "@/services/user";
+import { logError } from "@/services/error-logger";
+import { dispatchAccountUpdatedEvent } from "@/services/applications/account-update-events";
+import { logActivity } from "@/services/activity/log";
+import { activityAction } from "@/services/activity/format";
+import {
+  activeAccessWhere,
+  cleanupExpiredAccessModel,
+  ensureAccessGrant,
+} from "@/services/access-model";
 import {
   APPLICATION_PUBLIC_MANAGED_AND_ROOT_PERMISSION_DEFINITIONS,
   APPLICATION_SYSTEM_OWNER_PERMISSION_DEFINITIONS,
@@ -37,18 +44,18 @@ import {
   getApplicationPermissionNames,
   type ApplicationPermissionBase,
   type ApplicationPermissionAudience,
-} from '@/services/applications/permission-definitions';
+} from "@/services/applications/permission-definitions";
 import {
   getRoleAccessFlags,
   isRoleDirectlyAssignable,
   roleRequestTarget,
-} from '@/services/role-scopes';
+} from "@/services/role-scopes";
 import {
   deriveLegacyRoleScopesFromPolicy,
   normalizeAuthzScopeFor,
   normalizeSingleAuthzScopeLevel,
   roleMatchesAssignmentModesPolicy,
-} from '@/services/applications/authz-scope-policy';
+} from "@/services/applications/authz-scope-policy";
 import {
   revalidateApplicationConfigRoutes,
   revalidateApplicationDetailRoutes,
@@ -56,7 +63,7 @@ import {
   revalidateApplicationLogsRoutes,
   revalidateApplicationRequestsRoutes,
   revalidateApplicationUsersRoutes,
-} from '@/services/applications/revalidate-routes';
+} from "@/services/applications/revalidate-routes";
 import {
   applicationAccessFields,
   applicationResponseFields,
@@ -69,7 +76,7 @@ import {
   type ApplicationDetailsV2,
   applicationPartyValues,
   type ApplicationParty,
-} from '@/services/applications/types';
+} from "@/services/applications/types";
 import {
   buildApplicationId,
   camelCaseApplicationIdSegment,
@@ -78,13 +85,16 @@ import {
   isValidApplicationIdSegment,
   normalizeApplicationIdSegment,
   normalizeApplicationIdPrefix,
-} from '@/services/applications/identifiers';
+} from "@/services/applications/identifiers";
 import {
   extractApplicationAuthzConfig,
   normalizeApplicationAuthzDefinitions,
   type ApplicationAuthzConfig,
-} from '@/services/applications/authz-config';
-import { extractGenderFromDetails, resolveDisplayImage } from '@/inapp/display-image';
+} from "@/services/applications/authz-config";
+import {
+  extractGenderFromDetails,
+  resolveDisplayImage,
+} from "@/inapp/display-image";
 import {
   APPLICATION_MUTATION_BASES,
   APPLICATION_VIEW_BASES,
@@ -106,7 +116,7 @@ import {
   resolveApplicationAccessForAccount,
   responseAccessSet,
   tokenFieldSet,
-} from '@/services/applications/manage-shared';
+} from "@/services/applications/manage-shared";
 import {
   canCurrentAccountClearApplicationDevLogs,
   canCurrentAccountDeleteApplication,
@@ -122,10 +132,10 @@ import {
   canCurrentAccountViewApplicationLogs,
   canCurrentAccountViewApplicationRoles,
   canCurrentAccountViewApplicationUsers,
-} from '@/services/applications/manage-permissions';
+} from "@/services/applications/manage-permissions";
 
 export async function getSilentSsoOrigins(
-  appId: string
+  appId: string,
 ): Promise<Array<{ id: string; value: string }>> {
   const accountId = await getActiveAccountId();
   if (!accountId) return [];
@@ -135,14 +145,14 @@ export async function getSilentSsoOrigins(
     if (!authorization.exists || !authorization.canView) return [];
 
     const records = await prisma.applicationBridge.findMany({
-      where: { appId, type: 'silentSsoOrigin' },
+      where: { appId, type: "silentSsoOrigin" },
       select: { id: true, value: true },
-      orderBy: { createdAt: 'asc' },
+      orderBy: { createdAt: "asc" },
     });
 
     return records;
   } catch (error) {
-    await logError('database', error, `getSilentSsoOrigins:${appId}`);
+    await logError("database", error, `getSilentSsoOrigins:${appId}`);
     return [];
   }
 }
@@ -156,39 +166,50 @@ export async function addSilentSsoOrigin(input: {
   origin: string;
 }): Promise<{ success: boolean; error?: string }> {
   const accountId = await getActiveAccountId();
-  if (!accountId) return { success: false, error: 'Not signed in.' };
+  if (!accountId) return { success: false, error: "Not signed in." };
 
   // Validate origin is a valid HTTPS URL
   let parsedOrigin: URL;
   try {
     parsedOrigin = new URL(input.origin);
   } catch {
-    return { success: false, error: 'Invalid URL.' };
+    return { success: false, error: "Invalid URL." };
   }
 
-  if (parsedOrigin.protocol !== 'https:') {
-    return { success: false, error: 'Origin must use HTTPS.' };
+  if (parsedOrigin.protocol !== "https:") {
+    return { success: false, error: "Origin must use HTTPS." };
   }
 
   // Normalize to scheme + host only
   const normalizedOrigin = parsedOrigin.origin;
-  const canUpdateConfig = await canCurrentAccountUpdateApplicationConfig(input.appId);
-  if (!canUpdateConfig) return { success: false, error: 'Permission denied.' };
+  const canUpdateConfig = await canCurrentAccountUpdateApplicationConfig(
+    input.appId,
+  );
+  if (!canUpdateConfig) return { success: false, error: "Permission denied." };
 
   try {
-    const authorization = await getApplicationAuthorization(accountId, input.appId);
-    if (!authorization.exists) return { success: false, error: 'Application not found.' };
+    const authorization = await getApplicationAuthorization(
+      accountId,
+      input.appId,
+    );
+    if (!authorization.exists)
+      return { success: false, error: "Application not found." };
 
     // Prevent duplicates
     const existing = await prisma.applicationBridge.findFirst({
-      where: { appId: input.appId, type: 'silentSsoOrigin', value: normalizedOrigin },
+      where: {
+        appId: input.appId,
+        type: "silentSsoOrigin",
+        value: normalizedOrigin,
+      },
     });
-    if (existing) return { success: false, error: 'This origin is already registered.' };
+    if (existing)
+      return { success: false, error: "This origin is already registered." };
 
     await prisma.applicationBridge.create({
       data: {
         appId: input.appId,
-        type: 'silentSsoOrigin',
+        type: "silentSsoOrigin",
         value: normalizedOrigin,
       },
     });
@@ -196,8 +217,8 @@ export async function addSilentSsoOrigin(input: {
     revalidateApplicationDetailRoutes(input.appId);
     return { success: true };
   } catch (error) {
-    await logError('database', error, `addSilentSsoOrigin:${input.appId}`);
-    return { success: false, error: 'Failed to add origin.' };
+    await logError("database", error, `addSilentSsoOrigin:${input.appId}`);
+    return { success: false, error: "Failed to add origin." };
   }
 }
 
@@ -209,24 +230,34 @@ export async function removeSilentSsoOrigin(input: {
   bridgeId: string;
 }): Promise<{ success: boolean; error?: string }> {
   const accountId = await getActiveAccountId();
-  if (!accountId) return { success: false, error: 'Not signed in.' };
+  if (!accountId) return { success: false, error: "Not signed in." };
 
-  const canUpdateConfig = await canCurrentAccountUpdateApplicationConfig(input.appId);
-  if (!canUpdateConfig) return { success: false, error: 'Permission denied.' };
+  const canUpdateConfig = await canCurrentAccountUpdateApplicationConfig(
+    input.appId,
+  );
+  if (!canUpdateConfig) return { success: false, error: "Permission denied." };
 
   try {
-    const authorization = await getApplicationAuthorization(accountId, input.appId);
-    if (!authorization.exists) return { success: false, error: 'Application not found.' };
+    const authorization = await getApplicationAuthorization(
+      accountId,
+      input.appId,
+    );
+    if (!authorization.exists)
+      return { success: false, error: "Application not found." };
 
     await prisma.applicationBridge.deleteMany({
-      where: { id: input.bridgeId, appId: input.appId, type: 'silentSsoOrigin' },
+      where: {
+        id: input.bridgeId,
+        appId: input.appId,
+        type: "silentSsoOrigin",
+      },
     });
 
     revalidateApplicationDetailRoutes(input.appId);
     return { success: true };
   } catch (error) {
-    await logError('database', error, `removeSilentSsoOrigin:${input.appId}`);
-    return { success: false, error: 'Failed to remove origin.' };
+    await logError("database", error, `removeSilentSsoOrigin:${input.appId}`);
+    return { success: false, error: "Failed to remove origin." };
   }
 }
 
@@ -246,29 +277,36 @@ export async function addServerIp(input: {
   ip: string;
 }): Promise<{ success: boolean; error?: string }> {
   const accountId = await getActiveAccountId();
-  if (!accountId) return { success: false, error: 'Not signed in.' };
+  if (!accountId) return { success: false, error: "Not signed in." };
 
   const normalizedIp = input.ip.trim().toLowerCase();
   if (!normalizedIp || !isValidIpAddress(normalizedIp)) {
-    return { success: false, error: 'Invalid IP address.' };
+    return { success: false, error: "Invalid IP address." };
   }
 
-  const canUpdateConfig = await canCurrentAccountUpdateApplicationConfig(input.appId);
-  if (!canUpdateConfig) return { success: false, error: 'Permission denied.' };
+  const canUpdateConfig = await canCurrentAccountUpdateApplicationConfig(
+    input.appId,
+  );
+  if (!canUpdateConfig) return { success: false, error: "Permission denied." };
 
   try {
-    const authorization = await getApplicationAuthorization(accountId, input.appId);
-    if (!authorization.exists) return { success: false, error: 'Application not found.' };
+    const authorization = await getApplicationAuthorization(
+      accountId,
+      input.appId,
+    );
+    if (!authorization.exists)
+      return { success: false, error: "Application not found." };
 
     const existing = await prisma.applicationBridge.findFirst({
-      where: { appId: input.appId, type: 'serverIp', value: normalizedIp },
+      where: { appId: input.appId, type: "serverIp", value: normalizedIp },
     });
-    if (existing) return { success: false, error: 'This IP is already registered.' };
+    if (existing)
+      return { success: false, error: "This IP is already registered." };
 
     await prisma.applicationBridge.create({
       data: {
         appId: input.appId,
-        type: 'serverIp',
+        type: "serverIp",
         value: normalizedIp,
       },
     });
@@ -276,8 +314,8 @@ export async function addServerIp(input: {
     revalidateApplicationConfigRoutes(input.appId);
     return { success: true };
   } catch (error) {
-    await logError('database', error, `addServerIp:${input.appId}`);
-    return { success: false, error: 'Failed to add server IP.' };
+    await logError("database", error, `addServerIp:${input.appId}`);
+    return { success: false, error: "Failed to add server IP." };
   }
 }
 
@@ -289,23 +327,29 @@ export async function removeServerIp(input: {
   bridgeId: string;
 }): Promise<{ success: boolean; error?: string }> {
   const accountId = await getActiveAccountId();
-  if (!accountId) return { success: false, error: 'Not signed in.' };
+  if (!accountId) return { success: false, error: "Not signed in." };
 
-  const canUpdateConfig = await canCurrentAccountUpdateApplicationConfig(input.appId);
-  if (!canUpdateConfig) return { success: false, error: 'Permission denied.' };
+  const canUpdateConfig = await canCurrentAccountUpdateApplicationConfig(
+    input.appId,
+  );
+  if (!canUpdateConfig) return { success: false, error: "Permission denied." };
 
   try {
-    const authorization = await getApplicationAuthorization(accountId, input.appId);
-    if (!authorization.exists) return { success: false, error: 'Application not found.' };
+    const authorization = await getApplicationAuthorization(
+      accountId,
+      input.appId,
+    );
+    if (!authorization.exists)
+      return { success: false, error: "Application not found." };
 
     await prisma.applicationBridge.deleteMany({
-      where: { id: input.bridgeId, appId: input.appId, type: 'serverIp' },
+      where: { id: input.bridgeId, appId: input.appId, type: "serverIp" },
     });
 
     revalidateApplicationConfigRoutes(input.appId);
     return { success: true };
   } catch (error) {
-    await logError('database', error, `removeServerIp:${input.appId}`);
-    return { success: false, error: 'Failed to remove server IP.' };
+    await logError("database", error, `removeServerIp:${input.appId}`);
+    return { success: false, error: "Failed to remove server IP." };
   }
 }

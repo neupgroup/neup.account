@@ -1,20 +1,24 @@
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
-import { z } from 'zod';
-import { permission } from '@neup/logica/permission';
-import { getCurrentAccountPermission } from '@/services/user';
-import { getWorkingProfile } from '@/services/account/access-profile-context';
-import { hasAnyPermission } from '@/inapp/permissions/profile-permissions';
-import { logError } from '@/services/error-logger';
-import { SYSTEM_CONFIG_KEYS, readSystemConfigData, writeSystemConfigData } from '@/services/manage/site/system-config';
+import { revalidatePath } from "next/cache";
+import { z } from "zod";
+import { permission } from "@neup/logica/permission";
+import { getCurrentAccountPermission } from "@/services/user";
+import { getWorkingProfile } from "@/services/account/access-profile-context";
+import { hasAnyPermission } from "@/inapp/permissions/profile-permissions";
+import { logError } from "@/services/error-logger";
+import {
+  SYSTEM_CONFIG_KEYS,
+  readSystemConfigData,
+  writeSystemConfigData,
+} from "@/services/manage/site/system-config";
 
 const optionalText = z
   .string()
   .trim()
-  .max(300, 'Value is too long.')
+  .max(300, "Value is too long.")
   .optional()
-  .or(z.literal(''))
+  .or(z.literal(""))
   .transform((value) => (value ? value : undefined));
 
 const paymentSettingsSchema = z.object({
@@ -27,17 +31,17 @@ const paymentSettingsSchema = z.object({
     .string()
     .trim()
     .optional()
-    .or(z.literal(''))
+    .or(z.literal(""))
     .transform((value) => (value ? value : undefined))
     .refine((value) => !value || /^https?:\/\//.test(value), {
-      message: 'QR Code URL must start with http:// or https://',
+      message: "QR Code URL must start with http:// or https://",
     }),
   notes: z
     .string()
     .trim()
-    .max(1200, 'Notes can be at most 1200 characters.')
+    .max(1200, "Notes can be at most 1200 characters.")
     .optional()
-    .or(z.literal(''))
+    .or(z.literal(""))
     .transform((value) => (value ? value : undefined)),
 });
 
@@ -57,14 +61,19 @@ const defaultPaymentSettings: PaymentSettings = {
 };
 
 const servicePermissions = [
-  permission('root.payment_config.view', 'for_individual', 'service'),
+  permission("root.payment_config.view", "for_individual", "service"),
 ];
 
 /** Checks payment configuration access against the authenticated working profile. */
-async function hasWorkingProfilePermission(workingProfile: string | undefined, requiredPermission: string): Promise<boolean> {
+async function hasWorkingProfilePermission(
+  workingProfile: string | undefined,
+  requiredPermission: string,
+): Promise<boolean> {
   const accountId = await getWorkingProfile(workingProfile);
   if (!accountId) return false;
-  return hasAnyPermission(await getCurrentAccountPermission(accountId), [requiredPermission]);
+  return hasAnyPermission(await getCurrentAccountPermission(accountId), [
+    requiredPermission,
+  ]);
 }
 
 /**
@@ -91,7 +100,10 @@ async function hasWorkingProfilePermission(workingProfile: string | undefined, r
 /**
  * Function getPaymentSettings.
  */
-export async function getPaymentSettings(options?: { requirePermission?: boolean; workingProfile?: string }): Promise<PaymentSettings> {
+export async function getPaymentSettings(options?: {
+  requirePermission?: boolean;
+  workingProfile?: string;
+}): Promise<PaymentSettings> {
   /**
    * ::neup.documentation::manage-site-payments-get-settings
    * ::function getPaymentSettings(options)
@@ -114,12 +126,18 @@ export async function getPaymentSettings(options?: { requirePermission?: boolean
    */
   const requirePermission = options?.requirePermission ?? true;
   if (requirePermission) {
-    const canView = await hasWorkingProfilePermission(options?.workingProfile, 'root.payment_config.view');
+    const canView = await hasWorkingProfilePermission(
+      options?.workingProfile,
+      "root.payment_config.view",
+    );
     if (!canView) return defaultPaymentSettings;
   }
 
   try {
-    const data = await readSystemConfigData(SYSTEM_CONFIG_KEYS.payments, defaultPaymentSettings);
+    const data = await readSystemConfigData(
+      SYSTEM_CONFIG_KEYS.payments,
+      defaultPaymentSettings,
+    );
     const parsed = paymentSettingsSchema.safeParse(data);
     if (!parsed.success) {
       return defaultPaymentSettings;
@@ -127,11 +145,10 @@ export async function getPaymentSettings(options?: { requirePermission?: boolean
 
     return parsed.data;
   } catch (error) {
-    await logError('database', error, 'getPaymentSettings');
+    await logError("database", error, "getPaymentSettings");
     return defaultPaymentSettings;
   }
 }
-
 
 /**
  * Function updatePaymentSettings.
@@ -160,9 +177,12 @@ export async function updatePaymentSettings(
    *
    * ::end
    */
-  const canEdit = await hasWorkingProfilePermission(workingProfile, 'root.payment_config.view');
+  const canEdit = await hasWorkingProfilePermission(
+    workingProfile,
+    "root.payment_config.view",
+  );
   if (!canEdit) {
-    return { success: false, error: 'Permission denied.' };
+    return { success: false, error: "Permission denied." };
   }
 
   const validation = paymentSettingsSchema.safeParse(
@@ -170,29 +190,33 @@ export async function updatePaymentSettings(
   );
 
   if (!validation.success) {
-    const firstError = validation.error.errors[0]?.message || 'Invalid payment settings.';
+    const firstError =
+      validation.error.errors[0]?.message || "Invalid payment settings.";
     return { success: false, error: firstError };
   }
 
   try {
-    const paymentWrite = await writeSystemConfigData(SYSTEM_CONFIG_KEYS.payments, validation.data);
+    const paymentWrite = await writeSystemConfigData(
+      SYSTEM_CONFIG_KEYS.payments,
+      validation.data,
+    );
     if (!paymentWrite) {
-      return { success: false, error: 'Failed to save payment settings.' };
+      return { success: false, error: "Failed to save payment settings." };
     }
 
-    revalidatePath('/manage/config');
-    revalidatePath('/config');
-    revalidatePath('/config/payments');
-    revalidatePath('/site/config');
-    revalidatePath('/site/config/payments');
-    revalidatePath('/payment/neup.pro');
+    revalidatePath("/manage/config");
+    revalidatePath("/config");
+    revalidatePath("/config/payments");
+    revalidatePath("/site/config");
+    revalidatePath("/site/config/payments");
+    revalidatePath("/payment/neup.pro");
 
     return {
       success: true,
       data: validation.data,
     };
   } catch (error) {
-    await logError('database', error, 'updatePaymentSettings');
-    return { success: false, error: 'Failed to save payment settings.' };
+    await logError("database", error, "updatePaymentSettings");
+    return { success: false, error: "Failed to save payment settings." };
   }
 }

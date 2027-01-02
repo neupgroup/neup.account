@@ -1,14 +1,13 @@
+"use server";
 
-'use server';
-
-import { permission } from '@neup/logica/permission';
-import { logError } from '@/services/error-logger';
-import { checkPermissions } from '@/services/user';
-import prisma from '@neup/core/database/prisma';
+import { permission } from "@neup/logica/permission";
+import { logError } from "@/services/error-logger";
+import { checkPermissions } from "@/services/user";
+import prisma from "@neup/core/database/prisma";
 
 const servicePermissions = [
-    permission('root.account.search', 'for_individual', 'service'),
-    permission('root.permission.view', 'for_individual', 'service'),
+  permission("root.account.search", "for_individual", "service"),
+  permission("root.permission.view", "for_individual", "service"),
 ];
 
 /**
@@ -32,123 +31,122 @@ const servicePermissions = [
  * ::end
  */
 export type SearchResult = {
-    id: string;
-    type: 'user' | 'permission';
-    target: string;
-    title: string;
-    description: string;
+  id: string;
+  type: "user" | "permission";
+  target: string;
+  title: string;
+  description: string;
 };
-
 
 // A very basic search function. In a real-world scenario,
 // you would use a dedicated search service like Algolia, Typesense, or Elasticsearch.
 export async function searchAll(query: string): Promise<SearchResult[]> {
-    /**
-     * ::neup.documentation::search-service-search-all
-     * ::function searchAll(query)
-     *
-     * Searches supported manage entities for the supplied query string.
-     *
-     * ::public
-     *
-     * Results can include users and permissions, depending on the caller's permissions.
-     *
-     * ::public end
-     *
-     * ::private
-     *
-     * User search combines display-name matches and NeupID matches; permission search scans `permission` rows for the `neup.account` app.
-     *
-     * ::private end
-     *
-     * ::end
-     */
-    const lowercasedQuery = query.toLowerCase();
-    const results: SearchResult[] = [];
+  /**
+   * ::neup.documentation::search-service-search-all
+   * ::function searchAll(query)
+   *
+   * Searches supported manage entities for the supplied query string.
+   *
+   * ::public
+   *
+   * Results can include users and permissions, depending on the caller's permissions.
+   *
+   * ::public end
+   *
+   * ::private
+   *
+   * User search combines display-name matches and NeupID matches; permission search scans `permission` rows for the `neup.account` app.
+   *
+   * ::private end
+   *
+   * ::end
+   */
+  const lowercasedQuery = query.toLowerCase();
+  const results: SearchResult[] = [];
 
-    // Search Users
-    const canSearchUsers = await checkPermissions(['root.account.search']);
-    if (canSearchUsers) {
-        try {
-            const accountsByName = await prisma.account.findMany({
-                where: {
-                    displayName: { contains: lowercasedQuery, mode: 'insensitive' },
-                },
-                select: { id: true, displayName: true },
-                take: 100,
-            });
+  // Search Users
+  const canSearchUsers = await checkPermissions(["root.account.search"]);
+  if (canSearchUsers) {
+    try {
+      const accountsByName = await prisma.account.findMany({
+        where: {
+          displayName: { contains: lowercasedQuery, mode: "insensitive" },
+        },
+        select: { id: true, displayName: true },
+        take: 100,
+      });
 
-            const neupIds = await prisma.neupId.findMany({
-                where: { id: { contains: lowercasedQuery, mode: 'insensitive' } },
-                select: { id: true, accountId: true },
-                take: 100,
-            });
+      const neupIds = await prisma.neupId.findMany({
+        where: { id: { contains: lowercasedQuery, mode: "insensitive" } },
+        select: { id: true, accountId: true },
+        take: 100,
+      });
 
-            const accountIdToNeupId = new Map<string, string>();
-            for (const n of neupIds) accountIdToNeupId.set(n.accountId, n.id);
+      const accountIdToNeupId = new Map<string, string>();
+      for (const n of neupIds) accountIdToNeupId.set(n.accountId, n.id);
 
-            const seenAccounts = new Set<string>();
+      const seenAccounts = new Set<string>();
 
-            for (const acc of accountsByName) {
-                const displayName = acc.displayName || '';
-                const neupId = accountIdToNeupId.get(acc.id) || '';
-                seenAccounts.add(acc.id);
-                results.push({
-                    id: `user-${acc.id}`,
-                    type: 'user',
-                    target: acc.id,
-                    title: displayName || `@${neupId}`,
-                    description: neupId ? `@${neupId}` : '',
-                });
-            }
+      for (const acc of accountsByName) {
+        const displayName = acc.displayName || "";
+        const neupId = accountIdToNeupId.get(acc.id) || "";
+        seenAccounts.add(acc.id);
+        results.push({
+          id: `user-${acc.id}`,
+          type: "user",
+          target: acc.id,
+          title: displayName || `@${neupId}`,
+          description: neupId ? `@${neupId}` : "",
+        });
+      }
 
-            for (const n of neupIds) {
-                if (seenAccounts.has(n.accountId)) continue;
-                const acc = await prisma.account.findUnique({
-                    where: { id: n.accountId },
-                    select: { id: true, displayName: true },
-                });
-                if (!acc) continue;
-                const displayName = acc.displayName || '';
-                results.push({
-                    id: `user-${acc.id}`,
-                    type: 'user',
-                    target: acc.id,
-                    title: displayName || `@${n.id}`,
-                    description: `@${n.id}`,
-                });
-            }
-        } catch (error) {
-            await logError('database', error, 'searchAll:users');
-        }
+      for (const n of neupIds) {
+        if (seenAccounts.has(n.accountId)) continue;
+        const acc = await prisma.account.findUnique({
+          where: { id: n.accountId },
+          select: { id: true, displayName: true },
+        });
+        if (!acc) continue;
+        const displayName = acc.displayName || "";
+        results.push({
+          id: `user-${acc.id}`,
+          type: "user",
+          target: acc.id,
+          title: displayName || `@${n.id}`,
+          description: `@${n.id}`,
+        });
+      }
+    } catch (error) {
+      await logError("database", error, "searchAll:users");
     }
+  }
 
-    // Search Permissions
-    const canSearchPermissions = await checkPermissions(['root.permission.view']);
-    if (canSearchPermissions) {
-        try {
-            const permissions = await prisma.permission.findMany({
-                where: {
-                    appId: 'neup.account',
-                    name: { contains: lowercasedQuery, mode: 'insensitive' },
-                },
-                select: { name: true, tag: true },
-                take: 50,
-            });
+  // Search Permissions
+  const canSearchPermissions = await checkPermissions(["root.permission.view"]);
+  if (canSearchPermissions) {
+    try {
+      const permissions = await prisma.permission.findMany({
+        where: {
+          appId: "neup.account",
+          name: { contains: lowercasedQuery, mode: "insensitive" },
+        },
+        select: { name: true, tag: true },
+        take: 50,
+      });
 
-            for (const cap of permissions) {
-                results.push({
-                    id: `permission-${cap.name}`,
-                    type: 'permission',
-                    target: cap.name,
-                    title: cap.name,
-                    description: cap.tag === null ? '' : JSON.stringify(cap.tag),
-                });
-            }
-        } catch (error) {
-            await logError('database', error, 'searchAll:permissions');
-        }
+      for (const cap of permissions) {
+        results.push({
+          id: `permission-${cap.name}`,
+          type: "permission",
+          target: cap.name,
+          title: cap.name,
+          description: cap.tag === null ? "" : JSON.stringify(cap.tag),
+        });
+      }
+    } catch (error) {
+      await logError("database", error, "searchAll:permissions");
     }
-    
-    return results;
+  }
+
+  return results;
 }

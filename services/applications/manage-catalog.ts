@@ -1,19 +1,26 @@
-import { isIP } from 'node:net';
-import { revalidatePath } from 'next/cache';
-import { notFound } from 'next/navigation';
-import { z } from 'zod';
-import { permission } from '@neup/logica/permission';
-import { Prisma } from '@neup/core/database/prisma';
-import prisma from '@neup/core/database/prisma';
-import { getAccountSelectorContext } from '@/services/account/accountSelector';
-import { getActiveAccountId, getPersonalAccountId } from '@/services/account/verify';
-import { ACCESS_APPLICATION_VIEW_PERMISSIONS } from '@/inapp/permissions/access-view-permissions';
-import { checkPermissions } from '@/services/user';
-import { logError } from '@/services/error-logger';
-import { dispatchAccountUpdatedEvent } from '@/services/applications/account-update-events';
-import { logActivity } from '@/services/activity/log';
-import { activityAction } from '@/services/activity/format';
-import { activeAccessWhere, cleanupExpiredAccessModel, ensureAccessGrant } from '@/services/access-model';
+import { isIP } from "node:net";
+import { revalidatePath } from "next/cache";
+import { notFound } from "next/navigation";
+import { z } from "zod";
+import { permission } from "@neup/logica/permission";
+import { Prisma } from "@neup/core/database/prisma";
+import prisma from "@neup/core/database/prisma";
+import { getAccountSelectorContext } from "@/services/account/accountSelector";
+import {
+  getActiveAccountId,
+  getPersonalAccountId,
+} from "@/services/account/verify";
+import { ACCESS_APPLICATION_VIEW_PERMISSIONS } from "@/inapp/permissions/access-view-permissions";
+import { checkPermissions } from "@/services/user";
+import { logError } from "@/services/error-logger";
+import { dispatchAccountUpdatedEvent } from "@/services/applications/account-update-events";
+import { logActivity } from "@/services/activity/log";
+import { activityAction } from "@/services/activity/format";
+import {
+  activeAccessWhere,
+  cleanupExpiredAccessModel,
+  ensureAccessGrant,
+} from "@/services/access-model";
 import {
   APPLICATION_PUBLIC_MANAGED_AND_ROOT_PERMISSION_DEFINITIONS,
   APPLICATION_SYSTEM_OWNER_PERMISSION_DEFINITIONS,
@@ -37,18 +44,18 @@ import {
   getApplicationPermissionNames,
   type ApplicationPermissionBase,
   type ApplicationPermissionAudience,
-} from '@/services/applications/permission-definitions';
+} from "@/services/applications/permission-definitions";
 import {
   getRoleAccessFlags,
   isRoleDirectlyAssignable,
   roleRequestTarget,
-} from '@/services/role-scopes';
+} from "@/services/role-scopes";
 import {
   deriveLegacyRoleScopesFromPolicy,
   normalizeAuthzScopeFor,
   normalizeSingleAuthzScopeLevel,
   roleMatchesAssignmentModesPolicy,
-} from '@/services/applications/authz-scope-policy';
+} from "@/services/applications/authz-scope-policy";
 import {
   revalidateApplicationConfigRoutes,
   revalidateApplicationDetailRoutes,
@@ -56,7 +63,7 @@ import {
   revalidateApplicationLogsRoutes,
   revalidateApplicationRequestsRoutes,
   revalidateApplicationUsersRoutes,
-} from '@/services/applications/revalidate-routes';
+} from "@/services/applications/revalidate-routes";
 import {
   applicationAccessFields,
   applicationResponseFields,
@@ -69,7 +76,7 @@ import {
   type ApplicationDetailsV2,
   applicationPartyValues,
   type ApplicationParty,
-} from '@/services/applications/types';
+} from "@/services/applications/types";
 import {
   buildApplicationId,
   camelCaseApplicationIdSegment,
@@ -78,13 +85,16 @@ import {
   isValidApplicationIdSegment,
   normalizeApplicationIdSegment,
   normalizeApplicationIdPrefix,
-} from '@/services/applications/identifiers';
+} from "@/services/applications/identifiers";
 import {
   extractApplicationAuthzConfig,
   normalizeApplicationAuthzDefinitions,
   type ApplicationAuthzConfig,
-} from '@/services/applications/authz-config';
-import { extractGenderFromDetails, resolveDisplayImage } from '@/inapp/display-image';
+} from "@/services/applications/authz-config";
+import {
+  extractGenderFromDetails,
+  resolveDisplayImage,
+} from "@/inapp/display-image";
 import {
   APPLICATION_MUTATION_BASES,
   APPLICATION_VIEW_BASES,
@@ -106,42 +116,46 @@ import {
   resolveApplicationAccessForAccount,
   responseAccessSet,
   tokenFieldSet,
-} from '@/services/applications/manage-shared';
+} from "@/services/applications/manage-shared";
 
 export async function getApps(searchQuery?: string): Promise<Application[]> {
-    try {
-        const apps = await prisma.application.findMany({
-            where: searchQuery ? {
-                OR: [
-                    { name: { contains: searchQuery, mode: 'insensitive' } },
-                    { id: { contains: searchQuery, mode: 'insensitive' } },
-                    { description: { contains: searchQuery, mode: 'insensitive' } },
-                ],
-            } : {},
-            orderBy: { createdAt: 'desc' }
-        });
+  try {
+    const apps = await prisma.application.findMany({
+      where: searchQuery
+        ? {
+            OR: [
+              { name: { contains: searchQuery, mode: "insensitive" } },
+              { id: { contains: searchQuery, mode: "insensitive" } },
+              { description: { contains: searchQuery, mode: "insensitive" } },
+            ],
+          }
+        : {},
+      orderBy: { createdAt: "desc" },
+    });
 
-        return apps.map(app => {
-            const { appSecret, ...data } = app;
-            return { ...data } as unknown as Application;
-        });
-    } catch (error) {
-        await logError('database', error, 'getApps');
-        return [];
-    }
+    return apps.map((app) => {
+      const { appSecret, ...data } = app;
+      return { ...data } as unknown as Application;
+    });
+  } catch (error) {
+    await logError("database", error, "getApps");
+    return [];
+  }
 }
 
 // Returns a single application by ID, stripping the secret key.
-export async function getAppDetails(appId: string): Promise<Application | null> {
-    try {
-        const app = await prisma.application.findUnique({ where: { id: appId } });
-        if (app) {
-            const { appSecret, ...data } = app;
-            return { ...data } as unknown as Application;
-        }
-        return null;
-    } catch (error) {
-        await logError('database', error, `getApplicationDetails: ${appId}`);
-        return null;
+export async function getAppDetails(
+  appId: string,
+): Promise<Application | null> {
+  try {
+    const app = await prisma.application.findUnique({ where: { id: appId } });
+    if (app) {
+      const { appSecret, ...data } = app;
+      return { ...data } as unknown as Application;
     }
+    return null;
+  } catch (error) {
+    await logError("database", error, `getApplicationDetails: ${appId}`);
+    return null;
+  }
 }

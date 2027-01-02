@@ -1,9 +1,18 @@
-import prisma from '@neup/core/database/prisma';
-import type { Prisma } from '@/prisma/client';
+import prisma from "@neup/core/database/prisma";
+import type { Prisma } from "@/prisma/client";
 
 export type NotificationTargetResolution =
   | { ok: true; applicationId: string; accountId: string | null; party: number }
-  | { ok: false; reason: 'target_conflict' | 'credentials_required' | 'connection_missing' | 'invalid_credentials' | 'application_inactive' | 'target_mismatch' };
+  | {
+      ok: false;
+      reason:
+        | "target_conflict"
+        | "credentials_required"
+        | "connection_missing"
+        | "invalid_credentials"
+        | "application_inactive"
+        | "target_mismatch";
+    };
 
 /** Resolves an application credential and optional account/connection target. */
 export async function resolveNotificationTarget(input: {
@@ -12,8 +21,10 @@ export async function resolveNotificationTarget(input: {
   accountId: string | null;
   connectionId: string | null;
 }): Promise<NotificationTargetResolution> {
-  if (input.accountId && input.connectionId) return { ok: false, reason: 'target_conflict' };
-  if (!input.applicationId || !input.appSecret) return { ok: false, reason: 'credentials_required' };
+  if (input.accountId && input.connectionId)
+    return { ok: false, reason: "target_conflict" };
+  if (!input.applicationId || !input.appSecret)
+    return { ok: false, reason: "credentials_required" };
 
   if (input.connectionId) {
     const connection = await prisma.connection.findUnique({
@@ -24,24 +35,43 @@ export async function resolveNotificationTarget(input: {
         application: { select: { appSecret: true, status: true, party: true } },
       },
     });
-    if (!connection) return { ok: false, reason: 'connection_missing' };
-    if (connection.appId !== input.applicationId || connection.application.appSecret !== input.appSecret) {
-      return { ok: false, reason: 'invalid_credentials' };
+    if (!connection) return { ok: false, reason: "connection_missing" };
+    if (
+      connection.appId !== input.applicationId ||
+      connection.application.appSecret !== input.appSecret
+    ) {
+      return { ok: false, reason: "invalid_credentials" };
     }
-    if (connection.application.status === 'blocked' || connection.application.status === 'rejected') {
-      return { ok: false, reason: 'application_inactive' };
+    if (
+      connection.application.status === "blocked" ||
+      connection.application.status === "rejected"
+    ) {
+      return { ok: false, reason: "application_inactive" };
     }
-    if (input.accountId && input.accountId !== connection.accountId) return { ok: false, reason: 'target_mismatch' };
-    return { ok: true, applicationId: connection.appId, accountId: connection.accountId, party: connection.application.party };
+    if (input.accountId && input.accountId !== connection.accountId)
+      return { ok: false, reason: "target_mismatch" };
+    return {
+      ok: true,
+      applicationId: connection.appId,
+      accountId: connection.accountId,
+      party: connection.application.party,
+    };
   }
 
   const application = await prisma.application.findUnique({
     where: { id: input.applicationId },
     select: { id: true, appSecret: true, status: true, party: true },
   });
-  if (!application || application.appSecret !== input.appSecret) return { ok: false, reason: 'invalid_credentials' };
-  if (application.status === 'blocked' || application.status === 'rejected') return { ok: false, reason: 'application_inactive' };
-  return { ok: true, applicationId: application.id, accountId: input.accountId, party: application.party };
+  if (!application || application.appSecret !== input.appSecret)
+    return { ok: false, reason: "invalid_credentials" };
+  if (application.status === "blocked" || application.status === "rejected")
+    return { ok: false, reason: "application_inactive" };
+  return {
+    ok: true,
+    applicationId: application.id,
+    accountId: input.accountId,
+    party: application.party,
+  };
 }
 
 /** Shared persistence operations for user and application notification flows. */
@@ -55,16 +85,20 @@ export async function listNotificationRows(input: {
   return prisma.notification.findMany({
     where: {
       ...(input.accountId ? { accountId: input.accountId } : {}),
-      ...(input.applicationId !== undefined && !input.wildcard ? { applicationId: input.applicationId } : {}),
+      ...(input.applicationId !== undefined && !input.wildcard
+        ? { applicationId: input.applicationId }
+        : {}),
     },
-    orderBy: { createdAt: 'desc' },
+    orderBy: { createdAt: "desc" },
     ...(input.limit !== undefined ? { take: input.limit } : {}),
     ...(input.offset !== undefined ? { skip: input.offset } : {}),
   });
 }
 
 /** Creates a notification through the shared persistence operation. */
-export async function createNotificationRow(data: Prisma.NotificationUncheckedCreateInput) {
+export async function createNotificationRow(
+  data: Prisma.NotificationUncheckedCreateInput,
+) {
   return prisma.notification.create({ data });
 }
 
@@ -78,7 +112,9 @@ export async function findNotificationRow(input: {
     where: {
       id: input.id,
       accountId: input.accountId,
-      ...(input.applicationId !== undefined ? { applicationId: input.applicationId } : {}),
+      ...(input.applicationId !== undefined
+        ? { applicationId: input.applicationId }
+        : {}),
     },
   });
 }
@@ -93,7 +129,9 @@ export async function markNotificationRowRead(input: {
     where: {
       id: input.id,
       accountId: input.accountId,
-      ...(input.applicationId !== undefined ? { applicationId: input.applicationId } : {}),
+      ...(input.applicationId !== undefined
+        ? { applicationId: input.applicationId }
+        : {}),
     },
     data: { read: true },
   });
@@ -109,7 +147,9 @@ export async function deleteNotificationRow(input: {
     where: {
       id: input.id,
       accountId: input.accountId,
-      ...(input.applicationId !== undefined ? { applicationId: input.applicationId } : {}),
+      ...(input.applicationId !== undefined
+        ? { applicationId: input.applicationId }
+        : {}),
     },
   });
 }
@@ -123,7 +163,9 @@ export async function countNotificationRows(input: {
   return prisma.notification.count({
     where: {
       ...(input.accountId ? { accountId: input.accountId } : {}),
-      ...(input.applicationId !== undefined && !input.wildcard ? { applicationId: input.applicationId } : {}),
+      ...(input.applicationId !== undefined && !input.wildcard
+        ? { applicationId: input.applicationId }
+        : {}),
     },
   });
 }

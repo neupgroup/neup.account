@@ -19,8 +19,8 @@ The result is cached per server process because the schema support only changes 
 ::end
 */
 
-import { Prisma } from '@neup/core/database/prisma';
-import prisma from '@neup/core/database/prisma';
+import { Prisma } from "@neup/core/database/prisma";
+import prisma from "@neup/core/database/prisma";
 
 export type AuthzScopePolicyColumnSupport = {
   permission: boolean;
@@ -28,7 +28,8 @@ export type AuthzScopePolicyColumnSupport = {
   rolePermissionMap: boolean;
 };
 
-let authzScopePolicyColumnSupportPromise: Promise<AuthzScopePolicyColumnSupport> | null = null;
+let authzScopePolicyColumnSupportPromise: Promise<AuthzScopePolicyColumnSupport> | null =
+  null;
 
 function hasColumns(
   rows: Array<{ table_name: string; column_name: string }>,
@@ -36,12 +37,16 @@ function hasColumns(
   columnNames: string[],
 ): boolean {
   return columnNames.every((columnName) =>
-    rows.some((row) => row.table_name === tableName && row.column_name === columnName),
+    rows.some(
+      (row) => row.table_name === tableName && row.column_name === columnName,
+    ),
   );
 }
 
 async function loadAuthzScopePolicyColumnSupport(): Promise<AuthzScopePolicyColumnSupport> {
-  const rows = await prisma.$queryRaw<Array<{ table_name: string; column_name: string }>>(Prisma.sql`
+  const rows = await prisma.$queryRaw<
+    Array<{ table_name: string; column_name: string }>
+  >(Prisma.sql`
     SELECT table_name, column_name
     FROM information_schema.columns
     WHERE table_schema = 'public'
@@ -53,9 +58,12 @@ async function loadAuthzScopePolicyColumnSupport(): Promise<AuthzScopePolicyColu
   `);
 
   return {
-    permission: hasColumns(rows, 'permissions', ['scope_for', 'scope_level']),
-    role: hasColumns(rows, 'roles', ['scope_for', 'scope_level']),
-    rolePermissionMap: hasColumns(rows, 'role_permissions', ['scope_for', 'scope_level']),
+    permission: hasColumns(rows, "permissions", ["scope_for", "scope_level"]),
+    role: hasColumns(rows, "roles", ["scope_for", "scope_level"]),
+    rolePermissionMap: hasColumns(rows, "role_permissions", [
+      "scope_for",
+      "scope_level",
+    ]),
   };
 }
 
@@ -66,13 +74,15 @@ export async function getAuthzScopePolicyColumnSupport(): Promise<AuthzScopePoli
 
 export function isMissingAuthzScopePolicyColumnError(error: unknown): boolean {
   if (!(error instanceof Prisma.PrismaClientKnownRequestError)) return false;
-  if (error.code !== 'P2022') return false;
+  if (error.code !== "P2022") return false;
 
-  const column = typeof error.meta?.column === 'string' ? error.meta.column : '';
-  if (column === 'scope_for' || column === 'scope_level') return true;
+  const column =
+    typeof error.meta?.column === "string" ? error.meta.column : "";
+  if (column === "scope_for" || column === "scope_level") return true;
 
-  return typeof error.message === 'string' && (
-    error.message.includes('scope_for')
-    || error.message.includes('scope_level')
+  return (
+    typeof error.message === "string" &&
+    (error.message.includes("scope_for") ||
+      error.message.includes("scope_level"))
   );
 }

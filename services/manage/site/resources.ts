@@ -1,27 +1,32 @@
-'use server';
+"use server";
 
-import { permission } from '@neup/logica/permission';
-import { z } from 'zod';
-import { revalidatePath } from 'next/cache';
-import prisma from '@neup/core/database/prisma';
-import { getCurrentAccountPermission } from '@/services/user';
-import { getWorkingProfile } from '@/services/account/access-profile-context';
-import { hasAnyPermission } from '@/inapp/permissions/profile-permissions';
-import { getPersonalAccountId } from '@/services/account/verify';
-import { logError } from '@/services/error-logger';
+import { permission } from "@neup/logica/permission";
+import { z } from "zod";
+import { revalidatePath } from "next/cache";
+import prisma from "@neup/core/database/prisma";
+import { getCurrentAccountPermission } from "@/services/user";
+import { getWorkingProfile } from "@/services/account/access-profile-context";
+import { hasAnyPermission } from "@/inapp/permissions/profile-permissions";
+import { getPersonalAccountId } from "@/services/account/verify";
+import { logError } from "@/services/error-logger";
 
 const servicePermissions = [
-  permission('root.display_images.view', 'for_individual', 'service'),
-  permission('root.display_images.add', 'for_individual', 'service'),
-  permission('root.display_images.delete', 'for_individual', 'service'),
-  permission('root.display_images.update', 'for_individual', 'service'),
+  permission("root.display_images.view", "for_individual", "service"),
+  permission("root.display_images.add", "for_individual", "service"),
+  permission("root.display_images.delete", "for_individual", "service"),
+  permission("root.display_images.update", "for_individual", "service"),
 ];
 
 /** Checks a display-image capability against the authenticated working profile. */
-async function hasWorkingProfilePermission(workingProfile: string | undefined, requiredPermission: string): Promise<boolean> {
+async function hasWorkingProfilePermission(
+  workingProfile: string | undefined,
+  requiredPermission: string,
+): Promise<boolean> {
   const accountId = await getWorkingProfile(workingProfile);
   if (!accountId) return false;
-  return hasAnyPermission(await getCurrentAccountPermission(accountId), [requiredPermission]);
+  return hasAnyPermission(await getCurrentAccountPermission(accountId), [
+    requiredPermission,
+  ]);
 }
 
 /**
@@ -45,32 +50,37 @@ async function hasWorkingProfilePermission(workingProfile: string | undefined, r
  * ::end
  */
 const RESOURCE_TYPES = [
-  'display_image',
-  'displayImage_publicMale',
-  'displayImage_publicFemale',
-  'coverImage',
-  'kyc_document',
+  "display_image",
+  "displayImage_publicMale",
+  "displayImage_publicFemale",
+  "coverImage",
+  "kyc_document",
 ] as const;
 
 const PUBLIC_DISPLAY_RESOURCE_TYPES = new Set<string>([
-  'displayImage_publicMale',
-  'displayImage_publicFemale',
+  "displayImage_publicMale",
+  "displayImage_publicFemale",
 ]);
 
 const resourceCreateSchema = z.object({
   type: z.enum(RESOURCE_TYPES),
-  accountId: z.string().uuid().optional().or(z.literal('')),
-  value: z.string().trim().url('Please enter a valid resource URL.'),
-  title: z.string().trim().max(120, 'Title can be at most 120 characters.').optional().or(z.literal('')),
+  accountId: z.string().uuid().optional().or(z.literal("")),
+  value: z.string().trim().url("Please enter a valid resource URL."),
+  title: z
+    .string()
+    .trim()
+    .max(120, "Title can be at most 120 characters.")
+    .optional()
+    .or(z.literal("")),
 });
 
 const resourceTitleSchema = z.object({
-  resourceId: z.string().uuid('Invalid resource id.'),
-  title: z.string().trim().max(120, 'Title can be at most 120 characters.'),
+  resourceId: z.string().uuid("Invalid resource id."),
+  title: z.string().trim().max(120, "Title can be at most 120 characters."),
 });
 
 const resourceDeleteSchema = z.object({
-  resourceId: z.string().uuid('Invalid resource id.'),
+  resourceId: z.string().uuid("Invalid resource id."),
 });
 
 export type ManagedResource = {
@@ -84,8 +94,12 @@ export type ManagedResource = {
 };
 
 function normalizeResourceRow(row: any): ManagedResource {
-  const details = row.details && typeof row.details === 'object' ? (row.details as Record<string, unknown>) : {};
-  const titleRaw = typeof details.title === 'string' ? details.title.trim() : '';
+  const details =
+    row.details && typeof row.details === "object"
+      ? (row.details as Record<string, unknown>)
+      : {};
+  const titleRaw =
+    typeof details.title === "string" ? details.title.trim() : "";
 
   return {
     id: row.id,
@@ -98,7 +112,9 @@ function normalizeResourceRow(row: any): ManagedResource {
   };
 }
 
-export async function getResources(workingProfile?: string): Promise<ManagedResource[]> {
+export async function getResources(
+  workingProfile?: string,
+): Promise<ManagedResource[]> {
   /**
    * ::neup.documentation::manage-site-resources-get-resources
    * ::function getResources()
@@ -119,23 +135,29 @@ export async function getResources(workingProfile?: string): Promise<ManagedReso
    *
    * ::end
    */
-  const canView = await hasWorkingProfilePermission(workingProfile, 'root.display_images.view');
+  const canView = await hasWorkingProfilePermission(
+    workingProfile,
+    "root.display_images.view",
+  );
   if (!canView) return [];
 
   try {
     const rows = await prisma.resource.findMany({
-      orderBy: { uploadedOn: 'desc' },
+      orderBy: { uploadedOn: "desc" },
       take: 500,
     });
 
     return rows.map(normalizeResourceRow);
   } catch (error) {
-    await logError('database', error, 'getResources');
+    await logError("database", error, "getResources");
     return [];
   }
 }
 
-export async function createResource(formData: FormData, workingProfile?: string): Promise<{ success: boolean; error?: string; resource?: ManagedResource }> {
+export async function createResource(
+  formData: FormData,
+  workingProfile?: string,
+): Promise<{ success: boolean; error?: string; resource?: ManagedResource }> {
   /**
    * ::neup.documentation::manage-site-resources-create-resource
    * ::function createResource(formData)
@@ -156,33 +178,50 @@ export async function createResource(formData: FormData, workingProfile?: string
    *
    * ::end
    */
-  const canAdd = await hasWorkingProfilePermission(workingProfile, 'root.display_images.add');
+  const canAdd = await hasWorkingProfilePermission(
+    workingProfile,
+    "root.display_images.add",
+  );
   if (!canAdd) {
-    return { success: false, error: 'Permission denied.' };
+    return { success: false, error: "Permission denied." };
   }
 
   const actorId = await getPersonalAccountId();
   if (!actorId) {
-    return { success: false, error: 'User not authenticated.' };
+    return { success: false, error: "User not authenticated." };
   }
 
-  const validation = resourceCreateSchema.safeParse(Object.fromEntries(formData.entries()));
+  const validation = resourceCreateSchema.safeParse(
+    Object.fromEntries(formData.entries()),
+  );
   if (!validation.success) {
-    return { success: false, error: validation.error.errors[0]?.message || 'Invalid resource input.' };
+    return {
+      success: false,
+      error: validation.error.errors[0]?.message || "Invalid resource input.",
+    };
   }
 
   const parsed = validation.data;
-  const normalizedAccountId = parsed.accountId && parsed.accountId.trim() ? parsed.accountId.trim() : null;
+  const normalizedAccountId =
+    parsed.accountId && parsed.accountId.trim()
+      ? parsed.accountId.trim()
+      : null;
 
   if (PUBLIC_DISPLAY_RESOURCE_TYPES.has(parsed.type) && normalizedAccountId) {
-    return { success: false, error: 'Public display image resources must not have accountId.' };
+    return {
+      success: false,
+      error: "Public display image resources must not have accountId.",
+    };
   }
 
   try {
     if (normalizedAccountId) {
-      const account = await prisma.account.findUnique({ where: { id: normalizedAccountId }, select: { id: true } });
+      const account = await prisma.account.findUnique({
+        where: { id: normalizedAccountId },
+        select: { id: true },
+      });
       if (!account) {
-        return { success: false, error: 'Account not found.' };
+        return { success: false, error: "Account not found." };
       }
     }
 
@@ -196,17 +235,20 @@ export async function createResource(formData: FormData, workingProfile?: string
       },
     });
 
-    revalidatePath('/config/displayImages');
-    revalidatePath('/site/config/displayImages');
+    revalidatePath("/config/displayImages");
+    revalidatePath("/site/config/displayImages");
 
     return { success: true, resource: normalizeResourceRow(row) };
   } catch (error) {
-    await logError('database', error, 'createResource');
-    return { success: false, error: 'Failed to create resource.' };
+    await logError("database", error, "createResource");
+    return { success: false, error: "Failed to create resource." };
   }
 }
 
-export async function deleteResource(formData: FormData, workingProfile?: string): Promise<{ success: boolean; error?: string }> {
+export async function deleteResource(
+  formData: FormData,
+  workingProfile?: string,
+): Promise<{ success: boolean; error?: string }> {
   /**
    * ::neup.documentation::manage-site-resources-delete-resource
    * ::function deleteResource(formData)
@@ -227,29 +269,40 @@ export async function deleteResource(formData: FormData, workingProfile?: string
    *
    * ::end
    */
-  const canDelete = await hasWorkingProfilePermission(workingProfile, 'root.display_images.delete');
+  const canDelete = await hasWorkingProfilePermission(
+    workingProfile,
+    "root.display_images.delete",
+  );
   if (!canDelete) {
-    return { success: false, error: 'Permission denied.' };
+    return { success: false, error: "Permission denied." };
   }
 
-  const validation = resourceDeleteSchema.safeParse(Object.fromEntries(formData.entries()));
+  const validation = resourceDeleteSchema.safeParse(
+    Object.fromEntries(formData.entries()),
+  );
   if (!validation.success) {
-    return { success: false, error: validation.error.errors[0]?.message || 'Invalid resource id.' };
+    return {
+      success: false,
+      error: validation.error.errors[0]?.message || "Invalid resource id.",
+    };
   }
 
   try {
     await prisma.resource.delete({ where: { id: validation.data.resourceId } });
 
-    revalidatePath('/config/displayImages');
-    revalidatePath('/site/config/displayImages');
+    revalidatePath("/config/displayImages");
+    revalidatePath("/site/config/displayImages");
     return { success: true };
   } catch (error) {
-    await logError('database', error, 'deleteResource');
-    return { success: false, error: 'Failed to delete resource.' };
+    await logError("database", error, "deleteResource");
+    return { success: false, error: "Failed to delete resource." };
   }
 }
 
-export async function updateResourceTitle(formData: FormData, workingProfile?: string): Promise<{ success: boolean; error?: string; resource?: ManagedResource }> {
+export async function updateResourceTitle(
+  formData: FormData,
+  workingProfile?: string,
+): Promise<{ success: boolean; error?: string; resource?: ManagedResource }> {
   /**
    * ::neup.documentation::manage-site-resources-update-resource-title
    * ::function updateResourceTitle(formData)
@@ -270,27 +323,38 @@ export async function updateResourceTitle(formData: FormData, workingProfile?: s
    *
    * ::end
    */
-  const canUpdate = await hasWorkingProfilePermission(workingProfile, 'root.display_images.update');
+  const canUpdate = await hasWorkingProfilePermission(
+    workingProfile,
+    "root.display_images.update",
+  );
   if (!canUpdate) {
-    return { success: false, error: 'Permission denied.' };
+    return { success: false, error: "Permission denied." };
   }
 
-  const validation = resourceTitleSchema.safeParse(Object.fromEntries(formData.entries()));
+  const validation = resourceTitleSchema.safeParse(
+    Object.fromEntries(formData.entries()),
+  );
   if (!validation.success) {
-    return { success: false, error: validation.error.errors[0]?.message || 'Invalid input.' };
+    return {
+      success: false,
+      error: validation.error.errors[0]?.message || "Invalid input.",
+    };
   }
 
   const parsed = validation.data;
 
   try {
-    const existing = await prisma.resource.findUnique({ where: { id: parsed.resourceId } });
+    const existing = await prisma.resource.findUnique({
+      where: { id: parsed.resourceId },
+    });
     if (!existing) {
-      return { success: false, error: 'Resource not found.' };
+      return { success: false, error: "Resource not found." };
     }
 
-    const details = existing.details && typeof existing.details === 'object'
-      ? { ...(existing.details as Record<string, unknown>) }
-      : {};
+    const details =
+      existing.details && typeof existing.details === "object"
+        ? { ...(existing.details as Record<string, unknown>) }
+        : {};
 
     const normalizedTitle = parsed.title.trim();
     if (normalizedTitle) {
@@ -304,13 +368,13 @@ export async function updateResourceTitle(formData: FormData, workingProfile?: s
       data: { details: details as any },
     });
 
-    revalidatePath('/config/displayImages');
-    revalidatePath('/site/config/displayImages');
+    revalidatePath("/config/displayImages");
+    revalidatePath("/site/config/displayImages");
 
     return { success: true, resource: normalizeResourceRow(updated) };
   } catch (error) {
-    await logError('database', error, 'updateResourceTitle');
-    return { success: false, error: 'Failed to update title.' };
+    await logError("database", error, "updateResourceTitle");
+    return { success: false, error: "Failed to update title." };
   }
 }
 
@@ -346,7 +410,7 @@ export async function logDisplayImageResourceForAccount(input: {
   try {
     await prisma.resource.create({
       data: {
-        type: input.type || 'display_image',
+        type: input.type || "display_image",
         accountId: input.accountId,
         uploadedBy: input.uploadedBy,
         value: input.value,
@@ -354,6 +418,10 @@ export async function logDisplayImageResourceForAccount(input: {
       },
     });
   } catch (error) {
-    await logError('database', error, `logDisplayImageResourceForAccount:${input.accountId}`);
+    await logError(
+      "database",
+      error,
+      `logDisplayImageResourceForAccount:${input.accountId}`,
+    );
   }
 }

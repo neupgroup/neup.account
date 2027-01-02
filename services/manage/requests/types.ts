@@ -6,15 +6,15 @@
 // ---------------------------------------------------------------------------
 
 export const REQUEST_TYPE_LABELS: Record<string, string> = {
-  neupid_request:       'NeupID',
-  display_name_request: 'Display Name',
-  kyc_request:          'KYC',
-  kycVerification:      'KYC Verification',
-  applicationChange:    'Application Change',
-  applicationRoleRequest: 'Application Role',
-  accountDeletion:      'Account Deletion',
-  payment_request:      'Payment',
-  report:               'Report',
+  neupid_request: "NeupID",
+  display_name_request: "Display Name",
+  kyc_request: "KYC",
+  kycVerification: "KYC Verification",
+  applicationChange: "Application Change",
+  applicationRoleRequest: "Application Role",
+  accountDeletion: "Account Deletion",
+  payment_request: "Payment",
+  report: "Report",
 };
 
 // ---------------------------------------------------------------------------
@@ -23,10 +23,10 @@ export const REQUEST_TYPE_LABELS: Record<string, string> = {
 
 export type UnifiedRequest = {
   id: string;
-  type: string;           // action value or special key
+  type: string; // action value or special key
   typeLabel: string;
-  summary: string;        // one-line human description
-  submittedBy: string;    // display name of sender
+  summary: string; // one-line human description
+  submittedBy: string; // display name of sender
   submittedAt: string;
   status: string;
   /** Extra payload fields for the detail view */

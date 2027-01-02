@@ -13,12 +13,16 @@
  * Auth: appId + appSecret as query params.
  */
 
-import prisma from '@neup/core/database/prisma';
-import { logError } from '@/services/error-logger';
-import { listApplicationRolesForAccount } from '@/services/applications/access-grants';
-import { getRoleAccessFlags } from '@/services/role-scopes';
-import { deriveLegacyRoleScopesFromPolicy, normalizeAuthzScopeFor, normalizeSingleAuthzScopeLevel } from '@/services/applications/authz-scope-policy';
-import { normalizeApplicationId } from '@/services/applications/identifiers';
+import prisma from "@neup/core/database/prisma";
+import { logError } from "@/services/error-logger";
+import { listApplicationRolesForAccount } from "@/services/applications/access-grants";
+import { getRoleAccessFlags } from "@/services/role-scopes";
+import {
+  deriveLegacyRoleScopesFromPolicy,
+  normalizeAuthzScopeFor,
+  normalizeSingleAuthzScopeLevel,
+} from "@/services/applications/authz-scope-policy";
+import { normalizeApplicationId } from "@/services/applications/identifiers";
 
 /*
 ::neup.documentation::application-roles-service
@@ -118,7 +122,7 @@ export async function getApplicationRoles(params: {
   if (!appId || !appSecret) {
     return {
       status: 400,
-      body: { success: false, error: 'appId and appSecret are required.' },
+      body: { success: false, error: "appId and appSecret are required." },
     };
   }
 
@@ -131,7 +135,7 @@ export async function getApplicationRoles(params: {
     if (!application || application.appSecret !== appSecret) {
       return {
         status: 401,
-        body: { success: false, error: 'Invalid application credentials.' },
+        body: { success: false, error: "Invalid application credentials." },
       };
     }
 
@@ -147,7 +151,10 @@ export async function getApplicationRoles(params: {
       const startIdx = start ? parseInt(start, 10) : 0;
       const endIdx = end ? parseInt(end, 10) : PAGE_LIMIT;
       skip = Number.isFinite(startIdx) && startIdx >= 0 ? startIdx : 0;
-      take = Number.isFinite(endIdx) && endIdx > skip ? Math.min(endIdx - skip, PAGE_LIMIT) : PAGE_LIMIT;
+      take =
+        Number.isFinite(endIdx) && endIdx > skip
+          ? Math.min(endIdx - skip, PAGE_LIMIT)
+          : PAGE_LIMIT;
     }
 
     // 3. If account filter is provided, restrict roles to those granted to that account in this app.
@@ -161,7 +168,14 @@ export async function getApplicationRoles(params: {
         status: 200,
         body: {
           success: true,
-          columns: ['roleId', 'roleName', 'roleDescription', 'roleScope', 'pushed', 'permissions'],
+          columns: [
+            "roleId",
+            "roleName",
+            "roleDescription",
+            "roleScope",
+            "pushed",
+            "permissions",
+          ],
           data: [],
           meta: { total: 0, returned: 0, startedAt: null, endedAt: null },
         },
@@ -172,7 +186,14 @@ export async function getApplicationRoles(params: {
       const where = {
         appId,
         pushed: false,
-        ...(allowedRoleIds ? { OR: [{ id: { in: allowedRoleIds } }, { name: { in: allowedRoleIds } }] } : {}),
+        ...(allowedRoleIds
+          ? {
+              OR: [
+                { id: { in: allowedRoleIds } },
+                { name: { in: allowedRoleIds } },
+              ],
+            }
+          : {}),
       };
 
       // 4. Count total (unpushed only)
@@ -181,11 +202,9 @@ export async function getApplicationRoles(params: {
       // 5. Fetch roles with their permission maps (unpushed only)
       const roles = await tx.role.findMany({
         where,
-        ...(cursorId
-          ? { cursor: { id: cursorId }, skip: 1 }
-          : { skip }),
+        ...(cursorId ? { cursor: { id: cursorId }, skip: 1 } : { skip }),
         take,
-        orderBy: { name: 'asc' },
+        orderBy: { name: "asc" },
         select: {
           id: true,
           name: true,
@@ -212,23 +231,26 @@ export async function getApplicationRoles(params: {
 
     // 6. Shape rows — permissions are denormalized inline
     const columns = [
-      'roleId',
-      'roleName',
-      'roleDescription',
-      'roleScope',
-      'roleAcquisitionType',
-      'roleApprovalPolicy',
-      'assignable.byTeam',
-      'assignable.toSelf.publicly',
-      'assignable.byRoot',
-      'assignable.toSelf.publicly.byRequest',
-      'assignable.byTeam.fromRequest',
-      'pushed',
-      'permissions',
+      "roleId",
+      "roleName",
+      "roleDescription",
+      "roleScope",
+      "roleAcquisitionType",
+      "roleApprovalPolicy",
+      "assignable.byTeam",
+      "assignable.toSelf.publicly",
+      "assignable.byRoot",
+      "assignable.toSelf.publicly.byRequest",
+      "assignable.byTeam.fromRequest",
+      "pushed",
+      "permissions",
     ];
 
     const data = roles.map((r) => {
-      const accessFlags = getRoleAccessFlags(r.acquisitionType, r.approvalPolicy);
+      const accessFlags = getRoleAccessFlags(
+        r.acquisitionType,
+        r.approvalPolicy,
+      );
 
       return {
         roleId: r.id,
@@ -240,41 +262,54 @@ export async function getApplicationRoles(params: {
         ),
         roleAcquisitionType: r.acquisitionType,
         roleApprovalPolicy: r.approvalPolicy,
-        'assignable.byTeam': accessFlags.assignable,
-        'assignable.toSelf.publicly': accessFlags.publiclyEnrollable,
-        'assignable.byRoot': accessFlags.rootAssigned,
-        'assignable.toSelf.publicly.byRequest': accessFlags.publiclyRequestable,
-        'assignable.byTeam.fromRequest': accessFlags.requestableToOwner,
+        "assignable.byTeam": accessFlags.assignable,
+        "assignable.toSelf.publicly": accessFlags.publiclyEnrollable,
+        "assignable.byRoot": accessFlags.rootAssigned,
+        "assignable.toSelf.publicly.byRequest": accessFlags.publiclyRequestable,
+        "assignable.byTeam.fromRequest": accessFlags.requestableToOwner,
         pushed: true,
         permissions: Array.isArray(r.permissions)
           ? r.permissions.flatMap((p) => {
-              if (typeof p === 'string') {
+              if (typeof p === "string") {
                 const name = p.trim();
                 return name
-                  ? [{
-                      rolePermissionId: null,
-                      permissionId: null,
-                      permissionName: name,
-                      permissionDescription: null,
-                      permissionTag: null,
-                      denormalized: [name],
-                    }]
+                  ? [
+                      {
+                        rolePermissionId: null,
+                        permissionId: null,
+                        permissionName: name,
+                        permissionDescription: null,
+                        permissionTag: null,
+                        denormalized: [name],
+                      },
+                    ]
                   : [];
               }
 
-              if (!p || typeof p !== 'object' || Array.isArray(p)) return [];
-              const obj = p as { id?: string; name?: string; description?: string | null; tag?: unknown };
-              const name = typeof obj.name === 'string' ? obj.name.trim() : '';
+              if (!p || typeof p !== "object" || Array.isArray(p)) return [];
+              const obj = p as {
+                id?: string;
+                name?: string;
+                description?: string | null;
+                tag?: unknown;
+              };
+              const name = typeof obj.name === "string" ? obj.name.trim() : "";
               if (!name) return [];
 
-              return [{
-                rolePermissionId: typeof obj.id === 'string' ? `${r.id}::${obj.id}` : null,
-                permissionId: typeof obj.id === 'string' ? obj.id : null,
-                permissionName: name,
-                permissionDescription: typeof obj.description === 'string' ? obj.description : null,
-                permissionTag: obj.tag ?? null,
-                denormalized: [name],
-              }];
+              return [
+                {
+                  rolePermissionId:
+                    typeof obj.id === "string" ? `${r.id}::${obj.id}` : null,
+                  permissionId: typeof obj.id === "string" ? obj.id : null,
+                  permissionName: name,
+                  permissionDescription:
+                    typeof obj.description === "string"
+                      ? obj.description
+                      : null,
+                  permissionTag: obj.tag ?? null,
+                  denormalized: [name],
+                },
+              ];
             })
           : [],
       };
@@ -298,10 +333,10 @@ export async function getApplicationRoles(params: {
       },
     };
   } catch (error) {
-    await logError('auth', error, `application/roles:${appId}`);
+    await logError("auth", error, `application/roles:${appId}`);
     return {
       status: 500,
-      body: { success: false, error: 'Internal server error.' },
+      body: { success: false, error: "Internal server error." },
     };
   }
 }

@@ -1,19 +1,26 @@
-import { isIP } from 'node:net';
-import { revalidatePath } from 'next/cache';
-import { notFound } from 'next/navigation';
-import { z } from 'zod';
-import { permission } from '@neup/logica/permission';
-import { Prisma } from '@neup/core/database/prisma';
-import prisma from '@neup/core/database/prisma';
-import { getAccountSelectorContext } from '@/services/account/accountSelector';
-import { getActiveAccountId, getPersonalAccountId } from '@/services/account/verify';
-import { ACCESS_APPLICATION_VIEW_PERMISSIONS } from '@/inapp/permissions/access-view-permissions';
-import { checkPermissions } from '@/services/user';
-import { logError } from '@/services/error-logger';
-import { dispatchAccountUpdatedEvent } from '@/services/applications/account-update-events';
-import { logActivity } from '@/services/activity/log';
-import { activityAction } from '@/services/activity/format';
-import { activeAccessWhere, cleanupExpiredAccessModel, ensureAccessGrant } from '@/services/access-model';
+import { isIP } from "node:net";
+import { revalidatePath } from "next/cache";
+import { notFound } from "next/navigation";
+import { z } from "zod";
+import { permission } from "@neup/logica/permission";
+import { Prisma } from "@neup/core/database/prisma";
+import prisma from "@neup/core/database/prisma";
+import { getAccountSelectorContext } from "@/services/account/accountSelector";
+import {
+  getActiveAccountId,
+  getPersonalAccountId,
+} from "@/services/account/verify";
+import { ACCESS_APPLICATION_VIEW_PERMISSIONS } from "@/inapp/permissions/access-view-permissions";
+import { checkPermissions } from "@/services/user";
+import { logError } from "@/services/error-logger";
+import { dispatchAccountUpdatedEvent } from "@/services/applications/account-update-events";
+import { logActivity } from "@/services/activity/log";
+import { activityAction } from "@/services/activity/format";
+import {
+  activeAccessWhere,
+  cleanupExpiredAccessModel,
+  ensureAccessGrant,
+} from "@/services/access-model";
 import {
   APPLICATION_PUBLIC_MANAGED_AND_ROOT_PERMISSION_DEFINITIONS,
   APPLICATION_SYSTEM_OWNER_PERMISSION_DEFINITIONS,
@@ -40,10 +47,8 @@ import {
   getApplicationPermissionNames,
   type ApplicationPermissionBase,
   type ApplicationPermissionAudience,
-} from '@/services/applications/permission-definitions';
-import {
-  roleRequestTarget,
-} from '@/services/role-scopes';
+} from "@/services/applications/permission-definitions";
+import { roleRequestTarget } from "@/services/role-scopes";
 import {
   deriveLegacyRoleScopesFromPolicy,
   type AuthzScopeLevel,
@@ -51,7 +56,7 @@ import {
   normalizeSingleAuthzScopeLevel,
   roleMatchesAssignmentModesPolicy,
   scopeForForAccountType,
-} from '@/services/applications/authz-scope-policy';
+} from "@/services/applications/authz-scope-policy";
 import {
   revalidateApplicationConfigRoutes,
   revalidateApplicationDetailRoutes,
@@ -59,7 +64,7 @@ import {
   revalidateApplicationLogsRoutes,
   revalidateApplicationRequestsRoutes,
   revalidateApplicationUsersRoutes,
-} from '@/services/applications/revalidate-routes';
+} from "@/services/applications/revalidate-routes";
 import {
   applicationAccessFields,
   applicationResponseFields,
@@ -72,7 +77,7 @@ import {
   type ApplicationDetailsV2,
   applicationPartyValues,
   type ApplicationParty,
-} from '@/services/applications/types';
+} from "@/services/applications/types";
 import {
   buildApplicationId,
   camelCaseApplicationIdSegment,
@@ -81,13 +86,16 @@ import {
   isValidApplicationIdSegment,
   normalizeApplicationIdSegment,
   normalizeApplicationIdPrefix,
-} from '@/services/applications/identifiers';
+} from "@/services/applications/identifiers";
 import {
   extractApplicationAuthzConfig,
   normalizeApplicationAuthzDefinitions,
   type ApplicationAuthzConfig,
-} from '@/services/applications/authz-config';
-import { extractGenderFromDetails, resolveDisplayImage } from '@/inapp/display-image';
+} from "@/services/applications/authz-config";
+import {
+  extractGenderFromDetails,
+  resolveDisplayImage,
+} from "@/inapp/display-image";
 import {
   APPLICATION_MUTATION_BASES,
   APPLICATION_VIEW_BASES,
@@ -108,7 +116,7 @@ import {
   resolveApplicationAccessForAccount,
   responseAccessSet,
   tokenFieldSet,
-} from '@/services/applications/manage-shared';
+} from "@/services/applications/manage-shared";
 import {
   canCurrentAccountClearApplicationDevLogs,
   canCurrentAccountDeleteApplication,
@@ -124,7 +132,7 @@ import {
   canCurrentAccountViewApplicationLogs,
   canCurrentAccountViewApplicationRoles,
   canCurrentAccountViewApplicationUsers,
-} from '@/services/applications/manage-permissions';
+} from "@/services/applications/manage-permissions";
 
 export type ApplicationUserStats = {
   total: number;
@@ -150,14 +158,20 @@ export async function getApplicationUserStats(
 
     const [total, last24h, lastWeek, lastMonth] = await Promise.all([
       prisma.connection.count({ where: { appId } }),
-      prisma.connection.count({ where: { appId, connectedAt: { gte: minus24h } } }),
-      prisma.connection.count({ where: { appId, connectedAt: { gte: minus7d } } }),
-      prisma.connection.count({ where: { appId, connectedAt: { gte: minus30d } } }),
+      prisma.connection.count({
+        where: { appId, connectedAt: { gte: minus24h } },
+      }),
+      prisma.connection.count({
+        where: { appId, connectedAt: { gte: minus7d } },
+      }),
+      prisma.connection.count({
+        where: { appId, connectedAt: { gte: minus30d } },
+      }),
     ]);
 
     return { total, last24h, lastWeek, lastMonth };
   } catch (error) {
-    await logError('database', error, `getApplicationUserStats:${appId}`);
+    await logError("database", error, `getApplicationUserStats:${appId}`);
     return null;
   }
 }
@@ -166,10 +180,18 @@ export async function getApplicationUserStats(
 // Application users (paginated)
 // ---------------------------------------------------------------------------
 
-export type AppUserStatus = 'active' | 'creationRequired' | 'deactivated';
-export type AppUserSortKey = 'newest' | 'oldest' | 'name_asc' | 'name_desc';
+export type AppUserStatus = "active" | "creationRequired" | "deactivated";
+export type AppUserSortKey = "newest" | "oldest" | "name_asc" | "name_desc";
 
-const SEARCHABLE_APP_USER_ACCOUNT_TYPES = new Set(['individual', 'brand', 'subbrand', 'branch', 'dependent', 'guest', 'root']);
+const SEARCHABLE_APP_USER_ACCOUNT_TYPES = new Set([
+  "individual",
+  "brand",
+  "subbrand",
+  "branch",
+  "dependent",
+  "guest",
+  "root",
+]);
 const APP_USER_ACTIVE_IN_UNITS_MS: Record<string, number> = {
   m: 60 * 1000,
   h: 60 * 60 * 1000,
@@ -185,19 +207,24 @@ type ParsedApplicationUserSearch = {
   activeSince?: Date;
 };
 
-function parseApplicationUserSearch(search: string): ParsedApplicationUserSearch {
-  const parsed: ParsedApplicationUserSearch = { text: '' };
+function parseApplicationUserSearch(
+  search: string,
+): ParsedApplicationUserSearch {
+  const parsed: ParsedApplicationUserSearch = { text: "" };
   const textParts: string[] = [];
 
-  for (const rawPart of search.split('&')) {
+  for (const rawPart of search.split("&")) {
     const part = rawPart.trim();
     if (!part) continue;
 
-    const typeMatch = part.match(/^(?:type|accounttype|acctype|actype):(.+)@base/i);
+    const typeMatch = part.match(
+      /^(?:type|accounttype|acctype|actype):(.+)@base/i,
+    );
     if (typeMatch) {
       const accountType = typeMatch[1]?.trim().toLowerCase();
       if (accountType && SEARCHABLE_APP_USER_ACCOUNT_TYPES.has(accountType)) {
-        parsed.accountType = accountType === 'branch' ? 'subbrand' : accountType;
+        parsed.accountType =
+          accountType === "branch" ? "subbrand" : accountType;
         continue;
       }
     }
@@ -225,7 +252,9 @@ function parseApplicationUserSearch(search: string): ParsedApplicationUserSearch
       const amount = Number(activeInMatch[1]);
       const unit = activeInMatch[2].toLowerCase();
       if (amount > 0 && APP_USER_ACTIVE_IN_UNITS_MS[unit]) {
-        parsed.activeSince = new Date(Date.now() - amount * APP_USER_ACTIVE_IN_UNITS_MS[unit]);
+        parsed.activeSince = new Date(
+          Date.now() - amount * APP_USER_ACTIVE_IN_UNITS_MS[unit],
+        );
         continue;
       }
     }
@@ -233,7 +262,7 @@ function parseApplicationUserSearch(search: string): ParsedApplicationUserSearch
     textParts.push(part);
   }
 
-  parsed.text = textParts.join(' & ').trim();
+  parsed.text = textParts.join(" & ").trim();
   return parsed;
 }
 
@@ -298,48 +327,72 @@ function hasUsableRoleScope(scope: unknown): boolean {
   return Array.isArray(scope) && scope.length > 0;
 }
 
-const APPLICATION_USER_ROLE_ASSIGNABLE_SCOPE_LEVELS: readonly AuthzScopeLevel[] = [
-  'assignable.byTeam',
-  'assignable.toSelf.publicly',
-  'assignable.toSelf.publicly.byRequest',
-  'assignable.byTeam.fromRequest',
-  'assignable.byRoot',
-] as const;
+const APPLICATION_USER_ROLE_ASSIGNABLE_SCOPE_LEVELS: readonly AuthzScopeLevel[] =
+  [
+    "assignable.byTeam",
+    "assignable.toSelf.publicly",
+    "assignable.toSelf.publicly.byRequest",
+    "assignable.byTeam.fromRequest",
+    "assignable.byRoot",
+  ] as const;
 
 const APPLICATION_USER_ROLE_UPDATE_SCOPE_LEVELS: readonly AuthzScopeLevel[] = [
-  'assignable.byTeam',
-  'assignable.toSelf.publicly',
-  'assignable.toSelf.publicly.byRequest',
-  'assignable.byTeam.fromRequest',
+  "assignable.byTeam",
+  "assignable.toSelf.publicly",
+  "assignable.toSelf.publicly.byRequest",
+  "assignable.byTeam.fromRequest",
 ] as const;
 
 const APPLICATION_USER_ROLE_ASSIGN_SCOPE_LEVELS_BY_PERMISSION = [
   {
     permissionName: APPLICATION_USER_ROLE_ASSIGN_PUBLIC_ROLES_PERMISSION,
-    scopeLevels: ['assignable.toSelf.publicly'],
+    scopeLevels: ["assignable.toSelf.publicly"],
   },
   {
-    permissionName: APPLICATION_USER_ROLE_ASSIGN_PUBLIC_REQUESTABLE_ROLES_PERMISSION,
-    scopeLevels: ['assignable.toSelf.publicly', 'assignable.toSelf.publicly.byRequest'],
+    permissionName:
+      APPLICATION_USER_ROLE_ASSIGN_PUBLIC_REQUESTABLE_ROLES_PERMISSION,
+    scopeLevels: [
+      "assignable.toSelf.publicly",
+      "assignable.toSelf.publicly.byRequest",
+    ],
   },
   {
     permissionName: APPLICATION_USER_ROLE_ASSIGN_ROOT_ROLES_PERMISSION,
-    scopeLevels: ['assignable.toSelf.publicly', 'assignable.toSelf.publicly.byRequest', 'assignable.byRoot'],
+    scopeLevels: [
+      "assignable.toSelf.publicly",
+      "assignable.toSelf.publicly.byRequest",
+      "assignable.byRoot",
+    ],
   },
-] as const satisfies ReadonlyArray<{ permissionName: string; scopeLevels: readonly AuthzScopeLevel[] }>;
+] as const satisfies ReadonlyArray<{
+  permissionName: string;
+  scopeLevels: readonly AuthzScopeLevel[];
+}>;
 
-async function getCurrentApplicationRoleAssignmentScopeLevels(appId: string): Promise<Set<AuthzScopeLevel>> {
+async function getCurrentApplicationRoleAssignmentScopeLevels(
+  appId: string,
+): Promise<Set<AuthzScopeLevel>> {
   const accountId = await getActiveAccountId();
   if (!accountId) return new Set();
-  const permissionEntries = APPLICATION_USER_ROLE_ASSIGN_SCOPE_LEVELS_BY_PERMISSION;
-  const roleUpdatePermissionNames = getApplicationPermissionNames(['account.role.update', 'user.updateRole'], ['public', 'managed']);
+  const permissionEntries =
+    APPLICATION_USER_ROLE_ASSIGN_SCOPE_LEVELS_BY_PERMISSION;
+  const roleUpdatePermissionNames = getApplicationPermissionNames(
+    ["account.role.update", "user.updateRole"],
+    ["public", "managed"],
+  );
   const [appPermissionResults, canUpdateRoles] = await Promise.all([
-    Promise.all(permissionEntries.map(({ permissionName }) => hasApplicationPermission(accountId, appId, [permissionName]))),
+    Promise.all(
+      permissionEntries.map(({ permissionName }) =>
+        hasApplicationPermission(accountId, appId, [permissionName]),
+      ),
+    ),
     hasApplicationPermission(accountId, appId, roleUpdatePermissionNames),
   ]);
   return new Set([
     ...(canUpdateRoles ? APPLICATION_USER_ROLE_UPDATE_SCOPE_LEVELS : []),
-    ...permissionEntries.flatMap(({ scopeLevels }, index) => appPermissionResults[index] ? scopeLevels : []),
+    ...permissionEntries.flatMap(({ scopeLevels }, index) =>
+      appPermissionResults[index] ? scopeLevels : [],
+    ),
   ]);
 }
 
@@ -354,12 +407,16 @@ function canAssignRoleForApplicationUser(input: {
   const roleScopeFor = normalizeAuthzScopeFor(input.role.scopeFor);
   const roleScopeLevel = normalizeSingleAuthzScopeLevel(input.role.scopeLevel);
 
-  return roleScopeFor.includes(requiredScopeFor)
-    && APPLICATION_USER_ROLE_ASSIGNABLE_SCOPE_LEVELS.includes(roleScopeLevel)
-    && input.allowedScopeLevels.has(roleScopeLevel);
+  return (
+    roleScopeFor.includes(requiredScopeFor) &&
+    APPLICATION_USER_ROLE_ASSIGNABLE_SCOPE_LEVELS.includes(roleScopeLevel) &&
+    input.allowedScopeLevels.has(roleScopeLevel)
+  );
 }
 
-function parseStoredJsonText(value: string | null | undefined): Prisma.JsonValue | string | null {
+function parseStoredJsonText(
+  value: string | null | undefined,
+): Prisma.JsonValue | string | null {
   const trimmed = value?.trim();
   if (!trimmed) return null;
 
@@ -373,13 +430,18 @@ function parseStoredJsonText(value: string | null | undefined): Prisma.JsonValue
 function isInvalidStoredJsonReadError(error: unknown): boolean {
   if (!(error instanceof Error)) return false;
 
-  return error.message.includes('is not valid JSON')
-    || error.message.includes('Unexpected token');
+  return (
+    error.message.includes("is not valid JSON") ||
+    error.message.includes("Unexpected token")
+  );
 }
 
 function stringList(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
-  return value.filter((item): item is string => typeof item === 'string' && item.trim().length > 0);
+  return value.filter(
+    (item): item is string =>
+      typeof item === "string" && item.trim().length > 0,
+  );
 }
 
 /*
@@ -396,7 +458,7 @@ async function loadApplicationRoleOptionRows(appId: string) {
   try {
     return await prisma.role.findMany({
       where: { appId },
-      orderBy: { name: 'asc' },
+      orderBy: { name: "asc" },
       select: {
         id: true,
         name: true,
@@ -448,72 +510,77 @@ export async function getApplicationUsersPaginated(params: {
   search?: string;
   role?: string;
   status?: AppUserStatus;
-  activeSince?: '1d' | '7d' | '30d';
+  activeSince?: "1d" | "7d" | "30d";
   sort?: AppUserSortKey;
 }): Promise<AppUsersPage> {
   const appId = params.appId.trim();
-  if (!appId) return { users: [], total: 0, page: 1, pageSize: 10, totalPages: 0 };
+  if (!appId)
+    return { users: [], total: 0, page: 1, pageSize: 10, totalPages: 0 };
 
   const accountId = await getActiveAccountId();
-  if (!accountId) return { users: [], total: 0, page: 1, pageSize: 10, totalPages: 0 };
+  if (!accountId)
+    return { users: [], total: 0, page: 1, pageSize: 10, totalPages: 0 };
 
   const canView = await canCurrentAccountViewApplicationUsers(appId);
-  if (!canView) return { users: [], total: 0, page: 1, pageSize: 10, totalPages: 0 };
+  if (!canView)
+    return { users: [], total: 0, page: 1, pageSize: 10, totalPages: 0 };
 
-  const page = Number.isFinite(params.page) ? Math.max(1, Math.floor(params.page)) : 1;
+  const page = Number.isFinite(params.page)
+    ? Math.max(1, Math.floor(params.page))
+    : 1;
   const pageSize = Number.isFinite(params.pageSize)
     ? Math.min(100, Math.max(1, Math.floor(params.pageSize as number)))
     : 20;
-  const search = (params.search ?? '').slice(0, 500);
+  const search = (params.search ?? "").slice(0, 500);
   const role = params.role?.slice(0, 160);
   const status = params.status;
   const activeSince = params.activeSince;
-  const sort = params.sort && ['newest', 'oldest', 'name_asc', 'name_desc'].includes(params.sort)
-    ? params.sort
-    : 'newest';
+  const sort =
+    params.sort &&
+    ["newest", "oldest", "name_asc", "name_desc"].includes(params.sort)
+      ? params.sort
+      : "newest";
 
   try {
     const parsedSearch = parseApplicationUserSearch(search);
     const roleFilter = role?.trim() || parsedSearch.roleName;
     const now = new Date();
-    const sinceMap: Record<string, number> = { '1d': 1, '7d': 7, '30d': 30 };
+    const sinceMap: Record<string, number> = { "1d": 1, "7d": 7, "30d": 30 };
     const connectionSinceDate = activeSince
       ? new Date(now.getTime() - sinceMap[activeSince] * 24 * 60 * 60 * 1000)
       : undefined;
 
     // Map AppUserStatus to account status values
     const statusMap: Record<AppUserStatus, string | null> = {
-      active: 'active',
-      deactivated: 'deactivated',
+      active: "active",
+      deactivated: "deactivated",
       creationRequired: null, // accounts with no status set
     };
 
     const connectionWhere: Record<string, unknown> = { appId };
-    if (connectionSinceDate) connectionWhere.connectedAt = { gte: connectionSinceDate };
+    if (connectionSinceDate)
+      connectionWhere.connectedAt = { gte: connectionSinceDate };
 
     // Fetch connections with joined account data
     const orderByMap: Record<AppUserSortKey, object> = {
-      newest:    { connectedAt: 'desc' },
-      oldest:    { connectedAt: 'asc' },
-      name_asc:  { account: { displayName: 'asc' } },
-      name_desc: { account: { displayName: 'desc' } },
+      newest: { connectedAt: "desc" },
+      oldest: { connectedAt: "asc" },
+      name_asc: { account: { displayName: "asc" } },
+      name_desc: { account: { displayName: "desc" } },
     };
 
     const accountWhere: Record<string, unknown> = {};
-    if (status === 'creationRequired') {
+    if (status === "creationRequired") {
       accountWhere.status = null;
     } else if (status) {
       accountWhere.status = statusMap[status];
     }
-    if (parsedSearch.accountType === 'root') {
+    if (parsedSearch.accountType === "root") {
       accountWhere.accessMemberRows = {
         some: {
-          accessType: 'acc_self_root',
-          status: 'active',
-          OR: [
-            { isTemporary: null },
-            { isTemporary: { gt: new Date() } },
-          ],
+          accessType: "acc_self_root",
+          status: "active",
+          OR: [{ isTemporary: null }, { isTemporary: { gt: new Date() } }],
         },
       };
     } else if (parsedSearch.accountType) {
@@ -525,7 +592,7 @@ export async function getApplicationUsersPaginated(params: {
         some: {
           neupId: {
             contains: parsedSearch.neupId,
-            mode: 'insensitive',
+            mode: "insensitive",
           },
         },
       };
@@ -533,9 +600,15 @@ export async function getApplicationUsersPaginated(params: {
 
     if (parsedSearch.text) {
       accountWhere.OR = [
-        { displayName: { contains: parsedSearch.text, mode: 'insensitive' } },
-        { id: { contains: parsedSearch.text, mode: 'insensitive' } },
-        { neupIds: { some: { neupId: { contains: parsedSearch.text, mode: 'insensitive' } } } },
+        { displayName: { contains: parsedSearch.text, mode: "insensitive" } },
+        { id: { contains: parsedSearch.text, mode: "insensitive" } },
+        {
+          neupIds: {
+            some: {
+              neupId: { contains: parsedSearch.text, mode: "insensitive" },
+            },
+          },
+        },
       ];
     }
 
@@ -547,15 +620,27 @@ export async function getApplicationUsersPaginated(params: {
       const uniqueAccountIds = Array.from(new Set(accountIds));
       if (uniqueAccountIds.length === 0) return false;
 
-      const currentAccountWhere = (connectionWhere.account as Record<string, unknown> | undefined) ?? {};
+      const currentAccountWhere =
+        (connectionWhere.account as Record<string, unknown> | undefined) ?? {};
       const currentAccountIdFilter = currentAccountWhere.id;
       let narrowedAccountIds = uniqueAccountIds;
 
-      if (currentAccountIdFilter && typeof currentAccountIdFilter === 'object' && currentAccountIdFilter !== null && 'in' in currentAccountIdFilter) {
-        const existingIds = Array.isArray((currentAccountIdFilter as { in?: unknown }).in)
-          ? (currentAccountIdFilter as { in: unknown[] }).in.filter((value): value is string => typeof value === 'string')
+      if (
+        currentAccountIdFilter &&
+        typeof currentAccountIdFilter === "object" &&
+        currentAccountIdFilter !== null &&
+        "in" in currentAccountIdFilter
+      ) {
+        const existingIds = Array.isArray(
+          (currentAccountIdFilter as { in?: unknown }).in,
+        )
+          ? (currentAccountIdFilter as { in: unknown[] }).in.filter(
+              (value): value is string => typeof value === "string",
+            )
           : [];
-        narrowedAccountIds = uniqueAccountIds.filter((id) => existingIds.includes(id));
+        narrowedAccountIds = uniqueAccountIds.filter((id) =>
+          existingIds.includes(id),
+        );
       }
 
       if (narrowedAccountIds.length === 0) return false;
@@ -572,23 +657,37 @@ export async function getApplicationUsersPaginated(params: {
         prisma.accessConnection.findMany({
           where: {
             applicationId: appId,
-            role: { appId, OR: [{ id: { equals: roleFilter, mode: 'insensitive' } }, { name: { equals: roleFilter, mode: 'insensitive' } }] },
+            role: {
+              appId,
+              OR: [
+                { id: { equals: roleFilter, mode: "insensitive" } },
+                { name: { equals: roleFilter, mode: "insensitive" } },
+              ],
+            },
           },
           select: { memberAccountId: true },
         }),
         prisma.accessApplication.findMany({
           where: {
             applicationId: appId,
-            role: roleFilter as import('@neup/core/database/prisma').AccessApplicationRole,
+            role: roleFilter as import("@neup/core/database/prisma").AccessApplicationRole,
           },
-          select: { member: { select: { individualProfile: { select: { accountId: true } } } } },
+          select: {
+            member: {
+              select: { individualProfile: { select: { accountId: true } } },
+            },
+          },
         }),
       ]);
 
-      const matchingAccountIds = Array.from(new Set([
-        ...directRoleConnections.map((row) => row.memberAccountId),
-        ...grantedRoleAccessRows.map((row) => row.member.individualProfile.accountId),
-      ]));
+      const matchingAccountIds = Array.from(
+        new Set([
+          ...directRoleConnections.map((row) => row.memberAccountId),
+          ...grantedRoleAccessRows.map(
+            (row) => row.member.individualProfile.accountId,
+          ),
+        ]),
+      );
 
       if (!applyAccountIdFilter(matchingAccountIds)) {
         return { users: [], total: 0, page, pageSize, totalPages: 0 };
@@ -597,11 +696,13 @@ export async function getApplicationUsersPaginated(params: {
 
     if (parsedSearch.activeSince) {
       const activeAccounts = await prisma.activity.groupBy({
-        by: ['targetAccountId'],
+        by: ["targetAccountId"],
         where: { timestamp: { gte: parsedSearch.activeSince } },
       });
 
-      const activeAccountIds = activeAccounts.map((entry) => entry.targetAccountId);
+      const activeAccountIds = activeAccounts.map(
+        (entry) => entry.targetAccountId,
+      );
       if (!applyAccountIdFilter(activeAccountIds)) {
         return { users: [], total: 0, page, pageSize, totalPages: 0 };
       }
@@ -670,7 +771,7 @@ export async function getApplicationUsersPaginated(params: {
       totalPages: Math.ceil(total / pageSize),
     };
   } catch (error) {
-    await logError('database', error, `getApplicationUsersPaginated:${appId}`);
+    await logError("database", error, `getApplicationUsersPaginated:${appId}`);
     return { users: [], total: 0, page: 1, pageSize: 10, totalPages: 0 };
   }
 }
@@ -690,10 +791,7 @@ export async function getApplicationUserConnectionDetails(params: {
       prisma.connection.findFirst({
         where: {
           appId: params.appId,
-          OR: [
-            { id: params.connectionId },
-            { accountId: params.connectionId },
-          ],
+          OR: [{ id: params.connectionId }, { accountId: params.connectionId }],
         },
         select: {
           id: true,
@@ -727,8 +825,8 @@ export async function getApplicationUserConnectionDetails(params: {
       }),
       prisma.request.findMany({
         where: {
-          status: 'pending',
-          type: 'applicationRoleRequest',
+          status: "pending",
+          type: "applicationRoleRequest",
         },
         select: { data: true },
       }),
@@ -737,12 +835,15 @@ export async function getApplicationUserConnectionDetails(params: {
     if (!row) return null;
 
     const connectionAccessRows = await prisma.accessConnection.findMany({
-        where: {
-          memberAccountId: row.accountId,
-          applicationId: params.appId,
-          assetConnectionId: row.id,
-        },
-        select: { roleId: true, role: { select: { appId: true, scopeFor: true, scopeLevel: true } } },
+      where: {
+        memberAccountId: row.accountId,
+        applicationId: params.appId,
+        assetConnectionId: row.id,
+      },
+      select: {
+        roleId: true,
+        role: { select: { appId: true, scopeFor: true, scopeLevel: true } },
+      },
     });
     const accessRows = connectionAccessRows;
 
@@ -750,12 +851,14 @@ export async function getApplicationUserConnectionDetails(params: {
       new Set(
         accessRows
           .filter((accessRow) => accessRow.role.appId === params.appId)
-          .filter((accessRow) => roleMatchesAssignmentModesPolicy({
-            accountType: row.account.accountType,
-            scopeFor: accessRow.role.scopeFor,
-            scopeLevel: accessRow.role.scopeLevel,
-            modes: ['public', 'toApprove', 'root'],
-          }))
+          .filter((accessRow) =>
+            roleMatchesAssignmentModesPolicy({
+              accountType: row.account.accountType,
+              scopeFor: accessRow.role.scopeFor,
+              scopeLevel: accessRow.role.scopeLevel,
+              modes: ["public", "toApprove", "root"],
+            }),
+          )
           .map((accessRow) => accessRow.roleId),
       ),
     );
@@ -763,11 +866,23 @@ export async function getApplicationUserConnectionDetails(params: {
     const pendingRoleIds = Array.from(
       new Set(
         pendingRequests.flatMap((request) => {
-          const data = request.data && typeof request.data === 'object' ? request.data as Record<string, unknown> : {};
-          if (typeof data.appId !== 'string' || data.appId !== params.appId) return [];
-          if (typeof data.accountId !== 'string' || data.accountId !== row.accountId) return [];
-          if (typeof data.connectionId !== 'string' || data.connectionId !== row.id) return [];
-          if (data.assignmentKind !== 'connectionRole') return [];
+          const data =
+            request.data && typeof request.data === "object"
+              ? (request.data as Record<string, unknown>)
+              : {};
+          if (typeof data.appId !== "string" || data.appId !== params.appId)
+            return [];
+          if (
+            typeof data.accountId !== "string" ||
+            data.accountId !== row.accountId
+          )
+            return [];
+          if (
+            typeof data.connectionId !== "string" ||
+            data.connectionId !== row.id
+          )
+            return [];
+          if (data.assignmentKind !== "connectionRole") return [];
           return stringList(data.roleIds);
         }),
       ),
@@ -800,7 +915,11 @@ export async function getApplicationUserConnectionDetails(params: {
       neupId: row.account.neupIds[0]?.neupId ?? null,
     };
   } catch (error) {
-    await logError('database', error, `getApplicationUserConnectionDetails:${params.appId}:${params.connectionId}`);
+    await logError(
+      "database",
+      error,
+      `getApplicationUserConnectionDetails:${params.appId}:${params.connectionId}`,
+    );
     return null;
   }
 }
@@ -827,37 +946,47 @@ export async function getApplicationRoleOptions(
         normalizeAuthzScopeFor((role as any).scopeFor),
         normalizeSingleAuthzScopeLevel((role as any).scopeLevel),
       ),
-      acquisitionType: role.acquisitionType ?? 'assignment',
-      approvalPolicy: role.approvalPolicy ?? 'none',
+      acquisitionType: role.acquisitionType ?? "assignment",
+      approvalPolicy: role.approvalPolicy ?? "none",
       assignable: false,
     }));
-    const includeRoleIdSet = new Set((options?.includeRoleIds ?? []).map((roleId) => roleId.trim()).filter(Boolean));
+    const includeRoleIdSet = new Set(
+      (options?.includeRoleIds ?? [])
+        .map((roleId) => roleId.trim())
+        .filter(Boolean),
+    );
 
     if (!targetAccountType) {
       return normalizedRoles.flatMap((role) => {
         const assignable =
           hasUsableRoleScope(role.scope) &&
-          APPLICATION_USER_ROLE_ASSIGNABLE_SCOPE_LEVELS.includes(normalizeSingleAuthzScopeLevel((role as any).scopeLevel)) &&
-          allowedScopeLevels.has(normalizeSingleAuthzScopeLevel((role as any).scopeLevel));
+          APPLICATION_USER_ROLE_ASSIGNABLE_SCOPE_LEVELS.includes(
+            normalizeSingleAuthzScopeLevel((role as any).scopeLevel),
+          ) &&
+          allowedScopeLevels.has(
+            normalizeSingleAuthzScopeLevel((role as any).scopeLevel),
+          );
         if (!assignable && !includeRoleIdSet.has(role.id)) return [];
         return [{ ...role, assignable }];
       });
     }
 
     return normalizedRoles.flatMap((role) => {
-      const assignable = hasUsableRoleScope(role.scope) && canAssignRoleForApplicationUser({
-        accountType: targetAccountType,
-        role: {
-          scopeFor: (role as any).scopeFor ?? [],
-          scopeLevel: (role as any).scopeLevel ?? 'assignable.byTeam',
-        },
-        allowedScopeLevels,
-      });
+      const assignable =
+        hasUsableRoleScope(role.scope) &&
+        canAssignRoleForApplicationUser({
+          accountType: targetAccountType,
+          role: {
+            scopeFor: (role as any).scopeFor ?? [],
+            scopeLevel: (role as any).scopeLevel ?? "assignable.byTeam",
+          },
+          allowedScopeLevels,
+        });
       if (!assignable && !includeRoleIdSet.has(role.id)) return [];
       return [{ ...role, assignable }];
     });
   } catch (error) {
-    await logError('database', error, `getApplicationRoleOptions:${appId}`);
+    await logError("database", error, `getApplicationRoleOptions:${appId}`);
     return [];
   }
 }
@@ -866,18 +995,29 @@ export async function assignApplicationConnectionRole(input: {
   appId: string;
   connectionId: string;
   roleIds: string[];
-}): Promise<{ success: boolean; error?: string; pendingApproval?: boolean; roleIds?: string[]; pendingRoleIds?: string[] }> {
+}): Promise<{
+  success: boolean;
+  error?: string;
+  pendingApproval?: boolean;
+  roleIds?: string[];
+  pendingRoleIds?: string[];
+}> {
   const accountId = await getActiveAccountId();
-  if (!accountId) return { success: false, error: 'Not signed in.' };
+  if (!accountId) return { success: false, error: "Not signed in." };
 
-  const canManageRoles = await canCurrentAccountUpdateApplicationUserRole(input.appId);
-  const allowedScopeLevels = await getCurrentApplicationRoleAssignmentScopeLevels(input.appId);
+  const canManageRoles = await canCurrentAccountUpdateApplicationUserRole(
+    input.appId,
+  );
+  const allowedScopeLevels =
+    await getCurrentApplicationRoleAssignmentScopeLevels(input.appId);
   if (!canManageRoles || allowedScopeLevels.size === 0) {
-    return { success: false, error: 'Permission denied.' };
+    return { success: false, error: "Permission denied." };
   }
 
   try {
-    const uniqueRoleIds = Array.from(new Set(input.roleIds.map((roleId) => roleId.trim()).filter(Boolean)));
+    const uniqueRoleIds = Array.from(
+      new Set(input.roleIds.map((roleId) => roleId.trim()).filter(Boolean)),
+    );
 
     const [connection, roles, pendingRequests] = await Promise.all([
       prisma.connection.findFirst({
@@ -890,23 +1030,39 @@ export async function assignApplicationConnectionRole(input: {
       }),
       prisma.role.findMany({
         where: { id: { in: uniqueRoleIds }, appId: input.appId },
-        select: { id: true, name: true, scopeFor: true, scopeLevel: true, acquisitionType: true, approvalPolicy: true },
+        select: {
+          id: true,
+          name: true,
+          scopeFor: true,
+          scopeLevel: true,
+          acquisitionType: true,
+          approvalPolicy: true,
+        },
       }),
       prisma.request.findMany({
         where: {
-          status: 'pending',
-          type: 'applicationRoleRequest',
+          status: "pending",
+          type: "applicationRoleRequest",
         },
         select: { id: true, data: true },
       }),
     ]);
 
-    if (!connection) return { success: false, error: 'Connection not found.' };
-    if (roles.length !== uniqueRoleIds.length) return { success: false, error: 'One or more roles were not found for this application.' };
+    if (!connection) return { success: false, error: "Connection not found." };
+    if (roles.length !== uniqueRoleIds.length)
+      return {
+        success: false,
+        error: "One or more roles were not found for this application.",
+      };
 
-    const invalidRole = roles.find((role) => normalizeAuthzScopeFor(role.scopeFor).length === 0);
+    const invalidRole = roles.find(
+      (role) => normalizeAuthzScopeFor(role.scopeFor).length === 0,
+    );
     if (invalidRole) {
-      return { success: false, error: 'Roles without a scope cannot be assigned to a user.' };
+      return {
+        success: false,
+        error: "Roles without a scope cannot be assigned to a user.",
+      };
     }
 
     const assignableRoles = roles.filter((role) =>
@@ -916,20 +1072,40 @@ export async function assignApplicationConnectionRole(input: {
         allowedScopeLevels,
       }),
     );
-    const immediateRoles = assignableRoles.filter((role) => roleRequestTarget(role.acquisitionType, role.approvalPolicy) === null);
-    const approvableRoles = assignableRoles.filter((role) => roleRequestTarget(role.acquisitionType, role.approvalPolicy) !== null);
+    const immediateRoles = assignableRoles.filter(
+      (role) =>
+        roleRequestTarget(role.acquisitionType, role.approvalPolicy) === null,
+    );
+    const approvableRoles = assignableRoles.filter(
+      (role) =>
+        roleRequestTarget(role.acquisitionType, role.approvalPolicy) !== null,
+    );
 
     if (assignableRoles.length !== roles.length) {
-      return { success: false, error: 'One or more selected roles cannot be assigned from this page.' };
+      return {
+        success: false,
+        error: "One or more selected roles cannot be assigned from this page.",
+      };
     }
 
     const connectionAssignedRows = await prisma.accessConnection.findMany({
-        where: {
-          memberAccountId: connection.accountId,
-          applicationId: input.appId,
-          assetConnectionId: connection.id,
+      where: {
+        memberAccountId: connection.accountId,
+        applicationId: input.appId,
+        assetConnectionId: connection.id,
+      },
+      select: {
+        roleId: true,
+        role: {
+          select: {
+            scopeFor: true,
+            scopeLevel: true,
+            appId: true,
+            acquisitionType: true,
+            approvalPolicy: true,
+          },
         },
-        select: { roleId: true, role: { select: { scopeFor: true, scopeLevel: true, appId: true, acquisitionType: true, approvalPolicy: true } } },
+      },
     });
     const existingAssignedRows = connectionAssignedRows;
 
@@ -949,17 +1125,33 @@ export async function assignApplicationConnectionRole(input: {
     );
 
     const nextImmediateRoleIds = immediateRoles.map((role) => role.id);
-    const roleIdsToRemove = currentAssignableRoleIds.filter((roleId) => !nextImmediateRoleIds.includes(roleId));
-    const roleIdsToAdd = nextImmediateRoleIds.filter((roleId) => !currentAssignableRoleIds.includes(roleId));
+    const roleIdsToRemove = currentAssignableRoleIds.filter(
+      (roleId) => !nextImmediateRoleIds.includes(roleId),
+    );
+    const roleIdsToAdd = nextImmediateRoleIds.filter(
+      (roleId) => !currentAssignableRoleIds.includes(roleId),
+    );
 
     const existingPendingRoleIds = Array.from(
       new Set(
         pendingRequests.flatMap((request) => {
-          const data = request.data && typeof request.data === 'object' ? request.data as Record<string, unknown> : {};
-          if (typeof data.appId !== 'string' || data.appId !== input.appId) return [];
-          if (typeof data.accountId !== 'string' || data.accountId !== connection.accountId) return [];
-          if (typeof data.connectionId !== 'string' || data.connectionId !== connection.id) return [];
-          if (data.assignmentKind !== 'connectionRole') return [];
+          const data =
+            request.data && typeof request.data === "object"
+              ? (request.data as Record<string, unknown>)
+              : {};
+          if (typeof data.appId !== "string" || data.appId !== input.appId)
+            return [];
+          if (
+            typeof data.accountId !== "string" ||
+            data.accountId !== connection.accountId
+          )
+            return [];
+          if (
+            typeof data.connectionId !== "string" ||
+            data.connectionId !== connection.id
+          )
+            return [];
+          if (data.assignmentKind !== "connectionRole") return [];
           return stringList(data.roleIds);
         }),
       ),
@@ -990,22 +1182,24 @@ export async function assignApplicationConnectionRole(input: {
           childApplicationId: input.appId,
           accessApplicationId: input.appId,
           roleId,
-          applicationRole: 'viewer',
+          applicationRole: "viewer",
           details: {
             connectionId: connection.id,
-            source: 'assignApplicationConnectionRole',
+            source: "assignApplicationConnectionRole",
           },
         });
       }
 
       if (nextPendingRoleIds.length > 0) {
-        const requestedRoles = approvableRoles.filter((role) => nextPendingRoleIds.includes(role.id));
+        const requestedRoles = approvableRoles.filter((role) =>
+          nextPendingRoleIds.includes(role.id),
+        );
         await tx.request.create({
           data: {
             senderId: accountId,
             recipientId: accountId,
-            action: 'applicationRoleRequest',
-            type: 'applicationRoleRequest',
+            action: "applicationRoleRequest",
+            type: "applicationRoleRequest",
             data: {
               appId: input.appId,
               accountId: connection.accountId,
@@ -1017,8 +1211,8 @@ export async function assignApplicationConnectionRole(input: {
                 scopeFor: normalizeAuthzScopeFor(role.scopeFor),
                 scopeLevel: normalizeSingleAuthzScopeLevel(role.scopeLevel),
               })),
-              assignmentKind: 'connectionRole',
-              requestTarget: 'admin',
+              assignmentKind: "connectionRole",
+              requestTarget: "admin",
             },
           },
         });
@@ -1027,7 +1221,7 @@ export async function assignApplicationConnectionRole(input: {
 
     await dispatchAccountUpdatedEvent({
       accountId: connection.accountId,
-      changedFields: ['role'],
+      changedFields: ["role"],
     });
 
     if (nextPendingRoleIds.length > 0) {
@@ -1039,11 +1233,17 @@ export async function assignApplicationConnectionRole(input: {
       success: true,
       pendingApproval: nextPendingRoleIds.length > 0,
       roleIds: nextImmediateRoleIds,
-      pendingRoleIds: Array.from(new Set([...existingPendingRoleIds, ...nextPendingRoleIds])),
+      pendingRoleIds: Array.from(
+        new Set([...existingPendingRoleIds, ...nextPendingRoleIds]),
+      ),
     };
   } catch (error) {
-    await logError('database', error, `assignApplicationConnectionRole:${input.appId}:${input.connectionId}`);
-    return { success: false, error: 'Failed to assign role.' };
+    await logError(
+      "database",
+      error,
+      `assignApplicationConnectionRole:${input.appId}:${input.connectionId}`,
+    );
+    return { success: false, error: "Failed to assign role." };
   }
 }
 

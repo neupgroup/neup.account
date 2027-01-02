@@ -1,12 +1,12 @@
-'use server';
+"use server";
 
-import { permission } from '@neup/logica/permission';
-import prisma from '@neup/core/database/prisma';
-import { checkPermissions } from '@/services/user';
-import { logError } from '@/services/error-logger';
+import { permission } from "@neup/logica/permission";
+import prisma from "@neup/core/database/prisma";
+import { checkPermissions } from "@/services/user";
+import { logError } from "@/services/error-logger";
 
 const servicePermissions = [
-  permission('requests.root_approval.approve', 'for_individual', 'service'),
+  permission("requests.root_approval.approve", "for_individual", "service"),
 ];
 
 /**
@@ -35,7 +35,10 @@ function hasOverlap(fieldsA: string[], fieldsB: string[]) {
   return fieldsB.some((f) => setA.has(f));
 }
 
-export async function reissueRequestWithRemarks(input: { requestId: string; remarks: string }) {
+export async function reissueRequestWithRemarks(input: {
+  requestId: string;
+  remarks: string;
+}) {
   /**
    * ::neup.documentation::manage-requests-reissue-with-remarks
    * ::function reissueRequestWithRemarks(input)
@@ -56,38 +59,50 @@ export async function reissueRequestWithRemarks(input: { requestId: string; rema
    *
    * ::end
    */
-  const canApprove = await checkPermissions(['requests.root_approval.approve']);
-  if (!canApprove) return { success: false, error: 'Permission denied.' };
+  const canApprove = await checkPermissions(["requests.root_approval.approve"]);
+  if (!canApprove) return { success: false, error: "Permission denied." };
 
-  const remarks = input.remarks?.trim() || '';
-  if (remarks.length < 5) return { success: false, error: 'Remarks are required (min 5 chars).' };
+  const remarks = input.remarks?.trim() || "";
+  if (remarks.length < 5)
+    return { success: false, error: "Remarks are required (min 5 chars)." };
 
   try {
-    const existing = await prisma.request.findUnique({ where: { id: input.requestId } });
-    if (!existing) return { success: false, error: 'Request not found.' };
-    if (existing.status === 'pending') return { success: false, error: 'Pending requests cannot be reissued.' };
+    const existing = await prisma.request.findUnique({
+      where: { id: input.requestId },
+    });
+    if (!existing) return { success: false, error: "Request not found." };
+    if (existing.status === "pending")
+      return { success: false, error: "Pending requests cannot be reissued." };
 
     const payload = (existing.data ?? {}) as Record<string, unknown>;
 
     await prisma.$transaction(async (tx) => {
-      if (existing.action === 'applicationChange') {
-        const appId = typeof payload.appId === 'string' ? payload.appId : '';
-        const requestedChanges = Array.isArray(payload.changes) ? payload.changes as Array<Record<string, unknown>> : [];
+      if (existing.action === "applicationChange") {
+        const appId = typeof payload.appId === "string" ? payload.appId : "";
+        const requestedChanges = Array.isArray(payload.changes)
+          ? (payload.changes as Array<Record<string, unknown>>)
+          : [];
         const requestedFields = requestedChanges
-          .map((c) => (typeof c.field === 'string' ? c.field : ''))
+          .map((c) => (typeof c.field === "string" ? c.field : ""))
           .filter((f) => f.length > 0);
 
         const pendingRows = await tx.request.findMany({
-          where: { senderId: existing.senderId, action: 'applicationChange', status: 'pending' },
+          where: {
+            senderId: existing.senderId,
+            action: "applicationChange",
+            status: "pending",
+          },
           select: { id: true, data: true },
         });
         const overlapIds = pendingRows
           .filter((row) => {
             const rowPayload = (row.data ?? {}) as Record<string, unknown>;
             if (rowPayload.appId !== appId) return false;
-            const rowChanges = Array.isArray(rowPayload.changes) ? rowPayload.changes as Array<Record<string, unknown>> : [];
+            const rowChanges = Array.isArray(rowPayload.changes)
+              ? (rowPayload.changes as Array<Record<string, unknown>>)
+              : [];
             const rowFields = rowChanges
-              .map((c) => (typeof c.field === 'string' ? c.field : ''))
+              .map((c) => (typeof c.field === "string" ? c.field : ""))
               .filter((f) => f.length > 0);
             return hasOverlap(requestedFields, rowFields);
           })
@@ -96,7 +111,7 @@ export async function reissueRequestWithRemarks(input: { requestId: string; rema
         if (overlapIds.length > 0) {
           await tx.request.updateMany({
             where: { id: { in: overlapIds } },
-            data: { status: 'cancelled' },
+            data: { status: "cancelled" },
           });
         }
       }
@@ -107,7 +122,7 @@ export async function reissueRequestWithRemarks(input: { requestId: string; rema
           recipientId: existing.recipientId,
           action: existing.action,
           type: existing.type,
-          status: 'pending',
+          status: "pending",
           data: {
             ...payload,
             reissueFrom: existing.id,
@@ -120,7 +135,11 @@ export async function reissueRequestWithRemarks(input: { requestId: string; rema
 
     return { success: true };
   } catch (error) {
-    await logError('database', error, `reissueRequestWithRemarks:${input.requestId}`);
-    return { success: false, error: 'Failed to reissue request.' };
+    await logError(
+      "database",
+      error,
+      `reissueRequestWithRemarks:${input.requestId}`,
+    );
+    return { success: false, error: "Failed to reissue request." };
   }
 }

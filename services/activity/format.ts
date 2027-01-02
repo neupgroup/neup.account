@@ -14,7 +14,11 @@ function unquote(value: string) {
     (trimmed.startsWith("'") && trimmed.endsWith("'")) ||
     (trimmed.startsWith('"') && trimmed.endsWith('"'))
   ) {
-    return trimmed.slice(1, -1).replace(/\\'/g, "'").replace(/\\"/g, '"').replace(/\\\\/g, "\\");
+    return trimmed
+      .slice(1, -1)
+      .replace(/\\'/g, "'")
+      .replace(/\\"/g, '"')
+      .replace(/\\\\/g, "\\");
   }
   return trimmed;
 }
@@ -40,16 +44,22 @@ export const activityAction = {
   profileLegalNameChanged: (previousLegalName: string, newLegalName: string) =>
     `profile.legalName.changedFrom(${quote(previousLegalName)}).changedTo(${quote(newLegalName)})`,
   verificationApplied: () => "verification.applied",
-  verificationApproved: (category: string) => `verification.approved(${quote(category)})`,
-  applicationCreated: (applicationId: string) => `application.create(${quote(applicationId)})`,
-  applicationDeleted: (applicationId: string) => `application.delete(${quote(applicationId)})`,
+  verificationApproved: (category: string) =>
+    `verification.approved(${quote(category)})`,
+  applicationCreated: (applicationId: string) =>
+    `application.create(${quote(applicationId)})`,
+  applicationDeleted: (applicationId: string) =>
+    `application.delete(${quote(applicationId)})`,
   accountBrandCreate: (brandAccountId: string) =>
     `account.brand.create(${quote(brandAccountId)})`,
   accountConnectionCreate: (connectionId: string, applicationId: string) =>
     `account.connection.create(${quote(connectionId)}).application(${quote(applicationId)})`,
 } as const;
 
-export function compileActivityAction(rawAction: string, storedDetails?: unknown): CompiledActivityAction {
+export function compileActivityAction(
+  rawAction: string,
+  storedDetails?: unknown,
+): CompiledActivityAction {
   const raw = rawAction?.trim() || "";
 
   if (raw === "login") {
@@ -64,8 +74,10 @@ export function compileActivityAction(rawAction: string, storedDetails?: unknown
   if (raw === "access.view") {
     return { raw, title: "Viewed account access settings." };
   }
-  if (/^application\.create\(/.test(raw)) return { raw, title: "Created an application." };
-  if (/^application\.delete\(/.test(raw)) return { raw, title: "Deleted an application." };
+  if (/^application\.create\(/.test(raw))
+    return { raw, title: "Created an application." };
+  if (/^application\.delete\(/.test(raw))
+    return { raw, title: "Deleted an application." };
   if (raw === "security.password.changed") {
     return { raw, title: "You changed your password." };
   }
@@ -83,20 +95,27 @@ export function compileActivityAction(rawAction: string, storedDetails?: unknown
   }
 
   const displayImageDetails = Array.isArray(storedDetails)
-    ? storedDetails.find((entry): entry is { from?: unknown; to?: unknown } => Boolean(entry) && typeof entry === 'object')
+    ? storedDetails.find(
+        (entry): entry is { from?: unknown; to?: unknown } =>
+          Boolean(entry) && typeof entry === "object",
+      )
     : null;
-  if (raw === 'profile.displayImage.update') {
-    const from = typeof displayImageDetails?.from === 'string' ? displayImageDetails.from : '';
-    const to = typeof displayImageDetails?.to === 'string' ? displayImageDetails.to : '';
+  if (raw === "profile.displayImage.update") {
+    const from =
+      typeof displayImageDetails?.from === "string"
+        ? displayImageDetails.from
+        : "";
+    const to =
+      typeof displayImageDetails?.to === "string" ? displayImageDetails.to : "";
     return {
       raw,
-      title: 'You changed your profile picture.',
-      details: [`From "${from || 'N/A'}" to "${to || 'N/A'}"`],
+      title: "You changed your profile picture.",
+      details: [`From "${from || "N/A"}" to "${to || "N/A"}"`],
     };
   }
 
   const profileDisplayImageMatch = raw.match(
-    /^profile\.displayImage\.changedFrom\((.+)\)\.changedTo\((.+)\)@base/
+    /^profile\.displayImage\.changedFrom\((.+)\)\.changedTo\((.+)\)@base/,
   );
   if (profileDisplayImageMatch) {
     return {
@@ -105,7 +124,9 @@ export function compileActivityAction(rawAction: string, storedDetails?: unknown
     };
   }
 
-  const profileDobMatch = raw.match(/^profile\.dob\.changedFrom\((.+)\)\.changedTo\((.+)\)@base/);
+  const profileDobMatch = raw.match(
+    /^profile\.dob\.changedFrom\((.+)\)\.changedTo\((.+)\)@base/,
+  );
   if (profileDobMatch) {
     const previousDob = unquote(profileDobMatch[1]);
     const newDob = unquote(profileDobMatch[2]);
@@ -116,7 +137,9 @@ export function compileActivityAction(rawAction: string, storedDetails?: unknown
     };
   }
 
-  const profileNameMatch = raw.match(/^profile\.name\.changedFrom\((.+)\)\.changedTo\((.+)\)@base/);
+  const profileNameMatch = raw.match(
+    /^profile\.name\.changedFrom\((.+)\)\.changedTo\((.+)\)@base/,
+  );
   if (profileNameMatch) {
     const previousName = unquote(profileNameMatch[1]);
     const newName = unquote(profileNameMatch[2]);
@@ -127,18 +150,24 @@ export function compileActivityAction(rawAction: string, storedDetails?: unknown
     };
   }
 
-  const profileLegalNameMatch = raw.match(/^profile\.legalName\.changedFrom\((.+)\)\.changedTo\((.+)\)@base/);
+  const profileLegalNameMatch = raw.match(
+    /^profile\.legalName\.changedFrom\((.+)\)\.changedTo\((.+)\)@base/,
+  );
   if (profileLegalNameMatch) {
     const previousLegalName = unquote(profileLegalNameMatch[1]);
     const newLegalName = unquote(profileLegalNameMatch[2]);
     return {
       raw,
       title: "You changed your legal name.",
-      details: [`From "${previousLegalName || "N/A"}" to "${newLegalName || "N/A"}"`],
+      details: [
+        `From "${previousLegalName || "N/A"}" to "${newLegalName || "N/A"}"`,
+      ],
     };
   }
 
-  const accountBrandCreateMatch = raw.match(/^account\.brand\.create\((.+)\)@base/);
+  const accountBrandCreateMatch = raw.match(
+    /^account\.brand\.create\((.+)\)@base/,
+  );
   if (accountBrandCreateMatch) {
     const brandAccountId = unquote(accountBrandCreateMatch[1]);
     return {
@@ -148,7 +177,9 @@ export function compileActivityAction(rawAction: string, storedDetails?: unknown
     };
   }
 
-  const accountDependentCreateMatch = raw.match(/^account\.dependent\.create\((.+)\)@base/);
+  const accountDependentCreateMatch = raw.match(
+    /^account\.dependent\.create\((.+)\)@base/,
+  );
   if (accountDependentCreateMatch) {
     const dependentAccountId = unquote(accountDependentCreateMatch[1]);
     return {
@@ -158,8 +189,9 @@ export function compileActivityAction(rawAction: string, storedDetails?: unknown
     };
   }
 
-  const accountSubbrandCreateMatch =
-    raw.match(/^account\.(?:branch|subbrand)\.create\((.+)\)@base/);
+  const accountSubbrandCreateMatch = raw.match(
+    /^account\.(?:branch|subbrand)\.create\((.+)\)@base/,
+  );
   if (accountSubbrandCreateMatch) {
     const subbrandAccountId = unquote(accountSubbrandCreateMatch[1]);
     return {
@@ -170,7 +202,7 @@ export function compileActivityAction(rawAction: string, storedDetails?: unknown
   }
 
   const accountConnectionCreateMatch = raw.match(
-    /^account\.connection\.create\((.+)\)\.application\((.+)\)@base/
+    /^account\.connection\.create\((.+)\)\.application\((.+)\)@base/,
   );
   if (accountConnectionCreateMatch) {
     const connectionId = unquote(accountConnectionCreateMatch[1]);
@@ -178,11 +210,16 @@ export function compileActivityAction(rawAction: string, storedDetails?: unknown
     return {
       raw,
       title: "Connected your account to an application.",
-      details: [`Connection ID: ${connectionId}`, `Application ID: ${applicationId}`],
+      details: [
+        `Connection ID: ${connectionId}`,
+        `Application ID: ${applicationId}`,
+      ],
     };
   }
 
-  const verificationApprovedMatch = raw.match(/^verification\.approved\((.+)\)@base/);
+  const verificationApprovedMatch = raw.match(
+    /^verification\.approved\((.+)\)@base/,
+  );
   if (verificationApprovedMatch) {
     const category = unquote(verificationApprovedMatch[1]);
     return {

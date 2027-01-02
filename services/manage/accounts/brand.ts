@@ -1,32 +1,37 @@
-'use server';
+"use server";
 
-import { permission } from '@neup/logica/permission';
-import prisma from '@neup/core/database/prisma';
-import { checkPermissions, getUserProfile } from '@/services/user';
-import { logError } from '@/services/error-logger';
-import { switchToBrand as switchToBrandAction, switchToPersonal as switchToPersonalAction } from '@/services/account/session';
-import { getPersonalAccountId } from '@/services/account/verify';
-import { z } from 'zod';
-import { revalidatePath } from 'next/cache';
-import { brandCreationSchema } from '@/services/manage/accounts/schema';
-import { ensureAccessAsset, ensureAccessMember } from '@/services/access-model';
-import { logActivity } from '@/services/activity/log';
-import { activityAction } from '@/services/activity/format';
-import { requireAnyPermission404 } from '@/services/account/permission-guards';
-import { BRAND_OWNER_PERMISSION_NAMES, BRAND_OWNER_ROLE_ID, BRAND_OWNER_ROLE_NAME } from '@/inapp/permissions/brand-roles';
+import { permission } from "@neup/logica/permission";
+import prisma from "@neup/core/database/prisma";
+import { checkPermissions, getUserProfile } from "@/services/user";
+import { logError } from "@/services/error-logger";
 import {
-  ACCESS_LINKED_ACCOUNT_VIEW_PERMISSIONS,
-} from '@/inapp/permissions/access-view-permissions';
+  switchToBrand as switchToBrandAction,
+  switchToPersonal as switchToPersonalAction,
+} from "@/services/account/session";
+import { getPersonalAccountId } from "@/services/account/verify";
+import { z } from "zod";
+import { revalidatePath } from "next/cache";
+import { brandCreationSchema } from "@/services/manage/accounts/schema";
+import { ensureAccessAsset, ensureAccessMember } from "@/services/access-model";
+import { logActivity } from "@/services/activity/log";
+import { activityAction } from "@/services/activity/format";
+import { requireAnyPermission404 } from "@/services/account/permission-guards";
+import {
+  BRAND_OWNER_PERMISSION_NAMES,
+  BRAND_OWNER_ROLE_ID,
+  BRAND_OWNER_ROLE_NAME,
+} from "@/inapp/permissions/brand-roles";
+import { ACCESS_LINKED_ACCOUNT_VIEW_PERMISSIONS } from "@/inapp/permissions/access-view-permissions";
 
 const servicePermissions = [
-    permission('access.linked_account.view.self', 'for_individual', 'service'),
+  permission("access.linked_account.view.self", "for_individual", "service"),
 ];
 
 export type BrandAccount = {
-    id: string;
-    name: string;
-    logoUrl?: string;
-    plan: string;
+  id: string;
+  name: string;
+  logoUrl?: string;
+  plan: string;
 };
 
 /**
@@ -34,231 +39,255 @@ export type BrandAccount = {
  * Returns all brand accounts where the personal account holds the brand.owner role.
  */
 export async function getBrandAccounts(): Promise<BrandAccount[]> {
-    await requireAnyPermission404([...ACCESS_LINKED_ACCOUNT_VIEW_PERMISSIONS]);
-    const canView = await checkPermissions([...ACCESS_LINKED_ACCOUNT_VIEW_PERMISSIONS]);
-    if (!canView) return [];
+  await requireAnyPermission404([...ACCESS_LINKED_ACCOUNT_VIEW_PERMISSIONS]);
+  const canView = await checkPermissions([
+    ...ACCESS_LINKED_ACCOUNT_VIEW_PERMISSIONS,
+  ]);
+  if (!canView) return [];
 
-    const personalAccountId = await getPersonalAccountId();
-    if (!personalAccountId) return [];
+  const personalAccountId = await getPersonalAccountId();
+  if (!personalAccountId) return [];
 
-    try {
-        const grants = await prisma.accessAccount.findMany({
-            where: {
-                memberAccountId: personalAccountId,
-                role: 'administrator',
-                parentGroup: { type: 'brand' },
-            },
-            select: { assetAccountId: true },
-        });
+  try {
+    const grants = await prisma.accessAccount.findMany({
+      where: {
+        memberAccountId: personalAccountId,
+        role: "administrator",
+        parentGroup: { type: "brand" },
+      },
+      select: { assetAccountId: true },
+    });
 
-        if (grants.length === 0) return [];
+    if (grants.length === 0) return [];
 
-        const brandAccountIds = grants
-            .map((g) => g.assetAccountId);
+    const brandAccountIds = grants.map((g) => g.assetAccountId);
 
-        const brandAccountsData = await prisma.account.findMany({
-            where: {
-                id: { in: brandAccountIds },
-                accountType: 'brand',
-            },
-        });
+    const brandAccountsData = await prisma.account.findMany({
+      where: {
+        id: { in: brandAccountIds },
+        accountType: "brand",
+      },
+    });
 
-        if (brandAccountsData.length === 0) return [];
+    if (brandAccountsData.length === 0) return [];
 
-        const brandAccounts = await Promise.all(
-            brandAccountsData.map(async (account) => {
-                const profile = await getUserProfile(account.id);
-                if (!profile) return null;
-                return {
-                    id: account.id,
-                    name: profile.nameDisplay || 'Unnamed Brand',
-                    logoUrl: profile.accountPhoto,
-                    plan: 'Business',
-                };
-            })
-        );
+    const brandAccounts = await Promise.all(
+      brandAccountsData.map(async (account) => {
+        const profile = await getUserProfile(account.id);
+        if (!profile) return null;
+        return {
+          id: account.id,
+          name: profile.nameDisplay || "Unnamed Brand",
+          logoUrl: profile.accountPhoto,
+          plan: "Business",
+        };
+      }),
+    );
 
-        return brandAccounts.filter((a): a is NonNullable<typeof a> => a !== null);
-
-    } catch (error) {
-        await logError('database', error, 'getBrandAccounts');
-        return [];
-    }
+    return brandAccounts.filter((a): a is NonNullable<typeof a> => a !== null);
+  } catch (error) {
+    await logError("database", error, "getBrandAccounts");
+    return [];
+  }
 }
-
 
 /**
  * Function createBrandAccount.
  * Creates the account, neupId, brand profile, optional contact, then grants brand ownership to the creator.
  */
 export async function createBrandAccount(
-    data: z.infer<typeof brandCreationSchema>,
-    managerAccountId?: string | null,
-    geolocation?: string,
+  data: z.infer<typeof brandCreationSchema>,
+  managerAccountId?: string | null,
+  geolocation?: string,
 ) {
-    const ownerAccountId = await getPersonalAccountId();
-    if (!ownerAccountId || (managerAccountId && managerAccountId !== ownerAccountId)) {
-        return { success: false, error: 'User not authenticated.' };
-    }
+  const ownerAccountId = await getPersonalAccountId();
+  if (
+    !ownerAccountId ||
+    (managerAccountId && managerAccountId !== ownerAccountId)
+  ) {
+    return { success: false, error: "User not authenticated." };
+  }
 
-    const owner = await prisma.account.findUnique({
-        where: { id: ownerAccountId },
-        select: { accountType: true },
+  const owner = await prisma.account.findUnique({
+    where: { id: ownerAccountId },
+    select: { accountType: true },
+  });
+  if (owner?.accountType !== "individual") {
+    return {
+      success: false,
+      error: "Only individual accounts can create brand accounts.",
+    };
+  }
+
+  const actorAccountId = ownerAccountId;
+
+  const validation = brandCreationSchema.safeParse(data);
+  if (!validation.success) {
+    return {
+      success: false,
+      error: "Invalid data provided.",
+      details: validation.error.flatten(),
+    };
+  }
+
+  const {
+    nameBrand,
+    nameLegal,
+    registrationId,
+    headOfficeLocation,
+    servingAreas,
+  } = validation.data;
+  const neupId = validation.data.neupId.toLowerCase();
+  try {
+    const existingNeupId = await prisma.neupId.findUnique({
+      where: { id: neupId },
     });
-    if (owner?.accountType !== 'individual') {
-        return { success: false, error: 'Only individual accounts can create brand accounts.' };
+    if (existingNeupId) {
+      return { success: false, error: "This NeupID is already taken." };
     }
 
-    const actorAccountId = ownerAccountId;
+    const brandAccountId = await prisma.$transaction(async (tx) => {
+      // 1. Account row
+      const account = await tx.account.create({
+        data: {
+          accountType: "brand",
+          status: "active",
+          lastActive: new Date(),
+          isVerified: false,
+          displayName: nameBrand,
+          displayImage: null,
+          details: {
+            nameLegal: nameLegal || null,
+            registrationId: registrationId || null,
+          },
+        },
+      });
 
-    const validation = brandCreationSchema.safeParse(data);
-    if (!validation.success) {
-        return { success: false, error: 'Invalid data provided.', details: validation.error.flatten() };
-    }
+      // 2. NeupID
+      await tx.neupId.create({
+        data: {
+          id: neupId,
+          neupId: neupId,
+          accountId: account.id,
+          isPrimary: true,
+        },
+      });
 
-    const { nameBrand, nameLegal, registrationId, headOfficeLocation, servingAreas } = validation.data;
-    const neupId = validation.data.neupId.toLowerCase();
-    try {
-        const existingNeupId = await prisma.neupId.findUnique({ where: { id: neupId } });
-        if (existingNeupId) {
-            return { success: false, error: 'This NeupID is already taken.' };
-        }
+      // 3. Brand profile (account_meta__brand)
+      await tx.accountTypeBrand.create({
+        data: {
+          accountId: account.id,
+          brandName: nameBrand,
+          isLegalEntity: Boolean(nameLegal || registrationId),
+          originCountry: servingAreas || null,
+        },
+      });
 
-        const brandAccountId = await prisma.$transaction(async (tx) => {
-            // 1. Account row
-            const account = await tx.account.create({
-                data: {
-                    accountType: 'brand',
-                    status: 'active',
-                    lastActive: new Date(),
-                    isVerified: false,
-                    displayName: nameBrand,
-                    displayImage: null,
-                    details: {
-                        nameLegal: nameLegal || null,
-                        registrationId: registrationId || null,
-                    },
-                },
-            });
+      const group = await tx.group.create({
+        data: { id: account.id, type: "brand" },
+        select: { id: true },
+      });
 
-            // 2. NeupID
-            await tx.neupId.create({
-                data: {
-                    id: neupId,
-                    neupId: neupId,
-                    accountId: account.id,
-                    isPrimary: true,
-                },
-            });
-
-            // 3. Brand profile (account_meta__brand)
-            await tx.accountTypeBrand.create({
-                data: {
-                    accountId: account.id,
-                    brandName: nameBrand,
-                    isLegalEntity: Boolean(nameLegal || registrationId),
-                    originCountry: servingAreas || null,
-                },
-            });
-
-            const group = await tx.group.create({ data: { id: account.id, type: 'brand' }, select: { id: true } });
-
-            // 4. Head office contact (optional)
-            if (headOfficeLocation) {
-                await tx.contact.create({
-                    data: {
-                        accountId: account.id,
-                        contactType: 'headOfficeLocation',
-                        value: headOfficeLocation,
-                    },
-                });
-            }
-
-            // 5. Ensure the brand owner role exists and seed its permissions
-            await tx.role.upsert({
-                where: { id: BRAND_OWNER_ROLE_ID },
-                update: {
-                    name: BRAND_OWNER_ROLE_NAME,
-                    description: 'Brand ownership role for brand accounts.',
-                    appId: 'neup.account',
-                    scopeFor: ['for_brand'],
-                    scopeLevel: 'assignable.byTeam',
-                    permissions: BRAND_OWNER_PERMISSION_NAMES,
-                },
-                create: {
-                    id: BRAND_OWNER_ROLE_ID,
-                    name: BRAND_OWNER_ROLE_NAME,
-                    description: 'Brand ownership role for brand accounts.',
-                    appId: 'neup.account',
-                    scopeFor: ['for_brand'],
-                    scopeLevel: 'assignable.byTeam',
-                    permissions: BRAND_OWNER_PERMISSION_NAMES,
-                },
-            });
-
-            const member = await ensureAccessMember(tx, {
-                childAccountId: ownerAccountId,
-                parentAccountId: group.id,
-              role: 'owner',
-            });
-
-            const asset = await ensureAccessAsset(tx, {
-                parentAccountId: group.id,
-                childAccountId: account.id,
-            });
-
-            await tx.accessAccount.create({
-                data: {
-                    memberId: member.id,
-                    memberAccountId: ownerAccountId,
-                    assetId: asset.id,
-                    assetAccountId: account.id,
-                    parentId: group.id,
-                    role: 'administrator',
-                },
-            });
-
-            return account.id;
+      // 4. Head office contact (optional)
+      if (headOfficeLocation) {
+        await tx.contact.create({
+          data: {
+            accountId: account.id,
+            contactType: "headOfficeLocation",
+            value: headOfficeLocation,
+          },
         });
+      }
 
-        await logActivity(
-            ownerAccountId,
-            activityAction.accountBrandCreate(brandAccountId),
-            'Success',
-            undefined,
-            actorAccountId,
-            geolocation
-        );
-        revalidatePath(`/access?selectedProfile=${ownerAccountId}`);
-        return { success: true };
+      // 5. Ensure the brand owner role exists and seed its permissions
+      await tx.role.upsert({
+        where: { id: BRAND_OWNER_ROLE_ID },
+        update: {
+          name: BRAND_OWNER_ROLE_NAME,
+          description: "Brand ownership role for brand accounts.",
+          appId: "neup.account",
+          scopeFor: ["for_brand"],
+          scopeLevel: "assignable.byTeam",
+          permissions: BRAND_OWNER_PERMISSION_NAMES,
+        },
+        create: {
+          id: BRAND_OWNER_ROLE_ID,
+          name: BRAND_OWNER_ROLE_NAME,
+          description: "Brand ownership role for brand accounts.",
+          appId: "neup.account",
+          scopeFor: ["for_brand"],
+          scopeLevel: "assignable.byTeam",
+          permissions: BRAND_OWNER_PERMISSION_NAMES,
+        },
+      });
 
-    } catch (error) {
-        await logError('database', error, `createBrandAccount failed for neupId: ${neupId}`);
-        return { success: false, error: 'An unexpected error occurred during brand account creation.' };
-    }
+      const member = await ensureAccessMember(tx, {
+        childAccountId: ownerAccountId,
+        parentAccountId: group.id,
+        role: "owner",
+      });
+
+      const asset = await ensureAccessAsset(tx, {
+        parentAccountId: group.id,
+        childAccountId: account.id,
+      });
+
+      await tx.accessAccount.create({
+        data: {
+          memberId: member.id,
+          memberAccountId: ownerAccountId,
+          assetId: asset.id,
+          assetAccountId: account.id,
+          parentId: group.id,
+          role: "administrator",
+        },
+      });
+
+      return account.id;
+    });
+
+    await logActivity(
+      ownerAccountId,
+      activityAction.accountBrandCreate(brandAccountId),
+      "Success",
+      undefined,
+      actorAccountId,
+      geolocation,
+    );
+    revalidatePath(`/access?selectedProfile=${ownerAccountId}`);
+    return { success: true };
+  } catch (error) {
+    await logError(
+      "database",
+      error,
+      `createBrandAccount failed for neupId: ${neupId}`,
+    );
+    return {
+      success: false,
+      error: "An unexpected error occurred during brand account creation.",
+    };
+  }
 }
-
 
 /**
  * Function switchToBrand.
  */
 export async function switchToBrand(brandId: string) {
-    try {
-        return await switchToBrandAction(brandId);
-    } catch (error) {
-        await logError('auth', error, `switchToBrand: ${brandId}`);
-        return { success: false, error: 'Failed to switch to brand account.' };
-    }
+  try {
+    return await switchToBrandAction(brandId);
+  } catch (error) {
+    await logError("auth", error, `switchToBrand: ${brandId}`);
+    return { success: false, error: "Failed to switch to brand account." };
+  }
 }
-
 
 /**
  * Function switchToPersonal.
  */
 export async function switchToPersonal() {
-    try {
-        await switchToPersonalAction();
-    } catch (error) {
-        await logError('auth', error, `switchToPersonal`);
-    }
+  try {
+    await switchToPersonalAction();
+  } catch (error) {
+    await logError("auth", error, `switchToPersonal`);
+  }
 }

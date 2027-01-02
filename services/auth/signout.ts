@@ -1,6 +1,6 @@
-'use server';
+"use server";
 
-import prisma from '@neup/core/database/prisma';
+import prisma from "@neup/core/database/prisma";
 
 /*
 ::neup.documentation::signout-service
@@ -23,11 +23,10 @@ The session lookup is keyed by the stored auth session `key`, with optional `app
 ::end
 */
 
-const EXTERNAL_LOGIN_PREFIX = 'external_app:';
+const EXTERNAL_LOGIN_PREFIX = "external_app:";
 function externalLoginType(appId: string) {
-    return `${EXTERNAL_LOGIN_PREFIX}${appId}`;
+  return `${EXTERNAL_LOGIN_PREFIX}${appId}`;
 }
-
 
 /**
  * ::neup.documentation::bridge-signout-external-session
@@ -53,37 +52,52 @@ function externalLoginType(appId: string) {
  * Function bridgeSignoutExternalSession.
  */
 export async function bridgeSignoutExternalSession(input: {
-    sessionValue?: string;
-    appId?: string;
-}): Promise<{ status: number; body: { success: boolean; error?: string; message?: string } }> {
-    const { sessionValue, appId } = input;
+  sessionValue?: string;
+  appId?: string;
+}): Promise<{
+  status: number;
+  body: { success: boolean; error?: string; message?: string };
+}> {
+  const { sessionValue, appId } = input;
 
-    if (!sessionValue) {
-        return { status: 400, body: { success: false, error: 'sessionValue is required.' } };
+  if (!sessionValue) {
+    return {
+      status: 400,
+      body: { success: false, error: "sessionValue is required." },
+    };
+  }
+
+  try {
+    const appSession = await prisma.authnSession.findFirst({
+      where: {
+        key: sessionValue,
+      },
+    });
+
+    if (appSession) {
+      if (appId && appSession.loginType !== externalLoginType(appId)) {
+        return {
+          status: 403,
+          body: { success: false, error: "Unauthorized session." },
+        };
+      }
+
+      await prisma.authnSession.update({
+        where: { id: appSession.id },
+        data: {
+          validTill: new Date(),
+        },
+      });
     }
 
-    try {
-        const appSession = await prisma.authnSession.findFirst({
-            where: {
-                key: sessionValue,
-            },
-        });
-
-        if (appSession) {
-            if (appId && appSession.loginType !== externalLoginType(appId)) {
-                return { status: 403, body: { success: false, error: 'Unauthorized session.' } };
-            }
-
-            await prisma.authnSession.update({
-                where: { id: appSession.id },
-                data: {
-                    validTill: new Date(),
-                },
-            });
-        }
-
-        return { status: 200, body: { success: true, message: 'Signed out successfully.' } };
-    } catch {
-        return { status: 500, body: { success: false, error: 'Internal server error.' } };
-    }
+    return {
+      status: 200,
+      body: { success: true, message: "Signed out successfully." },
+    };
+  } catch {
+    return {
+      status: 500,
+      body: { success: false, error: "Internal server error." },
+    };
+  }
 }

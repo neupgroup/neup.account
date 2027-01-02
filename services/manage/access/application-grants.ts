@@ -1,55 +1,58 @@
-'use server';
+"use server";
 
-import { revalidatePath } from 'next/cache';
-import { z } from 'zod';
-import prisma from '@neup/core/database/prisma';
-import { getActiveAccountId } from '@/services/account/verify';
-import { getUserProfile, checkPermissions } from '@/services/user';
-import { logError } from '@/services/error-logger';
-import { cleanupExpiredAccessModel, ensureAccessGrant } from '@/services/access-model';
-import { getGroupIdForAccount } from '@/services/group-lookup';
+import { revalidatePath } from "next/cache";
+import { z } from "zod";
+import prisma from "@neup/core/database/prisma";
+import { getActiveAccountId } from "@/services/account/verify";
+import { getUserProfile, checkPermissions } from "@/services/user";
+import { logError } from "@/services/error-logger";
+import {
+  cleanupExpiredAccessModel,
+  ensureAccessGrant,
+} from "@/services/access-model";
+import { getGroupIdForAccount } from "@/services/group-lookup";
 import {
   ACCESS_APPLICATION_ADD_PERMISSIONS,
   ACCESS_APPLICATION_REMOVE_PERMISSIONS,
-} from '@/inapp/permissions/access-view-permissions';
+} from "@/inapp/permissions/access-view-permissions";
 
 export type ResolvedAccount = {
   accountId: string;
   displayName: string;
-  teamMembershipStatus: 'active' | 'invited' | 'none';
+  teamMembershipStatus: "active" | "invited" | "none";
 };
 
 async function getDirectTeamMembershipStatus(
   ownerAccountId: string,
   memberAccountId: string,
-): Promise<'active' | 'invited' | 'none'> {
+): Promise<"active" | "invited" | "none"> {
   const ownerGroupId = await getGroupIdForAccount(ownerAccountId);
-  if (!ownerGroupId) return 'none';
+  if (!ownerGroupId) return "none";
 
   const [membership, pendingInvitation] = await Promise.all([
     prisma.member.findFirst({
       where: {
         accountId: memberAccountId,
         parentAccountId: ownerGroupId,
-        status: 'active',
+        status: "active",
       },
       select: { id: true },
     }),
     prisma.request.findFirst({
       where: {
-        action: 'access_invitation',
+        action: "access_invitation",
         senderId: ownerAccountId,
         recipientId: memberAccountId,
-        status: 'pending',
+        status: "pending",
       },
       select: { data: true },
     }),
   ]);
 
-  if (membership) return 'active';
-  if (pendingInvitation) return 'invited';
+  if (membership) return "active";
+  if (pendingInvitation) return "invited";
 
-  return 'none';
+  return "none";
 }
 
 // ── Resolve NeupID ────────────────────────────────────────────────────────────
@@ -58,19 +61,22 @@ export async function resolveNeupIdForApp(
   appId: string,
   neupId: string,
   selectedAccountId?: string | null,
-): Promise<{ success: true; account: ResolvedAccount } | { success: false; error: string }> {
+): Promise<
+  | { success: true; account: ResolvedAccount }
+  | { success: false; error: string }
+> {
   const currentAccountId = await getActiveAccountId(selectedAccountId);
   if (!currentAccountId) {
-    return { success: false, error: 'Not authenticated.' };
+    return { success: false, error: "Not authenticated." };
   }
 
   if (!appId.trim()) {
-    return { success: false, error: 'Application is required.' };
+    return { success: false, error: "Application is required." };
   }
 
   const normalized = neupId.trim().toLowerCase();
   if (!normalized || normalized.length < 3) {
-    return { success: false, error: 'NeupID must be at least 3 characters.' };
+    return { success: false, error: "NeupID must be at least 3 characters." };
   }
 
   try {
@@ -80,16 +86,17 @@ export async function resolveNeupIdForApp(
         select: { id: true, name: true, groupId: true },
       }),
       prisma.neupId.findUnique({
-      where: { id: normalized },
-      select: { accountId: true },
+        where: { id: normalized },
+        select: { accountId: true },
       }),
     ]);
 
-    if (!app) return { success: false, error: 'Application not found.' };
+    if (!app) return { success: false, error: "Application not found." };
 
-    if (!record) return { success: false, error: 'No account found with that NeupID.' };
+    if (!record)
+      return { success: false, error: "No account found with that NeupID." };
     if (record.accountId === currentAccountId) {
-      return { success: false, error: 'You cannot assign access to yourself.' };
+      return { success: false, error: "You cannot assign access to yourself." };
     }
 
     const [profile, connection, teamMembershipStatus] = await Promise.all([
@@ -111,7 +118,7 @@ export async function resolveNeupIdForApp(
     const displayName =
       profile?.nameDisplay ||
       (profile?.nameFirst || profile?.nameLast
-        ? `${profile.nameFirst ?? ''} ${profile.nameLast ?? ''}`.trim()
+        ? `${profile.nameFirst ?? ""} ${profile.nameLast ?? ""}`.trim()
         : null) ||
       normalized;
 
@@ -122,7 +129,7 @@ export async function resolveNeupIdForApp(
       };
     }
 
-    if (connection.status !== 'active') {
+    if (connection.status !== "active") {
       return {
         success: false,
         error: `${displayName} cannot be assigned access until their ${app.name} connection is active.`,
@@ -138,8 +145,8 @@ export async function resolveNeupIdForApp(
       },
     };
   } catch (error) {
-    await logError('database', error, `resolveNeupIdForApp:${neupId}`);
-    return { success: false, error: 'Lookup failed. Please try again.' };
+    await logError("database", error, `resolveNeupIdForApp:${neupId}`);
+    return { success: false, error: "Lookup failed. Please try again." };
   }
 }
 
@@ -149,7 +156,29 @@ const assignSchema = z.object({
   appId: z.string().min(1),
   connectionId: z.string().min(1).optional(),
   memberId: z.string().min(1),
-  roleIds: z.array(z.enum(['administrator', 'manager', 'developerAdministrator', 'developerManager', 'developer', 'analyst', 'reporter', 'userAdministrator', 'userManager', 'userReporter', 'planAdministrator', 'planManager', 'planReporter', 'financeAdministrator', 'financeManager', 'financeReporter', 'viewer'])).min(1, 'Select at least one role.'),
+  roleIds: z
+    .array(
+      z.enum([
+        "administrator",
+        "manager",
+        "developerAdministrator",
+        "developerManager",
+        "developer",
+        "analyst",
+        "reporter",
+        "userAdministrator",
+        "userManager",
+        "userReporter",
+        "planAdministrator",
+        "planManager",
+        "planReporter",
+        "financeAdministrator",
+        "financeManager",
+        "financeReporter",
+        "viewer",
+      ]),
+    )
+    .min(1, "Select at least one role."),
 });
 
 export async function assignAppAccessToAccount(input: {
@@ -158,21 +187,31 @@ export async function assignAppAccessToAccount(input: {
   memberId: string;
   roleIds: string[];
   selectedAccountId?: string | null;
-}): Promise<{ success: boolean; invited?: boolean; appName?: string; error?: string }> {
-  const canAdd = await checkPermissions([...ACCESS_APPLICATION_ADD_PERMISSIONS]);
-  if (!canAdd) return { success: false, error: 'Permission denied.' };
+}): Promise<{
+  success: boolean;
+  invited?: boolean;
+  appName?: string;
+  error?: string;
+}> {
+  const canAdd = await checkPermissions([
+    ...ACCESS_APPLICATION_ADD_PERMISSIONS,
+  ]);
+  if (!canAdd) return { success: false, error: "Permission denied." };
 
   const accessTo = await getActiveAccountId(input.selectedAccountId);
-  if (!accessTo) return { success: false, error: 'Not authenticated.' };
+  if (!accessTo) return { success: false, error: "Not authenticated." };
 
   const parsed = assignSchema.safeParse(input);
   if (!parsed.success) {
-    return { success: false, error: parsed.error.flatten().formErrors[0] ?? 'Invalid input.' };
+    return {
+      success: false,
+      error: parsed.error.flatten().formErrors[0] ?? "Invalid input.",
+    };
   }
 
   const { appId, memberId, roleIds } = parsed.data;
   if (memberId === accessTo) {
-    return { success: false, error: 'You cannot assign access to yourself.' };
+    return { success: false, error: "You cannot assign access to yourself." };
   }
 
   try {
@@ -187,18 +226,32 @@ export async function assignAppAccessToAccount(input: {
       }),
       getDirectTeamMembershipStatus(accessTo, memberId),
     ]);
-    if (!app) return { success: false, error: 'Application not found.' };
-    if (await getGroupIdForAccount(accessTo) !== app.groupId) {
-      return { success: false, error: 'Application is not owned by the active account.' };
+    if (!app) return { success: false, error: "Application not found." };
+    if ((await getGroupIdForAccount(accessTo)) !== app.groupId) {
+      return {
+        success: false,
+        error: "Application is not owned by the active account.",
+      };
     }
     if (!existingConnection) {
-      return { success: false, error: 'This account has not connected this application yet.' };
+      return {
+        success: false,
+        error: "This account has not connected this application yet.",
+      };
     }
-    if (existingConnection.status !== 'active') {
-      return { success: false, error: 'This account must have an active application connection before access can be assigned.' };
+    if (existingConnection.status !== "active") {
+      return {
+        success: false,
+        error:
+          "This account must have an active application connection before access can be assigned.",
+      };
     }
-    if (teamMembershipStatus !== 'active') {
-      return { success: false, error: 'Add this person to your team first before assigning application permissions.' };
+    if (teamMembershipStatus !== "active") {
+      return {
+        success: false,
+        error:
+          "Add this person to your team first before assigning application permissions.",
+      };
     }
     await prisma.$transaction(async (tx) => {
       await cleanupExpiredAccessModel(tx);
@@ -217,25 +270,30 @@ export async function assignAppAccessToAccount(input: {
           childApplicationId: appId,
           accessApplicationId: appId,
           roleId,
-          applicationRole: roleId as import('@neup/core/database/prisma').AccessApplicationRole,
+          applicationRole:
+            roleId as import("@neup/core/database/prisma").AccessApplicationRole,
         });
       }
     });
 
-    revalidatePath('/access/assetConnections');
+    revalidatePath("/access/assetConnections");
     revalidatePath(`/application/${appId}/access`);
     if (input.connectionId) {
       revalidatePath(`/access/assetConnections/${input.connectionId}`);
     }
-    revalidatePath('/access/assetConnections');
+    revalidatePath("/access/assetConnections");
     return {
       success: true,
       invited: false,
       appName: app.name,
     };
   } catch (error) {
-    await logError('database', error, `assignAppAccessToAccount:${appId}:${memberId}`);
-    return { success: false, error: 'Failed to assign access.' };
+    await logError(
+      "database",
+      error,
+      `assignAppAccessToAccount:${appId}:${memberId}`,
+    );
+    return { success: false, error: "Failed to assign access." };
   }
 }
 
@@ -245,13 +303,15 @@ export async function revokeAppAccessFromAccount(input: {
   appId: string;
   memberId: string;
 }): Promise<{ success: boolean; error?: string }> {
-  const canRemove = await checkPermissions([...ACCESS_APPLICATION_REMOVE_PERMISSIONS]);
-  if (!canRemove) return { success: false, error: 'Permission denied.' };
+  const canRemove = await checkPermissions([
+    ...ACCESS_APPLICATION_REMOVE_PERMISSIONS,
+  ]);
+  if (!canRemove) return { success: false, error: "Permission denied." };
 
   const accessTo = await getActiveAccountId();
-  if (!accessTo) return { success: false, error: 'Not authenticated.' };
+  if (!accessTo) return { success: false, error: "Not authenticated." };
 
-    try {
+  try {
     await prisma.$transaction(async (tx) => {
       await tx.accessApplication.deleteMany({
         where: {
@@ -261,11 +321,15 @@ export async function revokeAppAccessFromAccount(input: {
       });
     });
 
-    revalidatePath('/access/assetConnections');
+    revalidatePath("/access/assetConnections");
     revalidatePath(`/application/${input.appId}/access`);
     return { success: true };
   } catch (error) {
-    await logError('database', error, `revokeAppAccessFromAccount:${input.appId}:${input.memberId}`);
-    return { success: false, error: 'Failed to revoke access.' };
+    await logError(
+      "database",
+      error,
+      `revokeAppAccessFromAccount:${input.appId}:${input.memberId}`,
+    );
+    return { success: false, error: "Failed to revoke access." };
   }
 }

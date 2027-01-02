@@ -1,5 +1,5 @@
-import type { NextRequest } from 'next/server';
-import { verifyAccountToken } from '@/services/auth/account-token';
+import type { NextRequest } from "next/server";
+import { verifyAccountToken } from "@/services/auth/account-token";
 
 /**
  * The three possible outcomes of handleAuthData.
@@ -12,9 +12,12 @@ import { verifyAccountToken } from '@/services/auth/account-token';
  * permit        — Valid JWT, permanent account (has nid), valid aid/sid/skey.
  */
 export type AuthDataResult =
-  | { outcome: 'create_guest' }
-  | { outcome: 'redirect'; reason: 'guest_account' | 'invalid_token' | 'invalid_session' }
-  | { outcome: 'permit'; accountId: string };
+  | { outcome: "create_guest" }
+  | {
+      outcome: "redirect";
+      reason: "guest_account" | "invalid_token" | "invalid_session";
+    }
+  | { outcome: "permit"; accountId: string };
 
 /**
  * handleAuthData
@@ -31,12 +34,14 @@ export type AuthDataResult =
  *   4. Valid JWT, missing aid/sid/skey → redirect (invalid_session)
  *   5. Valid JWT, permanent account → permit
  */
-export async function handleAuthData(request: NextRequest): Promise<AuthDataResult> {
-  const raw = request.cookies.get('auth')?.value;
+export async function handleAuthData(
+  request: NextRequest,
+): Promise<AuthDataResult> {
+  const raw = request.cookies.get("auth")?.value;
 
   // Condition 1: No cookie
   if (!raw) {
-    return { outcome: 'create_guest' };
+    return { outcome: "create_guest" };
   }
 
   // Verify the JWT with the public key
@@ -44,21 +49,21 @@ export async function handleAuthData(request: NextRequest): Promise<AuthDataResu
 
   // Condition 2: Invalid/tampered token
   if (!payload) {
-    return { outcome: 'redirect', reason: 'invalid_token' };
+    return { outcome: "redirect", reason: "invalid_token" };
   }
 
   const { aid, sid, skey, nid } = payload;
 
   // Condition 3: Guest account (no nid field)
   if (!nid) {
-    return { outcome: 'redirect', reason: 'guest_account' };
+    return { outcome: "redirect", reason: "guest_account" };
   }
 
   // Condition 4: Missing session fields
   if (!aid || !sid || !skey) {
-    return { outcome: 'redirect', reason: 'invalid_session' };
+    return { outcome: "redirect", reason: "invalid_session" };
   }
 
   // Condition 5: Permanent account with valid session
-  return { outcome: 'permit', accountId: aid };
+  return { outcome: "permit", accountId: aid };
 }

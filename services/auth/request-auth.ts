@@ -1,5 +1,5 @@
-import type { NextRequest } from 'next/server';
-import { getActiveSession, type Session } from '@/services/account/verify';
+import type { NextRequest } from "next/server";
+import { getActiveSession, type Session } from "@/services/account/verify";
 
 type AuthRequest = Request | NextRequest;
 
@@ -9,10 +9,10 @@ function readCookie(request: AuthRequest, name: string): string | null {
   const nextCookie = nextRequest.cookies?.get(name)?.value;
   if (nextCookie) return nextCookie.trim() || null;
 
-  const cookieHeader = request.headers.get('cookie');
+  const cookieHeader = request.headers.get("cookie");
   if (!cookieHeader) return null;
-  for (const part of cookieHeader.split(';')) {
-    const separator = part.indexOf('=');
+  for (const part of cookieHeader.split(";")) {
+    const separator = part.indexOf("=");
     if (separator < 0 || part.slice(0, separator).trim() !== name) continue;
     try {
       return decodeURIComponent(part.slice(separator + 1).trim()) || null;
@@ -25,13 +25,15 @@ function readCookie(request: AuthRequest, name: string): string | null {
 
 /** Resolves the canonical auth token for a request. */
 export function getRequestAuthToken(request: AuthRequest): string | null {
-  const forwardedToken = request.headers.get('x-auth-token')?.trim();
-  const bridgeToken = request.headers.get('x-auth')?.trim();
-  return forwardedToken || bridgeToken || readCookie(request, 'auth');
+  const forwardedToken = request.headers.get("x-auth-token")?.trim();
+  const bridgeToken = request.headers.get("x-auth")?.trim();
+  return forwardedToken || bridgeToken || readCookie(request, "auth");
 }
 
 /** Returns the validated database-backed session for a request. */
-export async function getRequestSession(request?: AuthRequest): Promise<Session | null> {
+export async function getRequestSession(
+  request?: AuthRequest,
+): Promise<Session | null> {
   return request
     ? getActiveSession({ authToken: getRequestAuthToken(request) })
     : getActiveSession();
@@ -49,6 +51,6 @@ export async function isAuthorized(
 ): Promise<boolean> {
   const session = await getRequestSession(request);
   if (!session) return false;
-  const { checkPermissions } = await import('@/services/user');
+  const { checkPermissions } = await import("@/services/user");
   return checkPermissions(requiredPermissions, session.accountId);
 }

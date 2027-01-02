@@ -1,19 +1,26 @@
-import { isIP } from 'node:net';
-import { revalidatePath } from 'next/cache';
-import { notFound } from 'next/navigation';
-import { z } from 'zod';
-import { permission } from '@neup/logica/permission';
-import { Prisma } from '@neup/core/database/prisma';
-import prisma from '@neup/core/database/prisma';
-import { getAccountSelectorContext } from '@/services/account/accountSelector';
-import { getActiveAccountId, getPersonalAccountId } from '@/services/account/verify';
-import { ACCESS_APPLICATION_VIEW_PERMISSIONS } from '@/inapp/permissions/access-view-permissions';
-import { checkPermissions } from '@/services/user';
-import { logError } from '@/services/error-logger';
-import { dispatchAccountUpdatedEvent } from '@/services/applications/account-update-events';
-import { logActivity } from '@/services/activity/log';
-import { activityAction } from '@/services/activity/format';
-import { activeAccessWhere, cleanupExpiredAccessModel, ensureAccessGrant } from '@/services/access-model';
+import { isIP } from "node:net";
+import { revalidatePath } from "next/cache";
+import { notFound } from "next/navigation";
+import { z } from "zod";
+import { permission } from "@neup/logica/permission";
+import { Prisma } from "@neup/core/database/prisma";
+import prisma from "@neup/core/database/prisma";
+import { getAccountSelectorContext } from "@/services/account/accountSelector";
+import {
+  getActiveAccountId,
+  getPersonalAccountId,
+} from "@/services/account/verify";
+import { ACCESS_APPLICATION_VIEW_PERMISSIONS } from "@/inapp/permissions/access-view-permissions";
+import { checkPermissions } from "@/services/user";
+import { logError } from "@/services/error-logger";
+import { dispatchAccountUpdatedEvent } from "@/services/applications/account-update-events";
+import { logActivity } from "@/services/activity/log";
+import { activityAction } from "@/services/activity/format";
+import {
+  activeAccessWhere,
+  cleanupExpiredAccessModel,
+  ensureAccessGrant,
+} from "@/services/access-model";
 import {
   APPLICATION_PUBLIC_MANAGED_AND_ROOT_PERMISSION_DEFINITIONS,
   APPLICATION_SYSTEM_OWNER_PERMISSION_DEFINITIONS,
@@ -37,18 +44,18 @@ import {
   getApplicationPermissionNames,
   type ApplicationPermissionBase,
   type ApplicationPermissionAudience,
-} from '@/services/applications/permission-definitions';
+} from "@/services/applications/permission-definitions";
 import {
   getRoleAccessFlags,
   isRoleDirectlyAssignable,
   roleRequestTarget,
-} from '@/services/role-scopes';
+} from "@/services/role-scopes";
 import {
   deriveLegacyRoleScopesFromPolicy,
   normalizeAuthzScopeFor,
   normalizeSingleAuthzScopeLevel,
   roleMatchesAssignmentModesPolicy,
-} from '@/services/applications/authz-scope-policy';
+} from "@/services/applications/authz-scope-policy";
 import {
   revalidateApplicationConfigRoutes,
   revalidateApplicationDetailRoutes,
@@ -56,7 +63,7 @@ import {
   revalidateApplicationLogsRoutes,
   revalidateApplicationRequestsRoutes,
   revalidateApplicationUsersRoutes,
-} from '@/services/applications/revalidate-routes';
+} from "@/services/applications/revalidate-routes";
 import {
   applicationAccessFields,
   applicationResponseFields,
@@ -69,7 +76,7 @@ import {
   type ApplicationDetailsV2,
   applicationPartyValues,
   type ApplicationParty,
-} from '@/services/applications/types';
+} from "@/services/applications/types";
 import {
   buildApplicationId,
   camelCaseApplicationIdSegment,
@@ -78,13 +85,16 @@ import {
   isValidApplicationIdSegment,
   normalizeApplicationIdSegment,
   normalizeApplicationIdPrefix,
-} from '@/services/applications/identifiers';
+} from "@/services/applications/identifiers";
 import {
   extractApplicationAuthzConfig,
   normalizeApplicationAuthzDefinitions,
   type ApplicationAuthzConfig,
-} from '@/services/applications/authz-config';
-import { extractGenderFromDetails, resolveDisplayImage } from '@/inapp/display-image';
+} from "@/services/applications/authz-config";
+import {
+  extractGenderFromDetails,
+  resolveDisplayImage,
+} from "@/inapp/display-image";
 import {
   APPLICATION_MUTATION_BASES,
   APPLICATION_VIEW_BASES,
@@ -105,7 +115,7 @@ import {
   resolveApplicationAccessForAccount,
   responseAccessSet,
   tokenFieldSet,
-} from '@/services/applications/manage-shared';
+} from "@/services/applications/manage-shared";
 import {
   canCurrentAccountClearApplicationDevLogs,
   canCurrentAccountDeleteApplication,
@@ -121,9 +131,12 @@ import {
   canCurrentAccountViewApplicationLogs,
   canCurrentAccountViewApplicationRoles,
   canCurrentAccountViewApplicationUsers,
-} from '@/services/applications/manage-permissions';
-import { getApplicationUserStats, type ApplicationUserStats } from '@/services/applications/manage-users';
-import { getApplicationLogPermissions } from '@/services/applications/manage-logs';
+} from "@/services/applications/manage-permissions";
+import {
+  getApplicationUserStats,
+  type ApplicationUserStats,
+} from "@/services/applications/manage-users";
+import { getApplicationLogPermissions } from "@/services/applications/manage-logs";
 
 export type ApplicationDetailPageData = {
   details: ApplicationDetailsV2;
@@ -145,7 +158,6 @@ export type ApplicationDetailPageData = {
 export async function getApplicationDetailsForViewerV2(
   appId: string,
 ): Promise<ApplicationDetailsV2 | null> {
-
   const activeAccountId = await getActiveAccountId();
   if (!activeAccountId) return null;
 
@@ -201,15 +213,20 @@ export async function getApplicationDetailsForViewerV2(
       ? await getApplicationRoleGrantsForAccount(personalAccountId, appId)
       : [];
 
-    const configuredAccess = normalizeAccess(application.responseFields).filter((field) => responseAccessSet.has(field));
+    const configuredAccess = normalizeAccess(application.responseFields).filter(
+      (field) => responseAccessSet.has(field),
+    );
     const policies = normalizePolicies(application.policies);
     const endpoints = normalizeEndpoints(application.endpoints);
-    const accessedData = Array.from(new Set(appSessions.map((row) => row.roleId)));
+    const accessedData = Array.from(
+      new Set(appSessions.map((row) => row.roleId)),
+    );
 
     const connectedAt = connectionRow?.connectedAt;
-    const connectedAtIso = connectedAt && !Number.isNaN(connectedAt.getTime())
-      ? connectedAt.toISOString()
-      : undefined;
+    const connectedAtIso =
+      connectedAt && !Number.isNaN(connectedAt.getTime())
+        ? connectedAt.toISOString()
+        : undefined;
 
     return {
       id: application.id,
@@ -230,7 +247,11 @@ export async function getApplicationDetailsForViewerV2(
       canDelete,
     };
   } catch (error) {
-    await logError('database', error, `getApplicationDetailsForViewerV2:${appId}`);
+    await logError(
+      "database",
+      error,
+      `getApplicationDetailsForViewerV2:${appId}`,
+    );
     return null;
   }
 }

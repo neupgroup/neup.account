@@ -1,11 +1,16 @@
-import { checkGrantedPermissions, checkPermissions, getAccountPermission, getCurrentAccountPermission } from '@/services/user';
-import { notFound } from 'next/navigation';
-import { getAccountSelectorContext } from '@/services/account/accountSelector';
-import prisma from '@neup/core/database/prisma';
+import {
+  checkGrantedPermissions,
+  checkPermissions,
+  getAccountPermission,
+  getCurrentAccountPermission,
+} from "@/services/user";
+import { notFound } from "next/navigation";
+import { getAccountSelectorContext } from "@/services/account/accountSelector";
+import prisma from "@neup/core/database/prisma";
 import {
   hasAnyPermission,
   PROFILE_DISPLAY_PERMISSION_GROUPS,
-} from '@/inapp/permissions/profile-permissions';
+} from "@/inapp/permissions/profile-permissions";
 
 /**
  * ::neup.documentation::profile-permissions-module
@@ -85,10 +90,16 @@ export async function hasSelectedAccountAnyPermission(
    */
   if (!requiredPermissions.length) return true;
 
-  const { personalAccountId, activeAccountId, isSelf } = await getAccountSelectorContext();
+  const { personalAccountId, activeAccountId, isSelf } =
+    await getAccountSelectorContext();
   if (!personalAccountId) return false;
 
-  if (isSelf && activeAccountId === personalAccountId && targetAccountId === personalAccountId) return true;
+  if (
+    isSelf &&
+    activeAccountId === personalAccountId &&
+    targetAccountId === personalAccountId
+  )
+    return true;
 
   if (targetAccountId === personalAccountId) {
     return checkPermissions(requiredPermissions, personalAccountId);
@@ -96,8 +107,8 @@ export async function hasSelectedAccountAnyPermission(
 
   const results = await Promise.all(
     requiredPermissions.map((permission) =>
-      checkGrantedPermissions([permission], personalAccountId, targetAccountId)
-    )
+      checkGrantedPermissions([permission], personalAccountId, targetAccountId),
+    ),
   );
 
   return results.some(Boolean);
@@ -107,7 +118,10 @@ export async function assertHasSelectedAccountAnyPermission(
   targetAccountId: string,
   requiredPermissions: readonly string[],
 ): Promise<void> {
-  const canAccess = await hasSelectedAccountAnyPermission(targetAccountId, requiredPermissions);
+  const canAccess = await hasSelectedAccountAnyPermission(
+    targetAccountId,
+    requiredPermissions,
+  );
   if (!canAccess) {
     notFound();
   }
@@ -115,7 +129,7 @@ export async function assertHasSelectedAccountAnyPermission(
 
 export async function hasProfileDisplayPermission(
   targetAccountId: string,
-  action: 'view' | 'update',
+  action: "view" | "update",
 ): Promise<boolean> {
   /**
    * ::neup.documentation::profile-permissions-has-profile-display-permission
@@ -141,12 +155,12 @@ export async function hasProfileDisplayPermission(
   if (!personalAccountId) return false;
 
   if (targetAccountId === personalAccountId) {
-    if (action === 'view') return true;
+    if (action === "view") return true;
     const selfPermission = PROFILE_DISPLAY_PERMISSION_GROUPS.self[1];
     return checkPermissions([selfPermission], personalAccountId);
   }
 
-  if (action === 'view') {
+  if (action === "view") {
     const accountAccess = await prisma.accessAccount.findFirst({
       where: {
         memberAccountId: personalAccountId,
@@ -165,7 +179,11 @@ export async function hasProfileDisplayPermission(
   }
 
   const [canManageTarget, canRootAccess] = await Promise.all([
-    checkGrantedPermissions([managedPermission], personalAccountId, targetAccountId),
+    checkGrantedPermissions(
+      [managedPermission],
+      personalAccountId,
+      targetAccountId,
+    ),
     checkPermissions([rootPermission], personalAccountId),
   ]);
 
@@ -174,7 +192,7 @@ export async function hasProfileDisplayPermission(
 
 export async function assertHasProfileDisplayPermission(
   targetAccountId: string,
-  action: 'view' | 'update',
+  action: "view" | "update",
 ): Promise<void> {
   const canAccess = await hasProfileDisplayPermission(targetAccountId, action);
   if (!canAccess) {

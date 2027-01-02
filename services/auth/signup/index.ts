@@ -1,16 +1,15 @@
+"use server";
 
-'use server';
-
-import prisma from '@neup/core/database/prisma';
-import bcrypt from 'bcryptjs';
-import { logActivity } from '@/services/activity/log';
-import { logError } from '@/services/error-logger';
-import type { z } from 'zod';
-import { getAuthRequest, extendAuthRequest } from '../auth-request';
-import { getAuthTimeoutError } from '../timeout';
-import { verifyPassword } from '../password';
-import { makeSessionFromRequest } from '@/services/account/makeSession';
-import { assignDefaultRole } from '../assignDefaultRole';
+import prisma from "@neup/core/database/prisma";
+import bcrypt from "bcryptjs";
+import { logActivity } from "@/services/activity/log";
+import { logError } from "@/services/error-logger";
+import type { z } from "zod";
+import { getAuthRequest, extendAuthRequest } from "../auth-request";
+import { getAuthTimeoutError } from "../timeout";
+import { verifyPassword } from "../password";
+import { makeSessionFromRequest } from "@/services/account/makeSession";
+import { assignDefaultRole } from "../assignDefaultRole";
 import {
   nameSchema,
   demographicsSchema,
@@ -20,12 +19,12 @@ import {
   neupidSchema,
   passwordSchema,
   termsSchema,
-} from '@/services/auth/signup/schema';
+} from "@/services/auth/signup/schema";
 
 // Helper to sanitize name fields
 const sanitizeName = (name: string | undefined | null): string => {
-  if (!name) return '';
-  return name.trim().replace(/\s+/g, ' ');
+  if (!name) return "";
+  return name.trim().replace(/\s+/g, " ");
 };
 
 /**
@@ -47,7 +46,6 @@ type SignupRequestData = {
   isPendingDeletion?: boolean;
 };
 
-
 /**
  * Function getSignupStepData.
  */
@@ -55,32 +53,37 @@ export async function getSignupStepData(authRequestId: string) {
   if (!authRequestId) {
     return { success: false, data: null };
   }
-  const request = await getAuthRequest(authRequestId, { expectedType: 'signup' });
+  const request = await getAuthRequest(authRequestId, {
+    expectedType: "signup",
+  });
   if (!request) {
     return { success: false, data: null };
   }
   return { success: true, data: request.data.data as SignupRequestData };
 }
 
-
 /**
  * Function submitNameStep.
  */
-export async function submitNameStep(authRequestId: string, data: z.infer<typeof nameSchema>) {
+export async function submitNameStep(
+  authRequestId: string,
+  data: z.infer<typeof nameSchema>,
+) {
   if (!authRequestId)
-    return { success: false, error: 'Signup session not found.' };
+    return { success: false, error: "Signup session not found." };
 
   const validation = nameSchema.safeParse(data);
   if (!validation.success)
     return {
       success: false,
-      error: 'Invalid data.',
+      error: "Invalid data.",
       details: validation.error.flatten(),
     };
 
-  const request = await getAuthRequest(authRequestId, { expectedType: 'signup' });
-  if (!request)
-    return { success: false, error: getAuthTimeoutError('signup') };
+  const request = await getAuthRequest(authRequestId, {
+    expectedType: "signup",
+  });
+  if (!request) return { success: false, error: getAuthTimeoutError("signup") };
 
   const nameFirst = sanitizeName(validation.data.firstName);
   const nameMiddle = sanitizeName(validation.data.middleName);
@@ -91,14 +94,14 @@ export async function submitNameStep(authRequestId: string, data: z.infer<typeof
     ...currentData,
     nameFirst,
     nameMiddle,
-    nameLast
+    nameLast,
   };
 
   await prisma.authnRequest.update({
     where: { id: authRequestId },
     data: {
       data: newData,
-      status: 'pending_demographics',
+      status: "pending_demographics",
     },
   });
   await extendAuthRequest(authRequestId);
@@ -106,39 +109,46 @@ export async function submitNameStep(authRequestId: string, data: z.infer<typeof
   return { success: true };
 }
 
-
 /**
  * Function submitDemographicsStep.
  */
-export async function submitDemographicsStep(authRequestId: string, data: z.infer<typeof demographicsSchema>) {
+export async function submitDemographicsStep(
+  authRequestId: string,
+  data: z.infer<typeof demographicsSchema>,
+) {
   if (!authRequestId)
-    return { success: false, error: 'Signup session not found.' };
+    return { success: false, error: "Signup session not found." };
 
   const validation = demographicsSchema.safeParse(data);
   if (!validation.success)
     return {
       success: false,
-      error: 'Invalid data.',
+      error: "Invalid data.",
       details: validation.error.flatten(),
     };
 
-  const request = await getAuthRequest(authRequestId, { expectedType: 'signup' });
-  if (!request)
-    return { success: false, error: getAuthTimeoutError('signup') };
+  const request = await getAuthRequest(authRequestId, {
+    expectedType: "signup",
+  });
+  if (!request) return { success: false, error: getAuthTimeoutError("signup") };
 
   let finalGender = validation.data.gender;
   let finalCustomGender = validation.data.customGender;
 
-  if (finalGender === 'custom' && (!finalCustomGender || finalCustomGender.trim() === '')) {
-    finalGender = 'prefer_not_to_say';
+  if (
+    finalGender === "custom" &&
+    (!finalCustomGender || finalCustomGender.trim() === "")
+  ) {
+    finalGender = "prefer_not_to_say";
     finalCustomGender = undefined;
   }
 
   const currentData = request.data.data as SignupRequestData;
   const newData = {
     ...currentData,
-    dateBirth: validation.data.dob instanceof Date 
-        ? validation.data.dob.toISOString().split('T')[0] // Store as YYYY-MM-DD string
+    dateBirth:
+      validation.data.dob instanceof Date
+        ? validation.data.dob.toISOString().split("T")[0] // Store as YYYY-MM-DD string
         : validation.data.dob,
     gender: finalGender,
     customGender: finalCustomGender ? sanitizeName(finalCustomGender) : null,
@@ -148,7 +158,7 @@ export async function submitDemographicsStep(authRequestId: string, data: z.infe
     where: { id: authRequestId },
     data: {
       data: newData,
-      status: 'pending_nationality',
+      status: "pending_nationality",
     },
   });
   await extendAuthRequest(authRequestId);
@@ -156,25 +166,28 @@ export async function submitDemographicsStep(authRequestId: string, data: z.infe
   return { success: true };
 }
 
-
 /**
  * Function submitNationalityStep.
  */
-export async function submitNationalityStep(authRequestId: string, data: z.infer<typeof nationalitySchema>) {
+export async function submitNationalityStep(
+  authRequestId: string,
+  data: z.infer<typeof nationalitySchema>,
+) {
   if (!authRequestId)
-    return { success: false, error: 'Signup session not found.' };
+    return { success: false, error: "Signup session not found." };
 
   const validation = nationalitySchema.safeParse(data);
   if (!validation.success)
     return {
       success: false,
-      error: 'Invalid data.',
+      error: "Invalid data.",
       details: validation.error.flatten(),
     };
 
-  const request = await getAuthRequest(authRequestId, { expectedType: 'signup' });
-  if (!request)
-    return { success: false, error: getAuthTimeoutError('signup') };
+  const request = await getAuthRequest(authRequestId, {
+    expectedType: "signup",
+  });
+  if (!request) return { success: false, error: getAuthTimeoutError("signup") };
 
   const currentData = request.data.data as SignupRequestData;
   const newData = {
@@ -186,7 +199,7 @@ export async function submitNationalityStep(authRequestId: string, data: z.infer
     where: { id: authRequestId },
     data: {
       data: newData,
-      status: 'pending_contact',
+      status: "pending_contact",
     },
   });
   await extendAuthRequest(authRequestId);
@@ -194,25 +207,28 @@ export async function submitNationalityStep(authRequestId: string, data: z.infer
   return { success: true };
 }
 
-
 /**
  * Function submitContactStep.
  */
-export async function submitContactStep(authRequestId: string, data: z.infer<typeof contactSchema>) {
+export async function submitContactStep(
+  authRequestId: string,
+  data: z.infer<typeof contactSchema>,
+) {
   if (!authRequestId)
-    return { success: false, error: 'Signup session not found.' };
+    return { success: false, error: "Signup session not found." };
 
   const validation = contactSchema.safeParse(data);
   if (!validation.success)
     return {
       success: false,
-      error: 'Invalid data.',
+      error: "Invalid data.",
       details: validation.error.flatten(),
     };
 
-  const request = await getAuthRequest(authRequestId, { expectedType: 'signup' });
-  if (!request)
-    return { success: false, error: getAuthTimeoutError('signup') };
+  const request = await getAuthRequest(authRequestId, {
+    expectedType: "signup",
+  });
+  if (!request) return { success: false, error: getAuthTimeoutError("signup") };
 
   // OTP verification skipped — phone is marked as verified directly.
 
@@ -227,7 +243,7 @@ export async function submitContactStep(authRequestId: string, data: z.infer<typ
     where: { id: authRequestId },
     data: {
       data: newData,
-      status: 'pending_neupid',
+      status: "pending_neupid",
     },
   });
   await extendAuthRequest(authRequestId);
@@ -235,29 +251,32 @@ export async function submitContactStep(authRequestId: string, data: z.infer<typ
   return { success: true };
 }
 
-
 /**
  * Function submitOtpStep.
  */
-export async function submitOtpStep(authRequestId: string, data: z.infer<typeof otpSchema>) {
+export async function submitOtpStep(
+  authRequestId: string,
+  data: z.infer<typeof otpSchema>,
+) {
   if (!authRequestId)
-    return { success: false, error: 'Signup session not found.' };
+    return { success: false, error: "Signup session not found." };
 
   const validation = otpSchema.safeParse(data);
   if (!validation.success)
     return {
       success: false,
-      error: 'Invalid data.',
+      error: "Invalid data.",
       details: validation.error.flatten(),
     };
 
-  const request = await getAuthRequest(authRequestId, { expectedType: 'signup' });
-  if (!request)
-    return { success: false, error: getAuthTimeoutError('signup') };
+  const request = await getAuthRequest(authRequestId, {
+    expectedType: "signup",
+  });
+  if (!request) return { success: false, error: getAuthTimeoutError("signup") };
 
   // TODO: Verify OTP logic here
-  if (validation.data.code !== '123456') {
-    return { success: false, error: 'Invalid OTP code.' };
+  if (validation.data.code !== "123456") {
+    return { success: false, error: "Invalid OTP code." };
   }
 
   const currentData = request.data.data as SignupRequestData;
@@ -270,7 +289,7 @@ export async function submitOtpStep(authRequestId: string, data: z.infer<typeof 
     where: { id: authRequestId },
     data: {
       data: newData,
-      status: 'pending_neupid',
+      status: "pending_neupid",
     },
   });
   await extendAuthRequest(authRequestId);
@@ -278,19 +297,21 @@ export async function submitOtpStep(authRequestId: string, data: z.infer<typeof 
   return { success: true };
 }
 
-
 /**
  * Function submitNeupIdStep.
  */
-export async function submitNeupIdStep(authRequestId: string, data: z.infer<typeof neupidSchema>) {
+export async function submitNeupIdStep(
+  authRequestId: string,
+  data: z.infer<typeof neupidSchema>,
+) {
   if (!authRequestId)
-    return { success: false, error: 'Signup session not found.' };
+    return { success: false, error: "Signup session not found." };
 
   const validation = neupidSchema.safeParse(data);
   if (!validation.success)
     return {
       success: false,
-      error: 'Invalid data.',
+      error: "Invalid data.",
       details: validation.error.flatten(),
     };
 
@@ -300,12 +321,13 @@ export async function submitNeupIdStep(authRequestId: string, data: z.infer<type
   });
 
   if (existingNeupId) {
-    return { success: false, error: 'This NeupID is already taken.' };
+    return { success: false, error: "This NeupID is already taken." };
   }
 
-  const request = await getAuthRequest(authRequestId, { expectedType: 'signup' });
-  if (!request)
-    return { success: false, error: getAuthTimeoutError('signup') };
+  const request = await getAuthRequest(authRequestId, {
+    expectedType: "signup",
+  });
+  if (!request) return { success: false, error: getAuthTimeoutError("signup") };
 
   const currentData = request.data.data as SignupRequestData;
   const newData = {
@@ -317,7 +339,7 @@ export async function submitNeupIdStep(authRequestId: string, data: z.infer<type
     where: { id: authRequestId },
     data: {
       data: newData,
-      status: 'pending_password',
+      status: "pending_password",
     },
   });
   await extendAuthRequest(authRequestId);
@@ -325,19 +347,21 @@ export async function submitNeupIdStep(authRequestId: string, data: z.infer<type
   return { success: true };
 }
 
-
 /**
  * Function submitPasswordStep.
  */
-export async function submitPasswordStep(authRequestId: string, data: z.infer<typeof passwordSchema>) {
+export async function submitPasswordStep(
+  authRequestId: string,
+  data: z.infer<typeof passwordSchema>,
+) {
   if (!authRequestId)
-    return { success: false, error: 'Signup session not found.' };
+    return { success: false, error: "Signup session not found." };
 
   const validation = passwordSchema.safeParse(data);
   if (!validation.success)
     return {
       success: false,
-      error: 'Invalid data.',
+      error: "Invalid data.",
       details: validation.error.flatten(),
     };
 
@@ -346,13 +370,14 @@ export async function submitPasswordStep(authRequestId: string, data: z.infer<ty
     minLength: 8,
   });
 
-  if (passwordCheck.status !== 'valid') {
-    return { success: false, error: 'Invalid password.' };
+  if (passwordCheck.status !== "valid") {
+    return { success: false, error: "Invalid password." };
   }
 
-  const request = await getAuthRequest(authRequestId, { expectedType: 'signup' });
-  if (!request)
-    return { success: false, error: getAuthTimeoutError('signup') };
+  const request = await getAuthRequest(authRequestId, {
+    expectedType: "signup",
+  });
+  if (!request) return { success: false, error: getAuthTimeoutError("signup") };
 
   const hashedPassword = await bcrypt.hash(validation.data.password, 10);
 
@@ -366,7 +391,7 @@ export async function submitPasswordStep(authRequestId: string, data: z.infer<ty
     where: { id: authRequestId },
     data: {
       data: newData,
-      status: 'pending_terms',
+      status: "pending_terms",
     },
   });
   await extendAuthRequest(authRequestId);
@@ -374,30 +399,36 @@ export async function submitPasswordStep(authRequestId: string, data: z.infer<ty
   return { success: true };
 }
 
-
 /**
  * Function submitTermsStep.
  */
-export async function submitTermsStep(authRequestId: string, data: z.infer<typeof termsSchema>) {
+export async function submitTermsStep(
+  authRequestId: string,
+  data: z.infer<typeof termsSchema>,
+) {
   if (!authRequestId)
-    return { success: false, error: 'Signup session not found.' };
+    return { success: false, error: "Signup session not found." };
 
   const validation = termsSchema.safeParse(data);
   if (!validation.success)
     return {
       success: false,
-      error: 'You must agree to the terms.',
+      error: "You must agree to the terms.",
       details: validation.error.flatten(),
     };
 
-  const request = await getAuthRequest(authRequestId, { expectedType: 'signup' });
-  if (!request)
-    return { success: false, error: getAuthTimeoutError('signup') };
+  const request = await getAuthRequest(authRequestId, {
+    expectedType: "signup",
+  });
+  if (!request) return { success: false, error: getAuthTimeoutError("signup") };
 
   const requestData = request.data.data as SignupRequestData;
 
   if (!requestData || Object.keys(requestData).length === 0) {
-      return { success: false, error: 'Session data lost. Please restart signup.' };
+    return {
+      success: false,
+      error: "Session data lost. Please restart signup.",
+    };
   }
 
   const {
@@ -414,20 +445,22 @@ export async function submitTermsStep(authRequestId: string, data: z.infer<typeo
 
   // Validate dateBirth specifically
   let birthDateObj: Date;
-  if (typeof dateBirth === 'string' && !dateBirth.includes('T')) {
-      // It's a YYYY-MM-DD string
-      birthDateObj = new Date(dateBirth + 'T00:00:00');
-    } else if (dateBirth instanceof Date) {
-      birthDateObj = new Date(dateBirth);
+  if (typeof dateBirth === "string" && !dateBirth.includes("T")) {
+    // It's a YYYY-MM-DD string
+    birthDateObj = new Date(dateBirth + "T00:00:00");
+  } else if (dateBirth instanceof Date) {
+    birthDateObj = new Date(dateBirth);
   } else {
-      return { success: false, error: 'Invalid date of birth in session data.' };
+    return { success: false, error: "Invalid date of birth in session data." };
   }
 
   if (isNaN(birthDateObj.getTime())) {
-      return { success: false, error: 'Invalid date of birth in session data.' };
+    return { success: false, error: "Invalid date of birth in session data." };
   }
 
-  const nameDisplay = [nameFirst, nameMiddle, nameLast].filter(Boolean).join(' ');
+  const nameDisplay = [nameFirst, nameMiddle, nameLast]
+    .filter(Boolean)
+    .join(" ");
 
   if (
     !nameFirst ||
@@ -441,23 +474,23 @@ export async function submitTermsStep(authRequestId: string, data: z.infer<typeo
   ) {
     return {
       success: false,
-      error: 'Incomplete signup data. Please start over.',
+      error: "Incomplete signup data. Please start over.",
     };
   }
 
   try {
     const neupIdTaken = await prisma.neupId.findUnique({
-        where: { id: neupId },
+      where: { id: neupId },
     });
     if (neupIdTaken) {
-         return { success: false, error: 'This NeupID is no longer available.' };
+      return { success: false, error: "This NeupID is no longer available." };
     }
 
     const account = await prisma.$transaction(async (tx) => {
       const created = await tx.account.create({
         data: {
-          accountType: 'individual',
-          status: 'active',
+          accountType: "individual",
+          status: "active",
           lastActive: new Date(),
           isVerified: false,
           displayName: nameDisplay,
@@ -473,7 +506,7 @@ export async function submitTermsStep(authRequestId: string, data: z.infer<typeo
 
           contacts: {
             create: {
-              contactType: 'primaryPhone',
+              contactType: "primaryPhone",
               value: phone,
             },
           },
@@ -489,23 +522,26 @@ export async function submitTermsStep(authRequestId: string, data: z.infer<typeo
           },
           authMethods: {
             create: {
-              type: 'password',
+              type: "password",
               value: password,
-              order: 'primary',
-              status: 'active',
+              order: "primary",
+              status: "active",
             },
           },
         },
       });
 
-      const group = await tx.group.create({ data: { id: created.id, type: 'individual' }, select: { id: true } });
+      const group = await tx.group.create({
+        data: { id: created.id, type: "individual" },
+        select: { id: true },
+      });
       await tx.member.create({
         data: {
           parentAccountId: group.id,
           accountId: created.id,
-          status: 'active',
+          status: "active",
           details: {},
-          role: 'self',
+          role: "self",
           addedOn: new Date(),
         },
       });
@@ -518,33 +554,32 @@ export async function submitTermsStep(authRequestId: string, data: z.infer<typeo
     // Assign the default role so the account has baseline permissions immediately
     await assignDefaultRole(accountId);
 
-    await logActivity(
-      accountId,
-      'User Registration',
-      'Success'
-    );
+    await logActivity(accountId, "User Registration", "Success");
 
     const sessionResult = await makeSessionFromRequest({
       accountId,
-      loginType: 'Registration',
+      loginType: "Registration",
     });
 
     if (!sessionResult.success) {
-      return { success: false, error: sessionResult.error || 'Failed to create session.' };
+      return {
+        success: false,
+        error: sessionResult.error || "Failed to create session.",
+      };
     }
 
     // Mark the auth request as completed
     await prisma.authnRequest.update({
-        where: { id: authRequestId },
-        data: { status: 'completed' }
+      where: { id: authRequestId },
+      data: { status: "completed" },
     });
 
     return { success: true };
   } catch (error) {
-    await logError('database', error, 'submitTermsStep');
+    await logError("database", error, "submitTermsStep");
     return {
       success: false,
-      error: 'An unexpected error occurred during registration.',
+      error: "An unexpected error occurred during registration.",
     };
   }
 }

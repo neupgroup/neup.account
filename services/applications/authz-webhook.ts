@@ -1,16 +1,16 @@
-'use server';
+"use server";
 
-import { getLocalAuthzManagementError } from '@/services/applications/permission-source';
-import { revalidatePath } from 'next/cache';
-import prisma from '@neup/core/database/prisma';
-import { getActiveAccountId } from '@/services/account/verify';
-import { logError } from '@/services/error-logger';
+import { getLocalAuthzManagementError } from "@/services/applications/permission-source";
+import { revalidatePath } from "next/cache";
+import prisma from "@neup/core/database/prisma";
+import { getActiveAccountId } from "@/services/account/verify";
+import { logError } from "@/services/error-logger";
 import {
   canCurrentAccountManageApplicationRoles,
   canCurrentAccountViewApplicationRoles,
-} from '@/services/applications/manage';
+} from "@/services/applications/manage";
 
-const BRIDGE_TYPE = 'authzWebhook';
+const BRIDGE_TYPE = "authzWebhook";
 
 // ---------------------------------------------------------------------------
 // Read
@@ -19,7 +19,9 @@ const BRIDGE_TYPE = 'authzWebhook';
 /**
  * Returns the registered authz webhook URL for an app, or null if not set.
  */
-export async function getAuthzWebhookUrl(appId: string): Promise<string | null> {
+export async function getAuthzWebhookUrl(
+  appId: string,
+): Promise<string | null> {
   const canViewRoles = await canCurrentAccountViewApplicationRoles(appId);
   if (!canViewRoles) return null;
 
@@ -35,7 +37,7 @@ async function readAuthzWebhookUrl(appId: string): Promise<string | null> {
     });
     return record?.value ?? null;
   } catch (error) {
-    await logError('database', error, `getAuthzWebhookUrl:${appId}`);
+    await logError("database", error, `getAuthzWebhookUrl:${appId}`);
     return null;
   }
 }
@@ -53,10 +55,12 @@ export async function saveAuthzWebhookUrl(input: {
   url: string;
 }): Promise<{ success: boolean; error?: string }> {
   const accountId = await getActiveAccountId();
-  if (!accountId) return { success: false, error: 'Not signed in.' };
+  if (!accountId) return { success: false, error: "Not signed in." };
 
-  const canManageRoles = await canCurrentAccountManageApplicationRoles(input.appId);
-  if (!canManageRoles) return { success: false, error: 'Permission denied.' };
+  const canManageRoles = await canCurrentAccountManageApplicationRoles(
+    input.appId,
+  );
+  if (!canManageRoles) return { success: false, error: "Permission denied." };
   const managementError = await getLocalAuthzManagementError(input.appId);
   if (managementError) return { success: false, error: managementError };
 
@@ -66,11 +70,11 @@ export async function saveAuthzWebhookUrl(input: {
   if (url) {
     try {
       const parsed = new URL(url);
-      if (parsed.protocol !== 'https:') {
-        return { success: false, error: 'Webhook URL must use HTTPS.' };
+      if (parsed.protocol !== "https:") {
+        return { success: false, error: "Webhook URL must use HTTPS." };
       }
     } catch {
-      return { success: false, error: 'Invalid webhook URL.' };
+      return { success: false, error: "Invalid webhook URL." };
     }
   }
 
@@ -101,8 +105,8 @@ export async function saveAuthzWebhookUrl(input: {
     revalidatePath(`/connections/${input.appId}`);
     return { success: true };
   } catch (error) {
-    await logError('database', error, `saveAuthzWebhookUrl:${input.appId}`);
-    return { success: false, error: 'Failed to save webhook URL.' };
+    await logError("database", error, `saveAuthzWebhookUrl:${input.appId}`);
+    return { success: false, error: "Failed to save webhook URL." };
   }
 }
 
@@ -111,17 +115,12 @@ export async function saveAuthzWebhookUrl(input: {
 // ---------------------------------------------------------------------------
 
 type WebhookTable =
-  | 'role_permissions'
-  | 'authz_account_access_grant'
-  | 'authz_assets_access_grant';
+  | "role_permissions"
+  | "authz_account_access_grant"
+  | "authz_assets_access_grant";
 
 type WebhookOperation =
-  | 'insert'
-  | 'updateOne'
-  | 'update'
-  | 'deleteOne'
-  | 'delete'
-  | 'deleteAll';
+  "insert" | "updateOne" | "update" | "deleteOne" | "delete" | "deleteAll";
 
 type WebhookPayload = {
   table: WebhookTable;
@@ -136,7 +135,7 @@ type WebhookPayload = {
  */
 export async function dispatchAuthzWebhook(
   appId: string,
-  payload: WebhookPayload
+  payload: WebhookPayload,
 ): Promise<void> {
   try {
     const webhookUrl = await readAuthzWebhookUrl(appId);
@@ -146,14 +145,14 @@ export async function dispatchAuthzWebhook(
     if (!secret) return;
 
     await fetch(webhookUrl, {
-      method: 'POST',
+      method: "POST",
       headers: {
-        'Content-Type': 'application/json',
-        'x-bridge-secret': secret,
+        "Content-Type": "application/json",
+        "x-bridge-secret": secret,
       },
       body: JSON.stringify(payload),
     });
   } catch (error) {
-    await logError('webhook', error, `dispatchAuthzWebhook:${appId}`);
+    await logError("webhook", error, `dispatchAuthzWebhook:${appId}`);
   }
 }

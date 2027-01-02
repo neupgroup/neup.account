@@ -2,13 +2,13 @@ import prisma from '@neup/core/database/prisma';
 import { getGroupIdForAccount } from '@/services/group-lookup';
 
 /** Resolves the group used by account-scoped asset pages. */
-async function resolveParentGroupId(accountId: string): Promise<string> {
-  return await getGroupIdForAccount(accountId) ?? accountId;
+async function resolveParentGroupId(accountId: string, groupId?: string): Promise<string> {
+  return groupId || await getGroupIdForAccount(accountId) || accountId;
 }
 
 /** Lists account assets owned directly by an account. */
-export async function getDirectAccountAssets(accountId: string, options: { memberAccountId?: string } = {}) {
-  const parentGroupId = await resolveParentGroupId(accountId);
+export async function getDirectAccountAssets(accountId: string, options: { memberAccountId?: string; groupId?: string } = {}) {
+  const parentGroupId = await resolveParentGroupId(accountId, options.groupId);
   return prisma.asset.findMany({
     where: {
       parentAccountId: parentGroupId,
@@ -132,8 +132,8 @@ export async function getDirectAccountAssetByChildAccount(accountId: string, chi
 }
 
 /** Lists application assets attached directly to an account. */
-export async function getDirectAccountApplications(accountId: string, options: { memberAccountId?: string } = {}) {
-  const parentGroupId = await resolveParentGroupId(accountId);
+export async function getDirectAccountApplications(accountId: string, options: { memberAccountId?: string; groupId?: string } = {}) {
+  const parentGroupId = await resolveParentGroupId(accountId, options.groupId);
   const applications = await prisma.application.findMany({
     where: {
       groupId: parentGroupId,
@@ -166,6 +166,30 @@ export async function getDirectAccountApplications(accountId: string, options: {
       memberAccount: assignment.member.individualProfile.account,
     })),
   }));
+}
+
+/** Lists connection assets attached directly to an account's group. */
+export async function getDirectAccountConnections(accountId: string, options: { groupId?: string } = {}) {
+  const parentGroupId = await resolveParentGroupId(accountId, options.groupId);
+  return prisma.asset.findMany({
+    where: { parentAccountId: parentGroupId, childConnectionId: { not: null } },
+    orderBy: [{ addedOn: 'desc' }, { id: 'asc' }],
+    select: {
+      id: true,
+      status: true,
+      addedOn: true,
+      childConnection: {
+        select: {
+          id: true,
+          accountId: true,
+          appId: true,
+          status: true,
+          connectedAt: true,
+          application: { select: { name: true, icon: true } },
+        },
+      },
+    },
+  });
 }
 
 /** Reads one application asset attached directly to an account and its active grants. */

@@ -80,7 +80,7 @@ export type DirectMember = {
 /** Returns active team members and pending invitations for one account. */
 export async function getDirectMembers(
   accountId: string,
-  options: { skipPermissionCheck?: boolean; workingAccountId?: string } = {},
+  options: { skipPermissionCheck?: boolean; workingAccountId?: string; groupId?: string } = {},
 ): Promise<{ accountName: string; accountType: string; ownerPhoto: string | null; ownerMemberId: string | null; teamAccountId: string; members: DirectMember[] }> {
   const activeAccountId = options.skipPermissionCheck ? accountId : await getActiveAccountId();
   if (activeAccountId !== accountId) {
@@ -95,7 +95,7 @@ export async function getDirectMembers(
           select: { parentAccountId: true },
         })
       : null;
-    const parentGroupId = workingAsset?.parentAccountId ?? await getParentGroupId(accountId);
+    const parentGroupId = options.groupId ?? workingAsset?.parentAccountId ?? await getParentGroupId(accountId);
     const parentGroup = await prisma.group.findUnique({ where: { id: parentGroupId }, select: { accountId: true } });
     const ownerMembership = parentGroup?.accountId ? null : await prisma.member.findFirst({
       where: { parentAccountId: parentGroupId, role: { in: ['self', 'owner', 'ownerDependent', 'guardian', 'dependent'] } },
@@ -363,8 +363,8 @@ export async function getDirectMemberDetail(
 }
 
 /** Returns direct account-asset role IDs keyed by member and child account scope. */
-export async function getDirectMemberRoleAssignments(parentAccountId: string) {
-  const parentGroupId = await getParentGroupId(parentAccountId);
+export async function getDirectMemberRoleAssignments(parentAccountId: string, groupId?: string) {
+  const parentGroupId = groupId ?? await getParentGroupId(parentAccountId);
   const grants = await prisma.accessAccount.findMany({
     where: { parentId: parentGroupId },
     select: {

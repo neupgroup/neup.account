@@ -361,16 +361,20 @@ Fields:
 Table: access_connections, Model: AccessConnection
 Fields:
 > id: UUID, primary key, default: gen_random_uuid();
-> member_id: String, not nullable, references accounts.id;
+> parent_id: UUID, not nullable, references groups.id;
+> member_id: String, not nullable, references members.id;
 > member_account_id: String, not nullable, references accounts.id;
 > member_connection_id: String, not nullable, references connections.id;
 > application_id: String, not nullable, references application.id;
 > asset_id: String, not nullable, references assets.id;
+> asset_account_id: String, not nullable, references accounts.id;
 > asset_connection_id: String, not nullable, references connections.id;
 > is_temporary: DateTime, nullable, default: null;
 > role_id: String, not nullable, references roles.id;
 > assigned_on: DateTime, default: now();
 > status: String, default: active;
+.. (parent_id, member_id) references members(parent_id, id);
+.. (parent_id, asset_id) references assets(parent_id, id);
 .. full index on each foreign key; full index on is_temporary and status;
 
 Table: assets, Model: Asset

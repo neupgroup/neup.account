@@ -6,6 +6,40 @@ import { getDirectAccountApplications } from '@/services/manage/account-assets';
 import prisma from '@neup/core/database/prisma';
 import { checkGrantedPermissions } from '@/services/user';
 
+/**
+ * ::neup.documentation::access-application-assets-endpoint
+ * ::api GET /bridge/api.v1/access/assets/applications
+ *
+ * Returns application assets attached to an account group.
+ *
+ * ::public
+ *
+ * The endpoint returns each application's identity, status, creation time, and access rows using `getDirectAccountApplications()`.
+ *
+ * ::public end
+ *
+ * ::private
+ *
+ * The route validates the session and group access before calling the existing account-assets function with the resolved `groupId`.
+ *
+ * ::private end
+ *
+ * ::param external group
+ * ::datatype string
+ * ::required false
+ *
+ * Group UUID. When omitted, the authenticated account's group is used.
+ *
+ * ::details
+ *
+ * Requires a valid account session. Viewing another account's group requires `access.view` on that account.
+ *
+ * ::returns object
+ *
+ * `{ status: true, result: { groupId, applications } }`
+ *
+ * ::end
+ */
 export const dynamic = 'force-dynamic';
 
 /** Returns application assets for the authenticated account's group or the supplied group. */

@@ -6,6 +6,40 @@ import { getDirectMembers } from '@/services/manage/access';
 import prisma from '@neup/core/database/prisma';
 import { checkGrantedPermissions } from '@/services/user';
 
+/**
+ * ::neup.documentation::access-members-endpoint
+ * ::api GET /bridge/api.v1/access/members
+ *
+ * Returns the team roster for an account group.
+ *
+ * ::public
+ *
+ * With no query parameter, the endpoint resolves the authenticated account's group through `getGroupIdForAccount()`. Pass `group` to inspect a specific group. The response includes the group identifier and the `getDirectMembers()` roster, including active members and pending invitations.
+ *
+ * ::public end
+ *
+ * ::private
+ *
+ * The route validates the request session, resolves the group's account owner, and checks delegated `access.view` permission when the owner differs from the requester. Member data is loaded by `services/manage/access`.
+ *
+ * ::private end
+ *
+ * ::param external group
+ * ::datatype string
+ * ::required false
+ *
+ * Group UUID. When omitted, the authenticated account's group is used.
+ *
+ * ::details
+ *
+ * Requires a valid account session. Viewing another account's group requires `access.view` on that account.
+ *
+ * ::returns object
+ *
+ * `{ status: true, result: { groupId, accountName, accountType, ownerPhoto, ownerMemberId, teamAccountId, members } }`
+ *
+ * ::end
+ */
 export const dynamic = 'force-dynamic';
 
 /** Returns the team members for the authenticated account's group or the supplied group. */

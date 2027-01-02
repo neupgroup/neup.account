@@ -6,6 +6,40 @@ import { getDirectMemberRoleAssignments } from '@/services/manage/access';
 import prisma from '@neup/core/database/prisma';
 import { checkGrantedPermissions } from '@/services/user';
 
+/**
+ * ::neup.documentation::access-assignment-endpoint
+ * ::api GET /bridge/api.v1/access/assignment
+ *
+ * Returns direct account-asset role assignments for an account group.
+ *
+ * ::public
+ *
+ * The response lists each member account, asset account, and assigned role using `getDirectMemberRoleAssignments()`.
+ *
+ * ::public end
+ *
+ * ::private
+ *
+ * The route validates the session and group access before calling the existing access function with the resolved `groupId`.
+ *
+ * ::private end
+ *
+ * ::param external group
+ * ::datatype string
+ * ::required false
+ *
+ * Group UUID. When omitted, the authenticated account's group is used.
+ *
+ * ::details
+ *
+ * Requires a valid account session. Viewing another account's group requires `access.view` on that account.
+ *
+ * ::returns object
+ *
+ * `{ status: true, result: { groupId, assignments } }`
+ *
+ * ::end
+ */
 export const dynamic = 'force-dynamic';
 
 /** Returns account access assignments for the authenticated account's group or the supplied group. */

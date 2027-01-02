@@ -14,7 +14,7 @@ Shared API v1 bridge routes for account/profile access and auth/application subt
 | --- | --- | --- | --- |
 | `/bridge/api.v1/accounts` | `GET` | list accounts accessible to the authenticated user or bearer-token subject | `services/manage/accounts.ts`, `services/auth/appTokenAuth.ts` |
 | `/bridge/api.v1/accounts/lookup` | `POST` | return selected account identity fields by app credentials or `auth_account` cookie | `app/bridge/api.v1/accounts/lookup/route.ts` |
-| `/bridge/api.v1/profile` | `GET` | resolve self or target profile from session headers or `tempToken` flow | `core/auth/profileBridge.ts` |
+| `/bridge/api.v1/profile` | `GET` | resolve self or target profile from session headers or `tempToken` flow | `app/bridge/api.v1/profile/route.ts` |
 | `/bridge/api.v1/permissions` | `GET` | return current signed-in account permission set | `services/user.ts` |
 
 ::neup.documentation::bridge-api-v1-folder
@@ -30,7 +30,7 @@ Use `/bridge/api.v1/accounts/lookup` for selected account identity fields, `/bri
 
 ::private
 
-`/bridge/api.v1/profile` still resolves through `core/auth/profileBridge.ts`, while `/bridge/api.v1/accounts` can authenticate either from the active browser session or from an app bearer token plus `appSecret`.
+`/bridge/api.v1/profile` validates its session or temporary grant, checks profile-read permissions, and loads profile data directly in its route handler. `/bridge/api.v1/accounts` can authenticate either from the active browser session or from an app bearer token plus `appSecret`.
 
 ::private end
 

@@ -6,6 +6,40 @@ import { getDirectAccountAssets } from '@/services/manage/account-assets';
 import prisma from '@neup/core/database/prisma';
 import { checkGrantedPermissions } from '@/services/user';
 
+/**
+ * ::neup.documentation::access-account-assets-endpoint
+ * ::api GET /bridge/api.v1/access/assets/accounts
+ *
+ * Returns account assets attached to an account group.
+ *
+ * ::public
+ *
+ * Each result includes the asset ID and status, plus the linked account's ID, display name, image, account type, and brand name when available. Data is loaded by `getDirectAccountAssets()`.
+ *
+ * ::public end
+ *
+ * ::private
+ *
+ * The route validates the session and group access before calling the existing account-assets function with the resolved `groupId`.
+ *
+ * ::private end
+ *
+ * ::param external group
+ * ::datatype string
+ * ::required false
+ *
+ * Group UUID. When omitted, the authenticated account's group is used.
+ *
+ * ::details
+ *
+ * Requires a valid account session. Viewing another account's group requires `access.view` on that account.
+ *
+ * ::returns object
+ *
+ * `{ status: true, result: { groupId, accounts } }`
+ *
+ * ::end
+ */
 export const dynamic = 'force-dynamic';
 
 /** Returns account assets for the authenticated account's group or the supplied group. */
